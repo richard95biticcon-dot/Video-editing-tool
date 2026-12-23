@@ -3,7 +3,7 @@
  * painted again on every frame.
  */
 import { displayWord, type CaptionStyle, type CaptionWord } from '@cutroom/core';
-import { layoutText, spaced, widestWord, type Layout, type Token } from './layout';
+import { layoutText, spaced, widestWord, type Layout, type Token, type Word } from './layout';
 import { drawWords, sheet, type Ink } from './text';
 
 /** Words shown together. */
@@ -108,11 +108,13 @@ export function paintWords({ layout, style }: Page, scale: number, x: number, y:
     return tile;
   };
   const outlined = style.stroke.width > 0;
-  const spoken: Ink = { color: style.activeColor };
-  const info = layout.words.map((_, i): WordTiles => ({
+  /** A word that is picked out keeps its colour while it is said. In the box only the colour that was made for the box can be read. */
+  const keeps = style.animation !== 'box' && style.accent !== style.fill;
+  const spoken = ({ pieces }: Word): Ink => (keeps && pieces.some((p) => p.accent) ? {} : { color: style.activeColor });
+  const info = layout.words.map((word, i): WordTiles => ({
     outline: outlined ? add(i, 1, 'outline', {}) : null,
     fill: add(i, 1, 'fill', {}),
-    active: add(i, pops[i]!, 'fill', spoken),
+    active: add(i, pops[i]!, 'fill', spoken(word)),
     activeOutline: outlined ? add(i, pops[i]!, 'outline', {}) : null,
   }));
   const ctx = sheet(widest, rowTop + rowHeight);

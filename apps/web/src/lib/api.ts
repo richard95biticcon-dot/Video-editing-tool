@@ -13,6 +13,7 @@ import {
   type ExportLeft,
   type FaceTrack,
   type FilesThere,
+  type FreeSound,
   type GenerateRequest,
   type GenerateResponse,
   type ImportResult,
@@ -205,6 +206,9 @@ export const api = {
   productPage: (url: string) => call<ProductPage>('POST', '/api/ai/product-page', { url }),
   stock: (q: string, kind: 'video' | 'image', aspect: string, page: number) => call<{ items: StockItem[]; page: number; more: boolean }>('GET', `/api/stock${query({ q, kind, aspect, page })}`),
   importStock: (projectId: string, item: StockItem) => call<ImportResult>('POST', `${p(projectId)}/assets/stock`, { item }),
+  /** Music and sounds that everybody may use. `credit` "none" leaves out what asks for the name of its maker. */
+  freeSounds: (q: string, use: 'music' | 'sfx', credit: 'any' | 'none', page: number) => call<{ items: FreeSound[]; page: number; more: boolean }>('GET', `/api/sounds${query({ q, use, credit, page })}`),
+  importSound: (projectId: string, id: string, use: 'music' | 'sfx') => call<ImportResult>('POST', `${p(projectId)}/assets/sound`, { id, use }),
 
   settings: () => call<Settings>('GET', '/api/settings'),
   saveSettings: (patch: SettingsPatch) => call<Settings>('PUT', '/api/settings', patch),

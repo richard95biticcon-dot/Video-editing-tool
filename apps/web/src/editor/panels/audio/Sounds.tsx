@@ -2,6 +2,8 @@ import { AudioLines, Play, Scissors, Sparkles, Upload } from 'lucide-react';
 import { PLACES } from '../../../ai/ambience';
 import { useMaking } from '../../../ai/sound';
 import { endDrag, startDrag } from '../../../lib/drag';
+import { FreeSounds } from '../../../sounds/FreeSounds';
+import { place } from '../../../sounds/place';
 import { useProject } from '../../../state/project';
 import { pickAndImport, reportImport } from '../../../state/uploads';
 import { openGenerate } from '../../../state/view';
@@ -39,6 +41,9 @@ export function Sounds() {
       )}
       <Section title="In your library" count={own.length} action={<Button size="sm" icon={<Upload size={12} />} onClick={() => void pickAndImport({ accept: 'audio/*', role: 'sfx' }).catch(reportImport)}>Add a file</Button>}>
         {own.length ? <ul className={css.sounds}>{own.map((asset) => <SoundRow key={asset.id} asset={asset}><IconButton size="sm" label="On every cut" icon={<Scissors size={12} />} disabled={!asset.duration} onClick={() => putOnCuts(asset)} /></SoundRow>)}</ul> : <p className={css.none}>No sounds of your own yet.</p>}
+      </Section>
+      <Section title="Free sounds from the web" about="Recordings their makers let everybody use, also in ads. No key, no account.">
+        <FreeSounds use="sfx" label="Add at the playhead" onTake={(sound) => void place(sound, 'sfx')} onDrop={(sound, spot) => void place(sound, 'sfx', spot)} />
       </Section>
       <Section title="Any other sound" about="Describe it, for example a can that opens or rain on a window. The price is shown first.">
         <Button variant="aiSoft" icon={<Sparkles size={13} />} onClick={() => openGenerate({ capability: 'sound-effect' })}>Make a sound with AI</Button>

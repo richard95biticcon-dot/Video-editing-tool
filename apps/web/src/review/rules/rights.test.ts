@@ -26,10 +26,35 @@ describe('rights', () => {
     expect(found!.detail).toContain(says);
   });
 
+  it('says once what applies to several files', () => {
+    const note = { source: 'ElevenLabs', limits: 'Commercial use needs a paid plan' };
+    const film = music(note).asset('talk', { rights: note });
+    expect(film.found('limited')).toMatchObject([{ severity: 'tip', detail: expect.stringMatching(/^"(talk\.mp4|music\.mp3)" and "(talk\.mp4|music\.mp3)" are marked/) }]);
+    expect(film.found('limited')[0]!.clipIds!.length).toBeGreaterThan(1);
+  });
+
   it('knows licences that ask for a credit or rule out ads', () => {
-    expect(music({ license: 'CC BY 4.0', author: 'Kim Lee', url: 'https://example.com' }).found('credit')[0]!.detail).toContain('"music.mp3 by Kim Lee (Label, CC BY 4.0) https://example.com"');
-    expect(music({ license: 'CC BY-NC 4.0' }).found('limited')).toMatchObject([{ severity: 'problem' }]);
+    expect(music({ license: 'CC BY 4.0', author: 'Kim Lee', url: 'https://example.com' }).found('credit')[0]!.detail).toContain('"Music: music by Kim Lee, CC BY 4.0 (edited)"');
+    expect(music({ license: 'CC0 1.0', author: 'Kim Lee' }).found('credit')).toEqual([]);
+    const banned = music({ license: 'CC BY-NC 4.0' });
+    expect(banned.found('limited')).toMatchObject([{ severity: 'problem' }]);
+    expect(banned.found('credit')).toEqual([]);
     expect(music({ license: 'CC BY-NC 4.0' }, 'clip').found('limited')).toEqual([]);
+  });
+
+  it('names the maker on the picture, or in every text that is posted with the video', () => {
+    const rights = { license: 'CC BY 4.0', author: 'Kim Lee', url: 'https://example.com/7' };
+    const ad = music(rights);
+    expect(ad.found('credit')).toMatchObject([{ fix: { label: 'Put it on the picture' } }]);
+    expect(ad.fix('credit')).toEqual([]);
+    const clip = music(rights, 'clip');
+    clip.run('set_sequence', { posts: { tiktok: { title: '', text: 'Eggs again.' }, youtube: { title: 'Eggs', text: 'Song by KIM  LEE' } } });
+    expect(clip.found('credit')).toMatchObject([{ fix: { label: 'Add it to the post texts' } }]);
+    expect(clip.fix('credit')).toEqual([]);
+    expect(clip.seq.posts).toEqual({
+      tiktok: { title: '', text: 'Eggs again.\n\nMusic: music by Kim Lee, CC BY 4.0 (edited), https://example.com/7' },
+      youtube: { title: 'Eggs', text: 'Song by KIM  LEE' },
+    });
   });
 
   it('asks where the music of an ad comes from', () => {

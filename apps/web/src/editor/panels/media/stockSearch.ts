@@ -72,7 +72,7 @@ const coming = new Map<string, Promise<Asset>>();
 export function bring(item: StockItem): Promise<Asset> {
   const projectId = getProject().id;
   const key = `${projectId} ${item.id}`;
-  const here = Object.values(getProject().assets).find((a) => a.rights?.url === item.pageUrl);
+  const here = Object.values(getProject().assets).find((a) => a.rights?.url === item.pageUrl && a.status !== 'error');
   if (here) return Promise.resolve(here);
   const running = coming.get(key);
   if (running) return running;
@@ -99,8 +99,7 @@ export async function placeItem(item: StockItem, place: { at: number; trackId?: 
     const { id } = await bring(item);
     if (getProject().assets[id]?.status !== 'ready') toast(`Fetching "${item.title}".`, { detail: 'It goes on the timeline as soon as it is here.' });
     const asset = await whenUsable(id);
-    const { project } = useProjectStore.getState();
-    if (project?.activeSequenceId !== sequenceId) return;
+    if (useProjectStore.getState().project?.activeSequenceId !== sequenceId) return void toast(`"${asset.name}" is in your library.`, { tone: 'ok', detail: 'Another timeline is open now, so it was not put on it.' });
     const made = run('add_clip', { assetId: asset.id, ...place });
     if (made) select([made.output.clipId]);
   } catch (error) {

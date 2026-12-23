@@ -23,6 +23,7 @@ import { readProductPage } from './productPage';
 import { Runner } from './runner';
 import { Patch, SettingsStore } from './settings';
 import { SpendLedger } from './spend';
+import { SoundBody, SoundQuery, Sounds } from './sounds';
 import { ImportBody, SearchQuery, Stock } from './stock';
 import { CloneBody, Voices } from './voices';
 
@@ -54,6 +55,7 @@ export const createAi: CreateAi = async ({ config, events, jobs, media, clients 
   const runner = new Runner({ services, ffmpeg, connections, spend, tempDir });
   const voices = new Voices({ connections, media, ffmpeg, tempDir });
   const stock = new Stock(connections, media);
+  const sounds = new Sounds(media);
   const claude = new Claude({ keys, spend, model: () => settings.value.claudeModel });
   await runner.tidy();
 
@@ -115,6 +117,8 @@ export const createAi: CreateAi = async ({ config, events, jobs, media, clients 
   app.get('/ai/avatars', async (c) => c.json(await voices.presenters()));
   app.get('/stock', async (c) => c.json(await stock.search(SearchQuery.parse(c.req.query()))));
   app.post('/projects/:id/assets/stock', async (c) => c.json(await stock.bringIn(c.req.param('id'), (await readBody(c, ImportBody)).item)));
+  app.get('/sounds', async (c) => c.json(await sounds.search(SoundQuery.parse(c.req.query()))));
+  app.post('/projects/:id/assets/sound', async (c) => c.json(await sounds.bringIn(c.req.param('id'), await readBody(c, SoundBody))));
   app.post('/ai/product-page', async (c) => c.json(await readProductPage(safeFetch, (await readBody(c, PageBody)).url)));
   app.post('/ai/claude', (c) => claude.reply(c));
 

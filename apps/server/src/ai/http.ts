@@ -8,8 +8,11 @@ import type { ProviderId } from '@cutroom/core';
 import { ServerError } from '../contracts';
 import { NoAnswer, NotSent, exchange, json, type Body, type Outgoing, type Reply } from './wire';
 
+/** Openverse needs no key, so it is not among the services that people connect. */
+export type SiteId = ProviderId | 'openverse';
+
 export interface VendorSite {
-  id: ProviderId;
+  id: SiteId;
   name: string;
   /** Where a person can see what was run and charged. */
   dashboard: string;
@@ -19,7 +22,7 @@ export interface VendorSite {
  * The vendor's address. CUTROOM_<VENDOR>_URL replaces it for one vendor and CUTROOM_VENDORS_URL for all of them, with the
  * vendor's name added as a folder, so that tests and trial runs can talk to a stand-in (see mock.ts).
  */
-export function vendorUrl(vendor: ProviderId, real: string, service = ''): string {
+export function vendorUrl(vendor: SiteId, real: string, service = ''): string {
   const own = process.env[`CUTROOM_${vendor.toUpperCase()}_URL`];
   const all = process.env.CUTROOM_VENDORS_URL;
   const base = own || (all && `${all.replace(/\/+$/, '')}/${vendor}`);

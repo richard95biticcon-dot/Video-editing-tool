@@ -3,10 +3,10 @@ import { encodeWav } from '@cutroom/engine';
 import { exactFps, sequenceDuration } from '@cutroom/core';
 import { create } from 'zustand';
 import { showError, toast } from '../../../state/app';
+import { stopAudition } from '../../../state/audition';
 import { getProject, getSequence, run, select, undo } from '../../../state/project';
 import { currentFrame, getPlayer, pause, seek, useTransport } from '../../../state/transport';
 import { importFiles, whenUsable } from '../../../state/uploads';
-import { stopAudition } from './audition';
 import { useAudio } from './store';
 
 interface TakeState {

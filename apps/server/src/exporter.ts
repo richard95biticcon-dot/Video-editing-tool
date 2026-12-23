@@ -618,7 +618,7 @@ export class Exporter {
     if (job.error) throw new ServerError(job.error.code, job.error.message, job.error.hint, 409);
     if (isFinished(job.status)) throw new ServerError('conflict', job.status === 'cancelled' ? 'This export was cancelled.' : 'This export is already finished.', undefined, 409);
     const folder = saved.work && this.works.get(jobId)?.folder;
-    if (!folder || !(await exists(folder))) throw new ServerError('interrupted', 'An export cannot be repeated from here, because the browser has to draw the frames again.', 'Open the project and export it once more.', 422);
+    if (!folder || !(await exists(folder))) throw new ServerError('interrupted', 'What had been drawn of this export is no longer there, so nobody can carry on with it.', 'Export it once more.', 422);
     const session = (await this.prepare(saved.request))(folder, true);
     await session.recall();
     return session;

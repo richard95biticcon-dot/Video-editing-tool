@@ -3,10 +3,10 @@ import { Play, Plus, Sparkles, Square } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { endDrag, startDrag } from '../../../lib/drag';
 import { clock } from '../../../lib/format';
+import { audition, useAudition } from '../../../state/audition';
 import { IconButton } from '../../../ui';
 import { addToTimeline } from '../../actions';
 import css from './audio.module.css';
-import { audition, useAudition } from './audition';
 
 /** A sound of the library: listen to it, add it at the playhead, or drag it to where it belongs. */
 export function SoundRow({ asset, children }: { asset: Asset; children?: ReactNode }) {

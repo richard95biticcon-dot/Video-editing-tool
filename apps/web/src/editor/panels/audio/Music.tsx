@@ -1,6 +1,8 @@
 import type { Asset } from '@cutroom/core';
 import { Plus, Sparkles, Upload } from 'lucide-react';
 import { useState } from 'react';
+import { FreeSounds } from '../../../sounds/FreeSounds';
+import { place } from '../../../sounds/place';
 import { useProject, useSequence } from '../../../state/project';
 import { pickAndImport, reportImport } from '../../../state/uploads';
 import { openGenerate, openLeft } from '../../../state/view';
@@ -19,9 +21,12 @@ export function Music() {
   return (
     <PanelBody>
       <Section title="In your library" count={music.length} action={<Button size="sm" icon={<Upload size={12} />} onClick={() => void pickAndImport({ accept: 'audio/*', role: 'music' }).catch(reportImport)}>Add a file</Button>}>
-        {music.length ? <ul className={css.sounds}>{music.map((asset) => <SoundRow key={asset.id} asset={asset}><Tempo asset={asset} /></SoundRow>)}</ul> : <p className={css.none}>No music yet. Add a file you may use, or take one of the free beds below.</p>}
+        {music.length ? <ul className={css.sounds}>{music.map((asset) => <SoundRow key={asset.id} asset={asset}><Tempo asset={asset} /></SoundRow>)}</ul> : <p className={css.none}>No music yet. Add a file you may use, or take free music below.</p>}
       </Section>
       <Bed />
+      <Section title="Free music from the web" about="Pieces their makers let everybody use, also in ads. No key, no account.">
+        <FreeSounds use="music" label="Put it under the video" onTake={(sound) => void place(sound, 'music')} onDrop={(sound, spot) => void place(sound, 'music', spot)} />
+      </Section>
       <Section title="Made for this video" about="Describe the music you want. The price is shown before anything is made.">
         <Button variant="aiSoft" icon={<Sparkles size={13} />} onClick={() => openGenerate({ capability: 'music' })}>Make music with AI</Button>
       </Section>

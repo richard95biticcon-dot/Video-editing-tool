@@ -3,8 +3,9 @@ import { clipEnd, isMadeByAi, type Asset, type Project } from '@cutroom/core';
 import { APP_NAME } from '../brand';
 import { clock, plural } from '../lib/format';
 import { readContext, type Context, type Use } from './context';
+import { creditOf } from './credits';
 import { listed, quote } from './say';
-import { creditOf, disclosure, usedMedia } from './rules/rights';
+import { disclosure, usedMedia } from './rules/rights';
 
 const KIND: Record<Asset['kind'], string> = { video: 'video', image: 'picture', audio: 'sound', lut: 'look', font: 'font' };
 

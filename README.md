@@ -36,6 +36,7 @@ Settings; they stay on your computer. Before anything is paid for, the app shows
 | OpenAI, Google | Pictures, video, transcripts |
 | HeyGen, Hedra | Presenters who speak your script |
 | Pexels, Pixabay | Free stock footage |
+| Openverse (no key needed) | Free music and sounds that may be used in ads |
 
 For Claude you can also use a sign-in instead of a key: `ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart`
 

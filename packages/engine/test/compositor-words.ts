@@ -53,9 +53,29 @@ test('words that are bleeped are written with stars, and written out again when 
   near((await look({ bleep: { ...bleep, words: [], on: false } })).largest(await as('shit')), 0, 0, 'off');
 });
 
+/** How many pixels have this colour. */
+function count({ data }: Pixels, [r, g, b]: readonly [number, number, number]): number {
+  let n = 0;
+  for (let i = 0; i < data.length; i += 4) if (Math.abs(data[i]! - r) + Math.abs(data[i + 1]! - g) + Math.abs(data[i + 2]! - b) < 24) n++;
+  return n;
+}
+
+test('a word that is picked out keeps its colour while it is said, and is not lost when it stands alone', async () => {
+  const [picked, spoken] = [[255, 0, 128], [0, 220, 255]] as const;
+  const colours = { accent: '#ff0080', activeColor: '#00dcff', activeBox: '#101010' };
+  for (const { id, style } of CAPTION_PRESETS) {
+    const during = (emphasis: boolean) => caption(said([{ text: 'eighty', emphasis }]), { ...style, ...colours }, { frame: 8 });
+    const [plain, number] = [await during(false), await during(true)];
+    const boxed = style.animation === 'box';
+    assert(count(number, boxed ? spoken : picked) > 120, `${id}: the picked-out word is not seen`);
+    assert(count(number, boxed ? picked : spoken) < 40, `${id}: the picked-out word has two colours`);
+    assert(count(plain, picked) < 40, `${id}: a word nobody picked out has the colour`);
+  }
+  const same = await caption(said([{ text: 'eighty', emphasis: true }]), { ...captionPreset('punch'), fill: '#ffffff', accent: '#ffffff', activeColor: '#00dcff' }, { frame: 8 });
+  assert(count(same, spoken) > 120, 'a word in the colour of the others still lights up');
+});
+
 test('captions take the colour of whoever speaks, in every style, and only when asked to', async () => {
-  const alike = ([r, g, b]: readonly number[], [x, y, z]: readonly number[]) => Math.abs(r! - x!) + Math.abs(g! - y!) + Math.abs(b! - z!) < 24;
-  const count = (p: Pixels, color: readonly number[]) => { let n = 0; for (let i = 0; i < p.data.length; i += 4) if (alike([p.data[i]!, p.data[i + 1]!, p.data[i + 2]!], color)) n++; return n; };
   for (const preset of CAPTION_PRESETS) {
     const style = captionPreset(preset.id);
     const by = (speaker: string, speakerColors: boolean) => caption(said(WORDS), { ...style, speakerColors }, { speaker, project: { people: PEOPLE } });

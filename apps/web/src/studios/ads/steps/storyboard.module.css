@@ -131,6 +131,10 @@
   flex: 1;
   display: grid;
 }
+.moods > div {
+  display: flex;
+  gap: 6px;
+}
 .moods b {
   font-weight: 550;
 }

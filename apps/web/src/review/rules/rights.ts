@@ -1,7 +1,8 @@
 /** May this media be used here, and does it have to be said where it comes from? */
-import type { Asset } from '@cutroom/core';
+import { clearPlace, DEFAULT_TEXT_STYLE, inTheWay, makeClip, mergeStyle, takenBy, titlePreset, type Asset } from '@cutroom/core';
 import { PLATFORMS } from '@cutroom/core/marketing';
 import { appName, type Context, type Rule, type Use } from '../context';
+import { creditedPosts, creditText, isCredited, wantsCredit } from '../credits';
 import type { Finding } from '../finding';
 import { listed, quote } from '../say';
 import { written } from './wording';
@@ -35,7 +36,9 @@ function ruledOut(limits: string, platforms: string[]): string[] {
   return /\b(?:only|just|exclusively)\b/i.test(limits) && mentions ? platforms.filter((id) => !named.includes(id)) : [];
 }
 
-const limits: Rule = (c) => usedMedia(c).flatMap(({ asset, uses }): Finding[] => {
+const notForAds = ({ rights }: Asset): boolean => /\bby-nc|\bnon-?commercial/i.test(rights?.license ?? '');
+
+const terms: Rule = (c) => usedMedia(c).flatMap(({ asset, uses }): Finding[] => {
   const { rights } = asset;
   if (!rights) return [];
   const base = { area: 'rights' as const, ...spot(c, uses) };
@@ -44,25 +47,66 @@ const limits: Rule = (c) => usedMedia(c).flatMap(({ asset, uses }): Finding[] =>
   const days = rights.expires ? (Date.parse(rights.expires) - c.now) / DAY : Infinity;
   if (days < 0) out.push({ ...base, id: `expired:${asset.id}`, severity: 'problem', title: 'The rights have run out', detail: `${name} could be used until ${rights.expires}. Replace it, or renew the licence and change the date in the media details.` });
   else if (days < 14) out.push({ ...base, id: `expires:${asset.id}`, severity: 'tip', title: 'The rights run out soon', detail: `${name} may only be used until ${rights.expires}. The video has to be taken down by then.` });
-  if (rights.limits) {
-    const closed = ruledOut(rights.limits, c.platforms).map((id) => PLATFORMS.find((p) => p.id === id)!).map(appName);
-    const unpaid = c.ad && /\b(?:non-?commercial|personal use|editorial|organic|no ads|not? (?:for |in )?(?:paid|ads?|advertising))\b/i.test(rights.limits);
-    out.push({
-      ...base, id: `limited:${asset.id}`, severity: closed.length || unpaid ? 'problem' : 'tip', title: closed.length ? 'Media that may not run everywhere' : unpaid ? 'Media that may not be used in ads' : 'Media with limits',
-      detail: `${name} is marked ${quote(rights.limits, 90)}.${closed.length ? ` This video is also meant for ${listed(closed)}.` : unpaid ? ' Replace it for this ad.' : ' Check that this video keeps to it.'}`,
-    });
-  }
-  const nonCommercial = /\bby-nc|\bnon-?commercial/i.test(rights.license ?? '');
-  if (nonCommercial && c.ad) out.push({ ...base, id: `limited:${asset.id}`, severity: 'problem', title: 'Media that may not be used in ads', detail: `${name} has the licence ${quote(rights.license!)}, which does not allow ads. Replace it.` });
-  else if (/\bcc[ -]by|\battribution\b/i.test(rights.license ?? '')) out.push({ ...base, id: `credit:${asset.id}`, severity: 'tip', title: 'Its maker has to be named', detail: `Put this next to the video: ${quote(creditOf(asset), 120)}` });
+  if (notForAds(asset) && c.ad) out.push({ ...base, id: `limited:${asset.id}`, severity: 'problem', title: 'Media that may not be used in ads', detail: `${name} has the licence ${quote(rights.license!)}, which does not allow ads. Replace it.` });
   return out;
 });
 
-/** How to name the source of licensed media. */
-export function creditOf(asset: Asset): string {
-  const { rights } = asset;
-  return [asset.name, rights?.author && `by ${rights.author}`, rights?.source && `(${rights.source}${rights.license ? `, ${rights.license}` : ''})`, rights?.url].filter(Boolean).join(' ');
+/** What has the same note, such as every line of one voice, is one thing to look at. */
+const limits: Rule = (c) => {
+  const marked = new Map<string, ReturnType<typeof usedMedia>>();
+  for (const media of usedMedia(c)) {
+    const note = media.asset.rights?.limits?.trim();
+    if (note) marked.set(note, [...(marked.get(note) ?? []), media]);
+  }
+  return [...marked].map(([note, media]): Finding => {
+    const closed = ruledOut(note, c.platforms).map((id) => PLATFORMS.find((p) => p.id === id)!).map(appName);
+    const unpaid = c.ad && /\b(?:non-?commercial|personal use|editorial|organic|no ads|not? (?:for |in )?(?:paid|ads?|advertising))\b/i.test(note);
+    const [many, them] = [media.length > 1, media.length > 1 ? 'them' : 'it'];
+    return {
+      ...spot(c, media.flatMap((m) => m.uses)), id: `limited:${media[0]!.asset.id}`, area: 'rights', severity: closed.length || unpaid ? 'problem' : 'tip',
+      title: closed.length ? 'Media that may not run everywhere' : unpaid ? 'Media that may not be used in ads' : 'Media with limits',
+      detail: `${listed(media.map(({ asset }) => quote(asset.name)))} ${many ? 'are' : 'is'} marked ${quote(note, 90)}.${closed.length ? ` This video is also meant for ${listed(closed)}.` : unpaid ? ` Replace ${them} for this ad.` : ' Check that this video keeps to it.'}`,
+    };
+  });
+};
+
+/** Seconds the names stand on the picture. */
+const NAMED = 3;
+/** So many places in time are tried, from the end of the video on. */
+const TRIED = 8;
+
+/** The latest moment at which a line of small print covers nothing, or else the one at which it covers least. In frames. */
+function quietMoment(c: Context, line: string): number {
+  const { style, width, y } = titlePreset('disclaimer');
+  const long = Math.min(c.end, Math.round(NAMED * c.rate));
+  const clip = makeClip('text', { id: '', start: 0, duration: long, text: { text: line, width, style: mergeStyle(DEFAULT_TEXT_STYLE, style) } });
+  let best = { start: c.end - long, way: Infinity };
+  // The first seconds belong to the hook.
+  for (let start = c.end - long, i = 0; i < TRIED && (i === 0 || start >= long); start -= long, i++) {
+    const taken = takenBy(c.project, c.seq, { ...clip, start });
+    if (!taken) break;
+    const way = inTheWay(c.project, c.seq, taken, clearPlace(c.project, c.seq, taken, y));
+    if (way < best.way - 0.02) best = { start, way };
+    if (way < 0.02) break;
+  }
+  return best.start;
 }
+
+const uncredited: Rule = (c) => {
+  const onPicture = written(c).filter((t) => !t.caption).map((t) => t.text);
+  const missing = usedMedia(c).filter(({ asset }) => wantsCredit(asset) && !(c.ad && notForAds(asset)) && !isCredited(asset, c.seq, onPicture));
+  if (!missing.length) return [];
+  const assets = missing.map(({ asset }) => asset);
+  const posts = creditedPosts(c.seq, assets);
+  const line = creditText(assets, { links: !!posts });
+  return [{
+    id: `credit:${assets[0]!.id}`, severity: 'tip', area: 'rights', title: assets.length > 1 ? 'Their makers have to be named' : 'Its maker has to be named', ...spot(c, missing.flatMap((m) => m.uses)),
+    detail: `The licence of ${listed(assets.map((a) => quote(a.name)))} asks for this in the text of the post or on the picture: ${quote(line, 200)}`,
+    ...(posts
+      ? c.fix('Add it to the post texts', [{ name: 'set_sequence', input: { sequenceId: c.seq.id, posts } }])
+      : c.fix('Put it on the picture', [{ name: 'add_text', input: { text: line, at: c.seconds(quietMoment(c, line)), duration: Math.min(NAMED, c.seconds(c.end)), preset: 'disclaimer' } }])),
+  }];
+};
 
 const unknownMusic: Rule = (c) => {
   if (!c.ad) return [];
@@ -107,4 +151,4 @@ const undisclosed: Rule = (c) => {
   }];
 };
 
-export const rightsRules: Rule[] = [limits, unknownMusic, undisclosed];
+export const rightsRules: Rule[] = [terms, limits, uncredited, unknownMusic, undisclosed];

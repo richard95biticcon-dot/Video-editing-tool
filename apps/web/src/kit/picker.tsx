@@ -1,8 +1,11 @@
-import type { Asset, AssetKind, AssetRole } from '@cutroom/core';
+import type { Asset, AssetKind, AssetRole, FreeSound } from '@cutroom/core';
 import { Check, FolderOpen, Plus, Search, Upload, X } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { create } from 'zustand';
 import { clock, cx, plural } from '../lib/format';
+import { bring, type SoundUse } from '../sounds/free';
+import { FreeSounds } from '../sounds/FreeSounds';
+import { showError } from '../state/app';
 import { useProject } from '../state/project';
 import { pickAndImport, reportImport } from '../state/uploads';
 import { Button, Dialog, Empty, IconButton, Input, Segmented } from '../ui';
@@ -24,6 +27,8 @@ export interface PickOptions {
   role?: AssetRole;
   /** Leaves out media that cannot work, e.g. videos without sound. */
   fits?: (asset: Asset) => boolean;
+  /** Music and sounds can come from the web too. Which of both is shown first. */
+  from?: 'library' | 'web';
 }
 
 const usePicker = create<{ open: (PickOptions & { answer: (ids: string[]) => void }) | null }>(() => ({ open: null }));
@@ -46,35 +51,28 @@ export function AssetPicker() {
   return open ? <PickerDialog key={open.title} {...open} /> : null;
 }
 
-function PickerDialog({ title, about, kinds, multiple, role, fits, answer }: PickOptions & { answer: (ids: string[]) => void }) {
+function PickerDialog({ title, about, kinds, multiple, role, fits, from = 'library', answer }: PickOptions & { answer: (ids: string[]) => void }) {
   const assets = useProject((p) => p.assets);
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState<AssetKind | 'all'>('all');
   const [chosen, setChosen] = useState<string[]>([]);
+  const free = !multiple && kinds.every((k) => k === 'audio') && (role === 'music' || role === 'sfx') ? role : null;
+  const [place, setPlace] = useState(free ? from : 'library');
   const all = useMemo(() => Object.values(assets).filter((a) => kinds.includes(a.kind) && a.status !== 'error' && (!fits || fits(a))).sort((a, b) => fitsRole(a, role) - fitsRole(b, role) || b.createdAt - a.createdAt), [assets, kinds, fits, role]);
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const shown = all.filter((a) => (kind === 'all' || a.kind === kind) && words.every((w) => `${a.name} ${a.tags.join(' ')} ${a.description ?? ''} ${a.role ?? ''}`.toLowerCase().includes(w)));
   const take = (ids: string[]) => (multiple ? setChosen((c) => [...c, ...ids.filter((id) => !c.includes(id))]) : ids[0] && answer([ids[0]]));
   const { over, target } = useDrop({ kinds, onAssets: take, ...(role ? { role } : {}) });
+  const open = useRef(true);
+  useEffect(() => {
+    open.current = true;
+    return () => { open.current = false; };
+  }, []);
+  const fetchFree = (sound: FreeSound, use: SoundUse) => void bring(sound, use).then(({ id }) => open.current && answer([id]), (error) => showError(error, `"${sound.title}" could not be fetched.`));
   const upload = (folder: boolean) => pickAndImport({ accept: accept(kinds), multiple: !!multiple || folder, folder, ...(role ? { role } : {}) }).then((made) => made.length && take(made.map((a) => a.id))).catch(reportImport);
 
-  return (
-    <Dialog
-      open
-      onClose={() => answer([])}
-      title={title}
-      about={about}
-      width={760}
-      footer={
-        <>
-          <Button icon={<Upload size={14} />} onClick={() => void upload(false)}>Upload</Button>
-          {multiple && <Button icon={<FolderOpen size={14} />} onClick={() => void upload(true)}>Upload a folder</Button>}
-          <span className={css.push} />
-          <Button variant="ghost" onClick={() => answer([])}>Cancel</Button>
-          {multiple && <Button variant="primary" disabled={!chosen.length} onClick={() => answer(chosen)}>{chosen.length ? `Use ${plural(chosen.length, 'file')}` : 'Use'}</Button>}
-        </>
-      }
-    >
+  const library = (
+    <>
       <div className={css.pickerHead}>
         <div className={css.search}><Search size={14} /><Input placeholder="Search by name, tag or what is in it" aria-label="Search the library" value={query} onChange={(e) => setQuery(e.target.value)} autoFocus /></div>
         {kinds.length > 1 && <Segmented label="Kind" value={kind} onChange={setKind} options={[{ value: 'all', label: 'All' }, ...kinds.map((k) => ({ value: k, label: PLURAL[k] }))]} />}
@@ -98,6 +96,27 @@ function PickerDialog({ title, about, kinds, multiple, role, fits, answer }: Pic
           </Empty>
         )}
       </div>
+    </>
+  );
+  return (
+    <Dialog
+      open
+      onClose={() => answer([])}
+      title={title}
+      about={about}
+      width={760}
+      footer={
+        <>
+          <Button icon={<Upload size={14} />} onClick={() => void upload(false)}>Upload</Button>
+          {multiple && <Button icon={<FolderOpen size={14} />} onClick={() => void upload(true)}>Upload a folder</Button>}
+          <span className={css.push} />
+          <Button variant="ghost" onClick={() => answer([])}>Cancel</Button>
+          {multiple && <Button variant="primary" disabled={!chosen.length} onClick={() => answer(chosen)}>{chosen.length ? `Use ${plural(chosen.length, 'file')}` : 'Use'}</Button>}
+        </>
+      }
+    >
+      {free && <div className={css.pickerHead}><Segmented label="Where from" value={place} onChange={setPlace} options={[{ value: 'library', label: 'Your library' }, { value: 'web', label: free === 'music' ? 'Free music from the web' : 'Free sounds from the web' }]} /></div>}
+      {free && place === 'web' ? <div className={css.pickerFree}><FreeSounds use={free} label="Use it" spelled onTake={(sound) => fetchFree(sound, free)} /></div> : library}
     </Dialog>
   );
 }

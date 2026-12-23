@@ -1205,3 +1205,26 @@ Read 2026-12-23. **[B], from search excerpts of the vendors' own pages; the page
 - **Price:** $0.05 per minute **for each part that comes back**. The price is therefore known only afterwards. Before, we count three parts, or as many as were named.
 - UNCONFIRMED: whether all parts begin at the same moment as the recording. We compare how loud both are from moment to moment and keep the difference with the files (`late`), for every service that gives a sound back. A result that is half a second shorter or longer than what was sent is mentioned in the task list.
 - https://fal.ai/models/bytedance/seed-audio-1.5/stem-separation ; https://fal.ai/learn/tools/how-to-use-seed-audio-1-5 ; https://fal.ai/seed-audio-1.5
+
+---
+
+## 11. Free music and sounds: Openverse
+
+Openverse (openverse.org, run by the WordPress project) searches works under open licences. For sound it covers mainly Jamendo (music), Freesound (sounds) and Wikimedia
+Commons. **Never tried from here:** the network this was built on refuses `api.openverse.org` and the mirrors of its documentation, so everything below comes from search excerpts and
+from what is generally known about it. The code reads every field as optional and says so in plain words when the service does not answer.
+
+- No key. Without an account a page has at most 20 entries and a search ends after 240 of them; too many questions a minute are answered with 429.
+- Search: `GET https://api.openverse.org/v1/audio/?q=calm+piano&category=music&license=by,cc0,pdm&page=1&page_size=20`. `category` is `music` or `sound_effect`.
+- Answer: `{ result_count, page_count, page_size, page, results: [...] }`. Of each result the code uses `id`, `title`, `creator`, `url` (the file itself), `foreign_landing_url` (its page), `license`, `license_version`,
+  `source`, `duration` (**thousandths** of a second) and `genres`.
+- One entry: `GET /v1/audio/{id}/`. It is asked for again when something is taken, so that the address and the licence never come from the browser.
+- Licences: only `by`, `cc0` and `pdm` are asked for, and anything else in an answer is dropped. `nc` rules out ads, `nd` rules out cutting, and `sa` would put the whole video under the same licence.
+- `by` asks for title, maker, licence and the note that it was changed. The check offers to add that line to the post texts or to the picture.
+- Nobody checks who uploads there, so a licence can be wrong. The panel says so.
+
+What would settle the open points: one search and one file from a computer that may reach the service. `CUTROOM_OPENVERSE_URL` sends the requests somewhere else.
+
+Sources (search excerpts, 23 December 2026): https://apis.io/apis/openverse/openverse-audio-api/, https://github.com/survos/openverse-client, https://apify.com/logiover/openverse-scraper,
+https://make.wordpress.org/openverse/2022/08/11/openverse-api-results-constrained-to-20-pages/, https://make.wordpress.org/openverse/2022/11/16/openverse-now-includes-over-1-million-audio-records/,
+https://agentapilist.com/agent-tools/openverse-api/.

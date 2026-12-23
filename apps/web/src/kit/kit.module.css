@@ -116,6 +116,10 @@
 .push {
   flex: 1;
 }
+/* As high as the library, so that the window stays as it is when one of the two is chosen. */
+.pickerFree {
+  min-height: 302px;
+}
 .pickerGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));

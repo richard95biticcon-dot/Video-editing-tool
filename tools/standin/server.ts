@@ -294,6 +294,13 @@ async function unpack(raw: Buffer): Promise<core.Project> {
 }
 const STOCK: core.StockItem[] = Array.from({ length: 8 }, (_, i) => ({ id: `s${i}`, provider: 'pexels', kind: 'video', title: ['Coffee being poured', 'Hands typing', 'City at dusk', 'Kitchen counter', 'Runner at dawn', 'Pan on a stove', 'Unboxing', 'Morning light'][i]!, previewUrl: `/media/${i % 2 ? 'wide' : 'tall'}.poster.jpg`, previewVideoUrl: `/media/${i % 2 ? 'wide' : 'tall'}.mp4`, width: i % 2 ? 1280 : 720, height: i % 2 ? 720 : 1280, duration: 8 + i, author: 'Kim Lee', authorUrl: 'https://example.com', pageUrl: 'https://example.com', downloadUrl: `/media/${i % 2 ? 'wide' : 'tall'}.mp4` }));
 
+/** Six of each, whatever is looked for. The number is in front of the words, so that one can be found again by its id. */
+const freeSounds = (words: string, use: string): core.FreeSound[] => [0, 1, 2, 3, 4, 5].map((i) => {
+  const [source, credit] = [use === 'music' ? 'Jamendo' : 'Freesound', i % 3 === 1];
+  const title = `${words.charAt(0).toUpperCase()}${words.slice(1)} ${(use === 'music' ? ['at dawn', 'on the ferry', 'for two hands and a very long evening by the sea', 'in the kitchen', 'without words', 'again'] : ['close', 'far away', 'twice', 'on wood', 'with some room', 'again'])[i]}`;
+  return { id: `${i}__${words}`, title, author: ['Nia Roelofs', 'Tomasz Wilk', 'The Low Tide'][i % 3]!, source, seconds: use === 'music' ? 48 + i * 31 : 1 + i, previewUrl: '/media/vo.wav', pageUrl: `https://example.com/${use}/${encodeURIComponent(words)}/${i}`, license: credit ? 'CC BY 4.0' : i % 3 ? 'Public domain' : 'CC0 1.0', credit, genres: [] };
+});
+
 const server = createServer((req, res) => {
   const url = new URL(req.url!, 'http://x');
   const json = (value: unknown, status = 200) => { res.writeHead(status, { 'content-type': 'application/json' }); res.end(JSON.stringify(value)); };
@@ -341,6 +348,7 @@ const server = createServer((req, res) => {
     if (route === 'ai/generate') { const r = JSON.parse(body) as core.GenerateRequest; return json(await generate(projects.get(r.projectId)!, r)); }
     if (route === 'ai/claude') return void claude(req, res, JSON.parse(body));
     if (route === 'ai/product-page') return json({ url: JSON.parse(body).url, title: 'Halden 26 cm carbon steel pan', description: 'A lighter pan that gets hotter than cast iron and turns naturally non-stick.', brand: 'Halden', price: '$79', images: ['/media/product.png'], rating: '4.8 (2,140 reviews)', reviews: ['My eggs slide right off after a week.', 'Half the weight of my cast iron.'], text: 'Halden carbon steel pan. 1.4 kg. Pre-seasoned. Oven safe to 260 °C. Free returns for 100 days.' });
+    if (route === 'sounds') { const q = url.searchParams.get('q') ?? ''; const free = url.searchParams.get('credit') === 'none'; return json({ items: q.includes('nothing') ? [] : freeSounds(q, url.searchParams.get('use')!).filter((x) => !free || !x.credit), page: 1, more: false }); }
     if (route === 'stock') return json({ items: STOCK.filter((x) => !url.searchParams.get('q')?.includes('nothing')), page: 1, more: false });
     if (parts[1] === 'jobs') {
       const holder = [...projects.values()].find((x) => x.jobs.some((j) => j.id === parts[2]));
@@ -409,6 +417,7 @@ const server = createServer((req, res) => {
       if (parts[4] === 'url') { const { url: from, name, role } = JSON.parse(body); const asset = core.makeAsset({ id: core.makeId('ast'), name: name ?? 'picture from the page.png', kind: 'image', ...stand('image'), ...(role ? { role } : {}) }); entry.assets.set(asset.id, asset); return json({ assets: [asset], bins: [], skipped: from.includes('bad') ? [{ name: from, reason: 'That address did not answer.' }] : [] }); }
       if (parts[4] === 'link') { const { path } = JSON.parse(body); const asset = core.makeAsset({ id: core.makeId('ast'), name: path.split('/').pop(), kind: 'video', ...stand('video'), linkedPath: path }); entry.assets.set(asset.id, asset); return json({ assets: [asset], bins: [], skipped: [] }); }
       if (parts[4] === 'stock') { const { item } = JSON.parse(body) as { item: core.StockItem }; const asset = core.makeAsset({ id: core.makeId('ast'), name: item.title, kind: 'video', ...stand('video'), role: 'broll', rights: { source: 'Pexels', author: item.author, url: item.pageUrl, license: 'Pexels License' } }); entry.assets.set(asset.id, asset); return json({ assets: [asset], bins: [], skipped: [] }); }
+      if (parts[4] === 'sound') { const { id, use } = JSON.parse(body) as { id: string; use: 'music' | 'sfx' }; const { title, author, source, license, pageUrl } = freeSounds(id.slice(3), use).find((x) => x.id === id)!; const asset = core.makeAsset({ id: core.makeId('ast'), name: title, kind: 'audio', ...stand('audio'), role: use, rights: { source, author, url: pageUrl, license } }); entry.assets.set(asset.id, asset); return json({ assets: [asset], bins: [], skipped: [] }); }
       if (parts[5] === 'faces') return json({ asset: change(entry, parts[4]!, { faces: JSON.parse(body) }) });
       if (parts[5] === 'retry') return json({ asset: change(entry, parts[4]!, { status: 'processing', error: undefined }) });
       if (parts[5] === 'layers') {

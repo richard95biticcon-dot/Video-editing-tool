@@ -1,5 +1,5 @@
 /** What a vendor module says about itself and its models, and what it is given to work with. */
-import type { Asset, MediaRights, ModelInfo, ModelParam, ProviderStatus, StockItem, TranscriptWord, Voice } from '@cutroom/core';
+import type { Asset, MediaRights, ModelInfo, ModelParam, ProviderId, ProviderStatus, StockItem, TranscriptWord, Voice } from '@cutroom/core';
 import type { PreparedFile } from '../contracts';
 import type { Ffmpeg } from '../ffmpeg';
 import type { HttpOptions, PaidCall, VendorHttp, VendorSite } from './http';
@@ -7,6 +7,7 @@ import type { Reply } from './wire';
 
 /** What the settings page shows about a service. */
 export interface Provider extends VendorSite, Pick<ProviderStatus, 'unlocks' | 'keyUrl' | 'keyHint'> {
+  id: ProviderId;
   /** Environment variables that may hold the key, first match wins. */
   env: string[];
 }

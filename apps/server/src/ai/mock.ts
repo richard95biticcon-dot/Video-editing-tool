@@ -1,5 +1,5 @@
 /**
- * A stand-in for every service Cutroom talks to: fal, ElevenLabs, OpenAI, Google, HeyGen, Hedra, Pexels, Pixabay and Claude.
+ * A stand-in for every service Cutroom talks to: fal, ElevenLabs, OpenAI, Google, HeyGen, Hedra, Pexels, Pixabay, Openverse and Claude.
  * For trying the whole app, and for tests, without keys, without cost and without the internet. It is strict about what it is
  * sent, takes its time, and hands out small real pictures, films, voices and music.
  *
@@ -47,6 +47,7 @@ import { heygen } from './mock/heygen';
 import { No, newId, readParts, type Answer, type Call, type Host, type StandIn, type Trouble } from './mock/kit';
 import { Studio } from './mock/media';
 import { openai } from './mock/openai';
+import { openverse } from './mock/openverse';
 import { productPage } from './mock/shop';
 import { pexels, pixabay } from './mock/stock';
 
@@ -129,7 +130,7 @@ export async function startMock({ port = 0, delayMs = 0, side = 180, replies = [
     },
   };
   const vendors: Record<string, StandIn> = {
-    fal: fal(host), elevenlabs: elevenlabs(host), openai: openai(host), google: google(host), heygen: heygen(host), hedra: hedra(host), pexels: pexels(host), pixabay: pixabay(host), anthropic: claude(host, replies),
+    fal: fal(host), elevenlabs: elevenlabs(host), openai: openai(host), google: google(host), heygen: heygen(host), hedra: hedra(host), pexels: pexels(host), pixabay: pixabay(host), openverse: openverse(host), anthropic: claude(host, replies),
   };
 
   async function file(token: string): Promise<Answer> {

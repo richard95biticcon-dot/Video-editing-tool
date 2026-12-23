@@ -595,6 +595,28 @@ export interface StockItem {
 
 /** GET /api/stock?q=&kind=&aspect=&page= -> { items, page, more }     POST /api/projects/:id/assets/stock { item } -> ImportResult */
 
+/** Music or a sound whose maker lets everybody use it, also in ads and cut to length. */
+export interface FreeSound {
+  id: string;
+  title: string;
+  /** Empty when nobody is named. */
+  author: string;
+  /** Where it was published: "Jamendo", "Freesound". */
+  source: string;
+  /** 0 when it is not known. */
+  seconds: number;
+  /** To hear it before it is taken. */
+  previewUrl: string;
+  pageUrl: string;
+  /** "CC BY 4.0", "CC0 1.0", "Public domain". */
+  license: string;
+  /** The licence asks for the name of its maker beside the video. */
+  credit: boolean;
+  genres: string[];
+}
+
+/** GET /api/sounds?q=&use=music|sfx&credit=any|none&page= -> { items, page, more }     POST /api/projects/:id/assets/sound { id, use } -> ImportResult */
+
 /**
  * POST /api/ai/product-page { url } -> ProductPage. Read from the page's own metadata, no AI involved.
  * Pictures are imported afterwards with POST /api/projects/:id/assets/url.

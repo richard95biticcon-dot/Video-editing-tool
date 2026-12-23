@@ -5,10 +5,11 @@ import { makeAndWait, useModels } from '../../../ai/generate';
 import { builtInSound, loudestIn } from '../../../ai/sound';
 import type { DragPayload } from '../../../lib/drag';
 import { plural } from '../../../lib/format';
+import { underneath } from '../../../sounds/place';
 import { showError, toast } from '../../../state/app';
+import { audition } from '../../../state/audition';
 import { getProject, getSequence, run, runTogether, select } from '../../../state/project';
 import { currentSeconds } from '../../../state/transport';
-import { audition } from './audition';
 import { cues } from './cues';
 
 type Place = Parameters<Extract<DragPayload, { type: 'build' }>['build']>[0];
@@ -87,8 +88,8 @@ export async function addMusic(model: ModelInfo, mood: string, label: string): P
   try {
     const asset = await makeAndWait({ capability: 'music', modelId: model.id, params: { mood, seconds: Math.min(300, Math.max(10, Math.round(length || 30))) }, name: `${label} music`, role: 'music' }, { approvedUsd: 0, quiet: true });
     if (!asset || getProject().id !== id) return;
-    const done = run('add_clip', { assetId: asset.id, role: 'music', at: 0 });
-    if (done) toast(`${label} music is under the video.`, { tone: 'ok', detail: 'It goes down by itself when somebody talks. Change that in the mixer.' });
+    const { output, notes } = run('add_clip', { assetId: asset.id, role: 'music', at: 0 }, { strict: true });
+    underneath(asset.name, output.clipId, notes[0]);
   } catch (error) {
     showError(error, 'The music could not be made.');
   }
