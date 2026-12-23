@@ -22,7 +22,7 @@ The person recommending your product is putting their own name on it. If it work
 
 ## The Baseline
 
-In *From Promotion to Emotion*, the CEB Marketing Leadership Council, working with Google, argued against the belief that business buying is purely rational. Their research separated two kinds of value. **Business value** is what the company gets: functional benefits and business outcomes. **Personal value** is what the individual gets: professional benefits such as being a better leader or advancing a career, social benefits such as respect from colleagues, and emotional ones such as confidence and pride in the decision.
+In *From Promotion to Emotion*, the CEB Marketing Leadership Council, working with Google, argued against the belief that business buying is purely rational. Their research separated two kinds of value. **Business value** is what the company gets: functional benefits and business outcomes. **Personal value** is what the individual gets: professional benefits such as being a better leader or advancing a career, social benefits such as respect from colleagues, and emotional and self-image benefits such as confidence and pride in the decision.
 
 Their finding was that personal value has a strong effect on whether a business buyer will purchase, pay a premium and advocate for a supplier. The explanation they gave is risk. A business purchase can cost someone time, credibility or their position if it goes wrong, so buyers need a personal reason strong enough to justify that exposure.
 

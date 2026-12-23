@@ -71,24 +71,24 @@ One honest limit: a narrower magnet brings fewer leads. That is a fair trade whe
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Kestrel Kitchens designs and fits kitchens, with typical projects around $28,000. Its next step after an opt-in is a paid design visit at $95, credited against the project.
+*Hypothetical business; numbers are illustrative.* Wayfinder Offsites plans company retreats for teams of 20 to 60 people, with typical events around $32,000. Its next step after an opt-in is a paid planning session at $95, credited against the event.
 
-The current magnet is "50 Kitchen Colour Palettes for This Year". It is popular, and the owner is proud of the lead cost.
+The current magnet is "50 Retreat Venues We Love". It is popular, and the owner is proud of the lead cost.
 
-First-belief sentence, drawn from customer conversations: "I now believe that my budget goes on a few choices I can control, so having a designer price my actual room is worth looking at."
+First-belief sentence, drawn from customer conversations: "I now believe that my budget goes on a few choices I can control, so having a planner price my actual event is worth looking at."
 
-Scoring the palette book: can a reader say the sentence? No. Would a person who is only daydreaming want it as much? Yes. Does it end at the design visit? No. It fails all three.
+Scoring the venue list: can a reader say the sentence? No. Would a person who is only daydreaming want it as much? Yes. Does it end at the planning session? No. It fails all three.
 
-The replacement is a "Kitchen Budget Planner": a one-page worksheet in which the homeowner enters the room size and picks from three levels for cabinets, worktops and appliances, and gets a realistic range with the three choices that move it most. Its final line: "Your range is an estimate from averages. A design visit measures your room and turns it into a fixed quote." Yes, no, yes.
+The replacement is a "Retreat Budget Planner": a one-page worksheet in which the organiser enters headcount and nights, picks from three levels for venue, catering and travel, and gets a realistic range with the three choices that move it most. Its final line: "Your range is an estimate from averages. A planning session takes your dates and headcount and turns it into a fixed quote." Yes, no, yes.
 
 Both magnets run for a month on $600 each.
 
-| Magnet | Leads | Cost per lead | Design visits booked | Next-step rate | Cost per next step |
+| Magnet | Leads | Cost per lead | Planning sessions booked | Next-step rate | Cost per next step |
 | --- | --- | --- | --- | --- | --- |
-| Colour palettes | 300 | $2.00 | 3 | 1% | $200 |
+| Venue list | 300 | $2.00 | 3 | 1% | $200 |
 | Budget planner | 80 | $7.50 | 12 | 15% | $50 |
 
-On cost per lead the palette book wins by a wide margin. On the number that pays for a designer's diary, the planner is four times cheaper. Kestrel keeps the palettes as open content on its site and moves the opt-in budget to the planner.
+On cost per lead the venue list wins by a wide margin. On the number that fills a planner's diary, the budget planner costs a quarter as much. Wayfinder keeps the venue list as open content on its site and moves the opt-in budget to the planner.
 
 ## Common Mistakes
 
@@ -105,7 +105,7 @@ Write your first-belief sentence. Then put your current lead magnet through the 
 ## Quiz
 
 ### Q1. Magnet A brings leads at $3 each and 2 percent of them book a call. Magnet B brings leads at $9 each and 12 percent book a call. Your sales team has spare hours. Which deserves more budget?
-- [ ] Magnet A, because the leads cost a third as much
+- [ ] Magnet A, because each lead costs a third as much and volume is higher
 - [x] Magnet B, because each booked call costs $75 instead of $150
 - [ ] Split evenly, because the two cannot be compared
 - [ ] Neither, until both have the same cost per lead
@@ -113,10 +113,10 @@ Write your first-belief sentence. Then put your current lead magnet through the 
 **Why:** Cost per next step is spend divided by leads who moved forward: $3 / 0.02 = $150 for A and $9 / 0.12 = $75 for B. The following step is what the funnel needs.
 
 ### Q2. A tax adviser for freelancers is considering a "Productivity Habits of Successful Freelancers" guide as a lead magnet. What does the next-step test predict?
-- [ ] It will work, because freelancers are the right audience
-- [ ] It will work, as long as the design is professional
+- [ ] It will work, because freelancers are exactly the people the adviser wants to reach
+- [ ] It will work, as long as it ends with a link to book a tax review
 - [ ] It will fail, because guides never convert
-- [x] It will attract freelancers with no interest in tax help, and readers will not finish it believing anything the tax offer depends on
+- [x] It will draw readers who do not want tax help and build no belief the offer needs
 
 **Why:** The right audience is not enough. The magnet fails question one (no first belief built) and question two (non-buyers want it just as much).
 

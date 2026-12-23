@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A signed payment plan is a promise, and your bank account only counts the part that is kept. Many missed instalments are not refusals to pay. They are expired cards, empty accounts on the wrong day of the month, and customers who forgot a charge was coming. Those are design problems, and they are far cheaper to fix before the sale closes than to chase afterward.
+Your bank account counts the instalments that arrive, not the ones that were signed for. Many missed instalments are not refusals to pay. They are expired cards, empty accounts on the wrong day of the month, and customers who forgot a charge was coming. Those are design problems, and they are far cheaper to fix before the sale closes than to chase afterward.
 
 ## The Baseline
 
@@ -84,20 +84,20 @@ A larger down payment works twice: it reduces what is left to collect, and it fi
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harbor Street Languages sells a nine-month evening Spanish program to adults for $2,700: $300 at enrolment and eight monthly payments of $300. Its budget assumes it collects 93 percent of contracted value.
+*Hypothetical business; numbers are illustrative.* Slipway Boat Club gives members shared use of a small fleet of day boats and opens to new members twice a year. A nine-month membership costs $2,700: $300 at sign-up and eight monthly payments of $300. Its budget assumes it collects 93 percent of contracted value.
 
-The owner groups plans by start month. The autumn intake had 40 students, contracted for $108,000. Collected: $91,800, a rate of 85 percent. The winter intake is five months in and has collected 84 percent of what was due so far. Two cohorts below the floor.
+The manager groups plans by start month. Last spring's group, 40 members, was contracted for $108,000. Collected: $91,800, a rate of 85 percent. The autumn group is five months in and has paid 84 percent of what was due so far. Two cohorts in a row below the floor.
 
-The audit of ten plans explains it. All ten had a card on file. None had a backup method. Every charge ran on the 1st regardless of when the student was paid. No reminders went out. The missed-payment policy was "we'll email them."
+The audit of ten plans explains it. All ten had a card on file. None had a backup method. Every charge ran on the 1st regardless of when the member was paid. No reminders went out. The missed-payment policy was "we'll email them."
 
-Changes for the spring intake:
+Changes for this spring's group:
 
-- The enrolment form now requires a second payment method and asks, "Which date suits you: the 1st, 8th, 15th or 22nd?"
+- The membership form now requires a second payment method and asks, "Which date suits you: the 1st, 8th, 15th or 22nd?"
 - A message goes out three days before each charge with the amount and a link to update the card.
-- The plain-words rules above are printed on the enrolment form beside the signature, with class access pausing after seven days.
+- The plain-words rules above are printed on the membership form beside the signature, with boat booking pausing after seven days.
 - Under the tightening rule, the down payment rises from $300 to $600, with seven payments of $300 after it. The total stays $2,700.
 
-Three months into the spring cohort, the owner compares cash collected with cash due. If two cohorts clear 93 percent, the down payment can return to $300. If not, the next place to look is who is being enrolled.
+Three months in, the manager compares the new group's cash collected with cash due. If two cohorts clear 93 percent, the down payment can return to $300. If not, the next place to look is who is being signed up.
 
 ## Common Mistakes
 
@@ -112,10 +112,10 @@ Open your three most recent payment-plan customers. For each, tick which of the 
 
 ## Quiz
 
-### Q1. Your blended collection rate across all plans is 94 percent, but the two most recent sign-up months are at 82 and 80 percent of what was due. What should you do?
+### Q1. Your floor is 90 percent. Your blended collection rate across all plans is 94 percent, but the two most recent sign-up months are at 82 and 80 percent of what was due. What should you do?
 - [ ] Nothing, because the overall rate is above the floor
-- [ ] Wait until those cohorts finish before judging them
-- [x] Treat it as two cohorts below the floor, audit the checklist and raise the down payment on new plans
+- [ ] Wait until both cohorts have finished paying before you judge them
+- [x] Audit the checklist and raise the down payment on new plans
 - [ ] Add an undisclosed late fee to recover the shortfall
 
 **Why:** The blended figure is propped up by older plans. Cohort tracking exists to catch a recent decline early, and two cohorts below the floor triggers the tightening rule.
@@ -123,15 +123,15 @@ Open your three most recent payment-plan customers. For each, tick which of the 
 ### Q2. A customer misses a payment and says they had no idea access would be paused. Which checklist item most likely failed?
 - [ ] Backup payment method on file
 - [ ] Payment date chosen by the customer
-- [ ] Autopay authorization
-- [x] Missed-payment rules agreed in plain words at sign-up
+- [ ] Autopay authorized with every charge listed
+- [x] Missed-payment rules agreed at sign-up
 
 **Why:** The consequence surprised them, which means it was not stated clearly where they agreed to the plan. The other items reduce failed charges but do not explain what happens after one.
 
 ### Q3. Why does raising the down payment improve collection even though the plan total is unchanged?
-- [x] Less money remains at risk after day one, and buyers who cannot afford the plan are filtered out before they commit
+- [x] Less is left to collect, and buyers who cannot afford the plan are screened out
 - [ ] Customers pay more overall, which covers the losses
-- [ ] It makes the remaining instalments feel smaller, so customers forget about them
+- [ ] It makes the remaining instalments feel smaller, so customers stop noticing them
 - [ ] It removes the need for reminders
 
 **Why:** A bigger first payment shrinks the unpaid balance and screens for ability to pay. It does not change the total, and reminders are still needed.

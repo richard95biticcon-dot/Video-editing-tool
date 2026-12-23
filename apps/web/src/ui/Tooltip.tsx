@@ -23,6 +23,15 @@ export interface TooltipProps {
   children: ReactElement<TooltipChildProps>;
 }
 
+/** Keyboard focus only: a tooltip should not pop up because the pointer clicked its anchor. */
+function isFocusVisible(element: Element): boolean {
+  try {
+    return element.matches(':focus-visible');
+  } catch {
+    return true; // engines without :focus-visible support
+  }
+}
+
 /** A hint on hover and keyboard focus, linked with aria-describedby. Escape hides it. Touch devices do not show it. */
 export function Tooltip({ content, side = 'top', align = 'center', delay = 350, children }: TooltipProps) {
   const [open, setOpen] = useState(false);
@@ -61,7 +70,7 @@ export function Tooltip({ content, side = 'top', align = 'center', delay = 350, 
     },
     onFocus: (event: FocusEvent<HTMLElement>) => {
       props.onFocus?.(event);
-      if (event.target.matches(':focus-visible')) show(0);
+      if (isFocusVisible(event.target)) show(0);
     },
     onBlur: (event: FocusEvent<HTMLElement>) => {
       props.onBlur?.(event);

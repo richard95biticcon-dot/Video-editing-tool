@@ -22,7 +22,7 @@ A business with four funnels usually has four separate machines, each ending in 
 
 ## The Baseline
 
-In *DotCom Secrets*, Russell Brunson describes the **value ladder**: a sequence of offers that rise in value and price, from a free or low-priced entry offer up to the most complete thing you sell. A customer who gets a result on one rung is the best prospect for the next one.
+The **value ladder**, which Russell Brunson sets out in *DotCom Secrets*, is a sequence of offers that rise in value and price, from a free or low-priced entry offer up to the most complete thing you sell. A customer who gets a result on one rung is the best prospect for the next one.
 
 He pairs each rung with its own funnel, because the selling job changes as you climb. A free guide needs a short opt-in funnel. A mid-priced product may need a longer presentation. The top rung often needs an application and a conversation. The ladder gives you a picture of what to sell and in what order, and a reason to build more than one funnel.
 

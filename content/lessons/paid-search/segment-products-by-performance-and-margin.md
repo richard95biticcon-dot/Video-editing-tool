@@ -96,7 +96,7 @@ The new structure: Proven high-margin at a 2.5 target with an uncapped budget; P
 - **Judging products before the threshold.** Cutting a product after 20 clicks removes products at random. Wait for the data.
 - **Using revenue return as the finish line.** A high ROAS on a thin-margin product can lose money. Set targets from each band's break-even.
 - **Building a campaign per product.** Too many campaigns starves each one of conversions. Four tiers and two or three margin bands is usually the limit.
-- **Recalculating weekly.** Constant relabelling resets learning and chases noise. Keep the schedule and the two-cycle rule.
+- **Recalculating weekly.** Constant relabelling disturbs bidding and chases noise. Keep the schedule and the two-cycle rule.
 - **Deleting the Invisible tier.** Zero impressions is usually a feed problem, not a verdict from buyers. Fix the data before deciding.
 
 ## Action Step
@@ -127,4 +127,4 @@ Export the last 60 days of product-level results. Calculate your data threshold,
 - [ ] Double its budget to recover the lost sales
 - [x] Leave it in Proven, check stock, price and page, and move it only if it qualifies as a Spender again next cycle
 
-**Why:** The two-cycle rule prevents one unusual month from reshuffling the structure and resetting what automated bidding has learned.
+**Why:** The two-cycle rule prevents one unusual month from reshuffling the structure and disrupting automated bidding.

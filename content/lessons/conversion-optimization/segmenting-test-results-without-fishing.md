@@ -32,13 +32,13 @@ In *Trustworthy Online Controlled Experiments*, Ron Kohavi, Diane Tang and Ya Xu
 
 ## The Upgrade
 
-The book explains the dangers. A small team needs rules it can follow with a results screen open. Here are four, plus a table.
+Being warned about these dangers does little once a results screen is open and one segment looks exciting. Four rules and a table settle in advance what you are allowed to conclude.
 
 **Rule 1: Three named segments, written before launch.** Add a line to the test plan listing at most three segments, each with a reason the effect might differ there. "Device, because the variation moves the gallery above the price and the phone layout changes most" is a reason. Only these three count as analysis.
 
 **Rule 2: A stricter bar for the three.** You are now making three extra comparisons. The simplest correction is to divide your significance threshold by the number of segments: with the usual 0.05 and three segments, a segment difference needs to clear about 0.017.
 
-**Rule 3: Check the split before the rate.** For each segment, compare the visitors in control and variation against the planned ratio, exactly as you would for the whole test (see the lesson *Trust the Test Before You Trust the Result*). If a segment's split is off, its rates are unreadable, and a mismatch that differs between segments means the combined result is unreadable too. That is the Simpson's paradox condition.
+**Rule 3: Check the split before the rate.** For each segment, compare the visitors in control and variation against the planned ratio, exactly as you would for the whole test (see "Trust the Test Before You Trust the Result: A/A Checks, Sample Ratio Mismatch and Twyman's Law"). If a segment's split is off, its rates are unreadable, and a mismatch that differs between segments means the combined result is unreadable too. That is the Simpson's paradox condition.
 
 **Rule 4: Everything else is a lead.** Any pattern you notice in a segment you did not name is logged as a hypothesis for a new test. It is never reported as a result, never used to rescue a losing test, and never shipped to that segment alone on this evidence.
 
@@ -62,14 +62,14 @@ Mark a row **thin** when either arm falls below a minimum number of conversions 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhill Outdoor sells camping gear online. It tests a product page that moves the photo gallery above the price, planned as a 50/50 split. The pre-named segments are device, new versus returning, and paid versus unpaid traffic.
+*Hypothetical business; numbers are illustrative.* Pinecrest Outdoor sells camping gear online. It tests a product page that moves the photo gallery above the price, planned as a 50/50 split. The pre-named segments are device, new versus returning, and paid versus unpaid traffic.
 
 The combined result looks like a clear loss: control converts at 4.0 percent (400 orders from 10,000 visitors), the variation at 3.02 percent (302 from 10,000). The whole-test split is a perfect 50/50. Then the device table is filled in.
 
-| Segment | Control visitors | Control orders | Rate | Variation visitors | Variation orders | Rate | Split OK? |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Phone | 5,000 | 100 | 2.0% | 8,000 | 176 | 2.2% | No |
-| Desktop | 5,000 | 300 | 6.0% | 2,000 | 126 | 6.3% | No |
+| Segment | Control visitors | Control orders | Rate | Variation visitors | Variation orders | Rate | Split OK? | Thin? |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Phone | 5,000 | 100 | 2.0% | 8,000 | 176 | 2.2% | No | No |
+| Desktop | 5,000 | 300 | 6.0% | 2,000 | 126 | 6.3% | No | No |
 
 The variation is ahead on phone and ahead on desktop, yet behind overall. Nothing mysterious happened. The variation received far more phone visitors, who convert at a third of the desktop rate, so its blended figure was dragged down. The cause turns up in the change log: a desktop layout bug led a developer to pause the variation on desktop for several days, and the phone share was raised to keep the test on schedule.
 
@@ -93,13 +93,13 @@ Open the plan for your next test, or your most recent one if nothing is queued. 
 ### Q1. A test lost overall. Afterwards you notice the variation won clearly among visitors from one referral partner, a group you had not named beforehand. What do you do?
 - [ ] Report the test as a win for referral traffic
 - [ ] Ship the variation to referral visitors only
-- [x] Log it as a hypothesis and run a new test on that traffic
+- [x] Log it as a lead and test that traffic
 - [ ] Discard the observation because the test lost
 
 **Why:** A pattern found after the fact in an unnamed segment is likely to be noise, but it is still a useful lead. Only a new test aimed at that segment can turn it into a result.
 
 ### Q2. Your variation has a higher rate than control on both phone and desktop, but a lower rate when the two are combined. What should you check first?
-- [x] Whether the visitor split between control and variation differs by device
+- [x] Whether the visitor split differs by device
 - [ ] Whether the significance threshold was set too strictly
 - [ ] Whether tablet visitors were left out of the table
 - [ ] Whether the test ran for a whole number of weeks
@@ -110,6 +110,6 @@ Open the plan for your next test, or your most recent one if nothing is queued. 
 - [ ] As a confirmed segment finding, since it is below 0.05
 - [ ] As invalid, because segment results can never be trusted
 - [ ] As a thin row that should be hidden from the report
-- [x] As suggestive but short of the stricter bar that three comparisons require
+- [x] As a lead; it misses the stricter three-segment bar
 
 **Why:** Three extra comparisons raise the chance of a false positive, so the threshold is divided by three to about 0.017. A result at 0.04 does not clear it and is best treated as a lead.

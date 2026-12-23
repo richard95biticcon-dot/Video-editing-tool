@@ -50,10 +50,10 @@ Set your own limits. The two-quarter condition filters out seasonal dips.
 
 ### 2. A current watch list
 
-Three shifts are breaking product-channel and channel-model fits right now:
+Three shifts were straining product-channel and channel-model fits when this lesson was last updated. Platforms change, so refresh the list at every review:
 
 - **AI-generated answers in search.** When an answer appears on the results page, informational content can keep its rankings and lose its visits. *Signal:* impressions steady, clicks falling.
-- **Privacy limits on tracking.** Ad platforms see less, so targeting is blunter and reported results drift from reality. *Signal:* platform-reported conversions and your own order count moving apart. Watch blended acquisition cost, total spend over total new customers.
+- **Privacy limits on tracking.** Where ad platforms can see less of what people do, targeting gets blunter and reported results can drift from your own records. *Signal:* platform-reported conversions and your own order count moving apart. Watch blended acquisition cost, total spend over total new customers.
 - **Platform rule changes.** A feed, marketplace or inbox provider changes what it rewards. *Signal:* a sudden step change in reach rather than a gradual slide.
 
 ### 3. The decision tree

@@ -42,7 +42,7 @@ Noise check (two equal cells, A and B responses):
   The gap is probably real only if   A - B   is larger than   2 x square root of (A + B)
 ```
 
-A common working target is about 100 responses per cell. Even then the check shows what you can see: 100 against 130 only just clears it. So a test of that size detects lifts of roughly 30 percent or more and is blind to small ones. If the cells you can afford will bring back 30 responses each, you can only detect a version that nearly doubles response. That decides what is worth testing.
+A common working target is about 100 responses per cell. Even then the check shows what you can see: 100 against 131 only just clears it. So a test of that size detects lifts of roughly 30 percent or more and is blind to small ones. If the cells you can afford will bring back 30 responses each, you can only detect a version that lifts response by about 60 percent or more. That decides what is worth testing.
 
 ### 2. Test in order of leverage
 

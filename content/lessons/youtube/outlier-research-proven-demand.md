@@ -22,7 +22,7 @@ When a video does several times better than its channel normally does, the audie
 
 ## The Baseline
 
-Paddy Galloway's strategy work puts outliers at the centre of idea research. An outlier is a video that performed several times better than the same channel's usual upload. Raw view counts mislead: 200,000 views is an ordinary week for a large channel and a breakout for a small one. Comparing each video with its own channel's norm removes the effect of channel size and isolates the pull of the idea and its packaging.
+Paddy Galloway's strategy work makes heavy use of outliers in idea research. An outlier is a video that performed several times better than the same channel's usual upload. Raw view counts mislead: 200,000 views is an ordinary week for a large channel and a breakout for a small one. Comparing each video with its own channel's norm removes the effect of channel size and isolates the pull of the idea and its packaging.
 
 The practice that follows is to collect outliers regularly, ask what made each one work, and let those answers shape what you make.
 

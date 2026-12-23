@@ -68,7 +68,7 @@ Track two numbers, split by billing interval:
 ## How to Apply It
 
 1. **Split your customer list by billing interval** and calculate renewal rate and late-term usage for each.
-2. **Calculate cash per joiner by interval** over 24 months, so the renewal difference is priced in.
+2. **Calculate cash per joiner by interval** over 24 months, so the renewal difference is priced in: for annual, the first payment plus renewal rate times the second; for monthly, the payments actually made.
 3. **Build the monthly value summary first.** It needs three fields: usage, result, next step.
 4. **Set the inactivity trigger** at a gap that is unusual for an active customer in your product.
 5. **Schedule the pre-renewal check-in** with the renewal amount and date in the first lines.
@@ -77,7 +77,7 @@ Track two numbers, split by billing interval:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fretwise is an online guitar lesson membership: $24 a month, or $192 a year paid up front. Annual plans are pushed hard at checkout because the cash funds advertising.
+*Hypothetical business; numbers are illustrative.* Endgame Club is an online chess training membership: $24 a month, or $192 a year paid up front. Annual plans are pushed hard at checkout because the cash funds advertising.
 
 **The diagnosis.** Splitting last year's joiners by interval shows:
 
@@ -86,14 +86,14 @@ Track two numbers, split by billing interval:
 | Paying at month 13 / renewed | 34% | 38% |
 | Used in final 60 days of the year | 81% of those still paying | 29% |
 
-Annual members renew slightly more often than monthly members survive, but seven in ten had stopped playing along by the end, and most of those did not renew.
+Annual members renew slightly more often than monthly members survive, but seven in ten had stopped training by the end, and most of those did not renew.
 
 **The rhythm plan.**
 
-- On each member's monthly anniversary: a practice summary listing lessons finished and minutes played, with one recommended lesson. The footer reads "Your plan works out to $16 a month."
-- After 14 days without a session: a prompt linking to a five-minute riff matched to the member's level.
-- At day 320: a check-in email with the year's progress, a question about what the member wants to play next, and a clear line stating that $192 will be charged on the renewal date, with a link to change or cancel.
-- The annual offer moves to the screen shown after a member completes a first full song.
+- On each member's monthly anniversary: a training summary listing puzzles solved and games reviewed, with one recommended lesson. The footer reads "Your plan works out to $16 a month."
+- After 14 days without a session: a prompt linking to a five-minute puzzle set matched to the member's rating.
+- At day 320: a check-in email with the year's progress, a question about which part of their game the member wants to work on next, and a clear line stating that $192 will be charged on the renewal date, with a link to change or cancel.
+- The annual offer moves to the screen shown after a member finishes a first training plan.
 
 **The next cohort.** Late-term usage among annual members rises to 52% and renewal to 49%. Some members cancel at the check-in, which the founder counts as a cost worth paying: they would otherwise have asked for refunds.
 
@@ -112,22 +112,22 @@ Export the customers whose annual or prepaid term ended in the last six months. 
 
 ### Q1. A meditation app finds that annual subscribers renew at a lower rate than monthly subscribers survive to month 13, and that most annual subscribers were inactive in the last two months. What should it do first?
 - [ ] Stop selling annual plans altogether
-- [x] Keep the annual plan and add a monthly value summary, inactivity prompts and a pre-renewal check-in
-- [ ] Deepen the annual discount to win more prepayments
+- [x] Keep the annual plan and rebuild a monthly usage rhythm
+- [ ] Deepen the annual discount to win more prepayments up front
 - [ ] Remove the renewal reminder so fewer people cancel
 
-**Why:** The data shows usage decay after prepayment, the exact effect the baseline describes. The rule is to keep the cash and rebuild the monthly rhythm, then re-measure.
+**Why:** The data shows usage decay after prepayment, the exact effect the baseline describes. The rule is to keep the cash and rebuild the monthly rhythm with a value summary, inactivity prompts and a pre-renewal check-in, then re-measure.
 
 ### Q2. Why move the annual offer to the moment after a customer's first result?
 - [ ] Because checkout pages should never show more than one price
 - [ ] Because annual plans are illegal to offer at sign-up in most places
 - [ ] Because customers forget they were offered it earlier
-- [x] Because a customer choosing with evidence that the product works is more likely to keep using it through the term
+- [x] Because someone who has seen it work is likelier to keep using it
 
 **Why:** Prepayment sold before any result attracts bargain-driven commitments that decay. After a first result, the customer commits to a habit already started.
 
 ### Q3. A bookkeeping-software company wants annual cash but fears usage decay. Which metric pair tells it whether prepayment is hurting?
-- [x] Renewal rate and usage in the final 60 days of the term, both split by billing interval
+- [x] Renewal rate and late-term usage, both split by billing interval
 - [ ] Total annual plans sold and average discount given
 - [ ] Website traffic and trial starts
 - [ ] Cash collected in the first 30 days and cost per lead

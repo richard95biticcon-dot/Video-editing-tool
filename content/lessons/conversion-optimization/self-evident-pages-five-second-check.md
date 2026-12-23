@@ -39,7 +39,7 @@ The principle is easy to agree with and hard to apply, because "self-evident" is
 
 **Who:** five people who have never seen the page and roughly resemble your audience. Not colleagues, not existing customers.
 
-**What they see:** the first screen only, for five seconds, then it is hidden.
+**What they see:** the first screen only (what is visible before any scrolling), for five seconds, then it is hidden.
 
 **What you ask, in this order, without prompting:**
 
@@ -59,7 +59,7 @@ The principle is easy to agree with and hard to apply, because "self-evident" is
 
 ### The phone correction
 
-Most of Krug's examples are desktop pages, where headline, supporting line and button usually share one view; the book's later edition adds a chapter on mobile. On a phone they often do not. A tall image, a sticky header, a cookie notice and the browser's own bars can leave room for a headline and nothing else. So run the check with a **screenshot taken on a real phone**, with the notices and bars included, exactly as a first-time visitor sees it. If the action is not in that screenshot, question three will fail no matter how good the button is.
+Most of Krug's examples are desktop pages, where headline, supporting line and button usually share one view; the book's later edition adds a chapter on mobile. On a phone they often do not. A tall image, a sticky header (a menu bar that stays fixed while you scroll), a cookie notice and the browser's own bars can leave room for a headline and nothing else. So run the check with a **screenshot taken on a real phone**, with the notices and bars included, exactly as a first-time visitor sees it. If the action is not in that screenshot, question three will fail no matter how good the button is.
 
 ### What the check cannot tell you
 
@@ -80,7 +80,7 @@ It measures comprehension, not persuasion. A page can pass all three questions a
 
 The founder writes her answer key: a coached training plan for a first marathon; for new runners who have entered a race; tap "See the plans." She takes a phone screenshot. It shows a sticky menu bar, the photo, the headline and a cookie notice. The button sits just below the bottom edge.
 
-Five people from a local parents' group take the check. Answers to question one include "running shoes," "a gym," "some kind of fitness app" and one "a running coach." One pass. Question two: three say "runners," which she marks as fail against "first-time marathon runners." Question three: four say "scroll down" or "not sure." All three questions fail.
+Five people from a local parents' group take the check. Answers to question one: "running shoes," "a gym," "some kind of fitness app" twice, and "a running coach." The last is closest, but it names neither a plan nor a marathon, so against the key it fails too. No passes. Question two: three say "runners," which she marks as fail against "first-time marathon runners." Question three: four say "scroll down" or "not sure." All three questions fail.
 
 She changes three things. The headline becomes "A 12-week coached plan for your first marathon." The photo is cropped to half height. The button, relabelled "See the 12-week plans," now sits on the first screen above the cookie notice.
 
@@ -110,8 +110,8 @@ Take a phone screenshot of the first screen of your main landing page, notices i
 
 ### Q2. Your page passes all three questions with a fresh group of five. What can you conclude?
 - [ ] The page will convert well
-- [x] First-time visitors can understand the page quickly; whether it persuades them is still unknown
-- [ ] Eighty percent or more of all visitors understand the page
+- [x] Newcomers can grasp the page quickly; whether it persuades is untested
+- [ ] Eighty percent or more of all your visitors will understand the page as these five did
 - [ ] No further research is needed on this page
 
 **Why:** The check measures comprehension with a tiny sample. It finds clarity problems but says nothing reliable about persuasion or about percentages of your audience.

@@ -24,7 +24,7 @@ The picture reaches the viewer before your first word does. If the opening image
 
 David Ogilvy held that the photographs which pull readers into an advertisement are the ones with **story appeal**: something in the image makes the reader ask what is going on here, and they read the copy to find out. He credited the term to the researcher Harold Rudolph.
 
-His best-known use of the idea was a campaign for Hathaway shirts, in which the model wore an eye patch. The shirt was ordinary. The patch made people curious about the man wearing it, and that curiosity carried them into the advertisement.
+His best-known use of the idea was a campaign for Hathaway shirts, in which the model wore an eye patch. The patch said nothing about the shirt. It made people curious about the man wearing it, and that curiosity carried them into the advertisement.
 
 The lesson Ogilvy drew: an image should do more than show the product. It should pose a question that the rest of the advertisement answers.
 

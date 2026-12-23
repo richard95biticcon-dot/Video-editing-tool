@@ -22,7 +22,7 @@ Mail to existing customers works best when it arrives because something happened
 
 ## The Baseline
 
-Joe Girard sold cars at a Chevrolet dealership in Detroit and described his method in *How to Sell Anything to Anybody*. One habit became famous: every customer received a card from him every month. The cards were friendly greetings, not sales pitches, and he varied the envelopes so they would not look like routine advertising.
+Joe Girard sold cars at a Chevrolet dealership in the Detroit area and described his method in *How to Sell Anything to Anybody*. One habit became famous: every customer received a card from him every month. The cards were friendly greetings, not sales pitches, and he varied the envelopes so they would not look like routine advertising.
 
 His reasoning was about memory and timing. People buy a car every few years, and he could not know when any one customer would be ready. By turning up in the mailbox twelve times a year, he made sure that whenever the moment came, his was the name they thought of. He also understood that each customer knows many other people, so being remembered fondly brought referrals as well as repeat sales.
 

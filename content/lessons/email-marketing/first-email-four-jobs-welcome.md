@@ -37,7 +37,7 @@ Replace "deliver and introduce" with four jobs, in this order, and attach a numb
 | 3. Give one result in five minutes | A single instruction they can finish now, using what you just sent | about 70 |
 | 4. Name what arrives next | The topic of the next email and the day it lands | about 35 |
 
-The 200-word limit is not about taste. Each job needs one or two sentences, and every sentence beyond them pushes the delivery link and the quick win further from the reader's thumb. Your story can wait for a later email in the sequence.
+The 200-word limit is not about taste. Each job needs one or two sentences, and every sentence beyond them pushes the delivery link and the quick win further from the reader's thumb. Your story can wait for a later email in the welcome sequence, the series of automatic emails that follows this one.
 
 ### The template
 
@@ -60,13 +60,13 @@ On [day] I will send you [specific next topic], which [why it matters to them].
 ### The two numbers
 
 - **Delivery-link click rate:** clicks on the delivery link divided by welcome emails delivered. This tells you whether job 1 worked.
-- **Two-week click share:** the share of each week's new subscribers who click any link in any email during their first 14 days. This tells you whether the welcome started a habit or ended the relationship.
+- **Two-week click share:** the share of each week's new subscribers who click any link in any email during their first 14 days. To find it, filter subscribers by signup week and count those with at least one click by day 14. This tells you whether the welcome started a habit or ended the relationship.
 
 There is no universal good figure for either, so record your own for a month and treat that as the baseline to beat.
 
 | What you see | Likely cause | Fix |
 | --- | --- | --- |
-| Delivery clicks low | Link buried, email arriving late, or landing in spam or promotions | Move the link to line one, send within a minute of signup, name the item in the subject line |
+| Delivery clicks low | Link buried, email arriving late, or landing in the spam folder or a promotions tab | Move the link to line one, send within a minute of signup, name the item in the subject line |
 | Delivery clicks fine, two-week share barely higher | People who missed the first email never engage, and later emails give no reason to click | Repeat the delivery link at the top of email two and sharpen job 4 |
 | Both low | The signup promise and the email do not match, or the item was not wanted much | Reread your signup page and make the welcome echo its exact words |
 
@@ -90,7 +90,7 @@ The rewrite, at 148 words:
 - **Deliver:** the calculator link directly under the greeting.
 - **Expectations:** one email every Tuesday about getting paid, pricing and tax as a freelancer.
 - **Five-minute result:** type last month's income into cell B2 and read the amount to move into savings today.
-- **Next:** on Thursday, the three expenses freelancers most often forget to claim.
+- **Next:** next Tuesday, the three expenses freelancers most often forget to claim.
 
 The following month, 212 of 410 new subscribers clicked the calculator (52 percent), and the two-week share reached 59 percent. The discount moved to the fifth email, where it now reaches people who have already used something.
 
@@ -109,23 +109,23 @@ Open your current welcome email and label each sentence 1, 2, 3, 4 or X for "non
 ## Quiz
 
 ### Q1. Your welcome email has a strong delivery-link click rate, but the two-week click share is only slightly higher. What should you change first?
-- [ ] Shorten the subject line of the welcome email
-- [ ] Add a discount code to the welcome email
-- [x] Repeat the delivery link in the second email and make the promise of what comes next more specific
-- [ ] Send the welcome email a day later so it stands out
+- [ ] Shorten the welcome email's subject line so more people notice it
+- [ ] Add a discount code to the welcome email to reward the first click
+- [x] Repeat the delivery link in email two and sharpen what comes next
+- [ ] Send the welcome email a day later so that it stands out in the inbox
 
 **Why:** A small gap means almost nobody who skipped the first email engages afterwards, so the later emails and the hand-off into them are the weak point.
 
 ### Q2. A founder wants to add her origin story, three product links and a social follow request to the welcome. What is the best advice?
-- [x] Keep the welcome to the four jobs and move the story and products to later emails in the sequence
-- [ ] Add them all, since attention is highest in the first email
-- [ ] Add them below a long divider so they do not get in the way
-- [ ] Replace the quick win with the story, because stories build trust
+- [x] Keep the welcome to the four jobs and move the rest to later emails
+- [ ] Add them all, since attention is at its highest in the very first email
+- [ ] Add them below a long divider so they do not get in the way of the link
+- [ ] Replace the quick win with the story, because stories build trust faster
 
 **Why:** Each extra element pushes the delivery link and the quick win further down and splits attention; the material is not lost, only moved to an email with room for it.
 
 ### Q3. Which quick win fits job 3 best for a subscriber who downloaded a meal-planning template?
-- [ ] Plan every meal for the next month using the template
+- [ ] Plan every meal for the coming month using the template's weekly pages
 - [ ] Read the full guide to nutrition linked at the bottom
 - [ ] Follow the brand on social media for daily recipes
 - [x] Fill in tonight's dinner and tomorrow's lunch in the first two boxes

@@ -151,8 +151,11 @@ export interface Auth {
   createUser(input: NewUserInput): Promise<User>;
   /** Opens a session and returns the token to hand to the client (it is stored only as a hash). */
   createSession(userId: string, meta?: SessionMeta): { token: string; session: RequestSession };
-  /** The member and session behind a token, or null when it is unknown, expired or the member is suspended. */
-  resolveToken(token: string, via: RequestSession['via']): { user: User; session: RequestSession } | null;
+  /**
+   * The member and session behind a token, or null when it is unknown, expired or the member is suspended.
+   * `refreshed` is true when this call pushed the session's expiry out again (rolling expiry).
+   */
+  resolveToken(token: string, via: RequestSession['via']): { user: User; session: RequestSession; refreshed: boolean } | null;
   revokeSession(sessionId: string): void;
   /** Signs a member out everywhere (optionally keeping one session). Returns how many sessions ended. */
   revokeSessions(userId: string, exceptSessionId?: string): number;
@@ -261,11 +264,12 @@ export function createAuth(deps: AuthDeps): AuthHandle {
       const user = users.getById(row.user_id);
       if (!user || user.status !== 'active') return null;
       let expiresAt = row.expires_at;
-      if (now - Date.parse(row.refreshed_at) > SESSION_REFRESH_AFTER_MS) {
+      const refreshed = now - Date.parse(row.refreshed_at) > SESSION_REFRESH_AFTER_MS;
+      if (refreshed) {
         expiresAt = isoFromNow(SESSION_TTL_MS);
         db.run('UPDATE sessions SET expires_at = ?, refreshed_at = ? WHERE id = ?', expiresAt, nowIso(), row.id);
       }
-      return { user, session: { id: row.id, userId: user.id, via, expiresAt } };
+      return { user, session: { id: row.id, userId: user.id, via, expiresAt }, refreshed };
     },
     revokeSession(sessionId) {
       db.run('DELETE FROM sessions WHERE id = ?', sessionId);
@@ -354,11 +358,9 @@ export function createAuth(deps: AuthDeps): AuthHandle {
 
     await next();
 
-    // Keep the browser's cookie alive for as long as the session is (rolling expiry).
-    if (cookie && resolved && Date.parse(resolved.session.expiresAt) - Date.now() > SESSION_TTL_MS - 60_000) {
-      // ...unless this very request signed out or started a different session.
-      if (c.get('session')?.id === resolved.session.id) setSessionCookie(c, cookie);
-    }
+    // Rolling expiry: when the session was extended, renew the browser's cookie with it —
+    // unless this very request signed out or started a different session.
+    if (cookie && resolved?.refreshed && c.get('session')?.id === resolved.session.id) setSessionCookie(c, cookie);
   };
 
   const registerByIp = rateLimits.limiter({ name: 'auth.register', limit: 10, windowMs: 60 * 60_000 });

@@ -22,7 +22,7 @@ Product-market fit is not something customers tell you; it is something they do.
 
 ## The Baseline
 
-In his essay *The Only Thing That Matters*, Marc Andreessen defines product-market fit as being in a good market with a product that can satisfy that market. He argues that the market matters more than the team or the product, because a strong market pulls a product out of a company, while a weak market defeats even a good product.
+In his essay *The Only Thing That Matters*, Marc Andreessen defines product-market fit as being in a good market with a product that can satisfy that market. He argues that the market matters more than the team or the product, a view he credits the investor Andy Rachleff with crystallizing for him: a strong market pulls a product out of a company, while a weak market defeats even a good product.
 
 He also describes how each state feels. Without fit, customers are not getting much value, word is not spreading, usage grows slowly and deals drag on. With fit, customers buy as fast as you can supply, and the company strains to keep up. His point is that you can tell the difference when you are living in it.
 

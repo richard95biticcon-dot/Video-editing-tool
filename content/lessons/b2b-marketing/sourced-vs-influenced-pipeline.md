@@ -22,7 +22,7 @@ Sourced and influenced pipeline are descriptions of who touched an opportunity. 
 
 ## The Baseline
 
-Most B2B marketing teams report two figures.
+Many B2B marketing teams report two figures.
 
 **Marketing-sourced pipeline** is the value of opportunities whose first recorded interaction was a marketing one, such as a demo request or an event conversation. **Marketing-influenced pipeline** is the value of opportunities where anyone connected to the deal had a marketing interaction at any point before or during it.
 

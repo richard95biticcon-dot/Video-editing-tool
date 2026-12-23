@@ -23,7 +23,7 @@ A title and thumbnail written after the edit describe the video you happened to 
 
 ## The Baseline
 
-MrBeast has said in many public interviews that his team settles the title and thumbnail before a video is produced, and that an idea without a strong one does not get made. The reasoning is simple: most people who are shown a video see only its package. If the package cannot earn the click, the quality of everything behind it is irrelevant to those people.
+MrBeast has said in public interviews that his team settles the title and thumbnail before a video is produced, and that an idea without a strong one does not get made. The reasoning is simple: most people who are shown a video see only its package. If the package cannot earn the click, the quality of everything behind it is irrelevant to those people.
 
 The practice also changes the video itself. Once the package exists, the script has a job: deliver what the package promised. Scenes that do not serve the promise become easy to spot and cut.
 

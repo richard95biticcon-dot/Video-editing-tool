@@ -136,10 +136,10 @@ Draft your claims sheet now: five statements partners may make, three that need 
 
 **Why:** Timing the ads to avoid detection and masking them shows intent. Deliberate violations skip the correction step.
 
-### Q3. Which audit sample gives the best coverage for an hour of work?
+### Q3. You have 300 partners and one hour for this month's audit. A colleague suggests checking only partners with past complaints. Which sample is better?
 - [x] The top ten partners by revenue, ten at random, and everyone who joined in the last 30 days
-- [ ] Only the partners who have had complaints before
-- [ ] The ten partners with the most followers
-- [ ] Whichever partners posted today
+- [ ] The colleague's list, since partners with past complaints are the known risk
+- [ ] The ten partners with the most followers, since they are seen by the most people
+- [ ] Whichever partners posted today, since that content is the freshest
 
 **Why:** The top earners carry the largest exposure, the random draw keeps everyone accountable, and new joiners are where misunderstandings begin.

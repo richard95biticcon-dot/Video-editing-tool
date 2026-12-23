@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A partner program that produces a third of your sales through one person is not a program. It is a single relationship with a dashboard. The partner can change their rates, sell their site, lose their ranking, or simply get bored, and none of those decisions involves you. Measure the dependence on a schedule and you can reduce it while it is still cheap to do.
+When one partner produces a third of your sales, that partner's decisions are your forecast. They can change their rates, sell their site, lose their ranking, or simply get bored, and none of those decisions involves you. Measure the dependence on a schedule and you can reduce it while it is still cheap to do.
 
 ## The Baseline
 
@@ -46,7 +46,16 @@ Then calculate one more figure, because partner concentration matters in proport
 
 ### Set your own thresholds
 
-No universal number is correct. Use this rule: **for each measure, the threshold is the largest share you could lose overnight and still cover fixed costs for six months while you replace it.** A business with thick margins and cash in the bank can tolerate more than one running close to break-even. Write the three numbers down before you look at the results, so the audit cannot be argued with afterwards.
+No universal number is correct. Use this rule: **for each measure, the threshold is the largest share you could lose overnight and still cover fixed costs for six months while you replace it.** A business with thick margins and cash in the bank can tolerate more than one running close to break-even.
+
+```text
+Survivable monthly loss = current monthly profit + (cash reserve / 6)
+Survivable share        = survivable monthly loss / monthly margin on partner revenue
+```
+
+That share is the top-partner threshold: one partner can go in a day. A whole type or platform seldom takes all its revenue at once, so for those two, divide the survivable share by the fraction you estimate you would lose in the first six months.
+
+Write the three numbers down before you look at the results, so the audit cannot be argued with afterwards.
 
 ### Match the mitigation to the breach
 
@@ -65,7 +74,7 @@ For any partner above threshold, write one page: what you would do in the first 
 
 1. **Export twelve months of partner revenue** with one row per partner.
 2. **Add two columns:** partner type, and the platform that tracks or hosts the relationship.
-3. **Write your three thresholds** using the six-month rule before calculating anything.
+3. **Write your three thresholds** using the six-month rule before calculating any shares.
 4. **Calculate the three shares** plus partner revenue as a share of total revenue.
 5. **Pick the mitigation** from the table for each breach and assign an owner and a date.
 6. **Write a contingency card** for each partner above threshold.
@@ -75,7 +84,7 @@ For any partner above threshold, write one page: what you would do in the first 
 
 *Hypothetical business; numbers are illustrative.* Sixstring Path sells a $240-a-year online guitar course. Partners produced $300,000 of its $750,000 revenue last year, so partners carry 40 percent of the business.
 
-The founder sets thresholds first. With fixed costs of $30,000 a month and four months of cash, she decides she can lose no more than 25 percent of partner revenue from one partner, 50 percent from one type, and 60 percent through one platform.
+The founder sets thresholds first. She keeps about 60 percent of partner revenue after commissions and fees, or $15,000 a month. Profit runs at $1,500 a month and her $13,500 reserve adds $2,250 a month for six months, so the survivable loss is $3,750: 25 percent of that $15,000, and her top-partner threshold. She estimates a ranking change would cost a partner type half its revenue in six months: 25 ÷ 0.5 gives 50 percent. A network cutoff would cost about 40 percent while she re-links partners: 25 ÷ 0.4 is 62.5, rounded down to 60 percent.
 
 The audit:
 
@@ -103,24 +112,24 @@ Export last year's partner revenue, sort it largest to smallest, and divide the 
 
 ### Q1. Your largest affiliate produces 15 percent of partner revenue, well inside your threshold. But 80 percent of partner revenue comes from sites that rely on search rankings. What does the audit say?
 - [ ] You are diversified, because no single partner dominates
-- [x] You have a type concentration breach and should recruit in other partner types
+- [x] A type concentration breach: recruit in other partner types
 - [ ] You should reduce commissions for search-driven sites
 - [ ] You should move every partner to a different tracking platform
 
 **Why:** Partners that depend on the same discovery behavior can fail together. The type measure exists to catch what the top-partner measure misses.
 
 ### Q2. One partner drives 45 percent of your partner revenue, above your 25 percent threshold. What is the best response?
-- [ ] Limit how much that partner is allowed to sell
+- [ ] Limit how much that partner is allowed to sell until the share falls back into line
 - [ ] Lower their commission so they matter less
 - [ ] Ignore it, since they are performing well
-- [x] Recruit similar partners, move their buyers onto your own list, and write a contingency card
+- [x] Recruit similar partners, move buyers to your own list, write a contingency card
 
 **Why:** The goal is to grow everything else and own the customer relationship, not to damage your best partner.
 
-### Q3. How should you set the threshold for top-partner share?
-- [x] As the largest share you could lose overnight and still cover fixed costs for six months
-- [ ] At whatever percentage the largest partner currently has
-- [ ] At a standard figure copied from another company
-- [ ] After the audit, so it reflects the results
+### Q3. Your profit is $2,000 a month, you hold $12,000 in reserve, and your margin on partner revenue is $20,000 a month. What is your top-partner threshold?
+- [x] 20 percent: $2,000 of profit plus $2,000 a month of reserve, over $20,000
+- [ ] 10 percent: the $2,000 of monthly profit over $20,000
+- [ ] 60 percent: the $12,000 reserve over $20,000
+- [ ] Whatever share your largest partner holds today
 
-**Why:** Tolerance depends on your margins and cash. Tying the threshold to survival time, and fixing it before the audit, makes it specific to you and hard to rationalize away.
+**Why:** The survivable monthly loss is profit plus one sixth of the reserve: $2,000 + $2,000 = $4,000, which is 20 percent of $20,000. Fixing the number before the audit makes it specific to you and hard to rationalize away.

@@ -35,7 +35,7 @@ His point is the weighting. Emotion counts for more than everything below it com
 
 ## The Upgrade
 
-Murch wrote about cuts in narrative film, and his worry was editors who protect continuity at the expense of feeling. The common problem on YouTube now is the opposite. A dense style of constant zooms, sound effects, stock clips and animated captions spread widely because it seemed to lift retention, and it became a default applied to every video. Many viewers now find it tiring, and it sits badly on a tutorial watched on a television by someone who wants to follow along. Three changes bring Murch's ordering to this situation.
+Murch wrote about cuts in narrative film, and his worry was editors who protect continuity at the expense of feeling. The common problem on YouTube now is the opposite. A dense style of constant zooms, sound effects, stock clips and animated captions spread widely because it was credited with lifting retention, and it became a default applied to every video. A common complaint now is that it is tiring to watch, and it sits badly on a tutorial watched on a television by someone who wants to follow along. Three changes bring Murch's ordering to this situation.
 
 ### 1. The purpose test, for every edit event
 

@@ -12,7 +12,7 @@ objectives:
   - "Judge platform recommendations against your conversion data instead of chasing the optimization score"
 builds_on:
   - "Established practice: the pre-launch campaign settings review"
-  - "Charles Goodhart — Goodhart's law: a measure that becomes a target stops being a good measure"
+  - "Charles Goodhart — Goodhart's law, in its popular later paraphrase: a measure that becomes a target stops being a good measure"
 tags: ["campaign-settings", "google-ads", "optimization-score", "location-targeting", "account-audit"]
 updated: "2026-12"
 ---
@@ -53,7 +53,7 @@ Defaults and labels shift over time, so read the table as questions to ask, not 
 
 ### Goodhart's law and the optimization score
 
-The platform shows a percentage score and a list of recommendations that raise it. The economist Charles Goodhart observed that once a measure is made a target, people start hitting the measure rather than the outcome it stood for. The score measures how many recommendations you have accepted, not how much money you made. Some recommendations are useful. Some simply increase spend.
+The platform shows a percentage score and a list of recommendations that raise it. Goodhart's law, named after the economist Charles Goodhart and usually quoted in a later, broader paraphrase of his point about monetary statistics, says that once a measure is made a target, people start hitting the measure rather than the outcome it stood for. The score reflects how closely your account follows the platform's current recommendations, and it moves when you apply or dismiss them. It does not measure how much money you made. Some recommendations are useful. Some simply increase spend.
 
 So use this rule: **the score is a prompt to investigate, never a goal.** For each recommendation, ask three questions.
 
@@ -82,7 +82,7 @@ The owner walks the checklist.
 - **Network segment:** display placements took $380 and produced 1 booking; search took $1,850 and produced 41. Display goes off.
 - **Search partners:** $170 and 4 bookings, about $43 each against $45 on search. Partners stay.
 - **User location report:** 14% of clicks came from people outside the city who had searched for its name alongside "driving lessons". Some were parents booking for a student moving there, but they produced only 2 bookings. The setting changes to people in the area.
-- **Hour of day:** 22% of calls arrived after 7 pm and went to voicemail, while form bookings continued overnight. The schedule stays open, and a call-only asset is limited to staffed hours.
+- **Hour of day:** 22% of calls arrived after 7 pm and went to voicemail, while form bookings continued overnight. The schedule stays open, and the call asset is limited to staffed hours.
 - **Change history:** an automatic change had added 19 broad keywords, including ones about truck licences. Those are removed and that recommendation type is switched off.
 
 Three recommendations remain: raise the budget, add broad match, and add more headlines. The campaign is not budget-limited in its reports, so the first is dismissed. The second is set aside for a later test. The third is accepted, because two ad groups have thin ads. The score ends at 68%, lower than before, with roughly $400 a month no longer wasted.

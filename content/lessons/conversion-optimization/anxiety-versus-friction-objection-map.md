@@ -101,16 +101,16 @@ Open your most recent 20 chat transcripts, poll answers or sales call notes. Cop
 ## Quiz
 
 ### Q1. A demo-request form has four fields. Poll answers from people who left it are mostly versions of "Will a salesperson start calling me every day?" What does the map tell you to do?
-- [ ] Cut the form to two fields
+- [ ] Cut the form to two fields so it takes less effort to complete
 - [ ] Split the form into two steps with a progress bar
-- [x] Add a truthful statement at the form about how and how often you will contact them
+- [x] Say at the form, truthfully, how you will follow up
 - [ ] Move the form higher on the page
 
 **Why:** The objection would remain even if the form took no effort, so it is anxiety. Anxiety is answered with information at the step, not by removing fields.
 
 ### Q2. A visitor writes: "The sizing quiz was eleven questions, and I didn't see why you needed my weight." How should this go on the map?
-- [x] As two rows: one friction row for the quiz length and one anxiety row for the weight question
-- [ ] As one friction row, because the quiz is too long
+- [x] As two rows: quiz length as friction, the weight question as anxiety
+- [ ] As one friction row, because the real complaint is that the quiz is too long
 - [ ] As one anxiety row, because a personal question was asked
 - [ ] It should be left off because it is ambiguous
 

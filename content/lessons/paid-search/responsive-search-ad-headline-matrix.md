@@ -66,7 +66,7 @@ When you pin, pin two or three alternatives to the same position rather than one
 
 ### 4. Judge the ad on outcomes
 
-The ad strength label rates the quantity and variety of your inputs. It does not know whether anyone bought. Treat a low label as a prompt to check for echoes, then judge the ad on conversions per impression and cost per conversion.
+The ad strength label rates the relevance, quantity and variety of your inputs. It does not know whether anyone bought. Treat a low label as a prompt to check for echoes, then judge the ad on conversions per impression and cost per conversion.
 
 ## How to Apply It
 

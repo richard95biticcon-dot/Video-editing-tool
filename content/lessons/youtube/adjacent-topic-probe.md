@@ -22,13 +22,13 @@ A channel can grow beyond its first subject, but only in directions its existing
 
 ## The Baseline
 
-In *Crossing the Chasm*, Geoffrey Moore advises technology companies to stop trying to sell to everyone and instead dominate one narrow segment, the beachhead. Once that segment is won, expansion goes to adjacent segments, and Moore is specific about what makes a segment adjacent: its members have closely related needs, and they talk to and take references from the customers you already hold. Each segment won makes the next one easier to win, because your reputation arrives before you do.
+In *Crossing the Chasm*, Geoffrey Moore advises technology companies to stop trying to sell to everyone and instead dominate one narrow segment, the beachhead. Once that segment is won, expansion goes to adjacent segments. Moore defines a market by two things, a shared set of needs and customers who reference each other when they buy, so the natural next segment is one whose needs are closely related and whose members already hear from the customers you hold. Each segment won makes the next one easier to win, because your reputation arrives before you do.
 
 The discipline in the idea is that adjacency is defined by the customers' relationships and needs. The company's capabilities do not define it.
 
 ## The Upgrade
 
-Creators usually define adjacency by themselves: "I also know about this." On YouTube that error has a mechanical cost. Recommendations are built around viewers, so the system's sense of who a channel is for comes from who watches and enjoys it. Publish to your subscribers a run of videos they do not want, and they ignore them.
+Creators usually define adjacency by themselves: "I also know about this." On YouTube that error has a mechanical cost. YouTube describes its recommendations as built around viewers, so who is shown your videos depends largely on who has watched and enjoyed them. Publish to your subscribers a run of videos they do not want, and they ignore them.
 
 Moore's test, translated for a channel, is to look for the same viewer. Sharing a creator is not enough.
 

@@ -22,7 +22,7 @@ The retention graph is the only analytics screen that shows you the video throug
 
 ## The Baseline
 
-Jimmy Donaldson, known as MrBeast, has made retention the centre of how he talks about video. The principle he repeats to other creators is that the audience retention graph is the most honest feedback you get: find the points where people leave, work out what was on screen, and remove or rework those moments in the next video.
+Jimmy Donaldson, known as MrBeast, has made audience retention central to how he talks about making video. A point he returns to when advising other creators is to study the retention graph: find the points where people leave, work out what was on screen, and avoid repeating those moments in the next video.
 
 The principle is sound and applies at any scale. What it leaves open is the reading itself. A beginner looking at a falling line sees one thing, "people left", and tends to respond with one fix, usually a louder hook.
 

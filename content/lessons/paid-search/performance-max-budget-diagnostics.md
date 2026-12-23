@@ -32,7 +32,7 @@ Replace browsing with a scorecard: four questions, each with a number and a rule
 
 ### Question 1: Which channels take the spend?
 
-Record each channel's share of cost and share of conversion value. **Rule:** if a channel takes more than a quarter of spend and returns less than half the campaign's overall rate, act. You cannot switch a channel off inside the campaign, so the levers are indirect: add placement exclusions, replace or remove the weak assets that feed that channel, split the affected asset group, or tighten the target.
+Record each channel's share of cost and share of conversion value. **Rule:** if a channel takes more than a quarter of spend and returns less than half the campaign's overall rate, act. Direct channel controls inside Performance Max have been limited and are changing, so check what your account offers. Where there is no switch, the levers are indirect: add placement exclusions, replace or remove the weak assets that feed that channel, split the affected asset group, or tighten the target.
 
 ### Question 2: How much is brand search?
 
@@ -96,10 +96,10 @@ Three actions, each logged. The founder now reports the campaign's return as 3.5
 ## Common Mistakes
 
 - **Trusting the blended return.** One figure hides brand demand. Always compute the non-brand version.
-- **Changing five things after one review.** You will not know which change mattered, and the campaign relearns each time. One action per rule, then wait.
+- **Changing five things after one review.** You will not know which change mattered, and the campaign has to readjust each time. One action per rule, then wait.
 - **Reading a starved product as a rejected product.** No impressions means it was never shown. Give it a fair test before judging it.
 - **Moving thresholds to avoid acting.** If a rule triggers, act or record why not. Shifting the line defeats the scorecard.
-- **Expecting channel-level control.** The levers are assets, exclusions, structure and targets. Use those instead of looking for an off switch.
+- **Waiting for a channel off switch.** Direct channel controls are limited and vary by account. Where you lack one, use assets, exclusions, structure and targets.
 
 ## Action Step
 
@@ -116,12 +116,12 @@ Export last month's search terms from one Performance Max campaign. Filter for y
 **Why:** $18,000 divided by $7,000 is roughly 2.6. The headline figure was produced mostly by people already searching for the brand.
 
 ### Q2. Display takes 30 percent of spend and returns a third of the campaign rate. Which response fits the rule?
-- [ ] Turn the display channel off in campaign settings
-- [x] Use indirect levers: placement exclusions, asset changes, an asset group split or a tighter target
+- [ ] Pause the whole campaign until display stops spending
+- [x] Use a channel setting if your account offers one; otherwise placement exclusions, asset changes, an asset group split or a tighter target
 - [ ] Do nothing, because channel mix cannot be influenced
 - [ ] Add more image assets so display can spend more
 
-**Why:** The rule is triggered, and since a channel cannot simply be switched off, the available levers are exclusions, assets, structure and targets.
+**Why:** The rule is triggered. Where no direct channel control is offered, the available levers are exclusions, assets, structure and targets.
 
 ### Q3. Forty percent of your in-stock products had almost no impressions last month. What is the best first move?
 - [ ] Remove them from the feed, since buyers are not interested

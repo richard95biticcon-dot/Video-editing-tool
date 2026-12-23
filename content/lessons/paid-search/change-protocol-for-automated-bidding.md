@@ -11,7 +11,7 @@ objectives:
   - "Set an evaluation window that accounts for your conversion delay before judging a change"
   - "Identify a legitimate reason to intervene early and choose the correct tool for it"
 builds_on:
-  - "Established practice, following Google Ads documentation: automated bid strategies enter a learning period after significant changes"
+  - "Established practice, following Google Ads documentation on bid strategy learning: results are less stable while a strategy recalibrates after a significant change"
 tags: ["learning-period", "smart-bidding", "change-log", "conversion-delay", "account-management"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ Most damage to automated bidding is self-inflicted. Someone sees one bad day, ch
 
 ## The Baseline
 
-Google Ads documentation explains that an automated bid strategy goes through a learning period after a significant change — a new strategy, a changed target or budget, a change to the conversion being optimized, or a large shift in what the campaign contains. During that period the system is recalibrating, and results are less stable than usual. How long it lasts depends on how many conversions the campaign receives and how long people take to convert after clicking.
+Google Ads documentation explains that an automated bid strategy shows a learning status after certain significant changes, such as a newly created strategy or a large shift in what the strategy contains. During that period the system is recalibrating, and results are less stable than usual. Which edits trigger the status, and how long it shows, has been revised over time, and bidding keeps adjusting after the label is gone. Practitioners therefore treat any large move to a target, a budget or the conversion being optimized the same way, whether or not a status appears: how long results take to settle depends on how many conversions the campaign receives and how long people take to convert after clicking.
 
 Standard advice follows from that: avoid frequent changes, and do not judge performance while the strategy is still learning. That is correct, but it leaves questions open. How big is "significant"? How long is long enough? And what if something really is broken?
 
@@ -30,7 +30,7 @@ Standard advice follows from that: avoid frequent changes, and do not judge perf
 
 ### Rule 1: Classify every edit
 
-| Major — restarts or disturbs learning | Minor — safe to batch |
+| Major — changes what bidding aims at or learns from | Minor — safe to batch |
 | --- | --- |
 | Switching bid strategy | Adding negative keywords |
 | Moving a target or budget | Pausing one weak ad or adding a new one |
@@ -47,14 +47,14 @@ Pick one day a week. Collect minor edits in a list and apply them together. The 
 
 ### Rule 4: Limit the size of each step
 
-Move a target or a budget by no more than about 15-20 percent in one step. This is a working limit, not a platform rule; its purpose is to keep each move small enough that the system adjusts rather than starts over.
+Move a target or a budget by no more than about 15-20 percent in one step. This is a working limit, not a platform rule; its purpose is to keep each move small enough that the system adjusts smoothly and the before and after stay comparable.
 
 ### Rule 5: Evaluate after the delay has cleared
 
 **Conversion delay** is the gap between a click and the conversion it eventually produces. Find yours in the platform's days-to-conversion or time-lag report: the number of days by which roughly 90 percent of conversions have arrived.
 
 ```text
-Evaluation window = at least 14 days after the learning status clears,
+Evaluation window = at least 14 days after any learning status clears,
                     and long enough to hold about 30 conversions,
                     ending [conversion delay] days before today
 ```
@@ -94,7 +94,7 @@ Anything not on this list waits for the review date. A single poor day is not on
 
 She pulls the time-lag report: 90 percent of demos are booked within 9 days of the click. That explains the pattern — every time she looked at "last 7 days," a large share of demos had not yet arrived.
 
-Her protocol: change day is Tuesday. Evaluation window is 21 days after learning clears (long enough for about 36 demos), ending 9 days before the review.
+Her protocol: change day is Tuesday. Evaluation window is 21 days after any learning status clears (long enough for about 36 demos), ending 9 days before the review.
 
 On 3 March she logs one major change: target CPA from $140 to $160, a 14 percent step, review on 14 April. On day six, demos look thin. Under the old habit she would have reverted. She checks the intervention table instead: tracking is fine, the site is up, and the gap is nowhere near three times normal. She waits.
 
@@ -129,7 +129,7 @@ Open your days-to-conversion report and note the day by which about 90 percent o
 - [ ] Switch to manual bidding for the four days
 - [ ] Do nothing and exclude the data afterward
 
-**Why:** A short, known event is exactly what the advance flag is for. Moving targets or strategies creates two major changes and a fresh learning period on each side.
+**Why:** A short, known event is exactly what the advance flag is for. Moving targets or strategies creates two major changes and a fresh unsettled stretch on each side.
 
 ### Q3. Three days after a budget increase, cost per conversion is 40 percent above target. Tracking and the site are working. What does the protocol say?
 - [ ] Revert the budget immediately
@@ -137,4 +137,4 @@ Open your days-to-conversion report and note the day by which about 90 percent o
 - [ ] Add negative keywords and pause the weakest ad group today
 - [x] Wait for the review date, because nothing on the intervention list has occurred
 
-**Why:** Instability during learning is expected, and three days of data is incomplete. Reacting would stack a second major change on the first.
+**Why:** Instability right after a major change is expected, and three days of data is incomplete. Reacting would stack a second major change on the first.

@@ -22,7 +22,7 @@ An order bump is a small add-on the buyer can include with one tick of a checkbo
 
 ## The Baseline
 
-The order-form bump is standard practice in online funnels and e-commerce, and Russell Brunson and the ClickFunnels order form did a great deal to popularize it. The mechanics are simple. Between the payment details and the buy button there is a short box: a checkbox, a headline, a sentence or two, and a price. Tick it and the item is added to the same order with no second page and no second payment step.
+The order-form bump is standard practice in online sales funnels (the pages that lead a visitor to a purchase) and e-commerce, and Russell Brunson and the ClickFunnels order form did a great deal to popularize it. The mechanics are simple. Between the payment details and the buy button there is a short box: a checkbox, a headline, a sentence or two, and a price. Tick it and the item is added to the same order with no second page and no second payment step.
 
 The usual advice is to make the bump an impulse-priced item related to the main product, and to keep the copy short. That advice is right as far as it goes. It leaves two things open: how you tell a good candidate from a poor one before you test it, and what you watch besides the number of people who tick the box.
 
@@ -64,32 +64,32 @@ Record checkout conversion for a period before the bump goes live, then compare 
 
 1. **List five candidates.** Look at what customers buy alongside the main product, what they ask support for in the first week, and what you already have that takes no effort to include.
 2. **Run each through the four tests.** Discard anything that fails one.
-3. **Record your baseline.** Note checkout conversion and average order value for the last few weeks.
+3. **Record your baseline.** Note checkout conversion and average order value (revenue divided by orders) for the last few weeks.
 4. **Write the bump with the template.** Two lines, price included, box unticked.
 5. **Run it for a comparable period** and collect take rate and checkout conversion.
 6. **Apply the rule.** Conversion down: remove it and try the next candidate. Conversion steady and take rate low: rewrite the two lines or try a more closely related item.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhollow Seeds sells a raised-bed vegetable seed collection online for $38. Over the last four weeks, 1,000 people reached checkout and 620 completed an order, so checkout conversion is 62%.
+*Hypothetical business; numbers are illustrative.* Woolcombe Knits sells a beginner scarf knitting kit online for $38. Over the last four weeks, 1,000 people reached checkout and 620 completed an order, so checkout conversion is 62%.
 
 The owner has three bump ideas:
 
-- **A cold frame kit for $85.** Fails "no second decision" (it costs more than the main order) and "no extra work" (it ships separately).
-- **A personalized garden layout for $15.** Completes the purchase, but someone has to draw each one, so it fails "no extra work".
-- **A printed sowing calendar matched to the collection, with 30 weatherproof row labels, for $7.** It tells the buyer when to plant each packet they are buying, it is explained in a sentence, it is under a fifth of the order, and it goes in the same envelope. Four passes.
+- **An interchangeable needle set for $85.** Fails "no second decision" (it costs more than the main order) and "no extra work" (it ships separately from the supplier).
+- **A 15-minute video call to help with casting on, for $15.** Completes the purchase, but someone has to schedule and run each call, so it fails "no extra work".
+- **A printed row-by-row progress card for the scarf, with 20 stitch markers, for $7.** It shows the buyer where they are in the pattern they are buying, it is explained in a sentence, it is under a fifth of the order, and it goes in the same parcel. Four passes.
 
 The bump reads:
 
 ```text
-[ ]  Yes, add the Sowing Calendar and 30 row labels for $7.
-     A month-by-month chart for the exact seeds in this collection,
-     plus weatherproof labels so you know what you planted where.
+[ ]  Yes, add the Progress Card and 20 stitch markers for $7.
+     A row-by-row tick chart for the exact scarf in this kit,
+     plus markers so you never lose your place in the pattern.
 ```
 
 Four weeks later, 1,000 more people have reached checkout and 615 have ordered. That is 61.5% against 62%, a difference small enough to be ordinary variation, so the owner treats conversion as steady and keeps watching. Of the 615 orders, 190 include the bump: a take rate of about 31%, adding $1,330 in revenue. Revenue per checkout visitor moves from $23.56 to $24.70.
 
-Had orders fallen to 560, the bump revenue would not have covered the 60 lost orders at $38 each, and the calendar would have come off the page.
+Had orders fallen to 560, the bump revenue would not have covered the 60 lost orders at $38 each, and the progress card would have come off the page.
 
 ## Common Mistakes
 
@@ -108,7 +108,7 @@ Write down five things a customer could add to your most popular order. Draw fou
 - [ ] Keep it, because a 40% take rate is strong
 - [ ] Pre-tick the box so the take rate climbs further and covers the loss
 - [ ] Raise the bump price to recover the lost revenue
-- [x] Remove it and test a candidate that is simpler or cheaper relative to the order
+- [x] Remove it and test a simpler or cheaper candidate
 
 **Why:** The rule puts the main sale first. A bump that costs completed orders is removed regardless of its own take rate, and the likely cause is that it reopened the buying decision.
 
@@ -121,7 +121,7 @@ Write down five things a customer could add to your most popular order. Draw fou
 **Why:** The worksheet pack completes the course, is understood instantly, is small next to the price and delivers automatically. The others fail on price, extra work or relevance.
 
 ### Q3. Why is bump take rate calculated against completed orders, while checkout conversion is calculated against checkout visitors?
-- [x] They answer different questions: how attractive the bump is to buyers, and whether the page is losing buyers
+- [x] They answer different questions: the bump's appeal, and lost orders
 - [ ] Because checkout visitors cannot be counted reliably
 - [ ] Because take rate should always look as high as possible
 - [ ] Because the two numbers are interchangeable and the choice is arbitrary

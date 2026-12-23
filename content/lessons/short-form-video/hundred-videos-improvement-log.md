@@ -29,7 +29,7 @@ The advice gets two things right that most beginners get wrong: it treats quanti
 
 ## The Upgrade
 
-What the advice leaves open is *which* thing to improve and in *what order*. Left to choose, most people work on whatever is most enjoyable, often colour, transitions or fonts, while the audio is still hard to hear. Research on deliberate practice, associated with the psychologist K. Anders Ericsson, describes why this fails: skill grows when you target a specific weakness, slightly beyond your current level, and get clear feedback on that one thing. Repetition alone mostly makes your existing habits automatic.
+What the advice leaves open is *which* thing to improve and in *what order*. Left to choose, many people work on whatever is most enjoyable, often colour, transitions or fonts, while the audio is still hard to hear. Research on deliberate practice, associated with the psychologist K. Anders Ericsson, describes why this fails: skill grows when you target a specific weakness, slightly beyond your current level, and get clear feedback on that one thing. Repetition alone mostly makes your existing habits automatic.
 
 Three additions supply the missing order.
 
@@ -63,7 +63,7 @@ Its value is the last column: you never start a video without knowing what it is
 
 ### 3. A minimum pace, not a daily rule
 
-Daily posting is often presented as mandatory. For most people with a business to run, it lasts two weeks. Set a floor instead:
+Daily posting is often presented as mandatory. For many people with a business to run, it does not last. Set a floor instead:
 
 1. Time how long one video takes you from idea to posted.
 2. Count the hours per week you can protect for this, every week, including bad ones.

@@ -29,9 +29,9 @@ His reasoning is sound: a polished figure with no faults gives nobody anything t
 
 ## The Upgrade
 
-Social psychology supplies the missing condition. In a 1966 experiment, Elliot Aronson and colleagues had people listen to recordings of a quiz contestant. When a contestant who had performed superbly was heard clumsily spilling coffee, listeners rated him as more likeable than when he did not. When a contestant who had performed poorly made the same blunder, listeners liked him less. This became known as the **pratfall effect**.
+Social psychology supplies the missing condition. In a 1966 experiment, Elliot Aronson and colleagues had students listen to a recording of a candidate trying out for a quiz team. When a candidate who had answered nearly every question correctly was heard clumsily spilling coffee, listeners rated him as more likeable than when he did not. When a candidate whose answers were mediocre made the same blunder, listeners liked him less. This became known as the **pratfall effect**.
 
-It was one laboratory study about likeability, not a law of marketing, so treat it as a principle to reason with and not as a guarantee. The logic is useful: a flaw is read in the light of what the audience already thinks of you. On top of proven skill it reads as human. On top of doubt it reads as evidence.
+It was a laboratory study about likeability, not a law of marketing, so treat it as a principle to reason with and not as a guarantee. The logic is useful: a flaw is read in the light of what the audience already thinks of you. On top of proven skill it reads as human. On top of doubt it reads as evidence.
 
 Combine that with Brunson and you get a filter. Ask the questions in order.
 

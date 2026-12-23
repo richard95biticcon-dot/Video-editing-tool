@@ -37,7 +37,7 @@ Broder's taxonomy was built to describe web search in general, not to tell an ad
 
 ### 1. Add the fourth class
 
-Search marketers commonly insert **commercial investigation** between informational and transactional: the searcher has decided to buy something in the category and is choosing which one. These searches often carry most of the winnable revenue for a small advertiser, because the buyer is committed but not yet loyal.
+Search marketers commonly insert **commercial investigation** between informational and transactional: the searcher has decided to buy something in the category and is choosing which one. These searches can carry a large share of the winnable revenue for a small advertiser, because the buyer is committed but not yet loyal.
 
 ### 2. Spot the class by its modifier words
 

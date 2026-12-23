@@ -22,7 +22,7 @@ In a list, each item is complete when it ends, so each item is also a convenient
 
 ## The Baseline
 
-Trey Parker and Matt Stone, the creators of South Park, described their main test for a story outline in a talk to film students that has since been widely shared. They write out the beats of an episode and look at the words that would join them. If the beats connect with "and then", the outline is a string of events with nothing driving it, and they rework it. Each beat should connect to the next with **but** (something gets in the way) or **therefore** (something follows as a result).
+Trey Parker and Matt Stone, the creators of South Park, described a simple test they apply to a story outline during a visit to a university storytelling class, in a clip that has since been widely shared. They write out the beats of an episode and look at the words that would join them. If the beats connect with "and then", the outline is a string of events with nothing driving it, and they rework it. Each beat should connect to the next with **but** (something gets in the way) or **therefore** (something follows as a result).
 
 It is a test of causality: does this scene happen *because of* the last one, or merely *after* it?
 

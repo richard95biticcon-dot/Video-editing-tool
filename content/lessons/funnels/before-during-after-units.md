@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-When growth stalls, the reflex is to go and get more leads. That is only sometimes the right move. Your business is really three units in a row, and more leads only multiply whatever the second and third units already produce, good or bad.
+When growth stalls, the reflex is to go and get more leads (people who have shown interest but not yet bought). That is only sometimes the right move. Your business is really three units in a row, and more leads only multiply whatever the second and third units already produce, good or bad.
 
 ## The Baseline
 
@@ -63,7 +63,7 @@ The rule has a limit. A business with almost no customers has nothing to measure
 
 ## How to Apply It
 
-1. **Draw three rows** for before, during and after, with columns for the growth lever, the health check, and last quarter's figures.
+1. **Set up a three-row scorecard** for before, during and after, with columns for the growth lever, the health check, and last quarter's figures.
 2. **Mark the boundaries.** Write the exact event where before becomes during (usually payment) and where during becomes after (the promise is kept).
 3. **Fill in the six numbers.** Estimate where you must, and label estimates as estimates.
 4. **Count silence.** Take your last 20 customers and note how many used or completed what they bought.
@@ -106,15 +106,15 @@ List your last 20 customers. Beside each name write three marks: did they fully 
 - [ ] The before unit, to replace the customers who leave
 - [ ] The after unit, with a referral reward
 - [ ] All three units equally
-- [x] The during unit, because delivery is not keeping customers
+- [x] The during unit, because delivery is losing them
 
 **Why:** Early cancellation is a during-unit failure. Adding customers or asking for referrals multiplies an experience people are already walking away from.
 
 ### Q2. A landscaping firm has delighted clients, almost no complaints, and has never contacted a past client. Lead flow is modest. What does the gate rule point to?
 - [ ] More advertising
-- [x] The after unit: a next offer and a referral ask for past clients
+- [x] The after unit: a next offer and a referral ask
 - [ ] A delivery overhaul
-- [ ] Raising prices for new clients
+- [ ] Raising prices for new clients, since demand is steady
 
 **Why:** The during gate passes and the after gate fails. Past clients who already trust the firm are the least costly source of the next sale.
 

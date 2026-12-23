@@ -22,11 +22,11 @@ Running out of ideas is a supply problem, not a talent problem. Ideas are made b
 
 ## The Baseline
 
-James Webb Young, an advertising man, set out his method in a short book, *A Technique for Producing Ideas*. Its central claim is that an idea is nothing more than a new combination of old elements, and that the skill behind it is seeing relationships between things.
+James Webb Young, an advertising man, set out his method in a short book, *A Technique for Producing Ideas*. Its central claim is that an idea is a fresh combination of elements that already exist, and that the skill behind it is seeing relationships between things.
 
 He describes a sequence. First, gather raw material, both specific to the product and its buyers and general, about the world at large. Second, work the material over in your mind, turning the pieces around and trying them against each other. Third, walk away and let the unconscious do its part. Fourth, the idea arrives, often when you are doing something else. Fifth, shape the idea so it survives contact with reality.
 
-Young wrote for people producing a campaign over weeks. A short-form account needs several usable ideas every week, indefinitely.
+Young wrote for advertising people working up a campaign idea, with time to let it form. A short-form account needs several usable ideas every week, indefinitely.
 
 ## The Upgrade
 

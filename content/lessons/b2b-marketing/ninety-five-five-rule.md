@@ -24,11 +24,11 @@ A company that signed a three-year contract last spring is not going to buy from
 
 John Dawes of the Ehrenberg-Bass Institute, writing with the LinkedIn B2B Institute, set out the reasoning behind the **95-5 rule**. Businesses replace most products and services only once every several years. If a typical company changes its provider in some category about every five years, then about a fifth of companies do so in any one year, and about a twentieth in any one quarter. The other nineteen in twenty are out of market for that quarter.
 
-His conclusion is about what advertising is for. Since you cannot move a company into the market by advertising at it, most of your audience at any moment consists of future buyers. The job with them is to be remembered, so that when their own cycle brings them into the market your name comes to mind. The rule explains why short-term response is always small relative to the audience reached, and why that is not a sign of failure.
+His conclusion is about what advertising is for. Since advertising rarely moves a company into the market before its own cycle does, most of your audience at any moment consists of future buyers. The job with them is to be remembered, so that when their own cycle brings them into the market your name comes to mind. The rule explains why short-term response is always small relative to the audience reached, and why that is not a sign of failure.
 
 ## The Upgrade
 
-"95-5" is an illustration built on a five-year cycle and a quarter. It is often repeated as if it were a constant. It is not: your number depends on your category, and it can be worked out.
+"95-5" is an illustration built on a five-year cycle and a quarter, and Dawes offers it as a rule of thumb. It is often repeated as if it were a constant. It is not: your number depends on your category, and it can be worked out.
 
 ### The formula
 

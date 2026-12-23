@@ -22,7 +22,7 @@ A growth meeting has one job: turn last week's results into this week's commitme
 
 ## The Baseline
 
-Sean Ellis and Morgan Brown describe the weekly growth meeting in *Hacking Growth* as the heartbeat of the growth process. The team meets for about an hour on the same day each week and works through a set sequence: review the key metrics and the current focus area, review the previous week's testing activity, discuss the lessons from tests that have been analysed, select the tests to launch in the coming cycle, and check that the pipeline of new ideas is healthy.
+Sean Ellis and Morgan Brown build the growth process in *Hacking Growth* around a weekly growth meeting. The team meets for about an hour on the same day each week and works through a set sequence: review the key metrics and the current focus area, review the previous week's testing activity, discuss the lessons from tests that have been analysed, select the tests to launch in the coming cycle, and check that the pipeline of new ideas is healthy.
 
 Two features carry most of the value. The cadence is fixed, so learning never waits for someone to find the time. And the meeting is for managing the process, not for brainstorming: ideas are submitted and scored before the meeting, not invented in it.
 

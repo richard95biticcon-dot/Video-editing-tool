@@ -23,7 +23,7 @@ An upsell is accepted when the buyer can already feel the problem it solves. Off
 
 ## The Baseline
 
-In *$100M Money Models*, Alex Hormozi describes the classic upsell as offering the thing a customer needs in order to get full use of what they have just bought. The first purchase solves one problem and exposes the next one, and the upsell is the answer to that next one. To illustrate: a person who buys a tent now needs something to sleep on.
+The classic upsell, as Alex Hormozi describes it in *$100M Money Models*, is offering the thing a customer needs in order to get full use of what they have just bought. The first purchase solves one problem and exposes the next one, and the upsell is the answer to that next one. To illustrate: a person who buys a tent now needs something to sleep on.
 
 Retail has worked this way for a long time under the name suggestive selling: the person at the counter names one relevant addition while your wallet is still open.
 
@@ -97,14 +97,14 @@ Take a sheet of paper and draw four columns headed Purchase, Right After, First 
 ### Q1. A meal-kit company offers a premium knife set at checkout and almost nobody takes it. Support tickets show customers complaining about slow prep around their third delivery. What should the company do first?
 - [ ] Remove the knife set, since the take rate shows nobody wants it
 - [ ] Discount the knife set at checkout until the take rate rises
-- [x] Move the offer to shortly after the third delivery and measure take rate there
-- [ ] Add the knife set to every order automatically with an opt-out
+- [x] Move the offer to just after the third delivery and measure it there
+- [ ] Add the knife set to every order automatically, with an opt-out link
 
 **Why:** The problem becomes visible after several deliveries, not at checkout, so the upsell should be moved to that moment before it is judged. Adding it automatically would be deceptive.
 
 ### Q2. An upsell is offered by staff at the first-win moment. Out of 400 customers this month, 80 were offered it and 20 accepted. What is the take rate for that moment, and what does it tell you?
 - [ ] 5%, so the upsell is failing at this moment
-- [x] 25%, so the offer works when made and the real problem is that most customers never hear it
+- [x] 25%, so the offer works but most customers never hear it
 - [ ] 20%, because 80 of 400 customers were offered it
 - [ ] It cannot be calculated without knowing revenue
 

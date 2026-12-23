@@ -110,8 +110,8 @@ Put your five most recent test ideas in a sheet with the six columns above. Scor
 ## Quiz
 
 ### Q1. A three-person team keeps disagreeing about whether ideas deserve a 6 or an 8 for potential. What should they change?
-- [ ] Average everyone's scores to settle it
-- [x] Move to PXL so that ranking depends on factual questions about evidence and visibility
+- [ ] Average everyone's scores for each idea and rank on the averages
+- [x] Move to PXL, which ranks on yes-or-no factual questions
 - [ ] Let the most senior person set the potential score
 - [ ] Drop the potential factor and rank on ease alone
 
@@ -121,7 +121,7 @@ Put your five most recent test ideas in a sheet with the six columns above. Scor
 - [ ] Put it first in the test queue because of its score
 - [ ] Discard it, since it cannot be tested
 - [ ] Test it for three months until the sample arrives
-- [x] Implement it without testing and record it as shipped untested
+- [x] Ship it, recorded as implemented without a test
 
 **Why:** Strong evidence and low downside justify shipping, but a label change cannot plausibly clear a 35 percent floor, so a test would never conclude.
 

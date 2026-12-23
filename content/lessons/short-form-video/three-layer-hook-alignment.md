@@ -24,7 +24,7 @@ A short video does not have one headline. It has three, delivered at the same in
 
 In *Ogilvy on Advertising*, David Ogilvy argued that the headline does most of the work in a print advertisement. By his account roughly five times as many people read the headline as read the body copy, so an advertiser who writes a vague headline has wasted most of the budget before the argument begins. His practical conclusion was that the headline must say what is on offer and why the reader should care, because for most people it is the only part of the advertisement they will ever take in.
 
-The principle holds for video. Most people who are shown your video will only experience its opening. Whatever you want a stranger to know has to be there.
+The principle holds for video. Many of the people who are shown your video will only experience its opening. Whatever you want a stranger to know has to be there.
 
 ## The Upgrade
 
@@ -53,7 +53,7 @@ Passing both tests is not enough if the layers disagree. Write a five-word summa
 Two specific forms of competition to remove:
 
 - **Split topics.** The text promises one thing while the voice opens on another. The viewer has to choose which to follow and usually follows neither.
-- **Read-versus-listen clashes.** A full sentence on screen while you speak a different sentence. People cannot read one sentence and listen to another. Either put your spoken key words on screen, or keep the text short enough to read at a glance (as a starting point, seven words or fewer).
+- **Read-versus-listen clashes.** A full sentence on screen while you speak a different sentence. It is hard to read one sentence while listening to a different one. Either put your spoken key words on screen, or keep the text short enough to read at a glance (as a starting point, seven words or fewer).
 
 Layers may divide the work, though. The picture can show the evidence, the text can name the topic, and the voice can give the reason to stay, provided all three belong to one claim.
 
@@ -126,4 +126,4 @@ Open your most recent video. Draw the three-row grid and write down what the fir
 - [ ] Show your account name so viewers remember who you are
 - [ ] Show the sentence you will say next, to build anticipation
 
-**Why:** People cannot read one sentence while listening to another, so on-screen text should reinforce the spoken words or be short enough to read at a glance.
+**Why:** It is hard to read one sentence while listening to another, so on-screen text should reinforce the spoken words or be short enough to read at a glance.

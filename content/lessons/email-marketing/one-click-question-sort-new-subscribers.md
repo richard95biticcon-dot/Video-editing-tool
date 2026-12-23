@@ -23,7 +23,7 @@ New subscribers arrive for different reasons, and the cheapest moment to learn t
 
 ## The Baseline
 
-A common welcome-email practice is the reply prompt: ask what the person is struggling with right now and invite them to hit reply. It has real strengths. Replies give you subscribers' own words, they start conversations, and replies are widely regarded as a positive signal to mailbox providers.
+A common welcome-email practice is the reply prompt: ask what the person is struggling with right now and invite them to hit reply. It has real strengths. Replies give you subscribers' own words, they start conversations, and replies are widely regarded as a positive signal to mailbox providers, the services that run subscribers' inboxes.
 
 Its limits show up quickly. Only a small share of people write back, because writing takes effort. The answers arrive as free text that someone must read and sort by hand. And in most setups the reply changes nothing about the emails that follow, so the person who answered gets the same sequence as everyone else.
 
@@ -31,7 +31,7 @@ Its limits show up quickly. Only a small share of people write back, because wri
 
 Ryan Levesque's *Ask* supplies the missing piece. His approach uses open-ended answers to discover the few distinct situations in a market, then offers those as choices so each person lands in a bucket and receives messaging written for it. Put the two together: the reply prompt finds the buckets, and a one-click question fills them.
 
-Most email platforms can add a tag or field when a specific link is clicked. Each answer is a link, and each link applies a tag.
+Most email platforms can add a tag (a label saved on the subscriber's record) or fill in a field when a specific link is clicked. Each answer is a link, and each link applies a tag.
 
 ### The email block
 
@@ -71,7 +71,7 @@ Keep the reply invitation. The people who say none of the options fit are tellin
 
 1. **Gather raw answers.** Read 30 or more replies, survey answers or sales-call notes on why people signed up.
 2. **Group them** into two or three situations that would need different advice. Name each in the subscriber's wording.
-3. **Run the size check** using last quarter's signups and a cautious guess at click share. Merge any bucket that falls short.
+3. **Run the size check** using last quarter's signups, a cautious guess at click share, and each group's share of the raw answers. Merge any bucket that falls short.
 4. **Write the next email for each bucket** before you add the question. This proves the split is real.
 5. **Build it:** one link per answer, one tag per link, a confirmation page, and a rule that the tag selects the next email.
 6. **Set the default path** and the single repeat of the question.
@@ -79,17 +79,17 @@ Keep the reply invitation. The people who say none of the options fit are tellin
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Casa Verbo offers online Spanish lessons for adults and gains about 500 subscribers a month through a free pronunciation guide.
+*Hypothetical business; numbers are illustrative.* Aperture Lane teaches photography online to adult hobbyists and gains about 500 subscribers a month through a free camera-settings cheat sheet.
 
-The founder reads 40 old replies to her welcome email and finds three recurring reasons: an upcoming trip, a Spanish-speaking partner or in-laws, and work. The question goes into the second email of her sequence:
+The founder reads 40 old replies to her welcome email and finds three recurring reasons: an upcoming trip, wanting better pictures of family, and hoping to earn from photography. The question goes into the second email of her sequence, sent later on the day of signup so the welcome itself stays focused on the cheat sheet:
 
 - I have a trip coming up
-- I want to talk with family or my partner's family
-- I need it for work
+- I want better photos of my family
+- I want to earn money from my photos
 
-Her cautious estimate is that 30 percent will click, or 150 people a month. In the first month the split is 78 for travel, 54 for family and 18 for work. Work would reach only 54 people in a quarter, below her floor of 100, so she does not write a work sequence. The work answer stays as an option, and those subscribers receive the general sequence plus one email about lessons built around their industry's vocabulary.
+Her cautious estimate is that 30 percent will click, or 150 people a month. In the first month the split is 78 for travel, 54 for family and 18 for earning. Earning would reach only 54 people in a quarter, below her floor of 100, so she does not write a sequence for it. The answer stays as an option, and those subscribers receive the general sequence plus one email about her portfolio review.
 
-Travel clickers get an email with the twelve phrases for a first day abroad and a link to the four-week trip course. Family clickers get an email on surviving a fast dinner-table conversation and a link to conversation lessons. Everyone else stays on the default path and sees the question once more, reworded, in email five.
+Travel clickers get an email with five shots to plan before leaving home and a link to the four-week travel course. Family clickers get an email on photographing children who will not sit still and a link to the portraits course. Everyone else stays on the default path and sees the question once more, reworded, in email five.
 
 ## Common Mistakes
 
@@ -114,17 +114,17 @@ Pull up the last 20 replies, survey answers or enquiry messages from new subscri
 **Why:** A bucket only exists if it changes what is sent; two answers with the same next email are one bucket with extra complexity.
 
 ### Q2. A list gains 200 subscribers a month, about a quarter click the question, and one answer attracts a tenth of clickers. What does the size check suggest for that answer?
-- [ ] Write it a full five-email sequence right away
-- [ ] Make it the default path for everyone
-- [ ] Double the number of answers so the split is finer
-- [x] Fold it into a neighbouring bucket or the general path, since it gathers about five people a month
+- [ ] Write it a full five-email sequence right away, before the bucket grows
+- [ ] Make it the default path, so that everyone receives those emails
+- [ ] Double the number of answers so that the split between them is finer
+- [x] Fold it into a neighbouring bucket or the general path
 
 **Why:** 200 × 0.25 × 0.10 is five people a month, far too few to justify separate emails or to learn whether they work.
 
 ### Q3. Sixty percent of new subscribers never click any answer. What is the right way to treat them?
-- [ ] Remove them from the list after a week
-- [ ] Send the question in every email until they answer
-- [x] Send the general sequence and repeat the question once, reworded, a few emails later
-- [ ] Assign them at random to one of the buckets
+- [ ] Remove them from the list after a week, since they are not engaged
+- [ ] Send the question in every email until each of them picks an answer
+- [x] Send the general sequence and repeat the question once, reworded
+- [ ] Assign them at random to one of the buckets so that nobody is left out
 
 **Why:** Non-clickers are the largest group and need a complete default path; one reworded repeat catches the willing without nagging, and guessing a bucket would send people the wrong emails.

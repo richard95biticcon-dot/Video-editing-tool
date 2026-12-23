@@ -24,7 +24,7 @@ A nearby buyer usually picks a business on their phone before they ever see your
 
 Retail marketers used to talk about two moments: the first moment of truth, when a shopper stands at the shelf and chooses, and the second, when they use the product and decide whether it lived up to the promise. In his 2011 Google ebook *Winning the Zero Moment of Truth*, Jim Lecinski argued that a new moment now comes before both. Between the stimulus (an ad, a recommendation, a problem) and the shelf, people look things up: they search, compare, read what other buyers said, and often arrive already decided.
 
-The practical lesson was that you have to be present and convincing in that research step. If you are absent or weak there, the shelf, the counter and the service never get their chance.
+The practical lesson: be present and convincing in that research step, or the counter and the service never get their chance.
 
 ## The Upgrade
 
@@ -53,7 +53,7 @@ Three rules make this a tool rather than a tour.
 4. Only when all five pass do you buy more traffic.
 ```
 
-One caution about stop 1: search and map results change with where the searcher is standing and with their history. Use a private browsing window, search from two or three points in your area, and treat what you see as a sample, not a ranking report. Module 2 covers ranking itself in *Relevance, Distance, Prominence: Work on the Map Ranking Factors You Can Actually Move*.
+One caution about stop 1: search and map results change with where the searcher is standing and with their history. Use a private browsing window, search from two or three points in your area, and treat what you see as a sample, not a ranking report.
 
 ## How to Apply It
 
@@ -85,7 +85,6 @@ She fails three stops. The rule says to list those where the competitor passes (
 - **Auditing from the office desktop.** The buyer is on a phone, often outdoors. Use what they use.
 - **Fixing the stop you find most interesting.** A website redesign feels productive. If the break is at the listing, follow the rule.
 - **Calling your own number from your own phone at a quiet time.** Have someone else call during your busiest hour.
-- **Treating one audit as permanent.** Listings get edited, reviews age, staff change. Re-run it monthly.
 
 ## Action Step
 

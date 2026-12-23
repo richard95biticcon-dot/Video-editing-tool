@@ -97,7 +97,6 @@ The decision rule says: narrow the buyer or make the mechanism measurably easier
 ## Common Mistakes
 
 - **Classifying your market from memory.** You remember the offers you admire. Collect the ten the buyer sees.
-- **Reading the whole page.** Sophistication shows in the lead. Classify the opening and stop.
 - **Treating a stage-five market as a signal to get vague.** Identity offers still need entry criteria and proof from named people; a mood is not an offer.
 - **Inventing a mechanism to match the stage.** If the diagnostic says mechanism and you do not have one, change the delivery first. *Build a Real Mechanism Into the Offer* covers how.
 - **Outshouting the market.** When three rivals have enlarged the claim, a fourth enlargement lowers belief in all of them, yours included.

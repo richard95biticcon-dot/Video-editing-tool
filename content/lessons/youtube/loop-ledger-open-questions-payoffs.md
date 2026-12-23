@@ -22,13 +22,13 @@ A viewer keeps watching while there is something they still want to find out. In
 
 ## The Baseline
 
-In *$100M Leads*, Alex Hormozi breaks a piece of content into three jobs. It has to **hook**: give people a reason to pay attention at all. It has to **retain**: keep them consuming once they have started. And it has to **reward**: leave them feeling the time was well spent, so they come back and tell others. Miss the first and nobody starts. Miss the second and nobody finishes. Miss the third and nobody returns.
+In *$100M Leads*, Alex Hormozi breaks a piece of content into three jobs. It has to **hook**: give people a reason to pay attention at all. It has to **retain**: keep them consuming once they have started. And it has to **reward**: leave them feeling the time was well spent, so they come back for more. Miss the first and nobody starts. Miss the second and nobody finishes. Miss the third and nobody returns.
 
-The model is deliberately general: the same three words cover a short post and an hour-long video.
+He calls the three together a content unit, and the model is deliberately general: a short post is one unit, and a longer piece is several units linked together. He also names curiosity, meaning questions left open in the audience's mind, as a main way to retain.
 
 ## The Upgrade
 
-That generality is the gap. In a ninety-second clip, one hook and one reward can carry the whole piece. In a twelve- or twenty-minute video, "retain" is not one job but a schedule: a series of small hooks and small rewards inside the large one. The model says this must happen. It does not give you a way to plan it or check it.
+For a long video, that leaves the practical work undone. In a ninety-second clip, one hook and one reward can carry the whole piece. In a twelve- or twenty-minute video, "retain" is not one job but a schedule: a series of small hooks and small rewards inside the large one. The book points in that direction. It does not give you a sheet for planning each question or checking that every one is paid off.
 
 An **open loop** is a question the viewer wants answered and has not yet been answered. The **loop ledger** is a table of every loop in your script.
 

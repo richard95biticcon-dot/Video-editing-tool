@@ -27,7 +27,7 @@ In *Permission Marketing*, Seth Godin separates two ways of reaching people. Int
 
 ## The Upgrade
 
-Godin's idea is usually applied to online advertising. It matters more offline, where each interruption costs far more and the path from paper to screen is where most responders are lost. Four parts close that gap.
+Godin's idea is usually applied to online advertising. It matters more offline, where each interruption costs far more and the path from paper to screen is where many responders are lost. Four parts close that gap.
 
 ### Part 1: A page that belongs to the piece
 

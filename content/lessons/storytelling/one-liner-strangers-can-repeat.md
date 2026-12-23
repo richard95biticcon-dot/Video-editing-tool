@@ -23,7 +23,7 @@ The real test of "what do you do?" happens after you leave the room, when the pe
 
 ## The Baseline
 
-Donald Miller introduced the one-liner in *Building a StoryBrand* and developed it with J.J. Peterson in *Marketing Made Simple*. It is a short statement in three parts:
+Donald Miller introduced the one-liner in *Building a StoryBrand*, where it is assembled from four elements: the character, the problem, the plan and the success. He simplified it with J.J. Peterson in *Marketing Made Simple*. That later version is a short statement in three parts:
 
 1. **The problem** your customer has.
 2. **The solution** you offer.

@@ -22,7 +22,7 @@ A spike on the chart feels like growth, and it is addictive. But a spike that ha
 
 ## The Baseline
 
-Lenny Rachitsky and Dan Hockenmaier describe a business's growth as a racecar with four kinds of parts.
+Lenny Rachitsky and Dan Hockenmaier describe a business's growth as a racecar. The original version of their framework has four kinds of parts; a later expanded version adds a fifth, kickstarts, for winning the very first customers.
 
 - **Growth engines** are the self-sustaining mechanisms that produce customers continuously. They list a small number: virality, performance marketing, content and sales.
 - **Turbo boosts** are one-off events that produce a burst and then fade: a launch, a press hit, an event, a stunt, a big promotion.

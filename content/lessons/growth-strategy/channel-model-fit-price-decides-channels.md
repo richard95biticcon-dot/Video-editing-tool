@@ -23,7 +23,7 @@ Your price has already chosen your channels; you may just not have read the verd
 
 ## The Baseline
 
-In his Four Fits essay, Brian Balfour describes channel-model fit as a spectrum. At one end are businesses that earn little per customer and can therefore only use channels that cost almost nothing per customer, such as virality or content created by users. At the other end are businesses that earn a great deal per customer and can afford expensive channels such as field sales. Trouble starts when a business sits at one end of the revenue spectrum and tries to use channels from the other.
+In his Four Fits essay, Brian Balfour describes channel-model fit as a spectrum. At one end are businesses that earn little per customer and can therefore only use channels that cost almost nothing per customer, such as virality or content created by users. At the other end are businesses that earn a great deal per customer and can afford expensive channels such as field sales. He calls the middle of the spectrum the danger zone: revenue per customer is too high for the low-friction, low-cost channels and too low to pay for the expensive ones.
 
 Christoph Janz made the same logic vivid in a well-known post. He described five ways to reach $100 million in annual revenue, each named after an animal:
 
@@ -39,7 +39,7 @@ You cannot hunt flies with a sales team or elephants with a viral loop. The anim
 
 ## The Upgrade
 
-Both ideas tell you the principle. Neither hands a small business a number to check a channel against. The affordable-channel worksheet does.
+Both ideas tell you the principle. Neither hands a small business a number to check a channel against, or a routine for getting out of Balfour's danger zone. The affordable-channel worksheet does both.
 
 ### Step A: your ceiling
 
@@ -65,7 +65,7 @@ Use numbers from your own tests where you have them and conservative guesses whe
 
 ### Step C: check for the stuck middle
 
-The stuck middle is a price too high for strangers to buy without talking to someone, and too low to pay for that someone. The sign: every channel on your sheet is crossed off, or the only survivors do not convert at your price. There are three exits.
+The stuck middle is Balfour's danger zone as a small business meets it: a price too high for strangers to buy without talking to someone, and too low to pay for that someone. The sign: every channel on your sheet is crossed off, or the only survivors do not convert at your price. There are three exits.
 
 | Exit | What you change | When it suits |
 | --- | --- | --- |

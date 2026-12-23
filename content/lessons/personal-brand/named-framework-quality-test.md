@@ -93,7 +93,7 @@ She goes back to seven past projects, two of them disappointing. Three things re
 
 Both disappointing projects involved products bought by one team and used by another, so that becomes the boundary. Step 2 adapts a widely used customer-success idea of an internal champion; she credits it as established practice and notes her change, which is the booked day-30 report.
 
-Her card now reads **One Task, One Owner, Day 30**, for software sold to the team that uses it, not for products where buyer and user differ. It is less catchy, and a head of customer success can argue with every line, which is the point.
+Her card now reads **One Task, One Owner, Day 30**, for software sold to the team that uses it, not for products where buyer and user differ. It is less catchy, and a head of customer success can argue with every line.
 
 ## Common Mistakes
 
@@ -101,7 +101,6 @@ Her card now reads **One Task, One Owner, Day 30**, for software sold to the tea
 - **Hiding the limits.** A stated boundary reads as experience. Buyers trust the expert who says when not to hire them.
 - **Renaming someone else's model.** New labels on a known idea will be recognized. Credit it and show your adaptation.
 - **Building from one case.** One success is an anecdote. Wait for three, and include a failure.
-- **Freezing it.** Date the card and revise it when new cases contradict a step.
 
 ## Action Step
 

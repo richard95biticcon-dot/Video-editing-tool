@@ -30,7 +30,7 @@ His wider argument is that small businesses copy large corporations, which have 
 
 Kennedy's rules are usually read once and agreed with. They change behaviour only when they become a gate: the piece does not go to production until every box is marked pass. Two things are added here.
 
-**A sixth check.** When these rules were written, a response was a call, a coupon or a visit. Now a large share of readers look you up on their phone before doing anything. If what they find is your general homepage, with a different headline and no sign of the offer, the response dies there and your piece gets the blame.
+**A sixth check.** When these rules were written, a response was a call, a coupon or a visit. Now many readers look you up on their phone before doing anything. If what they find is your general homepage, with a different headline and no sign of the offer, the response dies there and your piece gets the blame.
 
 **A strict exemption.** Not every piece must pull a direct response. Advertising meant to make you familiar over years is legitimate. But "it's for brand awareness" is also the most common excuse for a piece that failed the audit, so the exemption comes with a condition.
 

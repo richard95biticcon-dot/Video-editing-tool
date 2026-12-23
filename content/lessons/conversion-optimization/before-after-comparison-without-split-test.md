@@ -133,7 +133,7 @@ Export the last eight whole weeks of conversion rate for your most important pag
 - [ ] The change worked even better than expected
 - [ ] The comparison page should be discarded from the analysis
 - [ ] The noise band was set too narrow
-- [x] Something outside the page, such as demand or a traffic shift, is probably driving both
+- [x] Something outside the page is probably driving both
 
 **Why:** The comparison page shows what happened without the change. If it moved too, the shared cause cannot be the change, so the label is confounded.
 

@@ -22,7 +22,7 @@ Right now a small number of companies are actively trying to buy what you sell. 
 
 ## The Baseline
 
-Brian Halligan and Dharmesh Shah, the founders of HubSpot, named and popularized **inbound marketing** in their book of the same name. Their observation was that buyers had learned to ignore interruption: cold calls, bought lists, trade-show blasts. Those same buyers were going to search engines, blogs and social networks when they had a problem. So the sensible move was to stop chasing strangers and instead be the helpful answer waiting where people search. Publish useful content, make it findable, and convert visitors with clear next steps.
+Brian Halligan and Dharmesh Shah, the founders of HubSpot, named **inbound marketing** and popularized it through their company and their book of the same name. Their observation was that buyers had learned to ignore interruption: cold calls, bought lists, trade-show blasts. Those same buyers were going to search engines, blogs and social networks when they had a problem. So the sensible move was to stop chasing strangers and instead be the helpful answer waiting where people search. Publish useful content, make it findable, and convert visitors with clear next steps.
 
 The idea is sound: being found by someone with a live problem is far more efficient than interrupting someone without one.
 

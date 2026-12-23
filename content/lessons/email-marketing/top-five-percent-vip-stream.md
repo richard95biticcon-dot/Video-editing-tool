@@ -31,7 +31,7 @@ The exact ratio is never precisely 80/20. The durable point is the shape: result
 
 ## The Upgrade
 
-The principle tells you a top group exists. It does not tell you who is in it this month, or what to send them. And it invites a costly misreading: "these people respond most, so mail them most." Your best readers already receive everything. Piling extra promotions on them is how you wear out the people you can least afford to lose.
+Knowing that a top group exists leaves two practical questions open: who is in it this month, and what should they receive? The principle also invites a costly misreading: "these people respond most, so mail them most." Your best readers already receive everything. Piling extra promotions on them is how you wear out the people you can least afford to lose.
 
 Three additions make it usable.
 
@@ -103,22 +103,22 @@ Export your subscribers with their click counts for the last 90 days, sort from 
 
 ### Q1. Your VIP group is 5 percent of the list and drives half your revenue. A colleague proposes adding two extra promotional emails a week just for them. What is the best response?
 - [ ] Agree, because the most responsive people should receive the most offers
-- [ ] Agree, but offer them a deeper discount to offset the volume
+- [ ] Agree, but attach a deeper discount to each extra email so the added volume feels like a reward rather than pressure
 - [x] Decline, hold their sales emails at or below the list's level, and add early access and direct questions instead
 - [ ] Decline, and remove them from all promotions for a quarter
 
 **Why:** The group already gets everything, and wearing them out is the costliest mistake available. The stream improves quality and access while a cap limits pressure.
 
-### Q2. Your blended unsubscribe rate is unchanged, but the VIP row shows unsubscribes tripled this month. What should you do?
-- [x] Treat it as an alarm: cut the VIP promotional cap and review what they were sent
+### Q2. Your blended unsubscribe rate is unchanged, but the VIP row shows a rate three times the list's for the second month running. What should you do?
+- [x] Treat it as an alarm: lower the VIP sales cap and review what they were sent
 - [ ] Ignore it, since the overall rate is stable
 - [ ] Widen the VIP definition so the rate falls
-- [ ] Stop tracking the group separately to avoid overreacting to small numbers
+- [ ] Stop reporting the group separately, since a few hundred people is too small a base to read anything into
 
-**Why:** A small group's losses vanish in list-wide averages, which is exactly why it is tracked on its own line. A sharp rise signals over-asking.
+**Why:** A small group's losses vanish in list-wide averages, which is exactly why it is tracked on its own line. A VIP rate above the list's signals over-asking.
 
 ### Q3. Which definition will produce the most useful VIP group?
-- [ ] Everyone who has ever spent more than a set amount
+- [ ] Everyone whose lifetime spend is above a set amount, since total spend is the truest measure of a customer's value
 - [ ] The 5 percent of subscribers with the highest open rate
 - [ ] The first 500 people who joined the list
 - [x] The top 5 percent by clicks in the last 90 days plus anyone with repeat purchases in that window

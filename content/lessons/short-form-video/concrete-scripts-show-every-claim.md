@@ -24,7 +24,7 @@ A viewer cannot picture "better quality" or "saves you money", so those lines sl
 
 In *Made to Stick*, Chip and Dan Heath list concreteness as one of the six traits of ideas that survive being passed on. Their argument is that people understand and recall things they can see, touch or otherwise sense far more easily than categories and summaries. An abstraction such as "reliability" gives memory nothing to grip; a specific object or scene gives it several handles.
 
-They also explain why experts are the worst offenders. Once you know a subject well, you think in its summaries, and those summaries feel clear to you because you can unpack them. Your audience cannot. The Heaths call this the curse of knowledge, and concreteness is their main cure for it: speak in the particular things a newcomer already recognises.
+They also explain why experts are the worst offenders. Once you know a subject well, you think in its summaries, and those summaries feel clear to you because you can unpack them. Your audience cannot. The Heaths call this the curse of knowledge, and concreteness is one of their chief remedies for it: speak in the particular things a newcomer already recognises.
 
 ## The Upgrade
 

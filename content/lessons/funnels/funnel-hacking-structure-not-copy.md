@@ -81,10 +81,10 @@ Go through the funnel as an ordinary customer. If you buy to see the pages after
 
 | Step | Asks for | Job | Belief | Cannot see | Hypothesis | Check |
 | --- | --- | --- | --- | --- | --- | --- |
-| Ad to quiz | 6 answers | Sort | "There is a plan for my body" | Completion rate | Our buyers need to feel the classes suit their level before paying | Yes: 4 of 5 asked about level |
-| Result page | Email | Capture | "This is personal to me" | Opt-in rate | A level recommendation would be worth an email | Unknown |
-| Free 7-day trial | Card details | Trial | "I can stick with this" | Trial-to-paid rate, refunds | Our buyers need to try a class before committing | Yes: 3 of 5 tried a free video elsewhere first |
-| Day 5 email | Annual plan at a discount | Upsell | "Committing saves money" | Take rate | An annual option should appear before the trial ends | No: nobody mentioned annual |
+| Ad to quiz | 6 answers | Sort | "There is a plan for my body" | Completion rate | Our buyers need to believe the classes suit their level before paying, and a level picker would provide it | Yes: 4 of 5 asked about level |
+| Result page | Email | Capture | "This is personal to me" | Opt-in rate | Our buyers need a personal recommendation before giving an email, and a result page would provide it | Unknown |
+| Free 7-day trial | Card details | Trial | "I can stick with this" | Trial-to-paid rate, refunds | Our buyers need to believe they can keep it up before subscribing, and a free trial would provide it | Yes: 3 of 5 tried a free video elsewhere first |
+| Day 5 email | Annual plan at a discount | Upsell | "Committing saves money" | Take rate | Our buyers need to see a saving before the trial ends, and an annual offer would provide it | No: nobody mentioned annual |
 
 Two hypotheses pass. The owner does not copy the quiz or its wording. She adds a three-option level picker to her sales page and a free first week, both written in her own voice with her own members' results. The annual offer is dropped and the email capture is parked. The test will be judged on paid members per 1,000 visitors after trials have ended, a figure she writes down before launch.
 
@@ -103,17 +103,17 @@ Choose one competitor and go through the first three steps of their funnel. Fill
 
 ### Q1. A competitor has run the same webinar funnel for two years. What can you reasonably conclude?
 - [ ] It is profitable, so you should build the same funnel
-- [x] The structure is worth recording as a hypothesis, but its profitability is unknown to you
+- [x] Its structure is worth testing, but its profit is unknown to you
 - [ ] Webinars are the best funnel type for your market
-- [ ] Their copy must be strong, so reuse the headline
+- [ ] Their copy must be strong after two years, so adapt the headline for your page
 
 **Why:** You cannot see conversion rates, costs or back-end revenue, so duration alone does not prove the funnel pays; it only gives you something to test.
 
 ### Q2. Your teardown produces the hypothesis that buyers need a free sample before purchasing. None of your five recent buyers sampled anything or asked to. What should you do?
-- [ ] Build the sample step anyway, because the competitor uses it
+- [ ] Build the sample step anyway, because a larger competitor relies on it
 - [ ] Build it and copy their sample page to save time
 - [ ] Ask the competitor how well the step performs
-- [x] Drop or park it and raise the question in your next customer conversations
+- [x] Drop or park it, and ask about it in your next customer conversations
 
 **Why:** The timeline check decides what gets built; without evidence from your own buyers, the step answers a need you have not seen.
 

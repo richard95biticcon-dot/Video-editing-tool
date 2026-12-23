@@ -69,14 +69,14 @@ One exception: if your category is so new that almost nobody is searching for it
 1. **List your current entry points.** Every page, form, ad destination and profile link where a stranger can take a first step.
 2. **Assign each to a tier** using the "what they need first" column. Most businesses find everything sits in one row.
 3. **Fill in the coverage check**, including where each entry point leads next.
-4. **Test the ready-now path against your bar.** If it fails, stop and repair it.
+4. **Write down your "converts" bar, then test the ready-now path against it.** If it fails, stop and repair it.
 5. **Build the next missing tier down**, using the fitting format from the table.
 6. **Connect it upward** with one clear next step to the tier above.
-7. **Count leads by tier each month.**
+7. **Count leads by tier each month.** A lead here is anyone who took that tier's entry step.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Portside Cyber provides managed IT security to small law firms for $1,400 a month. Its site has one call to action: "Book a security consultation."
+*Hypothetical business; numbers are illustrative.* Portside Cyber provides managed IT security to small law firms for $1,400 a month. Its site asks visitors to do one thing: "Book a security consultation."
 
 The coverage check shows a ready-now door and two blanks. In the last 30 days, 9 firms booked a consultation and 4 became clients. Partners at the many firms not currently shopping for a provider have nothing to click.
 
@@ -85,7 +85,7 @@ The ready-now path clears the owner's bar, so she moves down one tier.
 - **Open tier:** a 12-question self-assessment, "Would your firm pass a client's security questionnaire?", which returns a score and the three weakest areas. Firms scoring low are shown the consultation booking; the rest are offered a quarterly recheck by email.
 - **Not yet thinking** (added three months later, after the assessment had produced clients): a short article for managing partners on what happens to client deadlines when a firm's document system is locked for a week, ending with a link to the assessment.
 
-In the following quarter the assessment brings in 64 completions, of which 11 book consultations. Those leads take longer to close than direct enquiries, which she expected, so she judges the assessment on clients won within 90 days, not within the month.
+In its first quarter the assessment brings in 64 completions, of which 11 book consultations. Those leads take longer to close than direct enquiries, which she expected, so she judges the assessment on clients won within 90 days, not within the month.
 
 ## Common Mistakes
 
@@ -96,21 +96,21 @@ In the following quarter the assessment brings in 64 completions, of which 11 bo
 
 ## Action Step
 
-Draw the three-row coverage check on a sheet of paper. Write every entry point you have into the row it belongs to, and what each leads to. Circle the highest row with a blank or a dead end. Then write the title of the one asset that would fill it.
+Copy the three-row coverage check onto a sheet of paper. Write every entry point you have into the row it belongs to, and what each leads to. Circle the highest row with a blank or a dead end. Then write the title of the one asset that would fill it.
 
 ## Quiz
 
 ### Q1. A consultant's only entry point, a "book a strategy call" page, turns visitors into clients at a rate she is unhappy with. She wants to launch a weekly educational newsletter to reach people who are not yet looking. What does the ordering rule say?
-- [ ] Launch the newsletter, because the lower tiers are far larger
+- [ ] Launch the newsletter now, because the lower tiers hold far more people
 - [ ] Do both at once, to save time
-- [x] Fix the direct path first, because every educated lead will eventually reach that same page
+- [x] Fix the direct path first, since every educated lead ends up there
 - [ ] Replace the call page with the newsletter sign-up
 
 **Why:** Widening sends more, colder people into a path that does not yet convert the warmest ones. Repair the top tier, then build downward.
 
 ### Q2. Which entry point best fits someone who knows they have the problem but has not decided whether to do anything about it?
-- [ ] A limited-time discount on the main offer
-- [x] A self-assessment that shows how serious the problem is in their case
+- [ ] A limited-time discount on the main offer to prompt a decision
+- [x] A self-assessment that shows how serious their case is
 - [ ] A pricing page with three plans
 - [ ] A general article about industry trends
 

@@ -23,7 +23,7 @@ An open loop is a question you raise and do not answer straight away. It holds a
 
 ## The Baseline
 
-The psychologist George Loewenstein proposed that curiosity arises when a person notices a gap between what they know and what they want to know. The gap feels like a small deprivation, and people act to close it.
+The behavioural economist George Loewenstein proposed that curiosity arises when a person notices a gap between what they know and what they want to know. The gap feels like a small deprivation, and people act to close it.
 
 Chip and Dan Heath brought this into communication in *Made to Stick*. Their reading has two practical consequences. First, a gap has to be opened before information is delivered: tell people the answer before they have the question and it lands as a fact they did not ask for. Second, a gap needs some knowledge on either side of it. People are not curious about a subject they know nothing about, so you often have to supply a little context before the missing piece becomes noticeable.
 

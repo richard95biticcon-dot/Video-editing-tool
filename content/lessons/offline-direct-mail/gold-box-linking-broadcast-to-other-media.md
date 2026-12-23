@@ -24,7 +24,7 @@ Broadcast rarely gets credit because the response shows up somewhere else: in th
 
 Lester Wunderman tells the story in *Being Direct*. His agency's client, the Columbia Record Club, recruited members through print advertising with an order coupon. Television was thought to help, but nobody could say by how much, because the orders arrived on print coupons.
 
-Wunderman's answer was to print a small gold box on the coupon and say nothing about it in print. The television commercials told viewers the secret: find the gold box, write in the number of an extra record, and receive it free. A filled-in box could only come from someone who had seen the commercial and then used the print advertisement. Television's effect on print response could now be counted, and viewers had a reason to go looking for the advertisement.
+Wunderman's answer was to print a small gold box on the coupon and say nothing about it in print. The television commercials told viewers the secret: find the gold box, write in an extra record of their choice, and receive it free. A filled-in box could only come from someone who had seen the commercial and then used the print advertisement. Television's effect on print response could now be counted, and viewers had a reason to go looking for the advertisement.
 
 Two things made it work. The link was a **reward**, not a survey question, so people wanted to use it. And the two media were made to **depend on each other**, instead of running side by side.
 

@@ -105,7 +105,7 @@ Export last month's affiliate orders, label your ten highest-earning affiliates 
 - [ ] The segment drove 40 percent of your growth and should be restored at once
 - [x] Most sales credited to that segment would have happened without it
 - [ ] The test failed because attributed sales changed
-- [ ] Affiliates in other segments must have been cheating
+- [ ] Coupon and deal partners add no value for any merchant
 
 **Why:** Attributed sales fall by definition when a segment is paused. Totals staying inside the normal swing show the store did not depend on those clicks.
 
@@ -121,6 +121,6 @@ Export last month's affiliate orders, label your ten highest-earning affiliates 
 - [x] Most orders arrive minutes after the affiliate click, in sessions that started before it
 - [ ] The affiliate has a high conversion rate
 - [ ] The affiliate's average order value is above the program average
-- [ ] The affiliate sends traffic mainly on weekends
+- [ ] Most of the affiliate's orders come from first-time customers
 
 **Why:** A click that lands after the session began and just before purchase means the shopper was already buying. High conversion alone can also describe an excellent content partner.

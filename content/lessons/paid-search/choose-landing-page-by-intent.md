@@ -22,7 +22,7 @@ Where a click lands is a decision you make once and pay for on every click after
 
 ## The Baseline
 
-In *Advanced Google AdWords*, Brad Geddes teaches that the destination should be the page on your site that best answers the search. He is blunt about the home page: it is built to serve every kind of visitor, so it rarely answers any one search well. The practical instruction is to work backwards from the query: ask what this person wanted, then pick the page where that thing is already in front of them.
+In *Advanced Google AdWords*, Brad Geddes teaches that the destination should be the page on your site that best answers the search. He notes that the home page is rarely the best choice; it is built to serve every kind of visitor, so it seldom answers any one search well. The practical instruction is to work backwards from the query: ask what this person wanted, then pick the page where that thing is already in front of them.
 
 ## The Upgrade
 

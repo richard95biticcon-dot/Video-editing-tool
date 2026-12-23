@@ -26,8 +26,6 @@ Mike Blumenthal, a long-time local search analyst, made the case that the search
 
 Two consequences follow. First, a neglected profile is a neglected front door, however good the website behind it is. Second, website visits undercount your marketing, because a call or a direction request made from the profile never appears in website analytics.
 
-The idea tells you where to look. It does not tell you what to build first.
-
 ## The Upgrade
 
 A homepage is not a form to complete. It is a page arranged around what you want the visitor to do. Apply the same thinking to the profile: sort every element by the **action it earns**, then fill the profile in that order. Platforms add and rename features regularly, so work from the actions, which stay the same.
@@ -64,11 +62,9 @@ MONTHLY PROFILE CHECK (10 minutes, same day each month)
 6. Record three numbers: calls, direction requests, bookings or website clicks.
 ```
 
-Step 3 surprises owners. Profiles can be altered by suggested edits from the public, so a correct profile does not stay correct by itself.
-
 ### The numbers to record
 
-Each month, write down the profile's reported **calls**, **direction requests** and **booking or website clicks**. These reports are approximate and their definitions change, so compare month with month rather than treating any figure as exact. A sudden drop after a change points to what you broke. A slow rise after new photos or services suggests they are working.
+Each month, write down the profile's reported **calls**, **direction requests** and **booking or website clicks**. These reports are approximate and their definitions change, so compare month with month rather than treating any figure as exact.
 
 ## How to Apply It
 
@@ -101,7 +97,6 @@ In the log, the month before the changes shows 61 calls, 48 direction requests a
 - **Filling fields in the order the form presents them.** Work in action order, starting with hours and phone.
 - **Uploading only stock or logo images.** Use real photos that answer where to park and which door to use.
 - **Forgetting holiday hours.** Add special hours before every public holiday, including the days you are open as normal.
-- **Sending the booking button to your homepage.** Link straight to the booking step.
 - **Treating the profile as finished.** Assign the monthly check to a named person, or outside edits and stale details will creep in.
 
 ## Action Step

@@ -22,7 +22,7 @@ A funnel is only useful when every stage means the same thing to everyone and th
 
 ## The Baseline
 
-SiriusDecisions, the research firm later bought by Forrester, gave B2B teams a common vocabulary with its Demand Waterfall. In the version most teams still use, a contact moves through five stages:
+SiriusDecisions, the research firm later bought by Forrester, gave B2B teams a common vocabulary with its Demand Waterfall. In its original and best-known form, a contact moves through five stages:
 
 - **Inquiry:** someone responds to marketing in any way.
 - **Marketing-qualified lead (MQL):** marketing judges the contact worth passing to sales.

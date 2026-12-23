@@ -28,13 +28,13 @@ From that position he is critical of two popular shortcuts. One is the best-prac
 
 ## The Upgrade
 
-"It depends on context" is true and leaves you with nothing to do on a Monday morning. What you need is a way to say **which** context, and a rule for what follows. Two additions provide that.
+"It depends on context" is true and leaves you with nothing to do on a Monday morning. What you need is a way to say **which** context, and a rule for what follows. A sorting step and a four-question check provide both.
 
 ### First, sort the tactic into one of two kinds
 
-**Usability conventions** make a page easier to operate: readable text, buttons that look like buttons, form errors that say what to fix, tap targets large enough for a thumb. These rest on how people see, read and use devices, which varies little between audiences. They transfer reliably. If your page breaks one, fix it without a test.
+**Usability conventions** make a page easier to operate: readable text, buttons that look like buttons, form errors that say what to fix, tap targets large enough for a thumb. These rest on how people see, read and use devices, which varies little between audiences. They transfer reliably. If your page breaks one, fix it without a test. (A test here means a split test, often called an A/B test: the old and new versions are shown to separate groups of visitors over the same period and the results compared.)
 
-**Persuasion tactics** try to change what a visitor decides: shorter or longer copy, urgency messages, removing navigation, social proof placement, discount framing, form length. These depend on what the visitor wants, fears and already knows. They do not transfer reliably. These go through the context check.
+**Persuasion tactics** try to change what a visitor decides: shorter or longer copy, urgency messages, removing navigation, where reviews and testimonials sit, discount framing, form length. These depend on what the visitor wants, fears and already knows. They do not transfer reliably. These go through the context check.
 
 ### Second, run the four-question context check
 
@@ -58,6 +58,8 @@ Compare the source of the tactic with your own site on four points. Answer each 
 Any unknown           -> Count it as a mismatch. A case study that hides its
                          context has not earned your trust.
 ```
+
+Your deciding metric is the one number you chose in advance to judge a change, such as orders per visitor. The backlog is your running list of ideas waiting for a test.
 
 One more filter: if the tactic relies on something untrue, such as a fake countdown or invented stock levels, it is out regardless of score.
 
@@ -115,7 +117,7 @@ Pick one tactic you have been meaning to copy from a competitor, a case study or
 **Why:** Telling people what went wrong and how to fix it rests on how people use forms, not on a particular audience's motivations, so it does not need a context check or a test.
 
 ### Q3. A tactic matches your site on all four questions, and your page gets very little traffic. What does the rule say?
-- [x] Implement it and watch your deciding metric, since a test could not reach a conclusion
+- [x] Implement it and watch your deciding metric
 - [ ] Park it until traffic grows
 - [ ] Run a test anyway and stop when one version looks ahead
 - [ ] Reclassify it as a usability convention

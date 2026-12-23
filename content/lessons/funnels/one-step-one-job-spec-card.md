@@ -85,9 +85,9 @@ The owner, Shauna, writes line 3 for each step as it stands today:
 | Reply email | Read the pricing guide and book a call and check date availability | Fails: three jobs |
 | Consultation call | Decide whether to book | Passes |
 
-She fixes the two failures.
+She fixes the two failures. The 11-field form passes this test; whether it asks too much is a separate question, taken up in the lesson "Set Opt-In Friction on Purpose: How Much to Ask and When".
 
-**Portfolio page — demote.** The real job is the enquiry. The page keeps one button, "Check your date", repeated after each gallery. The social link moves to the footer. Proof number: enquiries divided by portfolio visitors, which last month was 9 from 640.
+**Portfolio page — demote.** The real job is the enquiry. The page keeps one button, "Check your date", repeated after each gallery. The blog and social links move to the footer. Proof number: enquiries divided by portfolio visitors, which last month was 9 from 640.
 
 **Reply email — split.** Shauna already checks the date before replying, so that is her job, not the reader's. The email now says the date is free and asks for one thing: pick a call time from the booking link. The pricing guide moves to the booking confirmation page, where it prepares people for the call. Proof number: calls booked divided by enquiries.
 
@@ -118,16 +118,16 @@ Pick the single step in your funnel that gets the most visitors. Write its five-
 ## Quiz
 
 ### Q1. A webinar registration page has a large "Save my seat" button and, beside it in the same style, "Or buy the course now". What does the second-job test recommend?
-- [ ] Keep both, since more options mean more conversions
+- [ ] Keep both, since visitors who are ready to buy should not have to register first
 - [ ] Remove the registration button and sell directly
 - [ ] Add a third button for people who want neither
-- [x] Keep registration as the one action and move the course offer to a later step
+- [x] Keep registration as the one action; offer the course at a later step
 
 **Why:** Two equally prominent requests are two jobs. The purchase belongs to the step that a registration leads to, where the person is prepared for it.
 
 ### Q2. A card's line 2 reads "Knows our pricing", but the previous step never mentions price. What have you found?
-- [ ] A second job on the previous step
-- [x] A broken handoff: the step assumes a belief nothing upstream created
+- [ ] A second job on the previous step, which should be split in two
+- [x] A broken handoff: nothing upstream created that belief
 - [ ] A missing proof number
 - [ ] A step that should be deleted
 

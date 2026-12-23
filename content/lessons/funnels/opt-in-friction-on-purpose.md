@@ -68,24 +68,24 @@ Cost per lead falls when you remove friction even as the funnel gets worse. Cost
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Rotaflow sells staff-scheduling software to restaurants. Two salespeople can each hold about 20 demos a week. A lead counts as qualified when the business has ten or more staff on rota.
+*Hypothetical business; numbers are illustrative.* Copperleaf Coaches hires out coaches with drivers for group travel. Two coordinators can each hold about 20 quote calls a week. A lead counts as qualified when the group is 30 passengers or more.
 
-The current "Book a demo" form asks only for an email. On $4,000 of monthly spend it produces 400 leads at $10 each. Of those, 60 are qualified, so the cost per qualified lead is about $67. Both reps spend their days discovering that the caller is a student, a sole trader or a competitor, and the average wait for a first reply has reached three days.
+The current "Get a quote" form asks only for an email. On $4,000 of monthly spend it produces 400 leads at $10 each. Of those, 60 are qualified, so the cost per qualified lead is about $67. Both coordinators spend their days discovering that the enquiry is a family of five, a party of eight or a competitor, and the average wait for a first reply has reached three days.
 
 The marketing lead proposes six new fields. The field rule cuts them down:
 
 | Proposed field | Test | Verdict |
 | --- | --- | --- |
-| Number of staff on rota | Route: ten or more gets the demo calendar | Keep, step two |
-| How rotas are built today | Route: spreadsheet users get a migration demo, others the standard one | Keep, step two |
-| Phone number | Deliver: only needed once a demo is booked | Move to the booking page |
+| Number of passengers | Route: 30 or more gets the quote-call calendar | Keep, step two |
+| Kind of trip | Route: multi-day tours get a tour-planning call, others the standard one | Keep, step two |
+| Phone number | Deliver: only needed once a call is booked | Move to the booking page |
 | Job title | Neither | Cut |
-| Company turnover | Neither | Cut |
+| Organisation size | Neither | Cut |
 | How did you hear about us | Neither for routing | Cut from this form |
 
-The new flow: email on step one, two questions on step two. Ten or more staff see the calendar. Fewer than ten see a self-serve trial and a short email course. Anyone who skips step two gets one email asking the staff question with a one-click answer.
+The new flow: email on step one, two questions on step two. Groups of 30 or more see the calendar. Smaller groups see a minibus price list they can book from directly. Anyone who skips step two gets one email asking the passenger question with a one-click answer.
 
-After four weeks on the same spend: 300 leads at about $13 each, of which 75 are qualified. Cost per qualified lead falls to about $53, the reps hold demos only with restaurants that fit, and the first reply goes out the same day. Lead volume fell by a quarter, and the report would have looked like a failure if cost per lead were the headline number.
+After four weeks on the same spend: 300 leads at about $13 each, of which 75 are qualified. Cost per qualified lead falls to about $53, the coordinators hold calls only with groups that fit, and the first reply goes out the same day. Lead volume fell by a quarter, and the report would have looked like a failure if cost per lead were the headline number.
 
 ## Common Mistakes
 
@@ -102,20 +102,20 @@ Open your main opt-in form and list its fields in a column. Next to each, write 
 ## Quiz
 
 ### Q1. A solo consultant's free-call form asks only for an email. She is booked three weeks out, mostly with people who cannot afford her. What should she change?
-- [x] Keep the email on step one and add required routing questions before the calendar appears, with another path for poor-fit leads
+- [x] Email first, then required routing questions before the calendar appears
 - [ ] Remove the form and publish her calendar link openly
-- [ ] Add ten fields to the first step so only serious people apply
+- [ ] Add ten fields to the first step so that only serious, well-funded people apply
 - [ ] Increase ad spend to bring in more leads
 
 **Why:** A person responds to every lead and is already behind, which calls for high friction placed after the email, with routing so nobody is left at a dead end.
 
-### Q2. A form includes "Company size", but every lead gets the same emails and the same call invitation whatever they answer. What does the field rule say?
-- [ ] Keep it, because the data may be useful later
-- [ ] Make it optional
-- [x] Remove it, or give at least one answer a different destination
-- [ ] Move it to the first step so more people see it
+### Q2. A webinar sign-up form asks for email, time zone and job title. Sessions run at different times for different time zones; job title changes nothing a registrant sees or receives. What does the field rule keep?
+- [ ] All three, because the data may be useful later
+- [ ] Email only, because every extra field lowers completions
+- [x] Email and time zone; job title goes
+- [ ] Email and job title, because sales will want to know seniority
 
-**Why:** A field stays only if it routes the lead or is needed for delivery. An answer that changes nothing is pure cost to the person filling it in.
+**Why:** Time zone passes the deliver test, since the right session cannot be offered without it. Job title neither routes nor delivers, so it is pure cost to the person filling it in.
 
 ### Q3. After adding a second step, leads drop from 500 to 380 a month and cost per lead rises. Qualified leads rise from 70 to 90 on the same spend. How should you read this?
 - [ ] The change failed, because volume and cost per lead both got worse

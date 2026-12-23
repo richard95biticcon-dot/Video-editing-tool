@@ -85,7 +85,7 @@ Rule 6 is where most plans fail. Compounding sources get cancelled at week six f
 - Referrals from current customers (seed, compounding): no time given, 1 demo a month.
 - Nothing else.
 
-The actual split was 80 / 20 in name only: the compounding source got zero deliberate effort. Rule 2 is technically met and practically ignored. The list of marinas in their region is also finite, so the spear will slow down.
+Every hour went to the fast source; the compounding one got no deliberate effort. Rule 2 is technically met and practically ignored. The list of marinas in their region is also finite, so the spear will slow down.
 
 **The plan.** With five months of cash, the default 70 / 30 applies: 14 hours fast, 6 hours compounding.
 

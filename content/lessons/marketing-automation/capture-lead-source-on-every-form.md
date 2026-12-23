@@ -24,7 +24,7 @@ A lead that shows up as a name and an email forces whoever follows up to start f
 
 **UTM parameters** are short labels added to the end of a link, such as `utm_source`, `utm_medium` and `utm_campaign`. The name comes from Urchin, the web analytics product Google bought and built into Google Analytics. When someone clicks a tagged link, the labels travel in the page address, and analytics tools read them to report which campaign sent the visit.
 
-The standard next step is to pass those labels into the CRM. You add **hidden fields** to your forms (fields the visitor never sees), and a small script copies the UTM values into them. On submission the values are saved on the new record. Most form tools and CRMs support this, and it remains the right foundation.
+The standard next step is to pass those labels into the CRM. You add **hidden fields** to your forms (fields the visitor never sees), and a small script copies the UTM values into them. On submission the values are saved on the new record. It remains the right foundation.
 
 ## The Upgrade
 
@@ -51,7 +51,7 @@ How did you hear about us?
 
 Use free text, not a dropdown. Dropdowns get the first option picked and hide answers you did not think of. Store the raw answer in a **Self-reported source** field, and once a month sort the answers into a small picklist field (for example: referral, podcast, search, social, event, other).
 
-Self-reported answers and tracked sources will often disagree. Keep both. Tracking tends to record the last click; people tend to remember what made them care.
+Self-reported answers and tracked sources will often disagree. Keep both.
 
 ### Problem 3: Inconsistent values make the fields useless
 

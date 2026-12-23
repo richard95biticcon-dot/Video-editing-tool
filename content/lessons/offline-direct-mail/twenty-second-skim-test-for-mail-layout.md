@@ -24,7 +24,7 @@ Nobody starts a sales letter at the first word and reads to the last. They scan,
 
 Siegfried Vögele, a German direct marketing teacher, built his **dialogue method** on eye-movement studies of people handling mailings. His starting point was the face-to-face sale. In person, a prospect asks questions and the seller answers. A letter cannot hear questions, so it must anticipate them.
 
-Vögele's research found that readers do not move through a page in order. Their eyes jump between elements that stand out, such as pictures, headlines, their own name, emphasised words, the signature and the P.S., pausing briefly on each. He called the pauses fixations. During this first pass the reader is silently asking things like: who is writing, why to me, what is this about, what do I get, what must I do. Each fixation that answers one of those questions is a small yes and earns more attention. Each one that answers nothing is a small no, and enough of those end the dialogue in the bin.
+Vögele's research found that readers do not move through a page in order. Their eyes jump between elements that stand out, such as pictures, headlines, their own name, emphasised words, the signature and the P.S., pausing briefly on each. Eye-movement researchers call these pauses fixations. During this first pass the reader is silently asking things like: who is writing, why to me, what is this about, what do I get, what must I do. Each fixation that answers one of those questions is a small yes and earns more attention. Each one that answers nothing is a small no, and enough of those end the dialogue in the bin.
 
 The method that follows is to place answers where the eye lands.
 

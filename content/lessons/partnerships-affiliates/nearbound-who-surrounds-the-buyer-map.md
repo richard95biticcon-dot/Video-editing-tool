@@ -47,11 +47,11 @@ Any name that appears three or more times in ten goes on the map. One mention is
 | --- | --- | --- |
 | Awareness | Co-publish one useful piece with a trusted voice | New qualified leads from their audience |
 | Evaluation | Offer a reference call with a partner who knows the buyer's setup | Opportunity-to-close rate, assisted versus unassisted |
-| Purchase | Ask a partner who already serves the account for a joint call | Days from proposal to signature |
+| Purchase | Ask a partner who already serves the account for a joint call | Share of proposals signed, and days to signature |
 | Onboarding | Hand setup to a service partner with a fixed checklist | Share of customers live in 30 days |
 | Expansion | Bundle a recommendation with an integration the customer already uses | Upgrade rate among integration users |
 
-**3. The weakest-stage rule.** Write down your conversion rate between each pair of stages. Start with the play for the stage where you lose the largest share of people **and** where at least two names on your map are present. If no mapped name is active at the weakest stage, move to the next weakest. A play with no trusted voice behind it is just outbound.
+**3. The weakest-stage rule.** Write down your conversion rate between each pair of stages. Lead to proposal is evaluation, proposal to signature is purchase, signature to live is onboarding, and live to upgrade is expansion; too few leads arriving at all is awareness. Start with the play for the stage where you lose the largest share of people **and** where at least two names on your map are present. If no mapped name is active at the weakest stage, move to the next weakest. A play with no trusted voice behind it is just outbound.
 
 **4. The customer-benefit check.** Before asking a partner for anything, finish this sentence: "Your client is better off because..." If the only honest ending is that you get a meeting, do not ask. A partner who vouches for something that does not help their client spends trust they cannot easily earn back, and they will not lend it twice.
 
@@ -73,7 +73,7 @@ Ten customer calls produce this tally: a regional veterinary bookkeeping firm is
 
 Stage rates: leads to demos 30 percent, demos to proposals 60 percent, proposals to signed 25 percent, signed to live in 30 days 80 percent. Proposal-to-signed is the leak. Lost-deal notes say owners stall because they fear a messy switch during a busy month.
 
-Two mapped names are active at that stage: the bookkeeping firm, which owners consult on any spending, and the trainer. The play is a reference call. The customer-benefit sentence reads: "Your client is better off because they hear from someone who has seen three clinics switch, including what went wrong, before they commit."
+Two mapped names are active at that stage: the bookkeeping firm, which owners consult on any spending, and the trainer. Proposal to signature is the purchase stage, so the play is a call with a partner who already serves the account. The customer-benefit sentence reads: "Your client is better off because they hear from someone who has seen three clinics switch, including what went wrong, before they commit."
 
 Kennelboard asks the bookkeeping firm to take a 15-minute call with any shared client holding a proposal, and pays for the firm's time at its normal hourly rate whether or not the clinic signs. Over the next ten proposals with shared clients, six sign, against the usual two or three in ten. The sample is small, so Kennelboard runs ten more before calling it standard, and discloses the paid arrangement to every clinic.
 
@@ -92,15 +92,15 @@ Open your last ten closed-won deals. For each, write the one person or product t
 ## Quiz
 
 ### Q1. Your map shows a trusted consultant mentioned seven times. Your weakest stage is onboarding, where the consultant plays no part, but a setup contractor mentioned three times does. Where do you start?
-- [ ] An awareness play with the consultant, because seven mentions beats three
-- [x] An onboarding play with the setup contractor, because that is the weakest stage with a mapped voice present
+- [ ] An awareness play with the consultant, because seven mentions clearly beats three
+- [x] An onboarding play with the contractor, the weakest stage with a mapped voice
 - [ ] Plays at both stages at once to save time
 - [ ] Nowhere until partner software is in place
 
 **Why:** The rule starts at the weakest stage where mapped names are active. The contractor clears the three-mention bar and is present where the funnel leaks.
 
 ### Q2. You want a partner to recommend you to a shared client, and the only benefit you can state is that you would get a meeting. What should you do?
-- [ ] Offer the partner a larger commission to make it worthwhile
+- [ ] Offer the partner a larger commission so that the favour is worth their while
 - [ ] Ask anyway and let the partner judge
 - [ ] Write the recommendation for them so it takes no effort
 - [x] Hold the request until you can name how the client ends up better off

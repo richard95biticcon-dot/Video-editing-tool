@@ -22,7 +22,7 @@ Story is still the fastest way to make a stranger care, but a story on its own n
 
 ## The Baseline
 
-In *DotCom Secrets*, Russell Brunson lays out a five-email welcome sequence modelled on serial television, and he credits Andre Chaperon's story-driven autoresponders as the influence. Each email ends unfinished, so the next one is wanted.
+In *DotCom Secrets*, Russell Brunson lays out a five-email welcome sequence (the automatic series a new subscriber receives) modelled on serial television, and he credits Andre Chaperon's story-driven autoresponders, another name for such automatic series, as the influence. Each email ends unfinished, so the next one is wanted.
 
 | Email | Job in the original |
 | --- | --- |
@@ -70,7 +70,7 @@ Answer three questions:
 2. Is the purchase a considered one, where belief and trust decide more than price and convenience?
 3. Did the person sign up for a perspective or a method, not for a tool, checklist or discount?
 
-Three yes answers: write the story sequence. Two: write the customer-story version and keep it restrained. One or none: send a usefulness-first sequence, five emails that each solve one small problem, and place a short true story in the third.
+Three yes answers: write the story sequence, with yourself as the main character if the story is yours and a customer if it is theirs. Two: write the same sequence in a restrained form, with shorter emails and one practical tip in each. One or none: send a usefulness-first sequence, five emails that each solve one small problem, and place a short true story in the third.
 
 ## How to Apply It
 
@@ -83,15 +83,15 @@ Three yes answers: write the story sequence. Two: write the customer-story versi
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Tidewater Paddle School teaches adult beginners to sea kayak on a three-weekend course priced at $480. People join the list by downloading a guide to choosing a first kayak.
+*Hypothetical business; details are illustrative.* Saltmarsh Paddle School teaches adult beginners to sea kayak on a three-weekend course priced at $480. People join the list by downloading a guide to choosing a first kayak.
 
-The owner, a former outdoor instructor, has no crisis in his past. The rule gives him one yes for a true story (a student's, not his), one yes for a considered purchase, and a no for the signup, which was for a guide. With two yes answers he writes the customer-story version.
+The owner, a former outdoor instructor, has no crisis in his past. The rule gives him one yes for a true story (a student's, not his), one yes for a considered purchase, and a no for the signup, which was for a guide. With two yes answers he writes the restrained form, and because the story is a student's it is the customer-story version, with a tip on choosing or handling a boat in each email.
 
 - **Email 1:** introduces Marta, a student who agreed to share her story and who booked at 56 after avoiding open water for years. Proof: eleven seasons of teaching and a qualified coach on every session.
 - **Email 2:** her first capsize drill, and the minute she nearly walked back up the beach. Proof: her own account of the day.
 - **Email 3:** the realisation that fear of capsizing fades once you have practised getting out calmly. Proof: every student does a supervised wet exit in waist-deep water on day one.
 - **Email 4:** what she did not expect, a regular paddling group and stronger shoulders. Proof: a note from a second student.
-- **Email 5:** the next course dates. Groups are limited to eight because that is the safe ratio for two coaches, and the email says so.
+- **Email 5:** the next course dates. Groups are limited to six because that is as many beginners as the two coaches will take onto open water at once, and the email says so.
 
 ## Common Mistakes
 
@@ -108,15 +108,15 @@ Write your five-sentence story, one sentence per email, with yourself or a conse
 ## Quiz
 
 ### Q1. A software consultant has a steady, undramatic career and several clients willing to share results. Her subscribers joined for her view on a costly decision. Which sequence fits?
-- [ ] The original sequence, with her career rewritten as a near-failure
-- [x] The customer-story version, with one consenting client as the main character
-- [ ] A single sales email with a deadline
-- [ ] No sequence at all, since she has no backstory
+- [ ] The original sequence, with her career rewritten as a near-failure she overcame
+- [x] The customer-story version, with one consenting client as the hero
+- [ ] A single sales email with a deadline, since she has no drama to tell
+- [ ] No sequence at all, because the format depends on a founder backstory
 
-**Why:** She has a true story through a client and a considered purchase, so the five beats work with the customer as hero and no invented drama.
+**Why:** She has a true story through a client, a considered purchase and readers who joined for a perspective, so the story sequence fits, with the client as hero and no invented drama.
 
 ### Q2. Email three of your draft says your method changed everything, and you can find no evidence to put beside it. What does the lesson tell you to do?
-- [ ] Add a stronger adjective so the claim feels more convincing
+- [ ] Add a stronger adjective so that the claim feels more convincing to readers
 - [ ] Move the claim to email five, where the offer is
 - [ ] Leave it, since stories do not need evidence
 - [x] Shrink the claim to something you can support with a specific result
@@ -124,9 +124,9 @@ Write your five-sentence story, one sentence per email, with yourself or a conse
 **Why:** A missing proof beat signals that the claim is larger than your evidence, and skeptical readers discount unsupported claims.
 
 ### Q3. People join a list to get a discount code for printer ink. Which welcome approach is most likely to suit them?
-- [x] A usefulness-first sequence, such as tips for making cartridges last, with any story kept short
-- [ ] A five-part founder drama with cliffhangers
-- [ ] A customer-story sequence about one buyer's emotional journey
-- [ ] Five emails that each repeat the discount with a countdown
+- [x] A usefulness-first sequence, such as tips for making cartridges last
+- [ ] A five-part founder drama with a cliffhanger at the end of each email
+- [ ] A customer-story sequence following one buyer's emotional journey with ink
+- [ ] Five emails that each repeat the discount code beside a countdown timer
 
 **Why:** The purchase is low-consideration and the signup was for a discount, so the rule gives one or zero yes answers and points to plain usefulness.

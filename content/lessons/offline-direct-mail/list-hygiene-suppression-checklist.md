@@ -62,7 +62,7 @@ PRE-MAIL CHECKLIST
 | Suppress | Why | Where the file comes from |
 | --- | --- | --- |
 | People who asked you to stop | Respect, and in many countries a legal duty | Your own opt-out log, updated the day a request arrives |
-| National preference-service registrants | Many countries run a register of people who do not want advertising mail | The register or a mail house that licenses it |
+| National preference-service registrants | Many countries have a register, often run by an industry body, of people who do not want advertising mail | The register or a mail house that licenses it |
 | The deceased | Mailing them distresses families and damages your name | Family notifications, returned mail, commercial deceased files |
 | Current customers, on acquisition offers | A "new customers only" deal sent to a loyal buyer creates a complaint | Your customer file |
 | Recent complainers and open disputes | A promotion in the middle of a complaint makes it worse | Your service or support records |

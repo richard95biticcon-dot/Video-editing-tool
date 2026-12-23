@@ -32,7 +32,7 @@ In *Trustworthy Online Controlled Experiments*, Ron Kohavi, Diane Tang and Ya Xu
 
 ## The Upgrade
 
-The book gives the concepts. What a small team needs is an order of operations, because once you have seen a 30% lift you will find reasons to forgive every warning sign. The fix is a **pre-read checklist**: one person completes it using visitor counts only, with the conversion columns hidden, and the result is opened only if every line passes.
+Knowing the three concepts is the easy part. The order you apply them in is what protects you, because once you have seen a 30% lift you will find reasons to forgive every warning sign. The fix is a **pre-read checklist**: one person completes it using visitor counts only, with the conversion columns hidden, and the result is opened only if every line passes.
 
 | # | Check | Pass condition |
 | --- | --- | --- |
@@ -73,12 +73,13 @@ That is a chi-squared test with a strict threshold, roughly a one-in-a-thousand 
 
 *Hypothetical business; numbers are illustrative.* Fernhaus sells houseplants online. It tests adding a care-guide panel beside the add-to-basket button, split 50/50, and writes an expected range of 0% to 10% more orders.
 
-After three weeks the dashboard shows 31% more orders for the variation. The marketing lead, Odile, runs the checklist before the team meeting:
+After three weeks the test ends. Before anyone opens the result, the marketing lead, Odile, exports the visitor counts alone and starts the checklist:
 
 - **Split:** control 10,600 visitors, variation 10,000. Expected is 10,300 each. Score = 2 x 300 x 300 / 10,300 = 17.5. That is above 10.83. **Fail.**
-- **Surprise:** 31% against an expected ceiling of 10%. **Flag.**
 
-She investigates. The care panel loads a script that delays the analytics tag, so visitors who leave within a second or two are never counted in the variation. The variation is missing about 600 people, nearly all non-buyers, which makes its order rate look far better than it is.
+The result stays closed while she investigates. The care panel loads a script that delays the analytics tag, so visitors who leave within a second or two are never counted in the variation. The variation is missing about 600 people, nearly all non-buyers, which makes its order rate look far better than it is.
+
+Only afterwards does she check what the dashboard would have shown the team: 31% more orders, against an expected ceiling of 10%. The surprise rule would have flagged it as well, but by then the room would already have been arguing for the number.
 
 The developer moves the tag ahead of the panel script. The re-run passes all six lines, with counts of 10,410 and 10,370, and shows a 4% difference that is not conclusive. The panel is kept for its service value and recorded as untested for conversion. Nobody announces a 31% win that would have vanished at the bank.
 
@@ -98,13 +99,13 @@ Open your most recent completed test. Write down the visitor count for each vers
 ### Q1. A 50/50 test finishes with 8,000 visitors in control and 8,600 in the variation, and the variation shows a 12% lift. What should you do?
 - [ ] Ship it, because more visitors in the variation makes the result stronger
 - [ ] Remove 600 random visitors from the variation and recalculate
-- [x] Compute the split score, treat the test as invalid if it fails, find the cause and re-run
+- [x] Compute the split score; if it fails, find the cause and re-run
 - [ ] Extend the test for another week so the counts even out
 
 **Why:** Expected is 8,300 each, giving a score of about 21.7, well above 10.83. The mismatch means something removed or added visitors non-randomly, so the lift cannot be read or repaired.
 
 ### Q2. Why is the checklist completed with the conversion data hidden?
-- [x] Knowing which version is ahead makes people forgive warning signs that would otherwise stop them
+- [x] Seeing who is ahead makes people forgive warning signs
 - [ ] Conversion data is not available until the validity checks have run
 - [ ] Visitor counts are more accurate than conversion counts
 - [ ] It makes the test reach significance sooner

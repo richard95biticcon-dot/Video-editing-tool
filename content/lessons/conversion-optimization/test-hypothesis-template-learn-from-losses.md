@@ -80,34 +80,34 @@ A softer version of the rule catches a subtler waste: if the "what we will belie
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Hearthline Insulation installs loft and wall insulation and takes enquiries through a "Get my quote" page. About 6 percent of visitors submit the form.
+*Hypothetical business; numbers are illustrative.* Alder Barn is a wedding and event venue that takes enquiries through a "Check my date" page. About 6 percent of visitors submit the form.
 
-The marketer's first draft reads: "Test a shorter headline." There is no evidence, audience or reason in it. She goes back to her research. In an exit poll on the quote page, 31 of 80 answers mention not knowing whether a home visit is required. Session recordings show visitors scrolling up and down the form before leaving.
+The marketer's first draft reads: "Test a shorter headline." There is no evidence, audience or reason in it. She goes back to her research. In an exit poll on the enquiry page, 31 of 80 answers ask whether enquiring means paying a deposit or sitting through a sales tour. Session recordings show visitors scrolling up and down the form before leaving.
 
 Her rewritten hypothesis:
 
 ```text
-EVIDENCE:  Because 31 of 80 exit-poll answers ask whether someone has to
-           visit the house, and recordings show back-and-forth scrolling
-           on the form,
+EVIDENCE:  Because 31 of 80 exit-poll answers ask whether an enquiry
+           means a deposit or a sales tour, and recordings show
+           back-and-forth scrolling on the form,
 CHANGE:    we will add a three-line "What happens next" panel beside the
-           form: 10-minute phone survey, written quote within 2 working
-           days, home visit only if you accept,
+           form: availability by email within 1 working day, no deposit
+           to enquire, a viewing only if you ask for one,
 AUDIENCE:  for first-time visitors from search ads on all devices,
-METRIC:    and we expect completed quote requests per visitor to rise,
-MECHANISM: because visitors hold back when they think submitting commits
-           them to a stranger in their home.
+METRIC:    and we expect completed enquiries per visitor to rise,
+MECHANISM: because visitors hold back when they think enquiring commits
+           them to money or a sales meeting.
 ```
 
 Her pre-commitment table:
 
 | Outcome | What we will do | What we will believe |
 | --- | --- | --- |
-| Wins | Ship the panel; add the same wording to ads | Fear of a home visit is a real barrier |
+| Wins | Ship the panel; add the same wording to ads | Fear of being committed by an enquiry is a real barrier |
 | Loses | Remove the panel; poll visitors on what the panel made them think | Naming the process raised a worry or added clutter |
-| No difference | Keep the old page; test the next most voiced worry, cost | The home-visit question is asked but does not decide the outcome |
+| No difference | Keep the old page; test the next most voiced worry, price | The commitment question is asked but does not decide the outcome |
 
-The three actions differ, so the test runs. She also notes one supporting number: the share of quotes that lead to an accepted survey call, in case the panel changes who enquires.
+The three actions differ, so the test runs. She also notes one supporting number: the share of enquiries that lead to a viewing, in case the panel changes who enquires.
 
 ## Common Mistakes
 
@@ -125,7 +125,7 @@ Take the test idea at the top of your list. Write it in the five-part template, 
 
 ### Q1. A team plans to test a new pricing page. The founder has already said the new page goes live next month regardless. What should the marketer do?
 - [ ] Run the test anyway so there is a number to report
-- [x] Skip the test, ship the page, and use the slot for a question with an open answer
+- [x] Skip the test and use the slot for an open question
 - [ ] Run the test with more metrics so something useful shows up
 - [ ] Run the test for half the usual time to save traffic
 
@@ -133,9 +133,9 @@ Take the test idea at the top of your list. Write it in the five-part template, 
 
 ### Q2. Which mechanism statement would make a losing test informative?
 - [ ] The new layout is cleaner and more modern
-- [ ] The variation should perform better than the control
+- [ ] The variation should outperform the control because it follows current best practice
 - [ ] A larger form will be easier to see
-- [x] Visitors abandon because they assume the consultation is a paid service
+- [x] Visitors leave because they assume the consultation is paid
 
 **Why:** It is a claim about what visitors believe, so a loss or a flat result weakens that specific belief and points research elsewhere.
 

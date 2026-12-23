@@ -22,7 +22,7 @@ If no result could make you say "we were wrong", you are not running an experime
 
 ## The Baseline
 
-In *The Lean Startup*, Eric Ries describes a business as a set of beliefs that have not been checked yet. He calls the riskiest of them leap-of-faith assumptions. His build-measure-learn loop exists to check them: build the smallest thing that puts an assumption in front of real customers, measure what they do, and learn whether the assumption holds.
+In *The Lean Startup*, Eric Ries treats a new venture's plan as a set of assumptions that have not been tested yet. He calls the riskiest of them leap-of-faith assumptions. His build-measure-learn loop exists to check them: build the smallest thing that puts an assumption in front of real customers, measure what they do, and learn whether the assumption holds.
 
 The part people skip is the order of thinking. Ries argues that you plan the loop backward. First decide what you need to learn, then what measurement would show it, and only then what to build. A hypothesis in this sense is a prediction specific enough that customer behavior can contradict it.
 

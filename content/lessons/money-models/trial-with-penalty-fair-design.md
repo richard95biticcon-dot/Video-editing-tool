@@ -116,7 +116,7 @@ Write down three things your most successful customers do in their first month. 
 
 ### Q1. Which condition belongs in a fairly designed trial with penalty for an accounting software product?
 - [ ] Leave a five-star review within the first week
-- [x] Connect a bank account and complete the setup checklist within seven days
+- [x] Finish the setup checklist within seven days
 - [ ] Reduce monthly bookkeeping time by half
 - [ ] Refer two other business owners
 
@@ -126,14 +126,14 @@ Write down three things your most successful customers do in their first month. 
 - [ ] Keep the design, since the trial is now profitable either way
 - [ ] Raise the fee so fewer people miss the conditions
 - [ ] Add a fourth condition to increase commitment
-- [x] Find the condition most often missed and loosen it, remove it or add support, until the share falls
+- [x] Loosen, remove or better support the condition missed most
 
 **Why:** The offer exists to create successful paying customers. A large penalty share means it is earning from failure, which is the signal to redesign the conditions.
 
 ### Q3. A customer is charged the trial fee and disputes it, saying they never knew about it. The fee was described in your terms and conditions. What is the fix?
 - [ ] Contest every dispute, since the terms were accepted
 - [ ] Remove the fee entirely
-- [x] State the conditions and fee beside the sign-up button and send a notice with a make-up route before any charge
+- [x] Disclose the fee beside the sign-up button and warn before charging
 - [ ] Move the charge to an earlier date so it happens before customers forget
 
 **Why:** A charge is only fair if the customer understood it before giving a card and was warned before it was applied. Disputes show the disclosure is failing where it matters.

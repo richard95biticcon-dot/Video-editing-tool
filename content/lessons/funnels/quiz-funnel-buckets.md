@@ -104,25 +104,25 @@ In the first month 600 people start and 420 finish, a completion rate of 70 perc
 
 ## Action Step
 
-Draw the bucket table with three rows. For each row write the situation, the next step you already have for it, and a result page headline. If two rows share a next step, merge them and note what you would need to create for a truly different third path.
+Write out the bucket table with three rows. For each row write the situation, the next step you already have for it, and a result page headline. If two rows share a next step, merge them and note what you would need to create for a truly different third path.
 
 ## Quiz
 
 ### Q1. Your quiz sorts people into five types, but all five result pages offer the same course. What is the most useful change?
-- [ ] Add more questions so the types are more accurate
+- [ ] Add more questions so each of the five types is identified more accurately
 - [ ] Give each type a more memorable name
 - [ ] Remove the result pages and send everyone to checkout
-- [x] Redefine the buckets around different next steps, merging any that share one
+- [x] Rebuild the buckets around different next steps, merging duplicates
 
 **Why:** A bucket only justifies the quiz when it leads somewhere different; five labels with one destination means the sorting has no consequence.
 
-### Q2. A question asks "How long have you been dealing with this?" The answer is stored but changes neither the bucket nor anything on the result page or in the emails. What does the cut rule say?
-- [ ] Keep it, since more data is always useful later
-- [x] Delete it, or create tailored content that uses it before putting it back
-- [ ] Move it to the first position in the quiz
-- [ ] Make it optional so completion is unaffected
+### Q2. A skincare quiz asks "How much do you spend on skincare each month?" The answer never changes the bucket, but it decides which of two product tips appears on the result page. What does the cut rule say?
+- [ ] Cut it, because only questions that assign a bucket earn a place
+- [x] Keep it, because its answer changes what the person sees
+- [ ] Keep it, and split each bucket in two by spending level
+- [ ] Move it to an optional survey after the result page
 
-**Why:** A question stays only if it sorts or tailors; one that does neither costs completions and produces data nobody acts on.
+**Why:** A question stays if it sorts or tailors. This one tailors the result page, so it passes; it does not need to become a bucket to earn its place.
 
 ### Q3. Ninety percent of people who complete your quiz land in the same one of its four buckets. What does that most likely indicate?
 - [x] The sorting questions are too blunt to separate real differences in situation

@@ -22,7 +22,7 @@ When every conversion counts as one, the bidding system does the rational thing:
 
 ## The Baseline
 
-In *Customer Centricity*, Peter Fader argues that customers are not equally valuable. A minority account for a large share of future profit, and many others will buy once or cost more to serve than they return. His conclusion is that a business should stop treating the average customer as its target and direct acquisition spending toward the kinds of customers likely to be worth the most.
+In *Customer Centricity*, Peter Fader argues that customers are not equally valuable. A minority account for a large share of future profit, and many others will buy once and never return. His conclusion is that a business should stop treating the average customer as its target and direct its effort, acquisition included, toward the kinds of customers likely to be worth the most.
 
 The difficulty in paid search is practical: a bidding system cannot act on the idea of a better customer. It acts on a number attached to a conversion. The work is deciding what that number should be.
 
@@ -39,7 +39,7 @@ Value signals form a ladder. Each step is closer to true customer worth, demands
 
 Three rules make the ladder safe to use.
 
-**Reset the target whenever the meaning of value changes.** A ROAS target set on revenue is meaningless once you send profit. With profit as the value, break-even is a ROAS of 1, because every dollar of value is already a dollar of margin. Recalculate before you switch, and treat the switch as a major change that triggers a learning period.
+**Reset the target whenever the meaning of value changes.** A ROAS target set on revenue is meaningless once you send profit. With profit as the value, break-even is a ROAS of 1, because every dollar of value is already a dollar of margin. Recalculate before you switch, and treat the switch as a major change that needs its own settling period.
 
 **Adjust by segment only where your records show a real difference.** Platforms let you raise or lower values by conditions such as location, device or audience. Use this when you can show the gap in your own numbers — for example, customers inside your delivery area cost less to serve. A hunch is not grounds for an adjustment.
 

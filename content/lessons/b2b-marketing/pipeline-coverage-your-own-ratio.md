@@ -24,7 +24,7 @@ Three times coverage is the right number only for a team that wins exactly one t
 
 **Pipeline coverage** is open pipeline value divided by the revenue target for a period. If the target is $1 million and open opportunities total $3 million, coverage is 3x. Revenue teams use it as a forward-looking health check: since not every deal closes, you need more pipeline than target, and a multiple of about three is the figure most often passed around.
 
-The practice is sound. A quarter that starts short of pipeline rarely recovers, and coverage is one of the few numbers that says so in advance. The weakness is the borrowed multiple. A team that wins half its qualified deals is over-investing at 3x. A team that wins one in five is heading for a miss and feeling safe.
+The practice is sound. A quarter that starts short of pipeline is hard to rescue, and coverage is one of the few numbers that says so in advance. The weakness is the borrowed multiple. A team that wins half its qualified deals is over-investing at 3x. A team that wins one in five is heading for a miss and feeling safe.
 
 ## The Upgrade
 
@@ -40,7 +40,7 @@ Work it out separately for each segment, and for sources with clearly different 
 
 ### 2. Discount aged pipeline
 
-Deals that have been open far longer than a normal cycle win much less often, yet they sit in the total at full value. Set an age line, for example twice the median cycle for won deals in that segment, and measure the historical win rate of deals that crossed it.
+Deals that have been open far longer than a normal cycle tend to win less often, yet they sit in the total at full value. Set an age line, for example twice the median cycle for won deals in that segment, and measure the historical win rate of deals that crossed it.
 
 ```text
 Effective pipeline = fresh pipeline + aged pipeline x (aged win rate / normal win rate)
@@ -119,7 +119,7 @@ Pull every opportunity that reached your counting stage and resolved in the last
 - [ ] Remove all aged deals from the system immediately
 - [ ] Raise the revenue target, since coverage is above requirement
 
-**Why:** Aged deals win far less often than fresh ones, so counting them at full value overstates coverage; weighting them shows the true position.
+**Why:** Aged deals usually win less often than fresh ones, so counting them at full value can overstate coverage; weighting them by their own measured rate shows the true position.
 
 ### Q3. Marketing proposes counting pipeline from an earlier stage so that coverage rises from 2.8x to 4.5x. Why does this not reduce the risk to the quarter?
 - [x] Win rate from the earlier stage is lower, so the required multiple rises along with the reported one

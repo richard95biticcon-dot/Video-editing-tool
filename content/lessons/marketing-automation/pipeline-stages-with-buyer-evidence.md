@@ -22,7 +22,7 @@ updated: "2026-12"
 
 ## The Baseline
 
-Standard sales-management practice divides the path from first conversation to signed deal into a handful of **stages**, shown as columns in the CRM. Each stage has **exit criteria**: the conditions that must be true before a deal moves to the next column. There is no single originator; this is how sales teams have been managed for decades.
+Standard sales-management practice divides the path from first conversation to signed deal into a handful of **stages**, shown as columns in the CRM. Each stage has **exit criteria**: the conditions that must be true before a deal moves to the next column. There is no single originator.
 
 The practice works for good reasons. Stages give a team shared language, show where deals pile up, and let a manager estimate what is likely to close. In most small businesses, though, the stages are named after the seller's to-do list: *contacted, meeting held, proposal sent, negotiating*. The exit criterion is simply "I did the thing".
 
@@ -43,7 +43,7 @@ For each stage, ask: **what did the buyer say or do that I could show to a scept
 
 ### Change 2: Require the fields that hold the evidence
 
-Each stage gets two or three fields that must be filled before a deal can enter it. Keep it that short. The fields are the evidence, written where automation and reports can read them: *Problem in buyer's words*, *Decision maker*, *Target decision date*. Most CRMs can block a stage change until required fields are complete.
+Each stage gets two or three fields that must be filled before a deal can enter it. Keep it that short. The fields are the evidence, written where automation and reports can read them: *Problem in buyer's words*, *Decision maker*, *Target decision date*.
 
 ### Change 3: Put an age limit on every stage
 
@@ -84,7 +84,7 @@ The rewritten stages:
 
 Re-sorting is uncomfortable. Of the 38 "Quote sent" deals, only 11 have any reply from the buyer, so 11 go to Quote reviewed. Nine never had a confirmed decision maker and step back to Problem confirmed. The remaining 18 have had no buyer response for over two months and are closed with a reason or given a revisit date.
 
-The pipeline total drops sharply, and for the first time it is a number the owner can plan installer capacity around. In the first month the age-limit task fires most often in Site assessed, which reveals a process gap: surveys happen with facilities staff, while the finance director who signs is never invited. The survey booking form gains a question asking who approves the spend.
+The pipeline total drops sharply, and the owner can finally plan installer capacity around it. In the first month the age-limit task fires most often in Site assessed, which reveals a process gap: surveys happen with facilities staff, while the finance director who signs is never invited. The survey booking form gains a question asking who approves the spend.
 
 ## Common Mistakes
 

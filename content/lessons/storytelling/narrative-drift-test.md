@@ -22,7 +22,7 @@ Your narrative is not the document you approved. It is whatever a salesperson sa
 
 ## The Baseline
 
-In *Made to Stick*, Chip and Dan Heath make **Simple** the first quality of an idea that lasts. They do not mean short or dumbed down. They mean finding the core: deciding which single point matters most and being willing to leave out other points that are true and important.
+In *Made to Stick*, Chip and Dan Heath make **Simple** the first quality of an idea that lasts. They do not mean dumbed down, or short for its own sake. They mean finding the core: deciding which single point matters most and being willing to leave out other points that are true and important.
 
 Their illustration is **Commander's Intent**, a practice from military planning. Detailed plans tend to fall apart once events begin. So orders carry a plain statement of the purpose and the desired end state. When the plan no longer fits the situation, people at every level can still act towards the intent without waiting for new instructions.
 
@@ -30,7 +30,7 @@ The parallel for a company is direct. Nobody recites the messaging document. Peo
 
 ## The Upgrade
 
-The Heaths tell you to find the core. They do not give a way to check that it has been found, and the people who wrote it cannot judge, because they know it too well. The upgrade is a measurement.
+The Heaths tell you to find the core. They do not give a routine for measuring whether it has been found, and the people who wrote it cannot judge, because they know it too well. The upgrade is a measurement.
 
 **Step one: three beats.** Cut the narrative to three sentences, each no longer than about twelve words and each sayable in one breath:
 

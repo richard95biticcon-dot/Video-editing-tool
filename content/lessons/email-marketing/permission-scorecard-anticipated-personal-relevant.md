@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-An email address is not the asset. The willingness of the person behind it to hear from you is. That willingness is granted for a specific thing, it can shrink or grow with every send, and it now has two judges: the subscriber and the mailbox provider watching how subscribers react. Score your emails against it and you can see trouble while it is still cheap to fix.
+An email address is not the asset. The willingness of the person behind it to hear from you is. That willingness is granted for a specific thing, it can shrink or grow with every send, and it now has two judges: the subscriber and the mailbox provider (the service that runs their inbox) watching how subscribers react. Score your emails against it and you can see trouble while it is still cheap to fix.
 
 ## The Baseline
 
@@ -49,10 +49,10 @@ A stream scoring 5-6 is healthy. A 3-4 needs work on its lowest test. A 0-2 shou
 | Test | Signal to watch | When it drops |
 | --- | --- | --- |
 | Anticipated | Spam complaints and unsubscribes per send | Restate at signup and in the welcome email what arrives and how often, then keep to it |
-| Personal | Replies per send | Write to one segment, ask a question a person would answer, send from a monitored address |
+| Personal | Replies per send | Write to one segment (one defined group within the list), ask a question a person would answer, send from a monitored address |
 | Relevant | Click rate (clicks divided by delivered emails) | Change the topic or the audience for that stream, not the subject line |
 
-Opens are left out on purpose. Privacy features in some mail apps record opens that no human made, so opens are a weak proxy for permission.
+A spam complaint is a reader pressing the report-spam button; your email platform counts them for each send. Opens are left out on purpose. Privacy features in some mail apps record opens that no human made, so opens are a weak proxy for permission.
 
 Do not compare your numbers with someone else's benchmark. Compare each stream with its own last eight sends. A complaint rate that doubles against your own baseline is the warning, whatever the absolute number.
 
@@ -62,7 +62,7 @@ Do not compare your numbers with someone else's benchmark. Compare each stream w
 2. **Find the promise.** For each stream, look at the form or page where people joined. Write down what it said they would get and how often.
 3. **Score each stream 0-2 on the three tests.** Use the last three emails from that stream as evidence, not your intentions.
 4. **Pull the three signals** for the last eight sends of each stream: complaints and unsubscribes per send, replies, click rate.
-5. **Circle the lowest test per stream** and apply the matching fix from the table. Fix one test at a time.
+5. **Circle the lowest test per stream** and apply the matching fix from the table. Fix one test at a time; on a tie, start with Anticipated, because unexpected mail is what draws complaints.
 6. **Re-score in 30 days.** If a stream is still at 2 or below, pause it.
 
 ## Worked Example
@@ -96,25 +96,25 @@ Draw the three-test table on one page. List your email streams down the side, op
 ## Quiz
 
 ### Q1. A fitness studio promised "a weekly class timetable" at signup, then began sending supplement promotions three times a week. Complaints per send have tripled. Which test is failing first?
-- [x] Anticipated, because subscribers were never told these emails would arrive
-- [ ] Personal, because the emails do not use first names
-- [ ] Relevant, because supplements are unrelated to fitness
-- [ ] None, because everyone opted in legally
+- [x] Anticipated, because nobody was told these emails would come
+- [ ] Personal, because the emails do not address subscribers by their first names
+- [ ] Relevant, because supplements have nothing to do with a fitness studio's members
+- [ ] None, because everyone on the list opted in legally
 
 **Why:** Rising complaints signal mail people did not expect. Supplements may even be relevant, but the stream goes beyond the promise made at signup.
 
 ### Q2. Your newsletter scores 2 on Anticipated and 2 on Relevant, but replies have always been near zero. What is the most useful next move?
-- [ ] Send more often so readers feel closer to you
-- [ ] Add the subscriber's first name to the subject line
-- [ ] Leave it alone, since replies do not matter
-- [x] Write one issue for a single segment, end with a specific question, and send from an address someone reads
+- [ ] Send more often, so that readers come to feel closer to you over time
+- [ ] Add the subscriber's first name to the subject line and the greeting
+- [ ] Leave it alone, since replies have no bearing on any permission test
+- [x] Write one issue for one segment and end with a specific question
 
 **Why:** Replies are the signal for Personal. A merge tag does not make content personal; writing for a defined group and inviting an answer does.
 
 ### Q3. One of your four streams scores 1 out of 6 while the others score 5 or 6. Overall list numbers look fine. What does the scorecard tell you to do?
-- [ ] Nothing, because the list average is healthy
-- [ ] Rewrite the subject lines for all four streams
-- [x] Pause or rebuild the weak stream, since it is spending permission the others earned
-- [ ] Move the weak stream to a different sending time
+- [ ] Nothing, because averaged across four streams the list still looks healthy
+- [ ] Rewrite the subject lines on all four streams to lift engagement everywhere
+- [x] Pause or rebuild the weak stream before its next send
+- [ ] Move the weak stream to a different day and time, when fewer emails compete
 
-**Why:** Averages hide a stream that is damaging trust and engagement. A 0-2 score means pause or rebuild that stream specifically.
+**Why:** Averages hide a stream that is spending the permission the others earned. A 0-2 score means pause or rebuild that stream specifically.

@@ -78,9 +78,9 @@ Track it monthly alongside the completion rate (completions divided by starts). 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Lanternhouse Advisory helps small charities keep the donors they already have. Its paid retention review covers five dimensions, so its scorecard, "The Donor Retention Check", uses the same five: donor records, thanking, reporting back, renewal asks and lapsed-donor follow-up.
+*Hypothetical business; numbers are illustrative.* Thistledown Advisory helps small charities keep the donors they already have. Its paid retention review covers five dimensions, so its scorecard, "The Donor Retention Check", uses the same five: donor records, thanking, reporting back, renewal asks and lapsed-donor follow-up.
 
-Fifteen questions, such as "Did every first-time donor last quarter get a personal thank-you within a week?" Maximum score 30. Bands are set before launch: 24 to 30 strong, 13 to 23 mixed, 12 or under leaking. The word "leaking" also appears if the charity answers no to both lapsed-donor questions, and the report states that reason.
+Fifteen questions, such as "Did every first-time donor last quarter get a personal thank-you within a week?" Maximum score 30. Bands are set before launch: 24 to 30 strong, 13 to 23 mixed, 12 or under leaking. The word "leaking" also appears if the charity answers no to all three lapsed-donor questions, and the report states that reason.
 
 Profile questions: number of fundraising staff and whether the charity keeps a donor database. The niche is charities with one to five fundraisers.
 

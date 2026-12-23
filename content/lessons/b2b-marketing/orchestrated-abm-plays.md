@@ -11,7 +11,7 @@ objectives:
   - "Apply a relevance test to each touch so coordination does not turn into synchronized spam"
   - "Measure a play by accounts reaching its exit criterion compared with similar accounts outside it"
 builds_on:
-  - "Jon Miller (Engagio) — account-based everything: coordinated plays across marketing, sales development, sales and executives"
+  - "Jon Miller (Engagio), adopting a term from the analyst firm TOPO — account-based everything: coordinated plays across marketing, sales development, sales and executives"
 tags: ["abm", "plays", "orchestration", "sales-development", "triggers"]
 updated: "2026-12"
 ---
@@ -22,7 +22,7 @@ A target account experiences your company as one sender. When marketing runs ads
 
 ## The Baseline
 
-Jon Miller, co-founder of Engagio, argued that account-based work cannot belong to marketing alone. His term was **account-based everything**: marketing, sales development, sales and executives, and later customer success, acting together on the same named accounts.
+Jon Miller, co-founder of Engagio, argued that account-based work cannot belong to marketing alone. The term he championed, which he credits to the analyst firm TOPO, was **account-based everything**: marketing, sales development, sales and customer success, with executives drawn in, acting together on the same named accounts.
 
 The working unit in that approach is the **play**: a planned series of touches across channels and across people, aimed at specific roles in an account for a specific purpose. An email from the SDR, a piece of direct mail, a targeted ad and a call from an executive are designed as one sequence, so each builds on the last. Orchestration is the discipline of running those plays so the teams move in step.
 

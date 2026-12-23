@@ -108,7 +108,7 @@ Copy the timeline template into a document. Choose five buyers from the last 90 
 ## Quiz
 
 ### Q1. Four of five buyers tell you they left your pricing page to search for what others charge, then came back days later. How should you mark and treat that event?
-- [ ] Owned, because it began on your pricing page
+- [ ] Owned, because it began on your pricing page and ended there too
 - [ ] Unowned, so there is nothing to do about it
 - [x] A gap: give price context on the page they left from
 - [ ] Ignore it, because all four bought anyway
@@ -126,7 +126,7 @@ Copy the timeline template into a document. Choose five buyers from the last 90 
 ### Q3. One buyer in five says she found you through a niche podcast you have never heard of. What is the sound next move?
 - [ ] Shift your ad budget into podcast sponsorship
 - [ ] Discard the timeline as an outlier
-- [ ] Add a podcast stage to the journey map for all buyers
+- [ ] Add a podcast stage to the journey map you draw for all buyers
 - [x] Record it, and act only if it recurs in further timelines
 
 **Why:** The three-of-five rule separates patterns from anecdotes. A single mention is worth noting and watching, not rebuilding the funnel around.

@@ -75,7 +75,7 @@ Choose the design with the higher total collected, provided its 30-day cash stil
 5. **Use this wording for the step down:**
 
 ```text
-"Most people take care of it in one payment of [full price].
+"The simplest way is one payment of [full price].
 If spreading it out works better, it's [N] payments of [amount],
 [plan total] in all. Which suits you?"
 ```
@@ -84,9 +84,9 @@ If spreading it out works better, it's [N] payments of [amount],
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Gridline School runs a 12-week online UX design course for career changers at $2,400. It costs $350 to acquire a student and about $200 a month to deliver the course to each one.
+*Hypothetical business; numbers are illustrative.* Signal Path produces and launches podcasts for independent consultants, as a 12-week launch package at $2,400. It costs $350 to acquire a client and about $200 a month in editing time to deliver the package to each one.
 
-The current checkout leads with "6 payments of $420" ($2,520 in total) and mentions pay-in-full below. Checking it against the rules:
+The current order page leads with "6 payments of $420" ($2,520 in total) and mentions pay-in-full below. Checking it against the rules:
 
 - **Rule 1:** minimum first payment is $350 + $200 = $550. The plan collects $420. Fail.
 - **Rule 2:** delivery lasts three months; the plan runs six. Fail.
@@ -102,7 +102,7 @@ The redesign: $2,520 ÷ $550 = 4.58, rounded down to 4; delivery periods = 3; th
 | Collected after first payment | 80% of the remaining $2,100 | 92% of the remaining $1,680 |
 | Total collected | $72,000 + $147,000 = $219,000 | $108,000 + $131,208 = $239,208 |
 
-Acquiring 100 students cost $35,000 either way. The new design brings in about $53,000 more inside 30 days and about $20,000 more overall, mostly because fewer payments fall after the course has ended. The school will replace these estimated shares with real ones after two intakes, and will check that total enrolments have not fallen by more than the gain.
+Acquiring 100 clients cost $35,000 either way. The new design brings in about $53,000 more inside 30 days and about $20,000 more overall, mostly because no payment now falls due after the launch is finished. The studio will replace these estimated shares with real ones after two quarters, and will check that total sign-ups have not fallen by more than the gain.
 
 ## Common Mistakes
 
@@ -119,7 +119,7 @@ Calculate your minimum first payment and your instalment ceiling for one offer. 
 ## Quiz
 
 ### Q1. Your service costs $500 to acquire a customer and $300 a month to deliver over four months. The plan total is $4,000. How many instalments do the rules allow?
-- [ ] Eight, because smaller payments close more sales
+- [ ] Eight, because smaller payments usually close more sales
 - [x] Four, because delivery length is the tighter limit
 - [ ] Five, because $4,000 divided by $800 is five
 - [ ] Two, because the first payment should be half
@@ -129,15 +129,15 @@ Calculate your minimum first payment and your instalment ceiling for one offer. 
 ### Q2. A course page shows "$99 a month" in large type and the twelve-month total only inside the terms. What is the problem?
 - [ ] Monthly prices should never be shown
 - [ ] The monthly amount is too low to feel credible
-- [ ] Pay-in-full should be removed so the plan stands alone
-- [x] The total cost is hidden, so the per-payment framing misleads instead of informing
+- [ ] Pay-in-full should be removed so the plan can stand alone on the page
+- [x] The total cost is hidden, so the per-payment framing misleads
 
 **Why:** Small periodic amounts are persuasive, which is exactly why the plan total has to sit beside them. A cost that only appears in the terms is a hidden term.
 
 ### Q3. After adding an easier plan, enrolments rise 10 percent but total collected per 100 buyers falls. What should you conclude?
-- [x] The plan is shifting full payers onto instalments or adding buyers who do not complete, and needs redesigning
-- [ ] The plan is working because more people bought
+- [x] The terms are costing more than the extra buyers bring in
+- [ ] The plan is working, because adding buyers is what a downsell is for
 - [ ] The price should be cut to raise enrolments further
 - [ ] Collected cash is not relevant to a downsell
 
-**Why:** The goal is more money collected, not more sign-ups. Falling total collected means the terms or the order of presentation are costing more than the extra buyers bring in.
+**Why:** The goal is more money collected, not more sign-ups. Falling total collected means the plan is moving full payers onto instalments or adding buyers who stop paying, so the terms or the order of presentation need redesigning.

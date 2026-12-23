@@ -23,7 +23,7 @@ Every story is edited; a story nobody edited is a transcript. The question is wh
 
 ## The Baseline
 
-In *Storyworthy*, Matthew Dicks, who tells true personal stories on stage, is frank that storytellers alter reality in limited ways for the audience's benefit. He leaves out people and events that do not serve the story (omission). He squeezes time so that things which happened across days sit closer together (compression). He folds several moments into one scene (conflation). His boundary is firm in one direction: you may take things away or rearrange them, but you do not add something that was not there.
+In *Storyworthy*, Matthew Dicks, who tells true personal stories on stage, is frank that storytellers alter reality in limited ways for the audience's benefit. He leaves out people and events that do not serve the story (omission). He squeezes time and distance so that things which happened across days sit closer together (compression). He gathers a feeling that built up over a longer stretch into one scene (conflation). He also lets events be reordered and a forgotten detail be filled with a reasonable assumption. The limit he sets: these changes shape what happened, for the listener's sake, and never make up events that did not take place.
 
 This is a clear, workable rule for the stage. The audience knows they are hearing a crafted performance, and nothing rides on it except their evening.
 

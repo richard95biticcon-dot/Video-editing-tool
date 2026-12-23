@@ -51,7 +51,7 @@ Score each failure from 1 to 5 on **damage** (what it costs per day unnoticed) a
 A machine may act alone only when all three are true:
 
 - **Certain:** the condition is a fact, not a judgment. A page returning an error is a fact. "Performance looks weak" is a judgment.
-- **Reversible:** the action can be undone in one click with nothing lost. Pausing is reversible. Changing a target resets learning.
+- **Reversible:** the action can be undone in one click with nothing lost. Pausing is reversible. Changing a target alters what bidding aims for and takes weeks to judge.
 - **Urgent:** every hour of delay costs money.
 
 Everything else gets an alert and a person. By this rule, only the broken destination check and the hard budget cap earn the right to pause anything.
@@ -101,7 +101,7 @@ Three weeks later the rebuild changes one city's page address. The script finds 
 ## Common Mistakes
 
 - **Building all five at once.** You will not know which one is misfiring. Add one at a time.
-- **Letting scripts change bids or targets.** That fights the platform's bidding and resets learning. Keep automatic actions to reversible stops.
+- **Letting scripts change bids or targets.** That fights the platform's bidding and muddies every later comparison. Keep automatic actions to reversible stops.
 - **Alerts that fire daily.** People stop reading them. Raise the threshold until an alert means something.
 - **Running AI-written code unread.** Insist on log-only mode and a plain-language list of changes first.
 - **No owner for the alert.** An alert nobody is responsible for is decoration. Name the person and the response.

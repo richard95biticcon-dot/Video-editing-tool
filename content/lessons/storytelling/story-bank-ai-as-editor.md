@@ -24,7 +24,7 @@ Most companies do not have a shortage of stories. They have a shortage of storie
 
 In *Storyworthy*, Matthew Dicks describes a habit he calls Homework for Life. At the end of each day you ask what the most story-worthy moment of that day was and record it in a sentence or two, in a spreadsheet. Not the whole story, just enough to bring it back later.
 
-He makes two claims for it. Over time you collect far more usable material than you expected, because small moments turn out to be the ones audiences connect with. And the habit changes what you notice: once you are looking for moments, you start seeing them.
+He makes two claims for it. You collect far more usable material than you expected, because small moments are the ones audiences connect with. And once you are looking for moments, you start seeing them.
 
 ## The Upgrade
 
@@ -72,7 +72,7 @@ Here is a story record. Do not add any facts.
    Mark any place where you needed a fact that is missing as [MISSING].
 ```
 
-**The trace check:** before anything is published, a human highlights every factual statement in the draft and matches it to a line in the record. Anything that cannot be traced is deleted or taken back to the witness. No exceptions for details that "sound right"; plausible invented detail is exactly what a language model is good at producing.
+**The trace check:** before anything is published, a human highlights every factual statement in the draft and matches it to a line in the record. Anything that cannot be traced is deleted or taken back to the witness. No exceptions for details that "sound right".
 
 Check consent and your AI tool's data terms before pasting customer information into it. Privacy rules differ by country, and this is educational guidance, not legal advice.
 
@@ -104,7 +104,6 @@ After eight weeks the bank holds 19 entries. The coverage count shows six for si
 - **Writing the polished story at capture.** That slows the habit until it stops. Capture facts in five sentences; shape later.
 - **Reconstructing quotes from memory.** If the words were not recorded at the time, describe what was said without quotation marks.
 - **Letting AI fill a [MISSING] marker.** A gap is a question for the witness. If nobody knows, the detail stays out.
-- **Treating the bank as approved.** An entry is internal until the consent field says otherwise.
 
 ## Action Step
 

@@ -118,7 +118,7 @@ Pick the one creator you are most tempted to hire. Open their last 20 posts, wri
 - [x] The audience remembers the creator and the sketch and forgets the product
 - [ ] The creator's meanings will transfer onto the product too strongly, crowding out yours
 - [ ] The audience overlap will be too narrow
-- [ ] The comments will be too detailed to moderate
+- [ ] Viewers will stop trusting the creator's other recommendations
 
 **Why:** This is Ogilvy's warning in creator form: when the product is peripheral, the personality keeps the attention. The centrality item exists to catch it.
 

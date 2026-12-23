@@ -33,7 +33,7 @@ Hopkins tells you to test. He says much less about how tests mislead. That is th
 
 **1. Decide the question before you start.** Write down what you are comparing and what you expect. A test examined afterwards for any pattern at all will always offer one.
 
-**2. Choose the right yardstick.** Kohavi's book stresses picking one evaluation measure that reflects long-term value, not a short-term number that is easy to move. For packaging, clicks are the easy number. A misleading thumbnail can win on clicks and lose viewers seconds later. Judge by watch time gained. The platform's own test feature has reported results in terms of watch time for this reason; whatever the interface shows when you read this, use the measure closest to time watched.
+**2. Choose the right yardstick.** The book stresses picking one evaluation measure that reflects long-term value, not a short-term number that is easy to move. For packaging, clicks are the easy number. A misleading thumbnail can win on clicks and lose viewers seconds later. Judge by watch time gained. The platform's own test feature has reported results in terms of watch time for this reason; whatever the interface shows when you read this, use the measure closest to time watched.
 
 **3. Do not stop on an early lead.** Early results swing widely because few viewers have been counted. Checking daily and ending the test the moment your favorite is ahead is called peeking, and it turns noise into false wins. Let the test run to the end the platform sets, or to the date you wrote down.
 

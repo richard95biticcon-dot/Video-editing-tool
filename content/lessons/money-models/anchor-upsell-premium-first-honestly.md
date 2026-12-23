@@ -114,14 +114,14 @@ Write your premium and standard options side by side. Under each, list what the 
 - [ ] A package priced at triple the standard one with the same deliverables and a fancier name
 - [ ] A tier you have never delivered and would have to subcontract in a hurry
 - [ ] A top tier you describe in five words before moving on to the one you want to sell
-- [x] A tier with specific extra deliverables you can cost out, that you have capacity for and explain in full
+- [x] A tier with costed extras that you have capacity for and explain in full
 
 **Why:** It satisfies glad-to-deliver, real-value and equal-seriousness. Each other option fails one of the three.
 
 ### Q3. You start leading with a premium option. Premium take rate is 12%, but overall close rate falls from 60% to 45%. What is the most sensible reading?
 - [ ] The anchor is working and the drop is unrelated
 - [ ] The premium should be removed because 12% is too low
-- [x] The first number may be driving buyers away, so revisit how and when both options are presented
+- [x] The first price may be driving buyers away, so revisit how both are presented
 - [ ] Standard close rate no longer matters once premium sells
 
 **Why:** A real anchor that lowers total sales is still a net loss. Presenting both options together and clarifying who each suits is the first thing to fix.

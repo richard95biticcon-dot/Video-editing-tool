@@ -11,7 +11,7 @@ objectives:
   - "Test each branch to separate true inputs from outcomes that only look actionable"
   - "Tag every backlog idea with the single input it is meant to move"
 builds_on:
-  - "John Cutler and the Amplitude team — The North Star Playbook: input metrics that drive the north star"
+  - "John Cutler and Jason Scherschligt (Amplitude) — The North Star Playbook: input metrics that drive the north star"
 tags: ["north-star-metric", "metric-tree", "input-metrics", "experiment-backlog"]
 updated: "2026-12"
 ---
@@ -22,9 +22,9 @@ You cannot work on a north star directly. It moves only because smaller things u
 
 ## The Baseline
 
-*The North Star Playbook*, written by John Cutler with the Amplitude team, argues that a north star metric on its own is close to useless. It becomes a working tool only when paired with a small set of **input metrics**: factors the team can influence directly and that together drive the north star. The north star is the shared destination; inputs are what teams own, plan around and report on.
+*The North Star Playbook*, written by John Cutler and Jason Scherschligt at Amplitude, argues that a north star metric is not enough on its own. It becomes a working tool only when paired with a small set of **input metrics**: factors the team can influence directly and that together drive the north star. The north star is the shared destination; inputs are what teams own, plan around and report on.
 
-The playbook also warns against inputs that are simply the north star sliced a different way. An input should be something work can change, and you should hold a believable reason why changing it lifts the number above it.
+Read that way, an input is not just the north star sliced a different way. It should be something work can change, and you should hold a believable reason why changing it lifts the number above it.
 
 ## The Upgrade
 

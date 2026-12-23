@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Before a careful buyer gives you an email address or a card number, they check up on you in places your funnel does not reach. What they find sets the level of trust they arrive with, or decides that they never arrive. You can run those same checks in under an hour, and the weakest result is often a cheaper fix than anything on your landing page.
+Before a careful buyer gives you an email address or a card number, they check up on you in places your funnel does not reach. What they find sets the level of trust they arrive with, or decides that they never arrive. You can run those same checks in under an hour, and the weakest result is often a cheaper fix than anything on your landing page (the page your ad or link sends people to).
 
 ## The Baseline
 
@@ -76,17 +76,17 @@ You do not control these places, so patches work on the sources, never on the ap
 
 ## Worked Example
 
-*Hypothetical business; details are illustrative.* Northgate Physio is a two-therapist clinic that runs local ads to a booking page offering a first assessment for $65. The ads get clicks, but few clicks turn into bookings.
+*Hypothetical business; details are illustrative.* Tappet Lane Motors is an independent car repair garage that runs local ads to a booking page offering a brake inspection for $65. The ads get clicks, but few clicks turn into bookings.
 
 The owner runs the audit on her phone:
 
-1. **Brand search — Patch (absence).** The map listing shows opening hours from before the clinic moved to six days a week.
-2. **Reviews — Patch (warning).** Forty-one reviews, mostly good, but the most recent is a one-star complaint about a cancelled appointment, four months old, with no reply.
+1. **Brand search — Patch (absence).** The map listing gives a name and an address but no description of what the garage works on.
+2. **Reviews — Patch (warning).** Forty-one reviews, mostly good, but the most recent is a one-star complaint about a cancelled booking, four months old, with no reply.
 3. **Social profiles — Pass.** Posted last week.
-4. **AI assistant summary — Patch (warning).** One assistant states the clinic does not treat sports injuries, apparently from an old services page. Sports injuries are half its work.
+4. **AI assistant summary — Patch (warning).** One assistant states the garage does not work on hybrid cars, apparently from an old services page. Hybrids are half its work.
 5. **Community voice — Pass.** One neutral mention in a local group.
 
-Ranking: the unanswered complaint and the wrong fact are warnings, so they come first. She replies to the review that day, explaining the cancellation and what changed. She then rewrites the services page so its first line names sports injuries, and matches that wording on the map listing and profiles, correcting the hours at the same time. At her next quarterly audit the complaint has a reply beside it, and she rechecks the assistant's answer instead of assuming it has caught up.
+Ranking: the unanswered complaint and the wrong fact are warnings, so they come first. She replies to the review that day, explaining the cancellation and what changed. She then rewrites the services page so its first line names hybrids, and matches that wording on the map listing and profiles, which fills in the missing description at the same time. At her next quarterly audit the complaint has a reply beside it, and she rechecks the assistant's answer instead of assuming it has caught up.
 
 ## Common Mistakes
 
@@ -103,7 +103,7 @@ Set a 15-minute timer. In a private window on your phone, run checks 1, 2 and 4 
 
 ### Q1. Your audit finds two patches: you have no mentions at all in the forum your buyers use, and your top review is an unanswered complaint. Which comes first?
 - [ ] The forum, because communities influence buyers most
-- [x] The complaint, because a warning turns buyers away while an absence only fails to help
+- [x] The complaint, because a warning outranks an absence
 - [ ] Neither, until the landing page has been rewritten
 - [ ] Both together, to save time
 
@@ -113,14 +113,14 @@ Set a 15-minute timer. In a private window on your phone, run checks 1, 2 and 4 
 - [ ] Ask friends to tell the assistant it is wrong until it changes
 - [ ] Ignore it, since nothing can be done about assistants
 - [ ] Publish several pages repeating the new price in hidden text
-- [x] State the current price plainly and consistently on your site and profiles, then recheck later
+- [x] State the current price consistently on your site and profiles, then recheck
 
 **Why:** You cannot edit the answer, but you can make the source facts clear and consistent. Results still vary, which is why the recheck matters.
 
 ### Q3. A business owner wants more reviews and plans to send the request only to customers who rated their experience highly in a private survey. What is the problem?
-- [x] It filters out critics to mislead future buyers, breaks many platforms' rules and may breach consumer law in some countries
-- [ ] It will produce too many reviews at once
+- [x] It filters out critics, which misleads future buyers
+- [ ] It will bring in too many reviews over too short a period
 - [ ] Private surveys are less accurate than public reviews
-- [ ] Nothing, as long as the reviews themselves are genuine
+- [ ] Nothing, as long as every review is written by a genuine customer
 
-**Why:** Inviting only happy customers skews what buyers see. Ask everyone at the same point in the experience, and answer the critical reviews honestly.
+**Why:** Inviting only happy customers skews what buyers see, breaks the rules of major review platforms and may breach consumer law in some countries. Ask everyone at the same point in the experience, and answer the critical reviews honestly.

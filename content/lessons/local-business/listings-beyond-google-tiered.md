@@ -24,7 +24,7 @@ A wrong address on a listing you have never looked at can send a customer to a b
 
 Local search practitioners have long taught **NAP consistency**. NAP stands for name, address and phone. A mention of those details on another site, usually a directory, is called a **citation**. The practice says your NAP should be identical everywhere it appears, because search engines cross-check sources to confirm that a business is real and where it is, and conflicting records weaken that confidence.
 
-The principle still holds. What has aged is the way it is often carried out: submit to hundreds of directories, and treat the count as the goal. Most of those directories are never seen by a human customer, and a long tail of thin listings is also a long tail of records to correct the next time something changes.
+The principle still holds. What has aged is the way it is often carried out: submit to hundreds of directories, and treat the count as the goal.
 
 ## The Upgrade
 
@@ -38,9 +38,9 @@ Replace "be everywhere" with "be right where it counts", using three tiers and o
 | **2. Where your category is judged** | The review and booking sites buyers in your trade really use, plus a strong local directory or chamber listing if your town has one | Claim, complete, and answer reviews there. Check yearly. |
 | **3. Everything else** | General directories nobody you know has ever used | Do not chase. Correct one only if it shows wrong details on the first page of results for your name. |
 
-Tier one matters for a reason that is easy to miss: someone asking a car or a voice assistant for directions never sees a list of options to sanity-check. They get one answer, drawn from whatever map data that device uses. If that record is wrong, they simply arrive at the wrong place.
+Tier one matters for a reason that is easy to miss: someone asking a car or a voice assistant for directions never sees a list of options to sanity-check. They get one answer, drawn from whatever map data that device uses.
 
-**Finding your tier two takes two minutes.** Search your category plus your town and note which review or booking sites appear on the first page. Then ask your last ten new customers where they looked before choosing. Sites that show up in both places are tier two. Everything else is tier three.
+**Finding your tier two takes two minutes.** Search your category plus your town and note which review or booking sites appear on the first page. Then ask your last ten new customers where they looked before choosing. Sites that show up in both places are tier two.
 
 ### The master record
 
@@ -67,7 +67,6 @@ Listings go wrong at moments of change. For each, follow the same order: **maste
 - **Moving.** Update the existing listings to the new address instead of creating new ones. A fresh listing leaves the old one alive as a duplicate pointing at your former premises.
 - **Rebranding.** Change the name on the existing listings on the day the sign changes, not before. A listing name should match what a visitor sees on the building.
 - **Tracking numbers.** A tracking number is a phone number used to count calls from one source. Scattering different tracking numbers across directories creates exactly the conflict NAP consistency warns against. Keep the main number on every listing. If you use a tracking number on your primary map profile, enter your main number in the additional-number field where one is offered, and use that tracking number nowhere else.
-- **Closing a location.** Mark it permanently closed on tier one, so nobody is routed to a locked door.
 
 ## How to Apply It
 
@@ -89,9 +88,7 @@ The manager fills in the master record, then searches. Findings:
 - Tier two: the two restaurant review and reservation sites that locals use show the right address, but one lists a phone number from a call-tracking trial that ended a year ago. Calls to it go nowhere.
 - Tier three: eleven general directories with a mix of old and new details.
 
-She claims the second map app's listing and corrects it, then submits a correction to the map data provider behind the car navigation, which takes time to flow through to vehicles. She replaces the dead tracking number on the review site with the main line. Of the eleven directories, she fixes the one that appears on the first page for the restaurant's name and leaves the other ten.
-
-Total: about two hours of work on four records, instead of a paid submission to two hundred.
+She claims the second map app's listing and corrects it, then submits a correction to the map data provider behind the car navigation. She replaces the dead tracking number on the review site with the main line. Of the eleven directories, she fixes the one that appears on the first page for the restaurant's name and leaves the other ten.
 
 ## Common Mistakes
 
@@ -99,7 +96,6 @@ Total: about two hours of work on four records, instead of a paid submission to 
 - **Creating a new listing after a move.** Edit the existing one, or you leave a duplicate at the old address.
 - **Assuming one profile updates the others.** Each map source keeps its own record. Check each one.
 - **Leaving an expired tracking number live.** When a tracking trial ends, put the main number back the same day.
-- **Having no master record.** Without one, every staff member types a slightly different version.
 
 ## Action Step
 

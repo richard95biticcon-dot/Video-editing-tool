@@ -24,7 +24,7 @@ When results fall, the order in which you investigate matters more than how fast
 
 In *Digital Marketing in an AI World*, Frederick Vallaeys argues that as platforms automate bidding and targeting, three roles remain for the human. The **teacher** gives the machine good goals and data. The **pilot** monitors the automation and takes over when it drifts. The **doctor** examines an account, works out what is wrong and only then prescribes a treatment.
 
-The doctor role carries the important discipline: diagnosis comes before prescription. What the role does not come with is a procedure. Told to "diagnose first," most people still open the account, see cost per conversion up, and change the bid strategy.
+The doctor role carries the important discipline: diagnosis comes before prescription. What the role does not come with is a procedure. Told to diagnose first, most people still open the account, see cost per conversion up, and change the bid strategy.
 
 ## The Upgrade
 

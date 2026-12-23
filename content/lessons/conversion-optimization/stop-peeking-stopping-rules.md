@@ -75,13 +75,13 @@ Mid-test looks are for: tracking errors and harm only
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Chairside makes appointment software for dental practices. Its trial signup page gets about 4,500 visitors a week, and 4 percent start a trial. The growth lead tests a version with a short product video above the form. Her plan: fixed sample of 9,000 visitors per version, four whole weeks, read on day 28. Harm threshold: stop if trial starts in the variation run more than 30 percent below control after the first full week.
+*Hypothetical business; numbers are illustrative.* Harbour Works runs coworking spaces in three cities. Its "Try a free day" page gets about 4,500 visitors a week, and 4 percent book a day pass. The growth lead tests a version with a short walkthrough video above the form. Her plan: fixed sample of 9,000 visitors per version, four whole weeks, read on day 28. Harm threshold: stop if bookings in the variation run more than 30 percent below control after the first full week.
 
-On day 6 the dashboard shows the video version ahead, 88 trials against 64, with a "96% chance to beat control" label. The head of sales asks her to call it and roll the video out before a trade show.
+On day 6 the dashboard shows the video version ahead, 88 bookings against 64, with a "96% chance to beat control" label. The head of sales asks her to call it and roll the video out before a new site opens.
 
 She checks the card. The tool's documentation describes a fixed-horizon method, so rule 2 does not apply. The harm threshold is not triggered. The test continues. She offers sales what she can honestly say: nothing is broken, and the answer arrives on the 28th.
 
-On day 28 the versions stand at 371 and 358 trial starts from about 9,000 visitors each, a gap well inside normal variation. She records "no detectable difference". Had she stopped on day 6, the team would have built its trade-show campaign around a lift that did not exist.
+On day 28 the versions stand at 371 and 358 bookings from about 9,000 visitors each, a gap well inside normal variation. She records "no detectable difference". Had she stopped on day 6, the team would have built its launch campaign around a lift that did not exist.
 
 ## Common Mistakes
 
@@ -106,10 +106,10 @@ Open your testing tool's help pages and find how it calculates results. Write on
 **Why:** A fixed-sample figure is only valid at the planned end. An early crossing is exactly the kind of noise that repeated looks turn into a false winner.
 
 ### Q2. Which of these is a legitimate reason to stop a test before its planned end?
-- [x] The variation's checkout is failing for some visitors and completed orders have fallen past the pre-set harm limit
+- [x] Completed orders in the variation have fallen past the pre-set harm limit
 - [ ] The variation has led every day for a week
 - [ ] A stakeholder needs the result for a presentation
-- [ ] The dashboard shows a winner badge whose trigger nobody has looked up
+- [ ] The dashboard has shown a winner badge for three days, though nobody has looked up its trigger
 
 **Why:** A pre-set harm threshold is a safety decision made in advance. The other three are early wins or convenience, which need a fixed sample or a designed sequential method.
 

@@ -24,7 +24,7 @@ Click-through rate is a ratio, and a ratio changes when either side of it change
 
 Impressions click-through rate is the share of thumbnail impressions on YouTube that turned into views. YouTube's guidance on the metric carries an important caveat: the rate naturally declines as a video reaches beyond the people who already know a channel. Regular viewers recognize you and click readily. When recommendations widen to people who have never heard of you, more of them pass. A video with a huge number of impressions and a modest rate may be doing far better than one with a high rate shown to a few loyal subscribers.
 
-YouTube also notes that the metric counts only impressions registered on YouTube itself, so views from external sites or direct links sit outside it.
+YouTube also notes that not every view comes from a counted thumbnail impression, so views that arrive from outside YouTube, such as external sites or direct links, sit outside the metric.
 
 The official conclusion is to read click-through rate together with impressions. That is correct, and it leaves the creator without a decision.
 
@@ -49,7 +49,7 @@ Judge the video by the source that delivered most of its impressions.
 
 ### Step three: run the widening check before acting
 
-Before you accept a low click-through reading, ask: did impressions grow sharply over the same period? If impressions are well above your usual figure and the rate slid as they rose, the packaging is working and the system is testing wider audiences. Treat the video as Box 1.
+Before you accept a low click-through reading, ask: did impressions grow sharply over the same period? If impressions are well above your usual figure and the rate slid as they rose, the packaging is working and the video is being shown to wider audiences. Treat the video as Box 1.
 
 ### Step four: take the prescribed action
 

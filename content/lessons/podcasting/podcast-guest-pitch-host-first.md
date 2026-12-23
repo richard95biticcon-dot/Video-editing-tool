@@ -24,8 +24,6 @@ A host reading your pitch is asking one question: would this make a good episode
 
 The standard advice for getting booked is sound as far as it goes. Find the right contact, write a personal email rather than a mass one, suggest a few topics you can speak on, and attach or link a one-page guest sheet: short bio, talking points, headshot, links and past appearances. Many podcast-booking agencies and educators teach some version of it, so it has no single originator.
 
-It works better than a cold "I'd love to be on your show". It keeps the host from doing research on you, and the one-sheet is useful later, when a producer needs your bio and photo for the episode page.
-
 ## The Upgrade
 
 The weakness is the point of view. A bio, a list of things you can talk about and a sheet about you make the host do the hard part: working out which episode this would be and why their audience would care. Hosts of good shows receive many of these. Templates and AI drafting have made a "personalized" opening line cheap, so a compliment about a recent episode no longer proves anything.
@@ -71,7 +69,7 @@ and fit around your recording days.
 
 ### One follow-up, then the numbers decide
 
-Send **one** follow-up, seven to ten days later, as a reply on the same thread. Add something new: a fourth title, or a note on something the show has published since. Then mark the pitch closed. A host who wants you has the email; a third message changes how they remember your name.
+Send **one** follow-up, seven to ten days later, as a reply on the same thread. Add something new: a fourth title, or a note on something the show has published since. Then mark the pitch closed.
 
 Log every pitch: show, tier, date sent, follow-up date, outcome (yes, no, not now, silence) and which title they picked. Review after every 20. These thresholds are working rules for your own decisions, not industry benchmarks:
 
@@ -86,7 +84,7 @@ Log every pitch: show, tier, date sent, follow-up date, outcome (yes, no, not no
 2. **Search the episode list** for your subject. Write the gap in one sentence.
 3. **Draft six titles, keep three.** Copy the show's own title style, whether that is a question, a how-to or a number.
 4. **Record or cut a clip** of two to three minutes where you explain one idea clearly. A phone recording in a quiet room is enough.
-5. **Fill in the template.** Keep it short enough to read on a phone without scrolling far.
+5. **Fill in the template.**
 6. **Send, log, and schedule the follow-up** in your calendar on the day you send.
 7. **Review at 20 pitches** against the four thresholds.
 
@@ -104,11 +102,10 @@ Over the next 20 host-first pitches to her Tier 1 list she logs five yeses, four
 - **Offering topics instead of titles.** "I can talk about leadership" hands the host homework. Write the titles as they would appear in the feed.
 - **Faking familiarity.** If you have not listened, listen. A generic compliment is easy to spot and worse than none.
 - **Following up three or four times.** Once, with something new, then stop. Pitch a different idea in six months if the show still fits.
-- **Changing the wording when the list is the problem.** Read the thresholds before you rewrite anything.
 
 ## Action Step
 
-Pick the top show on your Tier 1 list. Listen to fifteen minutes of its latest episode, search its catalog for your topic, and write the gap sentence plus three titles in the show's own style. Paste them into the template and save the draft. Do not send it until you have a clip to link.
+Pick the top show on your Tier 1 list. Listen to fifteen minutes of its latest episode, search its catalog for your topic, and write the gap sentence plus three titles in the show's own style. Paste them into the template and save the draft.
 
 ## Quiz
 

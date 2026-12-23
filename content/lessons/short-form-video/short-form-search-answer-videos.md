@@ -18,13 +18,13 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A feed video lives for a few days. A video that answers a question people type into the app's search bar can be found for months, by someone who is actively looking, which is a very different viewer from someone scrolling. You earn that second life by making the question unmistakable to both the person and the platform.
+A feed video usually collects most of its views in its first few days. A video that answers a question people type into the app's search bar can be found for months, by someone who is actively looking, which is a very different viewer from someone scrolling. You earn that second life by making the question unmistakable to both the person and the platform.
 
 ## The Baseline
 
 Marcus Sheridan's *They Ask, You Answer* grew out of his own pool company. His principle: buyers research before they talk to you, so the business that answers their real questions honestly becomes the one they trust. He identified five subjects buyers care about most and businesses most avoid: **cost**, **problems**, **comparisons**, **reviews** and **best-in-class** lists. His instruction is to answer them directly, including the uncomfortable ones, even when the honest answer is "it depends, and here is on what."
 
-Sheridan built this around written articles found through web search.
+Sheridan first built this around written articles found through web search.
 
 ## The Upgrade
 

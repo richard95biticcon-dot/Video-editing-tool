@@ -60,7 +60,7 @@ Read the result simply. If at least three people pay and most reach the outcome,
 
 ## How to Apply It
 
-1. **Start a signal log today.** Four columns: date, person, their exact words, signal number (1, 2 or 3). Add entries from replies, direct messages, comments and calls.
+1. **Start a signal log today.** Four columns: date, person, their exact words, signal number (1, 2 or 3).
 2. **Backfill ninety days.** Search your inbox and messages for question marks and for phrases like "can you" and "how do you".
 3. **Group entries by underlying problem**, not by topic. "How do I price this?" and "clients keep pushing back on my quote" are the same problem.
 4. **Apply the two-signal rule.** Find the problem with two signal types inside sixty days.
@@ -89,7 +89,6 @@ He emails the eight people in the rota group personally. Five reply, four pay. I
 - **Counting applause as demand.** Likes and "love this" measure attention. Log only requests, repeated questions and stated costs.
 - **Running the pilot free "to get testimonials".** You learn nothing about willingness to pay. Charge a modest price and earn the testimonial as well.
 - **Building the full product first.** A recorded course before a live pilot locks in your guesses. Deliver by hand once.
-- **Announcing to everyone before asking the people who raised the problem.** Start with direct invitations to the log.
 - **Hiding that it is a first run.** Label it. Early buyers are more forgiving and more useful when they know.
 
 ## Action Step

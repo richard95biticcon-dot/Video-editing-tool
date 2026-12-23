@@ -51,7 +51,7 @@ Rows are your email types, columns are the groups. Each cell holds one of three 
 | Email type | Recent buyers (same product) | Open complaint or refund | In welcome | Promotion skippers | Dormant |
 | --- | --- | --- | --- | --- | --- |
 | Regular newsletter | OK | X | X | OK | X |
-| Promotion | X | X | X | X | First and last email only |
+| Promotion | X | X | X | X | X |
 | Price-drop or sale | X | X | X | X | X |
 | Product education | OK, for owners only | X | OK | OK | X |
 | Re-engagement | X | X | X | X | OK, this is their email |
@@ -88,13 +88,13 @@ PRE-SEND CHECKLIST
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Alder and Oak sells made-to-order sofas and armchairs online at around $1,800 a piece, with an eight-week delivery time. Its list has 22,000 subscribers.
+*Hypothetical business; numbers are illustrative.* Lastwell sells made-to-order leather boots and bags online, with boots at around $480 a pair and an eight-week lead time. Its list has 22,000 subscribers.
 
-In March it emailed a 15 percent sofa sale to the whole list. Forty customers who had ordered at full price in the previous month wrote in angrily, several while still waiting for delivery, and the send logged 31 spam complaints on 21,600 delivered: about 0.14 percent.
+In March it emailed a 15 percent boot sale to the whole list. Forty customers who had ordered at full price in the previous month wrote in angrily, several while still waiting for delivery, and the send logged 31 spam complaints on 21,600 delivered: about 0.14 percent.
 
-The team builds the matrix with one group of its own: **awaiting delivery**. For the June sale the exclusions are: sofa buyers in the last 90 days (310 people), open support cases (45), welcome sequence (600), awaiting delivery (180, many overlapping with recent buyers) and dormant (6,900). After removing overlaps, 7,800 people are suppressed and 14,200 receive the sale.
+The team builds the matrix with one group of its own: **awaiting delivery**. For the June sale the exclusions are: boot buyers in the last 90 days (310 people), open support cases (45), welcome sequence (600), awaiting delivery (180, many overlapping with recent buyers) and dormant (6,900). After removing overlaps, 7,800 people are suppressed and 14,200 receive the sale.
 
-The June send logs 5 complaints on 14,050 delivered, about 0.04 percent, and no angry emails from recent customers. Revenue from the sale is close to March's, because the people removed were mostly those unable or unlikely to buy. Recent buyers receive a fabric-care guide that week instead.
+The June send logs 5 complaints on 14,050 delivered, about 0.04 percent, and no angry emails from recent customers. Revenue from the sale is close to March's, because the people removed were mostly those unable or unlikely to buy. Recent buyers receive a leather-care guide that week instead.
 
 ## Common Mistakes
 
@@ -111,7 +111,7 @@ Draw a grid with your three most-sent email types as rows and the five groups as
 ## Quiz
 
 ### Q1. A customer has an open refund request. Which emails should still reach them?
-- [ ] The regular newsletter, because it is not promotional
+- [ ] The regular newsletter, because it is editorial rather than promotional and keeps the relationship warm
 - [ ] All emails, since they have not unsubscribed
 - [ ] No emails of any kind until the case closes
 - [x] Transactional messages such as refund confirmations, and nothing else
@@ -121,14 +121,14 @@ Draw a grid with your three most-sent email types as rows and the five groups as
 ### Q2. Your pre-send log shows a promotion about to go out with zero people suppressed. What is the right call?
 - [x] Stop and check the exclusion segments, because a filter is almost certainly broken
 - [ ] Send it, since a larger audience means more revenue
-- [ ] Send it, and review the segments afterwards
+- [ ] Send it on schedule and review the segments afterwards, since a delayed promotion costs more than a few stray emails
 - [ ] Remove the suppressed column from the log to avoid false alarms
 
 **Why:** A promotion always has recent buyers, welcome-sequence subscribers or dormant readers to exclude. Zero suppressed means the exclusions were not applied.
 
 ### Q3. After introducing the matrix, complaints per send fall on promotions but stay flat on the newsletter. What should you do first?
 - [ ] Abandon the matrix, since it only half works
-- [ ] Add every exclusion group to the newsletter row
+- [ ] Add every exclusion group to the newsletter row, since whatever cut complaints on promotions should work there too
 - [x] Read the newsletter complaints to find who is complaining and whether a group is missing
 - [ ] Stop logging newsletter complaints because the rate is stable
 

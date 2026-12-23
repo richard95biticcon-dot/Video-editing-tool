@@ -141,10 +141,10 @@ Open a blank page and write your three musts and three must-nots for the next cr
 
 **Why:** The brief's central discipline is a single message. Four musts produce a list read to camera; one claim with proof produces something a viewer can repeat.
 
-### Q3. Why does the upgraded process approve a short concept instead of a full script?
-- [x] It catches a wrong direction before filming while leaving the creator's own wording untouched
-- [ ] Creators are unable to write scripts
-- [ ] It removes the need to review the finished draft
-- [ ] Scripts are prohibited by disclosure rules
+### Q3. A creator offers to send you a full script to approve before filming. What do you ask for instead?
+- [x] A short concept: the angle, how the proof is shown, where the product appears
+- [ ] The full script and a storyboard, so that nothing about the message is missed
+- [ ] Nothing until the finished video, so their voice is fully protected
+- [ ] The script, with a promise that you will only adjust the wording
 
-**Why:** A concept reveals the angle and how the proof will appear, which is all you need to redirect early. Approving a script invites line edits that replace the creator's voice with the brand's.
+**Why:** A concept reveals the angle and how the proof will appear, which is all you need to redirect early. Approving a script invites line edits that replace the creator's voice with the brand's, and waiting for the finished video risks a reshoot.

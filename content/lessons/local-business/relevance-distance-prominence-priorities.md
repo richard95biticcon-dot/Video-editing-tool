@@ -28,9 +28,7 @@ Google's own help guidance for business owners says local results are based main
 - **Distance** is how far the business is from the place named in the search, or from the searcher's location when no place is named.
 - **Prominence** is how well known the business is. Google describes it as drawing on information from across the web, including the number of reviews and the rating, links and mentions, and how the business performs in ordinary web results.
 
-The guidance also makes clear that these are weighed together. A business further away can appear above a nearer one if it is a better match or better known. And there is no way to pay for a higher position in the unpaid map results.
-
-That is accurate and useful. It is also a description, not a plan.
+The guidance also makes clear that these are weighed together. A business further away can appear above a nearer one if it is a better match or better known.
 
 ## The Upgrade
 
@@ -50,8 +48,6 @@ So measure from a **five-point grid**: your own location plus four points roughl
 | Strong nearby, fading evenly with distance | Normal distance decay | Raise prominence to push the edge outward |
 | Weak in one direction only | A strong competitor sits on that side | Compare yourself with that specific business |
 | Missing even at your own door | A relevance problem | Check categories and services before anything else |
-
-The last row matters most. If you do not appear when the searcher is next to your building, no number of reviews will fix it, because the system does not think you offer the thing searched for.
 
 ### 3. Score the gap against the three above you
 
@@ -91,15 +87,12 @@ Two different problems. The first is partly distance: the western point is besid
 
 The second problem is pure relevance. The profile lists no e-bike service at all, and the website mentions it in one line on the homepage. That is fixed first: the service is added to the profile and given its own page. Then the shop begins asking every workshop customer for a review at pickup.
 
-At the 60-day check the owner looks at two things: whether the shop now appears for "e-bike service" at all, and whether the northern reading has moved.
-
 ## Common Mistakes
 
 - **Trusting a search made from your own premises.** Check from the edges of your area, where the customers you are missing actually stand.
 - **Trying to beat distance with tricks.** Listing an address you do not operate from, or stuffing town names into your business name, breaks platform rules and risks suspension. Use your real name and real address.
 - **Collecting reviews to cure a relevance problem.** If you are absent at your own door, fix categories, services and the linked page first.
 - **Comparing yourself with the business you dislike most.** Compare with whoever is actually above you at your weakest point.
-- **Working on six gaps at once.** Pick one, give it 60 days, then measure again.
 
 ## Action Step
 

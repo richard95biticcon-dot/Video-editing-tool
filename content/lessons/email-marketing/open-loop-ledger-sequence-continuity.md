@@ -72,23 +72,23 @@ Clicks are used because recorded opens are unreliable. The rate tells you what s
 4. **Write payoff first, tease second,** and enter both in the ledger with open and close positions.
 5. **Check the rules:** every loop closed, none longer than two emails, no more than two open at once.
 6. **Give every email one link worth clicking,** or the metric has nothing to count.
-7. **After a few hundred subscribers have passed through,** calculate repeat-click rate for each pair and rework the weakest link.
+7. **After a few hundred subscribers have passed through,** export the list of clickers for each email, count the overlap between each consecutive pair, and rework the weakest link.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Rotaflow makes staff scheduling software for independent cafes and sends a five-email sequence during its 14-day trial.
+*Hypothetical business; numbers are illustrative.* Plumbline Kitchens designs and fits kitchens in one city and sends a five-email sequence to people who download its budget planner.
 
-The original emails were separate feature tours. The marketer rebuilds them with a ledger:
+The original emails were separate tips. The marketer rebuilds them with a ledger:
 
 | Loop | Question | Opens | Closes | Payoff |
 | --- | --- | --- | --- | --- |
-| A | Which single shift costs most cafes more than any other? | 1 | 2 | The overlap hour at handover, with a way to spot it in your own rota |
-| B | How did one owner stop the Sunday-night texts asking for swaps? | 2 | 3 | Staff-to-staff swaps with a manager approval rule, shown step by step |
-| C | What does a rota look like when you build it from sales, not habit? | 3 | 5 | A sample week built from hourly takings, with the template |
+| A | Which line of a kitchen budget do our clients most often underestimate? | 1 | 2 | Moving pipes and sockets, with a way to check your own plan for it |
+| B | How did one family keep cooking at home through a five-week refit? | 2 | 3 | A temporary kitchen in the spare room, listed item by item |
+| C | What does a layout look like when it starts from how you cook, not from a showroom? | 3 | 5 | A sample layout drawn from one household's week of meals, with the worksheet |
 
-Loop C spans two emails, so email 4 restates it in a line. Email 2 stands alone as a guide to finding overlap hours, even for someone who never saw email 1.
+Loop C spans two emails, so email 4 restates it in a line. Email 2 stands alone as a guide to checking a plan for plumbing and electrical moves, even for someone who never saw email 1.
 
-After 600 trial users, the repeat-click rates are 44 percent for email 1 to 2, 41 percent for 2 to 3, 19 percent for 3 to 4, and 38 percent for 4 to 5. The ledger shows why the third link is weak: email 4 closes nothing and its only link goes to the pricing page. The marketer moves loop C's payoff to email 4 and puts pricing in email 5.
+After 600 subscribers have been through, the repeat-click rates are 44 percent for email 1 to 2, 41 percent for 2 to 3, 19 percent for 3 to 4, and 38 percent for 4 to 5. The ledger shows why the third link is weak: email 4 closes nothing and its only link goes to the page for booking a design visit. The marketer moves loop C's payoff to email 4 and puts the booking link in email 5.
 
 ## Common Mistakes
 
@@ -105,7 +105,7 @@ Take one existing sequence and build its ledger in a spreadsheet: one row per em
 ## Quiz
 
 ### Q1. Your ledger shows a loop opened in email 2 and closed in email 6. What is the best fix?
-- [ ] Leave it, since a longer wait builds more curiosity
+- [ ] Leave it, since a longer wait builds more curiosity before the payoff lands
 - [ ] Open three more loops in between to hold attention
 - [ ] Remove email 6 from the sequence
 - [x] Move the payoff earlier, or restate the question in the emails between
@@ -113,17 +113,17 @@ Take one existing sequence and build its ledger in a spreadsheet: one row per em
 **Why:** After a gap of more than two emails most readers have forgotten the question, so the payoff lands on nobody unless it is brought closer or kept alive.
 
 ### Q2. Repeat-click rate is healthy for every pair except email 3 to email 4. Where should you look first?
-- [ ] The subject line of email 1
+- [ ] The subject line of email 1, since that is where every reader starts
 - [x] The loop that email 3 opens and what email 4 delivers and links to
-- [ ] The total number of subscribers in the sequence
-- [ ] The welcome email's delivery link
+- [ ] The total number of subscribers who have entered the sequence so far
+- [ ] The welcome email's delivery link, in case early clicks are miscounted
 
 **Why:** The metric isolates one hand-off, so the cause sits in that pair: a vague loop, a thin payoff, or no link worth clicking in the second email.
 
 ### Q3. A free email ends by promising to reveal the one setting that fixes a common problem. The next email says the setting is covered in the paid course. How does the lesson judge this?
-- [ ] Fine, because it creates urgency to buy
-- [ ] Fine, as long as the course really covers it
-- [x] It breaks the rule that a loop opened in a free email must close in a free email
-- [ ] It is only a problem if the course is expensive
+- [ ] Fine, because the open question creates urgency to buy the course
+- [ ] Fine, as long as the paid course really does cover that setting in full
+- [x] It is bait: a loop opened in a free email must close in a free one
+- [ ] It is only a problem if the course costs more than readers expect
 
 **Why:** The reader was promised an answer and received a paywall, which is bait; the honest version either gives the answer or says up front that the method is taught in the product.

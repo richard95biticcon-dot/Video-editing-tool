@@ -28,7 +28,7 @@ Their argument is that the two need different media and different yardsticks. Br
 
 ## The Upgrade
 
-Binet and Field wrote mainly about large advertisers with econometric models. A smaller advertiser needs two things they do not supply: a rule for choosing among today's ways of buying television, and a test cheap enough to run without a modelling team.
+Binet and Field drew mainly on sizeable advertisers that could document their results in detail, often with econometric models. A smaller advertiser needs two things they do not supply: a rule for choosing among today's ways of buying television, and a test cheap enough to run without a modelling team.
 
 ### Three routes, defined
 

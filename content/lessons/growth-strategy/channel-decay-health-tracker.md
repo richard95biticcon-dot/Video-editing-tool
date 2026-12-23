@@ -22,7 +22,7 @@ Channel decline is slow, and slow is what makes it dangerous. Total sales can ke
 
 ## The Baseline
 
-Andrew Chen named this pattern the Law of Shitty Clickthroughs: given enough time, every marketing tactic ends up with poor response rates. He pointed to the long fall in banner ad clickthroughs and email response since those formats were new, and gave three reasons that apply to any channel:
+Andrew Chen named this pattern the Law of Shitty Clickthroughs: given enough time, every marketing tactic ends up with poor response rates. He pointed to how far banner ad clickthroughs had fallen since the format was new, argued that email and other formats follow the same path, and gave three reasons that apply to any channel:
 
 - **Novelty fades.** People respond to what is new and learn to ignore it once it is familiar.
 - **Being first does not last.** A tactic that works gets copied, and the audience is soon surrounded by lookalikes.

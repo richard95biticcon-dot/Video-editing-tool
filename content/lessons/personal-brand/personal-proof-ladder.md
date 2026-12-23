@@ -28,11 +28,11 @@ In *Influence*, Robert Cialdini describes two shortcuts people rely on when they
 
 **Social proof**: when unsure, we look at what other people are doing or choosing, especially people similar to us, and take it as a guide.
 
-Cialdini is clear that these shortcuts usually serve us well, which is why they exist, and equally clear that the symbols can be counterfeited by someone with no real expertise. Personal-brand advice built on his work tends to keep the first half and drop the second: collect titles, logos, follower counts and testimonials, and display them prominently.
+Cialdini is clear that these shortcuts usually serve us well, which is why they exist, and equally clear that the symbols can be counterfeited by someone with no real expertise. Personal-brand advice built on his work tends to keep the first half and drop the second: collect titles, logos and testimonials, and display them.
 
 ## The Upgrade
 
-Buyers have now seen enough purchased followers, vague "as featured in" strips and anonymous five-star quotes to discount easy signals on sight. So the useful question is no longer how much proof you show. It is how hard your proof is to fake.
+Buyers have seen enough purchased followers and anonymous five-star quotes to discount easy signals on sight. The useful question is no longer how much proof you show. It is how hard your proof is to fake.
 
 ### The five-rung proof ladder
 
@@ -49,7 +49,7 @@ Two rules for reading the ladder:
 - **Your working rung is the highest one where a stranger could verify the proof without asking you.** A wonderful result nobody can check sits on rung 1 until it is documented.
 - **Lead with your highest verified rung and cut rung 1.** Self-claims add nothing above them and cost you with skeptical readers.
 
-Rung 3 is the one most people skip, and the only one fully under your control. You need nobody's permission to show how you work.
+Rung 3 is the one most people skip, and the only one fully under your control.
 
 ### The thirty-day plan to the next rung
 
@@ -92,16 +92,15 @@ Rules on testimonials and endorsements vary by country. This is educational, not
 
 His inventory: the headline is rung 1. The certificate is rung 2 and verifiable. The museum logo crosses the borrowed-logo line, so he replaces it with a sentence: three years on the museum's fundraising team. Seven charities have won funding with his applications, but nothing about them is published, so that proof does not yet count. His working rung is 2.
 
-He decides not to jump to rung 5. First, rung 3: over thirty days he publishes an annotated mock application for an invented youth theatre, showing what he cuts, what he moves to the first paragraph and why. A reader can now judge his thinking directly.
+First, rung 3: over thirty days he publishes an annotated mock application for an invented youth theatre, showing what he cuts, what he moves to the first paragraph and why.
 
-The following month he uses the script with three past clients. Two agree to be named. One gives him figures: a $40,000 award on a first application to that funder, after two rejected attempts written in-house. He publishes it with the charity director's approval and a line stating that this was his largest single award and that some applications he writes are not funded. That is one rung-5 case, clearly labelled.
+The following month he uses the script with three past clients. Two agree to be named. One gives him figures: a $40,000 award on a first application to that funder, after two rejected attempts written in-house. He publishes it with the charity director's approval and a line stating that this was his largest single award and that some applications he writes are not funded.
 
 ## Common Mistakes
 
 - **Counting unverifiable results.** If only you know about it, the buyer cannot use it. Document it or leave it out.
 - **Skipping rung 3 because it feels like giving work away.** A shown sample is proof you control completely. Publish one.
 - **Asking for "a testimonial".** Open requests produce vague praise. Ask the three specific questions.
-- **Adding more of a rung you already hold.** A third certificate rarely beats a first named client. Climb, do not widen.
 - **Polishing a best case into a promise.** Label it as your best and state what is typical.
 
 ## Action Step

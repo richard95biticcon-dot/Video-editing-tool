@@ -87,11 +87,11 @@ The halving is a safety margin, not a law. Small mailings swing widely, and a pl
 - B: records show about one customer in four orders for another room within two years: 0.25 x $810 = about **$200**
 - C: **$1,010**. D: 0. E: **$1,010**
 - F: 0.30. G: $1,010 x 0.30 = **$303 per booked visit**
-- I: $0.80 / $303 = **0.26 percent**, which is 13 booked visits from 5,000 pieces
+- I: $0.80 / $303 = **0.26 percent**, which is 13.2 booked visits from 5,000 pieces, so 14 in practice
 
-Had Fenwick ignored repeats, G would be $243 and the target 0.33 percent, or 17 visits.
+Had Fenwick ignored repeats, G would be $243 and the target 0.33 percent, or 17 visits after the same rounding up.
 
-**Decision.** Last spring a similar offer to similar streets drew 36 bookings from 6,000 pieces: 0.6 percent. Half of that is 0.3 percent. The required 0.26 percent is under the line, so the rule says go. On first orders alone it would have said test. The brief now reads: "Break even at 13 visits. Below 13, review list and offer before mailing again."
+**Decision.** Last spring a similar offer to similar streets drew 36 bookings from 6,000 pieces: 0.6 percent. Half of that is 0.3 percent. The required 0.26 percent is under the line, so the rule says go. On first orders alone it would have said test. The brief now reads: "Break even at 14 visits. Below 14, review list and offer before mailing again."
 
 One caution the owner notes: the repeat margin arrives over two years, while the $4,000 leaves this month.
 

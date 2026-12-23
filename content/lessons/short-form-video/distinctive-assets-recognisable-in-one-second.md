@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-In a feed, your username is small, low on the screen and read last, if at all. Whatever tells a viewer "this is that account I like" has to happen in the picture and the sound, within the first second. Choose a few recurring elements deliberately, repeat them without exception, and recognition accumulates across videos instead of starting from nothing each time.
+In a feed, your username is usually small and read last, if at all. Whatever tells a viewer "this is that account I like" has to happen in the picture and the sound, within the first second. Choose a few recurring elements deliberately, repeat them without exception, and recognition accumulates across videos instead of starting from nothing each time.
 
 ## The Baseline
 

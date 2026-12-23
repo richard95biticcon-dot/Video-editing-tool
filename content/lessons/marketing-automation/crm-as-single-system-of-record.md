@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-When two systems disagree about a customer, one of them has to win, and you should decide which one before the disagreement happens. A CRM (customer relationship management system) earns its keep only when it is the agreed winner for customer facts and the team trusts it enough to stop keeping private copies. Every automation you build later reads from this record, so an untrusted record means untrusted automation.
+When two systems disagree about a customer, one of them has to win, and you should decide which one before the disagreement happens. A CRM (customer relationship management system) earns its keep only when it is the agreed winner for customer facts and the team trusts it enough to stop keeping private copies.
 
 ## The Baseline
 
@@ -54,7 +54,7 @@ List every data point more than one tool touches, and give each exactly one owne
 | Email subscription status | Email platform | Push to the CRM | Email platform wins |
 | Appointment times | Booking tool | Create a CRM activity | Booking tool wins |
 
-Notice the CRM does not own everything. It owns the relationship; specialist tools own their specialism and report in.
+The CRM owns the relationship; specialist tools own their specialism and report in.
 
 ### 3. Capture instead of data entry
 
@@ -89,7 +89,7 @@ The exit rule scores four out of five: three people edit the sheet, nobody can r
 
 Their table gives the CRM ownership of contacts, deal stage and quote value. The accounting tool owns deposits and invoices and pushes a "deposit paid" flag. The calendar owns visit times and writes each visit to the contact as an activity.
 
-They connect the enquiry form, both work inboxes and the calendar before the first team walkthrough. On day one the CRM already shows last month's emails on each contact, which is what convinces the designer to use it.
+They connect the enquiry form, both work inboxes and the calendar before the first team walkthrough.
 
 Week one, 31 of 46 open deals have activity in the last seven days: 67 percent. The 15 silent deals turn out to be mostly conversations on the owner's personal mobile. He moves customer calls to the logged business number. By week five coverage is 43 of 45, about 96 percent, and the spreadsheet is locked.
 

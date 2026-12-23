@@ -69,8 +69,6 @@ We [what you do differently, in plain words], which we call [name].
 You can see it in [the component or moment in the offer where it happens].
 ```
 
-Read it aloud. If a customer could not repeat the gist to a friend the next day, shorten it.
-
 ## How to Apply It
 
 1. **List what your buyer tried before you.** Ask five recent customers directly and write down their answers.
@@ -113,7 +111,6 @@ The offer now lists Route Training as its first component, with a sample distanc
 - **Coining the name first.** A name with nothing under it is a claim in costume. Do the inventory before any wording.
 - **Choosing a credential or a virtue.** Experience, care and quality pass the truth test and fail the other two. They are proof, not mechanism.
 - **Explaining the failure by insulting the buyer or a competitor.** Say what the earlier approach focused on and what it left out.
-- **Describing something only some customers get.** If it happens for half your customers, either make it standard or drop it as the lead.
 - **Dressing a mechanism in scientific language you cannot support.** If you could not show evidence for a causal claim, describe the process and leave the science out.
 
 ## Action Step

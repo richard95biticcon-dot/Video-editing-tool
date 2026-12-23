@@ -64,7 +64,7 @@ Which stage are you in? Use the returning-viewer figure in your analytics rather
 
 ### Check the result
 
-Most analytics tools, YouTube's included, split a video's audience into new and returning viewers. After a few weeks, compare the video's mix with your channel's typical mix.
+YouTube's analytics separates a video's audience into people new to the channel and people who have watched it before. The labels and groupings change over time, so use whichever split your dashboard shows now. After a few weeks, compare the video's mix with your channel's typical mix.
 
 | What you see | What it means | Next move |
 | --- | --- | --- |

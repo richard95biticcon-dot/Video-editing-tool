@@ -64,7 +64,7 @@ The treadmill is the dangerous row because the headline looks fine. New customer
 
 ### 3. Treat resurrection as a lever with its own backlog
 
-Most teams record resurrected customers as a happy accident. They are usually your cheapest gains: lapsed customers already know you, and you already hold permission to contact them. Keep a separate idea list, sorted by why people left:
+Most teams record resurrected customers as a happy accident. They are often among your cheapest gains: lapsed customers already know you, and many of them can still be reached directly. Keep a separate idea list, sorted by why people left:
 
 - **Circumstance** (seasonal, budget, project ended): a timed check-in when the season or need returns.
 - **Fixed problem** (a missing feature, a stock gap, a service failure): tell them precisely what changed.

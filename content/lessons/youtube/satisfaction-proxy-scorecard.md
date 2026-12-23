@@ -22,7 +22,7 @@ Minutes watched and minutes valued are different quantities. A viewer can sit th
 
 ## The Baseline
 
-YouTube has described the evolution of its recommendation system publicly, most fully in a company blog post by Cristos Goodrow, its vice president of engineering. The account runs in three stages. Early recommendations leaned on clicks, which rewarded misleading titles. The system then moved to watch time, on the reasoning that time spent is a better sign of value than a click. Watch time turned out to be imperfect as well, because people sometimes watch things they later regret, so YouTube began surveying viewers about videos they had watched and used the answers to estimate what it calls valued watch time. The post also names other signals the system considers, such as likes, dislikes, shares and "not interested" feedback.
+YouTube has described the evolution of its recommendation system publicly, most fully in a company blog post by Cristos Goodrow, writing as a YouTube vice president of engineering. The account runs in three stages. Early recommendations leaned on clicks, but a click does not show that the video was actually watched. The system then moved to watch time, on the reasoning that time spent is a better sign of value than a click. Watch time turned out to be imperfect as well, because people sometimes watch things they later regret, so YouTube began surveying viewers about videos they had watched and used the answers to estimate what it calls valued watch time. The post also names other signals the system considers, such as sharing, likes and dislikes.
 
 The practical message for a creator: the system is trying to predict whether a viewer will be glad they watched. It is not simply counting minutes.
 

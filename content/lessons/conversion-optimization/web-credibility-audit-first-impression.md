@@ -49,7 +49,7 @@ When the guidelines were written, a well-designed site implied money and effort,
 
 What a fake or careless operation cannot cheaply supply is **checkability**. Apply this to every trust signal on the page:
 
-> Could a doubtful visitor confirm this in under a minute without leaving on trust alone?
+> Could a doubtful visitor confirm this in under a minute, instead of having to take it on trust?
 
 A named founder with a findable professional history passes. A registration number that can be looked up passes. A dated project photo with the location passes. A stock or generated image of a smiling team fails, and when visitors recognise it as generic it works against you. Never present generated or stock people as your staff or customers; that is deception, not presentation.
 
@@ -99,15 +99,15 @@ Score your main landing page on the twenty checks using your phone, and write th
 - [ ] Approve the refresh, since first impressions are visual
 - [ ] Rewrite the headline to be more persuasive
 - [ ] Add more customer logos above the fold
-- [x] Add named people, contact details and verifiable business information
+- [x] Add named people and verifiable business details
 
 **Why:** Presence is the lowest group and, at 2, a blocker. Polish is already at maximum and proves little by itself now that it is cheap to produce.
 
 ### Q2. Which trust signal best passes the checkability question?
 - [ ] A generated image of a friendly support team
-- [x] A named founder with a licence number that can be looked up on the regulator's register
+- [x] A named founder with a licence number on the public register
 - [ ] The phrase "industry-leading experts"
-- [ ] A badge reading "100% secure" designed in-house
+- [ ] A "100% secure" badge the business designed in-house, with no issuer named
 
 **Why:** A doubtful visitor can confirm a name and licence number in under a minute. The others ask to be taken on trust.
 

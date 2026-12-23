@@ -45,7 +45,7 @@ A step that fails either check is an activity, not a micro conversion. Video pla
 
 ### Part 3: A stated denominator
 
-Two decisions:
+Two decisions. A session is one visit; a unique visitor is one person, however many visits they make.
 
 | Decision | Options | What changes |
 | --- | --- | --- |
@@ -61,7 +61,7 @@ Value per visitor = revenue (or gross margin) from the page's conversions / visi
                   = conversion rate x average value per conversion
 ```
 
-This is the guard. A change that raises the rate while lowering the value of each conversion shows up here as flat or negative. For lead generation, use qualified leads multiplied by your estimated value per qualified lead.
+This is the guard. A change that raises the rate while lowering the value of each conversion shows up here as flat or negative. Gross margin is revenue minus the direct cost of what was sold; use it if you know it. For lead generation, count qualified leads (enquiries that fit the customers you can actually serve) and multiply by your estimated value per qualified lead.
 
 **Decision rule:** a change counts as an improvement only if value per visitor rises, or holds while the rate rises. A higher rate with lower value per visitor is recorded as a loss.
 
@@ -69,7 +69,7 @@ This is the guard. A change that raises the rate while lowering the value of eac
 
 1. **Pick one page** and write its macro action in a sentence a stranger could count from.
 2. **List candidate micro-steps** in the order a visitor meets them. Keep at most three.
-3. **Run the two checks** using the last 60 to 90 days of data. Drop any step that fails.
+3. **Run the two checks** using the last 60 to 90 days of data: see what share of converters took the step, then compare the macro conversion rate of visitors who took it with that of visitors who did not. Drop any step that fails.
 4. **Choose the unit and scope** of the denominator and write down what is excluded and why.
 5. **Calculate value per visitor** for the same period. This is your baseline.
 6. **Put the sheet where reports are made** and report rate and value per visitor side by side.
@@ -88,15 +88,15 @@ Baseline rate:            Baseline value per visitor:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhollow Tea sells loose-leaf tea online and sends paid social traffic to one landing page. The founder reports a 2.0% conversion rate; the freelancer running ads reports 1.3%. Both are right: she counts unique visitors, he counts sessions.
+*Hypothetical business; numbers are illustrative.* Fernhollow Candle Co. sells hand-poured candles online and sends paid social traffic to one landing page. The founder reports a 2.0% conversion rate; the freelancer running ads reports 1.3%. Both are right: she counts unique visitors, he counts sessions.
 
-They fill in the sheet. Macro action: a first paid order. Denominator: unique visitors, excluding logged-in customers. Candidate micro-steps: watching the brewing video, adding to cart, joining the email list. The video fails the separation check, since watchers buy at about the same rate as non-watchers. It is dropped.
+They fill in the sheet. Macro action: a first paid order. Denominator: unique visitors, excluding logged-in customers. Candidate micro-steps: watching the making-of video, adding to cart, joining the email list. The video fails the separation check, since watchers buy at about the same rate as non-watchers. It is dropped.
 
 Baseline month: 10,000 qualified visitors, 200 orders, average first order $42. Revenue $8,400, value per visitor $0.84.
 
-Then a pop-up offering 30% off a sample pack goes live. Next month: 10,000 visitors, 260 orders. The rate is 2.6%, up nearly a third. But the average first order falls to $29. Revenue is $7,540 and value per visitor is $0.75.
+Then a pop-up offering 30% off a set of three mini candles goes live. Next month: 10,000 visitors, 260 orders. The rate is 2.6%, up nearly a third. But the average first order falls to $29. Revenue is $7,540 and value per visitor is $0.75.
 
-Under the old habit this is a celebrated win. Under the sheet it is a loss, and the next question is a better one: do sample buyers reorder often enough to make up the gap? That is now something to measure, not assume.
+Under the old habit this is a celebrated win. Under the sheet it is a loss, and the next question is a better one: do mini-set buyers come back for full-size orders often enough to make up the gap? That is now something to measure, not assume.
 
 ## Common Mistakes
 
@@ -121,8 +121,8 @@ Open a blank document and fill in the conversion definition sheet for your singl
 **Why:** Rate multiplied by average value gives value per visitor, which dropped. The higher rate hides lower-value conversions, exactly what the sheet is designed to catch.
 
 ### Q2. Visitors who use your size-guide tool buy at the same rate as visitors who never open it. How should you treat size-guide opens?
-- [x] As an activity to stop reporting as a micro conversion, because it fails the separation check
-- [ ] As your primary metric, since it has more volume than orders
+- [x] As an activity, not a micro conversion: it fails the separation check
+- [ ] As your primary metric, since it happens far more often than orders and so gives more signal
 - [ ] As proof the size guide should be made more prominent
 - [ ] As a macro conversion for mobile visitors only
 

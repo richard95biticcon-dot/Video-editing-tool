@@ -28,7 +28,7 @@ The idea is sound. Buyers do research out of sight, and timing matters in a mark
 
 ## The Upgrade
 
-The gap is quality control. Signals vary enormously in reliability, vendors rarely show how a signal is built, and a dashboard full of "surging" accounts feels like insight whether or not it is. Three tools close the gap.
+The gap is quality control. Signals vary enormously in reliability, vendors do not always show how a signal is built, and a dashboard full of "surging" accounts feels like insight whether or not it is. Three tools close the gap.
 
 ### 1. A reliability rubric
 
@@ -36,14 +36,14 @@ The gap is quality control. Signals vary enormously in reliability, vendors rare
 | --- | --- | --- | --- |
 | A | Your own properties | Pricing or comparison page visits from an identified account, product trial activity, email replies, event attendance | Low volume; only sees accounts that already found you |
 | B | Review and comparison sites | An account viewing your category, your profile or a head-to-head comparison | Depends on the site's own identification method |
-| C | Third-party topic data | An account reading more than usual about a topic across publisher networks | Broad topics, modelled identity, opaque method |
+| C | Third-party topic data | An account reading more than usual about a topic across publisher networks | Broad topics, modelled identity, a method that is often hard to inspect |
 
 Then ask four questions of any signal and lower its tier by one for each "no":
 
 - **Observed, not inferred?** Was a behavior recorded, or modelled?
 - **Specific?** Is it about your category or you, rather than a wide topic such as "cloud security"?
 - **Recent?** Did it happen in the last 30 days?
-- **Resolved to the right account?** Network-address matching often lands on the wrong company, a parent group or a home internet provider.
+- **Resolved to the right account?** Network-address matching can land on the wrong company, a parent group or a home internet provider.
 
 ### 2. The two-signal rule
 

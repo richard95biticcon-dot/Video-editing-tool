@@ -400,3 +400,32 @@
 .prose-guild :where(li)::marker {
   font-variant-numeric: tabular-nums;
 }
+
+/* ------------------------------------------------------------------------------------------------
+ * App shell geometry. <html data-shell="app"> is set by the shell while the bottom tab bar is showing.
+ *   --shell-bottom      space taken by the tab bar (0 on large screens or when it is hidden)
+ *   --shell-content-h   height left for a full-bleed page between the top bar and the tab bar
+ * ---------------------------------------------------------------------------------------------- */
+
+:root {
+  --shell-bottom: 0px;
+  --shell-content-h: calc(100dvh - var(--shell-topbar-h) - var(--safe-top) - var(--shell-bottom));
+}
+
+html[data-shell='app'] {
+  --shell-bottom: calc(var(--shell-tabbar-h) + var(--safe-bottom));
+  --toast-offset: var(--shell-tabbar-h);
+}
+
+@media (min-width: 64rem) {
+  html[data-shell='app'] {
+    --shell-bottom: 0px;
+    --toast-offset: 0px;
+  }
+}
+
+/* A `layout: 'full'` page fills exactly the area between the bars and manages its own scrolling. */
+.shell-full {
+  min-height: var(--shell-content-h);
+  padding-bottom: var(--shell-bottom);
+}

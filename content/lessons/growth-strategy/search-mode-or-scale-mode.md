@@ -11,7 +11,7 @@ objectives:
   - "Run a four-gate readiness check with evidence for each gate"
   - "Write search-mode spending rules that cap every test by money, time and purpose"
 builds_on:
-  - "Steve Blank — The Four Steps to the Epiphany: customer development and the search for a repeatable, scalable model"
+  - "Steve Blank — The Four Steps to the Epiphany: the four-step customer development process, and his later framing of a startup as a search for a repeatable, scalable model"
 tags: ["premature-scaling", "product-market-fit", "growth-readiness", "budgeting", "customer-development"]
 updated: "2026-12"
 ---
@@ -22,9 +22,9 @@ A business is always in one of two modes. In search mode you are still finding o
 
 ## The Baseline
 
-In *The Four Steps to the Epiphany*, Steve Blank argues that a young company is not a small version of a large one. A large company executes a model it already knows. A young one is searching for a model that is repeatable and scalable.
+Steve Blank argues that a young company is not a small version of a large one. A large company executes a model it already knows. A young one is searching for a model that is repeatable and scalable. That wording comes from his later writing; the process behind it is set out in *The Four Steps to the Epiphany*.
 
-His customer development process has four steps. **Customer discovery** tests whether the problem and the proposed solution are real for a specific customer. **Customer validation** tests whether you can sell it repeatedly through a process others could follow. Only then come **customer creation**, where you spend to build demand, and **company building**, where you add structure. If validation fails, you go back and change the model rather than pushing forward. Blank's warning is that companies fail by hiring, spending and launching as though the search were finished when it is not.
+That customer development process has four steps. **Customer discovery** tests whether the problem and the proposed solution are real for a specific customer. **Customer validation** tests whether you can sell it repeatedly through a process others could follow. Only then come **customer creation**, where you spend to build demand, and **company building**, where you add structure. If validation fails, you go back and change the model rather than pushing forward. Blank's warning is that companies fail by hiring, spending and launching as though the search were finished when it is not.
 
 ## The Upgrade
 

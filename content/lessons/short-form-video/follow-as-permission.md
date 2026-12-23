@@ -24,11 +24,11 @@ A like says "that was good." A follow says "I expect the next one to be good too
 
 In *Permission Marketing*, Seth Godin argued that the valuable position in marketing is not the ability to interrupt people but the privilege of sending messages they have agreed to receive. He described those messages with three words: **anticipated** (people look forward to them), **personal** (they relate to the individual) and **relevant** (they are about something the person cares about). Permission is earned, it can be withdrawn, and it deepens only when you keep the promise that won it.
 
-Godin was writing mostly about email. The principle carries over cleanly: a follower is someone who has opted in to hear from you again.
+Godin was writing in the early days of email marketing, before social feeds existed. The principle carries over cleanly: a follower is someone who has opted in to hear from you again.
 
 ## The Upgrade
 
-On short-form platforms the opt-in is easy to misread, because feeds rank by interest and a follow no longer guarantees the person sees your next video. It is still worth earning: a follower is a viewer who has told the platform and themselves that they want more, and it is the first step toward every later ask. But the follow button is rarely pressed in the feed on impulse. The common path is: watch a video, tap through to the profile, glance, decide. That glance is the permission moment, and most accounts leave it to chance.
+On short-form platforms the opt-in is easy to misread, because feeds rank by interest and a follow no longer guarantees the person sees your next video. It is still worth earning: a follower is a viewer who has told the platform and themselves that they want more, and it is the first step toward every later ask. But the follow is often not an impulse in the feed. A common path is: watch a video, tap through to the profile, glance, decide. That glance is the permission moment, and most accounts leave it to chance.
 
 ### The follow-reason audit
 

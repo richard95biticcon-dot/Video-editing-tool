@@ -22,7 +22,7 @@ A review reply has two audiences, and the smaller one is the person who wrote th
 
 ## The Baseline
 
-In *Hug Your Haters*, Jay Baer argues that a complaint is not a private dispute to win. His rule is to answer every complaint, in every channel, every time. He distinguishes people who complain privately and expect an answer from people who complain in public, where an audience is watching. For the public kind, staying silent is itself a reply, and onlookers read it as indifference.
+In *Hug Your Haters*, Jay Baer argues that a complaint is not a private dispute to win. His rule is to answer every complaint, in every channel, every time. For complaints made in public, staying silent is itself a reply, and onlookers read it as indifference.
 
 His central observation is that customer service has become something people watch. The reviewer may never return whatever you say. The onlookers have not decided yet.
 
@@ -105,7 +105,6 @@ After two months the share answered is 100 percent for new reviews, and the medi
 - **Replying only to complaints.** Ignored praise makes the listing look defensive. Answer both.
 - **Pasting one thank-you under everything.** Use the three sameness checks on every reply.
 - **Revealing private details to prove a point.** Describe your general practice instead and invite direct contact.
-- **Stuffing replies with keywords and town names.** It reads as written for a search engine. Write for a person.
 
 ## Action Step
 

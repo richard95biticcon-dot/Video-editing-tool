@@ -22,11 +22,11 @@ Two people can type searches about the same problem and need opposite ads. One h
 
 ## The Baseline
 
-In *Breakthrough Advertising*, Eugene Schwartz taught that the opening of an ad should be set by what the prospect already knows. He described five stages:
+In *Breakthrough Advertising*, Eugene Schwartz taught that the opening of an ad should be set by what the prospect already knows. He described five stages. Schwartz worked down from the most aware prospect; they are listed here from the least aware up, under the short labels that have since become standard:
 
 1. **Unaware** — does not recognise the problem.
 2. **Problem aware** — feels the problem, does not know solutions exist.
-3. **Solution aware** — knows the kind of result they want and that solutions exist, but not yours.
+3. **Solution aware** — knows the result they want, but not that your product delivers it.
 4. **Product aware** — knows your product, is not yet convinced.
 5. **Most aware** — knows it, wants it, needs only the deal.
 

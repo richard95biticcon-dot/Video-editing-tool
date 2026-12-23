@@ -105,7 +105,7 @@ Fill in the seven-line worksheet for the next test on your list using last month
 ### Q1. A page converts at 2 percent and gets 1,500 eligible visitors a week. The worksheet says a 10 percent relative lift needs about two years. What is the sound response?
 - [ ] Launch it and stop whenever the result looks clear
 - [ ] Raise the MDE to 60 percent on the same small copy tweak so the sheet passes
-- [x] Redesign: test a bolder research-backed change, move to a busier step, or use a non-test method
+- [x] Redesign: a bolder change, a busier step, or a non-test method
 - [ ] Run it for four weeks and treat a flat result as proof the change does nothing
 
 **Why:** The test cannot finish inside any sensible ceiling. Inflating the MDE without changing the variation, or reading an underpowered result, both produce conclusions the data cannot support.
@@ -114,7 +114,7 @@ Fill in the seven-line worksheet for the next test on your list using last month
 - [ ] Day 10, because the sample is complete
 - [ ] As soon as the dashboard shows significance
 - [ ] Day 12, to add a small safety margin
-- [x] Day 14, so both versions cover two full weekly cycles
+- [x] Day 14, completing two whole weeks
 
 **Why:** Whole weeks keep the weekday and weekend mix balanced. Stopping on day 10 over-represents some days of the week.
 

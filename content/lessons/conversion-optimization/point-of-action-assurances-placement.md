@@ -36,7 +36,7 @@ The idea as it is usually applied leaves two things open: a way to find every ri
 ACTION:      What the visitor is asked to give or do
 FEAR:        The worry, in visitors' words
 EVIDENCE:    Where you heard or saw it, and how often
-ASSURANCE:   One sentence, specific, under about 15 words
+ASSURANCE:   One or two short sentences, specific, about 15 words at most
 TRUE?        Who in the business confirmed we do this every time
 PLACEMENT:   Directly beside or under the field or button
 MEASURE:     Step completion plus one downstream number
@@ -69,17 +69,17 @@ Common pairings to start from, to be confirmed against your own evidence:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Sunridge Solar installs home solar panels and collects leads through a quote form: postcode, monthly electricity bill, name, email, phone. Field tracking shows 38 percent of people who start the form stop at the phone field.
+*Hypothetical business; numbers are illustrative.* Harrow Vale Removals moves households and collects leads through a quote form: moving-from postcode, number of bedrooms, name, email, phone. Field tracking shows 38 percent of people who start the form stop at the phone field.
 
-The marketer marks five asks. Postcode and bill are low risk. Email is medium, but only 2 of 70 poll answers mention email. Phone is high: 41 of 70 answers are versions of "I don't want to be hounded by salespeople," and several mention being passed to other companies.
+The marketer marks five asks. Postcode, bedrooms and name are low risk. Email is medium, but only 2 of 70 poll answers mention email. Phone is high: 41 of 70 answers are versions of "I don't want to be hounded by salespeople," and several mention being passed to other companies.
 
 She fills in one row for the phone field and, deliberately, none for email.
 
 ```text
 ACTION:      Phone number
-FEAR:        Repeated sales calls; number sold to other installers
+FEAR:        Repeated sales calls; number sold to other movers
 EVIDENCE:    41 of 70 poll answers; largest field drop-off
-ASSURANCE:   One call from our own surveyor to book your visit. We never share your number.
+ASSURANCE:   One call from our own planner to book your survey. We never share your number.
 TRUE?        Operations lead confirmed, after ending a second-call follow-up script
 PLACEMENT:   Under the phone field, visible with the keyboard open
 MEASURE:     Form completion; share of leads who answer the call
@@ -87,7 +87,7 @@ MEASURE:     Form completion; share of leads who answer the call
 
 The truth gate changed the business, not just the copy: the team had been making a second chase call, and that practice ended before the sentence went live.
 
-Over the following three weeks, drop-off at the phone field falls and the share of leads who pick up the surveyor's call rises, which suggests people now recognise the call they were told to expect. She leaves the email field alone.
+Over the following three weeks, drop-off at the phone field falls and the share of leads who pick up the planner's call rises, which suggests people now recognise the call they were told to expect. She leaves the email field alone.
 
 ## Common Mistakes
 
@@ -104,17 +104,17 @@ Pick your highest-value form. List its fields and buttons, rate each low, medium
 
 ### Q1. Your newsletter signup has no reassurance near the email field. Polls and chats show no one mentioning spam, and field data shows almost no abandonment there. What should you do?
 - [x] Leave it as it is, because there is no evidence of the fear
-- [ ] Add a no-spam promise, since it cannot hurt
+- [ ] Add a no-spam promise under the field, since reassurance cannot hurt
 - [ ] Add a security badge under the field
 - [ ] Link to the full privacy policy above the field
 
 **Why:** An assurance names a risk. With no evidence that visitors feel it, adding one can introduce a worry and adds clutter.
 
 ### Q2. Which line is the strongest assurance for a free-trial page that asks for a card?
-- [ ] Your security and satisfaction are our top priority
+- [ ] Your card details are safe with us, and your satisfaction is our top priority
 - [ ] Trusted by thousands of happy customers
 - [ ] No risk, cancel anytime
-- [x] You are not charged until day 14, and we email you a reminder on day 11
+- [x] No charge until day 14. We email a reminder on day 11
 
 **Why:** It states a checkable behavior with dates that answers the surprise-charge fear. The others could be printed by anyone and commit to nothing specific.
 

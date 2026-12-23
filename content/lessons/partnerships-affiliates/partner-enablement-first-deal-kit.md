@@ -72,7 +72,7 @@ Add certification and a deeper library only after both measures have moved, and 
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Harness Hall sells online safety-training and record-keeping software to construction firms with 20 to 200 workers, at about $6,000 a year. It sells partly through independent safety consultants, who already visit these firms to audit sites.
+*Hypothetical business; numbers are illustrative.* Sitecard sells online safety-training and record-keeping software to construction firms with 20 to 200 workers, at about $6,000 a year. It sells partly through independent safety consultants, who already visit these firms to audit sites.
 
 Over the past year it signed 18 consultants and gave each a portal login with 31 documents and a four-hour certification course. Three finished the course. Two closed a deal. Median time to first deal for those two: 140 days.
 
@@ -107,10 +107,10 @@ Write item 2 of the kit now: three discovery questions a partner could ask in a 
 
 **Why:** No named client points to a problem with item 1 or with fit, and both are resolved fastest by looking at real clients together.
 
-### Q2. Which pair of numbers best tells you whether enablement is working?
-- [ ] Portal logins and documents downloaded
+### Q2. Your portal report shows logins up sharply and 14 newly certified partners this quarter. Which numbers would tell you whether enablement is actually working?
+- [ ] Documents downloaded and time spent in the portal by each partner
 - [x] Median time to first deal and share of partners with a deal in 90 days
-- [ ] Number of certified partners and course completion rate
+- [ ] Course completion rate and average exam score across certified partners
 - [ ] Total partners signed and size of the content library
 
 **Why:** Enablement exists to produce a first deal; the other options measure activity or output that can rise while no partner sells anything.

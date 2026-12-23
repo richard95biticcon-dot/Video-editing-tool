@@ -79,7 +79,7 @@ Two ways to verify:
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallyroom sells scheduling software to music schools. Its pricing page gets about 40,000 visitors a month and 3.0 percent start a free trial, which is 1,200 trials.
+*Hypothetical business; numbers are illustrative.* Tallyroom sells stock-control software to independent restaurants. Its pricing page gets about 40,000 visitors a month and 3.0 percent start a free trial, which is 1,200 trials.
 
 A test of a redesigned plan comparison finishes with 20,000 visitors per arm: 600 trials on control, 672 on the variation. The observed relative lift is 12 percent. The interval runs from about 0.5 percent to about 23 percent.
 
@@ -94,7 +94,7 @@ The head of growth wants to tell the sales team to expect 144 more trials a mont
 
 Tallyroom ships to 90 percent of visitors and keeps 10 percent on the old page. After six weeks the holdback has 6,000 visitors and 180 trials (3.0 percent); the new page has 54,000 visitors and 1,728 trials (3.2 percent). That is a relative lift of roughly 7 percent, with an interval from about minus 9 to plus 22 percent.
 
-The honest reading: the change did not collapse, the best current estimate is about half the original figure, and the holdback is too small to pin it down further. The weekly lift was flat and new visitors showed a similar difference, so novelty is not the explanation; ordinary magnitude error is. The page stays; the hire waits until trial volume over matched months shows the need.
+The honest reading: the change did not collapse, the best current estimate is a little over half the original figure, and the holdback is too small to pin it down further. The weekly lift was flat and new visitors showed a similar difference, so novelty is not the explanation; ordinary magnitude error is. The page stays; the hire waits until trial volume over matched months shows the need.
 
 ## Common Mistakes
 
@@ -109,7 +109,7 @@ Take your most recent winning test. Find its interval, fill in the win report te
 ## Quiz
 
 ### Q1. A test on a low-traffic page finishes just past the significance threshold with an observed lift of 30 percent. What is the most reasonable expectation after shipping?
-- [x] A real effect that is probably positive but well below 30 percent
+- [x] A positive effect well below 30 percent
 - [ ] A lift of about 30 percent, since the test was significant
 - [ ] A larger lift, because the variation will now reach all visitors
 - [ ] No effect at all, because low-traffic tests are always wrong
@@ -120,14 +120,14 @@ Take your most recent winning test. Find its interval, fill in the win report te
 - [ ] As a 26 percent improvement in conversion
 - [ ] As an 11 percent improvement, using the largest win
 - [ ] As the average of the three, about 9 percent
-- [x] As three separate wins with intervals, alongside the measured change in the business metric over matched periods
+- [x] As three separate wins with intervals, plus the business metric over matched periods
 
 **Why:** Individual lifts are inflated, may overlap and do not add. The business metric over comparable periods is the only honest cumulative figure.
 
 ### Q3. After launch, the lift from a new navigation design is strong in week one, weaker each following week, and absent among first-time visitors. What does this suggest?
 - [ ] The test suffered from Simpson's paradox
 - [ ] The change has a primacy effect that will grow over time
-- [x] The early lift was a novelty effect among returning visitors
+- [x] The early lift was novelty among returning visitors
 - [ ] The holdback group was too large
 
 **Why:** A boost that fades and never appears among people who had not seen the old version is the signature of novelty: returning visitors reacting to something new, not a lasting improvement.

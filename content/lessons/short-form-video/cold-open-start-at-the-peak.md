@@ -22,7 +22,7 @@ The order in which something happened is rarely the best order in which to show 
 
 ## The Baseline
 
-The technique is about two thousand years older than video. In the *Ars Poetica*, the Roman poet Horace praised Homer for not starting the story of the Trojan War at its remote beginning but hurrying the listener into the middle of things. The Latin phrase, **in medias res**, became the standard name for opening a story mid-action and filling in the background afterwards.
+The technique is more than two thousand years older than video. In the *Ars Poetica*, the Roman poet Horace praised Homer for not starting the story of the Trojan War at its remote beginning but hurrying the listener into the middle of things. The Latin phrase, **in medias res**, became the standard name for opening a story mid-action and filling in the background afterwards.
 
 Television later gave it a production name, the cold open: a scene that plays before the titles. The logic is the same in both. People accept explanation once they care, and they start caring when something is already happening.
 

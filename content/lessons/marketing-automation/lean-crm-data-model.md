@@ -28,11 +28,11 @@ A data model is the set of things your CRM stores and how they connect. Nearly e
 - **Companies** (sometimes called accounts): the organisations those people belong to.
 - **Deals** (or opportunities): specific potential sales, each linked to contacts and usually a company.
 
-Each object comes with standard fields such as name, email and deal value. When a business needs something the standard set does not cover, it adds **custom fields**. This is established practice with no single originator, and the structure is sound. A person, an organisation and a sale are different things, and storing them separately lets one company have several contacts and several deals over time.
+Each object comes with standard fields such as name, email and deal value. When a business needs something the standard set does not cover, it adds **custom fields**. This is established practice with no single originator. A person, an organisation and a sale are different things, and storing them separately lets one company have several contacts and several deals over time.
 
 ## The Upgrade
 
-The baseline tells you how to add fields. Nothing in it tells you when to stop, and adding a field takes seconds. That is how a CRM ends up with three versions of "industry" and a contact form nobody will fill in. Two tools set the limit.
+The baseline tells you how to add fields. Nothing in it tells you when to stop, and adding a field takes seconds. Two tools set the limit.
 
 ### The earn-its-place test
 

@@ -12,7 +12,7 @@ objectives:
   - "Prioritize by spend and decide when a low score should be left alone"
 builds_on:
   - "Google Ads documentation: Quality Score and its three components"
-  - "Brad Geddes — Advanced Google AdWords: Quality Score used as a diagnostic signal"
+  - "Brad Geddes — Advanced Google AdWords: working out which factor is behind a low Quality Score and what to change"
 tags: ["paid-search", "quality-score", "diagnostics", "ad-relevance", "landing-pages"]
 updated: "2026-12"
 ---
@@ -31,7 +31,7 @@ Google's documentation describes Quality Score as a keyword-level estimate built
 
 The documentation is also clear about what the score is not. It is not fed into the auction. The auction makes its own quality judgement for each search as it happens. The score you see is a summary after the fact.
 
-Brad Geddes makes the practical point in *Advanced Google AdWords*: treat the score as a diagnostic. A 4 does not mean you failed. It means one or more of three specific things is weaker than your competitors', and the component ratings say which.
+Google's documentation calls the score a diagnostic tool. Brad Geddes, whose *Advanced Google AdWords* gives Quality Score a chapter of its own, works with it in that spirit: a low number is a pointer to where the work is. A 4 does not mean you failed. It means one or more of three specific things is weaker than your competitors', and the component ratings say which.
 
 ## The Upgrade
 
@@ -49,13 +49,13 @@ When two components are below average, fix them in the order of the table. The f
 
 ### 2. The spend-weighted view
 
-A plain list of scores treats a keyword that spent $4 the same as one that spent $4,000. Weight by spend instead:
+A plain list of scores treats a keyword that spent $4 the same as one that spent $4,000. Weighting the score instead of averaging it is a long-standing practitioner habit, and one Geddes has written about. The version here weights by spend:
 
 ```text
 Spend-weighted Quality Score = sum of (keyword score x keyword cost) / total cost
 ```
 
-Then sort keywords by cost and work from the top. The few keywords that carry most of the budget are where a better score changes what you pay.
+Then sort keywords by cost and work from the top. The few keywords that carry most of the budget are where a better score changes what you pay. Google's guidance is that the score is not a performance indicator to aggregate or optimize, so treat this figure as a rough pointer, nothing more.
 
 ### 3. The ignore rule
 

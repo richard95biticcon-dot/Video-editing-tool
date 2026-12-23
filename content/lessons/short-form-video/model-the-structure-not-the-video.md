@@ -24,7 +24,7 @@ When a video far outperforms the account it came from, the reason is usually a h
 
 In *Steal Like an Artist*, Austin Kleon argues that nothing creative comes from nowhere, and that the honest response is to choose your influences on purpose. He contrasts two kinds of taking. The good kind studies the work closely, draws on many sources, transforms what it takes into something else and credits where it came from. The bad kind skims, lifts from a single source, imitates it and hides the debt.
 
-He also points out that copying a hero by hand is a way to understand how they think, and that the aim is to get past the surface of the work to the thinking underneath.
+He also points out that copying your heroes is a way to understand how they think, and that the aim is to get past the surface of the work to the thinking underneath.
 
 ## The Upgrade
 

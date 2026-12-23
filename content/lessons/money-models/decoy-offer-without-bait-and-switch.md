@@ -23,7 +23,7 @@ A simple, cheap or free offer gets far more responses than a premium one, so you
 
 ## The Baseline
 
-In *$100M Money Models*, Alex Hormozi describes the decoy offer as an attraction offer. The advertisement promotes a free or discounted basic version. When a prospect responds, the seller lays the basic and a more complete premium version side by side and explains the difference. Next to the basic, the premium looks like the obvious way to get the full result, and a good share of people take it. Those who do not can still have what was advertised.
+The decoy offer comes from *$100M Money Models*, where Alex Hormozi describes it as an attraction offer. The advertisement promotes a free or discounted basic version. When a prospect responds, the seller lays the basic and a more complete premium version side by side and explains the difference. Next to the basic, the premium looks like the obvious way to get the full result, and a good share of people take it. Those who do not can still have what was advertised.
 
 ## The Upgrade
 
@@ -92,7 +92,7 @@ If they choose the basic, the reply is "Great, let's book it."
 
 **One month.** Sixty responders book. Twenty-one choose the full detail and 39 take the wash, a premium take rate of 35 percent. Revenue is $3,969 from details and $1,521 from washes, far more than 60 washes alone would bring.
 
-Basic buyers answer one text question after the job: "How satisfied were you, 1 to 5?" The average is 4.6, and 12 of the 39 rebook within the month. Take rate is healthy and satisfaction is high, so Kestrel keeps the sequence. The owner writes down a tripwire: if the basic rating drops below 4.2 for a month, the script and the wash are reviewed before any more ads run.
+Basic buyers answer one text question after the job: "How satisfied were you, 1 to 5?" The average is 4.6, and 12 of the 39 rebook within the month. Take rate is healthy and satisfaction is high, so Kestrel keeps the sequence. The owner writes down a review trigger: if the basic rating drops below 4.2 for a month, the script and the wash are reviewed before any more ads run.
 
 ## Common Mistakes
 
@@ -112,7 +112,7 @@ Write your advertised basic offer and your premium on one page. Under them, answ
 - [ ] A decoy offer run correctly
 - [ ] The decoy effect from pricing research
 - [ ] A feature downsell
-- [x] Bait and switch, because the advertised offer is not actually available
+- [x] Bait and switch, because the advertised offer is unavailable
 
 **Why:** The first part of the honesty test is that anyone who responds can have what was advertised. Withholding it to push another offer is bait and switch.
 
@@ -125,9 +125,9 @@ Write your advertised basic offer and your premium on one page. Under them, answ
 **Why:** The two numbers are read together. A rising take rate with falling satisfaction suggests people are being pushed or the basic is disappointing.
 
 ### Q3. How does the decoy effect in pricing research differ from the decoy offer taught here?
-- [x] The decoy effect involves an inferior option few are expected to choose; the decoy offer's basic option is real and often chosen
+- [x] In the decoy effect the extra option is rarely chosen; here the basic often is
 - [ ] They are two names for the same sales sequence
 - [ ] The decoy effect applies only to services
-- [ ] The decoy offer requires three options and the decoy effect requires two
+- [ ] The decoy offer always needs three options, while the decoy effect needs only two
 
 **Why:** Asymmetric dominance is about how a dominated option shifts choices between others. The decoy offer is a sequence built on a basic option customers genuinely buy.

@@ -35,7 +35,7 @@ The inbox sorts faster than any wastebasket, and it gives you four places where 
 | Element | B-pile version | A-pile version |
 | --- | --- | --- |
 | **Sender name** | Company name alone, or a name that changes | A real person the reader can place, such as "Ana at Northlight", kept the same every time |
-| **Reply-to** | A no-reply address | A monitored inbox; replies get answered by a human |
+| **Reply-to** (where replies land) | A no-reply address | A monitored inbox; replies get answered by a human |
 | **First line** | "Our spring newsletter is here" | A sentence you would say to one person, starting in the middle of something specific |
 | **Formatting** | Banner, columns, several buttons | Mostly text, short paragraphs, one link written as words, a plain sign-off |
 
@@ -60,7 +60,7 @@ Two yeses, send it. Any no, rewrite.
 
 ## How to Apply It
 
-1. **Pick one broadcast** you are about to send.
+1. **Pick one broadcast** you are about to send, meaning an email sent once to your list, not an automated series.
 2. **Name one real reader.** Choose an actual customer or subscriber and picture them. Write to that person; do not address "everyone" or "you all".
 3. **Set the sender name** to a person plus the business, and commit to it for every send.
 4. **Change the reply-to** to an inbox someone checks daily, and invite a reply at the end.
@@ -118,30 +118,30 @@ The test: Mirela did walk it twice, she is a real co-owner, and replies come to 
 
 ## Action Step
 
-Open your most recent broadcast. Write down its sender name, reply-to address and first line. Rewrite all three using the checklist, addressed to one real customer, and run the two-question test. Save the new versions as your default settings for the next send.
+Open your most recent broadcast. Write down its sender name, reply-to address and first line. Rewrite all three using the checklist, addressed to one real customer, and run the two-question test. Save the sender name and reply-to as your default settings, and keep the first line as the opening of your next send.
 
 ## Quiz
 
 ### Q1. A colleague suggests the subject line "Fwd: thought you should see this" for a promotion nobody forwarded. What is the best response?
-- [ ] Use it, because looking personal is the goal
-- [ ] Use it once and measure opens
-- [ ] Use it only for inactive subscribers
-- [x] Reject it, because it implies a history that does not exist and fails the first test question
+- [ ] Use it, because looking personal is the whole point of the A-pile
+- [ ] Use it once, measure the opens, and keep it if they rise
+- [ ] Use it only for inactive subscribers, who need a stronger nudge
+- [x] Reject it, because it implies a history that does not exist
 
-**Why:** A forward marker claims an event that never happened. That is impersonating personal mail, not resembling it, and it invites complaints.
+**Why:** A forward marker claims an event that never happened, so it fails the first test question. That is impersonating personal mail, not resembling it, and it invites complaints.
 
 ### Q2. Your founder writes a warm, plain-text email, but it goes out from "Acme Updates" with a no-reply address. Which fix matters most?
-- [ ] Add a banner so it looks more professional
-- [x] Send it from the founder's name with a reply-to address that someone answers
-- [ ] Add more links to give readers choices
-- [ ] Lengthen the subject line
+- [ ] Add a banner and logo so the message looks more professional and on-brand
+- [x] Send it from the founder's name with a reply-to someone answers
+- [ ] Add more links so that readers with different interests each have a choice
+- [ ] Lengthen the subject line so it explains everything the email contains
 
 **Why:** Sender name and reply-to are the first signals readers sort on. A personal message from an anonymous, unanswerable sender contradicts itself.
 
 ### Q3. An online homeware shop sends a weekly email of new products with photos. Should it switch to plain text to reach the A-pile?
-- [x] Not necessarily; readers want to see the products, so keep images and apply the sender, reply-to and first-line checks
-- [ ] Yes, images always signal advertising
-- [ ] Yes, and remove the company name too
-- [ ] No, and the checklist does not apply to shops at all
+- [x] Not necessarily; keep the photos and apply the other three checks
+- [ ] Yes, because images always signal advertising and send the email to the B-pile
+- [ ] Yes, and remove the company name from the sender field as well, to look personal
+- [ ] No, because the checklist is for service businesses and does not apply to shops
 
-**Why:** Plain formatting suits emails where the message is the point. A product email can still come from a real person, accept replies and open with a human sentence.
+**Why:** Plain formatting suits emails where the message is the point, and these readers want to see products. A product email can still come from a real person, accept replies and open with a human sentence.

@@ -22,9 +22,7 @@ One follow-up attempt is a coin toss against the lead's inbox, their day and the
 
 ## The Baseline
 
-Dan Kennedy taught direct-response marketers to stop relying on a single mailing. In *Magnetic Marketing* and his related teaching, he describes a sequence of several mailings sent to the same prospect, where each piece openly refers to the previous one: the second notes that the first went unanswered, and the last makes clear it is the last. The sequence works as one continuous conversation rather than a set of unrelated ads, and it is planned in advance so that follow-up never depends on someone remembering to do it.
-
-The principle holds up. Persistence that acknowledges its own history reads as attention from a real business, and a planned series recovers people who were interested but busy.
+Dan Kennedy taught direct-response marketers to stop relying on a single mailing. In *Magnetic Marketing* and his related teaching, he describes a sequence of several mailings sent to the same prospect, where each piece openly refers to the previous one: the second notes that the first went unanswered, and the last makes clear it is the last. The sequence works as one continuous conversation rather than a set of unrelated ads, and it is planned in advance so that follow-up never depends on memory. A planned series recovers people who were interested but busy.
 
 ## The Upgrade
 
@@ -54,7 +52,7 @@ In a mail-era sequence, a reply simply meant you stopped mailing. In a mixed cad
 
 ### 3. Place human steps where a human changes the outcome
 
-Automated messages are cheap, and they now look alike. A personal call or a voicemail that mentions what the lead actually asked about is one of the few steps a lead can tell apart from a template. Put manual call tasks at the start, when intent is freshest, and once more before the cadence ends. Automate the steps in between.
+Automated messages are cheap, and they now look alike. A personal call that mentions what the lead actually asked about is one of the few steps a lead can tell apart from a template. Put manual call tasks at the start, when intent is freshest, and once more before the cadence ends. Automate the steps in between.
 
 ### 4. Set the length with a reply-by-step report
 
@@ -70,8 +68,8 @@ Keep Kennedy's best idea throughout: each step refers to the one before, and the
 
 ## How to Apply It
 
-1. **List your stop events** and confirm each tool in the cadence can receive them. If one cannot, do not put that tool in the cadence.
-2. **Draft six to eight steps over about two weeks** for one inquiry type. Space them tightly at first and wider later.
+1. **List your stop events** and confirm each tool in the cadence can receive them.
+2. **Draft six to eight steps over about two weeks** for one inquiry type.
 3. **Run each step through the channel rule.** Write the consent check as a field condition, not an assumption.
 4. **Insert manual call tasks** at step one and near the end. Give the task the lead's request, source and prior attempts so the caller needs no research.
 5. **Write each message so it mentions the last attempt** and offers one easy response, such as replying with a single word or picking a time.
@@ -94,14 +92,13 @@ The new cadence for estimate requests:
 | 6 | 9 | Email | Answers to the three questions homeowners ask before booking |
 | 7 | 14 | Email | "This is my last note. Reply any time and we will pick it back up" |
 
-After 300 leads, the report shows 132 first replies: steps 1 and 2 together produce 71, step 4 produces 29, step 5 produces 19, step 7 produces 9, and steps 3 and 6 produce 2 each. The team keeps step 7, since the closing note earns replies. They merge the content of step 3 into step 2's follow-up email and test replacing step 6 with a short text for leads who consented.
+After 300 leads, the report shows 132 first replies: steps 1 and 2 together produce 71, step 4 produces 29, step 5 produces 19, step 7 produces 9, and steps 3 and 6 produce 2 each. The team keeps step 7, since the closing note earns replies. They cut step 3 and test a short text in place of step 6 for leads who consented.
 
 ## Common Mistakes
 
 - **Stopping only the channel that got the reply.** Wire every channel to the same stop events and test it with a real reply.
 - **Texting because you have the number.** A phone number on a form is not consent to marketing texts. Use the consent field.
 - **Treating every step as a fresh first contact.** Refer to the previous attempt; it shows a person is paying attention.
-- **Stacking calls at the same hour.** If 10 a.m. did not reach them, try late afternoon.
 - **Letting the cadence end in silence.** The closing message and the move to a recycle path are both steps. Build them.
 
 ## Action Step

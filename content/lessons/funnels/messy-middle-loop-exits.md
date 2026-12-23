@@ -91,7 +91,7 @@ The founder sorts 30 pre-sale messages: 11 ask how it differs from the schedulin
 
 Checklist scores: compare 0, like me 1 (testimonials exist, all from restaurants), real cost 1 (per-user pricing sits in a help article), if it fails 2.
 
-Fixes: a "Cadence or your till's built-in rota?" page linked from trial day 3, stating plainly that a cafe with under six staff is fine with the built-in tool; three cafe stories labelled by team size on the trial dashboard; and a cost calculator on the pricing page. Two months later the share stands at 48 percent, and "compared it with my till" appears far less often in the checkout answers. The founder treats this as encouraging but not proven, because trial volume changed in the same period.
+The 0 comes first: a "Cadence or your till's built-in rota?" page linked from trial day 3, stating plainly that a cafe with under six staff is fine with the built-in tool. Once that is live, the two 1s follow: three cafe stories labelled by team size on the trial dashboard, and a cost calculator on the pricing page. Two months later the share stands at 48 percent, and "compared it with my till" appears far less often in the checkout answers. The founder treats this as encouraging but not proven, because trial volume changed in the same period.
 
 ## Common Mistakes
 
@@ -123,9 +123,9 @@ Open your last 15 pre-sale messages. Tag each one C (compare), L (like me), P (p
 **Why:** An answer has to be believed to close the loop. A one-sided comparison reads as advertising, so the question stays open.
 
 ### Q3. After you add a cost calculator, same-sequence purchase share does not move, and buyers still say they searched for pricing details elsewhere. What should you check first?
-- [ ] Whether to lower the price
+- [ ] Whether to lower the price, since buyers are clearly still shopping around
 - [ ] Whether to remove the calculator
 - [ ] Whether to add countdown timers to the pricing page
-- [x] Whether the calculator sits at the step where the question arises and covers the full cost
+- [x] Whether it sits where the question arises and shows the full cost
 
 **Why:** A flat share with the same topic still named means the answer is misplaced or incomplete, not that the price itself is wrong.

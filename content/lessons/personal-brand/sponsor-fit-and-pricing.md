@@ -24,7 +24,7 @@ A sponsorship is a recommendation you are paid to make, and your audience judges
 
 The usual way to price a brand deal is by reach. The sponsor estimates how many people will see the placement and pays a **CPM** (cost per thousand impressions), or offers a flat fee loosely tied to your follower or subscriber count. More audience, more money.
 
-This practice exists for good reasons. Reach is easy to verify, easy to compare across creators, and it lets a media buyer justify a budget in a spreadsheet. If a sponsor only wants awareness, reach is a fair proxy for what they are buying.
+Reach is easy to verify and easy to compare across creators. If a sponsor only wants awareness, it is a fair proxy for what they are buying.
 
 ## The Upgrade
 
@@ -67,11 +67,11 @@ Conditions:   I use the product first. I write the copy. I state flaws.
 
 ### 4. A sponsor-share cap
 
-Decide in advance the largest share of your income sponsors may supply, and the largest share any one sponsor may supply. The numbers are yours to set; a common starting point to pressure-test is one third in total and half of that for any single sponsor. The cap protects your ability to say no. A creator who needs the next deal cannot afford to fail a sponsor on the fit test.
+Decide in advance the largest share of your income sponsors may supply, and the largest share any one sponsor may supply. The numbers are yours to set; a common starting point to pressure-test is one third in total and half of that for any single sponsor. The cap protects your ability to say no.
 
 ### 5. The clear-disclosure rule
 
-Label the placement as sponsored in plain words, before the recommendation starts, in the same format as the content (spoken in audio, on screen in video, at the top in text). Many countries require disclosure by law, and the details differ, so check the rules where you and your audience are; this is not legal advice. Treat the law as the minimum. Your own standard should be that no audience member ever feels surprised to learn you were paid.
+Label the placement as sponsored in plain words, before the recommendation starts, in the same format as the content (spoken in audio, on screen in video, at the top in text). Many countries require disclosure by law, and the details differ, so check the rules where you and your audience are; this is not legal advice. Your own standard: no audience member should ever be surprised to learn you were paid.
 
 ## How to Apply It
 
@@ -99,7 +99,6 @@ Her disclosure line sits above the placement: "Sponsored by [brand]. I've used t
 ## Common Mistakes
 
 - **Accepting the sponsor's first number as the market rate.** It is their opening estimate from reach. Reply with your rate card and response data.
-- **Passing the fit test on enthusiasm.** Liking the founder is not the same as having used the product. Ask for a trial period first.
 - **Giving away usage rights.** Your face in their paid ads is a different product. Price it and date it.
 - **Burying the label.** A tag at the bottom or a vague "thanks to our friends at" fails the no-surprise standard. Say it first and plainly.
 - **Letting one sponsor become your salary.** When a single brand passes your cap, slow down and build another income source before renewing at a larger size.

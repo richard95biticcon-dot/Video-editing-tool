@@ -102,22 +102,22 @@ Draw the worksheet with one row for each ask between a stranger's first click an
 
 ### Q1. A funnel offers a "free website score". After answering eight questions, visitors are told the score will only be revealed on a sales call. Which rule does this break?
 - [ ] Neither, because the score is still free
-- [ ] Only stand-alone value, because the questions took effort
-- [x] Both: the quiz gave nothing on its own, and the call was not visible when they started
+- [ ] Only stand-alone value, because eight questions took effort and returned nothing
+- [x] Both: the quiz gave nothing, and the call was hidden at the start
 - [ ] Only visibility, because the questions were valuable
 
 **Why:** The person who stops after the questions has received nothing, and the real ask was concealed until they had invested time. That is bait and switch.
 
 ### Q2. Your rung-to-rung rates are 55%, 48%, 11% and 40%. What should you do first?
-- [ ] Work on the first rung, because it has the most people
+- [ ] Work on the first rung, because that is where the most people are lost
 - [ ] Work on the last rung, because it is closest to revenue
 - [ ] Add a new rung at the top to bring in more people
-- [x] Redesign the third ask by raising what people receive, splitting it or moving it later
+- [x] Redesign the third ask: raise its payoff, split it or move it later
 
 **Why:** A rate far below its neighbours marks the steep rung, where the ask has outgrown the value and trust built so far.
 
 ### Q3. A colleague suggests moving the "card required" notice from the first screen of a trial sign-up to the last, since fewer people will drop off early. What is the best response?
-- [x] Keep it visible from the start, and if the card step is too steep, raise its payoff or offer a path that does not need a card
+- [x] Keep it visible from the start; if the card step is too steep, change the step itself
 - [ ] Agree, because more people reaching the last screen means more trials
 - [ ] Agree, as long as the notice is in the terms
 - [ ] Remove the notice entirely and charge after the trial

@@ -113,10 +113,10 @@ Pick the partner whose last promotion worked best. Fill in your half of the one-
 ## Quiz
 
 ### Q1. A partner promotion did well last month and you have nothing further scheduled with them. According to this lesson, what is the main risk?
-- [ ] The partner will demand a higher commission
+- [ ] The partner will demand a higher commission before agreeing to promote you again
 - [ ] Their audience is now exhausted
-- [x] With no next interaction in view, both sides have less reason to keep investing and the relationship lapses
-- [ ] Your tracking will stop working
+- [x] With no next interaction in view, both sides stop investing and it lapses
+- [ ] Your shared metric will stop being comparable
 
 **Why:** Cooperation is steadier when both parties expect to deal with each other again. An open-ended gap makes the last promotion look like the final one.
 
@@ -130,7 +130,7 @@ Pick the partner whose last promotion worked best. Fill in your half of the one-
 
 ### Q3. A partner wants next quarter's plan to include three campaigns and no evergreen placement. What is the best response?
 - [x] Agree on the single strongest campaign and insist on one standing placement
-- [ ] Accept, since more campaigns means more revenue
+- [ ] Accept, since more campaigns in the plan should mean more revenue for both of you
 - [ ] Decline to plan until they reduce to two campaigns
 - [ ] Drop the shared metric to make room
 

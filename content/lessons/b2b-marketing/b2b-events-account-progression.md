@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-An event is the most expensive hour you will ever buy with a prospect, and most of that money goes on conversations with people who will never purchase. Decide in advance which accounts the event is for, arrange to meet them before you arrive, and judge the result by whether those accounts moved. Everything else about the event, including the stand, the giveaway and the scan count, is secondary.
+An event is among the most expensive hours you will ever buy with a prospect, and much of that money can go on conversations with people who will never purchase. Decide in advance which accounts the event is for, arrange to meet them before you arrive, and judge the result by whether those accounts moved. Everything else about the event, including the stand, the giveaway and the scan count, is secondary.
 
 ## The Baseline
 

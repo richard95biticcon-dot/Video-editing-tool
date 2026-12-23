@@ -22,7 +22,7 @@ Most local businesses ask for reviews at the worst possible time: days later, by
 
 ## The Baseline
 
-Daniel Kahneman and his research collaborators found that people do not judge an experience by averaging every minute of it. Memory keeps two snapshots: the most intense point (the peak) and the way it finished (the end). Long stretches in between, even uncomfortable ones, fade from the overall verdict. This pattern is known as the peak-end rule.
+Daniel Kahneman and his research collaborators found that people do not judge an experience by averaging every minute of it. Memory keeps two snapshots: the most intense point (the peak) and the way it finished (the end). This pattern is known as the peak-end rule.
 
 For a service business the implication is practical. A customer who waited ten minutes, then got a brilliant result and a warm goodbye, will remember the result and the goodbye. The feeling that produces a generous review is concentrated in a short window, and it is strongest while it is happening.
 
@@ -84,7 +84,7 @@ straight to it."
 
 A card with the QR code sits on the handover counter. Each groomer makes a tally mark after asking.
 
-Week one: 60 dogs, 33 asks (ask rate 55 percent), 5 reviews, or about 8 per hundred customers. The tally shows Saturday asks collapse when the waiting area is full. The fix is small: the receptionist takes payment on Saturdays so the groomer has thirty free seconds at the reveal. By week four the ask rate is 85 percent and reviews run at 14 per hundred customers. One new review is a three-star about a late pick-up call. The owner replies and tightens the call routine, and keeps asking everyone.
+Week one: 60 dogs, 33 asks (ask rate 55 percent), 5 reviews, or about 8 per hundred customers. The tally shows Saturday asks collapse when the waiting area is full. The fix is small: the receptionist takes payment on Saturdays so the groomer has thirty free seconds at the reveal. By week four the ask rate is 85 percent and reviews run at 14 per hundred customers. One new review is a three-star about a late pick-up call. The owner replies and keeps asking everyone.
 
 ## Common Mistakes
 
@@ -92,7 +92,6 @@ Week one: 60 dogs, 33 asks (ask rate 55 percent), 5 reviews, or about 8 per hund
 - **Leaving it to an automated email alone.** Keep the email as a backup, but make the in-person ask the main route.
 - **Sending people to search for you.** Every extra step loses reviewers. Use a link that opens the review form.
 - **Rewarding staff per five-star review.** This pushes them to filter who they ask. Reward the ask rate instead.
-- **Asking in a burst, then stopping.** A steady weekly trickle reads as more believable and is easier to sustain than a campaign.
 
 ## Action Step
 

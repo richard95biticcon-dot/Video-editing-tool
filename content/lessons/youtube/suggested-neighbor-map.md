@@ -22,7 +22,7 @@ Every video on YouTube ends with a viewer who is about to choose something else.
 
 ## The Baseline
 
-YouTube's own guidance for creators describes suggested videos as the recommendations shown alongside the video someone is watching and after it finishes. According to that guidance, these recommendations are personalised, and they draw on signals such as how closely videos are related in topic and what people who watched the current video have gone on to watch. YouTube also states plainly that creators cannot directly control where their videos are suggested.
+YouTube's own guidance for creators describes suggested videos as the recommendations shown alongside the video someone is watching and after it finishes. According to that guidance, these recommendations are personalised, and they draw on signals such as how closely videos are related in topic and what people who watched the current video have gone on to watch. Nothing in it gives creators a setting or a request that places a video in suggestions.
 
 That is an accurate description and a frustrating one. It tells you the system connects videos through shared viewers and related subjects, then stops. Most creators conclude that suggested traffic is luck.
 

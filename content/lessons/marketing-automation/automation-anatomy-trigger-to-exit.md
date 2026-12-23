@@ -24,7 +24,7 @@ An automation is a bet that a specific person, at a specific moment, is ready to
 
 BJ Fogg, a behavior scientist at Stanford, proposes that a behavior happens when three things are present at the same moment: **motivation** (the person wants to do it), **ability** (it is easy enough to do) and a **prompt** (something tells them to do it now). If any one is missing, the behavior does not happen.
 
-Two consequences matter for marketers. First, a prompt sent to someone with no motivation is an annoyance, and a prompt sent to a motivated person facing a hard task produces frustration. Second, motivation is the hardest of the three to change from outside, so Fogg's practical advice leans toward making the behavior easier and timing the prompt well rather than trying to talk people into wanting something.
+A prompt sent to someone with no motivation is an annoyance, and a prompt sent to a motivated person facing a hard task produces frustration. Motivation is also the hardest of the three to change from outside, so Fogg's practical advice leans toward making the behavior easier and timing the prompt well.
 
 ## The Upgrade
 
@@ -39,13 +39,13 @@ Fogg's model describes people. An automation tool asks you different questions: 
 
 Three rules follow from the translation.
 
-**A trigger must be evidence, not a guess.** "Viewed the pricing page twice in a week" is evidence of motivation. "Has been on the list for 30 days" is a calendar date. Date-based triggers are fine for reminders, but do not write sales copy as if the person had just shown interest.
+**A trigger must be evidence, not a guess.** "Viewed the pricing page twice in a week" is evidence of motivation. "Has been on the list for 30 days" is a calendar date.
 
 **Every automation needs a goal that pulls people out.** The goal is the behavior you were prompting. The moment it is recorded, the person exits, even if four steps remain. An automation with no goal keeps prompting people who have already acted.
 
 **Fill the three fields the tool lets you skip:**
 
-- **Re-entry rule.** Can the same person go through again? Choose one: never, after a set number of days, or every time the trigger fires. The tool's default is rarely what you would choose on purpose.
+- **Re-entry rule.** Can the same person go through again? Choose one: never, after a set number of days, or every time the trigger fires.
 - **Suppression list.** Who must never enter or must be removed mid-flow: existing customers, people in an open sales conversation, anyone with an unresolved complaint, anyone who opted out of that channel.
 - **Named owner.** One person, not a team, who gets the errors and answers the question "what does this do?"
 
@@ -86,13 +86,13 @@ If you cannot fill a line, you have found a decision that would otherwise be mad
 2. **Write the trigger as an event a system can observe.** If you wrote a feeling ("is interested"), replace it with the action that shows the feeling.
 3. **Add conditions and suppression.** Ask who would be confused, annoyed or insulted to receive this, and exclude them by a field value.
 4. **Design each step around ability.** One ask per message, a link that lands on the exact page, details already filled in where possible.
-5. **Define the goal event and confirm the tool can detect it.** If the goal happens in another system, such as a booking tool or payment processor, check that the event reaches your automation platform.
+5. **Define the goal event and confirm the tool can detect it.** If it happens in another system, such as a payment processor, check that the event reaches your automation platform.
 6. **Choose the re-entry rule, set a time-limit exit and name the owner.**
 7. **Calculate goal rate after two to four weeks** and review the spec on the date you wrote down.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Wheel & Ember is a pottery studio that sells six-week beginner courses at $240. People often start the booking form, pick a course date and leave before paying. The owner, Dara, has a "booking reminder" flow that someone built two years ago. It sends three emails over nine days to anyone who opened the booking page.
+*Hypothetical business; numbers are illustrative.* Wheel & Ember is a pottery studio that sells six-week beginner courses at $240. People often start the booking form, pick a course date and leave before paying. The owner, Dara, has an old "booking reminder" flow that sends three emails over nine days to anyone who opened the booking page.
 
 Filling in the spec exposes the problems. The trigger is a page view, which is weak evidence. There is no goal, so people who paid an hour later still get all three emails. Re-entry is set to every time, so a regular who checks the schedule monthly gets the series monthly.
 
@@ -115,7 +115,6 @@ In the first month 60 people enter and 21 reach the goal, a goal rate of 35 perc
 - **Starting in the builder.** The canvas invites you to add steps before you have decided the exit. Write the page first.
 - **Treating "end of sequence" as the exit.** That is where people fall out when nothing worked. The goal is the exit you want.
 - **Using an open or a page view as proof of motivation.** These are weak and, with privacy features that pre-load email, often unreliable. Prefer actions the person clearly took.
-- **Naming a team as owner.** A shared inbox owns nothing. Put one name on the page.
 - **Showing availability you made up.** If a message says places are limited, the number must come from real inventory.
 
 ## Action Step

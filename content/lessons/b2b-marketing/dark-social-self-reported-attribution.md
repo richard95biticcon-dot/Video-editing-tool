@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Your attribution software records the last trackable click. Your buyer remembers the thing that made them care. These are usually different events, and budgets set on the first alone drift toward the channels that collect clicks and away from the ones that create the interest. Asking buyers directly gives you a second view, and the useful information is in where the two views disagree.
+Your attribution software records only the clicks it can track, often just the final step before the form. Your buyer remembers the thing that made them care. These are usually different events, and budgets set on the first alone drift toward the channels that collect clicks and away from the ones that create the interest. Asking buyers directly gives you a second view, and the useful information is in where the two views disagree.
 
 ## The Baseline
 

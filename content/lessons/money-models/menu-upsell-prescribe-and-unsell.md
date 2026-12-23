@@ -109,10 +109,10 @@ Pick your most common customer type. Write the two facts about them that determi
 ### Q1. Your log shows the same add-on was prescribed to 47 of the last 50 customers. What does the lesson's rule say to do?
 - [ ] Celebrate, because the prescription is clearly persuasive
 - [ ] Add a third version of that add-on to increase choice
-- [x] Rewrite the prescription around observable qualifying facts, or fold the add-on into the core offer
+- [x] Rewrite it so each option is tied to an observable qualifying fact
 - [ ] Stop unselling other options to save time
 
-**Why:** A recommendation nearly everyone receives is a pitch, not a diagnosis. Either the diagnostic questions need sharpening or the item belongs in the main offer.
+**Why:** A recommendation nearly everyone receives is a pitch, not a diagnosis. Tie each option to a fact you can observe, and keep a real "nothing right now" outcome for customers who fit none.
 
 ### Q2. Which closing question follows the method?
 - [ ] "Would you like to add anything else today?"
@@ -123,7 +123,7 @@ Pick your most common customer type. Write the two facts about them that determi
 **Why:** It asks which rather than if and limits the choice to two. The first invites a no, the second rebuilds the menu, and the third charges before consent.
 
 ### Q3. A customer fits none of your add-ons. What is the best move?
-- [x] Tell them they are covered for now and say what change would make you recommend something later
+- [x] Tell them they are covered for now and name what would change that
 - [ ] Prescribe the cheapest add-on so the conversation still ends in a sale
 - [ ] Present the full menu and let them decide
 - [ ] Skip the review entirely for customers like this in future

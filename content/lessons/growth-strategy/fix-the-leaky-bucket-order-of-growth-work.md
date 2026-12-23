@@ -23,7 +23,7 @@ When growth stalls, the default answer is more traffic. It is the most visible s
 
 ## The Baseline
 
-Sean Ellis describes the order as a pyramid with three levels. The base is **product-market fit**: evidence that a meaningful group of customers consider the product a must-have. The middle is the transition to growth, which he also calls stacking the odds: understand why your best customers love the product, sharpen the promise around that reason, and smooth the path that takes a new person to the same experience. Only at the top do you **scale growth** by pushing hard on acquisition.
+Sean Ellis describes the order as a pyramid with three levels. The base is **product-market fit**: evidence that a meaningful group of customers consider the product a must-have. The middle is the transition to growth: sharpen the promise around the benefit your must-have customers describe, settle a business model that lets you win customers profitably, and smooth the path that takes a new person to the same experience. Only at the top do you **scale growth** by pushing hard on acquisition.
 
 Each level rests on the one below. Spending on the top while the base is unproven makes the spending bigger without making it work.
 

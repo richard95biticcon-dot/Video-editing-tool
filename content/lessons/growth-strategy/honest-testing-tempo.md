@@ -26,7 +26,7 @@ The number of split tests you can read is set by your conversion volume, not by 
 
 Sean Ellis made **high-tempo testing** a core growth principle: most experiments fail, you cannot know in advance which will win, so the team that runs more of them finds more winners and learns faster. A weekly target for tests launched keeps the process from drifting.
 
-Jeff Bezos added a complementary idea in his letters to Amazon shareholders. He distinguished decisions that are hard to undo from those that work like **two-way doors**: if you walk through and dislike what you find, you walk back. He argued that reversible decisions should be made fast, by individuals or small groups, without the heavy process that irreversible ones deserve.
+Jeff Bezos set out a complementary idea in a letter to Amazon shareholders. He distinguished decisions that are hard to undo from those that work like **two-way doors**: if you walk through and dislike what you find, you walk back. He argued that reversible decisions should be made fast, by individuals or small groups, without the heavy process that irreversible ones deserve.
 
 Both ideas are sound. The trouble starts when a small business adopts the tempo target without the traffic that sat behind it.
 

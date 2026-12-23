@@ -77,7 +77,7 @@ Current wait (middle / worst):
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Brightwell Cleaning provides contract cleaning to office buildings at around $1,900 a month. The funnel map shows five tidy steps: a cleaning-standards checklist download, a request for a site survey, the survey visit, a proposal and onboarding. Survey requests are steady, yet only a few turn into visits.
+*Hypothetical business; numbers are illustrative.* Eastlight Cleaning provides contract cleaning to office buildings at around $1,900 a month. The funnel map shows five tidy steps: a cleaning-standards checklist download, a request for a site survey, the survey visit, a proposal and onboarding. Survey requests are steady, yet only a few turn into visits.
 
 The operations lead adds the backstage row and finds four handoffs. She pulls timestamps for the last 20 cases.
 

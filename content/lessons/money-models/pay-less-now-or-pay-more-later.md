@@ -119,12 +119,12 @@ Write both lines of the fit test for your offer with real figures. If it passes,
 ## Quiz
 
 ### Q1. A kitchen installer wants to offer "pay nothing now, full price after installation, or 10 percent off if you pay today." What is the main concern?
-- [x] Serving a customer who never pays is very expensive, so the offer fails the fit test
+- [x] A customer who never pays is very expensive to serve
 - [ ] The discount is too small to interest anyone
 - [ ] Customers will not see a result before the charge
 - [ ] Installers cannot store payment details
 
-**Why:** Materials and labor are spent before payment, so each failed later payment is a large loss. The offer fits only where non-payers cost little.
+**Why:** Materials and labor are spent before payment, so each failed later payment is a large loss. That fails the first line of the fit test: the offer suits only businesses where non-payers cost little.
 
 ### Q2. Of 200 starters, 80 pay $150 today. The other 120 choose to pay $200 later, and 60 of them end up paying. What is the collection rate on the later path?
 - [ ] 30 percent
@@ -138,6 +138,6 @@ Write both lines of the fit test for your offer with real figures. If it passes,
 - [ ] Remove the reminder so fewer people cancel
 - [ ] Move the cancel option to a support ticket
 - [ ] Raise the later price to make up the difference
-- [x] Help later-path customers reach a first result sooner, and consider a small setup step before they start
+- [x] Help later-path customers reach a first result sooner
 
 **Why:** People pay when they have seen value before the charge. Obstructing cancellation or hiding the reminder breaks the consent the offer depends on.

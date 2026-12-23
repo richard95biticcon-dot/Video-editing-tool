@@ -7,7 +7,7 @@ order: 4
 level: "intermediate"
 summary: "Use three saturation signals and a platform-dependency check to decide whether to deepen your main channel or open a second, then split effort into core, hedge and experiment."
 objectives:
-  - "Explain why one channel usually outperforms the rest combined and what that implies for focus"
+  - "Explain why one channel usually far outperforms the others and what that implies for focus"
   - "Read three saturation signals to judge whether your main channel still has room"
   - "Run a dependency check and allocate effort across one core, one hedge and one experiment"
 builds_on:
@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Adding a channel feels like progress and is usually a retreat. Results across channels are wildly uneven: for most businesses one channel brings in more customers than all the others together, and the gap widens the more skill you build in it. So the default is depth. A second channel needs a reason, and there are only two good ones: the first is running out of room, or it could be taken away from you.
+Adding a channel feels like progress and is usually a retreat. Results across channels are rarely even: one channel tends to bring in far more customers than any other, and the gap usually widens as you build skill in it. So the default is depth. A second channel needs a reason, and there are only two good ones: the first is running out of room, or it could be taken away from you.
 
 ## The Baseline
 

@@ -22,7 +22,7 @@ The search auction is not won by the biggest wallet. Each ad gets a score, calle
 
 ## The Baseline
 
-Hal Varian, Google's long-serving chief economist, explained the auction in a way that still holds.
+Hal Varian, Google's chief economist for many years, explained the logic of the auction in a way that still holds.
 
 **Position comes from bid combined with quality.** The system estimates how likely your ad is to be clicked and how relevant and useful the ad and its landing page are, and combines that with your maximum bid. Ads are ordered by the result, not by bid alone.
 
@@ -60,7 +60,7 @@ The first three levers improve your rank and lower your price at the same time. 
 The table above shows one auction. In practice Ad Rank is recalculated for every search, using signals from that moment: the exact wording of the query, the device, the location, the time, and more. Two consequences follow.
 
 - **Account averages mislead.** An average cost per click blends auctions you win cheaply with auctions you barely scrape into. Split the numbers by keyword, device and search term before you conclude anything.
-- **Average position is gone, and for good reason.** Google retired that metric because an average of thousands of different auctions said little. The replacements are share metrics: the share of eligible impressions you received, the share shown at the top of the page, and the share lost because your Ad Rank was too low. The lesson Read Impression Share to Know Whether You Need More Budget or Better Ads covers how to act on them.
+- **Average position is gone, and for good reason.** Google retired that metric in 2019, saying it gave a poor picture of how prominent an ad really was: it described your order among the ads, not where on the page they appeared. The replacements are share metrics: the share of eligible impressions you received, the share shown at the top of the page, and the share lost because your Ad Rank was too low. The lesson Read Impression Share to Know Whether You Need More Budget or Better Ads covers how to act on them.
 
 ## How to Apply It
 

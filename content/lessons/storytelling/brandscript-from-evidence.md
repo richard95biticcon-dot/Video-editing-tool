@@ -36,7 +36,7 @@ The filled-in version is what Miller calls a BrandScript. Its main discipline is
 
 ## The Upgrade
 
-The framework is sound. The blind spot is how it gets filled in. Most teams complete it in one meeting, from memory, and language models now complete it in seconds. Both routes draw on the same pool of safe phrases, so thousands of sites promise to help you stop feeling overwhelmed and start growing with confidence. The structure is correct and the story is invisible.
+The framework is sound. The blind spot is how it gets filled in. Most teams complete it in one meeting, from memory, and language models now complete it in seconds. Both routes draw on the same pool of safe phrases, so site after site promises to help you stop feeling overwhelmed and start growing with confidence. The structure is correct and the story is invisible.
 
 Three additions fix that.
 

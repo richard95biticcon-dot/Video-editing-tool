@@ -29,7 +29,7 @@ The shared argument is simple. Lead-based funnels count individuals, so they dou
 
 ## The Upgrade
 
-The models are usually presented alongside specialist software, so teams conclude they cannot start. You can. The version below runs in an ordinary CRM with three fields and one report, and it includes the step most rollouts skip: proving the method beats the old one before you tear the old one out.
+Buying-group measurement is often discussed alongside specialist software, so teams conclude they cannot start. You can. The version below runs in an ordinary CRM with three fields and one report, and it includes the step most rollouts skip: proving the method beats the old one before you tear the old one out.
 
 **1. Two fields on every contact.** A **buying role** picklist (for example: user, technical evaluator, budget holder, executive sponsor, procurement) and a **solution interest** picklist with one value per thing you sell. Fill them from form answers, job title rules and SDR research. A blank role counts as no role.
 
@@ -85,7 +85,7 @@ After a quarter the test half has produced 38 group handoffs against 126 individ
 - **Summing individual scores into an account score.** One heavy downloader still dominates. Count distinct roles instead.
 - **Ignoring solution interest.** Two people researching different products are not one group. Keep the solution in the grouping key.
 - **Holding back hand-raisers until a group forms.** A request to talk outranks every threshold. Pass it immediately.
-- **Switching without a control.** Acceptance always rises when volume falls. Only the comparison shows whether opportunities held up.
+- **Switching without a control.** Acceptance tends to rise when volume falls. Only the comparison shows whether opportunities held up.
 - **Guessing roles to hit the threshold.** A wrong role map costs trust faster than a blank one. Leave unknowns blank and let SDRs confirm.
 
 ## Action Step
@@ -108,7 +108,7 @@ Export contacts with any engagement in the last 60 days. Sort by account and fin
 - [ ] Buying groups do not work for this market
 - [ ] The control half should be discarded as unreliable
 
-**Why:** Acceptance rises whenever fewer records are sent. A drop in opportunities shows the filter is removing good demand, so the threshold needs adjusting before any switch.
+**Why:** Acceptance tends to rise when fewer records are sent. A drop in opportunities shows the filter is removing good demand, so the threshold needs adjusting before any switch.
 
 ### Q3. A single operations director at a fit account fills in the request-a-demo form. No one else from the account has engaged. What do you do?
 - [x] Pass it to sales at once; a hand-raiser overrides the group threshold

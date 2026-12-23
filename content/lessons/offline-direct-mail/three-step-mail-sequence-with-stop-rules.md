@@ -92,7 +92,7 @@ Borrow the persistence of collection letters, not their appearance. A piece dres
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Letter with timetable | 3 August | 2,000 | $1,900 | 36 | $53 |
 | 2 | Large postcard: "places left by class" | 17 August | 1,950 | $1,170 | 20 | $59 |
-| 3 | Short note plus second copy | 29 August | 1,915 | $1,530 | 7 | $219 |
+| 3 | Short note plus second copy | 31 August | 1,915 | $1,530 | 7 | $219 |
 
 Enrolled households, opt-outs and returned pieces were removed at each cut-off. Emails went to the 600 households with an address on file the day after each in-home date.
 

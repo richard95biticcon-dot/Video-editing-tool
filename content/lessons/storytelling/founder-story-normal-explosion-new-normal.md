@@ -31,7 +31,7 @@ She gives all four the same skeleton:
 - **Explosion:** the thing that happened. It need not be violent or large; it is the point after which normal was not available any more.
 - **New normal:** how things are now, and what was learned.
 
-She adds four components that make the skeleton work: an identifiable character (a person, not "the company"), authentic emotion (what that person felt), a specific moment in time and place, and specific details that let the listener picture it.
+She adds four components that make the skeleton work: an identifiable character (a person, not "the company"), authentic emotion (what that person felt), a significant moment fixed at one time and place, and specific details that let the listener picture it.
 
 ## The Upgrade
 

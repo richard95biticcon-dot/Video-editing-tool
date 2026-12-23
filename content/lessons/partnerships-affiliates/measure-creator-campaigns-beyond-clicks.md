@@ -119,11 +119,11 @@ Add a "how did you first hear about us?" question to your order confirmation pag
 
 **Why:** Cost divided by HIGH is about $67 and by LOW is $200, so $90 falls inside the range. The rule calls for a tighter test, and the signals must never be summed.
 
-### Q2. Why is the code-and-link count treated as a floor?
-- [x] Many creator-influenced buyers purchase later without the link or the code
-- [ ] Creators routinely inflate their own code usage
-- [ ] Codes only work on mobile devices
-- [ ] Survey answers are always more accurate than order data, so the code count must be low
+### Q2. A colleague reports that a creator campaign "produced 150 customers" because 150 orders used a creator code. What is the most accurate correction?
+- [x] It is a floor: buyers who watched and bought later without a code are missing
+- [ ] It is the full result, since anyone persuaded by a creator would use the code
+- [ ] It overstates the result, because creators routinely inflate their own code usage
+- [ ] It should be dropped, because survey answers are always more accurate than order data
 
 **Why:** Tracked redemptions capture only buyers who took the tracked path. Others search for the brand or visit directly, so the true figure is at least the tracked count.
 

@@ -23,13 +23,13 @@ Most mail goes out on the sender's calendar. Triggered mail goes out on the buye
 
 ## The Baseline
 
-Lester Wunderman, who gave direct marketing its name, argued in *Being Direct* that knowing who your customer is and where to reach them is only part of the task. The more valuable knowledge is when that person is ready to buy, because the same message that is ignored in one month is welcome in another. His approach leaned on recorded customer behaviour: what people have actually done is a better guide to their next purchase than a demographic description.
+Lester Wunderman, who gave direct marketing its name, argued in *Being Direct* that knowing who your customer is and where to reach them is only part of the task. The piece most marketing plans lack, he argued, is when that person is ready to buy. The same message that is ignored in one month is welcome in another. Direct marketers have long leaned on recorded customer behaviour for this reason: what people have actually done is a better guide to their next purchase than a demographic description.
 
 In his era, "when" was read from past purchases and reply cards, and acted on in batches weeks later.
 
 ## The Upgrade
 
-Two things have changed. Websites, apps and billing systems now record readiness as it happens, and digital presses can print a single personalised piece and hand it to the post within a day or two. That makes Wunderman's principle practical for a small sender, usually through a mail automation service connected to a store platform or customer database. Features vary and change, so the rules below describe the logic you need whatever tool applies it.
+Two things have changed. Websites, apps and billing systems now record readiness as it happens, and digital presses can print a single personalised piece and hand it to the post within days. That makes Wunderman's principle practical for a small sender, usually through a mail automation service connected to a store platform or customer database. Features vary and change, so the rules below describe the logic you need whatever tool applies it.
 
 ### Signals worth considering
 

@@ -73,7 +73,7 @@ Also track the step-two completion rate (orders paid without a follow-up, divide
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewater Sauce Co. sells small-batch hot sauce by subscription. Its front-end offer is a $9 sample box of three sauces with free shipping, with no subscription attached.
+*Hypothetical business; numbers are illustrative.* Third Alarm Sauce Co. sells small-batch hot sauce by subscription. Its front-end offer is a $9 sample box of three sauces with free shipping, with no subscription attached.
 
 The single-page form converts, but everyone who leaves is unknown. The owner splits it. Step one asks for name, email and address, shows "$9 total, shipping included, no subscription", and carries the line: "We will email you about this order, including a reminder if you do not finish checking out."
 

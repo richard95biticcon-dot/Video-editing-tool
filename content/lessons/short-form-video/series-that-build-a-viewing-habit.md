@@ -31,7 +31,7 @@ In *Hooked*, Nir Eyal describes a four-step loop behind products people use out 
 
 ## The Upgrade
 
-Eyal wrote about products the user opens deliberately and experiences in sequence. A short-form series has neither advantage. The feed chooses which episode a person sees and when, so episodes arrive out of order and mostly to people who do not follow you. The upgrade is a translation of the four steps, plus two rules the original did not need.
+Eyal wrote about products that the user opens for themselves, where each visit builds on the one before. A short-form series has neither advantage. The feed chooses which episode a person sees and when, so episodes arrive out of order and often to people who do not follow you. The upgrade is a translation of the four steps, plus two rules the original did not need.
 
 ### The series loop
 

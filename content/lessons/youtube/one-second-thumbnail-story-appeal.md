@@ -22,7 +22,7 @@ A thumbnail is judged at the size of a postage stamp, in about a second, beside 
 
 ## The Baseline
 
-In *Ogilvy on Advertising*, David Ogilvy argued that the photographs that work hardest in advertising are the ones with **story appeal**. A picture with story appeal contains something unexplained, so the reader asks what is happening and reads on to find out. His best-known illustration came from his own agency's shirt advertising, in which the model wore an eyepatch. The patch had nothing to do with shirts. It simply made people ask why.
+In *Ogilvy on Advertising*, David Ogilvy argued that the photographs that work hardest in advertising are the ones with **story appeal**, a term he credits to the advertising researcher Harold Rudolph. A picture with story appeal contains something unexplained, so the reader asks what is happening and reads on to find out. His best-known illustration came from his own agency's shirt advertising, in which the model wore an eyepatch. The patch had nothing to do with shirts. It simply made people ask why.
 
 His point holds: an image that only shows the product gives the eye nothing to resolve. An image that raises a question pulls the viewer toward the words.
 

@@ -34,7 +34,7 @@ Treat the title the way you would treat a keyword list: built from search data, 
 
 ### 1. A title formula ordered by search behavior
 
-Titles are cut short on most placements, and the opening words carry the most weight with both the matching system and the shopper. So the order matters as much as the content.
+Titles are cut short on many placements, so the opening words are the ones a shopper is sure to see, and practitioners widely find they matter most for matching too. So the order matters as much as the content.
 
 ```text
 [Brand, if buyers search for it] + [Product type as buyers name it]

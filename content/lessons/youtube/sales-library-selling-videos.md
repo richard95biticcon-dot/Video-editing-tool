@@ -22,7 +22,7 @@ Some of the most valuable videos a business can make will be watched by forty pe
 
 ## The Baseline
 
-Marcus Sheridan's argument in *They Ask, You Answer* is that buyers research before they talk to you, and the company that answers their questions candidly, including the awkward ones about cost and drawbacks, earns the trust. In *The Visual Sale*, written with Tyler Lessard, he names seven video types that do this work, the **Selling 7**:
+Marcus Sheridan's argument in *They Ask, You Answer* is that buyers research before they talk to you, and the company that answers their questions candidly, including the awkward ones about cost and drawbacks, earns the trust. In *The Visual Sale*, written with Tyler Lessard, he sets out seven video types that do this work, the **Selling 7**:
 
 - **80% videos**: answers to the questions your sales team hears on most first calls
 - **Bio videos**: short introductions to the people the buyer will deal with
@@ -96,7 +96,7 @@ The booking confirmation now sends the 80% video and the adviser's bio. After 20
 ## Common Mistakes
 
 - **Judging library videos by views.** Use the scorecard above and leave them out of channel performance reviews.
-- **Pushing every sales video to subscribers.** Videos that the wider audience ignores can teach the recommendation system that your uploads are skippable. Apply the feed rule.
+- **Pushing every sales video to subscribers.** Subscribers who keep being offered videos that are not for them get used to passing over your uploads. Apply the feed rule.
 - **Dodging the hard answer.** A cost video that never mentions a number or range, or a fit video that claims you suit everyone, destroys the trust it was meant to build. Name the factors and the people you are wrong for.
 - **Sending the whole playlist.** Six videos is homework nobody does. Send one or two tied to the moment.
 - **Publishing customer stories without clear consent.** Get written permission and do not edit a customer's words into a stronger claim than they made.

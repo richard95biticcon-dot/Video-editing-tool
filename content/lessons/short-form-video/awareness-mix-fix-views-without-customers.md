@@ -22,7 +22,7 @@ An account can be popular with the wrong people. When your most-viewed videos ar
 
 ## The Baseline
 
-In *Breakthrough Advertising*, Eugene Schwartz taught that the right message depends on how much the prospect already knows. He described five stages:
+In *Breakthrough Advertising*, Eugene Schwartz taught that the right message depends on how much the prospect already knows. He described five stages, usually summarised today with these labels:
 
 | Stage | What the person knows |
 | --- | --- |
@@ -36,7 +36,7 @@ His rule: meet people at their stage. The less aware the market, the less you ca
 
 ## The Upgrade
 
-Schwartz was writing ads aimed at a market the advertiser had chosen. On an interest-ranked feed you do not choose the audience; your topics and hooks do, and the platform goes and finds more people like those who watched. That changes how to use the stages.
+Schwartz was writing ads aimed at a market the advertiser had chosen. On an interest-ranked feed you do not choose the audience; your topics and hooks do, and the platform tends to look for more people like those who watched. That changes how to use the stages.
 
 ### Two jobs, not five
 
@@ -49,7 +49,7 @@ Most-aware viewers do not need a video. They need a clear profile and a working 
 
 ### The failure pattern
 
-"Viral but broke" accounts usually have one of two shapes. Either nearly everything is reach, so strangers are entertained and never shown a reason to trust you. Or the reach videos are **broad**: about a topic near your field that needs no buying problem to enjoy. Broad reach is worse than it looks, because each broad hit teaches the platform to send you more of the same non-buyers.
+"Viral but broke" accounts usually have one of two shapes. Either nearly everything is reach, so strangers are entertained and never shown a reason to trust you. Or the reach videos are **broad**: about a topic near your field that needs no buying problem to enjoy. Broad reach is worse than it looks, because each broad hit tends to bring you more of the same non-buyers.
 
 ### The qualified-reach rule
 

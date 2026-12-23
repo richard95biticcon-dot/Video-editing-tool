@@ -18,17 +18,17 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Sometimes the best first step is the sale itself. When a product is simple, cheap and wanted, an opt-in step placed in front of it stands between a willing buyer and the checkout. You can drop that step without giving up the contact, because a checkout collects an email address anyway.
+Sometimes the best first step is the sale itself. When a product is simple, cheap and wanted, an opt-in step (a form that asks for an email address before anything else happens) placed in front of it stands between a willing buyer and the checkout. You can drop that step without giving up the contact, because a checkout collects an email address anyway.
 
 ## The Baseline
 
 The direct sales funnel is one of the oldest shapes online and nobody owns it: an ad, post or search result leads to a product page or sales page, which leads to a checkout, which leads to a confirmation page. Three or four steps, one decision.
 
-Against it stands a piece of advice repeated so often it sounds like a law: always capture the email first, because most visitors will not buy today and you will want to follow up. The reasoning is sound for many offers. A lead costs money to attract, and a visitor who leaves without a trace is gone.
+Against it stands a piece of advice repeated so often it sounds like a law: always capture the email first, because most visitors will not buy today and you will want to follow up. The reasoning is sound for many offers. A visitor costs money to attract, and one who leaves without a trace is gone.
 
 ## The Upgrade
 
-"Always capture first" fails for a specific group of offers. Every extra step loses some people, and when the buyer was ready, those are sales lost for nothing. The fix is a rule for when to sell direct, a way to keep the contact, and a pair of numbers that stops you fooling yourself.
+"Always capture first" fails for a specific group of offers. Every extra step loses some people, and when the buyer was ready, those are sales lost for nothing. The fix is a rule for when to sell direct, a way to keep the contact, and a pair of numbers that stops you fooling yourself. Two terms first: a **lead** is a person who has given you a way to contact them, and a **lead step** is the page or form that asks for it.
 
 ### The three-test rule
 
@@ -97,7 +97,7 @@ Direct nearly doubles revenue per visitor but collects about a third of the cont
 ## Common Mistakes
 
 - **Treating the opt-in as free.** It costs you every ready buyer who would not fill in a form first. Measure it instead of assuming.
-- **Going direct with a product that needs explaining.** If the clear test fails, the sale needs a lead step or a longer page.
+- **Going direct, with no fallback, on a product that needs explaining.** If the clear test fails, add the quiet lead option or lengthen the page. If a second test fails too, put the lead step first.
 - **Watching only one number.** RPV alone hides a funnel with no repeat path; CPV alone hides a list that never buys.
 - **Comparing over different windows.** Give both versions the same visitors and the same number of days of revenue.
 - **Pre-ticked or buried consent.** It produces contacts who did not agree and may break the rules where your buyers live. Ask plainly.
@@ -119,7 +119,7 @@ Choose your lowest-priced product and its main traffic source. Write yes or no f
 ### Q2. After switching to a direct funnel, revenue per visitor is up but contacts per visitor has fallen sharply. What is the right response?
 - [ ] Switch back to opt-in first, because the list matters more than sales
 - [ ] Ignore contacts, since revenue is the only number that counts
-- [x] Keep the direct path and improve capture in the checkout and on the confirmation page
+- [x] Keep the direct path and improve capture at checkout and confirmation
 - [ ] Pre-tick the marketing consent box to raise the contact count
 
 **Why:** High RPV with low CPV means the sale works and capture is the weak part; fix capture honestly rather than giving up the revenue or hiding the consent choice.
@@ -128,6 +128,6 @@ Choose your lowest-priced product and its main traffic source. Write yes or no f
 - [ ] Direct only, with no lead option, because two tests pass
 - [ ] An application funnel with a sales call
 - [ ] Remove the price from the page so visitors focus on the product
-- [x] Direct, with a quiet lead option on the page for visitors who need more explanation
+- [x] Direct, with a quiet lead option for visitors who need more
 
 **Why:** Low risk and intent pass but clear fails, which is two yeses: sell direct and give unready visitors a way to learn more and stay in touch.

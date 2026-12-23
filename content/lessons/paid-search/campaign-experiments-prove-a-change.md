@@ -25,11 +25,11 @@ updated: "2026-12"
 
 Claude Hopkins argued in *Scientific Advertising* that advertising questions should be settled by test campaigns and counted results, never by argument around a table. He tested small, compared approaches using traceable responses, and expanded only what the numbers supported.
 
-Hopkins tested in a world of mailed coupons, where each version reached a comparable audience under his control. In a search account, conditions shift daily and an automated bidder reacts to everything you do which makes his principle harder to apply honestly.
+Hopkins tested in a world of coupons and mail-order replies, where conditions changed slowly. In a search account, conditions shift daily and an automated bidder reacts to everything you do, which makes his principle harder to apply honestly.
 
 ## The Upgrade
 
-Ron Kohavi, Diane Tang and Ya Xu's *Trustworthy Online Controlled Experiments* supplies the discipline Hopkins did not need to spell out: most of the ways a test deceives you happen after it starts, when you choose what to look at and when to stop. Combining the two gives four additions.
+Ron Kohavi, Diane Tang and Ya Xu's *Trustworthy Online Controlled Experiments* supplies the discipline Hopkins did not need to spell out: many of the ways a test deceives you happen after it starts, when you choose what to look at and when to stop. Combining the two gives four additions.
 
 ### 1. Sort the change first
 
@@ -111,7 +111,7 @@ At five weeks, excluding the last five days:
 | Phrase (original) | $6,100 | 88 | $69 |
 | Broad (trial) | $6,300 | 97 | $65 |
 
-Reservations are up about 10 percent, short of the 15 percent hypothesis, and the platform reports the difference as not significant. The guardrail is fine. The brief says extend. After five more weeks the totals are 181 against 207, the gap has held at around 14 percent and the platform now marks it significant. Broad match is applied, with a weekly search terms review added to the calendar.
+Reservations are up about 10 percent, short of the 15 percent hypothesis, and the platform reports the difference as not significant. The guardrail is fine. The brief says extend. After five more weeks the totals are 178 against 219, the gap has widened to about 23 percent and the platform now marks it significant. Broad match is applied, with a weekly search terms review added to the calendar.
 
 ## Common Mistakes
 

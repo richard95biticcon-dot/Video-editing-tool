@@ -98,7 +98,7 @@ Of the next 12 clients, 8 choose the advance plan. The setup fee, as a deposit t
 
 ## Common Mistakes
 
-- **Changing three terms at once.** You will not know which one moved the number. Convert one row, measure, then the next.
+- **Changing three terms at once.** Convert one row, measure days to recover, then take the next. Otherwise the effect of each change cannot be separated.
 - **Offering a discount bigger than the delay costs you.** Price the incentive against what the earlier cash is worth to you, and prefer benefits that cost you little but matter to the buyer.
 - **Spending prepayments as if they were profit.** Reserve the delivery cost first.
 - **Imposing new terms on existing customers without notice.** Apply changes to new customers, or offer existing ones the choice.
@@ -111,7 +111,7 @@ Draw the payment timeline for your most recent new customer and fill in the dela
 ## Quiz
 
 ### Q1. A renovation firm has two delays: a $500 design fee collected 20 days late and a $6,000 final balance collected 40 days after it could be. Which should it address first, and why?
-- [ ] The design fee, because small amounts are easier to change
+- [ ] The design fee, because a small amount is easier to renegotiate with clients
 - [ ] Both together, to save time
 - [ ] Neither, because construction always bills at the end
 - [x] The final balance, because amount times days late is far larger
@@ -127,9 +127,9 @@ Draw the payment timeline for your most recent new customer and fill in the dela
 **Why:** The exchange is fair only when the benefit is real and the normal option stays at its normal price, not when a penalty is invented to steer the choice.
 
 ### Q3. After moving to billing in advance, 80% of new clients accept, but days to recover acquisition cost stays at 60. What is the most likely explanation to investigate?
-- [x] The incentive costs so much, or acquisition cost has risen so far, that early cash no longer covers it sooner
-- [ ] Acceptance is too low to matter
-- [ ] Days to recover cannot change through terms
-- [ ] Clients are paying too early
+- [x] The incentive's cost, or a higher acquisition cost, is absorbing the early cash
+- [ ] Acceptance has to reach 100% before the figure can move at all
+- [ ] Days to recover responds to prices but never to payment terms
+- [ ] Clients are now paying earlier than the business can use the money
 
 **Why:** Earlier collection only shortens recovery if the gross profit collected early is meaningful against acquisition cost, so check the cost of the incentive and the current CAC.

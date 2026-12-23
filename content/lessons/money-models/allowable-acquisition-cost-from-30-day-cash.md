@@ -117,7 +117,7 @@ Write three numbers on one page: spare cash, planned monthly acquisition spend, 
 - [ ] $80, because 30 days is always the right window
 - [ ] $150, because that is what was collected in the 90 days
 - [ ] $72, because the safety margin applies to the 30-day figure
-- [x] $135: the 90-day figure less the safety margin
+- [x] $135, because the 90-day figure applies, less the margin
 
 **Why:** More than three months of cover supports a 90-day window, and the ceiling is window gross profit less the safety margin: 150 x 0.9 = 135.
 

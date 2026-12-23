@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Most sharing of short videos is one person sending one video to one other person, or to a small group chat, with a few words attached. That is a different act from reposting to an audience. A video gets sent when the viewer can instantly think of who it is for and what they would say with it, so design that moment in before you film.
+A great deal of short-video sharing is one person sending one video to one other person, or to a small group chat, with a few words attached. That is a different act from reposting to an audience. A video gets sent when the viewer can instantly think of who it is for and what they would say with it, so design that moment in before you film.
 
 ## The Baseline
 
@@ -26,11 +26,11 @@ In *Contagious*, Jonah Berger sets out six drivers that make things spread, unde
 
 - **Social currency:** people share what makes them look good, such as knowledgeable, funny or first to know.
 - **Practical value:** people pass on useful things because helping someone feels good and strengthens the relationship.
-- **Emotion:** Berger's research with Katherine Milkman on news articles found that high-arousal emotions, such as awe, amusement, anger and anxiety, were associated with more sharing, while low-arousal states such as sadness were associated with less.
+- **Emotion:** Berger's research with Katherine Milkman on news articles found that high-arousal emotions, such as awe, anger and anxiety, were associated with more sharing, while the low-arousal state of sadness was associated with less. In the book he counts amusement among the high-arousal emotions as well.
 
 ## The Upgrade
 
-Berger's framework was built largely around visible sharing: talking about something, or broadcasting it to many people. A great deal of video sharing has since moved into direct messages and group chats. That shifts each driver.
+Berger's framework covers word of mouth in general, including ordinary conversation. Applied to social media, though, it is usually read as advice for public sharing: posting something for an audience to see. A great deal of video sharing now happens in direct messages and group chats instead. That shifts each driver.
 
 | Driver | In public sharing | In a private send |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ shares per 1,000 views = shares / views x 1,000
 saves per 1,000 views  = saves  / views x 1,000
 ```
 
-Compare each with **your own median** on the same platform. Platforms count and report shares differently, and none tell you who received a send, so cross-platform comparisons and outside benchmarks mislead. Saves are the companion signal: a save is a send to your future self, and practical-value videos often show up there first.
+Compare each with **your own median** on the same platform. Platforms count and report shares differently, and they generally do not tell you who received a send, so cross-platform comparisons and outside benchmarks mislead. Saves are the companion signal: a save is a send to your future self, and practical-value videos often show up there first.
 
 ## How to Apply It
 

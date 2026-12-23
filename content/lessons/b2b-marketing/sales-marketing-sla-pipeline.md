@@ -53,7 +53,7 @@ One response time for everything is either too slow for a buyer asking for a dem
 | 2. Engaged fit account | Target account, several roles active, no request yet | Researched, personal outreach within two working days |
 | 3. Content contact | Downloaded or attended, nothing more | No sales call. Marketing keeps nurturing |
 
-The exact hours and attempt counts are yours to negotiate. A common starting point is four business hours and six attempts for tier 1; set yours from what your sellers can sustain.
+The exact hours and attempt counts are yours to negotiate. As an illustration only, a team might open with four business hours and six attempts for tier 1; set yours from what your sellers can sustain.
 
 ### Publish one scorecard and agree the missed-month process now
 

@@ -66,7 +66,7 @@ Cost per trial rewards you for attracting anyone. This number rewards you for at
 
 ### The honesty line for rungs 4 and 5
 
-If you take a payment method, say in plain words before the card field what will be charged, how much and on which date. Send a reminder before the charge and make cancelling as easy as starting. The lesson "Automatic Renewals Without the Trap" covers that standard in full. Rules differ by country; this is education, not legal advice.
+If you take a payment method, say in plain words before the card field what will be charged, how much and on which date. Send a reminder before the charge and make cancelling as easy as starting. The lesson Automatic Renewals Without the Trap: Continuity Nobody Feels Tricked Into covers that standard in full. Rules differ by country; this is education, not legal advice.
 
 ## How to Apply It
 
@@ -80,7 +80,7 @@ If you take a payment method, say in plain words before the card field what will
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Rota Board sells shift-scheduling software to independent restaurants for $120 a month, with about $100 gross profit in the first month. Anyone can start a 14-day free trial with an email address. Each trial then gets a 40-minute onboarding call in which a specialist imports the staff list and builds the first schedule. Serve cost: about $45.
+*Hypothetical business; numbers are illustrative.* Rota Board sells shift-scheduling software to independent retail shops for $120 a month, with about $100 gross profit in the first month. Anyone can start a 14-day free trial with an email address. Each trial then gets a 40-minute onboarding call in which a specialist imports the staff list and builds the first schedule. Serve cost: about $45.
 
 **Before.** In a month, $6,000 of advertising produces 200 trials. Twelve become paying customers.
 
@@ -89,14 +89,14 @@ If you take a payment method, say in plain words before the card field what will
 
 Serve cost is 45% of first-month gross profit, which puts Rota Board in the middle band. It is on rung 0 and belongs on rung 2 or 3.
 
-**The change.** Rota Board moves to rung 3. Before an onboarding call can be booked, the manager uploads the staff list and marks which days the restaurant opens, about ten minutes of work. The sign-up page explains why: the call then starts with a finished first schedule.
+**The change.** Rota Board moves to rung 3. Before an onboarding call can be booked, the manager uploads the staff list and enters the shop's opening hours, about ten minutes of work. The sign-up page explains why: the call then starts with a finished first schedule.
 
 **After.** The same $6,000 now produces 90 trial starts. Thirteen become paying customers.
 
 - Serve cost: 90 x $45 = $4,050
 - Cost per paying customer: ($6,000 + $4,050) / 13 = about $773
 
-Cost per trial start more than doubled, from $30 to about $67. A dashboard built around cost per trial would call this a failure. Cost per paying customer fell by more than a third, and the specialists got back most of their week.
+Cost per trial start more than doubled, from $30 to about $67. A dashboard built around cost per trial would call this a failure. Cost per paying customer fell by more than a third, and the specialists' onboarding calls fell by more than half.
 
 ## Common Mistakes
 
@@ -111,26 +111,26 @@ Write down last month's acquisition spend for your trial, audit or first session
 
 ## Quiz
 
-### Q1. A consultant offers free 90-minute strategy audits to anyone who fills in a name and email. Each audit takes three hours including preparation, and few lead to work. What does the decision rule suggest?
+### Q1. A consultant offers free 90-minute strategy audits to anyone who fills in a name and email. Each audit takes three hours including preparation, which costs more than half the gross profit of a typical first project, and few lead to work. What does the decision rule suggest?
 - [ ] Shorten the audit to 30 minutes and keep it open to all
 - [ ] Buy more traffic so that more audits convert
-- [x] Move to a high rung, such as an application plus a small paid audit fee, because serve cost is large
+- [x] Move to a high rung, such as a small paid audit fee
 - [ ] Keep it as it is, because free audits build goodwill
 
-**Why:** Three hours of expert time is a high serve cost relative to first-period profit, which calls for rung 4 or 5. The commitment asked should rise with what the trial costs to deliver.
+**Why:** Serve cost above half of first-period gross profit calls for rung 4 or 5. The commitment asked should rise with what the trial costs to deliver.
 
 ### Q2. After adding a setup task before its trial, a company sees trial starts halve and cost per trial double. What should it check before deciding?
-- [x] Cost per paying customer, including serve cost, before and after the change
+- [x] Cost per paying customer before and after the change
 - [ ] Whether competitors require a setup task
 - [ ] The number of visitors to the sign-up page
-- [ ] How long the setup task takes to complete
+- [ ] How long the setup task takes a typical prospect to complete
 
 **Why:** Fewer starts and a higher cost per trial are expected when you climb the ladder. Only cost per paying customer shows whether the filter removed non-buyers or buyers.
 
 ### Q3. A fully self-serve mobile app costs almost nothing per trial user. Its team wants to require a card up front "to improve lead quality". What is the better first move?
 - [ ] Require the card and a phone call together
-- [ ] Charge for the trial
+- [ ] Charge a small fee for the trial so that only buyers start one
 - [ ] End the trial and sell annual plans only
-- [x] Stay low on the ladder, since serve cost is tiny, and test a short fit question before adding heavier gates
+- [x] Stay low on the ladder and test a short fit question first
 
 **Why:** With serve cost under 10% of first-period gross profit, extra triers are cheap, so the rule starts at rung 0 or 1. Heavier gates would cut genuine buyers to save very little.

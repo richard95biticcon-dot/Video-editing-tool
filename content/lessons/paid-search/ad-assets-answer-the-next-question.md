@@ -78,7 +78,7 @@ One caution when reading the report: the figures on an asset's row generally des
 2. **Fill in the plan:** question, asset type, exact wording, destination page if any, and the date it was last checked.
 3. **Mark the gaps.** Any question with no asset gets one. Any asset with no question gets cut.
 4. **Choose sitelinks by stage**, and give each a destination that differs from the main landing page.
-5. **Set the level.** Put trust and location assets at account level; put price, snippet and sitelink assets at the campaign or ad group they describe, since the more specific level takes priority.
+5. **Set the level.** Put trust and location assets at account level; put price, snippet and sitelink assets at the campaign or ad group they describe. How assets from different levels combine or override each other varies by asset type and has changed over time, so confirm in the asset report what actually showed.
 6. **Give time-bound assets** start and end dates.
 7. **Book the monthly review** and apply the remove-or-replace rule.
 

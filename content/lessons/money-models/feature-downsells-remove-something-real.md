@@ -82,16 +82,16 @@ The founder scores the components:
 | Bonus photo shoot of the clinic | $250 | 3 | Remove: the clinic supplies its own photos |
 | Bonus business-listing setup | $50 | 2 | Keep: almost no saving |
 
-That is $1,600 saved. The reduced version, "Essentials Build", is priced at $3,900 and yields about $1,500 in gross profit. The proposal states: "Essentials does not include the guarantee, founder calls or photography, and is delivered in seven weeks. Upgrade within 90 days and the $3,900 counts in full toward the $6,000 build."
+That is $1,600 saved. The reduced version, "Essentials Build", is priced at $3,900: $2,100 less for $1,600 less cost, so it yields about $2,500 in gross profit. The proposal states: "Essentials does not include the guarantee, founder calls or photography, and is delivered in seven weeks. Upgrade within 90 days and the $3,900 counts in full toward the $6,000 build."
 
 Results over matching eight-week periods with 40 proposals each:
 
 - Before: 10 full builds. Gross profit $30,000.
-- After: 8 full builds and 6 Essentials. Gross profit $24,000 + $9,000 = $33,000.
+- After: 8 full builds and 6 Essentials. Gross profit $24,000 + $15,000 = $39,000.
 
-Cannibalization rate: 2 ÷ 6 = 33 percent. Break-even rate: $1,500 ÷ $3,000 = 50 percent. The reduced version is adding profit, with a margin of safety. Two of the six Essentials clients ask about photography within the window, which the founder treats as upgrade conversations, not add-on sales.
+Cannibalization rate: 2 ÷ 6 = 33 percent. Break-even rate: $2,500 ÷ $3,000 = 83 percent. The reduced version is adding profit, with a wide margin of safety, because what came out of it was expensive to provide. Two of the six Essentials clients ask about photography within the window, which the founder treats as upgrade conversations, not add-on sales.
 
-Had full builds dropped to 6, the rate would have been 67 percent, above break-even, and the next move would be to present Essentials only after a scope refusal and never on the proposal's first page.
+Had full builds dropped to 4, the rate would have been 6 ÷ 6 = 100 percent, above break-even, and the next move would be to present Essentials only after a scope refusal and never on the proposal's first page.
 
 ## Common Mistakes
 
@@ -108,25 +108,25 @@ List the components of your main offer in a two-column table: what each costs yo
 ## Quiz
 
 ### Q1. Your full offer earns $2,000 gross profit and the reduced version earns $800. After launch, full sales fall by 3 a month while reduced sales run at 6 a month. What should you conclude?
-- [ ] The reduced version is working, since total sales rose from the previous level
-- [x] Cannibalization is 50 percent against a 40 percent break-even, so the reduced version is lowering gross profit
+- [ ] The reduced version is working, since total sales rose by three a month from the previous level
+- [x] It lowers gross profit: 50 percent cannibalization against a 40 percent break-even
 - [ ] The full offer should be discontinued because demand is falling
 - [ ] The reduced version should be discounted further to raise volume
 
 **Why:** Three lost full sales cost $6,000 while six reduced sales earn $4,800. A cannibalization rate above the break-even rate means the reduced version needs redesigning or repositioning.
 
 ### Q2. You are building a reduced version of a coaching program. Which component should you consider removing first?
-- [x] The results guarantee, which carries a significant expected cost and leaves the coaching itself unchanged
+- [x] The results guarantee, which is costly to back
 - [ ] The downloadable workbook bonus, since it is the easiest to take out
 - [ ] The weekly coaching sessions that produce the outcome
 - [ ] Nothing; simply lower the price and rename it
 
-**Why:** The ladder starts with what is expensive to provide and least damaging to the core result. A cheap bonus saves almost nothing, and the sessions are the result itself.
+**Why:** The ladder starts with what is expensive to provide and least damaging to the core result: the guarantee carries a real expected cost and leaves the coaching unchanged. A cheap bonus saves almost nothing, and the sessions are the result itself.
 
 ### Q3. Why attach a rollover credit to the reduced version?
 - [ ] It lets you raise the price of the full offer later
 - [ ] It replaces the need to track cannibalization
-- [ ] It guarantees that reduced buyers will upgrade
-- [x] It turns the reduced version into a first step toward the full offer instead of a permanent substitute
+- [ ] It guarantees that reduced buyers will upgrade within the window
+- [x] It makes the reduced version a step toward the full offer
 
 **Why:** A stated credit and window give reduced buyers a reason and a route to move up. It does not guarantee upgrades, and you still need to measure cannibalization.

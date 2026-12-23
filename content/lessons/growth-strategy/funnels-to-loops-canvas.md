@@ -22,7 +22,7 @@ A funnel ends. People go in at the top, some come out at the bottom as customers
 
 ## The Baseline
 
-In the Reforge essay *Growth Loops are the New Funnels*, Brian Balfour, Casey Winters, Kevin Kwok and Andrew Chen argue that the funnel is a misleading picture of how the fastest-growing products grow. Their criticism has three parts. A funnel runs in one direction, so it says nothing about what happens to the result at the bottom. It encourages teams to split into acquisition, product and monetization groups that each polish their own stage. And it hides where compounding comes from.
+In the Reforge essay *Growth Loops are the New Funnels*, Brian Balfour, Casey Winters, Kevin Kwok and Andrew Chen argue that the funnel is a misleading picture of how the fastest-growing products grow. Their criticism, in short: a funnel runs in one direction, so it says nothing about what happens to the result at the bottom. It encourages a company to treat product, acquisition and monetization as separate strategies, owned by separate teams that each polish their own stage. And so it hides where compounding comes from.
 
 Their alternative is the loop: a closed system in which an input goes through a set of steps and produces an output, and that output is reinvested as fresh input. A new user creates content, the content gets found, the finder becomes a new user. Because each turn starts from a larger base, growth compounds instead of being bought again every month.
 
@@ -78,7 +78,7 @@ The canvas:
 - **Input:** new patients starting a treatment plan. Last month: 40.
 - **Action:** a patient who finishes treatment writes a public review. Last month: 3.
 - **Output:** a detailed review on the clinic's map listing.
-- **Reinvestment:** the map platform shows the listing more prominently and more convincingly to people searching for a physio nearby. Carrier: platform.
+- **Reinvestment:** people searching the map platform for a physio nearby see a listing with more, and more specific, reviews, which makes it more convincing and may help it show up more often. Carrier: platform.
 
 The closing test passes; there is a real carrier. Then the counts. Of 40 new patients, the intake form shows 14 found the clinic through map search, and most mention reading reviews. So the return link works. The break is earlier: 3 reviews from 40 patients, because nobody asks.
 
@@ -90,7 +90,7 @@ Two months on, reviews run at 11 a month and many mention a specific condition. 
 
 - **Drawing a funnel in a circle.** If the arrow back has no carrier, it is decoration. Run the closing test before anything else.
 - **Mapping five loops at once.** Map one, find its break, fix it. A second canvas can wait a quarter.
-- **Rewarding or filtering the output dishonestly.** Paying for positive reviews or asking only happy customers breaks most platforms' rules and misleads buyers. Ask everyone, and make asking easy.
+- **Rewarding or filtering the output dishonestly.** Paying for positive reviews or asking only happy customers misleads buyers and breaks the rules of many review platforms; some restrict asking at all. Check the current rules of the platform you use, then ask everyone and make asking easy.
 - **Judging the loop before one cycle has finished.** If output takes six weeks to return, a two-week check tells you nothing.
 
 ## Action Step

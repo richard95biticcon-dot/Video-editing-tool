@@ -124,15 +124,15 @@ Take the page you most want to improve and write only the first four lines of th
 
 ### Q1. A themed variation built around "visitors do not understand what the product does" also includes a new colour scheme the brand team wanted. Why is that a problem?
 - [ ] Colour changes always lower conversion
-- [ ] It makes the variation too bold to test
-- [x] It adds an effect unrelated to the theme, so the result no longer tells you whether the theme was right
+- [ ] It makes the variation too bold to reach significance in a four-week test
+- [x] The result no longer tells you whether the theme was right
 - [ ] Brand teams should not be involved in tests
 
 **Why:** The test can only be read as evidence about the theme if every change serves it. An unrelated change moves the result in an unknown direction.
 
 ### Q2. A bold variation wins with an observed lift of 45% on a small sample. How should you forecast its value?
 - [ ] Use 45%, since it is the measured figure
-- [x] Use the cautious end of the interval, because the first observed lift tends to overstate the true effect
+- [x] Use the cautious end of the interval
 - [ ] Use half of 45% as a fixed rule
 - [ ] Do not forecast until every element has been tested separately
 
@@ -142,6 +142,6 @@ Take the page you most want to improve and write only the first four lines of th
 - [ ] Conclude the theme is wrong and delete it from the research log
 - [ ] Re-run the same variation until it wins
 - [ ] Return to single-element testing
-- [x] Review recordings of the variation to see whether the execution introduced a new problem before judging the theme
+- [x] Review recordings of the variation for execution faults before judging the theme
 
 **Why:** A loss can come from a wrong theme or from a flawed build. Checking the execution first prevents throwing away a sound hypothesis.

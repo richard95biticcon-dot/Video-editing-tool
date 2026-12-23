@@ -43,11 +43,11 @@ That gives five segments. The day counts below are starting points for a list ma
 | --- | --- | --- |
 | **New** | Joined in the last 30 days | Welcome sequence only; no broadcasts until it ends |
 | **Active** | Clicked in the last 30 days, or 3+ clicks in 90 days | Everything: full frequency and all promotions |
-| **Cooling** | Last click 31-90 days ago | Best email of the week only; first and last email of a promotion |
+| **Cooling** | Last click 31-90 days ago | Your strongest regular email each month; first and last email of a promotion |
 | **Dormant** | No click for 91+ days | No broadcasts; re-engagement emails only |
 | **Buyers** | Purchased in the last 12 months | Own lane: usage and repeat offers; excluded from pitches for what they own |
 
-Two rules keep it clean. **Buyers override everything**: a buyer who has stopped clicking is still a buyer, and you track their purchase recency separately. **Every subscriber sits in exactly one segment**, checked in this order: buyers, new, active, cooling, dormant.
+Two rules keep it clean. **Buyers override everything**: a buyer who has stopped clicking is still a buyer, and you track their purchase recency separately. **Every subscriber sits in exactly one segment**, checked in this order: buyers, new, active, cooling, dormant. For someone who has never clicked, count the days from their signup date instead, so a non-buyer who joined 45 days ago and has clicked nothing is cooling, not missing from every filter.
 
 ### The movement check
 
@@ -57,7 +57,7 @@ Segment sizes on one day tell you little. Movement tells you whether the program
 - **Recovery rate:** the share of last month's cooling segment that is active again.
 - **Conversion:** how many people moved into buyers.
 
-If the cooling rate rises for two months running, your regular emails are losing people; fix the content or frequency before writing another promotion. If recovery stays near zero, your "best email of the week" is not good enough to win anyone back.
+If the cooling rate rises for two months running, your regular emails are losing people; fix the content or frequency before writing another promotion. If recovery stays near zero, the one regular email the cooling segment still gets is not good enough to win anyone back; pick a different one.
 
 ## How to Apply It
 
@@ -66,7 +66,7 @@ If the cooling rate rises for two months running, your regular emails are losing
 3. **Build the five segments** as saved, self-updating filters in your platform, applied in the order buyers, new, active, cooling, dormant.
 4. **Check the totals add up** to your full list. If they do not, a filter overlaps or leaves a gap.
 5. **Write the sending rule** for each segment in one line and pin it where you schedule emails.
-6. **Start a movement log:** a spreadsheet with one row per month holding the five counts and the three flows.
+6. **Start a movement log:** a spreadsheet with one row per month holding the five counts and the three flows. On the same day each month, tag every subscriber with their current segment before you count. Next month, the cooling rate is the number carrying last month's active tag who now sit in cooling, divided by everyone who carried that tag.
 
 ## Worked Example
 
@@ -84,7 +84,7 @@ The owner builds the five filters:
 
 More than a third of the list has not clicked in three months, yet has been receiving every promotion. The new rules: the dormant group stops getting broadcasts and is queued for re-engagement; cooling readers get only the monthly brewing guide (the most-clicked regular email) plus the opening and closing emails of each promotion; buyers move to a lane built around reorder reminders and new harvests.
 
-Weekly volume falls from 9,000 to about 5,500. A month later the log shows 310 of the 1,900 active readers slipped to cooling (a cooling rate of about 16 percent), and 190 of the 1,700 cooling readers clicked their way back (about 11 percent). Those two numbers become the baseline. The owner's goal for next quarter is simple: cooling rate down, recovery rate up.
+A typical Thursday send drops from 9,000 emails to 3,300 (1,900 active readers plus 1,400 in the buyer lane), rising to 5,000 in the week the brewing guide goes out. A month later the log shows 310 of the 1,900 active readers slipped to cooling (a cooling rate of about 16 percent), and 190 of the 1,700 cooling readers clicked their way back (about 11 percent). Those two numbers become the baseline. The owner's goal for next quarter is simple: cooling rate down, recovery rate up.
 
 ## Common Mistakes
 
@@ -101,7 +101,7 @@ Open your email platform and build one filter: subscribers who joined more than 
 ## Quiz
 
 ### Q1. A subscriber bought once seven months ago and has not clicked an email in four months. Under the five-segment system, where do they belong?
-- [ ] Dormant, because clicks are the more recent signal
+- [ ] Dormant, because four months without a click is the more recent signal and recency outranks everything
 - [x] Buyers, because a purchase in the last 12 months overrides click behavior
 - [ ] Cooling, as a compromise between the two signals
 - [ ] Active, because buyers always count as engaged
@@ -109,7 +109,7 @@ Open your email platform and build one filter: subscribers who joined more than 
 **Why:** Buyers are checked first and get their own lane. Their purchase recency is tracked separately, and their emails focus on usage and repeat offers.
 
 ### Q2. Your active segment has held at about 2,000 people for three months, but the cooling rate has risen each month. What does that tell you?
-- [ ] The program is healthy because the active count is stable
+- [ ] The program is healthy, because a stable active count over three months shows readers are staying
 - [ ] Your promotions need stronger deadlines
 - [ ] The dormant segment should be mailed more often
 - [x] Regular emails are losing existing readers, and new signups are hiding the loss

@@ -29,7 +29,7 @@ In his essay "The Ladders of Wealth Creation", Nathan Barry lays income models s
 3. **Productized services** — a service with a fixed scope, fixed price and repeatable process.
 4. **Selling products** — courses, software, books, physical goods. Income is no longer tied to hours.
 
-His central observations are that the ladders to the right have a higher ceiling but are harder to start on, that skills learned on one ladder carry to the next, and that you can step sideways onto a low rung of a new ladder rather than leaping to its top. He also warns that product income usually takes longer to arrive than people expect.
+His central observations are that the ladders to the right have a higher ceiling but are harder to start on, that skills learned on one ladder carry to the next, and that you can step sideways onto a low rung of a new ladder rather than leaping to its top.
 
 ## The Upgrade
 
@@ -47,7 +47,7 @@ Score each skill 0 (never done), 1 (done once or inconsistently) or 2 (done repe
 
 **Readiness rule:** move when you score at least 6 out of 8 on the next ladder's row, with no zeros. A zero is your next ninety-day project, and you can usually build it on the ladder you are already on.
 
-This explains the most common stall. A creator with no audience and no sales experience launches a course. The course may be good, but products are the ladder that most depends on reaching strangers and persuading in writing, the two skills they have never practiced. A freelancer who has closed forty clients in conversation already knows the objections their sales page must answer.
+This explains the most common stall. A creator with no audience and no sales experience launches a course. The course may be good, but products are the ladder that most depends on reaching strangers and persuading in writing, the two skills they have never practiced.
 
 ### Tool 2: the overlap rule
 
@@ -89,7 +89,6 @@ Seven months in, the threshold is met. The questionnaire, checklist and plan for
 
 ## Common Mistakes
 
-- **Treating lower ladders as failure.** They are where the skills come from. Use them deliberately.
 - **Leaping to the top of the next ladder.** Start on its lowest rung: one package, one small product.
 - **Quitting on the strength of one launch.** A spike is not reliable income. Apply the consecutive-months test.
 - **Scoring yourself on knowledge instead of evidence.** Reading about sales pages is a 0. Having one that produced a sale is a 2.
@@ -97,7 +96,7 @@ Seven months in, the threshold is met. The questionnaire, checklist and plan for
 
 ## Action Step
 
-Draw four columns labelled with the four ladders and place last year's income sources in them with amounts. Score the row for the ladder to the right of your main one, circle the lowest skill, and fill in the overlap rule template with your own X and N. Put the rule somewhere you will see it on a good-launch day.
+Draw four columns labelled with the four ladders and place last year's income sources in them with amounts. Score the row for the ladder to the right of your main one, circle the lowest skill, and fill in the overlap rule template with your own X and N.
 
 ## Quiz
 

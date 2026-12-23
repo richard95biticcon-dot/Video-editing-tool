@@ -24,7 +24,7 @@ A fast response is not one action. It is a short stack of layers, each covering 
 
 Inside sales teams have long worked to a simple standard for inbound inquiries: reply at once, and do not rely on a single channel. In practice that means an automatic email goes out when the form is submitted, a rep phones as soon as they see the lead, and if the call is not answered they follow with a voicemail and an email or a text.
 
-The standard is sound. The person has just raised their hand, they are still thinking about the problem, and they may be contacting your competitors in the same sitting. Reaching them on the phone while that is true beats a well-written email the next morning.
+The standard is sound: the person is still thinking about the problem and may be contacting competitors in the same sitting.
 
 ## The Upgrade
 
@@ -39,7 +39,7 @@ The standard is sound. The person has just raised their hand, they are still thi
 
 ### Layer 1: a confirmation that makes a promise you can keep
 
-Reply on the channel they chose: form to email, text to text, chat to chat. State three things: what you received, what happens next, and by when. Take the "when" from your measured response data, not from ambition.
+Reply on the channel they chose: form to email, text to text, chat to chat. State three things: what you received, what happens next, and by when. Base the "when" on measured response times, not ambition.
 
 ```text
 Subject: Got your request, [First name] - here is what happens next
@@ -57,7 +57,7 @@ Wrong number, or email suits you better? Reply to this message
 and it goes straight to [Owner first name].
 ```
 
-**The honesty line:** an automated message never pretends to be a person typing. No fake typing indicators, no "Hi, it is Dana, I just saw your form" sent by a workflow, no artificial delay added to look human. Say it is automatic and name the real person who will follow. A lead who spots the trick doubts everything after it.
+**The honesty line:** an automated message never pretends to be a person typing. No fake typing indicators, no "Hi, it is Dana, I just saw your form" sent by a workflow, no artificial delay added to look human. Say it is automatic and name the real person who will follow.
 
 ### Layer 2: an alert you can act on from a lock screen
 
@@ -72,7 +72,7 @@ If the owner has to log in to find the phone number, the layer has failed.
 
 ### Layer 3: the booking link is a fallback, not a replacement
 
-Offering only a calendar link pushes the conversation to tomorrow for someone who was ready today. Attempt the call first; the link catches people who would rather schedule.
+A calendar link alone pushes the conversation to tomorrow for someone who was ready today. Call first; the link catches people who would rather schedule.
 
 ### Layer 4: the second-attempt rule
 
@@ -80,7 +80,7 @@ If the first call does not connect: leave a short voicemail, send a text or emai
 
 ## How to Apply It
 
-1. **List your inquiry entry points** and note the channel each one uses.
+1. **List your inquiry entry points** and the channel each uses.
 2. **Write the confirmation** for each channel from the template, with a time promise your team already meets for at least nine leads in ten.
 3. **Build the owner alert** as a push notification or text carrying the five context fields. Send a test and try to act on it without unlocking a laptop.
 4. **Add the booking link** to the confirmation and to the missed-call message.
@@ -89,7 +89,7 @@ If the first call does not connect: leave a short voicemail, send a text or emai
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Clearspan Cleaning sells contract office cleaning to businesses in one city. Quote requests arrive through a website form and are handled by Imogen, the sales coordinator. The old process: a "Thank you for your enquiry" email, and Imogen checks the shared inbox between site visits.
+*Hypothetical business; numbers are illustrative.* Clearspan Cleaning sells contract office cleaning to businesses in one city. Quote requests arrive through a website form and are handled by Imogen, the sales coordinator. Until now they got a "Thank you for your enquiry" email and waited for her to check the inbox.
 
 The rebuild:
 
@@ -102,11 +102,10 @@ In the first four weeks, 46 quote requests arrive in working hours. Imogen attem
 
 ## Common Mistakes
 
-- **Promising "as soon as possible".** It means nothing to the reader. Give a time window you already hit.
+- **Promising "as soon as possible".** Give a time window you already hit.
 - **Dressing the autoreply as a personal note.** Label it automatic and name the real person who follows.
 - **Sending an alert with no context.** "New lead in CRM" forces a login. Put the phone number and the request in the alert.
-- **Replacing the call with a calendar link.** Attempt contact first and keep the link as the catch.
-- **Stopping after one attempt.** Let the system create the second task so it does not rely on memory.
+- **Stopping after one attempt.** Let the system create the second task.
 
 ## Action Step
 

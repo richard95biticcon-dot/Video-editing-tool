@@ -59,7 +59,9 @@ Score each element 1 to 5, **once per major traffic source**. For friction and a
 
 ### The decision rule
 
-1. Look at the source that supplies the most traffic. **If motivation is 2 or lower, stop.** Do not redesign. Change the targeting, change the promise that brings people in, or build a page that matches what that source's visitors actually want.
+Apply it to each major source separately, largest first.
+
+1. **If the source's motivation is 2 or lower, stop.** Do not redesign for it. Change the targeting (who the advert is shown to), change the promise that brings people in, or build a page that matches what that source's visitors actually want.
 2. If motivation is 3 or higher, work down the list and stop at the **first element scoring 3 or lower**: value clarity, then friction, then anxiety.
 3. Use incentive last, and only to offset friction you cannot remove. An incentive must be real: no invented deadlines or bonuses that never expire.
 
@@ -67,19 +69,19 @@ Score each element 1 to 5, **once per major traffic source**. For friction and a
 
 1. **List your top three traffic sources** for the page and the promise each one makes: the query, the advert text, the email subject line.
 2. **Score motivation for each source** from the table. Use the promise as evidence, not your hopes.
-3. **Score the other four elements** while viewing the page as a visitor from the largest source.
+3. **Score the other four elements** while viewing the page as a visitor from the largest source whose motivation is 3 or higher.
 4. **Apply the decision rule** and write one sentence: "We work on ___ first because ___."
-5. **Check the result by source.** After the change, compare conversion rate per source, not the blended rate, so a shift in traffic mix is not mistaken for a page improvement.
+5. **Check the result by source.** After the change, compare conversion rate per source, not the blended rate for all sources combined, so a shift in traffic mix is not mistaken for a page improvement.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Solar installs home solar panels and sends all paid traffic to one quote-request page. The page converts at 1.2% overall, and the owner wants a redesign.
+*Hypothetical business; numbers are illustrative.* Hartwell Driveways lays block and resin driveways and sends all paid traffic to one quote-request page. The page converts at 1.2% overall, and the owner wants a redesign.
 
-The marketer splits it by source. Search traffic from queries about solar installation quotes in the area: 800 visitors a month, converting at 4.5%. Social traffic from an advert built around a "win a year of free electricity" draw: 3,200 visitors, converting at 0.4%.
+The marketer splits it by source. Search traffic from queries about driveway installation quotes in the area: 800 visitors a month, converting at 4.5%. Social traffic from an advert built around a "win a garden makeover" draw: 3,200 visitors, converting at 0.4%.
 
-Scores for search visitors: motivation 5, value clarity 3, friction 2 (an eleven-field form asking for a roof photo), anxiety 3, incentive 1. Scores for social visitors: motivation 1. They entered a draw; they did not ask for a quote.
+Scores for search visitors: motivation 5, value clarity 3, friction 2 (an eleven-field form asking for a photo of the current drive), anxiety 3, incentive 1. Scores for social visitors: motivation 1. They entered a draw; they did not ask for a quote.
 
-The rule gives two different jobs. For social, the largest source, motivation is below 3, so no page change will rescue it. The fix is upstream: replace the draw advert with one promising a free savings estimate for homeowners, and judge it by quote requests, not clicks. For search, motivation is high, so work down: value clarity scores 3 and comes first. The headline is rewritten to say what the homeowner gets from the quote and why from this installer. The form comes next.
+The rule gives two different jobs. For social, the largest source, motivation is 1, so no page change will rescue it. The fix is upstream: replace the draw advert with one promising homeowners a free on-site measure and written price, and judge it by quote requests, not clicks. For search, motivation is high, so work down: value clarity scores 3 and comes first. The headline is rewritten to say what the homeowner gets from the quote and why from this installer. The form comes next.
 
 A redesign aimed at the blended 1.2% would have been tuned for an audience that never wanted a quote.
 
@@ -93,12 +95,12 @@ A redesign aimed at the blended 1.2% would have been tuned for an audience that 
 
 ## Action Step
 
-Take your highest-traffic landing page. Write down its two largest traffic sources and the exact promise each makes. Score motivation for both, then score the other four elements for the larger source. Apply the decision rule and write the one-sentence conclusion naming what you will work on first.
+Take your highest-traffic landing page. Write down its two largest traffic sources and the exact promise each makes. Score motivation for both, then score the other four elements for the larger source that scored 3 or higher. Apply the decision rule and write the one-sentence conclusion naming what you will work on first.
 
 ## Quiz
 
 ### Q1. A page gets most of its traffic from a giveaway advert, and those visitors score 1 on motivation. The page also has a long form. What do you do first?
-- [ ] Shorten the form, since friction is clearly present
+- [ ] Shorten the form, since friction is clearly present and is the quickest thing on the page to fix
 - [x] Change the advert's promise or targeting so the people arriving want the offer
 - [ ] Add testimonials near the button
 - [ ] Add a discount for completing the form

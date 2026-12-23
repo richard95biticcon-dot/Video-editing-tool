@@ -81,11 +81,11 @@ Field six is the one to settle while everyone is friendly. This outline is a con
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tidewool is a small hand-dyed yarn company with six staff. It has sponsored a knitting-tutorial creator, Maren, four times in two years. Each campaign sold between 180 and 260 skeins through her code.
+*Hypothetical business; numbers are illustrative.* Tidewool is a small hand-dyed yarn company with six staff. It has sponsored a knitting-tutorial creator, Maren, four times in two years. Each campaign brought between 180 and 260 orders through her code, averaging about $60 of full-price yarn.
 
-Readiness: repeat results score 2. Buying history scores 2, because Maren sells her own $9 patterns and her fans have bought Tidewool yarn at full price. Involvement scores 2: she once sent an unrequested page of notes on which colorways photograph badly. Total 6.
+Readiness: repeat results score 2. Buying history scores 2, because her fans have already paid close to the planned kit price for Tidewool yarn, and they buy Maren's own $9 patterns as well. Involvement scores 2: she once sent an unrequested page of notes on which colorways photograph badly. Total 6.
 
-Tidewool proposes a four-color collection she designs, sold as a kit with one of her patterns at $68. The outline: 12 percent of net revenue paid quarterly; a first run of 400 kits, sized to her past code sales rather than her 90,000 subscribers; three videos at launch and one per quarter; Maren approves colors and name, Tidewool decides dye safety and cost. Term: 12 months. If either side leaves, Tidewool may sell remaining stock for 90 days with the share still paid, the colorway recipes stay with Tidewool, and Maren's name and pattern come off anything new.
+Tidewool proposes a four-color collection she designs, sold as a kit with one of her patterns at $68. The outline: 12 percent of net revenue paid quarterly; a first run of 200 kits, sized to the orders one of her campaigns brings in rather than to her 90,000 subscribers; three videos at launch and one per quarter; Maren approves colors and name, Tidewool decides dye safety and cost. Term: 12 months. If either side leaves, Tidewool may sell remaining stock for 90 days with the share still paid, the colorway recipes stay with Tidewool, and Maren's name and pattern come off anything new.
 
 Both take the outline to their own advisers before any money is spent.
 
@@ -104,25 +104,25 @@ Pick the creator you have worked with most. Score the three readiness rows from 
 ## Quiz
 
 ### Q1. A creator's two sponsored videos for you drew huge views and many comments, but almost no tracked sales, and they have never sold anything of their own. What is the right next step?
-- [ ] Propose a co-created product, since engagement is clearly strong
+- [ ] Propose a co-created product now, since the engagement is clearly very strong
 - [ ] Offer shared ownership to motivate them to sell harder
 - [ ] End the relationship
-- [x] Run a small test that checks whether their audience buys before discussing a joint product
+- [x] Run a small test of whether their audience buys before discussing a product
 
 **Why:** Buying history scores zero, and a zero blocks the deal. A limited test produces the purchase evidence the readiness test requires.
 
 ### Q2. The brand will fund, make, stock and ship the product, and the creator will design and promote it. Which structure fits best as a starting point?
 - [x] A revenue share on that product with a set term and review date
-- [ ] A jointly owned company split evenly
+- [ ] A jointly owned company split evenly, so that both sides are fully committed
 - [ ] A one-time flat fee with no ongoing interest
 - [ ] An affiliate link at the standard program rate
 
 **Why:** When the brand carries all cost and the product sits inside its business, a revenue share rewards the creator's ongoing contribution and can be unwound cleanly.
 
-### Q3. Which term most needs to be agreed before launch to protect both sides?
-- [ ] The exact wording of the launch caption
-- [ ] How many followers the creator must gain
-- [x] What happens to stock, name, design and customer list if either party leaves
-- [ ] Which platform the creator posts on first
+### Q3. You and a creator have agreed the revenue share, the first run and the content schedule, and both want to launch next month. Field six of the outline is still blank. What do you do?
+- [ ] Launch now and settle it only if one of you ever wants to leave
+- [ ] Leave it for the lawyers to add at the first renewal
+- [x] Agree now what happens to stock, name, design and customer list if either side leaves
+- [ ] Replace it with a longer term, so that neither side is able to leave during the first few years
 
 **Why:** Exit terms are simple to settle while the relationship is good and very hard once there is unsold stock and a disagreement.

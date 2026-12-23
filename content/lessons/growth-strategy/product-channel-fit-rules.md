@@ -24,7 +24,7 @@ You do not get to negotiate with a channel. Search engines, feeds, inboxes and s
 
 Brian Balfour's Four Fits essay argues that product-market fit alone does not produce growth. Four pairs have to fit together: market and product, product and channel, channel and model, model and market.
 
-On the second pair his point is blunt. Products are shaped to fit channels; channels are never reshaped to fit a product. The platform or medium sets the rules for what gets distributed and you have no say over them. He also observes that a business rarely gets strong results from many channels at once, so the product has to be deliberately moulded to one main channel instead of being built in isolation and handed to marketing afterwards.
+On the second pair his point is blunt. The product has to be shaped around its channel, because no channel will reshape itself around a product. The platform or medium sets the rules for what gets distributed and you have no say over them. He also observes that a business rarely gets strong results from many channels at once, so the product has to be deliberately moulded to one main channel instead of being built in isolation and handed to marketing afterwards.
 
 ## The Upgrade
 

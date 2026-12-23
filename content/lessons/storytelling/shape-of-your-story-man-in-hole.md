@@ -27,7 +27,7 @@ The novelist Kurt Vonnegut gave a well-known lecture arguing that stories have s
 Three of the shapes he described:
 
 - **Man in Hole.** Someone is doing reasonably well, falls into trouble, and climbs out, ending a little better off than they began.
-- **Boy Meets Girl.** An ordinary person finds something wonderful, loses it, then gets it back. Again, the romance is optional; the pattern is gain, loss, recovery.
+- **Boy Meets Girl.** An ordinary person finds something wonderful, loses it, then gets it back. The romance is optional; the pattern is gain, loss, recovery.
 - **Cinderella.** The character begins low, rises in steps, suffers a sharp fall, and then rises to a height far above where they started.
 
 Vonnegut's observation was that audiences return to the same few shapes repeatedly, and that the movement of the line is much of what they enjoy.

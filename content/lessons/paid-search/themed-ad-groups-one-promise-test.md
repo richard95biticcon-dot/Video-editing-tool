@@ -29,7 +29,7 @@ The practical instruction is to organize by theme: one product, service or probl
 
 ## The Upgrade
 
-Geddes' principle was written when advertisers set bids by hand on each keyword. Thin ad groups cost nothing then. Now most accounts use automated bidding, which learns from conversions, and responsive search ads, which learn from impressions. Carried to its extreme, the tight-theme rule produced single-keyword ad groups: hundreds of tiny groups, each too small to learn from. Meanwhile close-variant matching means two near-identical keywords in separate groups often compete for the same searches anyway.
+Geddes' principle was written when most advertisers set bids by hand on each keyword, and thin ad groups cost little. Now most accounts use automated bidding, which learns from conversions, and responsive search ads, which learn from impressions. Carried to an extreme by other practitioners, the tight-theme rule produced single-keyword ad groups: hundreds of tiny groups, each too small to learn from. Meanwhile close-variant matching means two near-identical keywords in separate groups often compete for the same searches anyway.
 
 So you need two tests, not one.
 
@@ -87,7 +87,7 @@ Both campaigns target the same suburbs with the same booking goal, and the sport
 - **Splitting because you can.** A group that passes the one-promise test gains nothing from being divided. Leave it whole.
 - **Creating campaigns for themes.** That scatters budget and conversion data. Use a campaign only for a different budget, place, target or goal.
 - **Judging tightness by keyword count.** Forty keywords that want one thing are fine; four that want different things are not.
-- **Restructuring everything in one day.** Large changes reset learning. Move one campaign at a time and compare equal periods.
+- **Restructuring everything in one day.** Large changes can reset the bidding system's learning. Move one campaign at a time and compare equal periods.
 
 ## Action Step
 

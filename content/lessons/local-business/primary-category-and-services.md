@@ -36,8 +36,6 @@ Here is the missing method, in four parts.
 
 For each search you care about, note the primary category of the businesses in the top three. A profile usually displays its primary category under the business name, and browser tools exist that reveal the secondary ones. If every business winning "boiler repair" uses a heating category as its primary and you use a general plumbing one, you have found a likely reason you are missing.
 
-Do this from a couple of spots in your trade area, since results shift with the searcher's location.
-
 ### 2. Choose the primary by revenue, not identity
 
 Owners tend to pick the category that describes how they see themselves. Pick the one attached to the most valuable searches instead. Fill in this table from your own records:
@@ -52,8 +50,6 @@ Candidate category | Share of last 12 months' revenue | Margin (H/M/L) | Do top-
 ### 3. Every secondary category needs a home on your site
 
 A secondary category with nothing behind it is a weak claim. The rule: **no category without a service, no service without a description.** For each secondary category, list the matching services on the profile and make sure your website has a page, or at least a clearly headed section, describing that service in plain words. If you cannot write three true sentences about how you deliver it, remove the category.
-
-Fewer, well-supported categories beat a long list. Adding everything remotely related dilutes the picture of what you are and can attract calls for work you do not want.
 
 ### 4. Review when the season moves the money
 

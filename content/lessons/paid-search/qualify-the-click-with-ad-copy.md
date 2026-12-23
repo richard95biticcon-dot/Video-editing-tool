@@ -22,19 +22,19 @@ In search you pay when someone clicks, not when they read. That makes the ad the
 
 ## The Baseline
 
-In *80/20 Sales and Marketing*, Perry Marshall describes **racking the shotgun**: sending out a signal that makes the few serious prospects in a crowd identify themselves, so you can stop spending effort on the rest. He pairs it with the **Five Power Disqualifiers**, five questions that sort prospects before you invest in them:
+In *80/20 Sales and Marketing*, Perry Marshall describes **racking the shotgun**: sending out a signal that makes the few serious prospects in a crowd identify themselves, so you can stop spending effort on the rest. He pairs it with the **Five Power Disqualifiers**, five tests that sort prospects before you invest in them. In summary:
 
-1. Do they have the money?
-2. Do they have an urgent problem (he calls it a bleeding neck)?
-3. Do they buy into your unique selling proposition?
-4. Do they have the ability to say yes?
-5. Does what you sell fit in with their overall plans?
+1. **Money:** can they afford it?
+2. **Urgency:** is the problem pressing? His image for this is a bleeding neck.
+3. **Belief:** do they accept your unique selling proposition?
+4. **Authority:** are they in a position to say yes?
+5. **Fit:** does what you sell suit their wider plans?
 
 His point: disqualify early and firmly, because a small share of prospects accounts for most of the value.
 
 ## The Upgrade
 
-Marshall's disqualifiers are usually applied after someone has raised their hand. In paid search, raising the hand *is* the cost. So move the disqualifiers forward into the ad text, and deal with the trade-off he did not have to cover: a qualifying ad gets clicked less, and click rate feeds the auction.
+Marshall's disqualifiers are usually applied after someone has raised their hand. In paid search, raising the hand *is* the cost. So move the disqualifiers forward into the ad text, and deal with a trade-off the list itself does not address: a qualifying ad gets clicked less, and click rate feeds the auction.
 
 ### The qualifier menu
 

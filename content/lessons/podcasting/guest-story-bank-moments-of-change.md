@@ -64,8 +64,6 @@ Use the same four moves for any answer drawn from the bank:
 3. **Takeaway**: the quotable line, said once, plainly.
 4. **Hand back**: stop talking, or offer the host a thread, such as "and that changed how we price, if that is useful to get into."
 
-The hand back is what separates a guest from a lecturer. It gives the host a choice and keeps your answers from running into each other.
-
 ### Rehearse beats, not sentences
 
 Write each story as five bullet beats of a few words each. Memorize only the opening sentence and the quotable line. Tell the story aloud to three different people or into a voice recorder, changing the words every time and timing each take. Scripted sentences sound read; fixed beats with fresh wording sound like you thinking.
@@ -77,12 +75,11 @@ Listen to the published episode and note two things: which of your lines the hos
 ## How to Apply It
 
 1. **List ten moments** from your work where your view changed or a client's did. One line each.
-2. **Choose the three** with the clearest change and the most useful point for a listener. Aim for one about your own mistake, one about a client, one about your method.
+2. **Choose the three** with the clearest change and the most useful point for a listener.
 3. **Fill in the six fields** for each. Write the ending first.
 4. **Reduce each to five beats** and time a spoken take. Cut until it runs close to 90 seconds.
 5. **Map the stories to the five host questions** and spot any question with no story. Adjust rather than adding a fourth story.
 6. **Do three out-loud takes per story** the day before recording, then leave it alone.
-7. **After the episode airs,** log which lines the host repeated.
 
 ## Worked Example
 
@@ -104,7 +101,6 @@ On his next appearance the host asks what creatives misunderstand about money. T
 - **Telling your whole career.** Pick one moment from it. The host can ask for more.
 - **A story with no point attached.** If you cannot state what the listener should do differently, it is an anecdote, not a bank entry.
 - **Memorizing word for word.** Fix the beats and the two anchor sentences; let everything else vary.
-- **Forcing a story where it does not fit.** If the question needs a direct answer, give one. The bank is a resource, not a script for the hour.
 - **Polishing proof into fiction.** Rounding up a result or merging clients into one tidy tale costs you the trust the appearance was meant to earn.
 
 ## Action Step

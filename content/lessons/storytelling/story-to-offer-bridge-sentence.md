@@ -11,7 +11,7 @@ objectives:
   - "Write a bridge sentence that states the lesson in the audience's terms before naming the offer"
   - "Run a relevance check on the incident and use click-through after the bridge to judge the handover"
 builds_on:
-  - "Dale Carnegie — The Quick and Easy Way to Effective Speaking: the Magic Formula of incident, point and benefit"
+  - "Dale Carnegie — The Quick and Easy Way to Effective Speaking: the Magic Formula of Example (an incident), Point and Reason (the benefit)"
 tags: ["storytelling", "call-to-action", "email-copy", "transitions", "offers"]
 updated: "2026-12"
 ---
@@ -22,11 +22,11 @@ The riskiest line in a story-led email or post is the one where the story stops 
 
 ## The Baseline
 
-In *The Quick and Easy Way to Effective Speaking*, Dale Carnegie teaches a three-step structure for a short talk meant to get action, which he calls the Magic Formula.
+*The Quick and Easy Way to Effective Speaking*, the revision of Dale Carnegie's public-speaking text that Dorothy Carnegie prepared after his death, teaches a three-step structure for a short talk meant to get action, called the Magic Formula. Its own labels are Example, Point and Reason. This lesson uses "incident" and "benefit" for the first and third, the words the book uses to explain them.
 
-1. **The incident.** Open with a specific experience from your own life, told in detail, that taught you something.
+1. **The incident (the Example).** Open with a specific experience from your own life, told in detail, that taught you something.
 2. **The point.** State exactly what you want the audience to do, in concrete terms they could carry out.
-3. **The benefit.** Tell them what they gain by doing it.
+3. **The benefit (the Reason).** Tell them what they gain by doing it.
 
 Carnegie's insight is about order and proportion. The example comes first and takes most of the time, because an experience earns attention and belief in a way that an opening request does not. The point and the benefit are brief and plain.
 

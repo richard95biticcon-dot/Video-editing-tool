@@ -27,7 +27,7 @@ Les Binet has argued for **share of search** as a practical measure of brand str
 
 The appeal is obvious. The data is cheap, frequent and available for competitors as well as for you, which is not true of surveys or of revenue.
 
-It has limits Binet himself acknowledges, and they bite harder in B2B. Search volumes for niche business brands are small and jumpy. Brand names that are also ordinary words pollute the count. Searches from existing customers looking for a login page are mixed in. And some B2B categories are bought through relationships and tenders with little search involved at all.
+Binet himself presents it as an imperfect predictor, and its limits bite harder in B2B. Search volumes for niche business brands are small and jumpy. Brand names that are also ordinary words pollute the count. Searches from existing customers looking for a login page are mixed in. And some B2B categories are bought through relationships and tenders with little search involved at all.
 
 ## The Upgrade
 

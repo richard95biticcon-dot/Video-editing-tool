@@ -22,7 +22,7 @@ A call-out hook tells a particular viewer "this one is for you". Done well, it f
 
 ## The Baseline
 
-In *Scientific Advertising*, Claude Hopkins wrote that the purpose of a headline is to pick out the people you can interest. He compared it to hailing one person in a crowd: you call to the person you want, not to everyone. A headline aimed at everybody, in his view, wastes the attention of those who would never buy and fails to flag down those who would. An advertiser selling to a minority of readers should write for that minority alone and not mind being ignored by the rest.
+In *Scientific Advertising*, Claude Hopkins argued that a headline's job is selection: it should single out the readers you have a real chance of interesting. He compared it to hailing one person in a crowd: you call to the person you want, not to everyone. A headline aimed at everybody, in his view, wastes the attention of those who would never buy and fails to flag down those who would. An advertiser selling to a minority of readers should write for that minority alone and not mind being ignored by the rest.
 
 It is sound advice for a medium where you pay for the space and the reader comes to you.
 
@@ -33,7 +33,7 @@ A short-form feed changes one thing Hopkins could take for granted. In a newspap
 That creates two failure modes instead of one.
 
 - **Too narrow:** "Head chefs at 40-seat restaurants" excludes nearly everyone in the first group. They swipe, and the video stalls before reaching the head chefs.
-- **Too broad:** "Everyone who eats food needs to see this" holds attention and attracts people who will never be customers. Over time the platform learns to show your videos to more of the same.
+- **Too broad:** "Everyone who eats food needs to see this" holds attention and attracts people who will never be customers. Over time the platform tends to show your videos to more of the same.
 
 ### The breadth dial
 

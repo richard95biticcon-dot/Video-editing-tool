@@ -23,7 +23,7 @@ When several campaign types can answer the same search, a sale gets credited to 
 
 ## The Baseline
 
-Google has promoted a pairing it calls the Power Pair: Search campaigns, typically using broad match with automated bidding, run alongside Performance Max. The reasoning is that the two cover different ground. Search answers queries you can name with keywords. Performance Max reaches people across video, display, maps, email and Shopping surfaces, and picks up queries you never listed.
+Google promoted a pairing it called the Power Pair: Search campaigns, typically using broad match with automated bidding, run alongside Performance Max. Its branding and the recommended line-up have since been updated, but the core advice of running keyword-led Search beside automated cross-channel campaigns remains. The reasoning is that the two cover different ground. Search answers queries you can name with keywords. Performance Max reaches people across video, display, maps, email and Shopping surfaces, and picks up queries you never listed.
 
 The guidance is reasonable as far as it goes. Stores often add a third element, a standard Shopping campaign, for products they want direct control over.
 

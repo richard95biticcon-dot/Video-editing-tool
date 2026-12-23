@@ -38,7 +38,7 @@ Taken literally today, the advice tells a solo marketer to make three versions o
 | Audio | Each app has its own sound library and its own rules about what a business account may use | Keep voice in the master. Add music inside each app from the library that account is allowed to use, or use none |
 | Title text | Interface buttons and captions cover different parts of the frame on each app | Keep burned-in text in the central area. Preview on each app before posting |
 | Cover | Profile grids crop differently, and Shorts are often found through search | Pick the frame per platform; on a grid, check the title survives the crop |
-| Caption or title | Shorts gives you a title that works like a search headline; TikTok and Reels captions sit under the video | Write the searchable version for Shorts, the conversational one elsewhere |
+| Caption or title | At the time of writing, Shorts gives you a title that works like a search headline, while TikTok and Reels show a caption with the video | Write the searchable version for Shorts, the conversational one elsewhere |
 | Call to action | Link placement, comment culture and follow behaviour differ | Speak a platform-neutral ask ("it is on my profile"), and put the specific instruction in the caption |
 
 Two consequences follow. First, a spoken line such as "link in bio" or "follow me on TikTok" is a wrapper element that has leaked into the core, so script it out. Second, platform-specific features (a stitch, a reply to a comment, a remix) cannot be made portable. Videos built on them are native-only by nature and stay on one platform.

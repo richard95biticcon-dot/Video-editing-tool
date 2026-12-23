@@ -26,7 +26,7 @@ In *Co-Intelligence*, Ethan Mollick offers working rules for living with AI. Two
 
 ## The Upgrade
 
-Mollick's rules are general. For short-form there is a specific trap: ask a general model for "ten hooks about coffee" and it returns the most typical hooks about coffee, which is what every other account asking the same thing receives. Typical is the opposite of what stops a scroll. So the line needs drawing task by task.
+Mollick's rules are general. For short-form there is a specific trap: ask a general model for "ten hooks about coffee" and it tends to return the most typical hooks about coffee, much the same as every other account asking the same thing receives. Typical is the opposite of what stops a scroll. So the line needs drawing task by task.
 
 ### The task split
 

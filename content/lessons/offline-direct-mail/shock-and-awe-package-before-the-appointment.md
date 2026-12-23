@@ -24,7 +24,7 @@ Most first appointments are spent answering the same handful of doubts. A packag
 
 Dan Kennedy's Magnetic Marketing teaches the **shock-and-awe package**: when someone raises a hand and becomes a lead, you send them a substantial physical bundle before the sales conversation. Typical contents include a book or special report by the business owner, a collection of testimonials, reprinted articles or press mentions, audio or video material, answers to common questions, and often a small gift.
 
-The logic is positioning. Competitors answer an inquiry with a quote or a brochure. A lead who receives a well-produced box concludes that this firm is established, in demand and serious, and arrives at the appointment already inclined to buy. Kennedy's observation that a physical delivery carries more authority than an email attachment is as true as ever.
+The logic is positioning. Competitors answer an inquiry with a quote or a brochure. A lead who receives a well-produced box concludes that this firm is established, in demand and serious, and arrives at the appointment already inclined to buy. The underlying point, that a physical delivery carries more weight than an email attachment, still holds.
 
 ## The Upgrade
 

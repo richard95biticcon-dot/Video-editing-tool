@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A heuristic review gives your opinion a structure. It does not turn it into evidence. The LIFT model is one of the best structures available for looking at a page, and it becomes far more useful when every observation it produces has to earn a second, independent confirmation before it enters your test backlog.
+A heuristic review, in which you walk a page against a checklist of principles, gives your opinion a structure. It does not turn it into evidence. The LIFT model is one of the best structures available for looking at a page, and it becomes far more useful when every observation it produces has to earn a second, independent confirmation before it enters your test backlog, the list of changes waiting to be tested.
 
 ## The Baseline
 
@@ -55,6 +55,8 @@ Independent means it does not come from another person reviewing the page. It co
 | Urgency | Is there an honest reason to act today? | Sales or support conversations: what made buyers act when they did |
 | Anxiety | What might worry someone at the point of action? | Poll answers, chat logs, questions asked before buying |
 | Distraction | What competes with the main action? | Click maps and recordings: where clicks actually go |
+
+A click map shows where visitors click in aggregate, a recording replays one visit, and a poll is a one-question survey shown on the page; the next module covers each.
 
 Write each observation so it can be checked. "The page feels cluttered" cannot be confirmed by anything. "The header menu has seven links above the signup button" can.
 
@@ -115,11 +117,11 @@ Choose one page and write two observations for each of the six LIFT factors in t
 
 ### Q2. You and a senior designer both believe a testimonial carousel is distracting. The click map shows almost nobody interacts with it and scroll data shows visitors pass it quickly. What is its status?
 - [ ] Hypothesis, because two reviewers agree
-- [x] Dropped or left as a hunch, because the behavioral source does not support it
+- [x] Dropped, because visitor behavior contradicts it
 - [ ] Hypothesis, because distraction is a LIFT factor
 - [ ] Ready to test, because carousels are known to hurt conversion
 
-**Why:** Agreement between reviewers is not an independent source. Promotion requires visitor behavior or words pointing the same way, and here they do not.
+**Why:** Agreement between reviewers is not an independent source. Promotion requires visitor behavior or words pointing the same way. Here the behavior points the other way, so the observation is dropped.
 
 ### Q3. Your review notes that the page gives no reason to sign up today. Your business has no real deadline or limited stock. What should you do?
 - [ ] Add a countdown timer that resets for each visitor

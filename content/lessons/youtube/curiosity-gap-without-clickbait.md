@@ -29,7 +29,7 @@ A detail from this work matters for packaging. A gap needs knowledge on both sid
 
 ## The Upgrade
 
-The theory explains why "You Won't Believe What Happened" once worked and why it stopped: there is no knowledge on the near side of the gap, and viewers have learned that the far side is usually empty. The theory does not tell you where curiosity ends and deception begins, or how to notice you have crossed over. Two additions do.
+The theory explains why a title like "You Won't Believe What Happened" wears thin: there is no knowledge on the near side of the gap, and viewers who have been let down before expect the far side to be empty. The theory does not tell you where curiosity ends and deception begins, or how to notice you have crossed over. Two additions do.
 
 ### 1. The gap formula and the honesty test
 

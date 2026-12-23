@@ -22,7 +22,7 @@ On a short-form feed, most of the people who see your video did not choose to se
 
 ## The Baseline
 
-In *Day Trading Attention*, Gary Vaynerchuk describes what he calls the TikTokification of social media. Older feeds were built on a **social graph**: you saw posts from accounts you followed, so follower count set the ceiling on reach. Short-form feeds are built on an **interest graph**: the platform predicts what each viewer wants from their behaviour and tests each video on small groups of people likely to care, then widens or narrows distribution depending on how those people respond.
+In *Day Trading Attention*, Gary Vaynerchuk describes what he calls the TikTokification of social media. Older feeds were built on a **social graph**: you saw posts from accounts you followed, so follower count set the ceiling on reach. Short-form feeds are built on an **interest graph**: the platform predicts what each viewer wants from their behaviour and distributes each video according to how viewers respond to it. In broad terms, a video is shown to some people likely to care and its reach widens or narrows with their response. The exact mechanics differ by platform and change over time.
 
 Two consequences follow from his argument. A new account with no followers can reach a large audience with one strong video. And an account with many followers gets no guarantee, because each video is judged again on its own. Every piece of content has to earn its distribution.
 
@@ -31,7 +31,7 @@ Two consequences follow from his argument. A new account with no followers can r
 The principle is easy to agree with and hard to act on, because habits formed on follower-based feeds survive long after the feed has changed. Three of them cap reach without ever showing up as an obvious mistake:
 
 - **Inside references.** A running joke, a nickname for a product, or a mention of last week's drama. Followers smile; strangers feel they walked into the middle of a conversation.
-- **Sequels without a recap.** A video titled as part 2 that assumes part 1 was seen. Feeds serve videos out of order, so most viewers meet part 2 first.
+- **Sequels without a recap.** A video titled as part 2 that assumes part 1 was seen. Feeds serve videos out of order, so many viewers meet part 2 first.
 - **Slow introductions.** Greeting the audience, saying your name and explaining what you are about to do. A follower will wait. A stranger has no reason to.
 
 None of these hurts with existing fans, so the fix is to test the video against the person who actually decides its fate.
@@ -79,7 +79,7 @@ Followers still get their Gerald update. A stranger who owns a struggling fig ge
 
 ## Common Mistakes
 
-- **Assuming the bio or caption explains you.** Most viewers see the video first and may never see either. Put the needed context in the video.
+- **Assuming the bio or caption explains you.** Many viewers see only the video and never read either. Put the needed context in the video.
 - **Answering "who is this?" with a full introduction.** Strangers do not want your history. Show relevance through the setting or a single phrase, then get to the topic.
 - **Dropping series and running characters altogether.** Returning viewers value continuity. Keep it and add the one-line recap.
 - **Running the test from memory.** You know what you meant. Judge only what is on screen and audible, or ask an outsider.

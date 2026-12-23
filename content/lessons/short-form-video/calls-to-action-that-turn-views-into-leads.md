@@ -31,7 +31,7 @@ That tells you how often to ask. It says less about how to build the ask itself.
 
 BJ Fogg's Behavior Model fills the gap. Fogg's claim is that a behavior occurs only when three things are present at the same instant: enough **motivation**, enough **ability** (the action is easy), and a **prompt** (something that says "do it now"). When motivation is low, only very easy actions happen.
 
-Apply that to a feed. A viewer's motivation is modest and brief. It peaks right after the video has proved it can help them, and it drops within seconds. So three design rules follow.
+Apply that to a feed. A viewer's motivation is modest and brief. It tends to peak right after the video has proved it can help them, and it fades quickly. So three design rules follow.
 
 **Rule 1: prompt at the peak.** The peak is the moment the payoff lands, or the moment the viewer first sees the result they want. An ask in the opening seconds arrives before motivation exists and costs you viewers. An ask after a slow sign-off arrives after they have gone.
 

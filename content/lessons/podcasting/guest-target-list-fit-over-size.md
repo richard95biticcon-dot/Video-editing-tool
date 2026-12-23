@@ -81,7 +81,6 @@ Her final sheet has nine Tier 1 shows, eight in Tier 2 and four in Tier 3. Seven
 - **Trusting a claimed download figure.** You cannot verify it and it says nothing about who listens. Use the observable signs in the engagement row.
 - **Scoring from the show description.** Descriptions are aspirational. Listen to an episode before you write a number down.
 - **Skipping Tier 1 because it feels small.** Small shows are where you get practice, a recording to cite and listeners who act.
-- **Building the list once.** Shows start, stop and change format. Re-score every six months and add whatever new customers mention.
 
 ## Action Step
 

@@ -121,7 +121,7 @@ Pick the last variation you shipped on a signup or checkout step. Answer the fou
 ### Q3. A new product-page claim passed the four-question review and won its test. Six weeks later the refund rate for buyers who saw it has crossed the threshold set in advance. What should happen?
 - [ ] Keep the win, since the review found nothing deceptive
 - [ ] Raise the threshold, because higher sales naturally bring more refunds
-- [x] Suspend the win and investigate whether the claim sets an expectation the product does not meet
+- [x] Suspend the win and investigate what the claim led buyers to expect
 - [ ] Remove the refund rate from the scorecard for future tests
 
 **Why:** The review catches manipulative design, not every form of overpromising. The downstream scorecard exists for exactly this case, and a crossed threshold suspends the win until the cause is understood.

@@ -120,24 +120,24 @@ Write one scenario for your main conversion path using the four-line template. R
 ## Quiz
 
 ### Q1. In a three-person test, one participant could not complete checkout because the postcode field rejected a valid format. The other two had no trouble. What is the severity score and what follows?
-- [ ] 9; fix before the next round
-- [ ] 1; note and ignore
-- [ ] 6; fix before the next round
-- [x] 3; add it to the fix list and check analytics for how many visitors use that format
+- [ ] 9; fix it before the next round
+- [ ] 1; note it and leave it
+- [ ] 6; fix it before the next round
+- [x] 3; it goes on the fix list
 
-**Why:** One participant times impact 3 is 3, which places it on the list. A blocking defect seen once deserves a quick check of how common the condition is.
+**Why:** One participant times impact 3 is 3, which places it on the list. A blocking defect seen once also deserves a quick look in analytics at how many visitors use that postcode format.
 
 ### Q2. All three participants say they prefer a version of the page that leads with "Save time" over one that leads with "Save money". What should you conclude?
-- [ ] The "Save time" message will convert better
-- [x] You have three opinions; choosing between messages needs a controlled test or another method
+- [ ] The "Save time" message will convert better, since all three agreed
+- [x] Nothing about conversion; these are three opinions
 - [ ] The "Save money" message should be removed
 - [ ] Recruit three more people to confirm the preference
 
 **Why:** Usability sessions reveal where people get stuck, not which promise persuades buyers. Stated preferences from participants who are not really deciding are not conversion evidence.
 
 ### Q3. Which task wording will produce the most useful session for a hotel booking path?
-- [x] You are visiting your sister for her birthday on a weekend next month and need somewhere to stay for two nights under a set budget; arrange it and stop at the confirmation screen
-- [ ] Click Check Availability, choose a Deluxe Room and press Reserve
+- [x] Your sister's birthday is next month. Find two nights' stay within a set budget, and stop before you would pay
+- [ ] Click Check Availability, pick a Deluxe Room for two nights next month, press Reserve and stop at the payment screen
 - [ ] Have a look around the site and tell us what you think
 - [ ] Find the booking form and tell us whether it is easy to use
 

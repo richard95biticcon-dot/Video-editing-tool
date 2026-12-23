@@ -23,7 +23,7 @@ updated: "2026-12"
 
 ## The Baseline
 
-Buy-one-get-one promotions are long-standing retail practice, and Alex Hormozi lists buy X get Y free among the attraction offers in *$100M Money Models*. The reasoning: "free" is a stronger draw than a percentage, the customer still pays full price for the units they buy so you collect more cash per order, and the giveaway is valued by the buyer at its retail price while costing you only its unit cost.
+Buy-one-get-one promotions are long-standing retail practice, and Alex Hormozi lists buy X get Y free among the attraction offers (offers built to win new customers) in *$100M Money Models*. The reasoning: "free" is a stronger draw than a percentage, the customer still pays full price for the units they buy so you collect more cash per order, and the giveaway is valued by the buyer at its retail price while costing you only its unit cost.
 
 All true, as far as it goes. What the tactic does not do is check whether those conditions hold for your product.
 
@@ -33,7 +33,7 @@ Turn the tactic into a calculation with three parts.
 
 ### 1. The side-by-side table
 
-Take the order a typical customer places today. Build three columns: no promotion, the free-item offer, and a discount of the same headline value. For each, fill in four rows.
+Take the order a typical customer places today. Build three columns: no promotion, the free-item offer, and a discount of the same headline value (free units divided by total units received: buy two, get one free is one in three, or 33 percent off). For each, fill in four rows.
 
 | Row | How to work it out |
 | --- | --- |
@@ -46,7 +46,7 @@ The plain cost of each promotion is the no-promotion gross profit minus that col
 
 ### 2. The true cost of a free unit
 
-The table assumes the free unit is extra. Often it is not. Two adjustments:
+The table assumes the free unit is extra, so it costs only its marginal cost: what one more unit takes to make and deliver. Often it is not extra. Two adjustments:
 
 ```text
 True cost of a free unit =
@@ -85,7 +85,7 @@ When free items fail the rule, compare the true cost against the discount's cost
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Halfmoon Roasters sells coffee online at $18 a bag. A bag costs $6 to produce. Shipping and packing cost $5 for an order of two bags and $1 more for each extra bag. The typical order is two bags.
+*Hypothetical business; numbers are illustrative.* Halfmoon Candle Co. sells soy candles online at $18 each. A candle costs $6 to make. Shipping and packing cost $5 for an order of two candles and $1 more for each extra one. The typical order is two candles. Payment fees are left out here to keep the arithmetic short; include them in your own table.
 
 | | No promotion | Buy 2, get 1 free | 33 percent off |
 | --- | --- | --- | --- |
@@ -95,14 +95,14 @@ When free items fail the rule, compare the true cost against the discount's cost
 | Shipping and packing | $5 | $6 | $5 |
 | Gross profit | $19 | $12 | $7 |
 
-The free bag costs Halfmoon $7 an order. The discount costs $12. On the plain table, the free item wins and collects $12 more cash.
+The free candle costs Halfmoon $7 an order. The discount costs $12. On the plain table, the free item wins and collects $12 more cash.
 
-Now the adjustment. A paid bag added to a later order would earn $18 minus $6 minus $1, or $11.
+Now the adjustment. A paid candle added to a later order would earn $18 minus $6 minus $1, or $11.
 
-- **Aimed at new customers**, almost no free bags replace a future purchase. True cost stays near $7. Free item wins.
-- **Sent to the regulars list**, suppose half the free bags replace one the customer would have bought next month. True cost is $7 plus half of $11, or $12.50, slightly worse than the discount and far worse than no promotion.
+- **Aimed at new customers**, almost no free candles replace a future purchase. True cost stays near $7. Free item wins.
+- **Sent to the regulars list**, suppose half the free candles replace one the customer would have bought on a later order. True cost is $7 plus half of $11, or $12.50, slightly worse than the discount and far worse than no promotion.
 
-Capacity is fine: the roaster runs three days a week. Coffee also passes the usage test only up to a point, because a bag loses freshness in the cupboard. Halfmoon decides: buy two get one free for first orders only, and no promotion for regulars.
+Capacity is fine: the workshop pours three days a week. Candles pass the usage test as well, since a third one keeps until it is burned or given away. Halfmoon decides: buy two get one free for first orders only, and no promotion for regulars.
 
 ## Common Mistakes
 
@@ -119,15 +119,15 @@ Fill in the three-column table for your best-selling product using last month's 
 ## Quiz
 
 ### Q1. A massage therapist who is fully booked considers "buy two sessions, get one free." What does the free session really cost her?
-- [ ] Only the cost of oil and laundry
+- [ ] Only the cost of oil and laundry, since no cash changes hands
 - [ ] Nothing, because her time is already paid for
-- [x] The full price of a session, because it takes a slot a paying client would have filled
+- [x] A full session's price, because it takes a paying client's slot
 - [ ] Half the session price
 
 **Why:** At capacity, a free unit displaces a paid one, so its cost is the lost price, not the marginal cost.
 
 ### Q2. Your table shows the free item costs $4 an order and the equivalent discount costs $10. The offer will go to subscribers who reorder every month. What should you check before choosing the free item?
-- [x] How many free units will replace a purchase those subscribers would have made anyway
+- [x] How many free units will replace purchases they would have made anyway
 - [ ] Whether a larger discount would attract more attention
 - [ ] Whether the free item can be made smaller
 - [ ] Nothing, because $4 is less than $10
@@ -138,6 +138,6 @@ Fill in the three-column table for your best-selling product using last month's 
 - [ ] A custom piece of furniture built to order
 - [ ] A consultant's one-to-one strategy day
 - [ ] A fresh product the buyer cannot use before it spoils
-- [x] A digital template pack with almost no cost per extra copy, offered to first-time buyers
+- [x] A digital template pack offered to first-time buyers
 
-**Why:** It has low marginal cost, no capacity limit, and new buyers have no future purchase to replace. The others fail on capacity or on whether the extra unit gets used.
+**Why:** An extra digital copy costs almost nothing, there is no capacity limit, and new buyers have no future purchase to replace. The others fail on capacity or on whether the extra unit gets used.

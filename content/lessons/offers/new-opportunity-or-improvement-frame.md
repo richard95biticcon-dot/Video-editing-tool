@@ -26,8 +26,6 @@ In *Expert Secrets*, Russell Brunson argues that improvement offers are hard to 
 
 He describes two forms. An **opportunity switch** moves the buyer out of the vehicle they are in and into a new one. An **opportunity stack** adds a new opportunity on top of one the buyer has already accepted. His guidance is to find the new-opportunity frame wherever you can.
 
-The observation about resistance is accurate. Buyers who feel burned by a category do not want version two of it.
-
 ## The Upgrade
 
 The blind spot is that a large share of good businesses sell improvements: a more reliable accountant, software with fewer steps, a better-run gym. Forcing those offers into a new-opportunity frame produces the language skeptical buyers now recognise and discount: the "new way" that turns out to be the old way with a different label. It also sets an expectation delivery cannot meet, which shows up later as refunds and bad reviews.
@@ -97,13 +95,9 @@ We move you over in one weekend, and our team does the data import for you.
 27 practices have switched from the tools you are using; here is what changed.
 ```
 
-Nothing claims a revolution, and the offer no longer sits in a feature grid beside rivals, because the switch weekend is something none of them quote.
-
 ## Common Mistakes
 
-- **Choosing the frame by how exciting it sounds.** Use the two questions and the buyer count.
 - **Calling a feature a new category.** If customers describe it as the same thing but better, sell it as that.
-- **Quantifying with a number you cannot measure on both sides.** Pick a difference you can count in the buyer's current setup and in yours.
 - **Leaving the switch to the buyer.** An improvement with a hard migration is a worse deal than staying put. Carry the switch yourself.
 - **Mocking the buyer's current choice.** It reminds them of the mistake Brunson warns about. Say why it made sense then.
 

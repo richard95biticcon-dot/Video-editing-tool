@@ -84,12 +84,12 @@ Tracked at each review, it tells you whether the account is getting cleaner or w
 
 **Rule A** flags two one-word fragments: "rental" ($210, no conversions) and "parts" ($280, no conversions). The store offers neither. Member terms confirm it, and both go on the shared negative list.
 
-**Rule B** flags "manual": $1,150 spent, 9 conversions, about $128 each. Negating the word looks tempting. The two-word table says otherwise:
+**Rule B** flags "manual": $1,250 spent, 9 conversions, about $139 each. Negating the word looks tempting. The two-word table says otherwise:
 
 | Fragment | Cost | Conversions |
 | --- | --- | --- |
 | manual lever | $380 | 9 |
-| user manual | $430 | 0 |
+| user manual | $530 | 0 |
 | manual pdf | $210 | 0 |
 | instruction manual | $130 | 0 |
 
@@ -97,7 +97,7 @@ Tracked at each review, it tells you whether the account is getting cleaner or w
 
 **Rule C** surfaces "dual boiler": a 4.8% conversion rate on 23 conversions. It gets its own ad group and a collection page that shows only dual boiler machines.
 
-Wasted spend: $210 + $280 + $770 = $1,260, or 9.3% of visible spend. That figure goes in the log as the number to beat next month.
+Wasted spend: $210 + $280 + $870 = $1,360, or about 10% of visible spend. That figure goes in the log as the number to beat next month.
 
 ## Common Mistakes
 

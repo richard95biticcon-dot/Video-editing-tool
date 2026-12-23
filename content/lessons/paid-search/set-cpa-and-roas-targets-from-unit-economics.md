@@ -24,7 +24,7 @@ A bidding target is a business decision typed into an ad platform. The number th
 
 In *$100M Leads*, Alex Hormozi judges customer acquisition with one comparison: the gross profit a customer produces over their lifetime against what it cost to acquire them. Gross profit, not revenue, because the cost of delivering the product has to come out first.
 
-He pairs that ratio with a cash-flow idea he calls client-financed acquisition. If the gross profit you collect from a new customer in the first thirty days covers what you paid to win them, each customer pays for the next one and growth stops being limited by your bank balance.
+He pairs that ratio with a cash-flow idea he calls client-financed acquisition. If the gross profit you collect from a new customer in the first thirty days covers, and ideally exceeds, what you paid to win them, each customer pays for the next one and growth stops being limited by your bank balance.
 
 Both ideas are sound. Neither tells you what to type into the target field of a campaign.
 

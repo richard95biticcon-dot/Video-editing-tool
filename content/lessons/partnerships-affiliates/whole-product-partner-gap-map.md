@@ -127,7 +127,7 @@ Take one target customer type. Write the steps between signing and result down t
 
 ### Q3. A competitor's partner page lists forty integrations. Yours lists three. What is the right response under the whole-product idea?
 - [ ] Match their count as fast as possible
-- [ ] Remove your partner page so buyers cannot compare
+- [ ] Sign up the competitor's largest partners first
 - [ ] Build all forty integrations in-house over time
 - [x] Check whether your three complete the path for your chosen target customer, and add only what blocks deals
 

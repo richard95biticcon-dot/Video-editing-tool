@@ -33,7 +33,7 @@ Two numbers leave out a stage, and they do not tell you where to work.
 
 ### The missing stage
 
-YouTube's published guidance says its system also weighs whether viewers valued the time they spent, drawing on signals such as surveys, likes, dismissals and whether people come back. A video can be clicked and watched and still leave the viewer feeling misled or padded along. That video wins twice and loses the third time, and the loss shows up later: those viewers are less likely to choose your next upload.
+YouTube's published guidance says its system also weighs whether viewers valued the time they spent, drawing on signals such as satisfaction surveys, likes, dislikes and "not interested" responses, with the stated aim of keeping viewers satisfied over the long term. A video can be clicked and watched and still leave the viewer feeling misled or padded along. That video wins twice and loses the third time, and the loss shows up later: those viewers are less likely to choose your next upload.
 
 So the chain has three stages:
 
@@ -99,7 +99,7 @@ The fix is to the promise. The next video is titled around the first visible imp
 ## Common Mistakes
 
 - **Using someone else's benchmark.** A number from another channel says nothing about yours. Build your own range.
-- **Judging a video in its first days.** Early figures come mostly from your regular viewers and shift as the video reaches others. Wait two weeks.
+- **Judging a video in its first days.** Early figures often lean toward your regular viewers and shift as the video reaches others. Wait two weeks.
 - **Fixing the stage you like working on.** Editors edit and designers redesign. Follow the rating.
 - **Raising clicks with a promise the video cannot keep.** It lifts one stage by damaging the next two, and it costs trust on future uploads.
 - **Changing three things at once.** You will not know which one worked. One stage, one change.

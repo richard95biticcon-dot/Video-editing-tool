@@ -61,7 +61,7 @@ One caution: use data people knowingly gave you or actions they took in your ema
 ## How to Apply It
 
 1. **Define the fields.** Write your role values and goal values, then test each by drafting one sentence you would only say to that value.
-2. **Collect the goal by click.** In your next email, ask one question with each answer as a link that tags the subscriber. Read the lesson Ask One Question on Day One for the mechanics.
+2. **Collect the goal by click.** In your next email, ask one question with each answer as a link that tags the subscriber. The lesson "Ask One Question on Day One: Sort New Subscribers With a Single Click" covers the mechanics.
 3. **Infer the role where you can** from signup source, the lead magnet chosen or the product bought, and ask where you cannot.
 4. **Check coverage.** If fewer than about a third of subscribers have both fields, keep collecting before you build.
 5. **Write the default email first,** then the variant lines for each slot. Keep them in a simple grid.
@@ -120,16 +120,16 @@ Write your two fields and their values on one page. Then take your most recent b
 **Why:** The stop rule says more data is not justified until two fields prove a lift. Level results point to weak field choices or variant copy, not too little personalization.
 
 ### Q2. Which pair of fields best fits the two-field approach for a bookkeeping firm?
-- [x] Business type (sole trader or company) and current goal (catch up on a backlog or prepare for tax season)
-- [ ] First name and city
+- [x] Business type (sole trader or company) and current goal (clear a backlog or get ready for tax season)
+- [ ] First name and city, since both are already on the signup form and every platform can merge them into a subject line
 - [ ] Email provider and device used
-- [ ] Signup date and number of emails opened
+- [ ] Signup date and number of emails opened, which the platform records without asking anyone
 
 **Why:** A good role field and goal field each change what you would write. The other pairs are easy to collect but would not alter the opening, the example or the call to action.
 
 ### Q3. Only 15 percent of your list has both fields filled. What is the right move?
 - [ ] Send the personalized email anyway and leave empty slots blank
-- [ ] Guess the missing values from first names and domains
+- [ ] Fill the gaps by inferring role and goal from each address's domain, then send the personalized version to all
 - [x] Keep collecting with a click question and send everyone the default meanwhile
 - [ ] Delete subscribers who have not answered
 

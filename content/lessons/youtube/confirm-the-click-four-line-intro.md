@@ -61,7 +61,7 @@ For search-led videos, compress lines 2 and 3 into one sentence: a person who ty
 
 ### The measurement
 
-YouTube's retention report shows the share of viewers still watching at about thirty seconds. It shifts with topic, length and traffic source, so compare it only with your own last ten videos of a similar type.
+YouTube's retention report lets you read the share of viewers still watching at about thirty seconds. It shifts with topic, length and traffic source, so compare it only with your own last ten videos of a similar type.
 
 - **Below your own median, with a steep fall in the first five seconds:** the opening does not match the package. Fix line 1 or the title.
 - **Below your median, with a steady slide from ten to thirty seconds:** viewers believed they were in the right place but saw no reason to stay. Fix lines 2 and 3.

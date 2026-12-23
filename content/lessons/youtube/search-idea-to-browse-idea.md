@@ -22,7 +22,7 @@ The same knowledge can be packaged for someone who went looking for it or for so
 
 ## The Baseline
 
-In *Breakthrough Advertising*, Eugene Schwartz argued that a message has to begin at the prospect's current level of awareness. He described a range: people who already know your product and only need the deal, people who know a product like yours exists, people who know solutions exist but not yours, people who feel the problem but know no solution, and people who are not yet aware of the problem at all.
+In *Breakthrough Advertising*, Eugene Schwartz argued that a message has to begin at the prospect's current level of awareness. He described a range: people who already know your product and only need the deal, people who know your product but are not yet convinced they want it, people who know the result they want but not that your product delivers it, people who feel the problem but know no solution, and people who are not yet aware of the problem at all.
 
 His instruction was that the less aware the prospect, the less you can open with the product or the solution. A fully aware reader responds to a direct statement. An unaware reader has to be met with something they already care about and led from there.
 
@@ -66,7 +66,7 @@ The teaching inside both versions can be nearly identical. The browse version re
 
 Answer three questions about the topic.
 
-1. **Does your channel already get meaningful home-feed traffic?** Check whether browse is a leading source in your channel's traffic report. If not, the system has few viewers to test a browse video on.
+1. **Does your channel already get meaningful home-feed traffic?** Check whether browse is a leading source in your channel's traffic report. If not, a browse video has little existing home-feed audience to start from.
 2. **Is there confirmed search demand you can win?** Use the test from *Win Search First: Pick Questions a Small Channel Can Actually Rank For*.
 3. **Will the search answer still be correct in two years?**
 
@@ -105,13 +105,13 @@ Never try to merge the two into one video. A title cannot both match a typed que
 
 The comparison is struck because they have no 90-day footage. The surprise is true (an oversized pot holds water the roots cannot use) and the team can show it, so it wins. Opening: a wilting plant in an enormous pot, the statement that the owner did what most advice suggests, and the promise to show the right size.
 
-**Decision.** Browse supplies around 45 percent of channel views, so the system has an audience to test with. The search phrase scores as winnable and the answer will not age. Result: make both, search version first. The browse video links to the search video as the full step-by-step.
+**Decision.** Browse supplies around 45 percent of channel views, so a browse video has an audience to start from. The search phrase scores as winnable and the answer will not age. Result: make both, search version first. The browse video links to the search video as the full step-by-step.
 
 ## Common Mistakes
 
 - **Putting a how-to title on a video meant for the home feed.** Viewers who were not asking do not click an answer. Lead with the stake or surprise.
 - **Manufacturing a stake.** If the danger in the title is not demonstrated in the video, you have written clickbait. Use only frames the footage supports.
-- **Making a browse video on a channel with no browse audience and expecting a breakout.** Build search traffic first so the system learns who watches you.
+- **Making a browse video on a channel with no browse audience and expecting a breakout.** Build search traffic first so a browse video has existing viewers to start from.
 - **Blending both versions.** A half-question, half-teaser title serves neither viewer. Commit to one door per video.
 - **Changing the title and leaving the opening alone.** A browse title followed by a dry step list breaks the promise within seconds. Translate the first 30 seconds as well.
 
@@ -127,7 +127,7 @@ Take the next how-to topic on your list. Fill in the search version, write one l
 - [ ] One video that blends both approaches
 - [ ] Neither, until the channel is larger
 
-**Why:** With little browse traffic, there are few viewers to test a browse video on, while the search slot is open and lasting.
+**Why:** With little browse traffic, a browse video has little existing audience to start from, while the search slot is open and lasting.
 
 ### Q2. You draft the browse title "This common watering habit is killing your plants," but your video only covers repotting steps. What should you do?
 - [ ] Keep it, because the title will get more clicks

@@ -12,7 +12,7 @@ objectives:
   - "Use the profile as a filter that accepts or rejects a video idea"
 builds_on:
   - "Derral Eves — The YouTube Formula: define the specific viewer you make videos for"
-  - "Clayton Christensen — Competing Against Luck: the jobs-to-be-done theory"
+  - "Clayton Christensen and co-authors — Competing Against Luck: the jobs-to-be-done theory"
 tags: ["youtube", "audience-research", "jobs-to-be-done", "viewer-persona", "idea-selection"]
 updated: "2026-12"
 ---
@@ -29,9 +29,9 @@ So the standard advice is to build a viewer persona: a named, specific person yo
 
 ## The Upgrade
 
-The advice is right. The usual persona format is the problem. Most templates ask for age, gender, income, location and hobbies. Those fields were designed for buying media space, and they tell you almost nothing about why one person clicks one video on a Tuesday night.
+The advice is right. The usual persona format is the problem. Most templates ask for age, gender, income, location and hobbies. Those fields suit buying media space, and they tell you almost nothing about why one person clicks one video on a Tuesday night.
 
-Clayton Christensen's jobs-to-be-done theory fills the gap. His point is that people do not buy products because of who they are. They "hire" a product to make progress in a particular circumstance, and the same person hires different things in different circumstances. A 28-year-old and a 61-year-old who both just bought their first sewing machine have the same job and will click the same video. Two 28-year-olds may share nothing.
+The jobs-to-be-done theory, which Clayton Christensen and his co-authors set out in *Competing Against Luck*, fills the gap. The point is that people do not buy products because of who they are. They "hire" a product to make progress in a particular circumstance, and the same person hires different things in different circumstances. A 28-year-old and a 61-year-old who both just bought their first sewing machine have the same job and will click the same video. Two 28-year-olds may share nothing.
 
 Rebuild the persona around four questions about watch context, plus one about when the job is finished.
 

@@ -28,7 +28,7 @@ The mechanics are worth stating plainly. A negative keyword stops your ad from s
 
 ## The Upgrade
 
-The principle tells you negatives matter. It does not tell you where to put them, what to start with, or how to avoid the opposite failure of blocking good traffic. Three parts supply that.
+The principle tells you negatives matter. By itself it is not yet a routine: where each negative goes, what to start with, and how to avoid the opposite failure of blocking good traffic. Three parts turn it into one.
 
 ### Part 1: Three tiers, three jobs
 

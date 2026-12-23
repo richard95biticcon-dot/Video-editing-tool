@@ -79,7 +79,7 @@ These are harder to earn than a page view, which is the reason they carry more s
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Studio Vero sells a $240 online watercolor course through a free three-lesson sample, followed by a ten-day email sequence. The owner has been optimizing email open rate for the nurture stage.
+*Hypothetical business; numbers are illustrative.* Crumbwell sells a $180 online sourdough course through a free three-lesson sample, followed by a ten-day email sequence. The owner has been optimizing email open rate for the nurture stage.
 
 She pulls the 1,200 people who joined the sample four months ago. 60 bought; 1,140 did not.
 
@@ -87,7 +87,7 @@ She pulls the 1,200 people who joined the sample four months ago. 60 bought; 1,1
 | --- | --- | --- | --- | --- |
 | Opened 3 or more emails | 52 of 60 = 87% | 798 of 1,140 = 70% | 1.2 | Drop: weak signal, and opens are unreliably recorded |
 | Finished sample lesson 2 | 45 of 60 = 75% | 228 of 1,140 = 20% | 3.8 | **Keep** |
-| Replied to the "show me your first wash" email | 15 of 60 = 25% | 23 of 1,140 = 2% | 12.4 | Strong signal, but fails reach |
+| Replied to the "show me your first loaf" email | 15 of 60 = 25% | 23 of 1,140 = 2% | 12.4 | Strong signal, but fails reach |
 
 Finishing lesson 2 passes all three checks, and she records it herself in the course platform. It becomes the nurture-stage number. The reply is kept as a flag for personal follow-up, not as the stage metric.
 
@@ -116,15 +116,15 @@ Export your last 20 buyers and 20 people who entered at the same time and did no
 **Why:** The signal ratio is about 1.1. An action that buyers and non-buyers take at similar rates tells you nothing about who is progressing.
 
 ### Q2. A candidate action has a signal ratio of 9, but only 6% of buyers ever take it. How should you use it?
-- [ ] As the stage metric, because the ratio is so high
-- [ ] Not at all, because low reach makes it meaningless
+- [ ] As the stage metric, because no other candidate will have a ratio this strong
+- [ ] Not at all, because an action so few buyers take is statistical noise
 - [ ] As the macro conversion
-- [x] As a flag for individual follow-up, while choosing a wider-reaching action as the stage metric
+- [x] As a flag for personal follow-up, with a wider action as the stage metric
 
 **Why:** It fails the reach check, so it cannot steer a stage, but the few who do it are worth prompt personal attention.
 
 ### Q3. You redesign an email so that far more people click through to the pricing page, your chosen micro-conversion. Sales from that group do not change. What is the right response?
-- [ ] Keep optimizing the click, since the metric improved
+- [ ] Keep optimizing the click, since the metric you chose is improving
 - [ ] Lower the price, since more people saw it
 - [x] Demote the metric: it marked existing intent and did not create it
 - [ ] Add a second pricing link to every email

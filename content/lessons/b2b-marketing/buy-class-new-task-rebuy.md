@@ -26,7 +26,7 @@ In *Industrial Buying and Creative Marketing* (1967), Patrick Robinson, Charles 
 
 - **New task.** The company has not bought this kind of thing before. Uncertainty is high, many people get involved, and they look for a lot of information before setting requirements.
 - **Modified rebuy.** The company already buys in the category but wants to change something: the specification, the price, the terms or the supplier. Alternatives get a hearing.
-- **Straight rebuy.** A routine reorder from a supplier already approved. Little new information is sought, and the purchase is often handled by purchasing or by the user alone.
+- **Straight rebuy.** A routine reorder from a supplier already approved. Little new information is sought, and the purchase is usually handled as routine, often by the purchasing department.
 
 The strategic point follows directly. The current supplier (the "in" supplier) wants purchases to stay straight rebuys. Every other supplier (an "out" supplier) needs to turn a straight rebuy into a modified one, because a routine reorder gives outsiders no way in.
 

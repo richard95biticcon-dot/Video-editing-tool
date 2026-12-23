@@ -23,7 +23,7 @@ Curiosity is not produced by withholding information. It is produced when someon
 
 ## The Baseline
 
-The psychologist George Loewenstein proposed that curiosity arises when a person becomes aware of a gap between what they know and what they want to know. The gap is uncomfortable, a little like an itch, and people seek the missing information in order to relieve it.
+The behavioural economist George Loewenstein proposed that curiosity arises when a person becomes aware of a gap between what they know and what they want to know. The gap is uncomfortable, a little like an itch, and people seek the missing information in order to relieve it.
 
 Chip and Dan Heath brought the idea to communicators in *Made to Stick*. Their advice: before you give people an answer, make them want it. Point out a hole in their knowledge, and they will stay for the part that fills it. Much of what gets taught about hooks is a compressed version of this: tease, do not tell.
 

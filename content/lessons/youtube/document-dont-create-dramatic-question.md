@@ -28,7 +28,7 @@ For most people it is sound advice. It gets them publishing, and real work shown
 
 ## The Upgrade
 
-The advice came out of social feeds, where the people seeing your post mostly chose to follow you. They care about you already, so "here is what I did this week" is enough.
+The advice works best in social feeds, where the people seeing your post mostly chose to follow you. They care about you already, so "here is what I did this week" is enough.
 
 On YouTube, much of a video's potential audience is strangers picking from a screen of options. They have no relationship with you. "Workshop update, March" gives them nothing to want. What is missing is not polish. It is a reason to care how things turn out.
 

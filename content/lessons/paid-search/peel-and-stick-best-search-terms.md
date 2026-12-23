@@ -22,7 +22,7 @@ A handful of search terms usually carry a large share of an ad group's traffic. 
 
 ## The Baseline
 
-Perry Marshall popularized the technique he calls peel and stick in the *Ultimate Guide to Google Ads*. You find a keyword that draws heavy traffic inside a mixed ad group, peel it out, and stick it into a new ad group of its own. There you write an ad that mirrors that keyword closely. The searcher sees their own words reflected back, click rate tends to rise, and the platform rewards the improved relevance.
+Perry Marshall popularized the technique he calls peel and stick in the *Ultimate Guide to Google Ads*, written with Bryan Todd and Mike Rhodes and titled *Ultimate Guide to Google AdWords* in its earlier editions. You find a keyword that draws heavy traffic inside a mixed ad group, peel it out, and stick it into a new ad group of its own. There you write an ad that mirrors that keyword closely. The searcher sees their own words reflected back, click rate tends to rise, and the platform rewards the improved relevance.
 
 The original group keeps the remaining keywords, and you repeat the process as new heavy hitters emerge. It is a method for improving an account gradually from evidence rather than rebuilding it from guesses.
 

@@ -48,7 +48,7 @@ Goldratt wrote about machines and inventory. A one-person content operation has 
 - Simplify the input it receives so it runs faster (shorter scripts, fewer camera angles, one caption style).
 - Cap every upstream stage: stop producing once it is two weeks ahead of the bottleneck.
 
-**4. Replace "post every day" with a minimum sustainable cadence.** Daily posting is a rule borrowed from people with teams. Your version is a calculation:
+**4. Replace "post every day" with a minimum sustainable cadence.** Daily posting is a rule that suits people with teams. Your version is a calculation:
 
 ```text
 Weekly bottleneck hours you can protect in your WORST normal week

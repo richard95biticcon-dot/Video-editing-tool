@@ -67,8 +67,7 @@ Count it weekly, and by staff member or shift. Repeat customers already on the l
 3. **Write both consent lines** using the templates above, with real frequency numbers you will keep to.
 4. **Rehearse the script** with every person who works the till, including the "no problem" ending. Five minutes, out loud.
 5. **Count for two weeks.** Record transactions and new contacts per shift. Compute the capture rate.
-6. **Send the promised message** to the first joiners within the period you stated. A promise kept on time is what makes the next message anticipated.
-7. **Review the gap.** Coach the lowest shift using the highest shift's wording. If all are low, change the reason and count again.
+6. **Review the gap.** Coach the lowest shift using the highest shift's wording. If all are low, change the reason and count again.
 
 ## Worked Example
 
@@ -81,7 +80,6 @@ In the first two weeks the shop rings up 410 transactions and adds 74 contacts: 
 ## Common Mistakes
 
 - **Adding people because they paid.** A purchase is not agreement to marketing. Add only those who said yes to a stated purpose.
-- **Bundling text with email in one tick.** Record each channel separately, and honor the one they chose.
 - **Bribing with a discount for a sign-up nobody wants.** You collect throwaway addresses. Offer something useful about the thing they bought.
 - **Sending beyond the reason.** If people joined for service reminders, a weekly sales blast breaks the agreement. Ask again before widening what you send.
 - **Leaving the count to memory.** Without transactions and joins per shift, you cannot tell a script problem from an offer problem.

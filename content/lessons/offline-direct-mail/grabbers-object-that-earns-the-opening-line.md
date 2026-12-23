@@ -22,11 +22,11 @@ An object fixed to the top of a letter buys you one thing: the reader wants to k
 
 ## The Baseline
 
-Gary Halbert made the grabber famous with letters that had a real dollar bill attached at the top. His reasoning was practical. Mail with something inside it feels different in the hand, so it gets opened. Real money is hard to throw away. And an unexplained object creates a question the reader wants answered, which gives the writer an obvious first line: explain why the object is there.
+Gary Halbert made the grabber famous with letters that had a real dollar bill attached at the top. The reasoning was practical. Real money is hard to ignore and harder to throw away. And an unexplained object creates a question the reader wants answered, which gives the writer an obvious first line: explain why the object is there.
 
 The second half of the technique matters as much as the first. Halbert did not attach the bill and then ignore it. The opening acknowledged it, gave a reason for it, and used that reason as the bridge into the pitch. The object was the start of the argument, not decoration.
 
-Copywriters have since attached coins, keys, tea bags, aspirin, toy compasses and a great deal more.
+Copywriters have since attached coins, keys, tea bags, aspirin, toy compasses and a great deal more, partly because an envelope with something lumpy inside feels different in the hand and tends to get opened.
 
 ## The Upgrade
 

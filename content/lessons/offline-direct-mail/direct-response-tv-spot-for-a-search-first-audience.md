@@ -57,7 +57,7 @@ A viewer who searches and meets a different price, a different picture or a comp
 
 ### 3. Read the minutes after each airing
 
-Most viewers who respond do so within minutes. That lets you score each airing even though nobody typed a code.
+Viewers who respond straight away do so within minutes, and that burst shows up in your site visits. That lets you score each airing even though nobody typed a code.
 
 ```text
 Baseline    = visits in the 10 minutes BEFORE the airing

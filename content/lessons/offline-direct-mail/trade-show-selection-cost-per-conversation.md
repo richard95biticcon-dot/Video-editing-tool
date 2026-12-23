@@ -103,7 +103,7 @@ Never take a stand at a show nobody on your team has walked. One visit as an att
 
 **Ceiling.** A group account is worth about 6,000 in gross margin over two years, and about one first meeting in ten becomes an account. Ceiling: 600.
 
-At 468 against 600 the show passes, but narrowly. If the qualified share were one in six, the cost would rise above 700 and it would fail. So Harrow Pack exhibits and adds a condition: the pre-show invitation campaign must book at least ten of those conversations in advance, so the result does not depend on who walks past.
+At 468 against 600 the show passes, but narrowly. If the qualified share were one in six, the cost would rise to about 690 and it would fail. So Harrow Pack exhibits and adds a condition: the pre-show invitation campaign must book at least ten of those conversations in advance, so the result does not depend on who walks past.
 
 The owner also drops a second, national show. Nobody on the team has attended it, so it becomes an attend-only trip with six booked meetings.
 

@@ -22,13 +22,13 @@ People commit to something when they know why the person asking cares, see thems
 
 ## The Baseline
 
-Marshall Ganz developed public narrative from years of community organizing and teaches it at Harvard Kennedy School. It is a leadership practice for moving people from shared values to shared action, built from three linked stories.
+Marshall Ganz developed public narrative from years of community organizing and has long taught it at Harvard Kennedy School. It is a leadership practice for moving people from shared values to shared action, built from three linked stories.
 
 - **Story of self:** why I was called to this. The moments of choice that show what I value.
 - **Story of us:** the experiences and values this group shares, which make it a group and not a crowd.
 - **Story of now:** the urgent challenge in front of us, the hope that action could meet it, and the specific choice we are asked to make.
 
-Ganz teaches that each of the three is built the same way: a challenge, a choice made in response, and an outcome. Values are shown through what someone did at a moment of choice, not announced. The order matters as well. Self earns the right to speak, us creates belonging, and now turns it into action.
+Ganz teaches that each of the three is built the same way: a challenge, a choice made in response, and an outcome. Values are shown through what someone did at a moment of choice, not announced. The usual order has a logic too: self earns the right to speak, us creates belonging, and now turns it into action.
 
 ## The Upgrade
 
@@ -71,7 +71,7 @@ Then read the two signals together:
 
 The first draft closes with a founding price that ends on Friday. The removal test fails: the price is the company's own invention, and the team admits it would be offered again in January.
 
-The real deadline is the calendar. The clocks go back on the last Sunday of October, and from the following Monday the evening commute is dark. That is true whether Spoke Union exists or not.
+The real deadline is the calendar. Where Spoke Union operates, the clocks go back on the last Sunday of October, and from the following Monday the evening commute is dark. That is true whether Spoke Union exists or not.
 
 - **Self:** the founder, Dariusz, describes one evening in his second winter of commuting: standing at a junction with a dead front light, deciding whether to ride the last three miles unlit or push the bike home. He pushed it, wondering why nobody had shown him how to prepare.
 - **Us:** Amara, a member and hospital porter, tells how she stopped riding every November for four years and took the bus, until two colleagues rode her route with her one dark evening. She has not missed a winter since.

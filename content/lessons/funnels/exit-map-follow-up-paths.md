@@ -70,7 +70,7 @@ You [what they did] on [day], and [the step they did not take].
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhill Tutors offers in-home maths tutoring for teenagers in one city. Its funnel: a short guide on exam nerves, a booking page for a free 20-minute assessment call, then a six-session package at $540.
+*Hypothetical business; numbers are illustrative.* Slate & Chalk Tutors offers in-home maths tutoring for teenagers in one city. Its funnel: a short guide on exam nerves, a booking page for a free 20-minute assessment call, then a six-session package at $540.
 
 The owner lists exits and last month's counts:
 

@@ -86,13 +86,13 @@ Offer these before being asked: the creator approves any edit beyond trimming, e
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Emberpot makes cast-iron camping cookware. It commissions three videos from an overlanding creator at $900 each. The first draft of the contract asked for perpetual rights on all channels; the creator quoted $6,000 extra and Emberpot nearly walked away.
+*Hypothetical business; numbers are illustrative.* Quillmark makes refillable notebooks. It commissions three videos from a journaling creator at $900 each. The first draft of the contract asked for perpetual rights on all channels; the creator quoted $6,000 extra and Quillmark nearly walked away.
 
-Instead it sends a term sheet. Channels: brand organic social and ads from the creator's handle. Duration: 30 days per video, starting when Emberpot chooses within 60 days. Exclusivity: no other camp cookware for 60 days. Edits: trims and captions only, anything else approved.
+Instead it sends a term sheet. Channels: brand organic social and ads from the creator's handle. Duration: 30 days per video, starting when Quillmark chooses within 60 days. Exclusivity: no other notebook brands for 60 days. Edits: trims and captions only, anything else approved.
 
 Priced by line: organic reuse $100 per video, a 30-day ad licence $300 per video as an option, exclusivity $400 in total, and renewal at $250 per video per further 30 days.
 
-After a week, one video stands out. It holds viewers longer than the creator's usual clips and a third of the comments ask about lid size and weight. The other two get views and jokes. Emberpot exercises the ad option on one video only. Rights cost: $300 for organic reuse, $400 exclusivity and $300 for one licence, $1,000 in total rather than $6,000. The ad earns a renewal, and the creator agrees to a second batch.
+After a week, one video stands out. It holds viewers longer than the creator's usual clips and a third of the comments ask about paper thickness and whether fountain-pen ink bleeds through. The other two get views and jokes. Quillmark exercises the ad option on one video only. Rights cost: $300 for organic reuse, $400 exclusivity and $300 for one licence, $1,000 in total rather than $6,000. The ad earns a renewal, and the creator agrees to a second batch.
 
 ## Common Mistakes
 
@@ -111,13 +111,13 @@ Pull up your most recent creator agreement, or the one you are about to send. Re
 ### Q1. A creator's video has the highest view count of the batch, average watch-through for that creator, and comments that are mostly jokes about the scenery. Should you put ad spend behind it?
 - [ ] Yes, the view count proves demand
 - [ ] Yes, but only from the brand's own handle
-- [x] No, it fails the selection rule because neither watch-through nor buying comments beat the creator's norm
-- [ ] No, because videos with many views cannot be licensed
+- [x] No, watch-through and buying comments are not above the creator's norm
+- [ ] No, because a post must run organically for 30 days before it is amplified
 
 **Why:** The rule needs two of three signals above the creator's own baseline. Views alone show reach, not that the post persuades anyone to buy.
 
 ### Q2. You are unsure whether a new creator's content will work as an ad. Which licence should you negotiate?
-- [ ] Perpetual rights now, while the creator is still inexpensive
+- [ ] Perpetual rights on every channel now, while the creator is still inexpensive
 - [x] A priced 30-day paid-use option with a renewal rate agreed in advance
 - [ ] No usage terms at all until the content has run
 - [ ] A year of exclusivity so competitors cannot use the creator

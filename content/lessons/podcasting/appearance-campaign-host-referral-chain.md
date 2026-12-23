@@ -38,7 +38,6 @@ Here is where the line sits. Give because it makes the episode better and the re
 
 - Recommend the host's show to your own audience, naming one episode and why it is worth hearing, before yours is recorded.
 - Send a short bio written to be read aloud, a headshot, the correct pronunciation of your name and your one link, in a single email.
-- Test your microphone and room, and tell the host which episode topic you are preparing.
 
 **During**
 
@@ -50,7 +49,6 @@ Here is where the line sits. Give because it makes the episode better and the re
 
 - Share the episode at least three times in different forms over a month: an announcement, one idea from it written out, a short clip or quote. Credit the host each time.
 - Send a thank-you within a day of release that names a specific moment, plus one useful introduction: a potential guest, sponsor or collaborator who fits their show. Ask the third party first.
-- Leave an honest review if you listen to the show.
 
 ### The honest referral ask
 
@@ -84,13 +82,12 @@ Total out of 10, then average by tier of show. **Decision rule:** after six scor
 
 ## How to Apply It
 
-1. **Copy the checklist** into a document you reuse for every booking.
-2. **Schedule the "before" items** the day a recording date is confirmed.
-3. **Choose your introduction** before the episode airs, and get the third party's permission.
-4. **Draft the three shares** while the conversation is fresh, then schedule them across four weeks.
-5. **Send the referral ask** a week after release.
-6. **Score the appearance at thirty days** and enter it in a sheet with the show's tier beside it.
-7. **Review the averages** every six appearances and adjust your pitching.
+1. **Schedule the "before" items** the day a recording date is confirmed.
+2. **Choose your introduction** before the episode airs, and get the third party's permission.
+3. **Draft the three shares** while the conversation is fresh, then schedule them across four weeks.
+4. **Send the referral ask** a week after release.
+5. **Score the appearance at thirty days** and enter it in a sheet with the show's tier beside it.
+6. **Review the averages** every six appearances and adjust your pitching.
 
 ## Worked Example
 
@@ -105,7 +102,6 @@ Across six appearances her small specialist shows average 7.3 and the two larger
 ## Common Mistakes
 
 - **Sharing once on release day.** Plan three different shares across a month, since any single post reaches only a fraction of your audience.
-- **Giving the same gift to every host.** Pick the introduction or help that fits this show.
 - **Asking for referrals before you have given anything.** The ask comes after the episode is live and the after-phase work is under way.
 - **Citing your favors when you ask.** Never link the two. The request stands alone and is easy to refuse.
 - **Judging an appearance by how it felt.** A warm conversation can score 2. Fill in the card.

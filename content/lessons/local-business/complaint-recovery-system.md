@@ -30,7 +30,7 @@ In *Zingerman's Guide to Giving Great Service*, Ari Weinzweig sets out the five 
 4. **Thank the customer** for telling you.
 5. **Document** the complaint.
 
-Two things make the recipe stronger than it looks. It treats the complaint as a favor: the customer who speaks up gives you a chance most unhappy customers never offer. And the fifth step turns a single incident into information the business can learn from. The approach assumes that the person who hears the complaint is the person who handles it.
+Two things make the recipe stronger than it looks. It treats the complaint as a favor: the customer who speaks up gives you a chance most unhappy customers never offer. And the fifth step turns a single incident into information the business can learn from.
 
 ## The Upgrade
 
@@ -78,7 +78,6 @@ A rising complaint count in the first months is usually good news. It means staf
 4. **Train in 20 minutes.** Walk through the five steps, then role-play two real past complaints with each employee using the budget.
 5. **Back the first decisions publicly.** When someone spends the budget, thank them even if you would have chosen differently. One reprimand ends the system.
 6. **Hold the monthly tally.** Count categories, choose one root cause, assign an owner and a date.
-7. **Report back to the team** what was fixed, so they see that documenting has a point.
 
 ## Worked Example
 
@@ -98,7 +97,6 @@ At the end of the month the log has 14 entries from roughly 900 orders, about 1.
 - **Jumping to a refund before listening.** Acknowledge and apologize first; many customers want the fix more than the money.
 - **Making the remedy depend on a review change.** Fix the problem unconditionally and mention the review once at most.
 - **Logging only the serious complaints.** Small, frequent ones are where root causes show up. Log everything.
-- **Fixing five causes at once.** One per month, finished, beats five started.
 
 ## Action Step
 

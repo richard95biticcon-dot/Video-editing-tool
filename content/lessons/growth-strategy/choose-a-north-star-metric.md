@@ -24,7 +24,7 @@ Revenue tells you what customers paid last month. A north star metric tells you 
 
 In *Hacking Growth*, Sean Ellis and Morgan Brown describe the North Star as the single measure that best captures the core value your product delivers to customers. The point is focus: instead of every person optimizing a favorite number, the whole effort lines up behind one measure of value delivered.
 
-They are explicit that it should not simply be the number that is easiest to count or most flattering. Registered accounts can climb while nobody uses the product. The north star should rise only when more customers get more of the thing they came for.
+It follows that the North Star is not simply the number that is easiest to count or most flattering. Registered accounts can climb while nobody uses the product. The north star should rise only when more customers get more of the thing they came for.
 
 ## The Upgrade
 

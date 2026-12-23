@@ -11,18 +11,18 @@ objectives:
   - "Order a list-style video so that each item raises the stakes of the one before"
   - "Run a transition audit and decide whether to fix, move, cut or save each weak join"
 builds_on:
-  - "Trey Parker and Matt Stone — talk to film students: beats joined by 'and then' are weak; join them with 'but' or 'therefore'"
+  - "Trey Parker and Matt Stone — talk to university students: beats joined by 'and then' are weak; join them with 'but' or 'therefore'"
 tags: ["youtube", "scripting", "video-outline", "retention", "storytelling"]
 updated: "2026-12"
 ---
 
 ## The Core Idea
 
-Viewers rarely leave in the middle of a thought. They leave at the seams, where one section ends and nothing makes the next one necessary. An outline that is a list has a seam after every item. An outline that is a chain, where each section causes or complicates the next, has far fewer places to exit.
+Viewers are less likely to leave in the middle of a thought than at a seam, where one section ends and nothing makes the next one necessary. An outline that is a list has a seam after every item. An outline that is a chain, where each section causes or complicates the next, has far fewer places to exit.
 
 ## The Baseline
 
-Trey Parker and Matt Stone, the creators of South Park, explained their test for a story outline in a talk to university film students that has been widely shared since. Take the beats of the story and look at the words that would join them. If the natural connector is "and then", the beats are only a sequence and the story will drag. If the connector is "therefore" or "but", each beat is either the consequence of the last one or an obstacle to it, and the story moves.
+Trey Parker and Matt Stone, the creators of South Park, explained their test for a story outline in a talk to university students that has been widely shared since. Take the beats of the story and look at the words that would join them. If the natural connector is "and then", the beats are only a sequence and the story will drag. If the connector is "therefore" or "but", each beat is either the consequence of the last one or an obstacle to it, and the story moves.
 
 It is a rule about causality. "And then" means events happen next to each other. "Therefore" and "but" mean events happen because of each other.
 

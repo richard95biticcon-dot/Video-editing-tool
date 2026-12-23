@@ -27,7 +27,7 @@ YouTube's audience retention report plots the share of viewers still watching at
 - **A steep early fall** means many viewers left in the opening seconds. Some early loss is normal on every video; the question is how much.
 - **A gradual decline** means viewers are drifting away over time.
 - **A flat stretch** means almost everyone who reached that part stayed through it.
-- **A spike or bump** means viewers rewatched or shared that moment, or skipped forward to it.
+- **A spike or bump** means more viewers watched, rewatched or shared that moment.
 - **A dip** means viewers left or skipped ahead at that point.
 
 The report can also show how a video compares with others of similar length. That is accurate and useful. It is also where the guidance stops: it describes the shapes and leaves the diagnosis to you.

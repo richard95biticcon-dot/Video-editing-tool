@@ -70,12 +70,12 @@ For each branch, track **recovered-sale rate**: downsells accepted divided by do
 
 They replace the discount with the tree and log one quarter. Thirty couples decline the full-day package:
 
-| Branch | Offered | Accepted | Response used |
+| Branch | Declines | Downsell accepted | Response used |
 | --- | --- | --- | --- |
 | Cash flow | 11 | 7 | $1,050 to reserve the date, three further payments of $1,050 before the wedding |
 | Risk | 6 | 4 | A paid engagement session at $350, credited toward the package if they book |
 | Scope | 9 | 3 | Six hours of coverage, no second photographer, no album, at $2,900 |
-| Fit | 4 | 0 | Referral to a videographer-led studio and a documentary film photographer |
+| Fit | 4 | none offered | Referral to a videographer-led studio and a documentary film photographer |
 
 Cash flow and risk recover well. Scope does not: three of nine. Listening back to the calls, the owners find that five of the six refusals in that branch said "we don't need all that" and then, when offered less, asked whether the photos would be as good. Those were risk objections in scope clothing. The next quarter, anyone who gives a scope answer also gets asked what they would need to see, and several are moved to the engagement-session branch instead.
 
@@ -96,25 +96,25 @@ Take your five most recent lost sales. Beside each, write the buyer's stated rea
 ## Quiz
 
 ### Q1. A prospect says "that's more than we planned to spend." What should you do first?
-- [ ] Offer a three-payment plan, since the objection is about money
+- [ ] Offer a three-payment plan on the full package, since the objection is about money
 - [ ] Offer the reduced version at a lower price
-- [x] Ask whether this is the option they would choose if payment timing were not an issue
+- [x] Ask whether they would choose this one if payment timing were not an issue
 - [ ] Take ten percent off to keep the conversation alive
 
 **Why:** A price remark can hide a cash-flow, risk or scope objection. The confirming question tells you which branch you are in before you make the one downsell you get.
 
 ### Q2. Your cash-flow branch recovers 2 of 12 offers, while your risk branch recovers 5 of 7. What is the most likely explanation?
-- [x] Many buyers tagged as cash flow actually had a different objection, so payment terms did not answer it
-- [ ] Payment plans do not work in your market and should be removed
+- [x] Many buyers tagged cash flow had a different objection
+- [ ] Payment plans do not work in your market and should be removed from the tree
 - [ ] The risk branch is too generous and should be tightened
 - [ ] Buyers need a larger discount on the plan total
 
-**Why:** A low recovered rate in one branch points to misdiagnosis into that branch. Check the calls before changing the terms themselves.
+**Why:** A low recovered rate in one branch points to misdiagnosis into that branch: payment terms cannot answer a risk or scope objection. Check the calls before changing the terms themselves.
 
 ### Q3. A buyer explains they wanted something your offer does not do at all. Which response follows the rule?
 - [ ] A reduced version at a lower price so they can try you out
 - [ ] A free trial of the full offer
 - [ ] Longer payment terms to lower the commitment
-- [x] A referral to a provider who does what they want, with no downsell
+- [x] A referral to a provider who does what they want
 
 **Why:** A fit no cannot be fixed by terms, trials or scope. Selling anyway tends to end in a refund, so the honest and cheaper move is to refer.

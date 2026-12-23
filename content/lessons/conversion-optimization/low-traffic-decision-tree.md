@@ -19,7 +19,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-Whether you can test a page depends on how many conversions it produces, not how many visitors it gets. Once you know that count, the method chooses itself. The damage on low-traffic sites comes from two opposite errors: running tests that can never conclude, and shipping untested opinions while calling them wins.
+A page's conversion count, not its visitor count, decides whether you can test it. Once you know that count, the method chooses itself. The damage on low-traffic sites comes from two opposite errors: running tests that can never conclude, and shipping untested opinions while calling them wins.
 
 ## The Baseline
 
@@ -89,15 +89,15 @@ The labels are the point. "Tested" means a controlled experiment reached its pla
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Northgate Mechanical sells maintenance contracts for commercial heating and cooling systems. Its quote-request page gets about 2,600 visitors a month and 52 quote requests. So M = 52.
+*Hypothetical business; numbers are illustrative.* Castlegate IT sells managed IT support contracts to small offices. Its service pages get about 2,600 visitors a month. About 310 of those visitors click "Request a quote", and 52 go on to submit the quote form. So M = 52.
 
 The marketer, Ibrahim, has three ideas.
 
 **Idea 1: the tap-to-call number does nothing on phones.** Q1: defect. He reproduces it on two handsets, the developer repairs it, he confirms it dials. Label: **Fixed**.
 
-**Idea 2: replace the generic headline with the four-hour emergency response commitment.** Not a defect. M is under 150, so Q3. The upstream step is clicking "Request a quote" on service pages, about 310 clicks a month. His records show clickers account for nearly all submitted quotes, so the proxy holds. Branch C: he tests the new headline on the service pages with clicks as the metric, expecting a large change because sales call notes name response time as the top concern. A four-week test at 310 clicks can detect a lift of roughly a third. Label when done: **Tested on proxy**, with quote requests watched as a check.
+**Idea 2: replace the generic service-page headline with the four-hour response commitment.** Not a defect. M is under 150, so Q3. The upstream step is the "Request a quote" click, about 310 a month. No quote arrives without that click, and a steady one in six clickers goes on to submit, so the proxy holds. Branch C: he tests the new headline with clicks as the metric, expecting a large change because sales call notes name response time as the top concern. A four-week test at 310 clicks can detect a lift of roughly a third. Label when done: **Tested on proxy**, with quote requests watched as a check.
 
-**Idea 3: shorten the contract-terms summary.** No upstream step isolates it and M is 52. Branch D. Poll answers and three usability sessions both show confusion about cancellation terms. He ships the rewrite as **Judged**, then reads eight weeks before and after and updates it to **Observed**.
+**Idea 3: shorten the contract-terms summary on the quote form.** No upstream step isolates it and M is 52. Branch D. Poll answers and three usability sessions both show confusion about cancellation terms. He ships the rewrite as **Judged**, then reads eight weeks before and after and updates it to **Observed**.
 
 None of the three is reported as a winning A/B test, because none was one.
 
@@ -115,8 +115,8 @@ Choose your most important page. Look up its conversions for the last three mont
 ## Quiz
 
 ### Q1. A pricing page produces 220 trial starts a month. You want to test a slightly reworded subheading. What does the tree say?
-- [ ] Run it for four weeks and stop when one version leads
-- [x] Do not test it as designed; in this band only bold, research-backed changes are worth a test
+- [ ] Run it for four weeks, then ship whichever version is ahead at the end
+- [x] Do not test it; this band is for bold, research-backed changes
 - [ ] Run it for six months to collect enough sample
 - [ ] Ship it and record it as Tested
 
@@ -124,9 +124,9 @@ Choose your most important page. Look up its conversions for the last three mont
 
 ### Q2. A page has 60 monthly purchases. An earlier "view sizes" click happens 400 times a month. What must be true before you test on that click?
 - [ ] The click must be at the top of the page
-- [ ] The click count must be at least ten times the purchase count
+- [ ] The click count must be at least ten times the monthly purchase count
 - [ ] The testing tool must support click goals
-- [x] Past data must show that people who click go on to purchase at a clearly higher rate
+- [x] Past data must show that clickers buy at a clearly higher rate
 
 **Why:** An upstream metric is only useful as a stand-in if it leads to the real conversion. Without that link you would be optimizing for clicks that may not become sales.
 

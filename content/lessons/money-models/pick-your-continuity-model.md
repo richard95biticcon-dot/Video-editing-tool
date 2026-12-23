@@ -38,7 +38,7 @@ His point is that the subscription idea reaches well beyond software and magazin
 
 ## The Upgrade
 
-The list answers "which model?" It does not answer the earlier question: "is there anything here to subscribe to?" Many businesses pick the model they admire, attach it to a need that happens once, and then blame retention. Two tools fix the order of operations.
+Warrillow's list starts at "which model?" The question that has to come first is "is there anything here to subscribe to?" Many businesses pick the model they admire, attach it to a need that happens once, and then blame retention. Two tools fix the order of operations.
 
 ### Tool 1: the recurrence test
 
@@ -105,30 +105,30 @@ Once the need passes, match it to a model, then check the model against the thin
 
 ## Action Step
 
-Open your sales records for the past 12 months and list every customer who bought from you more than once without a promotion. Beside each, write what they came back for and how many weeks passed between purchases. Label the most common repeat as replenishment, access or maintained result, or write "one-time" if the list is nearly empty. That label is your starting point.
+Open your sales records for the past 12 months and list up to 20 customers who bought from you more than once without a promotion. Beside each, write what they came back for and how many weeks passed between purchases. Label the most common repeat as replenishment, access or maintained result, or write "one-time" if the list is nearly empty. That label is your starting point.
 
 ## Quiz
 
 ### Q1. A wedding photographer wants to launch a monthly subscription for couples she has already photographed. Her records show almost no repeat bookings. What should she do first?
 - [ ] Launch at a low price to see who joins
-- [ ] Add a surprise box of prints to make the subscription feel fuller
-- [x] Treat the wedding as a one-time need, sell prepaid packages, and look for a separate need that does return, such as yearly family portraits
+- [ ] Add a surprise box of prints each month so the subscription feels worth the fee
+- [x] Treat it as a one-time need and look for a separate need that returns
 - [ ] Require a 12-month commitment so members cannot leave early
 
-**Why:** The recurrence test fails on the evidence, so monthly billing has nothing to sit on. A prepaid package fits the one-time need, and any continuity must be built on a need that returns by itself.
+**Why:** The recurrence test fails on the evidence, so monthly billing has nothing to sit on. A prepaid package fits the one-time need, and any continuity must be built on a need that returns by itself, such as yearly family portraits.
 
 ### Q2. A water-filter company finds that customers reorder cartridges roughly every three months without being reminded. Which setup fits best?
 - [x] A consumables subscription billed and shipped every three months
-- [ ] A monthly membership with a cartridge sent every third month
+- [ ] A monthly membership fee with a new cartridge sent every third month
 - [ ] A private club with a members-only forum
 - [ ] A prepaid package of one cartridge
 
 **Why:** This is replenishment with a measured quarterly rhythm, so the consumables model on a quarterly interval matches the need. Monthly billing for a quarterly need gives two months of paying for nothing.
 
 ### Q3. An IT consultant plans a front-of-the-line plan promising same-day response. He works alone and is fully booked most weeks. What does the selection matrix tell him to do?
-- [ ] Launch to all clients and hire when it gets busy
+- [ ] Launch to all clients and hire help once it gets too busy
 - [ ] Drop the price so the promise feels less serious
 - [ ] Switch to a surprise box model
-- [x] Cap the number of places at what his reserved hours can honour before he sells any
+- [x] Cap the places at what his reserved hours can honour
 
 **Why:** Front-of-the-line consumes reserved labour, his scarcest resource. The rule is to cap places when the fitting model uses the thing that limits delivery.

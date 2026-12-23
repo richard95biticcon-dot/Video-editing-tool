@@ -46,7 +46,7 @@ Score each element from 0 to 2 on four criteria.
 - **7-8:** lead proof. Use beside a primary claim.
 - **5-6:** supporting proof. Use lower on the page or beside secondary claims.
 - **4 or below:** do not use.
-- **Verifiability of 0 caps the element at supporting**, whatever the total. In a skeptical market, a checkable marker outranks volume and outranks eloquence.
+- **Lead proof must also score 2 on verifiability.** An element that reaches 7 with a verifiability of 1 is supporting proof. In a skeptical market, a checkable marker outranks volume and outranks eloquence.
 
 ### The pairing rule
 
@@ -93,25 +93,25 @@ The third claim, about staff needing no training, has nothing above 4. Rather th
 
 ## Action Step
 
-Take one landing page. Write its visitor in one line and its three main claims. Score the five proof elements currently on the page against the rubric, then draw a line from each claim to the best element scoring 5 or more. For any claim left without a line, draft the one-question email you will send a recent customer.
+Take one landing page. Write its visitor in one line and its three main claims. Score up to five proof elements currently on the page against the rubric, then draw a line from each claim to the best element scoring 5 or more. For any claim left without a line, draft the one-question email you will send a recent customer.
 
 ## Quiz
 
 ### Q1. A page for freelance designers has two testimonials available: a detailed, dated one from a named freelance illustrator with a link to her portfolio, and a short "Great product" from the head of design at a well-known corporation. Which leads?
 - [ ] The corporate one, because the brand is more recognisable
-- [x] The freelancer's, because it scores higher on similarity and specificity
+- [x] The freelancer's: it is more similar and more specific
 - [ ] Both together in a carousel at the bottom
 - [ ] Neither; use a customer count instead
 
 **Why:** Social proof is strongest from people like the visitor, and the freelancer's account is specific and checkable. The corporate quote is neither similar nor specific for this audience.
 
-### Q2. A testimonial says exactly what you need, but it is anonymous and undated. Under the rubric, how may it be used?
-- [ ] As lead proof, since the wording is ideal
+### Q2. A testimonial from a customer just like your visitor states a concrete result and is dated last month, but the customer asked to stay anonymous. Under the rubric, how may it be used?
+- [ ] As lead proof, since it scores full marks on the other three criteria
 - [ ] As lead proof if you add a stock photo and a first name
-- [ ] Not at all under any circumstances
-- [x] As supporting proof at most, while you ask the customer for permission to attribute it
+- [ ] Not at all, because anonymous proof is never allowed
+- [x] As supporting proof only, lower on the page
 
-**Why:** Verifiability of 0 caps an element at supporting. Adding an invented name or photo would be fabricated proof, which is never acceptable.
+**Why:** It scores 6: full marks for similarity, specificity and recency, and 0 for verifiability. That is supporting proof, and lead proof needs a verifiability of 2. Adding an invented name or photo would be fabricated proof, which is never acceptable.
 
 ### Q3. Your page claims "live in one day." The only setup-related proof sits in a testimonial section four screens below. What is the best fix?
 - [x] Move that proof so it is visible alongside the claim

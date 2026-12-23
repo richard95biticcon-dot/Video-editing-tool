@@ -25,7 +25,7 @@ YouTube does not take your video and go looking for people to show it to. It tak
 
 YouTube's own guidance to creators describes the recommendation system as built around viewers. For each person it draws on signals such as what they watch and skip, how long they stay, what they like or dismiss, and how they answer satisfaction surveys, and it uses those signals to predict which videos that individual will pick and value next.
 
-Derral Eves makes the same point the spine of *The YouTube Formula*: the system follows the audience. When a group of viewers consistently chooses a video and stays with it, the system offers it to more people who resemble them. When they pass it over, it stops.
+Derral Eves argues the same thing in *The YouTube Formula*: the system follows the audience. When a group of viewers consistently chooses a video and stays with it, the system offers it to more people who resemble them. When they pass it over, it is offered less.
 
 The practical consequence both sources draw is that you should stop trying to reverse-engineer ranking rules and make videos your intended viewer chooses and enjoys.
 

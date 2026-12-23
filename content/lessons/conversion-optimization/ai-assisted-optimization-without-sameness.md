@@ -118,7 +118,7 @@ Take the last batch of poll or survey answers you collected, at least 30. Remove
 - [ ] Keep it, because social proof usually helps conversion
 - [ ] Soften it to "highly rated by thousands"
 - [ ] Test it and remove it only if it loses
-- [x] Delete it, and add proof only from the verified facts list
+- [x] Delete it; proof comes only from the facts list
 
 **Why:** A figure that does not trace to a verified source is a fabricated claim, and softening it is still fabrication. Proof on the page must describe something real.
 

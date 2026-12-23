@@ -92,7 +92,7 @@ Contract law differs by country and some professions restrict contingent or succ
 The chain: ad, enquiry form, qualification call, site survey, quote, signed contract, installation. Sunpath owns the first two steps. The installer owns the other five.
 
 - **Control:** no. Five of the seven steps belong to the client.
-- **Attribution:** partly. Enquiries are logged in a shared system, but sold jobs are recorded in the installer's own books.
+- **Attribution:** no for sold jobs. Enquiries are logged in a shared system, but sales are recorded in the installer's own books.
 - **Survival:** no. Installations finish months after the lead arrives, and Sunpath would carry ad management costs the whole time.
 
 The rule says to move the metric upstream, and the no on survival rules out any deal without a base. Sunpath counters with a hybrid and runs the test again: enquiries come from the steps it owns, the shared system settles the count, and the base covers its cost. Three yeses. Base fee: $3,200 a month, which covers its delivery cost. Upside: $60 for each qualified enquiry above 40 a month, the installer's current average, capped at $4,000 a month. A qualified enquiry is defined as a homeowner at an address in the service area, with a roof they own, who answers a call within three attempts. Data source: the shared lead system. The installer commits to making the first call attempt within one business day; if the monthly log shows that was missed on more than a fifth of leads, unanswered leads count as qualified.

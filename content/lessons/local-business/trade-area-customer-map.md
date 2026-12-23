@@ -92,7 +92,6 @@ The citywide ad radius is cut to the 11-minute ring, and the saved budget goes t
 - **Counting customers instead of revenue.** One-off bargain hunters from far away inflate the map. Weight by spend.
 - **Chasing the empty far edge.** Low sales in a distant postcode is the model working, not an opportunity.
 - **Ignoring the outside cluster.** A pocket of distant customers always has a cause. Find it before you dismiss or fund it.
-- **Mapping once.** A new competitor, a road closure or a housing estate redraws the ring. Refresh it twice a year.
 
 ## Action Step
 

@@ -22,9 +22,9 @@ An experiment is paid for once and can pay back many times, but only if its less
 
 ## The Baseline
 
-Sean Ellis and Morgan Brown recommend in *Hacking Growth* that a growth team keep a **knowledge base**: a record of every experiment run and its outcome, open to everyone involved. Their reasons are practical. It stops a team from repeating tests it has forgotten. It lets a new joiner absorb years of learning quickly. And it preserves losing tests, which often teach more than winners because they rule out things the team believed.
+Sean Ellis and Morgan Brown recommend in *Hacking Growth* that a growth team keep a **knowledge base**: a record of every experiment run and its outcome, open to everyone involved. They also describe a written summary for each finished test: what was run, what happened, anything that may have skewed the result, and the conclusion drawn. The practical case is easy to see. A knowledge base stops a team from repeating tests it has forgotten, lets a new joiner catch up quickly, and preserves losing tests, which can teach as much as winners because they rule out things the team believed.
 
-The advice stops at "keep one". It does not say what an entry should contain, how to get from a pile of entries to something you can act on, or how to tell whether anyone is using it. That is why most knowledge bases become a folder of slides nobody opens.
+The advice covers what to record. It says much less about how to get from a pile of entries to something you can act on, or how to tell whether anyone is using it. Without those, a knowledge base easily becomes a folder of slides nobody opens.
 
 ## The Upgrade
 

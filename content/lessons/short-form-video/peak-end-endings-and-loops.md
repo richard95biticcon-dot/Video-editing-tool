@@ -24,7 +24,7 @@ Most short videos finish twice: once when the content ends, and again a few seco
 
 Daniel Kahneman, working with Barbara Fredrickson and other colleagues, studied how people remember experiences as opposed to how they feel during them. The finding known as the **peak-end rule** is that a remembered experience is shaped largely by two points: its most intense moment and its final moment. Length matters far less than people expect.
 
-In one well-known experiment, participants held a hand in painfully cold water for a minute. In a second trial they did the same, then kept the hand in a little longer while the water was warmed slightly. Asked which trial they would repeat, many chose the longer one. It held more total discomfort, and it ended better.
+In one well-known experiment, participants held a hand in painfully cold water for a minute. In a second trial they did the same, then kept the hand in a little longer while the water was warmed slightly. Asked which trial they would repeat, most chose the longer one. It held more total discomfort, and it ended better.
 
 A caution on scope: this research is about how experiences such as discomfort are remembered. Applying it to a short video is a reasoned extension, not a tested finding about feeds, so check it against your own numbers.
 
@@ -56,7 +56,7 @@ If you need to ask the viewer to do something, put the request before the payoff
 
 ### Rule 4: an honest loop
 
-Because short videos replay automatically, the final line can hand off to the opening line. Write the last sentence so that the first sentence of the video completes or answers it.
+Because short-form feeds usually replay a video automatically, the final line can hand off to the opening line. Write the last sentence so that the first sentence of the video completes or answers it.
 
 ```text
 FINAL LINE   ...which is exactly why
@@ -99,7 +99,7 @@ Beat 2   The soft-skills list. Show one of them in a result instead.
 Beat 3   "And the line at the very top, the objective statement. It tells an
           employer what you want. Replace it with two lines on what you have done."
 Loop     "Leave it in, and..."
-Opening  "...these three lines are why your CV gets six seconds."
+Opening  "...these three lines are why your CV gets skimmed and set aside."
 ```
 
 The sign-off is gone, the prompt to follow moves to on-screen text during beat 2, and the advice in beat 3 is complete before the loop line starts.

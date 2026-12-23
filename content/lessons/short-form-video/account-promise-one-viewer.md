@@ -45,7 +45,7 @@ For [one specific viewer in a specific situation],
 
 ### The nine-video test
 
-A profile page shows a grid, and roughly the top nine videos are what a visitor scans before deciding. Show those nine to someone who does not follow you (covers and titles are enough) and ask one question: *who is this account for and what would you get by following?*
+A profile page typically shows a grid, and the first nine or so videos are what a visitor can take in at a glance. Show those nine to someone who does not follow you (covers and titles are enough) and ask one question: *who is this account for and what would you get by following?*
 
 | Their answer | What it means |
 | --- | --- |

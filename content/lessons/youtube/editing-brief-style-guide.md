@@ -28,7 +28,7 @@ Gerber's answer is to work on the business, not only in it. The owner documents 
 
 ## The Upgrade
 
-Gerber's examples are repeatable services, where a manual can specify each step. Editing is creative work, and a manual that dictates every cut produces lifeless videos and a frustrated editor. For video, the system has to fix the standard and the intent while leaving the craft to the person doing it. That takes two documents, a feedback rule and a delegation order.
+Gerber's model is the franchise, a business built to be repeated, where an operations manual can specify each step. Editing is creative work, and a manual that dictates every cut produces lifeless videos and a frustrated editor. For video, the system has to fix the standard and the intent while leaving the craft to the person doing it. That takes two documents, a feedback rule and a delegation order.
 
 ### Document 1: the style guide (one page, written once)
 

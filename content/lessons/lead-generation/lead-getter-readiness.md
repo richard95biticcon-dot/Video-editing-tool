@@ -29,7 +29,7 @@ In *$100M Leads*, Alex Hormozi first teaches the four ways you can advertise you
 - **Agencies**, who sell you their advertising skill as a service.
 - **Affiliates**, other businesses that promote your offer to their own audiences.
 
-His argument is about leverage. One person doing the work produces a day of output per day. Ten people doing it, trained once, produce far more for the same amount of your attention. The book treats this as the route from a business that gets leads to one that gets them at scale.
+His argument is about leverage: one person produces a day of output per day, while ten trained people produce far more for the same amount of your attention.
 
 ## The Upgrade
 
@@ -45,9 +45,9 @@ A channel is delegable only when all three of these exist **in writing**.
 | Conversion numbers | You know inputs per lead and lead-to-customer rate from at least eight consecutive weeks of your own data | You have a good month and a feeling |
 | Lead definition | A written, observable standard for what counts as a qualified lead (see "Beyond BANT: Write a Qualified-Lead Definition Your Whole Team Can Apply") | "We know a good one when we see it" |
 
-Each gate protects something different. Without the playbook you cannot train anyone. Without the numbers you cannot tell a weak helper from a weak channel. Without the definition you will pay for volume and argue about quality afterwards.
+Without the playbook you cannot train anyone. Without the numbers you cannot tell a weak helper from a weak channel. Without the definition you will pay for volume and argue about quality afterwards.
 
-Two gates out of three is a fail. Fix the missing one yourself first; it usually takes weeks, not months.
+Two gates out of three is a fail. Fix the missing one yourself first.
 
 ### The constraint chooser
 
@@ -62,7 +62,7 @@ Each lead getter removes a different limit. Ask what stops you getting more lead
 
 **Decision rule:** pick the single constraint you would bet on, choose that one lead getter, and run it for a full quarter before adding a second. Each of the four needs its own management system, and two half-built systems produce less than one finished.
 
-If you cannot name the constraint, it is probably none of these. You most likely have a channel that does not yet convert, which is a problem for the gate, not for a helper.
+If you cannot name the constraint, you most likely have a channel that does not yet convert, which is a problem for the gate, not for a helper.
 
 ## How to Apply It
 
@@ -71,11 +71,11 @@ If you cannot name the constraint, it is probably none of these. You most likely
 3. **Close any failed gate yourself.** Write the playbook while doing the work; log inputs and leads daily until you have eight weeks.
 4. **Write your constraint in one sentence** starting with "We would get more leads from this channel if...".
 5. **Match it** to time, skill, reach or trust, and read off the lead getter.
-6. **Write the guard** from the table into your plan before you recruit, along with the date you will review the result.
+6. **Write the guard** from the table into your plan before you recruit, with a review date.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhollow Gardens designs and builds residential gardens, with an average project worth $14,000. The owner, Priya, gets most enquiries from a free 30-minute planting plan she offers in local homeowner groups. She is fully booked and wants to hire an agency to "do the marketing".
+*Hypothetical business; numbers are illustrative.* Fernhollow Gardens designs and builds residential gardens, with an average project worth $14,000. The owner, Priya, gets most enquiries from a free 30-minute planting plan she offers in local homeowner groups. She wants to hire an agency to "do the marketing".
 
 She runs the gate. Playbook: a half-page note, last updated in spring. Fail. Conversion numbers: she has tracked ten weeks. Roughly 40 group replies a week yield 6 planting-plan requests and 1.5 signed projects. Pass. Lead definition: homeowner, garden over 60 square metres, budget stated above $8,000, wants work started within six months. Pass.
 
@@ -85,15 +85,14 @@ Then the chooser. Her sentence: "We would get more leads from this channel if I 
 
 ## Common Mistakes
 
-- **Delegating to escape a channel you dislike.** Disliking the work is not evidence it is ready. Pass the gate first.
 - **Hiring an agency for a time problem.** If you already know how to run the channel, you need hands, not expertise. Train an employee.
-- **Counting a hot month as proof.** One good month can be seasonal or lucky. Require eight consecutive weeks.
+- **Counting a hot month as proof.** It can be seasonal or lucky. Require eight consecutive weeks.
 - **Starting all four lead getters at once.** Choose by constraint and finish one system before starting the next.
 - **Skipping the lead definition because "leads are leads".** Whatever you pay or praise people for is what you will get more of. Define it before anyone is counted on it.
 
 ## Action Step
 
-Open a blank page and write three headings: Playbook, Numbers, Lead Definition. Under each, paste the file name or location of the real document for your best channel, or write "missing". Then finish the sentence "We would get more leads from this channel if..." and label it time, skill, reach or trust. You now have your next task: close a gate, or recruit one specific kind of lead getter.
+Write three headings: Playbook, Numbers, Lead Definition. Under each, note where the real document for your best channel lives, or write "missing". Then finish the sentence "We would get more leads from this channel if..." and label it time, skill, reach or trust.
 
 ## Quiz
 

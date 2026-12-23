@@ -104,7 +104,7 @@ The wall piece takes the slot. The album moves to the printed price list. The se
 
 ## Action Step
 
-Pick the offer you believe is your most valuable and one other. Fill in both worksheet columns from your last three months of records. Write the two final figures side by side and note whether your belief survived.
+Pick the offer you believe is your most valuable and one other. Fill in both worksheet columns from last month's records; rough figures are fine for a first pass. Write the two final figures side by side and note whether your belief survived.
 
 ## Quiz
 
@@ -125,8 +125,8 @@ Pick the offer you believe is your most valuable and one other. Fill in both wor
 **Why:** The bonus is free to the buyer but costs an hour of paid time for every sale, which reduces contribution.
 
 ### Q3. Your entry offer shows the lowest gross profit per customer in the sequence. What is the soundest response?
-- [x] Keep it if nothing else can start the relationship, and judge it by how well it gets customers into the sequence
-- [ ] Remove it, because the slot rule says the lowest figure loses
+- [x] Keep it if nothing else starts the relationship, and judge it on that job
+- [ ] Remove it, because the slot rule says the lowest figure always loses its place
 - [ ] Double its price immediately
 - [ ] Stop measuring it
 

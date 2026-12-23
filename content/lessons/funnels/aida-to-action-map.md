@@ -36,7 +36,7 @@ AIDA has two blind spots when you try to build with it.
 
 **It stops at the sale.** For most businesses the first purchase is the middle of the story. Whether the customer actually uses what they bought, and whether they buy again, decides whether the funnel was worth building.
 
-The fix is the **AIDA-to-action map**: six rows, each with one asset and one observable action. An observable action is something a person does that leaves a record: a click, an opt-in, a reply, a booking, a payment, a login.
+The fix is the **AIDA-to-action map**: six rows, each with one asset and one observable action. An asset is the thing a prospect meets at that stage: a post, a page, an email, a person. An observable action is something a person does that leaves a record: a click, an opt-in (handing over an email address), a reply, a booking, a payment, a login.
 
 | Stage | Question it answers | Typical observable action |
 | --- | --- | --- |
@@ -79,7 +79,7 @@ Her first map:
 | First use | Week-one class | Attends week one | Sign-in sheet |
 | Second purchase | *(blank)* | *(blank)* | — |
 
-Two circles. There is nothing between a profile visit and a $240 decision, so anyone not ready to commit this month simply leaves. And there is nothing after week six, although students regularly ask what comes next.
+Two blank rows. There is nothing between a profile visit and a $240 decision, so anyone not ready to commit this month simply leaves. And there is nothing after week six, although students regularly ask what comes next.
 
 Dana fills the rows with the smallest workable assets. For Interest: a "new course dates" email list, linked from her profile, with the opt-in as the action. For Second purchase: a monthly open-studio pass at $65, offered in person during week five, with the purchase as the action.
 
@@ -100,25 +100,25 @@ Take one sheet of paper and draw the six-row map for your main product. Fill the
 ## Quiz
 
 ### Q1. A consultant's map lists "Prospect trusts our expertise" as the action for the Desire stage. What is the best correction?
-- [ ] Move that line to the Interest stage, where trust belongs
+- [ ] Move the line to the Interest stage, because trust has to exist before desire can form
 - [ ] Keep it, because desire is a feeling and should be recorded as one
-- [x] Replace it with something a trusting prospect does, such as booking a discovery call
+- [x] Replace it with something a trusting prospect does, such as booking a call
 - [ ] Delete the Desire stage, since it cannot be measured
 
 **Why:** The map works only when each row holds a behavior that leaves a record. A booked call is the visible sign that the feeling was strong enough to move someone.
 
 ### Q2. Your map shows 900 clicks from ads and 14 purchases, with the Interest and Desire rows blank. What does the map tell you to do first?
 - [x] Create a step and a countable action between the click and the purchase
-- [ ] Increase ad spend so more people reach the checkout
+- [ ] Raise ad spend until enough people reach checkout to show a pattern in the purchases
 - [ ] Rewrite the ads to promise more
 - [ ] Add a second-purchase offer for the 14 buyers
 
 **Why:** Blank rows mean people who are not ready to buy have nowhere to go and you cannot see where they stall. The earliest blank is the first thing to fill.
 
-### Q3. Why does the map add first use and second purchase to AIDA?
-- [ ] Because modern buyers skip the attention stage
-- [ ] Because they are easier to measure than the original four stages
-- [ ] Because AIDA was never meant to apply to selling
-- [x] Because AIDA ends at the sale, while the value of a funnel depends on what customers do afterward
+### Q3. A bike shop sells a $90 annual servicing plan. Its map ends at the Action row: 120 plans sold last month. Nobody knows how many buyers booked a first service or renewed. What is the map missing?
+- [ ] Nothing; a funnel's job is finished once the payment clears
+- [ ] A larger Attention row, since 120 sales is too few to judge
+- [ ] A second asset in the Desire row to raise the sales count
+- [x] First-use and second-purchase rows with countable actions
 
-**Why:** A purchase that is never used rarely leads to another one. Putting those stages on the map makes the post-sale path something you design rather than hope for.
+**Why:** AIDA ends at the sale, but a plan nobody uses is rarely renewed. Putting those two stages on the map makes the post-sale path something you design and count rather than hope for.

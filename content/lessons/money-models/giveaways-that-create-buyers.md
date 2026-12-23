@@ -85,11 +85,11 @@ Credits belong in the numerator because every dollar of credit is a dollar you d
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Fernhollow Garden Design sells a patio planting redesign for $2,400. A job costs $1,100 to deliver. Search ads normally bring in a customer for about $520.
+*Hypothetical business; numbers are illustrative.* Alder Lane Wardrobes builds and fits a made-to-measure bedroom wardrobe for $2,400. A job costs $1,100 to deliver. Search ads normally bring in a customer for about $520.
 
-**Prize:** one patio redesign. **Qualifying question:** "Which describes you? I own a home with a patio or yard / I rent / Neither." Only the first answer, inside the service area, qualifies.
+**Prize:** one fitted wardrobe. **Qualifying question:** "Which describes you? I own my home and want a bedroom fitted / I rent / Just looking." Only the first answer, inside the service area, qualifies.
 
-Fernhollow spends $900 promoting the draw for ten days. It gets 300 entries, of which 210 qualify. One entrant wins and gets the redesign. The other 209 qualified entrants receive the email above with a $250 credit, valid for 14 days because the crew has set aside twelve installation slots for the month.
+Alder Lane spends $900 promoting the draw for ten days. It gets 300 entries, of which 210 qualify. One entrant wins and gets the wardrobe. The other 209 qualified entrants receive the email above with a $250 credit, valid for 14 days because the fitters have set aside twelve installation slots for the month.
 
 Twelve people book.
 
@@ -102,7 +102,7 @@ Twelve people book.
 | Paying customers | 12 |
 | Fully loaded cost per customer | about $417 |
 
-That beats the $520 search figure, so the giveaway earns a repeat. Had Fernhollow counted only the $900 in ads, it would have reported $75 per customer and badly overestimated the result.
+That beats the $520 search figure, so the giveaway earns a repeat. Had Alder Lane counted only the $900 in ads, it would have reported $75 per customer and badly overestimated the result.
 
 ## Common Mistakes
 
@@ -119,7 +119,7 @@ Write your giveaway on one page: the prize and its normal price, the single qual
 ## Quiz
 
 ### Q1. A bookkeeping firm plans to give away a pair of wireless headphones to build its list. What is the likely result?
-- [ ] Fewer entries, but nearly all from business owners
+- [ ] Fewer entries, but nearly all of them from small-business owners
 - [ ] The same lead quality as giving away its own service
 - [x] Many entries from people with no need for bookkeeping
 - [ ] Lower fully loaded cost, because the prize is cheap

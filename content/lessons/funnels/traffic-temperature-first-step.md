@@ -23,7 +23,7 @@ The first step of a funnel fails when it answers a question the visitor is not y
 
 ## The Baseline
 
-In *DotCom Secrets*, Russell Brunson sorts traffic by temperature:
+In *DotCom Secrets*, Russell Brunson sorts traffic (the people arriving at your pages) by temperature:
 
 - **Hot traffic** already knows you: your subscribers, followers and customers.
 - **Warm traffic** knows someone who knows you: the audience of a partner, a podcast host or a creator who introduces you.
@@ -41,13 +41,13 @@ So score awareness as a second axis. In *Breakthrough Advertising*, Eugene Schwa
 
 - **Problem-unaware:** they do not know they have the problem, or think it is normal.
 - **Problem- or solution-aware:** they feel the problem and may know kinds of solutions, but not yours.
-- **Product-aware:** they know what you sell and are weighing it.
+- **Product-aware:** they know what you sell, or the exact kind of product they want, and are weighing it.
 
 Temperature decides **how much trust you must build**. Awareness decides **what you must explain**. Cross them:
 
 | | Problem-unaware | Problem- or solution-aware | Product-aware |
 | --- | --- | --- | --- |
-| **Cold** | Educational bridge: content that names a symptom they recognise. No offer on the first touch. | Lead magnet or comparison guide that helps them choose a kind of solution. Ask for an email, not a sale. | Proof-heavy offer page: reviews, guarantee, clear terms. Usually reached via search or comparison. |
+| **Cold** | Educational bridge: content that names a symptom they recognise. No offer on the first touch. | Lead magnet (a free resource offered in exchange for an email address) or comparison guide that helps them choose a kind of solution. Ask for an email, not a sale. | Proof-heavy offer page: reviews, guarantee, clear terms. Usually reached via search or comparison. |
 | **Warm** | Endorser introduces the problem in their own voice, then links to your educational piece. | Endorsed lead magnet, workshop or free assessment. | Endorsed offer, with the endorser's reason for recommending it. |
 | **Hot** | A story or teaching email that reveals the problem; invite a reply or a click to learn more. | A direct invitation to a call, demo or low-cost first purchase. | Direct offer. Shortest path you can build. |
 
@@ -63,7 +63,8 @@ You rarely know for certain, so use clues you can observe:
 | Clue | Suggests |
 | --- | --- |
 | Arrived by searching your name or product name | Hot or warm, product-aware |
-| Arrived by searching the problem or a category | Cold, problem- or solution-aware |
+| Arrived by searching the problem or a broad category | Cold, problem- or solution-aware |
+| Arrived by searching a category with a buying phrase ("near me", "price", "quote") | Cold, product-aware: they have picked the kind of solution and are choosing a seller |
 | Saw an interruption ad while scrolling | Cold, usually problem-unaware |
 | Came through a recommendation or guest appearance | Warm; awareness depends on what the host covered |
 | On your list, never clicked on this topic | Hot, problem-unaware for this product |
@@ -86,12 +87,12 @@ The owner, Mateus, places three sources:
 | Source | Cell | Lands on today | Grid says |
 | --- | --- | --- | --- |
 | Video ads to local homeowners | Cold, problem-unaware | Quote page | Educational bridge |
-| Search for "attic insulation near me" | Cold, solution-aware | Quote page | Comparison guide or proof-heavy offer |
-| Past customers on the email list | Hot, product-aware for insulation | Nothing | Direct offer |
+| Search for "attic insulation near me" | Cold, product-aware (the buying phrase says they are choosing an installer) | Quote page | Proof-heavy offer page |
+| Past customers on the email list | Hot, but problem-unaware about crawl-space leaks, a new service | Nothing | Teaching email that invites a reply |
 
 The video ads drew 2,000 visits last month and four quote requests. Viewers do not think they have an insulation problem; they think they have high heating bills and a cold back bedroom. So the new first step is a two-minute video and checklist, "Five signs your house is leaking heat", ending with an invitation to book a $0 thermal-camera check. That is one cell to the right, not a jump to a $3,800 quote.
 
-Search traffic keeps the quote page, with reviews and a workmanship guarantee moved to the top. The email list gets a direct offer for a new service, a crawl-space seal, sent as a plain note.
+Search traffic keeps the quote page, with reviews and a workmanship guarantee moved to the top. The email list gets a plain teaching note on the signs of a leaky crawl space, with an invitation to reply for a free check. The offer for the new crawl-space seal waits for those who reply.
 
 One page became three entry steps, each matched to its cell.
 
@@ -100,7 +101,7 @@ One page became three entry steps, each matched to its cell.
 - **Assuming followers are ready to buy.** Hot describes the relationship only. Check what they understand about this specific problem.
 - **Sending interruption ads to an order page.** People scrolling were not looking for you. Give them the bridge.
 - **Over-educating product-aware visitors.** Someone who searched your product name wants price, proof and a button. Do not make them sit through a lesson.
-- **Using one landing page for every source.** Different cells need different first steps, even for the same offer.
+- **Using one landing page (the page a click arrives on) for every source.** Different cells need different first steps, even for the same offer.
 - **Faking warmth.** Implying an endorsement you do not have is deception. Warm traffic requires a real introduction from a real person.
 
 ## Action Step
@@ -110,8 +111,8 @@ Write down your three largest traffic sources. Place each in a grid cell with on
 ## Quiz
 
 ### Q1. A fitness coach with a loyal email list launches a posture-correction program. Subscribers joined for running tips and have never been told posture affects their running. Which first step fits?
-- [x] A teaching email that shows how posture affects running, inviting a click to learn more
-- [ ] A direct sales email, because the list is hot
+- [x] A teaching email showing how posture affects running
+- [ ] A direct sales email with a launch discount, because the list is already hot
 - [ ] A cold-traffic ad campaign
 - [ ] A comparison chart of posture programs
 
@@ -120,8 +121,8 @@ Write down your three largest traffic sources. Place each in a grid cell with on
 ### Q2. A stranger searches for a specific model of espresso grinder and lands on a small retailer's site. What does this visitor most need?
 - [ ] An article on why fresh grinding matters
 - [ ] A quiz to discover their coffee personality
-- [ ] A long brand story before any price is shown
-- [x] Price, availability, reviews and clear return terms on the product page
+- [ ] The founder's story and brand values, shown before any price
+- [x] Price, stock, reviews and clear return terms
 
 **Why:** This visitor is cold but product-aware. They need reasons to trust this seller, not education about a decision they have already made.
 

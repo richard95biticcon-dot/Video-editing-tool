@@ -49,10 +49,10 @@ For every stage, answer three questions in writing:
 | **Trigger:** what moves them to the next stage? | A specific invitation made at a specific moment: a button, a line in an email, a question a staff member asks |
 | **Number:** what shows it happened? | A count you can look up for last month |
 
-That gives 24 cells. **Any blank cell is a missing step.** The three kinds of blank mean different things:
+That gives 24 cells. (Promote is the last stage, so its trigger is whatever prompts a customer to spread the word.) **Any blank cell is a missing step.** The three kinds of blank mean different things:
 
 - **No asset:** people at this stage have nothing to do. The path is broken.
-- **No trigger:** the asset exists but leads nowhere. This is the most common blank; think of a helpful article with no opt-in, or a delighted customer nobody asks for a review.
+- **No trigger:** the asset exists but leads nowhere. This is the most common blank; think of a helpful article with no opt-in (an invitation to leave an email address), or a delighted customer nobody asks for a review.
 - **No number:** the step may work, but you could not tell. Fix the count before you change the step.
 
 ### Which blank first: the volume rule
@@ -73,29 +73,29 @@ One exception: if the Excite row is blank and customers are complaining or refun
 2. **Fill it from evidence, not memory.** Open the actual page, email or script. If you cannot find it in two minutes, a customer cannot either; leave the cell blank.
 3. **Write last month's number in each row.** An honest "unknown" is a blank.
 4. **Mark the volume point.** Go down the Number column and mark the last stage with meaningful volume.
-5. **Circle the first blank below that mark.** That is your next build.
+5. **Circle the first blank from that mark onward**, starting with the marked stage's own Trigger cell. That is your next build.
 6. **Define the smallest version** of the missing piece: one asset, one trigger, one count. Ship it before auditing again.
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tallyroot sells route-planning and booking software to mobile dog groomers for $39 a month. The founder, Imran, believes his problem is awareness and is about to commission more blog articles.
+*Hypothetical business; numbers are illustrative.* Millrace Workspace is a co-working space that sells desk memberships at $190 a month. The founder, Imran, believes his problem is awareness and is about to commission more blog articles.
 
 His audit for last month:
 
 | Stage | Asset | Trigger | Number |
 | --- | --- | --- | --- |
-| Aware | Search-driven articles on pricing and routes | Links within articles | 6,200 visitors |
-| Engage | Free "price per mile" calculator | *(blank)* | 1,900 calculator uses |
-| Subscribe | Newsletter form in the site footer | *(blank)* | 21 sign-ups |
-| Convert | 14-day free trial | "Start trial" on the home page | 48 trials |
-| Excite | *(blank)* | *(blank)* | unknown |
-| Ascend | Paid plan | Trial-expiry email | 13 paid |
+| Aware | Search-driven articles on working from home | Links in each article to the calculator | 6,200 visitors |
+| Engage | Free "home office or rented desk" cost calculator | *(blank)* | 1,900 calculator uses |
+| Subscribe | Newsletter form in the site footer | "Book a free trial day" link in each newsletter | 21 sign-ups |
+| Convert | Free trial day, also offered on the home page | *(blank)* | 48 trial days |
+| Excite | *(blank)* | Next-day email offering a membership | unknown |
+| Ascend | Monthly membership | *(blank)* | 13 joined |
 | Advocate | *(blank)* | *(blank)* | 0 |
 | Promote | *(blank)* | *(blank)* | 0 |
 
 There are nine blanks. Imran's instinct was Aware, yet Aware is the fullest row on the page. The volume point is Engage: 1,900 people used the calculator. The earliest blank after it is the Engage trigger. The calculator shows a result and then offers nothing.
 
-The smallest fix: after the result appears, an invitation to "email me this breakdown plus a weekly route template", with the opt-in as the count. That turns Engage into Subscribe for people who are already there. The Excite blank is next in line, because 48 trials producing 13 paid plans with no idea what happened in between is the following break.
+The smallest fix: after the result appears, an invitation to "email me this breakdown plus this month's open-day dates", with the opt-in as the count. That turns Engage into Subscribe for people who are already there. Next in line are the Convert trigger and the Excite row: 48 trial days produced 13 memberships, and nothing helps a trial visitor get a good first day or records whether they had one.
 
 More articles would have poured visitors into the same dead end.
 
@@ -103,19 +103,19 @@ More articles would have poured visitors into the same dead end.
 
 - **Filling cells with intentions.** "We plan to ask for reviews" is a blank. Only things that exist today count.
 - **Fixing the blank that feels most embarrassing.** A missing referral program stings, but apply the volume rule instead.
-- **Treating a buried asset as present.** A footer form nobody sees is an asset without a trigger. Mark the trigger blank.
+- **Treating a buried asset as present.** A footer form nobody is pointed to means the stage before it has no trigger. Mark that trigger blank.
 - **Collapsing Convert and Ascend.** If your first sale is also your biggest, ask whether a smaller first commitment would let more people start.
 - **Auditing once.** Filling one blank moves the volume point. Repeat the audit after each build.
 
 ## Action Step
 
-Draw the eight-by-three grid and fill in only the Number column for last month, writing "unknown" where you cannot look it up. Mark the last stage with meaningful volume, then check the Asset and Trigger cells for the next two stages. Write down the first blank you find.
+Draw the eight-by-three grid and fill in only the Number column for last month, writing "unknown" where you cannot look it up. Mark the last stage with meaningful volume. Starting with that stage's own Trigger cell, check the Asset and Trigger cells of the next two stages. Write down the first blank you find.
 
 ## Quiz
 
-### Q1. A bakery has 3,000 followers who regularly comment, an email list of 40, and steady walk-in sales. Its audit shows blanks at the Subscribe trigger and at Promote. Which should it fill first?
-- [ ] Promote, because word of mouth is free
-- [x] The Subscribe trigger, because it is the earliest blank after the stage with volume
+### Q1. A bakery has 3,000 followers who regularly comment, an email list of 40, and steady walk-in sales. Its audit shows two blanks: the Engage trigger (nothing invites a follower onto the list) and the whole Promote row. Which should it fill first?
+- [ ] Promote, because word of mouth is free and followers already like the brand
+- [x] The Engage trigger, because it is the first blank after the crowd
 - [ ] Neither; it should run ads to raise awareness
 - [ ] Both at once, to save time
 
@@ -129,10 +129,10 @@ Draw the eight-by-three grid and fill in only the Number column for last month, 
 
 **Why:** The asset exists but nothing shows whether buyers get value from it. Fix the count before changing the step.
 
-### Q3. Why is "we have a blog post for that stage" not enough to mark a stage as covered?
-- [x] An asset without a trigger gives the reader no next step, so the journey still stops there
-- [ ] Blog posts only belong in the Aware stage
-- [ ] Assets matter less than paid traffic
-- [ ] The model requires at least three assets per stage
+### Q3. A founder marks the Engage stage as covered because a popular how-to article sits there. The article ends with no link, form or invitation. How should the audit record that stage?
+- [x] Asset present, trigger blank
+- [ ] Fully covered, because the article is popular
+- [ ] Asset blank, because articles only count at the Aware stage
+- [ ] Number blank, because popularity cannot be counted
 
 **Why:** Each stage needs something that invites the move to the next one. Content that ends without an invitation is a dead end, however good it is.

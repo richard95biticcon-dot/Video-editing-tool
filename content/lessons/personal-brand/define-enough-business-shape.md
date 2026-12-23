@@ -109,7 +109,6 @@ The second podcast fails the second rule. The two tutors fail the first, and wou
 
 ## Common Mistakes
 
-- **Setting the number from someone else's revenue screenshot.** Start from your own expenses and the life you want.
 - **Leaving out tax and costs.** Take-home is not revenue. Fill in every line.
 - **Counting only billable hours.** Content and admin are work. Use total hours or the yield is flattering and false.
 - **Hiring before trying price and focus.** Raising a price or cutting a low-yield offer is simpler than adding people.

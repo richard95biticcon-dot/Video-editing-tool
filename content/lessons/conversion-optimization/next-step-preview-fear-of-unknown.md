@@ -89,7 +89,7 @@ She fills in the template with what the clinic actually does:
 WHAT:     A 20-minute assessment in the clinic: questions, movement tests, a written summary
 WHEN:     Pick a slot now; a confirmation text arrives within a minute
 WHO:      A named physiotherapist, shown before you confirm
-COST:     Free. No card needed. Treatment plans are optional and priced on the summary
+COST:     Free. No card or referral needed. Treatment plans are optional and priced on the summary
 WAY OUT:  Reschedule or cancel from the text link up to 2 hours before
 ```
 
@@ -111,8 +111,8 @@ Choose your main form or booking button. Write the five template lines from what
 ## Quiz
 
 ### Q1. You add a preview to a strategy-call booking page. Bookings rise by a fifth, but attendance drops sharply and several attendees say they did not expect a sales pitch. What does this indicate?
-- [ ] The preview is working and attendance is a separate problem
-- [x] The preview undersold the step and should be rewritten to state what the call includes
+- [ ] The preview is working, and falling attendance is a separate scheduling problem
+- [x] The preview undersold the step; rewrite it to say what the call includes
 - [ ] The button colour should be tested next
 - [ ] Previews should be removed from booking pages
 

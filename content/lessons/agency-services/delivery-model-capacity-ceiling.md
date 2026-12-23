@@ -112,13 +112,13 @@ Write your sellable hours for a normal month at the top of a page. Below it, mak
 
 ## Quiz
 
-### Q1. Your done-for-you service takes 30 expert hours per client each month and you have 90 sellable hours. At $2,500 per client, your target of $10,000 a month is out of reach. What does the decision rule suggest?
-- [ ] Take a fourth client anyway and cover the extra thirty hours by working evenings
+### Q1. Your done-for-you service takes 30 expert hours per client each month and you have 90 sellable hours. At $2,500 per client, your target of $12,000 a month is out of reach. What does the decision rule suggest?
+- [ ] Take a fourth client anyway and cover the extra thirty hours by working evenings each month
 - [ ] Cut the price to attract more clients
-- [x] Raise the price, add costed staff, or lead with a lower-touch model
+- [x] Raise the price, add staff and cost them in, or lead with a lower-touch model
 - [ ] Stop tracking hours per client
 
-**Why:** The ceiling is three clients and $7,500. More clients are impossible, so the options are price, added capacity or a different model.
+**Why:** The ceiling is three clients and $7,500, and even a fourth client squeezed into evenings would bring in only $10,000. That leaves price, added capacity or a different model.
 
 ### Q2. Your typical client has plenty of time each week but lacks the skill to do the work well unaided. Which model is the lowest-touch one likely to succeed?
 - [ ] Do-it-yourself, because they have the time to work through the material alone

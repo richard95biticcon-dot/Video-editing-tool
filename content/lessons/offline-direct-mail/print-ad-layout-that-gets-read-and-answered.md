@@ -23,7 +23,7 @@ A reader opens a magazine to read articles, so an ad that follows the habits of 
 
 ## The Baseline
 
-In *Ogilvy on Advertising*, David Ogilvy argues that most print ads fail because they announce themselves as ads, and readers have learned to turn that page. His remedy is to borrow the editor's layout, which readers have spent a lifetime learning to follow:
+In *Ogilvy on Advertising*, David Ogilvy argues that nothing obliges an advertisement to look like one, and that far more people read articles than read ads. His advice is to borrow the editor's layout, which readers have spent a lifetime learning to follow:
 
 - **A picture at the top**, ideally a photograph that makes the reader wonder what is going on.
 - **The headline directly beneath the picture**, because that is where the eye goes next.

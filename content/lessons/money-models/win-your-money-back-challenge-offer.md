@@ -22,7 +22,7 @@ A win-your-money-back offer charges the customer up front and returns the money 
 
 ## The Baseline
 
-In *$100M Money Models*, Alex Hormozi describes this as one of his attraction offers. The customer pays for a fixed-length program with stated criteria, which in his version can be actions, results or both. If they meet them, they earn the fee back, and he generally prefers to return it as credit toward whatever they buy next instead of as cash.
+Alex Hormozi counts this among his attraction offers in *$100M Money Models*. The customer pays for a fixed-length program with stated criteria, which in his version can be actions, results or both. If they meet them, they earn the fee back, and he generally prefers to return it as credit toward whatever they buy next instead of as cash.
 
 The logic has three parts. Payment up front gives you cash before you deliver. Money at stake raises effort, so more customers do the work and get the result. And a customer holding a credit, with a fresh result, has a strong reason to stay.
 
@@ -77,26 +77,26 @@ Credit usually wins both checks, which is why it is preferred. State clearly, be
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Tideline Spanish runs an eight-week conversation course for $480. Delivery costs $90 a student and acquiring one costs $150.
+*Hypothetical business; numbers are illustrative.* Podium Practice runs an eight-week public-speaking course for $480. Delivery costs $90 a student and acquiring one costs $150.
 
-**Conditions:** attend 14 of the 16 live sessions (the video platform logs attendance) and submit all 8 weekly voice recordings by Sunday night (the course portal timestamps them). Both are on the sales page.
+**Conditions:** attend 14 of the 16 live sessions (the video platform logs attendance) and submit all 8 weekly practice talks on video by Sunday night (the course portal timestamps them). Both are on the sales page.
 
-**Reward:** $480 credit toward the six-month program, priced at $1,440 with a delivery cost of $420.
+**Reward:** $480 credit toward the six-month speaker program, priced at $1,440 with a delivery cost of $420.
 
 **Credit check:** $1,440 minus $420 is $1,020, well above the $480 credit. A continuing student pays $960 and leaves $540 in gross profit.
 
-**The cohort:** 40 students pay $19,200. After delivery ($3,600) and acquisition ($6,000), $9,600 remains. Tideline expects half to complete.
+**The cohort:** 40 students pay $19,200. After delivery ($3,600) and acquisition ($6,000), $9,600 remains. Podium Practice expects half to complete.
 
 | Reward type | Expected cost (20 complete) | Worst case (40 complete) |
 | --- | --- | --- |
 | Cash refund | $9,600 paid out | $19,200 paid out |
 | Credit | $0 cash out | $0 cash out |
 
-A cash reward would wipe out the cohort at the expected rate and put Tideline $9,600 under water in the worst case. Credit costs no cash at all. If 12 of the 20 completers continue, they bring in $11,520 and $6,480 in gross profit. Completion rate is 50 percent; continuation rate is 60 percent. Those are the two figures Tideline reviews after every cohort.
+A cash reward would wipe out the cohort at the expected rate and put Podium Practice $9,600 under water in the worst case. Credit costs no cash at all. If 12 of the 20 completers continue, they bring in $11,520 and $6,480 in gross profit. By the formula, the reward cost is the $5,760 of credit those 12 redeem: a discount on sales that would not otherwise have happened, not money paid out. Completion rate is 50 percent; continuation rate is 60 percent. Those are the two figures the owner reviews after every cohort.
 
 ## Common Mistakes
 
-- **Conditions based on outcomes.** "Reach conversational level" is a judgment call. Use actions the customer fully controls.
+- **Conditions based on outcomes.** "Become a confident speaker" is a judgment call. Use actions the customer fully controls.
 - **Making the customer prove it.** If they must gather evidence, you have built a rebate with a hassle barrier. Track it yourself.
 - **Spending the fees before the program ends.** Hold the worst-case amount aside until the reward is settled.
 - **Hoping for low completion.** It protects cash and destroys the reason the offer exists. Aim to raise completion.
@@ -110,7 +110,7 @@ Take one fixed-length program you sell. Write two conditions and run each throug
 
 ### Q1. A nutrition coach wants the condition to be "lose 4 kilograms in six weeks." What is the main problem?
 - [ ] The number is too small to motivate anyone
-- [x] It is an outcome the customer does not fully control, so honest effort can still lose
+- [x] It is an outcome the customer does not fully control
 - [ ] Weight cannot be measured objectively
 - [ ] Six weeks is too long for a challenge
 
@@ -120,14 +120,14 @@ Take one fixed-length program you sell. Write two conditions and run each throug
 - [ ] Add a condition to push completion below 30 percent
 - [ ] Launch and hope the estimate holds
 - [ ] Stop tracking completion so customers do not ask for the reward
-- [x] Change the reward, usually to credit toward the next offer, so full completion is survivable
+- [x] Change the reward, usually to credit, so full completion is survivable
 
 **Why:** An offer that needs customers to fail is a forfeit. Restructure the reward so the worst case, everyone completing, still works.
 
 ### Q3. Completion is 70 percent but only 10 percent of completers buy the next program. Where is the weakness?
 - [x] The next offer does not fit what completers need now
-- [ ] The conditions are too easy
-- [ ] The up-front price is too high
+- [ ] The conditions are too easy, so finishing means little
+- [ ] The up-front price is too high for people to pay again
 - [ ] Too many people are finishing
 
 **Why:** High completion shows the challenge works. Low continuation points at the follow-on offer, its timing or its fit with the completer's next problem.

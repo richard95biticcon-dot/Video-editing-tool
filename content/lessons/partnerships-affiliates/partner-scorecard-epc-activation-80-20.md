@@ -113,10 +113,10 @@ Take your ten highest-revenue partners and score each on the five measures using
 
 **Why:** The pruning rule triggers on volume plus an unusual refund rate, and it starts with a review because the cause may be fixable. Revenue that refunds is not worth protecting as is.
 
-### Q3. Why is earnings per click a better sorting measure than total commission when looking for future top partners?
-- [ ] It is always larger for big partners
-- [ ] It removes the need to look at refunds
-- [x] It shows how well a partner's audience converts regardless of the partner's current size
-- [ ] Networks calculate it identically everywhere
+### Q3. Last quarter partner X earned $4,000 in commission from 20,000 clicks and partner Y earned $900 from 600 clicks. Which is the stronger candidate for extra development, and why?
+- [ ] X, because total commission is what the program is paying for
+- [ ] X, because a partner sending 20,000 clicks has proven its audience
+- [x] Y, because $1.50 a click against $0.20 shows an audience that converts far better
+- [ ] Neither, because EPC cannot be compared between partners of different sizes
 
-**Why:** EPC separates audience quality from audience size, which is what reveals small partners worth developing. Conventions differ between networks, so it must be compared like for like.
+**Why:** EPC separates audience quality from audience size. Y earns $900 ÷ 600 = $1.50 a click and X earns $4,000 ÷ 20,000 = $0.20, so added reach for Y is likely to pay off, and 600 clicks is enough to trust the figure.

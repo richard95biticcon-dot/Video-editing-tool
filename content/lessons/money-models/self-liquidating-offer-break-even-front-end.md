@@ -31,7 +31,7 @@ The appeal is obvious. If the front end pays for itself, your ad budget is limit
 
 ## The Upgrade
 
-Here is where the practice goes wrong. Most people score a self-liquidating offer on front-end numbers alone: cost per purchase, average order value, return on ad spend. Those numbers reward whatever sells easily to cold traffic. Very often that is a cheap, broadly appealing product bought by people who have no need for the main offer. The dashboard looks healthy and the core offer starves.
+Here is where the practice goes wrong. Most people score a self-liquidating offer on front-end numbers alone: cost per purchase, average order value (revenue divided by orders) and return on ad spend (revenue divided by ad spend). Those numbers reward whatever sells easily to cold traffic, meaning people who have never heard of you. Very often that is a cheap, broadly appealing product bought by people who have no need for the main offer. The dashboard looks healthy and the core offer starves.
 
 Judge it on two numbers instead.
 
@@ -73,15 +73,15 @@ When an offer liquidates but does not ascend, rebuild it around **the first prob
 
 ## Worked Example
 
-*Hypothetical business; numbers are illustrative.* Plot & Trellis sells cedar raised-bed garden kits at $480, with $170 gross profit per kit. Its front end is a $27 digital Seasonal Planting Planner.
+*Hypothetical business; numbers are illustrative.* Reedbank Aquatics sells planted-aquarium starter kits at $480, with $170 gross profit per kit. Its front end is a $27 digital lookbook of aquarium layout ideas.
 
-Last month: $3,000 in ads, 150 planners sold, $3,300 gross profit after fees and refunds. Liquidation rate: 1.10. The owner is pleased.
+Last month: $3,000 in ads, 150 lookbooks sold, $3,300 gross profit after fees and refunds. Liquidation rate: 1.10. The owner is pleased.
 
-Then the second number. Two of the 150 planner buyers bought a kit within 30 days: 1.3 percent. Email subscribers from the same month bought kits at 3 percent. Paying customers are ascending less than free leads. The box reads: small product business.
+Then the second number. Two of the 150 lookbook buyers bought a kit within 30 days: 1.3 percent. Email subscribers from the same month bought kits at 3 percent. Paying customers are ascending less than free leads. The box reads: small product business.
 
-The reason is visible once you look. A planting planner is most useful to people who already have beds.
+The reason is visible once you look. A book of layout ideas is most useful to people who already keep a tank.
 
-Applying the redesign rule, the owner lists what a kit buyer must settle first: where the bed goes, what size fits, and how much soil it needs. The new front end is a $19 Bed Layout and Soil Calculator with a sun-mapping worksheet. It ends with a page showing which kit matches the layout the buyer just drew.
+Applying the redesign rule, the owner lists what a kit buyer must settle first: where the tank can stand, what size the space and the floor allow, and which fish suit that size. The new front end is a $19 First Tank Planner with a placement checklist and a stocking calculator. It ends with a page showing which kit matches the tank the buyer just planned.
 
 Next month: $3,000 in ads, 120 sold, $2,100 gross profit. Liquidation rate falls to 0.70. Minimum ascension is (3,000 - 2,100) / (120 x 170) = 4.4 percent. Actual: 12 kits, or 10 percent, adding $2,040.
 
@@ -102,12 +102,12 @@ For your current or planned front-end offer, calculate last month's liquidation 
 ## Quiz
 
 ### Q1. A $15 recipe ebook has a liquidation rate of 1.3. Its buyers purchase the company's $600 cooking course at 0.5%, while free newsletter subscribers purchase at 2%. What is the best conclusion?
-- [ ] Scale the ebook, since it more than pays for its ads
-- [x] The ebook is a small product line, not a front end for the course, and needs redesigning around the course buyer's first problem
+- [ ] Scale the ebook, since a rate of 1.3 more than repays the advertising
+- [x] Treat the ebook as a small product line and redesign the front end
 - [ ] Raise the ebook price to improve ascension
 - [ ] Stop selling the course
 
-**Why:** It liquidates but ascends worse than free leads, which means it attracts buyers who are not heading toward the core offer.
+**Why:** It liquidates but ascends worse than free leads, which means it attracts buyers who are not heading toward the course. A real front end would be rebuilt around the course buyer's first problem.
 
 ### Q2. A front end brings 100 buyers on $2,000 of ads with $1,400 gross profit. The core offer earns $300 gross profit per sale. What minimum ascension rate covers the shortfall?
 - [ ] 0.5%
@@ -118,7 +118,7 @@ For your current or planned front-end offer, calculate last month's liquidation 
 **Why:** The shortfall is $600, and 100 buyers x $300 = $30,000, so 600 / 30,000 = 2 percent.
 
 ### Q3. A software company sells $2,400 annual plans for scheduling staff shifts. Which front-end product best fits the redesign rule?
-- [x] A paid audit template that shows a manager how many hours their current rota wastes
+- [x] A paid audit template showing how many hours the current rota wastes
 - [ ] A general leadership ebook for managers
 - [ ] A branded notebook and pen set
 - [ ] A discounted course on public speaking

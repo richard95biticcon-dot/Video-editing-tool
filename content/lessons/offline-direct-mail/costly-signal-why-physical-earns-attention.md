@@ -22,7 +22,7 @@ A message says two things: what the words say, and what it took to send them. Wh
 
 ## The Baseline
 
-In *Alchemy*, Rory Sutherland applies costly signalling to advertising. The idea comes from biology and economics: a signal is believable when it would be too expensive to send if it were not backed by something real. His everyday illustration is the invitation. The same details sent as a mass email and as a printed card through the post produce different reactions, because one of them obviously cost the sender time and money.
+In *Alchemy*, Rory Sutherland applies costly signalling to advertising. The idea comes from biology and economics: a signal is believable when it would be too expensive to send if it were not backed by something real. His everyday illustration is the wedding invitation. The same details sent as a group email and as a printed card through the post produce different reactions, because one of them obviously cost the sender time and money.
 
 Applied to marketing, his point is that expense is not waste to be engineered away. A business that visibly spends to reach you shows that it expects you to be worth the outlay and has something to lose by disappointing you. Strip out all the cost in the name of efficiency and you can strip out the meaning with it.
 
@@ -42,7 +42,7 @@ Ask these of the piece as the recipient will meet it, not as you designed it.
 
 Three passes is a costly signal. Two is ordinary mail, which can still work with a good list and offer. One or none is expensive junk: you pay the premium and receive none of the meaning.
 
-One honesty rule: the effort must be real. Mass-printed fake handwriting or a "personal note" identical on every copy borrows the signal without paying for it. Readers who spot it trust you less than if you had sent a plain printed letter.
+One honesty rule: the effort must be real. Mass-printed fake handwriting or a "personal note" identical on every copy borrows the signal without paying for it. Readers who spot it are likely to trust you less than if you had sent a plain printed letter.
 
 ### Tool 2: the offline-fit scorecard
 

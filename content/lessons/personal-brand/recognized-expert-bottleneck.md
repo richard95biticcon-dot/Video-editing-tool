@@ -93,7 +93,7 @@ His ninety-day plan:
 - **Maintenance floor:** no new credentials; two check-in messages a month to his network.
 - **Exit measure:** twelve published pieces, one of them a longer flagship article, and at least one enquiry from someone he has never met.
 
-On day ninety he has thirteen pieces and two enquiries from strangers, one of whom found the flagship article through a search. Content now scores 3. Network is his new lowest pillar at 3 by the tie order, so the next ninety days go to meeting people who sell warehouse software to the same distributors.
+On day ninety he has thirteen pieces and two enquiries from strangers, one of whom found the flagship article through a search. Content now scores 4. Network, at 3, is his new lowest pillar, so the next ninety days go to meeting people who sell warehouse software to the same distributors.
 
 ## Common Mistakes
 

@@ -22,7 +22,7 @@ What someone has done tells you more about what to send next than anything they 
 
 ## The Baseline
 
-In *DotCom Secrets*, Russell Brunson describes a funnel as a series of phases, and three of them sort people by commitment. First you **qualify subscribers**: of everyone who arrives, who will give contact details in exchange for something? Next you **qualify buyers**: of those subscribers, who will pay, even a small amount? Then you **identify hyperactive buyers**: of those buyers, who is in enough pain or excitement to take more than one thing right now?
+Russell Brunson's *DotCom Secrets* treats a funnel as a series of phases, and three of them sort people by commitment. First you **qualify subscribers**: of everyone who arrives, who will give contact details in exchange for something? Next you **qualify buyers**: of those subscribers, who will pay, even a small amount? Then you **identify hyperactive buyers**: of those buyers, who is in enough pain or excitement to take more than one thing right now?
 
 His point is that these are different people and should be treated differently. Somebody who has paid has crossed a line a subscriber has not, and somebody who took the add-on on the spot is telling you they want the problem solved fast.
 

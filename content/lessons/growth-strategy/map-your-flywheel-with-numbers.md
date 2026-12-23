@@ -26,7 +26,7 @@ Jim Collins introduced the flywheel in *Good to Great* and developed it in the s
 
 In the follow-up he gives guidance on drawing your own: list your notable successes and failures, look for the components behind them, limit the wheel to a handful of components, and check that each one follows from the one before almost inevitably, so that the last leads back to the first.
 
-That "almost inevitably" is where things go wrong in practice. Collins's flywheel is qualitative. Nothing in the drawing stops you from connecting two boxes because the connection would be nice.
+That inevitability test is where things go wrong in practice. Collins's flywheel is qualitative. Nothing in the drawing stops you from connecting two boxes because the connection would be nice.
 
 ## The Upgrade
 

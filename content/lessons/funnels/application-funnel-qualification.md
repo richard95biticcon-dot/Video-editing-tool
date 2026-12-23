@@ -89,7 +89,7 @@ She applies the routing rule. Four questions survive:
 
 The lower-priced option is a $450 planting plan consultation, which suits people with a single border to fix. Nurture is a seasonal email with a line inviting them to reply when their timing changes.
 
-The following month, 39 people apply. Fifteen are routed to a visit, 14 visits are held, and 11 are qualified. Nine people take the planting consultation and fifteen join the seasonal list. Applications fell. Qualified visits held rose from 7 to 11, and the owner spent 14 site visits instead of 22 to get them.
+The following month, 39 people apply. Fifteen are routed to a visit, 14 visits are held, and 11 are qualified. Nine are pointed to the planting consultation and fifteen to the seasonal list. Applications fell. Qualified visits held rose from 7 to 11, and the owner spent 14 site visits instead of 22 to get them.
 
 ## Common Mistakes
 
@@ -106,18 +106,18 @@ Open your current application or enquiry form. Beside each question, write C, N 
 ## Quiz
 
 ### Q1. Your form asks "What is your biggest frustration right now?" and every applicant gets the same booking link whatever they write. Under the routing rule, what should happen to the question?
-- [ ] Keep it, because longer forms attract more serious applicants
+- [ ] Keep it, because a longer form screens out applicants who are not serious
 - [ ] Make it mandatory so the answers are more complete
-- [x] Remove it from the form or move it to the call, because no answer changes the outcome
+- [x] Cut it or save it for the call, because no answer changes the outcome
 - [ ] Replace it with three more open questions
 
 **Why:** A question earns its place only if an answer can change the route; this one adds friction and removes no poor-fit calls.
 
 ### Q2. After simplifying the form, applications double but qualified calls held stay flat and your calendar is full. How should you read this?
-- [ ] The funnel has improved, since applications are the goal
+- [ ] The funnel has improved, since more applications mean more chances to sell
 - [ ] The offer price is too low
 - [ ] Show rate must have increased
-- [x] The form is passing poor fits, so a routing threshold needs tightening
+- [x] The form is passing poor fits; tighten a routing threshold
 
 **Why:** The seller's time is the scarce resource; more applications without more qualified calls means the form has stopped sorting.
 

@@ -25,7 +25,7 @@ People return to a story when they want to know how it ends. Daily updates with 
 
 In *Show Your Work!*, Austin Kleon argues that you do not need a finished masterpiece to earn an audience. Share small pieces of your process as you go, and the people interested in that kind of work will find you. Gary Vaynerchuk makes a related case with his advice to document rather than create: instead of inventing content, publish a record of what you are already doing, which is easier to sustain and more honest than a polished performance.
 
-Both ideas removed a real barrier. They made it normal to publish before you are ready, and they are a large part of why building in public became a common way to launch products and practices.
+Both ideas removed a real barrier. They made it feel normal to publish before you are ready, and the same thinking runs through building in public, now a common way to launch products and practices.
 
 ## The Upgrade
 

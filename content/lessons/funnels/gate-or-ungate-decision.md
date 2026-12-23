@@ -59,11 +59,11 @@ The value arrived before the ask, so the opt-in is a choice made by someone who 
 **Compare lead quality, not lead count.** A soft gate usually collects fewer emails per visitor than a hard one, because people can leave with the value. Judge each gate type on:
 
 ```text
-Next-step rate    = leads from this gate who took the following funnel step within 30 days / leads from this gate
-Unsubscribe rate  = leads from this gate who unsubscribed within 30 days / leads from this gate
+Next steps per 100 visitors = leads who took the following funnel step within 30 days / visitors sent to this gate x 100
+Unsubscribe rate            = leads who unsubscribed within 30 days / leads from this gate
 ```
 
-Tag each lead with its gate at capture. Keep the gate type that produces more next steps per hundred visitors, not more emails.
+Tag each lead with its gate at capture. Keep the gate type that produces more next steps per hundred visitors, not more emails. Next-step rate per lead, the measure from "Design the Lead Magnet Backward From the Offer It Should Lead To", is worth a column too: it shows how well each gate's leads fit, while the per-visitor figure decides between gates.
 
 ## How to Apply It
 
@@ -108,14 +108,14 @@ The guide collected nearly twice the emails and produced a third of the calls. A
 
 ## Action Step
 
-List your five most-used pieces of content or tools. Put each through the three questions and write "open", "soft gate" or "hard gate" beside it. Pick the one whose label differs most from how it is set up today, and draft the soft-gate or ungated version of its page, including the exact sentence that asks for the email.
+List your five most-used pieces of content or tools. Put each through the three questions and write "open", "soft gate" or "hard gate" beside it. Pick the one whose label differs most from how it is set up today, and write the headline of its new page and the exact sentence that asks for the email.
 
 ## Quiz
 
 ### Q1. A software company has a gated 20-page white paper explaining how a new data regulation works. What does the decision rule suggest?
 - [ ] Keep it gated, because long documents signal value
-- [x] Publish it openly and gate a related tool, such as a compliance checklist people can work through
-- [ ] Soft-gate it by showing the first two pages
+- [x] Publish it openly and gate a related tool, such as a compliance checklist
+- [ ] Soft-gate it by showing the first two pages and emailing the rest on request
 - [ ] Delete it, because explanation has no value
 
 **Why:** It is explanation, which a summary can largely replace, so it earns more as open content. The checklist is usable and deserves the opt-in.
@@ -129,9 +129,9 @@ List your five most-used pieces of content or tools. Put each through the three 
 **Why:** A soft gate delivers the promised value first and asks for the email in exchange for something extra that genuinely needs one.
 
 ### Q3. Your hard-gated e-book brings in 300 leads a month and the soft-gated assessment brings 120 from the same traffic. Bookings are 6 and 18. What should you conclude?
-- [ ] The e-book is better, because it grows the list faster
+- [ ] The e-book is better, because a list growing by 300 a month will pay off later
 - [ ] The two are equal, because both produce leads
-- [x] The assessment is the stronger gate, because it produces three times the next steps from the same visitors
-- [ ] Nothing, because the lead counts are too different to compare
+- [x] The assessment is the stronger gate: three times the bookings from equal traffic
+- [ ] Nothing yet, because lead counts this different cannot be compared fairly
 
 **Why:** The gate exists to move people to the next step. With equal traffic, 18 bookings against 6 shows the soft gate is producing better-fit leads.

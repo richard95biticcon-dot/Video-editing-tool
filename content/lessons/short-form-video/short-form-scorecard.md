@@ -22,7 +22,7 @@ A view count tells you how many people a platform showed your video to. It does 
 
 ## The Baseline
 
-In *The Lean Startup*, Eric Ries separates two kinds of numbers. Vanity metrics rise as a business gets bigger or luckier and make the team feel good, but they do not connect to any specific decision: total sign-ups, total page views. Actionable metrics show cause and effect clearly enough that you know what to do differently. His test is practical. If a number goes up or down and you would not change your behaviour, it is not worth the dashboard space.
+In *The Lean Startup*, Eric Ries separates two kinds of numbers. Vanity metrics rise as a business gets bigger or luckier and make the team feel good, but they do not connect to any specific decision: total sign-ups, total page views. Actionable metrics show cause and effect clearly enough that you know what to do differently. A practical test follows from that distinction: if a number goes up or down and you would not change your behaviour, it is not worth the dashboard space.
 
 Views are the classic vanity number in short-form. They swing widely with distribution you do not control, and a high or low count is compatible with almost any explanation you like.
 

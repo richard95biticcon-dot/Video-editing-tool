@@ -59,7 +59,7 @@ Whatever you lead with must be true and checkable. A mechanism you do not actual
 
 ### 3. The sameness check
 
-AI writing tools draft ad copy by producing the most likely words for the prompt. For a prompt like "write ads for a moving company", the most likely words are the claims the market already repeats. So score any draft, human or AI, against your tally:
+AI writing tools draft ad copy by predicting likely wording for the prompt. For a prompt like "write ads for a moving company", the likely wording tends to be the claims the market already repeats. So score any draft, human or AI, against your tally:
 
 ```text
 Sameness score = headlines whose main claim is a table stake / total headlines

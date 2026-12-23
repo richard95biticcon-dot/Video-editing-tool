@@ -33,7 +33,7 @@ The authors made a point that is often dropped when the model is retold: not eve
 
 ## The Upgrade
 
-The model names the stages but leaves you to guess your own, and each team guesses differently. Marketing tends to rate the relationship higher than sales does. Three additions make it usable.
+The model names the stages but leaves you to guess your own, and the two teams can guess very differently. Three additions make it usable.
 
 ### 1. A ten-question diagnostic, answered separately
 
@@ -76,7 +76,7 @@ Average each team's total out of 20.
 | Aligned | Replace separate goals with one pipeline target for one segment |
 | Integrated | Protect three things: one shared pipeline target, one set of stage definitions, one weekly review |
 
-The last row updates the original. In 2006, integration was pictured largely as structure: shared budgets and reporting lines. In current practice the test is simpler and does not need a reorganization. If both teams answer to one pipeline number, use one set of stage definitions and sit in one weekly review, they are integrated in the way that matters, whatever the org chart says.
+The last row adapts the original. The 2006 article described integration partly in structural terms: shared structures, systems and rewards. A simpler working test does not need a reorganization. If both teams answer to one pipeline number, use one set of stage definitions and sit in one weekly review, they are integrated in the way that matters, whatever the org chart says.
 
 Skipping a stage rarely works. A shared target placed on top of two different definitions of "qualified" produces a louder argument, not a closer team.
 

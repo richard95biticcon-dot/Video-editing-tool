@@ -24,7 +24,7 @@ Postage and an address are the expensive parts of mail. An insert skips both by 
 
 In *Being Direct*, Lester Wunderman describes how his agency moved response advertising off the printed page and into the publication as a separate object. Two formats came out of that work. The **preprinted insert** is a piece the advertiser prints and the publisher carries inside the newspaper or magazine. The **bound-in reply card** is stitched into the spine, so the magazine tends to fall open at it and the reader has a ready-made way to answer.
 
-His reasoning was practical. A page has to be found; a card drops into the reader's hands. And a reply device that is physically there removes the step of finding paper, an envelope and an address.
+The logic is practical. A page has to be found; a card drops into the reader's hands. And a reply device that is physically there removes the step of finding paper, an envelope and an address.
 
 ## The Upgrade
 

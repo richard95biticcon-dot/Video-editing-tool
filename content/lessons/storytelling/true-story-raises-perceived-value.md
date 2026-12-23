@@ -66,7 +66,7 @@ You may **select, order and compress** true facts. You may not **create** them.
 | Telling the real event behind the product | Presenting a composite or imagined event as fact |
 | Leaving out dull true details | Leaving out a fact that would change the buyer's decision |
 
-Origin claims and terms such as "handmade" are regulated in many countries, and the rules differ. This is educational, not legal advice.
+Origin claims are regulated in many countries, and in some places so are terms such as "handmade"; the rules differ by country. This is educational, not legal advice.
 
 ## How to Apply It
 

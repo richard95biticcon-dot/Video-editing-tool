@@ -140,6 +140,6 @@ Open your sales compensation plan. On one line each, calculate what a rep takes 
 - [ ] The rules have failed and should be withdrawn
 - [ ] Partners are abusing the process
 - [x] Hidden conflicts are probably surfacing; watch whether the count falls next quarter and whether decisions meet the deadline
-- [ ] Reps need a higher commission rate
+- [ ] The decider should be replaced by the sales leader
 
 **Why:** A working dispute process brings existing grievances into the open at first; the trend afterwards and the speed of decisions show whether the system is holding.

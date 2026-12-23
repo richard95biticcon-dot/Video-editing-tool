@@ -18,7 +18,7 @@ updated: "2026-12"
 
 ## The Core Idea
 
-A commitment incentive is a purchase: you pay the customer, in savings, for months they promise to stay. Like any purchase it has a maximum sensible price. That price comes from how long your month-to-month members stay already, and most businesses set the incentive without ever looking.
+When you discount for a commitment, you are buying something: months the customer promises to stay, paid for in savings. Like any purchase it has a maximum sensible price. That price comes from how long your month-to-month members stay already, and most businesses set the incentive without ever looking.
 
 ## The Baseline
 
@@ -45,8 +45,9 @@ Committed members do not all finish. Some stop paying or use the exit clause. St
 ### Step 3: find the break-even incentive
 
 ```text
-flexible cash   = monthly price x expected payments + start-up fee
-break-even rate = flexible cash / expected payments on the committed plan
+flexible cash        = monthly price x expected payments + start-up fee
+break-even rate      = flexible cash / expected payments on the committed plan
+break-even incentive = (monthly price x term + start-up fee) - break-even rate x term
 ```
 
 Any committed rate above break-even collects more cash than month-to-month. If delivering each member-month costs you something meaningful, run the same sum on gross profit instead of price.
@@ -92,9 +93,9 @@ After [N] months: [what happens, and how we remind you first].
 
 **Committed plan.** The manager assumes committed members average 11 of 12 payments.
 
-**Break-even rate:** $2,346 / 11 = about $213 a month. Against the full flexible cost of $3,720 for a year ($3,600 plus the fee), a $213 rate would be an incentive of about 31%.
+**Break-even rate:** $2,346 / 11 = about $213 a month, or $2,559 over the year. Against the full flexible cost of $3,720 ($3,600 plus the fee), that is a break-even incentive of about $1,160, or 31%.
 
-**Half rule:** cap the incentive near 15.5%, or about $575.
+**Half rule:** cap the incentive at about $580, or 15.6%.
 
 **The offer:** a 12-month plan at $270 a month with the fee waived. The saving is $360 on the rate plus $120 on the fee, $480 in total, or 12.9%. Expected cash is $270 x 11 = $2,970, about $624 more per joiner than the flexible path if the estimate holds.
 
@@ -124,17 +125,17 @@ Pick a group of customers who joined month to month at least a year ago. In a sp
 **Why:** Flexible cash is $100 x 6 = $600. Divided by 10 expected committed payments, break-even is $60. The half rule would then set the real offer well above that.
 
 ### Q2. Why does the lesson cap the incentive at half of break-even instead of going right up to it?
-- [ ] Because customers distrust large discounts
+- [ ] Because customers distrust large discounts and read them as a sign of low quality
 - [ ] Because payment processors charge more on discounted plans
-- [x] Because people who choose commitment tend to be the ones who would have stayed longest anyway
+- [x] Because committers are mostly people who would have stayed anyway
 - [ ] Because start-up fees cannot legally be waived in full
 
 **Why:** The average survival table includes early leavers, but committers skew toward natural stayers. Paying them the full break-even incentive would buy months you were mostly going to collect regardless.
 
 ### Q3. A software company adds a $500 "activation fee" that involves no setup work, purely so sales reps can waive it for annual contracts. What is wrong?
-- [ ] Nothing, since waived fees are a standard structure
+- [ ] Nothing, since waiving a fee for commitment is a standard structure
 - [ ] The fee is too small to motivate anyone
 - [ ] Annual contracts should never carry incentives
-- [x] The fee reflects no real onboarding cost, so waiving it is a fake anchor and not a genuine saving
+- [x] Waiving a fee that pays for no real work is a fake saving
 
 **Why:** The honesty rule requires the start-up fee to pay for real work. A fee that exists only to be removed misleads buyers about what they are saving.

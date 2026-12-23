@@ -65,7 +65,7 @@ Sort the report by cost, take the terms that make up most of the spend, and mark
 - **70 to 84 percent:** add negatives for the "no" terms and re-check in two weeks.
 - **Below 70 percent:** narrow one step (broad to phrase, phrase to exact) for the keywords causing it.
 
-These bands are a starting convention; tighten them if your clicks are expensive. Two caveats. The report hides low-volume terms for privacy reasons, so the share describes only the visible part. And a "no" term that converts at your target cost deserves a second look before you block it; the system may have found something you would not have.
+These bands are a starting convention; tighten them if your clicks are expensive. Two caveats. The report leaves out low-volume terms, which Google attributes to its privacy standards, so the share describes only the visible part. And a "no" term that converts at your target cost deserves a second look before you block it; the system may have found something you would not have.
 
 Run the same check on exact match keywords. Close variants mean exact needs auditing too.
 

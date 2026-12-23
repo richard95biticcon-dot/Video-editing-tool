@@ -12,7 +12,7 @@ objectives:
   - "Apply a stop rule that separates doubling down from repetition"
 builds_on:
   - "Perry Marshall — 80/20 Sales and Marketing: the Pareto principle applied to marketing"
-  - "Vilfredo Pareto — the observation that a small share of causes accounts for most of the results"
+  - "Vilfredo Pareto — the observation that wealth was concentrated in a small share of the population, later generalised by others as the 80/20 principle"
 tags: ["outliers", "pareto-principle", "content-iteration", "format-fatigue", "short-form-video"]
 updated: "2026-12"
 ---
@@ -23,7 +23,7 @@ Your videos do not perform evenly, and they never will. A few carry most of the 
 
 ## The Baseline
 
-Vilfredo Pareto observed that outcomes are often concentrated in a small share of causes, the pattern now known as 80/20. In *80/20 Sales and Marketing*, Perry Marshall applies it across marketing: a minority of customers, ads, keywords and hours tends to generate the majority of results. He also stresses that the pattern repeats inside itself, so the top slice of the top slice is more concentrated still.
+The economist Vilfredo Pareto observed that wealth in his day was concentrated in a small share of the population. Later writers, notably the quality-management thinker Joseph Juran, generalised that into the idea that a small share of causes tends to produce most of the results, the pattern now known as 80/20. In *80/20 Sales and Marketing*, Perry Marshall applies it across marketing: a minority of customers, ads, keywords and hours tends to generate the majority of results. He also stresses that the pattern repeats inside itself, so the top slice of the top slice is more concentrated still.
 
 His practical instruction follows: stop spreading effort evenly, find the small set of things that work and give them more.
 

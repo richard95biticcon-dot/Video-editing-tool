@@ -112,9 +112,9 @@ Write the one-sentence definition of your product's first win, then draft email 
 ## Quiz
 
 ### Q1. A customer buys an online course on Monday. On Wednesday your weekly promotion is due to go to the whole list, and she has not yet opened the first module. What should happen?
-- [ ] She receives the promotion, since buyers are your best prospects
+- [ ] She receives the promotion, since recent buyers are the best prospects on the list
 - [ ] She is unsubscribed from promotions permanently
-- [x] She is excluded from the promotion because she is still tagged as onboarding
+- [x] She is left out, because she is still tagged as onboarding
 - [ ] She receives the promotion with a larger discount as a thank-you
 
 **Why:** Until a first win is confirmed or the time cap passes, offers compete with getting started and can feed remorse, so the hold keeps her out of the send.
@@ -122,7 +122,7 @@ Write the one-sentence definition of your product's first win, then draft email 
 ### Q2. First-use rate is low, and replies to the check-in say people have not found time to begin. What is the most useful change?
 - [ ] Add a second promotional email to re-excite them
 - [ ] Remove the check-in email so it stops reminding them
-- [ ] Lengthen email 1 with more reasons the purchase was wise
+- [ ] Lengthen email 1 with several more reasons why the purchase was a wise one
 - [x] Make the first step smaller so it can be finished in ten minutes
 
 **Why:** Not getting round to it means the first step asks too much; a smaller step lowers the effort needed to reach a win.

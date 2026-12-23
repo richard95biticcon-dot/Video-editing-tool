@@ -22,7 +22,7 @@ A YouTube title is a headline that never appears alone. It sits under a picture,
 
 ## The Baseline
 
-John Caples spent a career in mail-order advertising, where every headline could be judged by the orders it brought in. In *Tested Advertising Methods* he sorted the headlines that worked into three kinds of appeal:
+John Caples built his reputation on mail-order and other tested advertising, where a headline could be judged by the orders it brought in. In *Tested Advertising Methods* he sorted the headlines that worked into three kinds of appeal:
 
 - **Self-interest:** the headline offers the reader something they want.
 - **News:** it announces something new.

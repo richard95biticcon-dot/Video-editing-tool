@@ -22,7 +22,7 @@ A viewer who enjoys one of your videos asks a silent question before returning: 
 
 ## The Baseline
 
-In *Content Inc.*, Joe Pulizzi describes two steps for anyone building an audience with content. First find your sweet spot, the overlap between what you know well and what a particular audience cares about. Then find the **content tilt**: the specific angle within that overlap where few others are serving the audience, so you can become the leading source instead of one more voice. "Gardening advice" is a sweet spot. "Gardening for people with only a balcony" is a tilt.
+In *Content Inc.*, Joe Pulizzi sets out a multi-step model for building an audience with content, and it opens with two steps. First find your sweet spot, where something you know well meets something people care strongly about. Then find the **content tilt**: the specific angle within that overlap where few others are serving the audience, so you can become the leading source instead of one more voice. "Gardening advice" is a sweet spot. "Gardening for people with only a balcony" is a tilt.
 
 ## The Upgrade
 

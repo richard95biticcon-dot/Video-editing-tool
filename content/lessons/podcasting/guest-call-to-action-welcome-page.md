@@ -24,8 +24,6 @@ The person hearing you on a podcast is probably driving, cooking or walking a do
 
 In *Podcast Guest Profits*, Tom Schwab makes the case that guesting should be run as a lead channel, not a publicity exercise. A listener who has spent half an hour with you arrives far warmer than a visitor from a search result, and he argues that sending them to your home page wastes that warmth: they land among menus and messages written for strangers and have to work out what to do. His answer is a dedicated welcome page for podcast listeners, with offers suited to people at different levels of readiness.
 
-That reframing is the foundation here. The appearance is the top of a path, and the path needs a specific next step.
-
 ## The Upgrade
 
 Three things about the channel deserve more weight than the baseline gives them. The link is spoken, not seen. The listener acts later, often hours later, often on a different device. And you get no referral data: a typed address looks like direct traffic, and private listening leaves no trail. The fix is to design the whole path around memory and to build your own record.
@@ -83,8 +81,7 @@ Fill it in thirty days after the episode goes live and again at ninety, because 
 3. **Build the template page** with the six blocks. Check it on a phone.
 4. **Duplicate it for your next booked show** and fill in the show name, host name, topic and prefilled field.
 5. **Write the three emails** once, with a merge field for the show name.
-6. **Rehearse the spoken call to action aloud** until you can say it without rushing.
-7. **Start the appearance record** and set reminders for the 30-day and 90-day entries.
+6. **Start the appearance record** and set reminders for the 30-day and 90-day entries.
 
 ## Worked Example
 
@@ -101,7 +98,6 @@ At thirty days her record shows 140 page visits, 46 opt-ins, 9 replies to the se
 - **Listing every place you exist.** Give one link. Everything else can live on the page.
 - **A link that needs spelling out.** If you have to say "with a hyphen", choose another.
 - **A page that does not match the ask.** If you promised a scorecard, the scorecard is the headline, not a general newsletter sign-up.
-- **Saying the link only at the end.** Many listeners have stopped by then. Say it once mid-episode, when the resource is relevant.
 - **Implying the resource is exclusive or limited when it is not.** Describe it accurately. A page made for the show's listeners is specific enough without invented scarcity.
 
 ## Action Step

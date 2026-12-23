@@ -95,7 +95,7 @@ The third box matters. It makes the first two a real choice, and guests who feel
 
 **Purpose:** "This breakfast exists so that property managers responsible for estates with shared grounds can compare how they budget for grounds maintenance, by working through one anonymised budget together." That excludes facilities staff with no budget authority and suppliers.
 
-**Size:** two tables of nine. Six satisfied customers, twelve prospects, two Thornbury staff hosting.
+**Size:** two tables of ten. Six satisfied customers, twelve prospects, two Thornbury staff hosting.
 
 **Funnel:** twelve prospect seats. Expected show rate of acceptors, 75 percent: 16 acceptances needed. Expected acceptance from a list of managers the firm has quoted for before, 25 percent: 64 invitations to mail.
 

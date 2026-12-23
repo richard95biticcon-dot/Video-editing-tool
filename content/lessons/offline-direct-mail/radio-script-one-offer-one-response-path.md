@@ -23,7 +23,7 @@ Your listener has both hands on the wheel and no pen. Whatever you want them to 
 
 ## The Baseline
 
-Radio people call their medium theater of the mind. The best-known demonstration is a piece Stan Freberg made for the Radio Advertising Bureau, in which sound effects and a narrator turn a lake into a giant dessert, complete with a mountain of whipped cream and a cherry dropped from the air. The point he then makes is that no camera could do it, while the listener's imagination did it for free.
+Radio people call their medium theater of the mind. The best-known demonstration is a piece Stan Freberg made for the Radio Advertising Bureau, in which sound effects and a narrator turn Lake Michigan into a giant hot chocolate, complete with a mountain of whipped cream and a cherry dropped from the air. The point he then makes is that no camera could do it, while the listener's imagination did it for free.
 
 The lesson holds. Sound and specific words build a picture in the listener's head, and a picture they built themselves is one they keep. A spot that lists features in an announcer's voice wastes what radio does best.
 

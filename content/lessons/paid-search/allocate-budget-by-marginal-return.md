@@ -29,7 +29,7 @@ In ad accounts the maxim gets shortened into a scaling rule: if a campaign's ave
 
 ## The Upgrade
 
-The blind spot is diminishing returns, a basic principle of economics: as you add more of one input, each additional unit produces less than the one before. In search it happens for concrete reasons. The first dollars buy the cheapest, highest-intent clicks. More budget means bidding higher for the same searches, reaching into weaker ones, or showing at worse times. The last dollar always earns less than the average dollar.
+The blind spot is diminishing returns, a basic principle of economics: as you add more of one input, each additional unit produces less than the one before. In search it happens for concrete reasons. The first dollars buy the cheapest, highest-intent clicks. More budget means bidding higher for the same searches, reaching into weaker ones, or showing at worse times. Once a campaign is past its first cheap clicks, the last dollar earns less than the average dollar.
 
 So replace the average with the marginal figure:
 

@@ -22,17 +22,17 @@ Many business buyers would rather not speak to a salesperson, and many of those 
 
 ## The Baseline
 
-Gartner's research on B2B buying has reported two findings that pull against each other. A large share of buyers say they would prefer a purchase experience with no sales rep involved. Yet buyers who complete a purchase purely through digital self-service are noticeably more likely to regret it than those who had some human involvement.
+Gartner's research on B2B buying has reported two findings that pull against each other. A large share of buyers say they would prefer a purchase experience with no sales rep involved. Yet buyers who complete a purchase purely through digital self-service are noticeably more likely to report regretting it than buyers whose purchase was led by a rep.
 
 Gartner's conclusion is that sellers should not treat digital and human channels as separate routes for separate customers. Buyers move between them, and the value of a person lies in helping the buyer make sense of information and feel confident in the decision, not in holding information back until a call.
 
 ## The Upgrade
 
-The research tells you to blend the two. It does not tell you where. The answer is to place human help by **regret risk**, and to accept a second change the original research predates in practice: buyers now ask AI assistants to shortlist and compare vendors before visiting any site.
+The research tells you to blend the two. It does not tell you where. The answer is to place human help by **regret risk**, and to plan for a second change: buyers increasingly ask AI assistants to shortlist and compare vendors, sometimes before visiting any site.
 
 ### The hybrid path
 
-Regret comes mostly from three moments. Everything else can be open.
+A workable way to place help is around three moments where an unaided purchase commonly goes wrong. Everything else can be open.
 
 | Moment | How unaided buyers go wrong | Self-serve asset | Offered checkpoint |
 | --- | --- | --- | --- |
@@ -100,7 +100,7 @@ After two quarters, 118 customers have started through the configurator. Of the 
 
 ## Common Mistakes
 
-- **Removing people altogether.** Full self-service raises regret. Keep help at the three risk moments.
+- **Removing people altogether.** Gartner's research links fully self-service purchases with more regret. Keep help at the three risk moments.
 - **Forcing the call.** A mandatory meeting sends rep-averse buyers to a competitor. Make it optional and specific.
 - **Staffing checkpoints with quota-carrying closers.** Buyers sense a pitch. Use specialists who are free to recommend less.
 - **Judging the path on conversion alone.** A smooth purchase that churns is a failure. Watch early churn beside win rate.

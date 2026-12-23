@@ -31,7 +31,7 @@ Revenue per subscriber (RPS) = revenue attributed to email in a period
                                ÷ average number of subscribers in that period
 ```
 
-If email brought in $9,000 last month and you averaged 6,000 subscribers, RPS is $1.50 a month. Use the same attribution method every time. Whether you count sales from email clicks or sales from anyone on the list matters less than counting the same way each month.
+If email brought in $9,000 last month and you averaged 6,000 subscribers, RPS is $1.50 a month. For the average, add the subscriber counts on the first and last day of the period and halve the total. "Attributed" means credited to email by a rule you choose, your attribution method. Use the same method every time. Whether you count sales from email clicks or sales from anyone on the list matters less than counting the same way each month.
 
 ## The Upgrade
 
@@ -43,23 +43,23 @@ One blended number hides the two things you most need to know: whether newer sub
 
 **The worksheet:**
 
-| Row | What to enter |
+| Column | What to enter |
 | --- | --- |
 | A | Cohort or source name |
 | B | Subscribers who joined |
 | C | Revenue from those subscribers in their first 90 days |
 | D | C ÷ B = 90-day RPS |
-| E | Share still clicking at day 90 |
+| E | Share who clicked any email between day 60 and day 90 |
 
 **The decision rules.** When overall RPS falls, read the splits before changing anything.
 
 | Pattern | Diagnosis | Response |
 | --- | --- | --- |
-| Older cohorts still spend as before; recent cohorts start much lower; row E is low for recent cohorts or one source | List quality | Fix or drop the weak source; do not mail more |
+| Older cohorts still spend as before; recent cohorts start much lower; column E is low for recent cohorts or one source | List quality | Fix or drop the weak source; do not mail more |
 | RPS falls across every cohort and source at once, and clicks are falling too | Content | People have stopped engaging; work on what you send |
 | RPS falls across every cohort, but clicks hold steady | Offer | People still read and click but do not buy; change what you sell, the price or how often you ask |
 
-**Using the number to decide.** A source's 90-day RPS is a ceiling on what a subscriber from that source has shown it can return in that window. Paying more than that to acquire one means betting on later revenue you have not yet seen. And if email's total monthly revenue is small, list care deserves an hour a week, not a new hire.
+**Using the number to decide.** A source's 90-day RPS is a ceiling on what a subscriber from that source has shown it can return in that window. Paying more than that to acquire one means betting on later revenue you have not yet seen. RPS is also revenue, not profit, so the safe limit is lower still: multiply it by the share of each sale you keep after product and delivery costs. And if email's total monthly revenue is small, list care deserves an hour a week, not a new hire.
 
 A caution: attribution is imperfect. Some buyers read an email and purchase later on another device. Treat RPS as a consistent yardstick, not an exact truth.
 
@@ -76,7 +76,7 @@ A caution: attribution is imperfect. Some buyers read an email and purchase late
 
 *Hypothetical business; numbers are illustrative.* Tidewater Roasters sells coffee beans online. The list has grown from 8,000 to 14,000 in a year, yet monthly email revenue has barely moved from about $16,000. Blended RPS has dropped from $2.00 to roughly $1.15. Owner Dev assumes the emails have gone stale and plans a redesign.
 
-First he fills in the worksheet by source for subscribers who joined in spring.
+First he fills in the worksheet by source for subscribers who joined in the first nine months of that year, the cohorts with 90 days of history.
 
 | Source | Joined | 90-day revenue | 90-day RPS | Clicking at day 90 |
 | --- | --- | --- | --- | --- |
@@ -88,7 +88,7 @@ Then by cohort: subscribers from a year ago still spend at their usual rate. Onl
 
 This is the list-quality pattern, not content. The giveaway drew people who wanted a machine, not coffee. A redesign would have fixed nothing.
 
-Dev's decisions: end the giveaway; move its non-clickers to a short check-in and stop mailing those who stay silent; and cap paid promotion of the brew guide at $3.50 per subscriber, its demonstrated 90-day return. He also starts reporting RPS excluding the giveaway cohort so he can see the real trend.
+Dev's decisions: end the giveaway; move its non-clickers to a short check-in and stop mailing those who stay silent; and cap paid promotion of the brew guide at $1.40 per subscriber, which is its demonstrated $3.50 of 90-day revenue multiplied by the 40% of each sale he keeps after beans and postage. He also starts reporting RPS excluding the giveaway cohort so he can see the real trend.
 
 ## Common Mistakes
 
@@ -104,26 +104,26 @@ Take last month's email-attributed revenue and divide it by your average subscri
 
 ## Quiz
 
-### Q1. Your blended RPS has fallen for four months. Cohorts from last year spend as they always did, but recent cohorts, mostly from a co-registration partner, barely click. What is the right diagnosis?
-- [ ] Content, because emails have become less interesting
-- [ ] Offer, because the product is priced too high
-- [x] List quality, because the decline is confined to new subscribers from one source
-- [ ] Deliverability, because the list has grown too large
+### Q1. Your blended RPS has fallen for four months. Cohorts from last year spend as they always did, but recent cohorts, mostly from a signup form shared with another company, barely click. What is the right diagnosis?
+- [ ] Content, because the emails have become less interesting to everyone
+- [ ] Offer, because the product is now priced too high for this list
+- [x] List quality, because the drop sits in new names from one source
+- [ ] Deliverability, because the list has grown too large to reach inboxes
 
 **Why:** When older cohorts hold steady and the drop sits in recent cohorts from a specific source, the new names are the problem, not the emails or the offer.
 
 ### Q2. Subscribers from your quiz show a 90-day RPS of $6. An ad platform offers quiz signups at $9 each. What does the lesson suggest?
-- [ ] Buy as many as possible, because lists always pay off eventually
-- [x] Recognize you would be paying above demonstrated return, so either negotiate cost down or justify it with longer-term data
-- [ ] Refuse, because paid subscribers never buy
-- [ ] Switch attribution methods until the numbers work
+- [ ] Buy as many as you can, because a bigger list always pays back in the end
+- [x] Treat $9 as above demonstrated return: negotiate, or wait for longer data
+- [ ] Refuse outright, because subscribers you pay for never go on to buy
+- [ ] Switch to a more generous attribution method until the $9 looks covered
 
-**Why:** The 90-day RPS is what that source has shown it returns in that window. Paying more is a bet on later revenue you have not yet measured.
+**Why:** The 90-day RPS is what that source has shown it returns in that window, before costs. Paying more is a bet on later revenue you have not yet measured.
 
 ### Q3. RPS falls evenly across every cohort and source, while click rates stay the same as before. Where should you look?
 - [x] The offer: what you sell, its price and how often you ask
-- [ ] The signup sources
-- [ ] The subject lines
-- [ ] The sending time
+- [ ] The signup sources, since a weak one must be diluting the whole list
+- [ ] The content, since readers have plainly lost interest in the emails
+- [ ] The sending time, since people are seeing the emails too late to buy
 
 **Why:** Steady clicks mean people still engage with the emails. If they click but buy less across the board, the offer is the likely constraint.

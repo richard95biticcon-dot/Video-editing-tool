@@ -52,9 +52,14 @@ Track **retained joiners per 100 offers**:
 retained joiners per 100 offers = join rate (%) x second-month retention (%) / 100
 ```
 
-Compare it across three groups: people offered no bonus, people offered the current bonus, and people offered a candidate bonus. Then subtract the cost of the bonuses you handed out.
+Compare it across three groups: people offered no bonus, people offered the current bonus, and people offered a candidate bonus. Then price the difference:
 
-**Decision rule:** keep a bonus only if it beats the no-bonus group on retained joiners per 100 offers after its cost. A bonus that raises joins and lowers second-month retention is replaced, even when the raw sign-up count looks better.
+```text
+cost per extra retained joiner = (join rate (%) x bonus cost per joiner)
+                                 / (retained per 100 with bonus - retained per 100 without)
+```
+
+**Decision rule:** keep a bonus only if it beats the no-bonus group on retained joiners per 100 offers, and each extra retained joiner costs less than the gross profit you expect that member to bring. A bonus that raises joins and lowers second-month retention is replaced, even when the raw sign-up count looks better.
 
 ### The honesty line
 
@@ -89,7 +94,7 @@ The kit sells for $40 as a gift item, so it is honestly worth more than the firs
 | Mug and tote | 14% | 61% | 8.5 | $11 |
 | Dial-In Kit | 12% | 84% | 10.1 | $9 |
 
-The mug wins on join rate and would have been declared the winner under the old measure. On retained joiners it trails the kit, and it costs more per joiner while more of those joiners leave. The kit stays. The owner also notes the sample is small and keeps the no-bonus group running for another cycle to confirm the gap.
+The mug wins on join rate and would have been declared the winner under the old measure. On retained joiners it trails the kit, and each extra retained joiner costs about three times as much: 14 x $11 = $154 per 100 offers for 1.5 extra, about $103 each, against 12 x $9 = $108 for 3.1 extra, about $35 each. The kit stays. The owner also notes the sample is small and keeps the no-bonus group running for another cycle to confirm the gap.
 
 ## Common Mistakes
 
@@ -107,19 +112,19 @@ Write your current joining bonus at the top of a page, or "none" if you have non
 
 ### Q1. A meal-planning app offers new subscribers a free cookbook download. Joins rose, but second-month retention fell. What is the best reading?
 - [ ] The cookbook is working, because more people joined
-- [x] The bonus can be enjoyed without using the app, so it attracts people who want the gift and not the subscription
+- [x] The cookbook can be enjoyed without ever opening the app
 - [ ] The app should raise its price to filter out weak members
 - [ ] Retention falls whenever joins rise, so nothing needs changing
 
-**Why:** The cookbook fails the locked-to-use question. It buys the sign-up without starting the habit, which is the exact pattern the use test is designed to catch.
+**Why:** The cookbook fails the locked-to-use question, so it attracts people who want the gift and not the subscription. It buys the sign-up without starting the habit, which is the exact pattern the use test is designed to catch.
 
-### Q2. Offer A has a 15% join rate and 60% second-month retention. Offer B has an 11% join rate and 85% retention. Bonus costs are equal. Which do you keep?
+### Q2. Offer A has a 15% join rate and 60% second-month retention. Offer B has a 12% join rate and 85% retention. Bonus costs are equal. Which do you keep?
 - [ ] Offer A, because it produces more sign-ups
 - [ ] Neither, because the join rates are too close to tell apart
 - [ ] Offer A, because retention can be fixed later
-- [x] Offer B, because it leaves about 9.4 retained joiners per 100 offers against 9.0
+- [x] Offer B: about 10.2 retained per 100 offers against 9.0
 
-**Why:** Retained joiners per 100 offers is join rate times retention: 9.35 for B and 9.0 for A. B also brings members who are more likely to keep paying.
+**Why:** Retained joiners per 100 offers is join rate times retention: 10.2 for B and 9.0 for A. B also hands out fewer bonuses to get there.
 
 ### Q3. A language-tutoring membership learns that most early leavers never booked their first lesson. Which bonus best passes the use test?
 - [x] A placement call in the first week that ends with the first three lessons booked

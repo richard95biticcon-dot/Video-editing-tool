@@ -45,7 +45,7 @@ Export every video older than 90 days with four figures: views in the last 90 da
 
 **Compounding: do not touch what is working.** Changing the title or thumbnail of a video that is still growing risks the thing that made it grow. Instead, treat it as real estate. Rewrite the opening lines of the description, the pinned comment and the end screen so they point at your *current* offer and your best related video. Old winners very often still advertise a resource you retired.
 
-**Decaying: remake, do not patch.** You can edit a published video's text and thumbnail but you cannot replace the recording under the same address, so outdated content needs a new upload. Link the old video to the new one in its description and pinned comment, and keep the old one live.
+**Decaying: remake, do not patch.** YouTube has long let you edit a published video's text and thumbnail but not swap in a new recording under the same address, so outdated content needs a new upload. Link the old video to the new one in its description and pinned comment, and keep the old one live.
 
 **Sleeper: the content already works.** Viewers who click stay, but few click. That is a packaging problem with a cheap fix. Change the thumbnail or the title, not both, note the date, and compare click-through rate over the following 28 days against the 28 before.
 

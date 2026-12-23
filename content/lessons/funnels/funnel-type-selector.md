@@ -38,7 +38,7 @@ Replace browsing the catalogue with three questions.
 - **Considered:** they will think it over, compare, or check a budget.
 - **Major:** it needs sign-off, savings, financing or a contract.
 
-**Question 2. How cold is the traffic?** Cold means they have never heard of you. Warm means they follow you or are on your list. Hot means they have bought before or asked about this offer.
+**Question 2. How cold is the traffic?** Use the labels from "Match Your First Step to Traffic Temperature and Awareness". Cold means they have never heard of you. Warm means they arrive through someone they trust who introduced you. Hot means they already follow you, are on your list or have bought before.
 
 **Question 3. Can they decide from a page alone?** If the honest answer is no, name what they need: a **trial** (they have to use it) or a **conversation** (their situation needs assessing, or the scope is custom).
 
@@ -79,7 +79,7 @@ If the table and the count disagree, build the shorter option first. A missing s
 
 **Question 3:** Five recent customers all asked the same thing before buying: whether their existing vehicle records could be imported. They needed to see their own trucks in the system. A page is not enough; a trial is.
 
-The table says: lead funnel into trial. The belief count agrees. Searchers already believe the problem matters and that software can solve it. They are missing three beliefs: credibility, fit with their records, and price. A trial with a guided import answers the fit question directly, which no webinar could.
+The table says: lead funnel into trial. The belief count agrees. Searchers already believe the problem matters and that software can solve it. They are missing three beliefs: credibility, fit with their records, and price. Three alone would suggest a page plus a sequence, but the fit belief depends on each firm's own records, which is the case the heuristic sends to a trial. A trial with a guided import answers the fit question directly, which no webinar could.
 
 So the funnel becomes: ad, a page offering a 14-day trial with records imported for them, a three-email sequence tied to trial milestones, and an upgrade page. The webinar is shelved. The warning number: if fewer than half of trial sign-ups complete the import, a setup call gets added.
 
@@ -87,7 +87,7 @@ So the funnel becomes: ad, a page offering a 14-day trial with records imported 
 
 - **Choosing by prestige.** A longer funnel is not a better one. Choose from the three answers.
 - **Judging price by your own wallet.** Classify it by how your buyer pays, using what customers told you.
-- **One funnel for every source.** Your list and a cold audience sit in different columns. Give warm traffic the shorter path.
+- **One funnel for every source.** Your list and a cold audience sit in different columns. Give your own list the shorter path.
 - **Adding a call because calls close well.** A call is justified when the buyer's situation needs assessing, not as a default. Otherwise it caps sales at your calendar.
 
 ## Action Step
@@ -102,13 +102,13 @@ Take your main offer and your largest traffic source. Write one line for each of
 - [ ] A lead funnel followed by a five-email sequence
 - [ ] A free trial with a setup call
 
-**Why:** A pocket-sized price, warm traffic and a product that can be judged from a page leave almost no beliefs missing, so one page and a checkout is enough.
+**Why:** A pocket-sized price, hot traffic and a product that can be judged from a page leave almost no beliefs missing, so one page and a checkout is enough.
 
 ### Q2. The table suggests a presentation funnel, but your belief count shows cold visitors are missing only one belief. What should you build first?
-- [ ] The presentation, because the table overrides the count
+- [ ] The presentation, because the table was built to override the belief count
 - [ ] Both versions at once, splitting the budget evenly
 - [ ] An application funnel, to be safe
-- [x] The shorter version, then add a step if questions, refunds or abandoned checkouts rise
+- [x] The shorter version, adding a step if questions or refunds rise
 
 **Why:** The tie-breaker is the shortest funnel that can carry the belief shift; a missing step shows up in visible signals, while buyers lost to an unnecessary step are invisible.
 

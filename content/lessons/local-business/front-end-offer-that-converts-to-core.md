@@ -22,7 +22,7 @@ A stranger will not commit to "ongoing" anything with a business they have never
 
 ## The Baseline
 
-In *$100M Offers*, Alex Hormozi describes the model he taught gym owners through Gym Launch. Instead of advertising a membership, which looks the same as every other gym's membership and invites price comparison, the gym sells a defined program: a fixed number of weeks, a specific outcome, and everything needed to reach it bundled in. The buyer is comparing a result against their problem, not one monthly fee against another.
+In *$100M Offers*, Alex Hormozi describes the model he taught gym owners through Gym Launch. Instead of advertising a membership, which looks the same as every other gym's membership and invites price comparison, the gym sells a defined program: a fixed number of weeks, a specific outcome, and everything needed to reach it bundled in.
 
 Two things make this work. A specific result is easier to want than open-ended access. And a fixed term lowers the risk of saying yes, because the buyer can see where the commitment stops. The gym then earns the right to offer membership to people who have already experienced a win.
 
@@ -71,7 +71,7 @@ after that I open it to the waiting list. Would you like to keep it?"
 
 The owner replaces the discount with **First Song in 30 Days**: four weekly lessons, a loan guitar, a practice plan, and a five-minute performance for other beginners in week four. Price: $149.
 
-First intake, with no conversion step: 40 enquirers hear the offer, 14 buy (35% take rate), and 5 continue to weekly lessons (36% conversion). Most of the nine who left said they had meant to sign up and never got round to it.
+First intake, with no conversion step: 40 enquirers hear the offer, 14 buy (35% take rate), and 5 continue to weekly lessons (36% conversion).
 
 Second intake adds a 15-minute review after lesson three, booked at sign-up. The teacher plays back a recording from lesson one beside one from lesson three, asks what the student wants to play by summer, and offers the weekly plan with their current slot held until the week-four performance. Of 15 buyers, 9 continue (60%). Ninety days later 7 of the 9 are still enrolled (78%).
 
@@ -81,7 +81,7 @@ The owner now knows where to work next: take rate is the lowest of the three, so
 
 - **Selling a trial of everything.** "Try us for a month" has no result. Name one outcome instead.
 - **Making the continuation offer on the last day.** By then the buyer has finished. Make it at the review visit, with at least one session still to go.
-- **Inventing a deadline.** If the slot will not really be released, do not say it will. Use a reason that is true or use none.
+- **Inventing a deadline.** If the slot will not really be released, do not say it will.
 - **Judging the offer on sign-ups alone.** A full program that converts nobody is a busy month, not growth. Track all three numbers.
 - **Promising a result most people will not reach.** Choose a first result your delivery already achieves for most customers, and say plainly what the customer has to do.
 

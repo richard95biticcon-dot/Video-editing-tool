@@ -22,7 +22,7 @@ Money a customer has already spent with you can work as a down payment on someth
 
 ## The Baseline
 
-In *$100M Money Models*, Alex Hormozi describes the rollover upsell as taking some or all of what a customer paid for an earlier purchase and applying it toward a bigger offer. The buyer hears that their earlier money still counts. The seller gets a larger sale from a proven buyer. He applies it well beyond the ordinary upgrade: to upset customers, as a way to keep them, and to past customers, as a reason to come back.
+Alex Hormozi's rollover upsell, described in *$100M Money Models*, takes some or all of what a customer paid for an earlier purchase and applies it toward a bigger offer. The buyer hears that their earlier money still counts. The seller gets a larger sale from a proven buyer. He applies it well beyond the ordinary upgrade: to upset customers, as a way to keep them, and to past customers, as a reason to come back.
 
 What it needs added is a set of limits, and a clear line that keeps each of those uses fair.
 
@@ -61,7 +61,7 @@ The second use has a hard line. The credit is an alternative to a refund, never 
 - **Upgrade rate inside the window** = customers who upgraded before the window closed ÷ customers who bought the first offer with the credit available.
 - **Net cash per upgrader** = upgrade price minus credit, averaged across upgraders.
 
-If upgrade rate is low, look first at whether buyers were reminded before the window closed and whether they had a result from the first purchase by then. If net cash per upgrader is too thin, shorten the cap before you scrap the idea: credit a fixed portion of what was paid.
+If upgrade rate is low, look first at whether buyers were reminded before the window closed and whether they had a result from the first purchase by then. If net cash per upgrader is too thin, lower the cap before you scrap the idea: credit a fixed portion of what was paid.
 
 ## How to Apply It
 
@@ -114,7 +114,7 @@ Choose your smaller and larger offer. Write down the upgrade price, the credit a
 **Why:** Net cash is $800 and delivery costs $850. Saved acquisition cost can justify a thin margin but not a loss on every upgrade.
 
 ### Q2. A customer asks for a refund they are entitled to. Which response follows the lesson?
-- [x] Confirm the refund is available, then offer the credit toward a better-fitting option as an alternative they can decline
+- [x] Confirm the refund is available, then offer the credit as an alternative
 - [ ] Offer the credit and mention the refund only if they push back twice
 - [ ] Tell them the refund period has ended when it has not, and offer the credit instead
 - [ ] Refuse the credit, since unhappy customers should never be offered upgrades
@@ -123,8 +123,8 @@ Choose your smaller and larger offer. Write down the upgrade price, the credit a
 
 ### Q3. Upgrade rate inside the window is very low, and most buyers have not finished the first product when the window closes. What should you change first?
 - [ ] Increase the credit beyond what they paid
-- [ ] Remove the window so the credit never expires
-- [ ] Send daily reminders in the final week
-- [x] Reset the window for future buyers so it matches how long a typical customer takes to reach a result
+- [ ] Remove the window entirely so that the credit never expires for anyone
+- [ ] Send daily reminders throughout the final week before it closes
+- [x] Lengthen the window for future buyers to match the time to a result
 
 **Why:** Buyers upgrade after a result, so a window that closes before the result arrives cannot work. Fix the term for new buyers; do not drop the guardrails.

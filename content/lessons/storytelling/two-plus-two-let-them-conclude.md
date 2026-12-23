@@ -22,7 +22,7 @@ Hand an audience the parts and they will do the sum themselves, and a conclusion
 
 ## The Baseline
 
-Andrew Stanton, the Pixar writer and director, describes a principle he calls the unifying theory of two plus two in his TED talk *The Clues to a Great Story*. His argument is that audiences want to work for their meal, as long as they do not notice they are working. A storyteller should supply the elements and withhold the total. Give people two plus two and let them arrive at four.
+Andrew Stanton, the Pixar writer and director, describes a principle he calls the unifying theory of two plus two in his TED talk *The Clues to a Great Story*. His argument is that audiences want to do part of the work themselves, provided they are never made aware of doing it. A storyteller should supply the elements and withhold the total: hand over the two and the two, and leave the four to the audience.
 
 The reasoning is about engagement. A viewer who is assembling the meaning is leaning in; a viewer who has been told the meaning has nothing left to do.
 

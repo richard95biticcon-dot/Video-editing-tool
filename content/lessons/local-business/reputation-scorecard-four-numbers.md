@@ -92,7 +92,7 @@ Running the rule: Ridgeway's rating is above the median, so line 1 is false. Rec
 
 A buyer sees a 4.9 built on 38 reviews, the latest several months old, with almost no replies. Next to it is a 4.6 built on 310, with reviews from this week and an owner answering nearly every one. The 4.6 looks like the safer choice.
 
-The owner's action: the service advisor asks every customer at vehicle handover, when the repair is explained and the keys are returned, using the method from Ask for Reviews at the Peak Moment. The same week, the owner replies to the newest 20 reviews. The target for next quarter's scorecard is 12 or more reviews in the last 90 days. The owner accepts that the average may settle a little below 4.9 as more customers weigh in, and that this is fine.
+The owner's action: the service advisor asks every customer at vehicle handover, when the repair is explained and the keys are returned, using the method from Ask for Reviews at the Peak Moment. The same week, the owner replies to the newest 20 reviews. The target for next quarter's scorecard is 12 or more reviews in the last 90 days.
 
 ## Common Mistakes
 

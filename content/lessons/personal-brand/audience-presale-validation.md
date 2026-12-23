@@ -27,7 +27,7 @@ In *Will It Fly?*, Pat Flynn argues that the final test of a product idea is a t
 
 Rob Fitzpatrick's *The Mom Test* explains why the money matters. People are kind. Ask whether your idea is good and they will say yes, especially if they follow you. He separates soft signals, such as praise and statements about what someone would do in the future, from commitments: giving up something that costs them, such as time, reputation or money.
 
-Put together: do not ask the audience for opinions, ask for a commitment. The gap is in the running of it. Neither source focuses on a creator whose main asset is reputation, selling to the same people every week. For that person a clumsy presale has a cost the books do not dwell on: an audience that feels it was sold something vague, or that watched a launch quietly vanish.
+Put together: do not ask the audience for opinions, ask for a commitment. Neither source focuses on a creator whose main asset is reputation, selling to the same people every week. For that person a clumsy presale has an extra cost: an audience that feels it was sold something vague, or that watched a launch quietly vanish.
 
 ## The Upgrade
 
@@ -41,7 +41,7 @@ Between [lower number] and [number - 1]: I will [pre-decided action].
 Below [lower number]: I refund everyone and do not build it.
 ```
 
-Work out the number from what the build is worth to you, not from optimism. If the product will take 60 hours and you want the first cohort to cover that time, the number follows. Write it down and send it to a friend, so you cannot shift it later when the result is ambiguous.
+Work out the number from what the build is worth to you, not from optimism. If the product will take 60 hours and you want the first cohort to cover that time, the number follows. Send it to a friend, so you cannot shift it later.
 
 Decide the **near-miss band** now. Reasonable pre-decided actions: build a smaller version for the people who paid, after asking each one whether they still want it, or refund and retest with a different promise.
 
@@ -78,8 +78,6 @@ No pitch, I promise. I am trying to learn. What are you doing about [problem] to
 What would have had to be different for this to be an easy yes?
 ```
 
-Both scripts ask about real behavior and real reasons, which is Fitzpatrick's point applied after the test instead of before it.
-
 ### Reading the result
 
 | Result | What it means | What you do |
@@ -114,7 +112,6 @@ The debrief changes the product. Buyers did not want flash theory. Nine of them 
 - **Setting the threshold after seeing sales.** Any number looks acceptable in hindsight. Fix it first and share it.
 - **Hiding that nothing is built.** It turns an experiment into a misleading sale. Say it in the first lines.
 - **Extending the deadline.** A real deadline you move becomes fake urgency. Close when you said you would.
-- **Counting waitlist sign-ups as validation.** A free sign-up is an opinion. Only payment counts toward the threshold.
 - **Skipping the non-buyers.** They hold the reason for a miss. Ask them without pitching.
 
 ## Action Step
