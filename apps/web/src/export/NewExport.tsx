@@ -1,5 +1,5 @@
 /** Everything about the next export: which sequences, how, under what name, and what the check says about them. */
-import { aspectOf, exactFps, sequenceDuration, type Project, type Sequence } from '@cutroom/core';
+import { aspectOf, exactFps, sequenceDuration, type Project, type Sequence, type TimelineFormat } from '@cutroom/core';
 import { ChevronDown } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Thumb } from '../kit';
@@ -29,7 +29,7 @@ export function NewExport({ form, onClose }: { form: Form; onClose: () => void }
       <Versions form={form} onClose={onClose} />
       {preset.limits && <Misfits form={form} limits={preset.limits} />}
       {part === 'still' && files.length > 0 && <Moment form={form} />}
-      {part === 'edit' && <Lost files={files} />}
+      {part === 'edit' && <Lost form={form} />}
       {part === 'video' ? <Check files={files} onClose={onClose} /> : <Stops files={files} />}
     </>
   );
@@ -133,14 +133,25 @@ function Misfits({ form: { files: all, preset, settings, change, reshape }, limi
   );
 }
 
+/** How it is opened over there. */
+const WAY_IN: Record<TimelineFormat, string> = {
+  xmeml: 'In Premiere Pro: File, Import. In DaVinci Resolve: File, Import, Timeline. Final Cut Pro cannot read it: choose its own format above.',
+  fcpxml: 'In Final Cut Pro: File, Import, XML. In DaVinci Resolve: File, Import, Timeline.',
+  otio: 'In DaVinci Resolve: File, Import, Timeline. Elsewhere look for OpenTimelineIO or OTIO among the files that can be imported.',
+  edl: 'In Premiere Pro: File, Import. In DaVinci Resolve: File, Import, Timeline.',
+};
+
 /** Another editor does not know everything this one can do. */
-function Lost({ files }: { files: OutFile[] }) {
+function Lost({ form: { format, files } }: { form: Form }) {
   const project = useProject((p) => p);
-  const lost = useMemo(() => [...new Set(files.flatMap((f) => lostIn(project, f.seq.id)))], [project, files]);
+  const going = files.filter((f) => !f.stop).map((f) => f.seq);
+  const ids = going.map((seq) => seq.id).join();
+  const lost = useMemo(() => [...new Set(ids.split(',').filter(Boolean).flatMap((id) => lostIn(project, id, format)))], [project, ids, format]);
+  const rates = [...new Set(going.map((seq) => seq.fps))].join(' or ');
   return (
     <>
-      <Notice quiet>In Premiere Pro: File, Import. In DaVinci Resolve: File, Import, Timeline. Final Cut Pro cannot read it directly: open it in Resolve and export it from there for Final Cut.</Notice>
-      {lost.length > 0 && <Notice>These stay behind, because the format cannot hold them: {lost.join(', ')}. Export a finished video as well, to compare.</Notice>}
+      <Notice quiet>{WAY_IN[format.timeline!]}{format.timeline === 'edl' && rates && ` The list does not say how many frames a second it counts: where you are asked, choose ${rates}.`}</Notice>
+      {lost.length > 0 && <Notice>These do not come along, because the format cannot hold them. Export a finished video as well, to compare.{lost.map((what) => <span key={what} className={css.entry}>{what}</span>)}</Notice>}
     </>
   );
 }

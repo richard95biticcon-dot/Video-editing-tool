@@ -10,7 +10,7 @@ import { soundRole } from '../sounds';
 import { exactFps } from '../time';
 import { clipEnd, removeClip, sourceSpan } from '../timeline';
 import { Losses, type ForeignMedia, type ForeignTimelines, type Lost } from '../timelines/foreign';
-import { isMissing, isStandIn, matchMedia, suits, wantedFor } from '../timelines/match';
+import { isMissing, isStandIn, lengthDoubt, matchMedia, suits, wantedFor } from '../timelines/match';
 import { readTimelines, timelineFolder } from '../timelines/read';
 import type { Asset, Clip, Project, Sequence, Track, TrackRole } from '../types';
 import { clone } from '../util';
@@ -90,11 +90,12 @@ class Bringing {
     const standIns = new Map<string, Asset>();
     for (const file of media) {
       const named = this.chosen[file.key];
-      const match = named ? { assetId: named } : here.get(file.key);
-      if (match) {
-        const asset = this.ctx.asset(match.assetId);
+      const match = here.get(file.key);
+      if (named || match) {
+        const asset = this.ctx.asset(named ?? match!.assetId);
         if (!suits(file, asset)) throw new CommandError(`"${asset.name}" cannot stand in for "${file.name}".`, 'What is seen needs a video or a picture, and what is only heard a file with sound.');
-        this.found.set(file.key, { media: file, asset, missing: false, ...('doubt' in match && match.doubt ? { doubt: match.doubt } : {}) });
+        const doubt = named ? lengthDoubt(file, asset) : match!.doubt;
+        this.found.set(file.key, { media: file, asset, missing: false, ...(doubt ? { doubt } : {}) });
         continue;
       }
       const place = (file.path ?? file.name).toLowerCase();
@@ -149,7 +150,8 @@ class Bringing {
       const begin = media.byTimecode && moving.length ? this.beginOf(found, moving, list[0]!.fps) : later(media, asset);
       for (const { clip, fps } of list) {
         const still = asset.kind === 'image' && clip.kind !== 'audio';
-        if (clip.kind === 'audio' && !found.missing && asset.status === 'ready' && !asset.hasAudio) {
+        // Before its length is known, nothing is known about a new file.
+        if (clip.kind === 'audio' && !found.missing && (asset.duration > 0 || asset.status === 'ready') && !asset.hasAudio) {
           this.losses.add(`The sound of "${asset.name}"`, 'left out, because the file here has none', clip, fps);
           this.silent.add(clip);
           continue;
@@ -342,7 +344,7 @@ export const timelineCommands = [
         const [lost, fresh] = [assets[id]!, assets[to.get(id)!]!];
         const moving = list.filter(({ clip }) => clip.kind !== 'image');
         const begin = byClock(lost) && moving.length ? beginning(fresh, moving.map(({ clip }) => clip), moving[0]!.fps).at : later(lost, fresh);
-        const mute = fresh.kind === 'image' || (fresh.status === 'ready' && !fresh.hasAudio);
+        const mute = fresh.kind === 'image' || !fresh.hasAudio;
         const unheard = mute ? list.filter(({ clip }) => clip.kind === 'audio') : [];
         silent.push(...unheard);
         if (unheard.length) ctx.note(`"${fresh.name}" has no sound, so ${unheard.length === 1 ? 'the clip that played it is' : `${unheard.length} clips that played it are`} gone.`);
@@ -404,7 +406,6 @@ export const timelineCommands = [
           track.id = ctx.newId('trk');
           for (const clip of track.clips) {
             clip.id = ctx.clipId();
-            clip.origin = ctx.actor;
             if (clip.sequenceId) clip.sequenceId = ids.get(clip.sequenceId)!;
             if (!clip.linkId) continue;
             const link = links.get(clip.linkId) ?? ctx.newId('lnk');
@@ -415,7 +416,7 @@ export const timelineCommands = [
         for (const marker of seq.markers) marker.id = ctx.newId('mrk');
         const longest = Math.max(0, ...seq.tracks.flatMap((t) => t.clips.map(clipEnd)));
         if (seq.outPoint !== null && seq.outPoint > longest) seq.outPoint = null;
-        Object.assign(seq, { id: ids.get(id)!, name: freeName(ctx.project, seq.name === 'Timeline' ? timelineFolder(input.name) : seq.name).slice(0, 200), createdAt: ctx.now });
+        Object.assign(seq, { id: ids.get(id)!, cameFrom: read.format, name: freeName(ctx.project, seq.name === 'Timeline' ? timelineFolder(input.name) : seq.name).slice(0, 200), createdAt: ctx.now });
         ctx.project.sequences[seq.id] = seq;
       }
       const sequenceIds = main.map((s) => ids.get(s.id)!);

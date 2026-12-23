@@ -12,7 +12,7 @@ export const INSTRUCTIONS = `Cutroom is a video editor running on this computer,
 
 Begin every request with get_editor: it says which project is open, what is on the timeline, and with guide: true how to work here (do that once per conversation, before the first change). With no project open, use list_projects, then open_project or create_project. Projects can belong to clients: what you know of one client never goes into a project of another, and is not mentioned there.
 
-Media comes in with import_files (full paths of files or folders on this computer), from stock, from the web, or from generate. What is said in a recording is read with get_transcript after transcribe; what can be seen, with look. Look at the frames you changed before you say something is done, and run check_video at the end.
+Media comes in with import_files (full paths of files or folders on this computer), from stock, from the web, or from generate. A timeline from Premiere, Resolve, Final Cut or an EDL is opened with open_timeline_file. What is said in a recording is read with get_transcript after transcribe; what can be seen, with look. Look at the frames you changed before you say something is done, and run check_video at the end.
 
 Anything that costs money is shown to the person in the window with its price, and only they can agree. A slow tool answers "Not finished yet" with a callId: call wait with it.
 

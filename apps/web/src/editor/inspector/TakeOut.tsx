@@ -1,5 +1,5 @@
 /** One thing goes out of a clip, and the place shows what is behind it. Named in a word, or clicked on in the first picture. */
-import { offLength, type ModelInfo } from '@cutroom/core';
+import { beyond, offLength, type ModelInfo } from '@cutroom/core';
 import { useCallback, useState } from 'react';
 import { isAble, secondsOf, shapeFor, SUFFIX, takesAll, told, tooLong } from '../../ai/beyond';
 import { needsClick, useModels, type Made, type MakeRequest } from '../../ai/generate';
@@ -8,7 +8,7 @@ import { useSequence } from '../../state/project';
 import { Segmented } from '../../ui';
 import { MakeForm, type Words } from './MakeForm';
 import css from './making.module.css';
-import { swapIn, whenMade } from './remake';
+import { swapIn, swapWhenMade } from './remake';
 import { aimAt, nameAfter } from './requests';
 import { Group, openSection, Part } from './section';
 import type { TaskProps } from './WithAi';
@@ -33,6 +33,10 @@ export function TakeOut({ task: { id, title, words, about, action }, capability,
   /** One that would leave the rest alone, if the clip were not too long for it. */
   const careful = models.find((m) => offLength(m, seconds) === 'long');
   const complete = (request: MakeRequest) => aimAt(clip, asset, seq.fps, { ...told('erase', 'above and below', request), name: nameAfter(clip.name, SUFFIX.erase), ...(asset.role ? { role: asset.role } : {}) });
+  const note = ({ params }: MakeRequest) => {
+    const [width = 0, height = 0] = String(params?.aspect).split(':').map(Number);
+    return height && beyond({ width, height }, asset) ? 'This model has no shape like that of your picture, so its edges will change too.' : null;
+  };
   const cover = () => {
     openSection('seeing');
     openSection('seeing.follow', true);
@@ -45,8 +49,8 @@ export function TakeOut({ task: { id, title, words, about, action }, capability,
           <>
             {showable && <Segmented label="How to say what should go" value={way} options={WAYS} onChange={setWay} />}
             <MakeForm
-              key={clip.sourceIn} id={`${id} ${asset.kind}`} target={clip.id} capability={capability} words={(m) => (m.needsPrompt ? WORDS[asset.kind === 'image' ? 'image' : 'video'] : undefined)} fits={fits} fitting={fitting}
-              picture={asset} goesAt={clip.sourceIn} complete={complete} action={action} onMade={(made: Made) => whenMade(made, (result) => swapIn(clip.id, asset, result))}
+              key={`${asset.id} ${clip.sourceIn}`} id={`${id} ${asset.kind}`} target={clip.id} capability={capability} words={(m) => (m.needsPrompt ? WORDS[asset.kind === 'image' ? 'image' : 'video'] : undefined)} fits={fits} fitting={fitting} omit={['aspect']}
+              picture={asset} goesAt={clip.sourceIn} complete={complete} note={note} action={action} onMade={(made: Made) => swapWhenMade(made, (result) => swapIn(clip.id, asset, result))}
             >
               {careful && <p className={css.why}>“{careful.name}” leaves the rest as it was filmed, but takes at most {Math.ceil(careful.limits!.length![1])} seconds. Split the clip to use it. Here the whole picture is drawn anew, so look closely at faces and labels afterwards.</p>}
               {asset.kind === 'image' && <p className={css.why}>The whole picture is drawn anew, so look closely at faces and labels afterwards.</p>}

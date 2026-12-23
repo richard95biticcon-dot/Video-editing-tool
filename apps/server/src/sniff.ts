@@ -39,7 +39,8 @@ const DRAWINGS: [magic: string, inside: string, what: string, hint: string][] = 
 ];
 const DOCUMENTS: [magic: string, what: string, hint: string][] = [
   ['%PDF', 'a PDF', 'Export the page you need as PNG or JPEG.'],
-  ['PK\x03\x04', 'a ZIP archive or an office document', 'Unpack it and import the files inside.'],
+  ['PK\x03\x04', 'a ZIP archive or an office document', 'Unpack it and import the files inside. If it is a project of DaVinci Resolve, export its timeline there instead: File, Export, Timeline.'],
+  ['\xd0\xcf\x11\xe0', 'an AAF or an old office document', 'A timeline opens here as XML, FCPXML, OpenTimelineIO or an EDL, so export it as one of these.'],
   ['Rar!', 'a RAR archive', 'Unpack it and import the files inside.'],
   ['7z\xbc\xaf', 'a 7-Zip archive', 'Unpack it and import the files inside.'],
   ['\x1f\x8b', 'a compressed file or an editing project', 'Export the finished media from the program that made it, or the timeline: Premiere Pro writes one that opens here with File, Export, Final Cut Pro XML.'],

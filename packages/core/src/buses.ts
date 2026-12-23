@@ -30,7 +30,7 @@ export const busesOf = ({ buses = [] }: Buses): Bus[] => [
 ];
 
 /** Where a track plays as long as nobody chose: what it is made for, or else what most of the time on it is. */
-export function usualBus(track: Pick<Track, 'role' | 'clips'>, assets: Assets): SoundGroup {
+function usualBus(track: Pick<Track, 'role' | 'clips'>, assets: Assets): SoundGroup {
   const made = track.role && MADE_FOR[track.role];
   if (made) return made;
   const frames: Record<SoundGroup, number> = { voice: 0, music: 0, effects: 0 };

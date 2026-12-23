@@ -1,5 +1,5 @@
 import type { PlayerEvents } from '@cutroom/engine';
-import { makeAsset, makeProject, runCommand, type CommandInput, type CommandName, type Project, type Sequence } from '@cutroom/core';
+import { makeAsset, makeProject, runCommand, writeTimeline, type CommandInput, type CommandName, type Project, type Sequence } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
 import { carriedIn, kindOf, lengthsOf, othersOf, pairOf, spotOf, timelineIn, type Side } from './sides';
 import { Together, type Running } from './together';
@@ -47,6 +47,21 @@ describe('the two timelines', () => {
     expect(places.then(150)).toEqual({ at: 120, gone: true });
     expect(places.then(250)).toEqual({ at: 130 });
     expect(places.now(130)).toEqual({ at: 250 });
+  });
+
+  it('compares one that was in another program with what its file could hold, and takes changes back from that', () => {
+    const before = edit(cut(), 'add_text', { text: 'Only now', at: 1, duration: 2 });
+    const theirs = without(before, 1);
+    const { text } = writeTimeline('edl', theirs, active(theirs), ({ name }) => name);
+    const now = edit(before, 'open_timeline', { name: 'Cut.edl', text, fps: 30 });
+    const pair = pairOf(active(before), active(now), now);
+    // A list of cuts has no titles, and nobody took this one away.
+    expect(pair.comparison.differences.map((d) => `${d.what} ${d.how}`)).toEqual(['b.mp4 is gone']);
+    expect([pair.returned, pair.then]).toEqual([true, active(before)]);
+    expect([pair.places.then(30), pair.places.then(150), pair.places.then(250), pair.places.now(130)]).toEqual([{ at: 30 }, { at: 120, gone: true }, { at: 130 }, { at: 250 }]);
+    const again = edit(now, 'take_back', { from: pair.back.seq, sequences: pair.back.sequences, ids: pair.comparison.differences.map((d) => d.id) });
+    expect(pairOf(active(before), active(again), again).comparison.differences).toEqual([]);
+    expect(pairOf(active(before), active(theirs), theirs).returned).toBe(false);
   });
 
   it('rests on the last picture of the shorter one', () => {

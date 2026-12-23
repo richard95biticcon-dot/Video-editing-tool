@@ -4,7 +4,7 @@ import { useRef, useState, type CSSProperties, type PointerEvent as ReactPointer
 import { cornersAt } from '../../ai/surfaces';
 import { dragPointer } from '../../lib/pointer';
 import { beginGesture, cancelGesture, finishGesture, getProject, getSequence, select, updateGestureMany, useProjectStore } from '../../state/project';
-import { currentFrame, useTransport } from '../../state/transport';
+import { currentFrame, getPlayer, useTransport } from '../../state/transport';
 import { useView } from '../../state/view';
 import { writeOnGraphic } from '../inspector/Graphic';
 import { propertyEdits, setProperty, valueNow } from '../properties';
@@ -65,7 +65,7 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
     const scene = sceneIn(getProject(), getSequence(), clipId);
     return boxContains(scaled(box, k), p.x, p.y) && (!scene || onPiece(getProject(), getSequence(), clipId, scene, currentFrame(), into(scaled(box, k), p)));
   };
-  const under = (p: Place): DrawnLayer[] => [...layers].reverse().filter((l) => means(l) && covers(l, p));
+  const under = (p: Place): DrawnLayer[] => [...(getPlayer()?.onScreen() ?? layers)].reverse().filter((l) => means(l) && covers(l, p));
 
   const live = (e: Down, move: (p: Place, event: PointerEvent) => void, click?: () => void) =>
     dragPointer(e, {

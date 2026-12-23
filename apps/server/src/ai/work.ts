@@ -31,6 +31,8 @@ export interface WorkState {
   stopAsked?: boolean;
   /** Finished parts of a long transcription. */
   heard?: Heard[];
+  /** Library entries of the parts of a recording, in the order of the service. */
+  parts?: string[];
 }
 
 export const newState = ({ model, ...ask }: Ask, notes: string[] = []): WorkState => ({ ask: { ...ask, modelId: model.id }, requestKey: randomUUID(), sent: 0, settled: 0, steps: {}, notes: notes.join(' ') });
@@ -42,7 +44,7 @@ export const isUnderWay = ({ steps }: WorkState): boolean => Object.values(steps
 
 /** Nothing is running at the vendor any more: the next try is a new request. */
 export function startAfresh(state: WorkState): void {
-  Object.assign(state, { steps: {}, requestKey: randomUUID(), settled: state.sent, stopAsked: false });
+  Object.assign(state, { steps: {}, requestKey: randomUUID(), settled: state.sent, stopAsked: false, parts: [] });
 }
 
 /** The server is shutting down. Work at a vendor carries on and is picked up at the next start. */

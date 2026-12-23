@@ -54,6 +54,8 @@ function frame(transport: ExportRequest['transport'], n: number): Buffer {
 
 interface Line {
   socket: WebSocket;
+  /** What the server says to the call itself. */
+  greeting: ExportAck;
   /** The last thing the server says before it hangs up. */
   farewell: Promise<ExportAck>;
   /** Sends frames and resolves when all of them are answered. */
@@ -63,9 +65,9 @@ async function connect(id: string, from?: number, hand = ''): Promise<Line> {
   const socket = new WebSocket(`${own.replace('http', 'ws')}/api/exports/${id}/frames${from === undefined ? '' : `?from=${from}&hand=${hand}`}`, { origin: own });
   let last: ExportAck = { received: 0 };
   const farewell = new Promise<ExportAck>((end) => void socket.on('message', (data) => (last = JSON.parse(String(data)) as ExportAck)).on('close', () => end(last)));
-  await new Promise<void>((opened, failed) => socket.once('open', opened).once('error', failed));
+  await new Promise<void>((answered, failed) => socket.once('message', () => answered()).once('error', failed));
   return {
-    socket, farewell,
+    socket, farewell, greeting: last,
     async send(first, to, transport = 'nv12') {
       for (let n = first; n < to; n++) {
         socket.send(frame(transport, n));
@@ -176,6 +178,8 @@ describe('an export whose window is gone', () => {
     // At once, as after a reload: it waits until the first one has let go.
     expect((await left(id)).kept).toBe(STEP);
     const second = await connect(id, STEP);
+    // From then on the line is its own.
+    expect(second.greeting).toEqual({ received: STEP });
     await second.send(STEP, 100);
     await done(id);
   });

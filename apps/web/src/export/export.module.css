@@ -232,6 +232,10 @@
 .notice b {
   font-weight: 600;
 }
+.entry {
+  display: list-item;
+  margin: 3px 0 0 14px;
+}
 .notice button {
   flex: none;
   margin: -2px 0;
@@ -321,6 +325,12 @@
 .making p svg {
   flex: none;
   margin-top: 2px;
+}
+.files > .meanwhile {
+  padding-bottom: 12px;
+  border: 0;
+  color: var(--text-3);
+  text-wrap: pretty;
 }
 .ready {
   display: grid;
@@ -429,6 +439,49 @@
 }
 .together p {
   flex: 1;
+}
+.going {
+  display: grid;
+  gap: 12px;
+  color: var(--text-2);
+}
+.going ul {
+  max-height: 232px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.going li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 6px 10px;
+}
+.going li + li {
+  border-top: 1px solid var(--line);
+}
+.going b {
+  flex: 1;
+  color: var(--text);
+  font-weight: 550;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.going small {
+  color: var(--text-3);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.stayed {
+  display: grid;
+  gap: 10px;
+  color: var(--text-2);
+}
+.stayed b {
+  display: block;
+  color: var(--text);
+  font-weight: 550;
 }
 .more {
   padding: 12px 0;

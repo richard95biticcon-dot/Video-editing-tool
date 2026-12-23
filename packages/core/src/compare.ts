@@ -198,11 +198,14 @@ class Matcher {
 
   private sameContent(): void {
     const known = grouped(this.free, ({ clip }) => contentOf(clip));
-    this.best([...this.left].flatMap((was) => (known.get(contentOf(was.clip)) ?? []).flatMap((is) => {
-      const shared = filmOf(was.clip) && filmOf(is.clip) ? common(this.range(was), this.range(is)) * exactFps(this.fps) : 0;
-      if (filmOf(was.clip) && !shared) return [];
-      return [{ was, is, cost: (this.tracks.get(was.track) === is.track ? 0 : 1e7) + Math.abs(this.place(was.clip.start).at - is.clip.start) - shared }];
-    })));
+    this.best([...this.left].flatMap((was) => {
+      const { at } = this.place(was.clip.start);
+      return (known.get(contentOf(was.clip)) ?? []).flatMap((is) => {
+        const shared = filmOf(was.clip) && filmOf(is.clip) ? common(this.range(was), this.range(is)) * exactFps(this.fps) : 0;
+        if (filmOf(was.clip) && !shared) return [];
+        return [{ was, is, cost: (this.tracks.get(was.track) === is.track ? 0 : 1e7) + Math.abs(at - is.clip.start) - shared }];
+      });
+    }));
   }
 
   /** Another title or another shot where one was before. */

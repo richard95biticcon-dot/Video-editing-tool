@@ -107,8 +107,8 @@ describe('sound', () => {
 
   it('takes two mono tracks as two microphones, and a second language as a spare', async () => {
     const two = (language: string) => [...numbered(10), ...beep(0, 1), ...beep(0.5, 1), '-map', '0', '-map', '1', '-map', '2', '-ac', '1', '-metadata:s:a:0', 'language=eng', '-metadata:s:a:1', `language=${language}`, '-c:v', 'libx264', '-c:a', 'pcm_s16le'];
-    expect(await look(make(at('two.mov'), ...two('eng')))).toMatchObject({ audio: [{ index: 1 }, { index: 2 }] });
-    expect(await look(make(at('dub.mov'), ...two('deu')))).toMatchObject({ audio: [{ index: 1 }] });
+    expect(await look(make(at('two.mov'), ...two('eng')))).toMatchObject({ audio: [{ index: 1 }, { index: 2 }], channels: 2 });
+    expect(await look(make(at('dub.mov'), ...two('deu')))).toMatchObject({ audio: [{ index: 1 }], channels: 1 });
   });
 });
 
@@ -146,6 +146,8 @@ describe('refuses, and says why', () => {
     ['noise.mp4', Buffer.from(Array.from({ length: 50_000 }, (_, i) => (i * 7919 + (i >> 3)) % 251)), /unsupported/],
     ['paper.pdf', '%PDF-1.7 ...', /PDF.*PNG or JPEG/],
     ['photos.zip', 'PK\x03\x04....', /ZIP archive.*Unpack/],
+    ['launch.prproj', Buffer.from('\x1f\x8b\x08\0....', 'latin1'), /editing project.*Final Cut Pro XML/],
+    ['sound.aaf', Buffer.from('\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1', 'latin1'), /AAF.*OpenTimelineIO/],
     ['page.mp4', '<!doctype html><html><body>Sign in</body></html>', /web page/],
     ['notes.txt', 'Remember the milk', /text file/],
     ['raw.cr2', Buffer.from('II*\0\x10\0\0\0CR\x02\0', 'latin1'), /RAW photo/],

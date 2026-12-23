@@ -61,7 +61,10 @@ export interface Prepared {
   missing: string | null;
 }
 
-const NEEDS: Record<Slot, string> = { image: 'Choose a picture first', endImage: 'Choose the last picture first', video: 'Choose a video first', audio: 'Choose a voice recording first', references: 'Add the pictures it should use' };
+const NEEDS: Record<Slot, string> = { image: 'Choose a picture first', endImage: 'Choose the last picture first', video: 'Choose a video first', audio: 'Choose a recording first', references: 'Add the pictures it should use' };
+
+/** Others of its kind are told what to paint. This one would not listen. */
+export const wordless = ({ capability, needsPrompt }: ModelInfo): boolean => capability === 'outpaint-video' && !needsPrompt;
 
 /** Turns the form into a request. `fitting` are the settings that follow from the project. */
 export function prepare(job: JobKind, model: ModelInfo, { prompt, inputs, values }: Form, assets: Project['assets'], fitting: Params): Prepared {
@@ -73,9 +76,9 @@ export function prepare(job: JobKind, model: ModelInfo, { prompt, inputs, values
     // Jobs for both keep a video where a picture would be.
     const file = both ? files.image : files[slot];
     if (file) Object.assign(given, { [slot]: file });
-    else if (model.inputs.required.includes(slot)) return { request: null, missing: job.slots?.[slot]?.sound ? 'Choose what they say first' : NEEDS[slot] };
+    else if (model.inputs.required.includes(slot)) return { request: null, missing: slot === 'audio' && Object.keys(job.slots ?? {}).length > 1 ? 'Choose what they say first' : NEEDS[slot] };
   }
-  const words = job.prompt ? prompt.trim() : '';
+  const words = job.prompt && !wordless(model) ? prompt.trim() : '';
   // A presenter who reads a text needs either the text or a recording.
   if ((model.needsPrompt || (model.script && !given.audio)) && !words) return { request: null, missing: model.capability === 'voiceover' || model.script ? 'Write what should be said first' : 'Describe it first' };
   const source = assets[given.image ?? given.video ?? given.audio ?? ''];

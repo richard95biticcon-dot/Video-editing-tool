@@ -47,13 +47,19 @@ export function suits(media: ForeignMedia, asset: Asset): boolean {
   return media.hasVideo ? asset.kind !== 'audio' : asset.kind !== 'image' && (asset.hasAudio || asset.status !== 'ready');
 }
 
+const sameLength = (media: ForeignMedia, asset: Asset): boolean | null => (asset.kind === 'image' || media.kind === 'image' || !asset.duration ? null : near(media.duration, asset.duration, 0.25));
+/** Even a file that was chosen by hand can be another cut of the same thing. */
+export const lengthDoubt = (media: ForeignMedia, asset: Asset): string | undefined => (sameLength(media, asset) === false ? `It is ${seconds(media.duration!)} long there and ${seconds(asset.duration)} here.` : undefined);
+
+/** Whether a path leads to this very file, or to the copy of it that lies with the project. */
+const leadsTo = (path: string, { id, linkedPath }: Asset): boolean => (linkedPath ? plain(path) === plain(linkedPath) : path.replace(/\\/g, '/').includes(`/media/${id}/`));
+
 function compare(media: ForeignMedia, asset: Asset): { points: number; doubt?: string } {
-  const still = asset.kind === 'image' || media.kind === 'image';
-  const [length, start] = [still || !asset.duration ? null : near(media.duration, asset.duration, 0.25), near(media.startsAt, asset.startsAt, 0.1)];
+  const [length, start] = [sameLength(media, asset), near(media.startsAt, asset.startsAt, 0.1)];
   const exact = namesOf(asset).some((name) => plain(name) === plain(media.name));
-  const points = (media.path && asset.linkedPath && plain(media.path) === plain(asset.linkedPath) ? 16 : 0) + (exact ? 4 : 0) + (length ? 3 : 0) + (start ? 3 : 0)
+  const points = (media.path && leadsTo(media.path, asset) ? 16 : 0) + (exact ? 4 : 0) + (length ? 3 : 0) + (start ? 3 : 0)
     + (media.width === asset.width && media.height === asset.height ? 1 : 0) - (length === false ? 2 : 0) - (start === false ? 2 : 0);
-  const doubt = length === false ? `It is ${seconds(media.duration!)} long there and ${seconds(asset.duration)} here.` : undefined;
+  const doubt = lengthDoubt(media, asset);
   return { points, ...(doubt ? { doubt } : {}) };
 }
 
@@ -74,9 +80,10 @@ export function matchMedia(media: readonly ForeignMedia[], list: readonly Asset[
     const named = exact.length ? exact : search(byBare, fileStem);
     // Another name, but the same length and the same timecode: somebody renamed it.
     const alike = named.length || !file.startsAt || !file.duration ? [] : usable(list).filter((a) => a.startsAt && near(file.startsAt, a.startsAt, 0.02) && near(file.duration, a.duration, 0.1));
-    const [best, second] = [...named, ...alike].map((asset) => ({ asset, ...compare(file, asset) })).sort((a, b) => b.points - a.points);
+    // Of files that are equally good, the one that was brought in for this timeline came last.
+    const [best, second] = [...named, ...alike].map((asset) => ({ asset, ...compare(file, asset) })).sort((a, b) => b.points - a.points || b.asset.createdAt - a.asset.createdAt);
     if (!best) continue;
-    const doubt = best.doubt ?? (alike.length ? `It is called "${best.asset.name}" here, but length and timecode are the same.` : second?.points === best.points ? 'Several files here have this name.' : undefined);
+    const doubt = best.doubt ?? (alike.length ? `It is called "${best.asset.name}" here, but length and timecode are the same.` : second?.points === best.points ? 'Several files here have this name. This is the one that came last.' : undefined);
     out.set(file.key, { assetId: best.asset.id, ...(doubt ? { doubt } : {}) });
   }
   return out;

@@ -57,6 +57,23 @@ describe('a request', () => {
     expect(prepare(jobOf('presenter'), face, form({ inputs: { image: 'pic', audio: 'gone' } }), assets, {}).missing).toBe('Choose what they say first');
   });
 
+  it('hears a film as well as a recording, and names parts only when somebody does', () => {
+    const split = model('split-sound', { needsPrompt: false, inputs: { required: ['audio'], optional: [] } });
+    expect(prepare(jobOf('split'), split, form({}), assets, {}).missing).toBe('Choose a recording first');
+    expect(prepare(jobOf('split'), split, form({ inputs: { audio: 'vid' } }), assets, {}).request).toEqual({ capability: 'split-sound', modelId: 'x/one', name: 'talk', params: {}, inputs: { audio: 'vid' } });
+    expect(prepare(jobOf('split'), split, form({ prompt: 'the host, the guest', inputs: { audio: 'say' } }), assets, {}).request!.prompt).toBe('the host, the guest');
+    expect(jobOf('split')).toMatchObject({ places: false, shelved: true });
+    const other = model('change-voice', { needsPrompt: false, inputs: { required: ['audio'], optional: [] } });
+    expect(prepare(jobOf('other-voice'), other, form({ inputs: { audio: 'vid' } }), assets, {}).request).toMatchObject({ name: 'talk, another voice', role: 'voiceover' });
+  });
+
+  it('sends no words to a model that paints without them', () => {
+    const film = (needsPrompt: boolean) => prepare(jobOf('wider'), model('outpaint-video', { needsPrompt, inputs: { required: ['video'], optional: [] } }), form({ prompt: 'More of the counter.', inputs: { video: 'vid' } }), assets, {});
+    expect(film(true).request?.prompt).toBe('More of the counter.');
+    expect(film(false)).toMatchObject({ missing: null, request: { name: 'talk, wider', inputs: { video: 'vid' } } });
+    expect(film(false).request).not.toHaveProperty('prompt');
+  });
+
   it('lets a presenter read a text or speak a recording', () => {
     const reader = model('avatar', { needsPrompt: false, script: true, inputs: { required: [], optional: ['audio'] } });
     expect(prepare(jobOf('presenter'), reader, form({}), assets, {}).missing).toBe('Write what should be said first');

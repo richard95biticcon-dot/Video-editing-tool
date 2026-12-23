@@ -345,6 +345,7 @@ export class Importer implements MediaCare {
         r.facts!.audio = [];
         Object.assign(r.asset, { hasAudio: false });
         delete r.asset.audioCodec;
+        delete r.asset.channels;
       };
     }
     if (sound.duration <= 0) throw new ServerError('unsupported', 'nothing in it can be decoded', 'Try to play it in another player.', 422);
@@ -438,10 +439,10 @@ export class Importer implements MediaCare {
 
 /** The part of an asset that follows from the file. */
 export function describe(facts: NonNullable<AssetRecord['facts']>, sizeBytes: number): Partial<Asset> {
-  const { kind, mime, duration, fps, startsAt, video, audio, audioCodec } = facts;
+  const { kind, mime, duration, fps, startsAt, video, audio, audioCodec, channels } = facts;
   return {
     kind, mime, duration, fps, sizeBytes, width: video?.width ?? 0, height: video?.height ?? 0, hasVideo: kind === 'video', hasAudio: audio.length > 0,
-    ...(startsAt === undefined ? {} : { startsAt }), ...(video ? { videoCodec: video.codec } : {}), ...(audioCodec ? { audioCodec } : {}), ...(facts.loops ? { loops: true } : {}),
+    ...(startsAt === undefined ? {} : { startsAt }), ...(video ? { videoCodec: video.codec } : {}), ...(audioCodec ? { audioCodec } : {}), ...(channels ? { channels } : {}), ...(facts.loops ? { loops: true } : {}),
   };
 }
 

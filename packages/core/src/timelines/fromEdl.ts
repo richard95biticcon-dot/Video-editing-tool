@@ -5,7 +5,7 @@
  */
 import { CommandError } from '../commands/define';
 import { exactFps, frameOfTimecode } from '../time';
-import { clipEnd } from '../timeline';
+import { clipEnd, trimTail } from '../timeline';
 import type { Clip } from '../types';
 import { fileNameOf, heldLevel, kindOf, linkUp, pathFrom, Reading, tidyName, transitionAround, type ForeignMedia, type ForeignTimelines } from './foreign';
 import { markerColor } from './fromOtio';
@@ -135,7 +135,7 @@ export function readEdl(text: string, wanted?: number): ForeignTimelines {
 
   const lanes = new Map<string, Clip[]>();
   const pairs: [Clip, Clip][] = [];
-  for (const event of events) {
+  for (const [i, event] of events.entries()) {
     const [start, end] = event.record.map((code) => frame(code) - zero) as [number, number];
     const { way, marker } = event;
     if (marker) {
@@ -144,7 +144,10 @@ export function readEdl(text: string, wanted?: number): ForeignTimelines {
     }
     for (const { at, color, name } of event.locators) reading.marker(seq, frame(at) - zero, 0, name, markerColor(color));
     const length = way === 'D' || way.startsWith('W') ? event.length : 0;
-    const black = /^(BL|BLACK)$/i.test(event.reel);
+    const black = isBlack(event);
+    // The line before a dissolve says what it comes out of.
+    const from = length ? events[i - 1] : undefined;
+    const dark = from?.number === event.number && isBlack(from);
     const named = way === 'D' ? 'dissolve' : `Wipe ${way.slice(1)}`;
     const made: Clip[] = [];
     if (!lanesOf(event.channels).length && !/^NONE$/i.test(event.channels)) reading.lose(`An event on "${tidyName(event.channels)}"`, 'left out', { name: tidyName(event.name ?? event.reel), start }, fps);
@@ -153,15 +156,21 @@ export function readEdl(text: string, wanted?: number): ForeignTimelines {
       lanes.set(lane, clips);
       const last = clips.at(-1);
       const before = last && clipEnd(last) === start ? last : undefined;
-      // Black is where there is nothing.
+      // Black is where there is nothing. The clip before it plays on while it disappears.
       if (black && length && before) {
-        if (before.kind === 'audio') before.audio.fadeOut = Math.min(length, before.duration);
-        else before.transitionOut = transitionAround(reading, named, start, start - Math.min(length, before.duration), start, before, fps);
+        trimTail(before, length, fps);
+        if (before.kind === 'audio') before.audio.fadeOut = length;
+        else before.transitionOut = transitionAround(reading, named, start + length, start, start + length, before, fps);
       }
       if (black || end <= start) continue;
       const clip = clipOf(reading, event, lane.startsWith('V') ? 'video' : 'audio', start, end - start, frame, fps);
-      if (length && clip.kind === 'audio' && !before) clip.audio.fadeIn = Math.min(length, clip.duration);
-      else if (length) clip.transitionIn = transitionAround(reading, named, start, start, start + Math.min(length, clip.duration), clip, fps);
+      if (length && clip.kind === 'audio' && (dark || !before)) clip.audio.fadeIn = Math.min(length, clip.duration);
+      else if (length && dark && before) {
+        // One goes to black and the next comes out of it at once: here that is one transition.
+        const gone = before.transitionOut?.duration ?? 0;
+        delete before.transitionOut;
+        clip.transitionIn = transitionAround(reading, 'Dip to Black', start, start - gone, start + Math.min(length, clip.duration), clip, fps);
+      } else if (length) clip.transitionIn = transitionAround(reading, named, start, start, start + Math.min(length, clip.duration), clip, fps);
       if (way.startsWith('K')) reading.lose('A key, a picture laid over another one', 'an ordinary cut', clip, fps);
       clips.push(clip);
       made.push(clip);
@@ -173,6 +182,8 @@ export function readEdl(text: string, wanted?: number): ForeignTimelines {
   linkUp(reading, pairs);
   return reading.done(wanted ? {} : { guessedFps: true });
 }
+
+const isBlack = ({ reel }: Event): boolean => /^(BL|BLACK)$/i.test(reel);
 
 function clipOf(reading: Reading, event: Event, kind: 'video' | 'audio', start: number, duration: number, frame: (code: string) => number, fps: number): Clip {
   const rate = exactFps(fps);
@@ -186,12 +197,19 @@ function clipOf(reading: Reading, event: Event, kind: 'video' | 'audio', start: 
   if (clip.kind === 'image') return clip;
   const [from, to] = event.source.map(frame) as [number, number];
   const covered = Math.abs(to - from);
-  // Without a word about the speed, more footage than there is time for says it as well.
-  const speed = event.speed !== undefined ? event.speed / rate : covered > 1 && Math.abs(covered - duration) > 2 ? covered / duration : 1;
+  const speed = speedOf(event.speed === undefined ? undefined : event.speed / rate, covered, duration, rate);
   if (speed !== 1) setSpeed(reading, clip, speed, fps);
   const needed = duration * Math.abs(speed);
   clip.sourceIn = Math.max(0, clip.reversed && Math.abs(covered - needed) > 2 ? from - needed : Math.min(from, to)) / rate;
   return clip;
+}
+
+/** Without a word about the speed, more footage than there is time for says it as well. And over a long clip it says it better than a word with one decimal. */
+function speedOf(told: number | undefined, covered: number, duration: number, rate: number): number {
+  const taken = covered / duration;
+  if (told === undefined) return covered > 1 && Math.abs(covered - duration) > 2 ? taken : 1;
+  const same = Math.abs(Math.abs(told) - taken) < 0.06 / rate + 1 / duration;
+  return same && (covered === duration || duration > 20 * rate) ? Math.sign(told) * taken : told;
 }
 
 function mediaOf(reading: Reading, { reel, name, file }: Event, kind: 'video' | 'audio'): ForeignMedia {
@@ -199,7 +217,8 @@ function mediaOf(reading: Reading, { reel, name, file }: Event, kind: 'video' | 
   const tape = /^AX$/i.test(reel) ? '' : reel;
   const path = file && pathFrom(file);
   const own = tidyName((path && fileNameOf(path)) || name || tape, 'Clip');
-  const key = `${own}|${tape}`;
+  // Files in different folders can have the same name.
+  const key = `${path || own}|${tape}`;
   const known = reading.media.get(key);
   if (known) {
     if (kind === 'audio') known.hasAudio = true;

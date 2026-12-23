@@ -1,6 +1,7 @@
 import { PanelRightClose, SlidersHorizontal, Sparkles } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Copilot } from '../ai/Copilot';
+import { startFilms } from '../films/maker';
 import { listen } from '../lib/shortcuts';
 import { ErrorBoundary } from '../shell/ErrorBoundary';
 import { setView, useView } from '../state/view';
@@ -24,6 +25,7 @@ export function Editor() {
   const [size, setSize] = useState({ width: 1440, height: 850 });
   const { leftTab, leftOpen, leftWidth, rightTab, rightOpen, rightWidth, timelineHeight, clipList, clipListWidth, notes } = useView();
   useEffect(() => listen(EDITOR_SHORTCUTS), []);
+  useEffect(startFilms, []);
   useLayoutEffect(() => {
     const observer = new ResizeObserver(([entry]) => setSize({ width: entry!.contentRect.width, height: entry!.contentRect.height }));
     observer.observe(root.current!);

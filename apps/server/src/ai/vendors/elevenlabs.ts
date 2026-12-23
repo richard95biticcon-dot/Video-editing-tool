@@ -131,7 +131,7 @@ const longest = ({ length, inputs }: Ask) => Math.max(length, inputs.audio?.dura
 export const elevenlabs: Vendor = {
   id: 'elevenlabs',
   name: 'ElevenLabs',
-  unlocks: 'Natural voiceovers with exact caption timing, transcription, sound effects, music, voice cleaning and voice cloning',
+  unlocks: 'Natural voiceovers with exact caption timing, transcription, sound effects, music, voice cleaning, voice changing and voice cloning',
   keyUrl: 'https://elevenlabs.io/app/settings/api-keys',
   keyHint: 'sk_…',
   dashboard: 'https://elevenlabs.io/app/usage',
@@ -206,6 +206,23 @@ export const elevenlabs: Vendor = {
         const { path, mime } = await task.sound();
         return form([['audio', { path, type: mime }]]);
       }),
+    },
+    {
+      id: 'elevenlabs/voice-changer-v2', provider: 'elevenlabs', capability: 'change-voice', name: 'Eleven Voice Changer v2', tier: 'best', isDefault: true, needsPrompt: false, inputs: { required: ['audio'], optional: [] },
+      about: 'Says the same thing in another voice, with the pauses, the emphasis and the mood of the recording. Takes every voice of your account, also copies.',
+      params: [VOICE, STABILITY, LIKENESS, flag('clean', 'Take out the background first', false, 'Music, noise and echo would otherwise be taken for a part of the voice.'), SEED, ...RANGE],
+      price: { unit: 'minute', usd: 0.12 }, rights: TERMS, limits: { length: [0, 300] },
+      run: async (task) => {
+        const { params } = task;
+        const send = sound(`/v1/voice-changer/${encodeURIComponent(String(params.voiceId))}?output_format=mp3_44100_128`, async () => {
+          const { path, mime } = await task.sound();
+          return form([
+            ['audio', { path, type: mime }], ['model_id', 'eleven_voice_changer_v2'], ['voice_settings', JSON.stringify({ stability: params.stability, similarity_boost: params.similarity })], ['remove_background_noise', String(params.clean)],
+            ...Object.entries(seedOf(params)).map(([key, value]): FormField => [key, String(value)]),
+          ]);
+        });
+        return send(task);
+      },
     },
     {
       id: 'elevenlabs/lipsync_v1', provider: 'elevenlabs', capability: 'lipsync', name: 'Eleven Lipsync', tier: 'standard', needsPrompt: false, inputs: { required: ['video', 'audio'], optional: [] },

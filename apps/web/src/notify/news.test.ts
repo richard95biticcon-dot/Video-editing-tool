@@ -21,6 +21,16 @@ it('waits for what was started together with it and then says it once', () => {
   const all = [...pictures, job('Lid')];
   expect(newsOf(all, all, 'Halden')).toEqual({ tell: [{ kind: 'generate', title: '3 files are ready.', body: 'Pan, Egg, Lid', tag: 'Pan' }], wait: [] });
 });
+it('names the thing once it is done, and not what was done to it', () => {
+  const [pan, egg, talk] = [job('a', { title: 'Making "Pan"' }), job('b', { title: 'Making "Egg"' }), job('c', { kind: 'transcribe', title: 'Transcribing "talk.mp4"', createdAt: 20_000, updatedAt: 90_000 })];
+  expect(newsOf([pan!], [pan!], 'Halden').tell[0]!.title).toBe('"Pan" is ready.');
+  expect(newsOf([pan!, egg!], [], 'Halden').tell[0]!.body).toBe('"Pan", "Egg"');
+  expect(newsOf([talk!], [], 'Halden').tell[0]!.title).toBe('The transcript of "talk.mp4" is ready.');
+  expect(newsOf([{ ...pan!, status: 'failed' }], [], 'Halden').tell[0]!.title).toBe('Making "Pan" did not finish.');
+  const [call, song] = ['call.mp3', 'song "Two" apart.mp3'].map((name) => job(name, { kind: 'split', title: `Taking "${name}" apart` }));
+  expect(newsOf([call!], [], 'Halden').tell[0]!.title).toBe('The parts of "call.mp3" are ready.');
+  expect(newsOf([call!, song!], [], 'Halden').tell).toMatchObject([{ title: '2 recordings are ready.', body: '"call.mp3", "song "Two" apart.mp3"' }]);
+});
 it('does not wait for other work, or for something that was started later', () => {
   const film = job('here_1', { kind: 'export', title: 'Launch film.mp4' });
   const others = [job('Pan', { status: 'running' }), job('here_2', { kind: 'export', status: 'running', createdAt: 20_000 })];

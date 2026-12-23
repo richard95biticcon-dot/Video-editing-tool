@@ -1,4 +1,4 @@
-import { adNamed, clipEnd, footprintOf, sequenceDuration } from '@cutroom/core';
+import { adNamed, clipEnd, footprintOf, sequenceDuration, timelineFormat, writeTimeline } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
 import { Film } from '../review/testing';
 import { PRESETS, presetOf, printLimits, shapeFor } from './presets';
@@ -304,6 +304,15 @@ describe('ffmpeg', () => {
     expect(why('mp3', ['libshine'])).toBeNull();
     expect(why('webm', ['libvpx-vp9'])).not.toBeNull();
     // These need nothing but this window.
-    for (const id of ['wav', 'jpg', 'png', 'srt', 'xml']) expect(why(id, null)).toBeNull();
+    for (const id of ['wav', 'jpg', 'png', 'srt', 'xml', 'fcpxml', 'otio', 'edl']) expect(why(id, null)).toBeNull();
+  });
+});
+
+describe('a timeline for another program', () => {
+  it('gets the ending by which this and other programs know it', () => {
+    const f = film();
+    const ways = FORMATS.filter(({ part }) => part === 'edit');
+    expect(ways.map(({ timeline }) => timeline)).toEqual(['xmeml', 'fcpxml', 'otio', 'edl']);
+    for (const { ext, timeline } of ways) expect(timelineFormat(`cut.${ext}`, writeTimeline(timeline!, f.project, f.seq, ({ name }) => `file://localhost/${name}`).text)).toBe(timeline);
   });
 });

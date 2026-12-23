@@ -548,7 +548,7 @@ const lowest = (values: Float32Array): Float32Array => values.map((v, i) => {
 });
 
 /** The movement that takes one place to the other. */
-function between(from: Place, to: Place): Move {
+export function between(from: Place, to: Place): Move {
   const [size, turn] = [Math.sqrt((to.width * to.height) / (from.width * from.height)), to.turn - from.turn];
   const [a, b] = [size * Math.cos(turn), size * Math.sin(turn)];
   return { a, b, x: to.x - a * from.x + b * from.y, y: to.y - b * from.x - a * from.y };

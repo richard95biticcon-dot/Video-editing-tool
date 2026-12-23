@@ -13,11 +13,11 @@ All of these are written, tested, and looked at in the page. "Not tried" is what
 
 | Part | Where | Not tried, or known to be missing |
 | - | - | - |
-| Project document, 187 edits, undo, captions, looks, transitions, building ads and clips | `packages/core` | |
+| Project document, 190 edits, undo, captions, looks, transitions, building ads and clips | `packages/core` | |
 | Marketing library: 79 hooks, 24 angles, 18 structures, 49 shots, 25 calls to action, 17 placements, 65 rules | `packages/core/src/marketing` | Rules and placements are of December 2026 and age |
 | Picture engine, decoding, sound, playback, export | `packages/engine` | Only tried with software graphics, where an export runs at 3 to 11 frames a second. A real graphics card should be far quicker, but nobody has measured it |
 | Media server: files, folders, smooth copies, projects, tasks, exports | `apps/server/src` | macOS and Windows |
-| Keys, prices, limits, 80 models (70 of six services, 10 free ones on this computer), the Claude proxy, built-in sounds, music and scratch voice | `apps/server/src/ai` | Every real service. Requests follow the documentation and pass against strict stand-ins |
+| Keys, prices, limits, 89 models (79 of six services, 10 free ones on this computer), the Claude proxy, built-in sounds, music and scratch voice | `apps/server/src/ai` | Every real service. Requests follow the documentation and pass against strict stand-ins |
 | Free models in the browser: words, people, faces, plain backgrounds, cut out by click | `apps/web/src/local` | Words (Whisper) ran here with the smallest model on 47 seconds of real speech; the app downloads the next size up. People cut-outs have soft edges and fail on a white backdrop |
 | Timeline, preview, shortcuts, menus | `apps/web/src/editor` | |
 | Inspector | `apps/web/src/editor/inspector` | Lip sync, clean voice, restyle and sharpen with a real result |
@@ -66,7 +66,7 @@ Described in `docs/briefs/fourth-round.md`. Its code is in the repository, also 
 | - | - | - |
 | O. Stickers, drawn marks, sign-offs, charts, a scene from a description | `web/src/editor/panels/elements`, `core/src/{cards,readyScenes.ts}`, `engine/src/raster/stickers` | Finished. Words typed inside an opened scene do not move its other pieces, and the running band of words stops after 16 seconds |
 | P. Clients kept apart, layouts, learned rules, macros, trimming with both pictures, reference stills | `web/src/{clients,macros}`, `web/src/editor/{layouts,trim,stills}` | Finished. Whether the real Claude proposes rules at the right moment is not known |
-| Q. A shot between two shots, longer shots, takes in one place, a sound for a picture; like another video, built like another ad | `web/src/ai/{onward,like,manner}.ts`, `core/src/{onward,pace,beats}.ts`, `core/src/commands/{onward,alternates}.ts` | Finished, with pretend services. The documentation of fal and ElevenLabs could not be opened from here, so there are no new models |
+| Q. A shot between two shots, longer shots, takes in one place, a sound for a picture; painting beyond the edges, taking something out; like another video, built like another ad | `web/src/ai/{onward,like,manner,beyond}.ts`, `core/src/{onward,pace,beats}.ts`, `core/src/commands/{onward,alternates}.ts` | Finished, with pretend services. The documentation of fal could not be opened from here: the fields of these models come from what a search shows of its pages, see `docs/research/vendor-apis.md` |
 | R. Drawn masks, a clip inside another, something laid on a screen, correcting one place | `core/src/{inside,surface,follow}.ts`, `web/src/local/{plane,planeFilm,snap}.ts`, `web/src/editor/preview/{drawing,mark,place}.ts`, `web/src/editor/inspector/{Mask,Surface}.tsx` | Finished |
 | R. Less noise, no flicker, smooth slow motion; as effects: less noise, smoother skin, a straighter lens | `server/src/ai/local/{noise,steady,repair}.ts`, `web/src/repairs`, `engine/src/gl/effects.ts` | Finished. Tried on films spoiled on purpose, not on real dark or flickering footage |
 
@@ -77,9 +77,13 @@ Described in `docs/briefs/fifth-round.md`.
 | Part | Where | State |
 | - | - | - |
 | One timeline inside another and apart again; the smooth cut; own caption styles in the studios; every shape can become any other | `core/src/commands/nesting.ts`, `core/src/jumps.ts`, `engine/src/gl/flow.ts`, `web/src/editor/panels/captions/UsualCaptions.tsx` | Finished |
-| S. Exports that go on after the page was closed, heavy sections that play smoothly | `web/src/export`, `server/src/exporter.ts` | Being written |
-| T. Groups in the mixer, timelines from Premiere, Resolve and Final Cut | `core/src/buses.ts`, `engine/src/audio`, `core/src/xmeml.ts` | The groups are finished. Opening and writing timelines of other programs is being written |
+| S. Exports that carry on after a reload, a crash or a stopped server, and in a hidden tab; the list of finished files; heavy sections drawn ahead | `web/src/{export,films}`, `server/src/{exporter,awake,remover}.ts`, `core/src/sections.ts` | Finished. Interrupted exports were compared with undisturbed ones: a master copy is the same byte for byte. That a Mac stays awake meanwhile was not tried on one |
+| T. Groups in the mixer; timelines from and for Premiere, Resolve and Final Cut; what was changed in one that comes back; missing files | `core/src/buses.ts`, `core/src/timelines`, `core/src/commands/timelines.ts`, `web/src/foreign` | Finished. No file that one of these programs wrote was at hand, and none of ours was opened in them |
 | U. Colours that a look leaves alone, times of single caption words, going over captions with Claude, system messages when an assistant waits | `core/src/{kept,strong}.ts`, `engine/src/gl/grade.ts`, `web/src/editor/inspector/{Kept,WordTimes}.tsx`, `web/src/editor/panels/captions/GoOver.tsx`, `web/src/notify` | Finished, with a pretend Claude |
+
+| V. Framing that switches between whoever speaks and both people, with captions that go to the right half | `core/src/{floor,seams,reframe}.ts` | Finished, tried with drawn faces only |
+| V. Speaking to the copilot instead of typing | `web/src/ai/chat/voice.ts` | Finished, with a pretend microphone and a pretend model. Not tried: the speech model on short commands, Safari and Firefox. Its keys can clash on a Mac and can be changed in Settings |
+| V. The same words in another voice; a recording taken apart into voice, music and effects. What comes back late is measured and put in step | `web/src/ai/newSound.ts`, `core/src/{align,sameSound}.ts`, `core/src/commands/parts.ts` | Finished, with pretend services. Fields as in Q |
 
 ## Next, in this order
 
@@ -93,7 +97,7 @@ Described in `docs/briefs/fifth-round.md`.
 ## Last full check, 23 December 2026
 
 On Linux, without a graphics card and without real keys:
-- All 3679 tests, the types, and every test in the browser pass. The rest of this list is of 22 December.
+- All 4252 tests, the types, and every test in the browser pass. The rest of this list is of 22 December.
 - Clips: a talk of 4:51 became three clips, exported as 1080x1920 H.264 at -14 LUFS.
 - Ads: six files became five ads of 33 seconds with the person kept in the picture. One was exported and checked.
 - With pretend services: keys, reading a product page, five voices, five pictures with the price asked first, three ads, a copilot message.
@@ -140,11 +144,15 @@ On Linux, without a graphics card and without real keys:
 - Of a Photoshop file, effects, adjustment layers and smart filters are named, not drawn.
 - Files on Google Drive above about 100 MB have to be downloaded in the browser first.
 - 5.1 sound is mixed to stereo with a quieter centre.
+- Noise and room that a sound group takes out are facts of a recording, so a group skips timelines that lie in it.
 - `.cube` files that hold both a curve and a cube are refused.
 
 **Export**
-- When the server stops during an export, start it again from the export window.
-- Finished files can be downloaded and copied, not deleted, from the app.
+- With an ffmpeg that has no libx264, an interrupted H.264 export starts from the beginning.
+- Sections that were drawn ahead are drawn again after the app was updated.
+- An EDL holds one track of pictures and two of sound. XML, FCPXML and OpenTimelineIO hold more, but no outlines of titles and no ducked music. The export window
+  lists what is lost before the file is written.
+- When a timeline comes back from another program while the own one is open, its changes are listed there, not taken over.
 
 **AI and money**
 - Hedra and HeyGen have models without a published price. The app always asks before using them.
@@ -152,6 +160,9 @@ On Linux, without a graphics card and without real keys:
 - Deleting a clip that is still being made does not stop the work or its cost. Cancel it in the task list.
 - If the server stops while a service is answering, the task ends as "unknown" and the money is not in the list of costs.
 - Requests to the services ignore a proxy set in the environment.
+- A recording of more than six minutes cannot be taken apart in one go. Of parts that came back too short nothing goes on the timeline; they are in the library.
+- Telling speakers apart by itself needs ElevenLabs. Without it the names are set by hand.
+- Without a key, the parts of an ad that is copied are told by English words only.
 
 ## Trying it without keys
 

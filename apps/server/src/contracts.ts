@@ -92,6 +92,8 @@ export interface Media {
   /** Puts the finished file into a reserved entry and runs the normal import: probe, proxy, waveform, thumbnails. */
   fulfil(projectId: string, assetId: string, media: NewMedia, patch?: Partial<Asset>): Promise<Asset>;
   fail(projectId: string, assetId: string, message: string): Promise<Asset>;
+  /** Keeps something that was found out about a file. */
+  note(projectId: string, assetId: string, facts: Partial<Asset>): Promise<Asset>;
   asset(projectId: string, assetId: string): Promise<Asset>;
   /** Absolute path of a stored file. Throws not_found when it does not exist. */
   file(projectId: string, assetId: string, file: MediaFile): Promise<string>;

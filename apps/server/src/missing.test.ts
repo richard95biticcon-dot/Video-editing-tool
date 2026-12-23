@@ -44,9 +44,9 @@ describe('timelines of other programs', () => {
   it('are handed on as they are, and nothing is made from them', async () => {
     const path = at('Launch.xml');
     writeFileSync(path, XMEML);
-    expect(await services.intake.link(projectId, path)).toEqual({ assets: [], bins: [], skipped: [], timelines: [{ name: 'Launch.xml', text: XMEML }] });
+    expect(await services.intake.link(projectId, path)).toEqual({ assets: [], bins: [], skipped: [], timelines: [{ name: 'Launch.xml', text: XMEML, path }] });
     writeFileSync(path, Buffer.from(`\ufeff${XMEML}`, 'utf16le'));
-    expect((await services.intake.link(projectId, path)).timelines).toEqual([{ name: 'Launch.xml', text: XMEML }]);
+    expect((await services.intake.link(projectId, path)).timelines).toEqual([{ name: 'Launch.xml', text: XMEML, path }]);
   });
 
   it('come out of a folder together with its media, other papers do not', async () => {

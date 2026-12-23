@@ -1,6 +1,6 @@
 /** What the app can do: keys, tools, menus, the AI, settings and the pages of the studios. What lies in the panels is in panels.ts. */
 import { audibleClips, clipEnd, findClip, mainTrack, openRemarks, sequenceDuration } from '@cutroom/core';
-import { AppWindow, ArrowRight, BadgeDollarSign, BookmarkPlus, Bot, ChartColumn, Columns2, Command, Copy, FolderInput, Gauge, GraduationCap, History, Home, ImageUp, Import, Inbox, Keyboard, KeyRound, Layers, Link, ListChecks, ListRestart, ListVideo, Megaphone, MessageSquareShare, MessageSquareText, MousePointerClick, Music, Palette, PanelLeft, PanelsTopLeft, PenLine, Podcast, Scissors, Settings2, Sparkles, Tags, Users, Video, type LucideIcon } from 'lucide-react';
+import { AppWindow, ArrowRight, BadgeDollarSign, BookmarkPlus, Bot, ChartColumn, Columns2, Command, Copy, FileInput, FileOutput, FileSearch, FolderInput, Gauge, GraduationCap, History, Home, ImageUp, Import, Inbox, Keyboard, KeyRound, Layers, Link, ListChecks, ListRestart, ListVideo, Megaphone, MessageSquareShare, MessageSquareText, MousePointerClick, Music, Palette, PanelLeft, PanelsTopLeft, PenLine, Podcast, Scissors, Settings2, Sparkles, Tags, Users, Video, type LucideIcon } from 'lucide-react';
 import { speakToCopilot } from '../ai/chat/voice';
 import { openBrandKit } from '../brandkit';
 import { belongsEntry, openClientWindow } from '../clients';
@@ -25,7 +25,9 @@ import { useStills } from '../editor/stills/store';
 import { clipEntries } from '../editor/timeline/menus';
 import { sequenceEntries } from '../editor/timeline/Toolbar';
 import { trackMenu } from '../editor/timeline/TrackHeader';
+import { pickPreset } from '../export/form';
 import { openPage } from '../export/showing';
+import { findMissing, missingFiles } from '../foreign/store';
 import { show } from '../home/shown';
 import { ACTIONS } from '../keys/catalog';
 import { go, type Mode } from '../lib/router';
@@ -39,7 +41,7 @@ import { openWindow, saveThis } from '../shelf/windows';
 import { openSettings, type SettingsPage } from '../state/app';
 import { getProject, getSequence, run, select, useProjectStore } from '../state/project';
 import { useTransport } from '../state/transport';
-import { pickAndImport, reportImport } from '../state/uploads';
+import { pickAndImport, reportImport, TIMELINE_TYPES } from '../state/uploads';
 import { askCopilot, openExport, openGenerate, openLeft, setView, useView } from '../state/view';
 import { lacksTakes, putTakes } from '../studios/ads/media/recorded';
 import { goTo, useOpen, writeLike } from '../studios/ads/state';
@@ -89,10 +91,10 @@ const macros = (): Entry[] => under('Again', ListRestart, [
 // ---------------------------------------------------------------------------------------------------------------------
 // Menus
 
-/** The entries of a menu as one list. What lies in a menu inside of it is named after both. */
+/** The entries of a menu as one list. What lies in a menu inside of it is named after both, unless its own name is enough. */
 const flat = (entries: MenuEntry[], path = ''): Choice[] => entries.flatMap((entry) => {
   if (!entry || entry === 'line' || 'heading' in entry) return [];
-  if ('items' in entry) return flat(entry.items, `${path}${entry.label}: `);
+  if ('items' in entry) return flat(entry.items, entry.clear ? path : `${path}${entry.label}: `);
   return [{ ...entry, label: `${path}${entry.label}`.replace(/…$/, '') }];
 });
 type Choice = Extract<MenuEntry, { run: () => void }>;
@@ -140,7 +142,7 @@ function trackEntries(): Entry[] {
 
 const TIMELINE_WORDS: [RegExp, string][] = [
   [/^New sequence/, 'create timeline vertical square wide landscape portrait'], [/^Copy into another shape/, 'duplicate resize aspect ratio reformat version'], [/^Duplicate/, 'copy sequence version'],
-  [/^Shorter/, 'cutdown cut down 30 15 6 seconds make it shorter'], [/^Put another/, 'nest nested compound combine join merge timelines intro outro end card insert sequence'], [/^(Another language|Lines in)/, 'translate dub dubbing localise localize foreign say again correct'], [/^Fill from a table/, 'csv spreadsheet batch data template variables fields'], [/^Update/, 'versions variants bring changes'], [/^What changed/, 'compare difference diff before after earlier version versions side by side wipe take back revert what did i change'], [/^Delete/, 'remove sequence'],
+  [/^Shorter/, 'cutdown cut down 30 15 6 seconds make it shorter'], [/^Put another/, 'nest nested compound combine join merge timelines intro outro end card insert sequence'], [/^(Another language|Lines in)/, 'translate dub dubbing localise localize foreign say again correct'], [/^Fill from a table/, 'csv spreadsheet batch data template variables fields'], [/^Update/, 'versions variants bring changes'], [/^What changed/, 'compare difference diff before after earlier version versions side by side wipe take back revert what did i change editor premiere resolve final cut came back'], [/^Delete/, 'remove sequence'],
 ];
 
 function timelineMenu(): Entry[] {
@@ -172,7 +174,7 @@ const JOBS: [id: string, label: string, words: string][] = [
 const making = (group: string, label: string): string => (/^From /.test(label) ? `Make: ${group} ${label.toLowerCase()}` : `Make: ${label.toLowerCase()}`);
 /** What the things that can be made are called elsewhere. */
 const MADE: Partial<Record<string, string>> = {
-  presenter: 'avatar talking head person spokesperson ugc creator', 'image-words': 'picture photo thumbnail', 'image-picture': 'picture product photo change', voiceover: 'text to speech tts narration speaker', 'copy-voice': 'clone', music: 'song track',
+  presenter: 'avatar talking head person spokesperson ugc creator', 'image-words': 'picture photo thumbnail', 'image-picture': 'picture product photo change', voiceover: 'text to speech tts narration speaker', 'copy-voice': 'clone', 'other-voice': 'another voice changer speech to speech convert swap speaker disguise anonymous', split: 'separate stems take apart unmix isolate voice music effects vocals instrumental karaoke speakers', music: 'song track',
   'cut-out': 'background removal remove transparent', sharpen: 'upscale enhance resolution 4k', change: 'restyle replace background', erase: 'remove object inpaint person logo clean plate', wider: 'outpaint extend expand uncrop reframe fill frame black bars', lips: 'lip sync lipsync dub translate', clean: 'noise reduction denoise',
 };
 
@@ -239,6 +241,8 @@ function places(mode: Mode): Entry[] {
       { id: 'project.folder', label: 'Import a folder', words: 'upload add media footage directory', icon: FolderInput, run: bring(true) },
       { id: 'project.link', label: 'Import from a link or a path', detail: 'Also a sharing link of Google Drive or Dropbox.', words: 'url web address download add media onedrive cloud shared', icon: Link, run: byLink },
       { id: 'project.podcast', label: 'Bring in an episode of a podcast', detail: 'From its web page, its page on Apple Podcasts, or its feed.', words: 'rss feed itunes import link show recording download', icon: Podcast, run: byLink },
+      { id: 'project.foreign', label: 'Open a timeline from another program', detail: 'Premiere Pro, DaVinci Resolve, Final Cut Pro and others: XML, FCPXML, OpenTimelineIO or EDL.', words: 'import avid fcp otio project sequence conform interchange exchange', icon: FileInput, run: () => void pickAndImport({ accept: TIMELINE_TYPES }).catch(reportImport) },
+      { id: 'project.missing', label: 'Find missing files', detail: 'Show the folder they are in now. Cuts and effects stay.', words: 'offline lost relink reconnect moved media red disk drive footage', icon: FileSearch, blocked: !missingFiles().length && 'No file is missing.', run: findMissing },
       { id: 'project.doubles', label: 'Find doubles in the library', detail: 'Files that show or play the same.', words: 'duplicate copy twice same similar takes clean tidy up space media', icon: Copy, run: tidy('doubles') },
       { id: 'project.takes', label: 'Compare takes', detail: 'Two to four pictures or videos side by side, playing together. Keep the best one.', words: 'versions variants alternatives generations next to each other pick choose best better favourite favorite shot which one is ab test split screen', icon: Columns2, run: () => openTakesOfSelection(useMedia.getState().picked) },
       { id: 'project.roles', label: 'Say what each file is', detail: 'B-roll, talking to camera, product and so on.', words: 'sort tag label role describe classify organise organize tidy up media library', icon: Tags, run: tidy('roles') },
@@ -252,6 +256,7 @@ function places(mode: Mode): Entry[] {
       { id: 'project.learned', label: 'What the brand has learned', detail: 'Rules from what you corrected, which the AI keeps to.', words: 'memory remember rules house style guide never always preferences teach learn corrections brand kit', icon: GraduationCap, run: () => openBrandKit('learned') },
       { id: 'project.product', label: 'Keep this product for the next project', detail: 'Its facts, offer, proof, people and pictures.', words: 'save product library catalogue catalog reuse again other projects ads shelf yours brief', icon: BookmarkPlus, blocked: lacks('product', getProject(), getSequence(), []) ?? false, run: () => saveThis('product') },
       { id: 'project.check', label: 'Check for problems before it goes out', detail: 'The export window lists them.', words: 'review platform rules policy compliance safe zones claims loudness mistakes warnings', icon: ListChecks, run: () => openExport() },
+      { id: 'project.onward', label: 'Go on in another editing program', detail: 'The timeline as a file for Premiere Pro, DaVinci Resolve, Final Cut Pro and others: XML, FCPXML, OpenTimelineIO or EDL.', words: 'export avid fcp otio sequence interchange exchange hand over handoff round trip conform finish', icon: FileOutput, run: () => { pickPreset('edit'); openExport(); } },
       ...exportRows(),
       { id: 'project.show', label: 'Show it to someone', detail: 'One file with finished videos in it. Notes and approvals come back.', words: 'client customer feedback review link approve approval sign off comments send share page html proof', icon: MessageSquareShare, run: () => openPage() },
       { id: 'project.notes', label: 'Notes on this timeline', detail: 'What should change, each at its moment, beside the picture.', words: 'feedback comments client review approval annotations remarks list', icon: MessageSquareText, run: () => on('edit', showNotes) },

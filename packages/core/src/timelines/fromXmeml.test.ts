@@ -160,6 +160,15 @@ describe('what the format allows', () => {
     expect(seq.tracks.map((t) => t.clips[0]!.audio.channels)).toEqual(['left', 'right']);
   });
 
+  it('takes the same balance on both sides of a stereo sound for the balance of the whole', () => {
+    const side = (id: string, channel: number, type: string, pan: number): string => `<clipitem id="${id}" premiereChannelType="${type}"><name>${id}</name><start>0</start><end>50</end><in>0</in><out>50</out>${file('a')}<sourcetrack><mediatype>audio</mediatype><trackindex>${channel}</trackindex></sourcetrack><filter><effect><effectid>audiopan</effectid><parameter><parameterid>pan</parameterid><value>${pan}</value></parameter></effect></filter></clipitem>`;
+    const heard = (type: string, left: number, right: number) => read(around('', `<track>${side('l', 1, type, left)}</track><track>${side('r', 2, type, right)}</track>`)).sequences[0]!.tracks.map((t) => [t.clips[0]!.audio.channels, t.clips[0]!.audio.pan]);
+    expect(heard('stereo', 0.4, 0.4)).toEqual([['stereo', 0.4]]);
+    expect(heard('stereo', 1, 1)).toEqual([['stereo', 1]]);
+    expect(heard('stereo', -1, 1)).toEqual([['stereo', 0]]);
+    expect(heard('mono', 0, 0)).toEqual([['left', 0], ['right', 0]]);
+  });
+
   it('gives way where clips lie over each other, and says so', () => {
     const found = read(around(`<track>${item('a', '<start>0</start><end>50</end><in>0</in><out>50</out>', file('f'))}${item('b', '<start>40</start><end>80</end><in>0</in><out>40</out>', file('f'))}${item('c', '<start>45</start><end>60</end><in>0</in><out>15</out>', file('f'))}</track>`));
     expect(places(found.sequences[0]!, 'video')).toEqual([['video a 0-50', 'video b 50-80']]);

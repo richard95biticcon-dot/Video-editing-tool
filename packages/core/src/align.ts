@@ -3,7 +3,7 @@
  * moment to moment, which costs little even for hours. Then exactly, by the sound itself in a few places.
  */
 import { Fft } from './fft';
-import { byteToPeak, type Peaks } from './peaks';
+import { byteToPeak, peakToByte, type Peaks } from './peaks';
 
 /** Steps the loudness of both recordings is compared in, together. Longer recordings get longer steps. */
 const MOST_STEPS = 2 ** 20;
@@ -235,4 +235,38 @@ export async function matchRecordings(a: Recording, b: Recording): Promise<Match
     if (match) return match;
   }
   return null;
+}
+
+/** Seconds: the steps in which a result is compared with its recording, how far off it is looked for, and what nobody would notice. */
+const [FINE, FAR, NOTICED] = [0.005, 0.6, 0.01];
+/** How alike the loudness of both has to be, and how much more so than without any shift. */
+const [ALIKE, CLEARLY] = [0.5, 0.02];
+
+/**
+ * Seconds by which everything comes later in `made` than in the recording it was made from (negative: sooner). It goes by how loud both are from moment
+ * to moment, so it holds as well when another voice says the words. Zero when nothing can be told, or when nobody would notice.
+ */
+export function lateness(recording: Float32Array, made: Float32Array, rate: number): number {
+  const bucket = Math.round(rate * FINE);
+  const [x, y] = [recording, made].map((sound) => {
+    const data = Uint8Array.from({ length: Math.floor(sound.length / bucket) }, (_, i) => peakToByte(sound.subarray(i * bucket, (i + 1) * bucket).reduce((most, v) => Math.max(most, Math.abs(v)), 0)));
+    return contour({ data, bucket, sampleRate: rate }, 1, Math.round(SLOW / FINE));
+  }) as [Float64Array, Float64Array];
+  const likeness = (shift: number): number => {
+    let [both, a, b] = [0, 0, 0];
+    for (let i = Math.max(0, -shift); i < Math.min(x.length, y.length - shift); i++) {
+      const [v, w] = [x[i]!, y[i + shift]!];
+      both += v * w;
+      a += v * v;
+      b += w * w;
+    }
+    return a && b ? both / Math.sqrt(a * b) : 0;
+  };
+  const reach = Math.round(FAR / FINE);
+  let [best, found] = [likeness(0) + CLEARLY, 0];
+  for (let shift = -reach; shift <= reach; shift++) {
+    const alike = likeness(shift);
+    if (alike > best) [best, found] = [alike, shift];
+  }
+  return best >= ALIKE && Math.abs(found) * FINE >= NOTICED && Math.abs(found) < reach ? (found * bucket) / rate : 0;
 }

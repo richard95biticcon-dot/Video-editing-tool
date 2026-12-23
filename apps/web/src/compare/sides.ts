@@ -1,5 +1,5 @@
 /** The two timelines of a comparison: which belong together, where a moment of one is in the other, and what sets them apart in words. */
-import { atRate, clockTime, compare, footprintOf, placesIn, sequenceDuration, type Comparison, type Difference, type DifferenceKind, type Place, type Project, type Sequence } from '@cutroom/core';
+import { atRate, clockTime, compareTimelines, footprintOf, placesIn, sequenceDuration, type Compared, type Comparison, type Difference, type DifferenceKind, type Place, type Project, type Sequence } from '@cutroom/core';
 import { plural } from '../lib/format';
 
 /** `now` is the open timeline. `then` is what it is compared with. */
@@ -27,6 +27,10 @@ export function othersOf({ sequences }: Pick<Project, 'sequences'>, seq: Sequenc
 
 export interface Pair {
   comparison: Comparison;
+  /** What a difference is taken back from. */
+  back: Compared['then'];
+  /** One of them came from another program, and only what its file can hold was compared. */
+  returned: boolean;
   /** The earlier timeline at the frame rate of the open one, so that a frame lasts as long on both sides. */
   then: Sequence;
   /** Where a frame of one side is on the other. */
@@ -43,11 +47,12 @@ const within = (place: (frame: number) => Place, seq: Sequence) => {
 };
 
 /** `from` is the project that `earlier` is in, when it is not the one of today. */
-export function pairOf(earlier: Sequence, now: Sequence, project: Pick<Project, 'assets' | 'sequences'>, from: Pick<Project, 'sequences'> = project): Pair {
-  const comparison = compare(earlier, now, project, earlier, from);
-  const then = atRate(earlier, now.fps);
-  const back = new Map([...comparison.became].flatMap(([was, is]) => is.map((id): [string, string[]] => [id, [was]])));
-  return { comparison, then, places: { then: within(placesIn(footprintOf(then), now, comparison.became), now), now: within(placesIn(footprintOf(now), then, back), then) } };
+export function pairOf(earlier: Sequence, now: Sequence, project: Project, from: Project = project): Pair {
+  const { comparison, then: back, now: { seq: is }, returned } = compareTimelines(earlier, now, project, from);
+  const was = atRate(back.seq, now.fps);
+  const before = new Map([...comparison.became].flatMap(([a, b]) => b.map((id): [string, string[]] => [id, [a]])));
+  const places = { then: within(placesIn(footprintOf(was), is, comparison.became), is), now: within(placesIn(footprintOf(is), was, before), was) };
+  return { comparison, back, returned, then: atRate(earlier, now.fps), places };
 }
 
 /** The side that has more of a difference, where it begins there, and a moment inside of it at which nothing is just coming in. */
@@ -71,4 +76,6 @@ export function lengthsOf({ length: { then, now } }: Comparison, other?: string)
   if (clockTime(then) === clockTime(now)) return `Both are ${clockTime(now)} long.`;
   return `It is ${clockTime(now)} long${other ? `, "${other}" ${clockTime(then)}` : ` and was ${clockTime(then)}`}.`;
 }
+/** What a list leaves out when one of the two came from another program. */
+export const leftOutOf = (cameIn: string, other: string): string => `"${cameIn}" came from another program. What its file cannot hold of "${other}" is not listed, because nobody changed it.`;
 export const carriedIn = ({ carried }: Comparison): string => (carried ? `${plural(carried, 'more clip')} only moved along.` : '');

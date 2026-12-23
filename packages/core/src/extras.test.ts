@@ -5,7 +5,7 @@ import { describeLibrary, describeSequence, describeSpoken } from './describe';
 import { decodePeaks, encodePeaks } from './peaks';
 import { captionCues, parseSubtitles, toSrt, toVtt } from './subtitles';
 import { parseTimecode, secondsToFrames, timecode, framesToSeconds, floorFrame } from './time';
-import { toXmeml } from './xmeml';
+import { writeTimeline } from './timelines/write';
 import type { Project, Transcripts } from './index';
 
 const transcripts: Transcripts = { ast_talk: { assetId: 'ast_talk', language: 'en', provider: 'test', words: [{ text: 'Hello', start: 0.5, end: 0.9 }, { text: 'there.', start: 0.9, end: 1.3 }, { text: 'Second', start: 2.4, end: 2.8 }, { text: 'thought.', start: 2.8, end: 3.3 }] } };
@@ -64,13 +64,14 @@ describe('hand-off files', () => {
   });
   it('writes well-formed Premiere/Resolve XML and admits what it leaves out', () => {
     const project = sample();
-    const { xml, lost } = toXmeml(project, Object.values(project.sequences)[0]!, (a) => `file://localhost/media/${encodeURIComponent(a.name)}`);
-    expect(xml).toContain('<in>0</in><out>120</out>');
+    const { text: xml, lost } = writeTimeline('xmeml', project, Object.values(project.sequences)[0]!, (a) => `file://localhost/media/${encodeURIComponent(a.name)}`);
+    expect(xml).toMatch(/<in>0<\/in>\s*<out>120<\/out>/);
     expect(xml).toContain('talk &lt;1&gt;.mp4');
-    expect(xml.match(/<clipitem /g)).toHaveLength(2);
+    // The picture, and each side of its sound.
+    expect(xml.match(/<clipitem /g)).toHaveLength(3);
     // Every tag that opens must close.
     const stack: string[] = [];
-    for (const [, close, tag, selfClose] of xml.replace(/<\?.*?\?>|<!.*?>/g, '').matchAll(/<(\/?)([a-z]+)[^>]*?(\/?)>/gi)) {
+    for (const [, close, tag, selfClose] of xml.replace(/<\?.*?\?>|<!.*?>/g, '').matchAll(/<(\/?)([a-z]\w*)[^>]*?(\/?)>/gi)) {
       if (selfClose) continue;
       if (close) expect(stack.pop()).toBe(tag);
       else stack.push(tag!);

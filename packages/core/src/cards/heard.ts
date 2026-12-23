@@ -104,13 +104,17 @@ export function heardMedia(project: Project, seq: Sequence, seen = new Set<strin
   return [...new Set(found)];
 }
 
+const isVoice = (assets: Project['assets'], track: Track, clip: Clip): boolean => clip.kind === 'sequence' || talks(track, assets[clip.assetId ?? '']);
+/** Whether there is a voice anywhere on the sequence. */
+export const isSpoken = (seq: Sequence, assets: Project['assets']): boolean =>
+  heardTracks(seq, assets).some((track) => track.clips.some((clip) => isHeard(clip) && (clip.kind === 'sequence' || assets[clip.assetId ?? '']?.hasAudio) && isVoice(assets, track, clip)));
+
 /**
  * The level at several timeline positions (frames, also between two of them), each over `span` seconds: 0 is silence, 1 as
  * loud as the recording gets. "voice" leaves music and effects out, unless there is nothing else on the sequence.
  */
 export function heardLevels(hearing: Hearing, seq: Sequence, what: 'voice' | 'all', frames: readonly number[], span: number): number[] {
   const { assets } = hearing.project;
-  const voice: Only = (track, clip) => clip.kind === 'sequence' || talks(track, assets[clip.assetId ?? '']);
-  const spoken = what === 'voice' && heardTracks(seq, assets).some((track) => track.clips.some((clip) => isHeard(clip) && (clip.kind === 'sequence' || assets[clip.assetId ?? '']?.hasAudio) && voice(track, clip)));
-  return frames.map((frame) => levelAt(hearing, seq, frame, span, spoken ? voice : () => true));
+  const only: Only = what === 'voice' && isSpoken(seq, assets) ? (track, clip) => isVoice(assets, track, clip) : () => true;
+  return frames.map((frame) => levelAt(hearing, seq, frame, span, only));
 }

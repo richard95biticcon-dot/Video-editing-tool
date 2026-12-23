@@ -4,12 +4,15 @@
  */
 import { createServer } from 'node:http';
 import { execFileSync } from 'node:child_process';
-import { createReadStream, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { createReadStream, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { Readable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
+import { Ffmpeg } from '../../apps/server/src/ffmpeg';
+import { Films } from '../../apps/server/src/films';
 import { findTools } from '../../apps/server/src/locate';
+import { Paths } from '../../apps/server/src/paths';
 import { tar, untar } from '../../apps/server/src/tar';
 import * as core from '../../packages/core/src/index';
 import { makeClients } from './clients';
@@ -89,11 +92,16 @@ function make(kind: core.ProjectKind, name: string): core.Project {
 }
 
 const projects = new Map((['edit', 'ad', 'clip'] as const).map((k) => [`prj_${k}`, { project: make(k, { edit: 'Launch film', ad: 'Halden pan ads', clip: 'Episode 41 clips' }[k]), rev: 1, jobs: [] as core.Job[], assets: new Map<string, core.Asset>() }]));
+/** An export that another project plays as footage. */
+const FOOTAGE = 'job_8';
 projects.get('prj_edit')!.jobs.push(
   { id: 'job_1', projectId: 'prj_edit', kind: 'generate', title: 'Pour shot, slow push-in', status: 'running', progress: 0.4, createdAt: Date.now() - 40000, updatedAt: Date.now(), provider: 'fal', modelId: 'fal/kling', estimateUsd: 1.18, message: 'Rendering at the vendor' },
   { id: 'job_2', projectId: 'prj_edit', kind: 'export', title: 'Launch film 9x16', status: 'done', progress: 1, createdAt: Date.now() - 400000, updatedAt: Date.now() - 300000, downloadUrl: '/media/tall.mp4', fileName: 'Launch film 9x16.mp4', sizeBytes: 8512000 },
   { id: 'job_4', projectId: 'prj_edit', kind: 'export', title: 'Launch film 16x9', status: 'done', progress: 1, createdAt: Date.now() - 7600000, updatedAt: Date.now() - 7500000, downloadUrl: '/media/wide.mp4', fileName: 'Launch film 16x9.mp4', sizeBytes: 3120000 },
   { id: 'job_5', projectId: 'prj_edit', kind: 'export', title: 'Launch film master', status: 'done', progress: 1, createdAt: Date.now() - 9600000, updatedAt: Date.now() - 9500000, downloadUrl: '/media/tall.mp4', fileName: 'Launch film master.mov', sizeBytes: 412000000 },
+  // Two that are older. The first cannot be deleted.
+  { id: FOOTAGE, projectId: 'prj_edit', kind: 'export', title: 'Launch film teaser', status: 'done', progress: 1, createdAt: Date.now() - 45 * 864e5, updatedAt: Date.now() - 45 * 864e5, downloadUrl: '/media/tall.mp4', fileName: 'Launch film teaser.mp4', sizeBytes: 5240000 },
+  { id: 'job_9', projectId: 'prj_edit', kind: 'export', title: 'Launch film first cut', status: 'done', progress: 1, createdAt: Date.now() - 12 * 864e5, updatedAt: Date.now() - 12 * 864e5, downloadUrl: '/media/tall.mp4', fileName: 'Launch film first cut.mp4', sizeBytes: 9870000 },
   // One that stopped in the middle, and one that another window draws.
   { id: 'job_6', projectId: 'prj_edit', kind: 'export', title: 'Launch film 4x5', status: 'failed', idle: true, progress: 0.62, createdAt: Date.now() - 700000, updatedAt: Date.now() - 600000, fileName: 'Launch film 4x5.mp4', error: { code: 'browser', message: 'The picture of "phone b-roll.mov" is damaged at 0:07.', hint: 'Import the file again, then carry on.' } },
   { id: 'job_7', projectId: 'prj_edit', kind: 'export', title: 'Launch film YouTube', status: 'running', progress: 0.35, createdAt: Date.now() - 60000, updatedAt: Date.now(), fileName: 'Launch film YouTube.mp4', message: '164 of 465 frames' },
@@ -110,6 +118,7 @@ const aspect: core.ModelParam = { key: 'aspect', label: 'Shape', type: 'select',
 const quality: core.ModelParam = { key: 'resolution', label: 'Resolution', type: 'select', default: '720p', options: ['720p', '1080p'].map((v) => ({ value: v, label: v })) };
 const m = (id: string, capability: core.Capability, name: string, about: string, price: core.ModelInfo['price'], more: Partial<core.ModelInfo> = {}): core.ModelInfo => ({ id, provider: id.split('/')[0] as core.ProviderId, capability, name, about, tier: 'standard', needsPrompt: true, inputs: { required: [], optional: [] }, params: [], price, available: true, ...more });
 const inBrowser = { free: true, inBrowser: true, needsPrompt: false, isDefault: true } as const;
+const listens: Partial<core.ModelInfo> = { needsPrompt: false, inputs: { required: ['audio'], optional: [] } };
 const MODELS: core.ModelInfo[] = [
   m('fal/flux-2', 'text-to-image', 'FLUX 2', 'Sharp product pictures and scenes', { unit: 'image', usd: 0.03 }, { isDefault: true, params: [aspect] }),
   m('google/gemini-nano-banana-3', 'edit-image', 'Nano Banana 3', 'Puts your product into a new scene and keeps it true to the photo', { unit: 'image', usd: 0.04 }, { isDefault: true, inputs: { required: ['image'], optional: ['references'], maxReferences: 4 }, params: [aspect] }),
@@ -120,6 +129,12 @@ const MODELS: core.ModelInfo[] = [
   m('local/computer-voice', 'voiceover', 'Computer voice', 'A placeholder to time the edit. Not for publishing', null, { free: true, params: [] }),
   m('elevenlabs/scribe_v3', 'transcribe', 'Scribe v3', 'Accurate words, timings and speakers', { unit: 'hour', usd: 0.4 }, { isDefault: true, needsPrompt: false, inputs: { required: ['audio'], optional: [] } }),
   m('local/whisper', 'transcribe', 'Whisper in your browser', 'Free and private, slower', null, { ...inBrowser, isDefault: false, inputs: { required: ['audio'], optional: [] } }),
+  m('elevenlabs/isolator', 'clean-voice', 'Voice Isolator', 'Leaves only the voice', { unit: 'minute', usd: 0.12 }, { ...listens, isDefault: true }),
+  m('elevenlabs/voice-changer-v2', 'change-voice', 'Eleven Voice Changer v2', 'Says the same thing in another voice, with the pauses, the emphasis and the mood of the recording', { unit: 'minute', usd: 0.12 }, { ...listens, tier: 'best', isDefault: true, limits: { length: [0, 300] }, params: [
+    { key: 'voiceId', label: 'Voice', type: 'text', default: 'v1' }, { key: 'stability', label: 'Steadiness', type: 'number', default: 0.5, min: 0, max: 1, step: 0.05 }, { key: 'clean', label: 'Take out the background first', type: 'toggle', default: false, about: 'Music, noise and echo would otherwise be taken for a part of the voice.' },
+  ] }),
+  m('fal/chatterbox-hd-voice-changer', 'change-voice', 'Chatterbox HD', 'Says the same thing in one of nine voices, for two cents a minute', { unit: 'minute', usd: 0.02 }, { ...listens, tier: 'fast', params: [{ key: 'voice', label: 'Voice', type: 'select', default: 'Aurora', options: ['Aurora', 'Blade', 'Britney', 'Carl', 'Cliff', 'Richard', 'Rico', 'Siobhan', 'Vicky'].map((v) => ({ value: v, label: v })) }] }),
+  m('fal/seed-audio-1.5-split', 'split-sound', 'Seed Audio 1.5', 'Takes a recording apart into the voice, the music and the effects, each in a file of its own', { unit: 'minute and part', usd: 0.05 }, { ...listens, tier: 'best', isDefault: true, limits: { length: [2, 360] } }),
   m('elevenlabs/sfx', 'sound-effect', 'ElevenLabs sound effects', 'Any sound you can describe', { unit: 'item', usd: 0.08 }, { isDefault: true, params: [seconds(2, 22)] }),
   m('local/sound', 'sound-effect', 'Built-in sounds', 'Whooshes, pops, clicks and hits', null, { free: true, needsPrompt: false, params: [{ key: 'sound', label: 'Sound', type: 'select', default: 'whoosh', options: ['whoosh', 'pop', 'click', 'ding', 'riser', 'impact', 'room', 'rain', 'wind', 'sea'].map((v) => ({ value: v, label: v })) }] }),
   m('elevenlabs/music', 'music', 'Eleven Music', 'Full tracks from a description', { unit: 'minute', usd: 0.5 }, { isDefault: true, params: [seconds(30, 300)] }),
@@ -141,8 +156,8 @@ const priceOf = (r: core.GenerateRequest) => {
   const model = MODELS.find((x) => x.id === r.modelId)!;
   const p = model.price;
   if (!p) return { model, usd: 0, explain: 'Free: this is made on your computer.' };
-  const { from, to, seconds: length = 5 } = r.params ?? {};
-  const units = p.unit === 'second' ? (to ? Number(to) - Number(from) : Number(length)) : p.unit === 'minute' ? Number(r.params?.seconds ?? 30) / 60 : p.unit === 'hour' ? 0.01 : p.unit === 'thousand characters' ? (r.prompt?.length ?? 0) / 1000 : 1;
+  const { from, to, seconds: length = projects.get(r.projectId)?.project.assets[r.inputs?.video ?? '']?.duration ?? 5 } = r.params ?? {};
+  const units = p.unit === 'second' ? (to ? Number(to) - Number(from) : Number(length)) : p.unit.startsWith('minute') ? (Number(r.params?.seconds ?? (to ? Number(to) - Number(from) : 30)) / 60) * (p.unit === 'minute' ? 1 : 3) : p.unit === 'hour' ? 0.01 : p.unit === 'thousand characters' ? (r.prompt?.length ?? 0) / 1000 : 1;
   return { model, usd: units * p.usd, explain: `${Number(units.toFixed(2))} × ${p.usd} USD per ${p.unit}.` };
 };
 const sockets = new Set<{ send(data: string): void }>();
@@ -155,24 +170,42 @@ const assetOf = (entry: Entry, id: string) => entry.assets.get(id) ?? entry.proj
 const change = (entry: Entry, id: string, fields: Partial<core.Asset>) => { const next = { ...assetOf(entry, id), ...fields }; entry.assets.set(id, next); publish({ type: 'asset', projectId: entry.project.id, asset: next }); return next; };
 const stand = (kind: core.AssetKind): Partial<core.Asset> => kind === 'image' ? { width: 1200, height: 1200, files: { original: '/media/product.png', poster: '/media/product.poster.jpg' } } : kind === 'audio' ? { duration: 9, hasAudio: true, hasVideo: false, files: { original: '/media/voice.mp3', peaks: '/media/voice.peaks' } } : { duration: 5, width: 720, height: 1280, fps: 30, files: { original: '/media/tall.mp4', proxy: '/media/tall.mp4', thumbs: '/media/tall.sheet.jpg', poster: '/media/tall.poster.jpg', peaks: '/media/tall.peaks' }, thumbs: { cols: 8, rows: 8, count: 5, interval: 1, width: 160, height: 284 } };
 
+/** What comes of the sound of a file: as long as the part of it that was sent, and as loud. */
+const heardFrom = (entry: Entry, r: core.GenerateRequest): Partial<core.Asset> => {
+  const { files, duration, id } = assetOf(entry, (r.inputs?.audio ?? r.inputs?.video)!);
+  const { from = 0, to = 0 } = r.params ?? {};
+  return { kind: 'audio', files: { original: files.original, ...(files.peaks ? { peaks: files.peaks } : {}) }, duration: (Number(to) || duration) - Number(from), hasAudio: true, hasVideo: false, status: 'ready', ai: { provider: 'fal', model: priceOf(r).model.id, capability: r.capability, params: r.params, sourceAssetIds: [id] } as never };
+};
+/** Three parts, whatever is asked for. */
+const partsOf = (entry: Entry, r: core.GenerateRequest): string[] => (['voiceover', 'music', 'sfx'] as const).map((role, i) => {
+  const { name } = assetOf(entry, (r.inputs?.audio ?? r.inputs?.video)!);
+  const part = core.makeAsset({ id: core.makeId('ast'), kind: 'audio', name: `${name.replace(/\.[^.]+$/, '')} ${['voice', 'music', 'effects'][i]}`, role, ...heardFrom(entry, r) });
+  entry.assets.set(part.id, part);
+  publish({ type: 'asset', projectId: entry.project.id, asset: part });
+  return part.id;
+});
+
 async function generate(entry: Entry, r: core.GenerateRequest) {
   const quote = priceOf(r);
   const transcribing = r.capability === 'transcribe';
+  const splitting = r.capability === 'split-sound';
   const kind: core.AssetKind = /image$|background$/.test(r.capability) && r.capability !== 'remove-video-background' ? 'image' : /voice|sound|music/.test(r.capability) ? 'audio' : 'video';
-  const asset = transcribing ? assetOf(entry, (r.inputs?.audio ?? r.inputs?.video)!) : core.makeAsset({ id: core.makeId('ast'), kind, name: r.name ?? r.prompt?.slice(0, 40) ?? r.capability, status: 'processing', ...(r.role ? { role: r.role } : {}), ...(r.tags ? { tags: r.tags } : {}), ai: { provider: quote.model.provider, model: quote.model.id, capability: r.capability, prompt: r.prompt } as never });
+  const asset = transcribing || splitting ? assetOf(entry, (r.inputs?.audio ?? r.inputs?.video)!) : core.makeAsset({ id: core.makeId('ast'), kind, name: r.name ?? r.prompt?.slice(0, 40) ?? r.capability, status: 'processing', ...(r.role ? { role: r.role } : {}), ...(r.tags ? { tags: r.tags } : {}), ai: { provider: quote.model.provider, model: quote.model.id, capability: r.capability, prompt: r.prompt } as never });
   entry.assets.set(asset.id, asset);
-  let job: core.Job = { id: core.makeId('job'), projectId: entry.project.id, kind: transcribing ? 'transcribe' : 'generate', title: r.name ?? asset.name, status: 'running', progress: 0.1, createdAt: Date.now(), updatedAt: Date.now(), assetId: asset.id, provider: quote.model.provider, modelId: quote.model.id, estimateUsd: quote.usd, request: r };
+  let job: core.Job = { id: core.makeId('job'), projectId: entry.project.id, kind: transcribing ? 'transcribe' : splitting ? 'split' : 'generate', title: splitting ? `Taking "${asset.name}" apart` : (r.name ?? asset.name), status: 'running', progress: 0.1, createdAt: Date.now(), updatedAt: Date.now(), assetId: asset.id, provider: quote.model.provider, modelId: quote.model.id, estimateUsd: quote.usd, request: r };
   entry.jobs.push(job);
   const move = (fields: Partial<core.Job>) => { job = { ...job, ...fields, updatedAt: Date.now() }; entry.jobs = entry.jobs.map((j) => (j.id === job.id ? job : j)); publish({ type: 'job', job }); };
   void (async () => {
     await wait(1200); move({ progress: 0.6, message: 'Rendering at the vendor' }); await wait(1200);
     if (/\bfail\b/i.test(r.prompt ?? '')) { change(entry, asset.id, { status: 'error', error: 'The vendor refused this.' }); move({ status: 'failed', error: { code: 'vendor', message: 'The vendor refused this.', hint: 'Change the wording and try again.' } }); return; }
+    if (splitting) return move({ status: 'done', progress: 1, costUsd: quote.usd, assetIds: partsOf(entry, r) });
     if (transcribing) { spoken.add(asset.id); change(entry, asset.id, { hasTranscript: true }); publish({ type: 'transcript', projectId: entry.project.id, assetId: asset.id }); }
     else if (r.capability === 'repair-video') {
       // The same film from its beginning, so what clips show stays in its place.
       const { files, thumbs, duration, width, height, fps, hasAudio } = assetOf(entry, r.inputs!.video!);
       change(entry, asset.id, { files, ...(thumbs ? { thumbs } : {}), duration, width, height, fps: fps * Number(r.params?.factor ?? 1), hasAudio, status: 'ready', ai: { ...asset.ai!, params: { ...r.params, from: 0, to: 0 }, sourceAssetIds: [r.inputs!.video!] } });
-    } else change(entry, asset.id, { ...stand(kind), status: 'ready', ...(r.capability === 'voiceover' ? { hasTranscript: true } : {}), ...(/^remove-(video-)?background$/.test(r.capability) ? { hasAlpha: true, role: 'cutout' } : {}) });
+    } else if (/^(clean|change)-voice$/.test(r.capability)) change(entry, asset.id, heardFrom(entry, r));
+    else change(entry, asset.id, { ...stand(kind), status: 'ready', ...(r.capability === 'voiceover' ? { hasTranscript: true } : {}), ...(/^remove-(video-)?background$/.test(r.capability) ? { hasAlpha: true, role: 'cutout' } : {}) });
     if (r.capability === 'voiceover') { spoken.set(asset.id, r.prompt ?? ''); publish({ type: 'transcript', projectId: entry.project.id, assetId: asset.id }); }
     move({ status: 'done', progress: 1, costUsd: quote.usd });
   })();
@@ -257,11 +290,8 @@ const server = createServer((req, res) => {
   const url = new URL(req.url!, 'http://x');
   const json = (value: unknown, status = 200) => { res.writeHead(status, { 'content-type': 'application/json' }); res.end(JSON.stringify(value)); };
   const parts = url.pathname.split('/').filter(Boolean);
-  if (parts[0] === 'media' || parts[0] === 'uploads') {
-    const wave = peaks.get(url.pathname);
-    if (wave) { res.writeHead(200, { 'content-type': 'application/octet-stream' }); res.end(wave); return; }
+  const send = (path: string) => {
     try {
-      const path = join(parts[0] === 'media' ? media : uploads, parts[1]!);
       const { size } = statSync(path);
       const range = /bytes=(\d+)-(\d*)/.exec(req.headers.range ?? '');
       const start = range ? Number(range[1]) : 0;
@@ -269,8 +299,13 @@ const server = createServer((req, res) => {
       res.writeHead(range ? 206 : 200, { 'content-type': TYPES[path.split('.').pop()!] ?? 'application/octet-stream', 'content-length': end - start + 1, 'accept-ranges': 'bytes', ...(range ? { 'content-range': `bytes ${start}-${end}/${size}` } : {}) });
       createReadStream(path, { start, end }).pipe(res);
     } catch { json({ error: { code: 'not_found', message: 'No such file.' } }, 404); }
-    return;
+  };
+  if (parts[0] === 'media' || parts[0] === 'uploads') {
+    const wave = peaks.get(url.pathname);
+    if (wave) { res.writeHead(200, { 'content-type': 'application/octet-stream' }); res.end(wave); return; }
+    return send(join(parts[0] === 'media' ? media : uploads, parts[1]!));
   }
+  if (parts[3] === 'films' && parts[4]) return send(filmed.project(parts[2]!, 'films', `${parts[4]}.mp4`));
   const chunks: Buffer[] = [];
   req.on('data', (d) => chunks.push(d));
   req.on('end', async () => {
@@ -307,7 +342,7 @@ const server = createServer((req, res) => {
       holder.jobs = holder.jobs.map((j) => (j === job ? next : j)); publish({ type: 'job', job: next }); return json({ job: next });
     }
     // Nothing is drawn here: an export is done as soon as a window begins with it.
-    if (parts[1] === 'exports') {
+    if (parts[1] === 'exports' && req.method === 'POST') {
       const holder = [...projects.values()].find((x) => x.jobs.some((j) => j.id === parts[2]));
       if (!holder) return json({ error: { code: 'not_found', message: 'That export is gone.' } }, 404);
       const { idle: _idle, error: _error, message: _message, ...left } = holder.jobs.find((j) => j.id === parts[2])!;
@@ -330,6 +365,7 @@ const server = createServer((req, res) => {
     if (parts[1] === 'pages') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); res.end(`<h1>${sentPages.get(parts[2]!)?.title.replace(/</g, '&lt;')}</h1><p>The real server puts the videos in here, and everything to write notes on them.`); return; }
     const entry = projects.get(parts[2] ?? '');
     if (!entry) return json({ error: { code: 'not_found', message: 'This project does not exist.' } }, 404);
+    if (parts[3] === 'films') return json({ ready: await films.use(entry.project.id, JSON.parse(body).keys) });
     if (parts[3] === 'pack') {
       const whole = { ...entry.project, assets: { ...entry.project.assets, ...Object.fromEntries(entry.assets) } };
       if (parts[4] === 'file') { res.writeHead(200, { 'content-type': 'application/octet-stream', 'content-disposition': `attachment; filename="project${core.PACK_ENDING}"` }); pack(whole).pipe(res); return; }
@@ -374,7 +410,15 @@ const server = createServer((req, res) => {
       if (parts[5] === 'analyze') { const job: core.Job = { id: core.makeId('job'), projectId: entry.project.id, kind: 'analyze', title: 'Looking at the footage', status: 'done', progress: 1, createdAt: Date.now(), updatedAt: Date.now(), assetId: parts[4]! }; entry.jobs.push(job); change(entry, parts[4]!, { silences: [[3.2, 4.1], [9, 9.8]], scenes: [6, 12, 18], loudness: -18, beats: Array.from({ length: 60 }, (_, i) => i * 0.5), bpm: 120, repeats: { end: 30, fades: 29.5, bar: 4, one: 0, places: [2, 4, 8].flatMap((by) => [2, 6, 10, 14, 18].map((a, i) => ({ a, b: a + by, likeness: 0.96 - i * 0.05 - by * 0.01, same: 0.5 }))) }, voice: { noise: core.NOISE_BANDS.map(() => -58), rumble: -25, hum: { hz: 50, level: -52 }, sharp: -2, room: -19, quiet: -9, loud: 1 } }); setTimeout(() => publish({ type: 'job', job }), 200); return json({ job: { ...job, status: 'running', progress: null } }); }
     }
     if (parts[3] === 'exports') {
-      if (req.method === 'GET') return json(entry.jobs.filter((j) => j.kind === 'export'));
+      if (req.method === 'GET') return json(entry.jobs.filter((j) => j.kind === 'export' && j.status === 'done').reverse());
+      if (parts[4] === 'remove') {
+        const { jobIds } = JSON.parse(body) as { jobIds: string[] };
+        const gone = entry.jobs.filter((j) => jobIds.includes(j.id) && j.id !== FOOTAGE);
+        entry.jobs = entry.jobs.filter((j) => !gone.includes(j));
+        for (const { id: jobId } of gone) publish({ type: 'job-removed', jobId });
+        const left = jobIds.includes(FOOTAGE) ? [{ jobId: FOOTAGE, fileName: 'Launch film teaser.mp4', reason: 'The project "Episode 41 clips" plays this very file as footage. Remove it there first.' }] : [];
+        return json({ removed: gone.map((j) => j.id), left, freed: gone.reduce((sum, j) => sum + (j.sizeBytes ?? 0), 0) } satisfies core.RemovedExports);
+      }
       const r = JSON.parse(body) as core.StartExportBody;
       const job: core.Job = { id: core.makeId('job'), projectId: entry.project.id, kind: 'export', title: r.name, status: 'running', idle: true, progress: 0, createdAt: Date.now(), updatedAt: Date.now(), fileName: `${r.name}.${r.format}` };
       orders.set(job.id, r); entry.jobs.push(job); publish({ type: 'job', job }); return json({ job });
@@ -400,7 +444,19 @@ const outside: core.OutsideStatus = { on: false, command: { program: '/usr/local
 const saved = new Map<string, core.Transcript>();
 const sentPages = new Map<string, core.SharedPage>();
 const orders = new Map<string, core.StartExportBody>();
-const wss = new WebSocketServer({ server, path: '/api/events' });
+const wss = new WebSocketServer({ noServer: true });
+server.on('upgrade', (req, socket, head) => {
+  const { pathname, searchParams } = new URL(req.url!, 'http://x');
+  const [, projectId, key] = /^\/api\/projects\/(\w+)\/films\/(\w+)$/.exec(pathname) ?? [];
+  if (pathname === '/api/events') wss.handleUpgrade(req, socket, head, (ws) => wss.emit('connection', ws));
+  else if (projectId && key) wss.handleUpgrade(req, socket, head, (ws) => { mkdirSync(filmed.project(projectId), { recursive: true }); void films.take(projectId, key, Object.fromEntries(searchParams), ws); });
+  else socket.destroy();
+});
 wss.on('connection', (socket) => { sockets.add(socket); socket.on('close', () => sockets.delete(socket)); socket.send(JSON.stringify({ type: 'hello', version: 'fixture' })); });
 const port = Number(process.env.PORT ?? 4390);
+/** Smooth playback cannot be pretended, so films of heavy sections are really written, and gone at the next start. */
+const filmed = new Paths(join(work, `films-${port}`));
+rmSync(filmed.dataDir, { recursive: true, force: true });
+const { ffmpeg, ffprobe } = findTools();
+const films = new Films(filmed, new Ffmpeg(ffmpeg, ffprobe));
 server.listen(port, '127.0.0.1', () => console.log(`stand-in server on ${port}`));

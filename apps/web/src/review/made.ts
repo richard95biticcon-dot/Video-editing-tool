@@ -2,9 +2,9 @@
 import { clipEnd, type AiShare, type Asset, type Capability, type Project, type Sequence } from '@cutroom/core';
 import { usesOf } from './context';
 
-/** Work that makes something new. Removing a background or cleaning a voice only changes what was recorded. */
+/** Work that makes something new. Removing a background, cleaning a voice or taking a recording apart only changes what was recorded. */
 const MAKING: ReadonlySet<string> = new Set<Capability>([
-  'text-to-image', 'edit-image', 'text-to-video', 'image-to-video', 'edit-video', 'outpaint-video', 'erase-from-video', 'lipsync', 'avatar', 'voiceover', 'clone-voice', 'sound-effect', 'music',
+  'text-to-image', 'edit-image', 'text-to-video', 'image-to-video', 'edit-video', 'outpaint-video', 'erase-from-video', 'lipsync', 'avatar', 'voiceover', 'change-voice', 'clone-voice', 'sound-effect', 'music',
 ]);
 
 /** Also what was made from something that was made. The free sounds, music and voice of this computer follow rules and were not trained. */

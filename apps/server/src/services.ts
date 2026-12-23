@@ -3,12 +3,14 @@ import { mkdir, readdir, rm } from 'node:fs/promises';
 import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
 import { Analyzer } from './analysis';
+import { Awake } from './awake';
 import { Clients } from './clients';
 import type { Config, SafeFetch, Services } from './contracts';
 import { Converter } from './convert';
 import { EventHub } from './events';
 import { Exporter } from './exporter';
 import { Ffmpeg } from './ffmpeg';
+import { Films } from './films';
 import { Finder } from './finder';
 import { Importer } from './importer';
 import { Intake } from './intake';
@@ -43,6 +45,7 @@ export interface MediaServices extends Services {
   layers: LayerTaker;
   analyzer: Analyzer;
   exporter: Exporter;
+  films: Films;
   pages: Pages;
   remover: Remover;
   convert: Converter;
@@ -61,6 +64,7 @@ export async function createServices(config: Config, options: { fetch?: SafeFetc
   for (const folder of [paths.projects, tables]) await mkdir(folder, { recursive: true });
   const events = new EventHub();
   const jobs = new JobQueue(paths, events);
+  const awake = new Awake(events, () => jobs.list());
   const ffmpeg = new Ffmpeg(config.ffmpeg, config.ffprobe, join(config.dataDir, 'ffmpeg.pid'));
   await ffmpeg.reap();
   const pool = new Pool(availableParallelism());
@@ -78,6 +82,7 @@ export async function createServices(config: Config, options: { fetch?: SafeFetc
   const layers = new LayerTaker(library, intake, pool);
   const analyzer = new Analyzer(library, jobs, ffmpeg, pool);
   const exporter = new Exporter(paths, jobs, ffmpeg, events);
+  const films = new Films(paths, ffmpeg);
   const pages = new Pages(paths, jobs, exporter, ffmpeg);
   const remover = new Remover(paths, jobs, library, projects);
   await jobs.load();
@@ -85,11 +90,12 @@ export async function createServices(config: Config, options: { fetch?: SafeFetc
   const clean = async () => {
     await projects.purge();
     await exporter.tidy();
+    await films.tidy();
     for (const projectId of await readdir(paths.projects)) for (const assetId of await readdir(join(paths.projects, projectId, 'media')).catch(() => [])) await preparer.tidy(join(paths.projects, projectId, 'media', assetId));
   };
   let timer: NodeJS.Timeout | undefined;
   return {
-    config, events, jobs, media, paths, ffmpeg, library, projects, shelf, clients, finder, packer, importer, intake, layers, analyzer, exporter, pages, remover, convert, pool,
+    config, events, jobs, media, paths, ffmpeg, library, projects, shelf, clients, finder, packer, importer, intake, layers, analyzer, exporter, films, pages, remover, convert, pool,
     async open() {
       // Uploads and exports that were cut off when the server stopped.
       await rm(paths.opening, { recursive: true, force: true });
@@ -103,6 +109,7 @@ export async function createServices(config: Config, options: { fetch?: SafeFetc
     async close() {
       clearInterval(timer);
       await jobs.close();
+      awake.close();
       ffmpeg.killAll();
     },
   };

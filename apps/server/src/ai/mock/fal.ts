@@ -295,6 +295,26 @@ function endpoints({ studio }: Host): Record<string, Endpoint> {
       return { audio, audios: [audio] };
     }),
     'elevenlabs/music/v2.5': endpoint(z.strictObject({ prompt: text, music_length_ms: z.int().min(3000).max(600_000).optional(), force_instrumental: bool.optional(), output_format: mp3.optional(), ...safe }), async (i) => ({ audio: new Result(await studio.music(i.prompt, (i.music_length_ms ?? 30_000) / 1000)) })),
+    'fal-ai/elevenlabs/voice-changer': endpoint(z.strictObject({ audio_url: file, voice: text.optional(), remove_background_noise: bool.optional(), seed, output_format: mp3.optional() }), async (i, { open }) => {
+      await needsLength(open(i.audio_url), 0, 300, 'audio_url');
+      return { audio: new Result(await studio.higher(open(i.audio_url))) };
+    }),
+    'resemble-ai/chatterboxhd/speech-to-speech': endpoint(
+      z.strictObject({ source_audio_url: file, target_voice: z.enum(['Aurora', 'Blade', 'Britney', 'Carl', 'Cliff', 'Richard', 'Rico', 'Siobhan', 'Vicky']).optional(), target_voice_audio_url: file.optional(), high_quality_audio: bool.optional() }),
+      async (i, { open }) => ({ audio: new Result(await studio.higher(open(i.source_audio_url)), { content_type: 'audio/mpeg' }) }),
+    ),
+    'bytedance/seed-audio-1.5/stem-separation': endpoint(z.strictObject({ audio_url: file, prompt: text.optional(), output_format: z.enum(['mp3', 'wav']).optional() }), async (i, { open }) => {
+      const whole = open(i.audio_url);
+      await needsLength(whole, 2, 360, 'audio_url');
+      const { seconds } = await studio.facts(whole);
+      // Asked for tracks by name, it gives those. Otherwise it tells speech, music and everything else apart.
+      const named = /these tracks: ([^.]+)\./.exec(i.prompt ?? '')?.[1]?.split('; ').map((name): [string, string] => [/music|song|beat/i.test(name) ? 'bgm' : /noise|effect|crowd|sound/i.test(name) ? 'sfx' : 'speaker', `${name}, by itself`]);
+      const stems = named ?? [['speaker', 'One person speaking calmly'], ['bgm', 'Light upbeat music'], ['sfx', 'Clatter and room tone']];
+      // With "mock:shifted" there is silence before it that nobody asked for, and with "mock:halved" the rest is missing.
+      const odd = i.prompt?.includes('mock:shifted') ? ',adelay=120:all=1' : i.prompt?.includes('mock:halved') ? `,atrim=end=${seconds / 2}` : '';
+      const made = { speaker: () => studio.convert(whole, 'mp3', ['-af', `highpass=f=90${odd}`]), bgm: () => studio.music('upbeat', seconds), sfx: () => studio.effect('whoosh', seconds) };
+      return { stems: await Promise.all(stems.map(async ([type, description]) => ({ audio: new Result(await made[type as 'bgm'](), { content_type: 'audio/mpeg', duration: seconds, sample_rate: 44100, channels: 2 }), type, description }))) };
+    }),
     'fal-ai/elevenlabs/audio-isolation': endpoint(z.strictObject({ audio_url: file.optional(), video_url: file.optional() }).refine((i) => !!i.audio_url !== !!i.video_url, 'Send either audio_url or video_url'), async (i, { open }) => ({ audio: new Result(await studio.convert(open((i.audio_url ?? i.video_url)!), 'mp3', ['-af', 'highpass=f=90'])) })),
   };
 }

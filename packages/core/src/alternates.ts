@@ -3,7 +3,7 @@ import type { Capability } from './api';
 import { UNSPACED } from './captions';
 import type { Transcripts } from './commands/define';
 import { takesOfLines } from './recorded';
-import { allClips, sourceSpan } from './timeline';
+import { allClips, sourceSpan, type ClipLocation } from './timeline';
 import type { Asset, Clip, ClipTake, Sequence } from './types';
 
 type Files = Readonly<Record<string, Asset>>;
@@ -25,9 +25,14 @@ const SAME_PICTURE = new Set<string>(['remove-background', 'upscale-image', 'ups
 /** These begin with something that is there and change it. */
 const CHANGES = new Set<string>([...SAME_PICTURE, 'edit-image' satisfies Capability]);
 /** These also keep what happens at every moment of the part they were made from. */
-const SAME_TIME = new Set<string>([...SAME_PICTURE, 'clean-voice' satisfies Capability]);
+const SAME_TIME = new Set<string>([...SAME_PICTURE, ...(['clean-voice', 'change-voice', 'split-sound'] satisfies Capability[])]);
 /** And these change the picture alone. What is said stays known, and so does everything about it. */
 export const KEEPS_SOUND: ReadonlySet<string> = new Set<string>(['upscale-video', 'remove-video-background', 'repair-video', 'outpaint-video', 'erase-from-video'] satisfies Capability[]);
+/** These let a voice sound different, and it says the same words at the same time. */
+const KEEPS_WORDS = new Set<string>(['clean-voice', 'change-voice'] satisfies Capability[]);
+/** Whether the same words are said in a file as in what it was made from. Of a recording that was taken apart they are in the voice, if it has only one. */
+export const saysTheSame = ({ ai, role, hasTranscript }: Asset): boolean =>
+  KEEPS_SOUND.has(ai?.capability ?? '') || KEEPS_WORDS.has(ai?.capability ?? '') || (ai?.capability === ('split-sound' satisfies Capability) && role === 'voiceover' && Boolean(hasTranscript));
 /** Two wishes that share this much of their words are for the same shot. */
 const ALIKE = 0.6;
 
@@ -37,7 +42,7 @@ const sourceOf = (assets: Files, { ai }: Asset): Asset | undefined => ai?.source
 export function stepBack({ ai }: Asset): { id: string; from: number } | null {
   const id = SAME_TIME.has(ai?.capability ?? '') && ai!.sourceAssetIds?.[0];
   const whole = ai?.provider === 'local' && ai.capability === 'remove-video-background';
-  return id ? { id, from: whole ? 0 : Number(ai!.params?.from) || 0 } : null;
+  return id ? { id, from: whole ? 0 : (Number(ai!.params?.from) || 0) - (ai!.late ?? 0) } : null;
 }
 
 export interface Origin {
@@ -145,7 +150,7 @@ function wordsAgain(clip: Clip, take: Asset, fps: number, transcripts: Transcrip
  * begin, even if they were made from different parts of it. Then this can lie before the beginning. Two others that are equally long show the
  * same at the same moment. If they are not, the same words count, and without any the beginning of the file.
  */
-function lineUp(clip: Clip, take: Asset, assets: Files, fps: number, transcripts: Transcripts = {}): number {
+export function lineUp(clip: Clip, take: Asset, assets: Files, fps: number, transcripts: Transcripts = {}): number {
   const before = assets[clip.assetId ?? ''];
   if (!before || !take.duration) return 0;
   const [now, next] = [before, take].map(({ id }) => clip.takes?.find((t) => t.assetId === id));
@@ -158,6 +163,14 @@ function lineUp(clip: Clip, take: Asset, assets: Files, fps: number, transcripts
 
 /** The second of another take at which a clip begins that shows it instead of what it shows now. */
 export const goesOnAt = (clip: Clip, take: Asset, assets: Files, fps: number, transcripts?: Transcripts): number => Math.max(0, lineUp(clip, take, assets, fps, transcripts));
+
+/** What is heard of a recording beside its picture: the sound that was taken off it, a version of that, or its parts. They are linked to it. */
+export function soundsOf(seq: Sequence, assets: Files, clip: Clip): ClipLocation[] {
+  const recording = assets[clip.assetId ?? ''];
+  if (!recording || !clip.linkId) return [];
+  const origin = originOf(assets, recording).id;
+  return allClips(seq).filter(({ clip: c }) => c.id !== clip.id && c.kind === 'audio' && c.linkId === clip.linkId && assets[c.assetId ?? ''] && originOf(assets, assets[c.assetId!]!).id === origin);
+}
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Takes that stay with a clip

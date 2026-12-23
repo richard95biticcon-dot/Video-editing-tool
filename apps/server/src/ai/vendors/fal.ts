@@ -2,12 +2,12 @@ import { beyond, clicksIn, withoutOrder, type Asset, type Click } from '@cutroom
 import { ServerError, type PreparedFile } from '../../contracts';
 import { fromUs } from '../../ffmpeg';
 import { parse, readProblem, vendorUrl, type VendorHttp } from '../http';
-import { LANGUAGE, NOTHING, RANGE, SEED, amount, aspect, flag, languageName, languageOf, line, oneOf, resolution, seconds, seedOf, type Ask, type Made, type Model, type Task, type Vendor } from '../model';
+import { LANGUAGE, NOTHING, RANGE, SEED, amount, aspect, flag, languageName, languageOf, line, oneOf, resolution, seconds, seedOf, type Ask, type Made, type Model, type Part, type Task, type Vendor } from '../model';
 import { ASPECTS, FRAME_SIDE, megapixels, pixels, shortSide, sizeFor } from '../sizes';
 import { fileBody, json } from '../wire';
 import { described } from '../work';
 import { readScribe } from './elevenlabs';
-import { withoutDirections } from '../words';
+import { clock, withoutDirections } from '../words';
 import { GEMINI_VOICES, geminiScript } from './google';
 
 type Fields = Record<string, unknown>;
@@ -507,12 +507,23 @@ const PICTURES: Model[] = [
 // Sound
 
 const VOICE = line('voiceId', 'Voice', 'Rachel', 'Rachel, Aria, or the id of any ElevenLabs voice.');
-const ELEVEN_VOICES: Model['voices'] = [['Rachel', 'Rachel'], ['Aria', 'Aria'], ['EXAVITQu4vr4xnSDxMaL', 'Sarah'], ['JBFqnCBsd6RMkjVDRZzb', 'George'], ['onwK4e9ZLuTAKqWW03F9', 'Daniel']];
+const ELEVEN_VOICES: NonNullable<Model['voices']> = [['Rachel', 'Rachel'], ['Aria', 'Aria'], ['EXAVITQu4vr4xnSDxMaL', 'Sarah'], ['JBFqnCBsd6RMkjVDRZzb', 'George'], ['onwK4e9ZLuTAKqWW03F9', 'Daniel']];
 const GEMINI_NAMES = new Set(GEMINI_VOICES.options!.map((o) => o.value));
 /** One list holds the voices of all fal models, so it is easy to pick one that this model does not have. */
 function notGemini({ model: { name }, params: { voiceId } }: Ask): void {
   if (GEMINI_NAMES.has(String(voiceId))) throw new ServerError('invalid', `“${voiceId}” is a voice of Gemini 3.8 Speech, and ${name} does not have it.`, 'Pick another voice, or Gemini 3.8 Speech as the model.', 422);
 }
+/** Counted for the price before anybody knows how many there will be. */
+const USUAL_PARTS = 3;
+/** The tracks somebody asks for by name: "the host, the guest and the music" are three. */
+const partsIn = (text: string): string[] => text.split(/[,;\n]+|\s+and\s+/i).map((name) => name.trim().replace(/\.$/, '')).filter(Boolean);
+const partsLikely = ({ prompt }: Ask): number => Math.max(USUAL_PARTS, partsIn(prompt).length);
+interface Stem {
+  audio?: File;
+  type: string;
+  description?: string;
+}
+const STEMS: Record<string, Part['kind']> = { speaker: 'voice', bgm: 'music', sfx: 'effects' };
 const ELEVEN_LIMITS = 'ElevenLabs itself excludes film, TV, radio and studio games for its music. Check fal.ai’s terms before such a use';
 const eleven = (endpoint: string) =>
   make(endpoint, ({ prompt, params }) => ({ text: prompt, voice: params.voiceId, stability: params.stability, similarity_boost: 0.75, apply_text_normalization: 'auto', output_format: 'mp3_44100_192', timestamps: false, ...SAFE, ...(languageOf(params) && { language_code: languageOf(params) }), ...seedOf(params) }));
@@ -574,6 +585,33 @@ const SOUND: Model[] = [
     id: 'fal/eleven-voice-isolator', provider: 'fal', capability: 'clean-voice', name: 'Eleven Voice Isolator', tier: 'best', isDefault: true, needsPrompt: false, inputs: { required: ['audio'], optional: [] },
     about: 'Takes out music, wind, traffic and echo, and leaves the voice.',
     params: RANGE, price: { unit: 'minute', usd: 0.1 }, run: make('fal-ai/elevenlabs/audio-isolation', async (task) => ({ audio_url: await sound(task) })),
+  },
+  {
+    id: 'fal/chatterbox-hd-voice-changer', provider: 'fal', capability: 'change-voice', name: 'Chatterbox HD', tier: 'fast', isDefault: true, needsPrompt: false, inputs: { required: ['audio'], optional: [] },
+    about: 'Says the same thing in one of nine voices, for two cents a minute. Give it a clean voice: it takes music and noise for a part of it.',
+    params: [oneOf('voice', 'Voice', 'Aurora', ['Aurora', 'Blade', 'Britney', 'Carl', 'Cliff', 'Richard', 'Rico', 'Siobhan', 'Vicky']), ...RANGE], price: { unit: 'minute', usd: 0.02 },
+    run: make('resemble-ai/chatterboxhd/speech-to-speech', async (task) => ({ source_audio_url: await sound(task), target_voice: task.params.voice, high_quality_audio: true })),
+  },
+  {
+    id: 'fal/eleven-voice-changer', provider: 'fal', capability: 'change-voice', name: 'Eleven Voice Changer', tier: 'best', needsPrompt: false, inputs: { required: ['audio'], optional: [] },
+    about: 'Says the same thing in another voice, with the pauses and the mood of the recording. With an ElevenLabs key it costs less than half, and you can use all of its voices.',
+    params: [oneOf('voice', 'Voice', 'Rachel', ELEVEN_VOICES), flag('clean', 'Take out the background first', false, 'Music, noise and echo would otherwise be taken for a part of the voice.'), ...RANGE],
+    price: { unit: 'minute', usd: 0.3 }, limits: { length: [0, 300] },
+    run: make('fal-ai/elevenlabs/voice-changer', async (task) => ({ audio_url: await sound(task), voice: task.params.voice, remove_background_noise: task.params.clean, output_format: 'mp3_44100_192' })),
+  },
+  {
+    id: 'fal/seed-audio-1.5-split', provider: 'fal', capability: 'split-sound', name: 'Seed Audio 1.5', tier: 'best', isDefault: true, needsPrompt: false, inputs: { required: ['audio'], optional: [] },
+    about: 'Takes a recording apart into the voice, the music and the effects, each in a file of its own. Name the parts if you want others, for example each speaker. Up to 6 minutes at a time.',
+    params: RANGE, price: { unit: 'minute and part', usd: 0.05 }, units: (ask) => (ask.length / 60) * partsLikely(ask), counts: (ask) => `${partsLikely(ask)} parts of ${clock(ask.length)}`, limits: { length: [2, 360], prompt: 1000 },
+    async run(task) {
+      const names = partsIn(task.prompt);
+      const { stems } = await run<{ stems?: Stem[] }>(task, 'bytedance/seed-audio-1.5/stem-separation', async () => ({
+        audio_url: await sound(task), ...(names.length && { prompt: `Split this audio into these tracks: ${names.join('; ')}. Name each track and describe what it contains.` }),
+      }));
+      const parts = (stems ?? []).flatMap(({ audio, type, description }): Part[] => (audio?.url ? [{ kind: STEMS[type] ?? 'effects', url: audio.url, ...(description?.trim() && { about: description.trim() }) }] : []));
+      if (!parts.length) throw task.http.nothing('part', 'It may have found nothing to separate.');
+      return { parts, units: (task.length / 60) * parts.length };
+    },
   },
 ];
 

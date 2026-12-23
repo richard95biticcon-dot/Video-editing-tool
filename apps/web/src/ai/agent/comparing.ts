@@ -1,5 +1,5 @@
 /** Tools that put things side by side, the open sequence and an earlier version of the project or another sequence, and takes of one shot; and the list of who did what. */
-import { LOG_LIMIT, clipsShowing, compare, exactFps, findClip, isPictured, whoDid, type Asset, type Clip, type Comparison, type Difference, type Moment, type Project, type Sequence } from '@cutroom/core';
+import { LOG_LIMIT, clipsShowing, compareTimelines, exactFps, findClip, isPictured, whoDid, type Asset, type Clip, type Compared, type Difference, type Moment, type Project, type Sequence } from '@cutroom/core';
 import { assetSheet } from '@cutroom/engine';
 import { z } from 'zod';
 import { carriedIn, lengthsOf, timelineIn } from '../../compare/sides';
@@ -21,7 +21,7 @@ interface Earlier {
   id: string;
   seq: Sequence;
   /** All of the project it is in, for what stands on its scenes. */
-  sequences: Project['sequences'];
+  from: Project;
   /** For the first line of the answer. */
   called: string;
   /** The name of another sequence, which was not an earlier state of this one. */
@@ -33,7 +33,7 @@ async function earlierOf(given: string | undefined): Promise<Earlier> {
   const now = getSequence();
   if (given === now.id) throw new ApiFailure('invalid', 'That is the open sequence itself.', 'Give the id of an earlier version from get_versions, or of another sequence.', 422);
   const other = given && project.sequences[given];
-  if (other) return { id: other.id, seq: other, sequences: project.sequences, called: `sequence ${other.id} "${short(other.name)}"`, other: short(other.name) };
+  if (other) return { id: other.id, seq: other, from: project, called: `sequence ${other.id} "${short(other.name)}"`, other: short(other.name) };
   const versions = await api.backups(project.id);
   const version = given ? versions.find((v) => v.id === given) : versions.find((v) => v.name) ?? versions[0];
   if (!version) {
@@ -43,10 +43,10 @@ async function earlierOf(given: string | undefined): Promise<Earlier> {
   const { project: then } = await api.version(project.id, version.id);
   const seq = then.sequences[timelineIn(then, project, now)]!;
   const from = seq.id === now.id ? '' : ` This sequence was not in it yet, so this is about "${short(seq.name)}" of that time.`;
-  return { id: version.id, seq, sequences: then.sequences, called: `version ${version.id} of ${dayAndTime(version.savedAt)}${version.name ? `, "${short(version.name)}"` : ''}.${from}` };
+  return { id: version.id, seq, from: then, called: `version ${version.id} of ${dayAndTime(version.savedAt)}${version.name ? `, "${short(version.name)}"` : ''}.${from}` };
 }
 
-const compared = ({ seq, sequences }: Earlier): Comparison => compare(seq, getSequence(), getProject(), seq, { sequences });
+const compared = ({ seq, from }: Earlier): Compared => compareTimelines(seq, getSequence(), getProject(), from);
 
 function line({ id, kind, what, how, then, now, along, back }: Difference, fps: number): string {
   const seconds = (frame: number) => (frame / fps).toFixed(1);
@@ -113,7 +113,7 @@ export const comparingTools = [
   tool({
     name: 'compare_versions',
     description:
-      'Compares the open sequence with an earlier version of the project, or with another sequence: which clips are new, gone, moved, trimmed or look and sound different, and which words changed, each with an id, its time now and its time then. What only moved because something before it changed is counted and not listed. Use it when the person asks what changed, what is different between two versions, or wants something back as it was.',
+      'Compares the open sequence with an earlier version of the project, or with another sequence: which clips are new, gone, moved, trimmed or look and sound different, and which words changed, each with an id, its time now and its time then. What only moved because something before it changed is counted and not listed. Use it when the person asks what changed, what is different between two versions, what somebody did to it in another program, or wants something back as it was.',
     input: z.object({
       with: id.optional().describe(`${WITH} Left out: the newest version with a name, or else the newest.`),
       skip: z.number().int().min(0).default(0).describe('How many changes to leave out at the top, to go on with a long list.'),
@@ -121,13 +121,14 @@ export const comparingTools = [
     title: ({ with: given }) => (given && getProject().sequences[given] ? `Comparing with "${short(getProject().sequences[given]!.name, 36)}"` : 'Comparing with an earlier version'),
     async run({ with: given, skip }) {
       const earlier = await earlierOf(given);
-      const found = compared(earlier);
+      const { comparison: found, returned } = compared(earlier);
       const all = found.differences;
       const shown = all.slice(skip, skip + PAGE);
       const left = all.length - skip - shown.length;
       return [
         `The open sequence compared with ${earlier.called}`,
         `${all.length ? plural(all.length, 'change') : 'Nothing is different'}. ${lengthsOf(found, earlier.other)} ${carriedIn(found)}`.trim(),
+        returned && 'One of the two came from another program. What its file cannot hold of the other one is not listed, because nobody changed it.',
         shown.length > 0 && material('changes', shown.map((d) => line(d, exactFps(getSequence().fps))).join('\n')),
         left > 0 && `${plural(left, 'more change')}: call again with skip: ${skip + shown.length}.`,
         all.some((d) => typeof d.back !== 'string') && 'take_back_changes makes single ones undone. The person can look at both pictures side by side under "What changed" in the menu of the timeline.',
@@ -147,11 +148,11 @@ export const comparingTools = [
     title: ({ ids }) => `Taking back ${plural(ids.length, 'change')}`,
     async run({ with: given, ids }, { edit }) {
       const earlier = await earlierOf(given);
-      const before = compared(earlier).differences;
-      const { output, notes } = edit('take_back', { from: earlier.seq, sequences: earlier.sequences, ids });
+      const { comparison: { differences: before }, then } = compared(earlier);
+      const { output, notes } = edit('take_back', { from: then.seq, sequences: then.sequences, ids });
       const done = new Set((output as { takenBack: string[] }).takenBack);
       const taken = before.filter((d) => done.has(d.id));
-      const { differences: left } = compared(earlier);
+      const { differences: left } = compared(earlier).comparison;
       return {
         text: [
           `Taken back: ${done.size} of ${ids.length}.`,

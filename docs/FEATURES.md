@@ -16,18 +16,18 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | [Trimming](#trimming) | 17 | 0 | 0 | 0 |
 | [Speed and time](#speed-and-time) | 10 | 0 | 0 | 0 |
 | [Transform and layout](#transform-and-layout) | 18 | 0 | 0 | 0 |
-| [Compositing, masks and keying](#compositing-masks-and-keying) | 12 | 3 | 0 | 3 |
+| [Compositing, masks and keying](#compositing-masks-and-keying) | 14 | 1 | 0 | 3 |
 | [Color](#color) | 16 | 0 | 0 | 2 |
-| [Effects](#effects) | 12 | 2 | 1 | 1 |
+| [Effects](#effects) | 13 | 2 | 0 | 1 |
 | [Transitions](#transitions) | 8 | 0 | 0 | 0 |
 | [Titles and graphics](#titles-and-graphics) | 23 | 0 | 0 | 0 |
 | [Captions](#captions) | 17 | 0 | 0 | 0 |
-| [Audio](#audio) | 23 | 2 | 3 | 3 |
+| [Audio](#audio) | 25 | 3 | 0 | 3 |
 | [AI assist](#ai-assist) | 30 | 0 | 1 | 0 |
 | [Generative](#generative) | 17 | 2 | 1 | 0 |
-| [Export and delivery](#export-and-delivery) | 15 | 2 | 3 | 1 |
-| [Project and workflow](#project-and-workflow) | 14 | 1 | 5 | 0 |
-| [Shortcuts](#shortcuts) | 8 | 0 | 1 | 0 |
+| [Export and delivery](#export-and-delivery) | 17 | 1 | 3 | 1 |
+| [Project and workflow](#project-and-workflow) | 15 | 1 | 4 | 0 |
+| [Shortcuts](#shortcuts) | 9 | 0 | 0 | 0 |
 | **All 345** | **195** | **70** | **67** | **13** |
 
 ## Media and ingest
@@ -53,7 +53,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | People bins | Groups footage by face |  |  | could | Not yet |
 | Shot detection | Splits a long file at its existing cuts | Automatic; cut points show in the source viewer |  | must | Built |
 | Slate reading | Reads clapperboards | Film-set workflow; clip and ad footage is rarely slated |  | - | Left out |
-| Relink missing media | Repairs moved or renamed files | Use another file instead |  | should | Built |
+| Relink missing media | Repairs moved or renamed files | "Find missing files…" looks through a folder by name, length and timecode, for as many files as are lost. Or use another file instead, which keeps the clips as long as they are | `find_missing_files`, `replace_missing` | should | Built |
 | Waveforms, thumbnails, hover scrub | See sound and picture at a glance | Move over a tile to skim it |  | must | Built |
 | Sync separate sound to picture | Lines up a lapel mic or second camera by waveform | Select the clips, right-click, Line up by sound. It says how sure it is, and moves nothing that does not fit | `line_up_recordings` | should | Built |
 | Source viewer with in and out, subclips | Pick the good part before it reaches the timeline | In and out points; Ctrl+U saves the marked part under a name | `save_subclip` | must | Built |
@@ -182,9 +182,9 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Chroma key | Green screen | Inspector, Green screen | `set_clip` | should | Built |
 | Track matte, luma matte | One layer masks another | Inspector, "Inside the layer above": a clip is only seen inside a title, a shape, a cut-out, or where something is bright or dark. Video inside of letters | `show_inside`, `fill_letters` | could | Built |
 | Motion tracking | Pins a label or sticker to a moving thing | Draw a box, and a title, sticker or picture stays with it, grows and turns with it. It finds the thing again after it was covered, and leaves a note where it is not sure | `follow_thing` | should | Built |
-| Object removal | Erases a thing from a shot | Pictures only, by describing the change | Image edit models | could | Partly |
+| Object removal | Erases a thing from a shot | "Take something out": name it or click on it. In pictures by describing the change | `remake_clip` | could | Built |
 | Text behind the subject | Headline between person and background | Menu of a title, Put behind the person. Stickers under the title are covered by the person too | `put_text_behind` | should | Built |
-| Extend the frame | Paints beyond the edges to fit a new shape | Pictures only | Image edit models | should | Partly |
+| Extend the frame | Paints beyond the edges to fit a new shape | "Paint beyond the edges". Blur or a plain colour around the shot are free | `remake_clip` | should | Built |
 | Depth blur, rack focus | Fakes lens focus | Cinema finishing with little effect on clips or ads |  | - | Left out |
 | Relighting | Adds light after the shoot | Narrow use and heavy compute |  | - | Left out |
 | Node compositing, 3D scenes | Full visual-effects workspace | A different product; import finished shots with alpha |  | - | Left out |
@@ -232,7 +232,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Upscale | Raises resolution | Sharpen a picture or video | Paid models | should | Built |
 | Flicker removal | Fixes lamps and screens that pulse on camera | Inspector, Repair the picture, No flicker: takes out the pulse and the bands of lamps. Bands that crawl slower than once a second stay | `repair_picture` | could | Built |
 | Deblur, sharpen | Rescues soft footage | Sharpen effect | Paid models | could | Partly |
-| Preview cache | Heavy sections still play smoothly | Smooth copies are made on arrival instead |  | should | Not yet |
+| Preview cache | Heavy sections still play smoothly | By itself when nothing is being done, or View, Draw heavy sections now. On the ruler green is ready and orange may stutter |  | should | Built |
 | Visual effect previews | See an effect before applying it | Previews run on your own clip |  | should | Built |
 
 ## Transitions
@@ -323,10 +323,10 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Record voiceover | Speak over the timeline | Audio panel, over the picture |  | must | Built |
 | Text to speech | Generated voice | Generate, Voice; a rough free voice for timing | voiceover | must | Built |
 | Voice cloning with consent | The brand's own voice | With a consent step and a record of it | clone-voice | should | Built |
-| Voice conversion | Perform in one voice, hear another |  |  | could | Not yet |
+| Voice conversion | Perform in one voice, hear another | "Say it in another voice" at a clip, or Generate, Voice. All clips of a recording in one request, so that it sounds the same at every cut | `remake_clip` | could | Built |
 | Dubbing with lip sync | Other languages | Timeline menu, "Another language": translation, a voice for everybody, captions, and mouths if wanted, with one price | `translate_timeline`, `correct_translation` | should | Built |
-| Split voice, music, effects | Separates a mixed track |  |  | should | Not yet |
-| Separate overlapping voices | Two people on one track |  |  | could | Not yet |
+| Split voice, music, effects | Separates a mixed track | "Split voice, music and effects" at a clip, or Generate, Improve. Each part comes on a track of its own | `split_sound`, `lay_parts` | should | Built |
+| Separate overlapping voices | Two people on one track | Name the people when splitting ("the host, the guest"). Whether a service keeps them apart when both talk is not known | `split_sound` | could | Partly |
 | Fix a word by typing | Replaces a misread word in the same voice | Script: select words, "Say it differently". The voice is copied with a paid service, as loud as before and with the sound of the room. With their consent only | `respeak`, `match_mouth` | should | Built |
 | Sync drift correction | Fixes long recordings that slip out of sync | Evened out while lining up by sound | `line_up_recordings` | should | Built |
 | Automatic mix | Balances everything in one click | Mixer, Balance everything: listens to every sound and sets its volume. Ducking, evening out, loudness | `balance_sound` | should | Built |
@@ -404,11 +404,12 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Resolution, frame rate, bitrate | Manual control | All by hand |  | must | Built |
 | Batch export | Many sequences at once | Several sequences in one go |  | must | Built |
 | Every shape in one go | 9:16, 4:5, 1:1 and 16:9 together | Versions per shape, exported together |  | must | Built |
-| Background export | Keep editing while it renders | Keep editing; the page has to stay open |  | must | Partly |
+| Background export | Keep editing while it renders | Keep editing. It goes on at full speed in a hidden tab, and carries on after a reload, a crash or a stopped server | `manage_exports` | must | Built |
+| Exported files | Find, copy and delete what was made | "Your exports": what is there and how much room it takes, delete one, the older ones or all. Files that somebody else put there stay | `manage_exports`, which asks first | could | Built |
 | File naming rules | brand_offer_hook02_body01_cta03_9x16_v1 | {hook}, {line}, {angle}, {script}, {shape} and more. No two files get the same name | `export_video` | must | Built |
 | ProRes or DNx master | High-quality file for other tools | ProRes |  | could | Built |
 | Transparent export | Overlays with alpha | ProRes 4444 or WebM |  | could | Built |
-| Timeline interchange | XML, OTIO or EDL to Premiere or Resolve | XML that Premiere and Resolve read. Not tried in either |  | should | Partly |
+| Timeline interchange | XML, OTIO or EDL to Premiere or Resolve | Export, Another editing program: XML for Premiere and Resolve, FCPXML for Final Cut Pro, OpenTimelineIO and EDL, with a list of what does not come along. Never opened in one of these programs | `export_video` | should | Partly |
 | Caption files | SRT, VTT | .srt and .vtt |  | must | Built |
 | Post to platforms | Direct publishing |  |  | should | Not yet |
 | Scheduling | Post later |  |  | could | Not yet |
@@ -436,8 +437,8 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Works on local files | No upload needed to start | Nothing is uploaded |  | should | Built |
 | Archive, collect files | Packs a project for storage | "Save as one file": timelines, named versions and all media, linked files too, in one .cutroom file, with or without the working copies. Opens on the start page of any computer. It is a TAR archive that other programs can unpack |  | could | Built |
 | Panel layouts | Arrange the workspace | Four ready ones and your own, Alt+Shift+1 to 9 | `show` | should | Built |
-| Open other editors' projects | Start from a Premiere or Resolve timeline |  |  | could | Not yet |
-| Smooth playback | Real time with captions and effects on | Smooth copies and a lower preview quality. Not measured on a real graphics card |  | must | Partly |
+| Open other editors' projects | Start from a Premiere or Resolve timeline | Drop or import XML, FCPXML, OTIO or EDL. A window says first what is in it, what gets lost, and what somebody changed in a timeline that comes back. Never tried with a file that one of these programs wrote | `open_timeline_file` | could | Partly |
+| Smooth playback | Real time with captions and effects on | Smooth copies, a lower preview quality, and heavy sections that are drawn ahead. Not measured on a real graphics card |  | must | Built |
 | Loop and full-screen playback | Replays a range, hides the interface | Loop, full screen |  | should | Built |
 | Credits and cost ledger | What was spent, and on what | Spending page |  | must | Built |
 | Plug-in and script access | Automate from outside |  |  | could | Not yet |

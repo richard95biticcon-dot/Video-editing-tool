@@ -2,6 +2,7 @@
 import { allClips, clipEnd, exactFps, sequenceDuration, type Clip, type Project, type Sequence } from '@cutroom/core';
 import type { DrawnLayer, Player, PlayerState } from '@cutroom/engine';
 import { create } from 'zustand';
+import { filmsOf, loseFilm, useFilms } from '../films/state';
 import { toast } from './app';
 import { getSequence, useProjectStore } from './project';
 
@@ -43,7 +44,10 @@ export function attachPlayer(next: Player): () => void {
       reported.add(assetId);
       toast(message, { tone: 'error' });
     }),
+    next.on('lost', loseFilm),
+    useFilms.subscribe((now, before) => now.ready !== before.ready && next.setFilms(filmsOf)),
   ];
+  next.setFilms(filmsOf);
   let sequenceId = '';
   const sync = () => {
     const { project } = useProjectStore.getState();

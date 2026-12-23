@@ -7,13 +7,14 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { api, ApiFailure } from '../lib/api';
 import { bytes, clock } from '../lib/format';
+import { HAND } from '../lib/hand';
 import { until } from '../lib/until';
 import { showError, toast, useApp } from '../state/app';
 import { getProject, useProjectStore } from '../state/project';
 import { cancelJob, dismissJob, retryJob, runTask, type Work } from '../state/tasks';
 import { openExport, useExport } from '../state/view';
 import { claim, isActive, letGo, oneByOne, othersOf } from './claims';
-import { HAND, readOrder } from './order';
+import { readOrder } from './order';
 import { byServer, draw, leaveWithServer, madeBy, makeFile, type Made } from './run';
 import { estimate, formatOf, kindOf, type Experience, type ExportSettings } from './settings';
 

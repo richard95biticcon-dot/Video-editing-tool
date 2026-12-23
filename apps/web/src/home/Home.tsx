@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState, type DragEvent } from 'react
 import { APP_NAME } from '../brand';
 import { useClientList } from '../clients';
 import { loadClients } from '../clients/store';
+import { timelineIn } from '../foreign/store';
 import { api } from '../lib/api';
 import { onServerEvent } from '../lib/events';
 import { hasFiles } from '../lib/drag';
@@ -79,10 +80,11 @@ export function Home() {
 
   return (
     <div className={css.home} onDragOver={(e: DragEvent) => hasFiles(e) && e.preventDefault()} onDrop={(e: DragEvent) => {
-      // Only a project can be let go anywhere. Media needs one of the three to start from.
-      if (e.defaultPrevented || !e.dataTransfer.files[0]) return;
+      // Only a project can be let go anywhere, or a timeline of another program. Media needs one of the three to start from.
+      const file = e.dataTransfer.files[0];
+      if (e.defaultPrevented || !file) return;
       e.preventDefault();
-      void openPack(e.dataTransfer.files[0], client?.id);
+      void timelineIn(file).then((timeline) => (timeline ? begin('edit', [{ file }]) : openPack(file, client?.id)));
     }}>
       <header>
         <span className={css.brand}><Logo size={26} /> {APP_NAME}</span>

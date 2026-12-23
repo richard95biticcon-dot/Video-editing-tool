@@ -193,7 +193,7 @@ export function everyRound(clip: Clip, asset: Asset, moments: readonly number[],
 }
 
 /** How far a clip can be extended at each end before it runs out of media, in frames. Stills, titles and what goes round are unlimited. */
-export function handles(clip: Clip, asset: Asset | undefined, fps: number): { head: number; tail: number } {
+export function handles(clip: Clip, asset: Pick<Asset, 'kind' | 'duration' | 'loops'> | undefined, fps: number): { head: number; tail: number } {
   if (!asset || asset.kind === 'image' || !asset.duration || roundOf(asset, clip) || (clip.kind !== 'video' && clip.kind !== 'audio')) return { head: Infinity, tail: Infinity };
   const rate = exactFps(fps);
   const startSpeed = clip.ramp?.length ? speedAt(clip.ramp, 0) : clip.speed;

@@ -29,7 +29,7 @@ const LONG = 120;
 /** These store most pictures as changes to others. Reading only the ones that stand by themselves goes through an hour in seconds. */
 const BY_CHANGES = new Set(['h264', 'hevc', 'vp8', 'vp9', 'av1', 'mpeg2video', 'mpeg4']);
 /** Frames from one key frame to the next in every copy. */
-const KEY_EVERY = 15;
+export const KEY_EVERY = 15;
 /** Lossy formats never give back a perfectly solid 255. */
 const CLEAR_BELOW = 250;
 

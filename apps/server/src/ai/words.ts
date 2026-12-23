@@ -13,6 +13,11 @@ const TAG = /\[[^\]]*\]|<[^<>]{1,40}>/g;
 
 export const spokenText = (script: string): string => script.replace(TAG, ' ').replace(/\s+/g, ' ').trim();
 
+export const shorten = (text: string, most: number): string => (text.length <= most ? text : `${text.slice(0, most - 1).replace(/\s+\S*$/, '')}…`);
+
+/** 45 s, 2 min 10 s */
+export const clock = (s: number): string => (s >= 90 ? `${Math.floor(s / 60)} min ${Math.round(s % 60)} s` : `${Number(s.toFixed(1))} s`);
+
 /** For voices that would read "[excited]" aloud. */
 export const withoutDirections = (script: string): string => script.replace(/\[[^\]]*\] ?/g, '').trim();
 

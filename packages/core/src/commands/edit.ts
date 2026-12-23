@@ -1,6 +1,6 @@
 /** Cutting: placing, splitting, trimming, moving, removing and retiming clips. */
 import { z } from 'zod';
-import { canReplace, spareTake } from '../alternates';
+import { canReplace, soundsOf, spareTake } from '../alternates';
 import { backgroundLevel, UNMEASURED } from '../ambience';
 import { isKeptClosed, openedBy, reorder, rippleFor } from '../closed';
 import { makeClip, makeSequence, makeTrack } from '../defaults';
@@ -701,6 +701,8 @@ export const editCommands = [
       const { clip } = ctx.clip(input.clipId);
       const asset = clip.assetId ? ctx.project.assets[clip.assetId] : undefined;
       if (clip.kind !== 'video' || !asset?.hasAudio) throw new CommandError('This clip has no sound to detach.');
+      const [there] = clip.audio.muted ? soundsOf(ctx.seq, ctx.project.assets, clip) : [];
+      if (there) throw new CommandError(`The sound of "${clip.name}" is on "${there.track.name}" already.`, `It is the clip ${there.clip.id}.`);
       const sound = makeClip('audio', {
         id: ctx.clipId(), name: clip.name, assetId: asset.id, start: clip.start, duration: clip.duration, sourceIn: clip.sourceIn,
         speed: clip.speed, reversed: clip.reversed, preservePitch: clip.preservePitch, audio: { ...clip.audio }, origin: ctx.actor,

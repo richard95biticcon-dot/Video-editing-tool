@@ -16,7 +16,7 @@ import { short, tool, type Hands } from './tool';
  * no file: that takes a request of the person.
  */
 const heard = new WeakSet<AbortSignal>();
-const BEYOND = ['read_web_page', 'import_from_web', 'import_files'];
+const BEYOND = ['read_web_page', 'import_from_web', 'import_files', 'open_timeline_file', 'find_missing_files'];
 
 export function staysInside(name: string, { signal }: Hands): void {
   if (heard.has(signal) && BEYOND.includes(name)) throw new ApiFailure('invalid', 'Not done: this reply works with notes from other people, and this goes beyond the project.', 'Tell the person which note needs it and why. When they ask for it once this reply has ended, it works.', 409);

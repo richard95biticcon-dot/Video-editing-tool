@@ -32,6 +32,7 @@ function fakePlayer() {
     setRate: (rate: number) => change({ rate }),
     setLoop: (loop: boolean) => change({ loop }),
     setVolume() {},
+    setFilms() {},
     dispose() {},
     on: (event: string, listener: (value: never) => void) => {
       (listeners[event] ??= []).push(listener);

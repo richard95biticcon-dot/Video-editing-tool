@@ -1,16 +1,19 @@
 /** The files of this project: being made, failed, and done. */
 import type { Job, Project, ProjectPages, Sequence, SharedPage } from '@cutroom/core';
-import { Check, CircleAlert, Copy, Download, Ellipsis, ExternalLink, FileText, Film, Image, Inbox, MessageSquareShare, MessageSquareText, Play, RotateCw, X } from 'lucide-react';
+import { Check, CircleAlert, Copy, Download, Ellipsis, ExternalLink, FileText, Film, Image, Inbox, MessageSquareShare, MessageSquareText, Play, RotateCw, Trash2, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { api } from '../lib/api';
 import { ago, bytes, clock, plural } from '../lib/format';
+import { mac } from '../lib/platform';
 import { openArrivals } from '../notes/store';
 import { auditRecord } from '../review';
 import { showError, toast, useApp } from '../state/app';
 import { useProject } from '../state/project';
 import { cancelJob, dismissJob, retryJob } from '../state/tasks';
-import { Button, Empty, IconButton, Menu, Progress, Spinner, Tip } from '../ui';
-import { othersOf } from './claims';
+import { Button, Empty, IconButton, Menu, Progress, Spinner, Tip, type MenuEntry } from '../ui';
+import { isActive, othersOf } from './claims';
+import { DeleteFiles, Room } from './DeleteFiles';
+import { onDisk, openDeleting, useDeleting, type OnDisk } from './deleting';
 import css from './export.module.css';
 import { exportFolder } from './facts';
 import { endingOf, Look } from './Look';
@@ -34,6 +37,17 @@ interface Finished {
 }
 
 export function Files({ pages }: { pages: ProjectPages | null }) {
+  const server = useServerFiles(useProject((p) => p.id));
+  const there = useMemo(() => server.files && onDisk(server.files, pages?.made ?? []), [server.files, pages]);
+  return (
+    <>
+      <List pages={pages} there={there ?? []} {...server} />
+      <DeleteFiles files={there} />
+    </>
+  );
+}
+
+function List({ pages, there, files, error, reload }: { pages: ProjectPages | null; there: OnDisk[] } & ReturnType<typeof useServerFiles>) {
   const project = useProject((p) => p);
   const jobs = useApp((s) => s.jobs);
   const all = useQueue((s) => s.entries);
@@ -41,7 +55,6 @@ export function Files({ pages }: { pages: ProjectPages | null }) {
   const others = othersOf(jobs, all, project.id);
   const facts = useKept((s) => s.facts);
   const folder = exportFolder(useApp((s) => s.settings?.dataDir ?? ''), project.id);
-  const { files, error, reload } = useServerFiles(project.id);
   const [shown, setShown] = useState(PAGE);
   const open = entries.filter((e) => jobs[e.id] && !e.made);
   const done = [
@@ -50,8 +63,8 @@ export function Files({ pages }: { pages: ProjectPages | null }) {
   ].sort((a, b) => b.at - a.at);
   const making = Object.values(jobs).filter((j) => j.kind === 'page' && j.projectId === project.id && j.status !== 'done').sort((a, b) => b.createdAt - a.createdAt);
   const rows = [
-    ...done.map((file) => ({ at: file.at, row: <Ready key={file.key} file={file} canShow={pages?.videos.some((v) => v.jobId === file.key) ?? false} /> })),
-    ...(pages?.made ?? []).map((job) => ({ at: job.updatedAt, row: <ReadyPage key={job.id} job={job} page={pages!.pages[job.id]} folder={folder} /> })),
+    ...done.map((file) => ({ at: file.at, row: <Ready key={file.key} file={file} canShow={pages?.videos.some((v) => v.jobId === file.key) ?? false} there={there} /> })),
+    ...(pages?.made ?? []).map((job) => ({ at: job.updatedAt, row: <ReadyPage key={job.id} job={job} page={pages!.pages[job.id]} folder={folder} there={there} /> })),
   ].sort((a, b) => b.at - a.at);
   const written = useMemo(() => [...new Map(done.flatMap((f) => (f.seq && postsOf(f.seq).length ? [[f.seq.id, { file: f, posts: postsOf(f.seq) }] as const] : []))).values()], [done]);
 
@@ -63,7 +76,9 @@ export function Files({ pages }: { pages: ProjectPages | null }) {
     <div className={css.files}>
       {making.map((job) => <Making key={job.id} name={job.title} job={job} ways={[{ ...(job.status === 'failed' ? TRY_AGAIN : START_AGAIN), run: () => retryJob(job.id) }]} onForget={() => dismissJob(job.id)} />)}
       {open.map((entry) => <Mine key={entry.id} entry={entry} job={jobs[entry.id]!} />)}
+      {open.some((e) => e.jobId && isActive(jobs[e.id])) && <p className={css.meanwhile}>{MEANWHILE}</p>}
       {others.map((job) => <Other key={job.id} job={job} facts={facts[job.id]} />)}
+      <Room files={there} />
       {written.length > 1 && (
         <div className={css.together}>
           <p>{plural(written.length, 'video')} here come with a text for the post.</p>
@@ -77,17 +92,19 @@ export function Files({ pages }: { pages: ProjectPages | null }) {
 }
 
 const PAGE = 12;
+const MEANWHILE = `Work on meanwhile, here or in other windows. If this page is closed, the export goes on when you open the project again. ${mac ? 'The Mac stays awake until it is done.' : 'Only the computer must not go to sleep.'}`;
 
-/** What the server has, asked for again whenever another one is finished. */
+/** What the server has, asked for again whenever another one is finished or some are deleted. */
 function useServerFiles(projectId: string): { files: Job[] | null; error: Error | null; reload: () => void } {
   const finished = useApp((s) => Object.values(s.jobs).filter((j) => j.projectId === projectId && j.kind === 'export' && j.status === 'done').length);
+  const deleted = useDeleting((s) => s.times);
   const [state, setState] = useState<{ files: Job[] | null; error: Error | null }>({ files: null, error: null });
   const [again, setAgain] = useState(0);
   useEffect(() => {
     let current = true;
     api.exports(projectId).then((files) => current && setState({ files, error: null }), (error: Error) => current && setState((s) => ({ ...s, error })));
     return () => void (current = false);
-  }, [projectId, finished, again]);
+  }, [projectId, finished, deleted, again]);
   return { ...state, reload: () => setAgain((n) => n + 1) };
 }
 
@@ -143,7 +160,7 @@ function Other({ job, facts }: { job: Job; facts: Facts | undefined }) {
 }
 
 function Making({ name, job, ways, onCancel = () => cancelJob(job.id), onForget }: { name: string; job: Job; ways: Way[]; onCancel?: () => Promise<unknown>; onForget: () => Promise<unknown> }) {
-  const busy = job.status === 'queued' || job.status === 'running';
+  const busy = isActive(job);
   const failed = job.status === 'failed';
   const act = (work: Promise<unknown>) => void work.catch(showError);
   const kept = ways.some((way) => way.label === CARRY_ON.label) && Math.floor((job.progress ?? 0) * 100);
@@ -171,9 +188,19 @@ function Making({ name, job, ways, onCancel = () => cancelJob(job.id), onForget 
   );
 }
 
+/** What the menu of a finished file offers for getting rid of it. */
+function deletions(there: OnDisk[], jobId: string, at: number): MenuEntry[] {
+  const older = there.filter((f) => f.at < at).map((f) => f.jobId);
+  return [
+    'line',
+    { label: 'Delete…', icon: <Trash2 size={14} />, tone: 'danger', run: () => openDeleting({ jobIds: [jobId] }) },
+    older.length > 0 && { label: `Delete the ${older.length > 1 ? `${older.length} that are` : 'one that is'} older…`, icon: <Trash2 size={14} />, tone: 'danger', run: () => openDeleting({ jobIds: older }) },
+  ];
+}
+
 const PLAYABLE = ['mp4', 'webm', 'mov', 'gif', 'jpg', 'png', 'mp3', 'wav'];
 
-function Ready({ file, canShow }: { file: Finished; canShow: boolean }) {
+function Ready({ file, canShow, there }: { file: Finished; canShow: boolean; there: OnDisk[] }) {
   const { fileName, url, facts, seq, path } = file;
   const [open, setOpen] = useState(false);
   const project = useProject((p) => p);
@@ -202,7 +229,7 @@ function Ready({ file, canShow }: { file: Finished; canShow: boolean }) {
           {`, ${ago(file.at)}`}
         </small>
         {!path && <small>In your downloads</small>}
-        {lost && lost.length > 0 && <small>Left behind: {lost.join(', ')}</small>}
+        {lost && lost.length > 0 && <small>Left behind: {lost.join('; ')}</small>}
       </div>
       <a className={css.download} href={url} download={fileName}><Download size={13} />{path ? 'Download' : 'Save again'}</a>
       <Menu align="end" trigger={<IconButton label="More" icon={<Ellipsis size={14} />} />} entries={[
@@ -213,6 +240,7 @@ function Ready({ file, canShow }: { file: Finished; canShow: boolean }) {
         seq ? { label: 'Save a record of AI and sources', icon: <FileText size={14} />, run: record } : null,
         file.entry ? 'line' : null,
         file.entry ? { label: 'Remove from this list', icon: <X size={14} />, run: () => void forget(file.entry!) } : null,
+        ...(path ? deletions(there, file.key, file.at) : []),
       ]} />
       {open && <Player url={url} ext={ext} name={fileName} />}
       {seq && <Posts seq={seq} />}
@@ -221,7 +249,7 @@ function Ready({ file, canShow }: { file: Finished; canShow: boolean }) {
 }
 
 /** A page to show to someone. */
-function ReadyPage({ job, page, folder }: { job: Job; page: SharedPage | undefined; folder: string }) {
+function ReadyPage({ job, page, folder, there }: { job: Job; page: SharedPage | undefined; folder: string; there: OnDisk[] }) {
   const name = job.fileName!;
   const answers = useProject((p) => p.pages?.[page?.id ?? '']?.answers);
   return (
@@ -239,6 +267,7 @@ function ReadyPage({ job, page, folder }: { job: Job; page: SharedPage | undefin
       <Menu align="end" trigger={<IconButton label="More" icon={<Ellipsis size={14} />} />} entries={[
         { label: 'Add notes that came back', icon: <Inbox size={14} />, run: () => openArrivals() },
         { label: 'Copy where the file is', icon: <Copy size={14} />, run: () => void copy(`${folder}${name}`, 'The path of the file is copied.') },
+        ...deletions(there, job.id, job.updatedAt),
       ]} />
     </article>
   );

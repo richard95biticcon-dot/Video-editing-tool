@@ -7,7 +7,7 @@ import { money, plural } from '../lib/format';
 /** Whoever waited less than this is still there. Milliseconds. */
 export const LONG = 8000;
 
-const NAMES: Partial<Record<Job['kind'], string>> = { export: 'export', page: 'page', generate: 'file', transcribe: 'transcript' };
+const NAMES: Partial<Record<Job['kind'], string>> = { export: 'export', page: 'page', generate: 'file', split: 'recording', transcribe: 'transcript' };
 /** An export is drawn by this window and written by the server. The window's own entry stands for both. */
 export const isLong = ({ kind, id }: Pick<Job, 'kind' | 'id'>): boolean => kind in NAMES && (kind !== 'export' || id.startsWith('here_'));
 export const isActive = ({ status }: Pick<Job, 'status'>): boolean => status === 'queued' || status === 'running';
@@ -27,12 +27,20 @@ export interface News {
 
 const failure = ({ kind, id, title, error }: Job): News => ({ kind, title: `${title} did not finish.`, body: [error?.message, error?.hint].filter(Boolean).join(' '), tag: id });
 
+/** What the AI makes, whatever becomes of it. */
+export const isMaking = ({ kind }: Pick<Job, 'kind'>): boolean => kind === 'generate' || kind === 'split';
+
+/** A task is called after what is being done, as in Making "Pan" or Taking "Pan" apart. Once that is over, "Pan" is left. */
+const thingOf = (title: string): string => title.replace(/^(Making|Transcribing) (?=")/, '').replace(/^Taking (".*") apart$/, '$1');
+export const isReady = ({ title }: Pick<Job, 'title'>): string =>
+  /^Taking ".*" apart$/.test(title) ? `The parts of ${thingOf(title)} are ready.` : `${/^Transcribing "/.test(title) ? 'The transcript of ' : ''}${thingOf(title)} is ready.`;
+
 function success(jobs: Job[], project: string): News {
   const [first] = jobs;
-  const { kind, id, title } = first!;
+  const { kind, id } = first!;
   return jobs.length > 1
-    ? { kind, title: `${plural(jobs.length, NAMES[kind]!)} are ready.`, body: jobs.map((job) => job.title).join(', '), tag: id }
-    : { kind, title: `${title} is ready.`, body: project, tag: id };
+    ? { kind, title: `${plural(jobs.length, NAMES[kind]!)} are ready.`, body: jobs.map((job) => thingOf(job.title)).join(', '), tag: id }
+    : { kind, title: isReady(first!), body: project, tag: id };
 }
 
 /** One press of a button starts all of these. Milliseconds. */

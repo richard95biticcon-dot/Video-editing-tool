@@ -2,7 +2,7 @@
  * What the AI buttons all over the app do: fetch whatever is missing (a transcript, a face track, a cutout), then run the
  * edit that needed it. The copilot has the same abilities as tools.
  */
-import { addFaces, allClips, audibleClips, clipSource, exactFps, findClip, momentRanges, sourceSpan, unseen, type AnalysisKind, type Asset, type Clip, type CommandInput, type Range } from '@cutroom/core';
+import { addFaces, allClips, audibleClips, clipSource, exactFps, findClip, momentRanges, unseen, type AnalysisKind, type Asset, type Clip, type CommandInput, type Range } from '@cutroom/core';
 import { api, ApiFailure } from '../lib/api';
 import { plural } from '../lib/format';
 import { findFaces } from '../local';
@@ -10,7 +10,9 @@ import { jobDone, setJobs, toast, useApp } from '../state/app';
 import { fetchTranscript, getProject, getSequence, mergeAsset, run, useProjectStore, type RunOptions } from '../state/project';
 import { runTask } from '../state/tasks';
 import { giveVersion } from '../takes/clip';
-import { make, makeAndWait, makeMany, type MakeOptions, type MakeRequest } from './generate';
+import { CAPABILITY_NAMES, make, makeAndWait, makeMany, type MakeOptions, type MakeRequest } from './generate';
+import { clipsHeardWith, clipsOf, giveParts, giveSound, stretchOf, voiceClip, type For } from './newSound';
+import { hears, slotFor } from './outcome';
 
 const assetOf = (id: string): Asset => {
   const asset = getProject().assets[id];
@@ -134,27 +136,58 @@ export function removeBackground(assetId: string, request: Partial<MakeRequest> 
   return makeAndWait({ capability: isImage ? 'remove-background' : 'remove-video-background', name: `${asset.name.replace(/\.[^.]+$/, '')} cutout`, role: 'cutout', binId: asset.binId, ...request, inputs: isImage ? { image: assetId } : { video: assetId } }, options);
 }
 
-/** Seconds of the source file a clip plays, first to last. */
-export function sourceRange(clip: Clip, fps: number): { from: number; to: number } {
-  return { from: clip.sourceIn, to: clip.sourceIn + sourceSpan(clip, exactFps(fps)) };
-}
-
 /**
  * Changes the media inside a clip with AI and puts the result in its place, keeping position, timing and effects. Only
  * the part the clip uses is sent, and paid for, when the model allows that. The original stays with the clip as another take.
- * `whole`: the result is painted to fill the frame, so the clip shows all of it.
+ * A voice is changed where it is heard, which can be a clip of its own. `whole`: the result is painted to fill the frame, so the clip shows all of it.
+ * `everywhere`: a voice changes in every clip of its recording, for one request.
  */
-export async function remakeClip(clipId: string, request: Omit<MakeRequest, 'inputs'> & { inputs?: MakeRequest['inputs'] }, { run: how, whole, ...options }: Extra & { whole?: boolean } = {}): Promise<Asset | null> {
+export async function remakeClip(clipId: string, request: Omit<MakeRequest, 'inputs'> & { inputs?: MakeRequest['inputs'] }, { run: how, whole, everywhere, ...options }: Extra & { whole?: boolean; everywhere?: boolean } = {}): Promise<Asset | null> {
   const seq = getSequence();
-  const clip = findClip(seq, clipId)?.clip;
-  const asset = clip?.assetId ? getProject().assets[clip.assetId] : undefined;
+  const { assets } = getProject();
+  const sound = hears(request.capability);
+  const found = findClip(seq, clipId)?.clip;
+  const clip = found && sound ? voiceClip(seq, assets, found) : found;
+  const asset = clip?.assetId ? assets[clip.assetId] : undefined;
   if (!clip || !asset) throw new ApiFailure('invalid', 'Pick a clip with a video, picture or sound first.', undefined, 422);
-  const { from, to } = sourceRange(clip, seq.fps);
-  const slot = asset.kind === 'image' ? 'image' : asset.kind === 'audio' || request.capability === 'clean-voice' ? 'audio' : 'video';
-  const made = await make({ ...request, inputs: { [slot]: asset.id, ...request.inputs }, params: { ...(asset.kind === 'image' ? {} : { from, to }), ...request.params } }, { ...options, quiet: true });
+  if (sound && !asset.hasAudio) throw new ApiFailure('invalid', `Nothing is heard in "${clip.name}".`, undefined, 422);
+  const fps = exactFps(seq.fps);
+  const { from, to } = stretchOf(sound && everywhere ? [clip, ...clipsHeardWith(seq, asset.id)] : [clip], fps);
+  const made = await make({ ...request, inputs: { [slotFor(request.capability, asset.kind)]: asset.id, ...request.inputs }, params: { ...(asset.kind === 'image' ? {} : { from, to }), ...request.params } }, { ...options, quiet: true });
   if (!made) return null;
   const result = await made.done;
   // While this was being made, the clip may have been removed or given other media, or another sequence opened.
-  if (giveVersion(clipId, asset.id, result.id, { ...how, whole }) !== 'shown') toast(`"${result.name}" is in your library.`, { tone: 'ai', detail: 'The clip it was made for has changed, so it was not swapped in.' });
+  const shown = sound ? giveSound(everywhere ? { from, to, fps } : { clipId }, asset.id, result.id, CAPABILITY_NAMES[request.capability], how)?.shown : giveVersion(clipId, asset.id, result.id, { ...how, whole }) === 'shown';
+  if (!shown) toast(`"${result.name}" is in your library.`, { tone: 'ai', detail: 'The clip it was made for has changed, so it was not swapped in.' });
   return result;
+}
+
+export interface Split {
+  /** Under this clip, the parts take the place of its sound, each on a track of its own. */
+  clipId?: string | undefined;
+  /** Every clip of the same recording as well. */
+  everywhere?: boolean | undefined;
+  /** A file of the library. Its parts only go there. */
+  assetId?: string | undefined;
+  /** Names of other parts than the voice, the music and the effects. */
+  parts?: readonly string[] | undefined;
+  modelId?: string | undefined;
+}
+
+/** Splits what is heard into its voice, music and effects. `laid`: where they are on the timeline, if anywhere. Null when the person said no to the price. */
+export async function splitSound({ clipId, everywhere, assetId, parts, modelId }: Split, { run: how, ...options }: Extra = {}): Promise<{ parts: Asset[]; laid: ReturnType<typeof giveParts> } | null> {
+  const seq = getSequence();
+  const fps = exactFps(seq.fps);
+  const clip = clipId ? findClip(seq, clipId)?.clip : undefined;
+  if (clipId && !clip) throw new ApiFailure('not_found', 'That clip is no longer there.', undefined, 404);
+  const asset = assetOf(clip ? (clip.assetId ?? '') : (assetId ?? ''));
+  if (!asset.hasAudio) throw new ApiFailure('invalid', `Nothing is heard in "${asset.name}".`, undefined, 422);
+  const stretch = clip && stretchOf(everywhere ? [clip, ...clipsOf(seq, getProject().assets, asset.id)] : [clip], fps);
+  const made = await make({
+    capability: 'split-sound', name: asset.name, binId: asset.binId, inputs: { audio: asset.id }, ...(stretch ? { params: { ...stretch } } : {}), ...(parts?.length ? { prompt: parts.join('; ') } : {}), ...(modelId ? { modelId } : {}),
+  }, { ...options, quiet: true });
+  if (!made) return null;
+  const all = await made.all;
+  const where: For | null = !stretch ? null : everywhere ? { ...stretch, fps } : { clipId: clip!.id };
+  return { parts: all, laid: where && giveParts(where, asset.id, all, how) };
 }

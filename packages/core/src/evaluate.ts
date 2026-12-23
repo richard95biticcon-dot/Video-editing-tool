@@ -173,7 +173,7 @@ export function mediaNeeds(project: Project, seq: Sequence, frame: number, depth
   return needs;
 }
 
-export function nestedFrame(layer: Layer, nested: Sequence): number {
+export function nestedFrame(layer: Pick<Layer, 'sourceTime'>, nested: Sequence): number {
   const frame = Math.max(0, floorFrame(layer.sourceTime, nested.fps));
   return nested.scene ? Math.min(frame, Math.max(0, sequenceDuration(nested) - 1)) : frame;
 }

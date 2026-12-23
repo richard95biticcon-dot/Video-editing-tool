@@ -1,8 +1,8 @@
 /**
- * A version with a better picture sounds the same as before. What was decided about its words is kept file by file: which are corrected, which are
- * covered, and who says them. So all of it goes along when a clip gets another version of its footage.
+ * A version with a better picture or a clean voice says the same as before. What was decided about its words is kept file by file: which are
+ * corrected, which are covered, and who says them. So all of it goes along when a clip gets another version of its recording.
  */
-import { KEEPS_SOUND, stepBack } from './alternates';
+import { saysTheSame, stepBack } from './alternates';
 import { isBleeped } from './bleep';
 import type { Transcripts } from './commands/define';
 import { giveTurn } from './speakers';
@@ -12,7 +12,7 @@ import { wordsOfPart, type Range } from './transcripts';
 import type { Asset, BleepedWord, CaptionWord, Clip, Project, Sequence } from './types';
 
 interface Heard {
-  /** The recording whose sound a file has. */
+  /** The recording whose words a file has. */
   recording: Asset;
   /** The parts that were taken out of it on the way there, one after the other. */
   parts: { from: number; duration: number }[];
@@ -24,7 +24,7 @@ function heardIn(assets: Project['assets'], file: Asset): Heard {
   let recording = file;
   while (!seen.has(recording.id)) {
     seen.add(recording.id);
-    const step = KEEPS_SOUND.has(recording.ai?.capability ?? '') ? stepBack(recording) : null;
+    const step = saysTheSame(recording) ? stepBack(recording) : null;
     const before = step && assets[step.id];
     if (!before) break;
     parts.unshift({ from: step.from, duration: recording.duration });
@@ -43,7 +43,7 @@ type Decided = Pick<Project, 'assets' | 'fixes' | 'voices' | 'bleep'>;
 
 /**
  * Whatever was decided about the words of `before` counts for `take` as well. What was decided about `take` itself stays. Null when they do not
- * sound the same. What comes back finds a word that a caption shows ("asset id:word number") in the other file.
+ * say the same. What comes back finds a word that a caption shows ("asset id:word number") in the other file.
  */
 export function carryWords(project: Decided, transcripts: Transcripts, before: Asset, take: Asset): ((ref: string) => string | undefined) | null {
   if (before.id === take.id) return null;
@@ -63,7 +63,10 @@ export function carryWords(project: Decided, transcripts: Transcripts, before: A
     const at = place(turn);
     if (at) voices![take.id] = giveTurn(voices![take.id] ?? [], at, turn.person);
   }
-  const numbers = new Map(wordsFrom(is, transcripts).map((number, i) => [number, `${take.id}:${i}`]));
+  const said = wordsFrom(is, transcripts);
+  // Somebody had this file listened to again, so its words are counted differently.
+  if (transcripts[take.id] && transcripts[take.id]!.words.length !== said.length) return () => undefined;
+  const numbers = new Map(said.map((number, i) => [number, `${take.id}:${i}`]));
   const refs = new Map<string, string>();
   wordsFrom(was, transcripts).forEach((number, i) => { const to = numbers.get(number); if (to) refs.set(`${before.id}:${i}`, to); });
   for (const [from, to] of refs) if (fixes[from] !== undefined) fixes[to] = fixes[from];

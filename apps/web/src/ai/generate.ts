@@ -18,8 +18,9 @@ export type MakeRequest = Omit<EstimateRequest, 'projectId' | 'approvedUsd'>;
 export const CAPABILITY_NAMES: Record<Capability, string> = {
   'text-to-image': 'Image', 'edit-image': 'Edit an image', 'remove-background': 'Remove a background', 'upscale-image': 'Sharpen an image',
   'text-to-video': 'Video', 'image-to-video': 'Animate an image', 'edit-video': 'Restyle a video', 'upscale-video': 'Sharpen a video', 'remove-video-background': 'Remove a video background', 'repair-video': 'Repair a video',
-  'outpaint-video': 'Paint beyond the edges of a video', 'erase-from-video': 'Take something out of a video',
-  lipsync: 'Lip sync', avatar: 'Presenter', voiceover: 'Voiceover', transcribe: 'Transcript', 'sound-effect': 'Sound effect', music: 'Music', 'clean-voice': 'Clean up a voice', 'clone-voice': 'Copy a voice',
+  'outpaint-video': 'Paint beyond the edges', 'erase-from-video': 'Take something out',
+  lipsync: 'Lip sync', avatar: 'Presenter', voiceover: 'Voiceover', transcribe: 'Transcript', 'sound-effect': 'Sound effect', music: 'Music', 'clean-voice': 'Clean up a voice', 'change-voice': 'Change a voice',
+  'split-sound': 'Split a recording', 'clone-voice': 'Copy a voice',
 };
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -135,6 +136,8 @@ export interface Made {
   estimate: Estimate;
   /** Resolves when the file is there and can be used. Rejects with a reason a person can read. */
   done: Promise<Asset>;
+  /** Everything that came of it: the parts of a recording that was taken apart, and otherwise the one file. */
+  all: Promise<Asset[]>;
 }
 
 const titleOf = (request: MakeRequest): string => request.name || CAPABILITY_NAMES[request.capability];
@@ -181,7 +184,7 @@ async function start(planned: MakeRequest, quote: Estimate, { signal, quiet, pre
   if (model.inBrowser) {
     const task = makeHere(model.id, full, titleOf(request), signal);
     if (quiet) quietJobs.add(task.jobId);
-    return { ...task, asset: null, estimate: quote };
+    return { ...task, all: task.done.then((made) => [made]), asset: null, estimate: quote };
   }
 
   const projectId = getProject().id;
@@ -190,13 +193,14 @@ async function start(planned: MakeRequest, quote: Estimate, { signal, quiet, pre
   if (quiet === 'also failures') ownFailures.add(job.id);
   setJobs([job]);
   importAssets([asset], []);
-  const done = jobDone(job.id, signal).then(async () => {
+  const all = jobDone(job.id, signal).then(async ({ assetIds = [asset.id] }) => {
     if (request.capability === 'transcribe') await fetchTranscript(asset.id);
-    return whenUsable(asset.id, signal);
+    return Promise.all(assetIds.map((id) => whenUsable(id, signal)));
   });
+  const done = all.then(([first]) => first!);
   // Whoever does not wait for it still sees the failure in the task list.
   done.catch(() => {});
-  return { jobId: job.id, asset, estimate: quote, done };
+  return { jobId: job.id, asset, estimate: quote, done, all };
 }
 
 /** Starts one generation and waits for the result. */

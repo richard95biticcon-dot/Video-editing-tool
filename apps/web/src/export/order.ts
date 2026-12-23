@@ -11,9 +11,6 @@ export interface KeptOrder {
   settings: ExportSettings;
 }
 
-/** Who draws here. Another version of the app, or another browser, can place a letter a little differently, which would show where they meet. */
-export const HAND = `${/Firefox|Chrome|Safari/.exec(navigator.userAgent)?.[0] ?? ''} ${new URL(import.meta.url).pathname}`.slice(-200);
-
 /** The id of a file can be a field of its own or stand in the middle of another one. */
 const WORDS = /[\w-]+/g;
 

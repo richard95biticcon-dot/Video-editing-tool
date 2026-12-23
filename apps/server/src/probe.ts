@@ -57,6 +57,8 @@ export interface Facts {
   /** Streams with sound. Two when a camera recorded two microphones on separate mono tracks. */
   audio: { index: number; codec: string }[];
   audioCodec?: string;
+  /** Channels of the sound. Two microphones on separate tracks count as two. */
+  channels?: number;
   /** Stream with the cover picture of a song. */
   cover?: number;
   /** Written while it was recorded, the way browsers do: without a length, without an index, and timed by the clock of the computer. */
@@ -152,7 +154,7 @@ export async function probe(ffmpeg: Ffmpeg, path: string, still?: Still): Promis
     ...fileType(container, info.format?.tags?.major_brand, streams.map((s) => s.codec_name ?? ''), Boolean(video)),
     duration, pictureEnd, ownClock, video, audio, fps,
     ...(startsAt === undefined ? {} : { startsAt }),
-    ...(audio[0] ? { audioCodec: audio[0].codec } : {}),
+    ...(audio[0] ? { audioCodec: audio[0].codec, channels: audio.length > 1 ? 2 : sound.find((s) => s.index === audio[0]!.index)!.channels! } : {}),
     ...(cover === undefined ? {} : { cover }),
     ...(live ? { live } : {}),
     ...(video && ['gif', 'apng'].includes(container) ? { loops: true } : {}),

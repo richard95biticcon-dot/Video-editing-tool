@@ -184,6 +184,11 @@ export class Studio {
     });
   }
 
+  /** The same words at the same times, a third higher: another voice as far as anybody can hear. */
+  higher(sound: string): Promise<string> {
+    return this.convert(sound, 'mp3', ['-af', 'aresample=48000,asetrate=60000,aresample=48000,atempo=0.8']);
+  }
+
   /** The same sound in another form. */
   async convert(sound: string, ext: string, more: string[] = []): Promise<string> {
     const path = this.path(ext);

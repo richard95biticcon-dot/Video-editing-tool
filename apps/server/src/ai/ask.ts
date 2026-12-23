@@ -6,6 +6,7 @@ import { goingIn, makeAsset, offLength, type Asset, type EstimateRequest, type G
 import { ServerError, type Media } from '../contracts';
 import type { Ask, Model, Params } from './model';
 import { usd } from './spend';
+import { clock } from './words';
 
 const invalid = (message: string, hint?: string) => new ServerError('invalid', message, hint, 422);
 
@@ -141,7 +142,6 @@ async function loadInputs(model: Model, request: EstimateRequest, media: Media, 
   return out;
 }
 
-const clock = (s: number): string => (s >= 90 ? `${Math.floor(s / 60)} min ${Math.round(s % 60)} s` : `${Number(s.toFixed(1))} s`);
 const tenths = (s: number, round: (n: number) => number): number => round(Number((s * 10).toFixed(3))) / 10;
 
 export interface Reading {
@@ -222,6 +222,7 @@ function defaultUnits({ model, prompt, params, length }: Ask): number {
     case 'second':
       return time;
     case 'minute':
+    case 'minute and part':
       return time / 60;
     case 'hour':
       return time / 3600;
@@ -235,6 +236,7 @@ function defaultUnits({ model, prompt, params, length }: Ask): number {
 const EACH: Record<string, (units: number) => string> = {
   second: (n) => clock(n),
   minute: (n) => clock(n * 60),
+  'minute and part': (n) => clock(n * 60),
   hour: (n) => clock(n * 3600),
   'thousand characters': (n) => `${Math.round(n * 1000).toLocaleString('en-US')} characters`,
   image: (n) => (n === 1 ? '1 picture' : `${n} pictures`),
@@ -252,5 +254,6 @@ export function quote(ask: Ask, units?: number): Quote {
   if (!model.price || rate === null) return { usd: null, explain: 'The price is not published. Check your account with the vendor after the first one.' };
   const count = units ?? model.units?.(ask) ?? defaultUnits(ask);
   const total = count * rate;
-  return { usd: total, explain: `${EACH[model.price.unit]!(count)} at ${price(rate)} per ${model.price.unit}, about ${usd(total)}.` };
+  const counted = (units === undefined && model.counts?.(ask)) || EACH[model.price.unit]!(count);
+  return { usd: total, explain: `${counted} at ${price(rate)} per ${model.price.unit}, about ${usd(total)}.` };
 }

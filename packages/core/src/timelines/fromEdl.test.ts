@@ -83,7 +83,8 @@ describe('an EDL', () => {
 M2   SIX       000.0       00:00:03:00
 `);
     const [one, two, six, still] = made!.tracks[0]!.clips as [Clip, Clip, Clip, Clip];
-    expect(places(made!, 'video')).toEqual([['video ONE 0-48', 'video TWO 72-120', 'video SIX 120-168', 'video SIX 168-192']]);
+    // The first one plays on while it disappears.
+    expect(places(made!, 'video')).toEqual([['video ONE 0-60', 'video TWO 72-120', 'video SIX 120-168', 'video SIX 168-192']]);
     expect(one.transitionOut).toMatchObject({ duration: 12, align: 'end' });
     expect(two.transitionIn).toMatchObject({ duration: 24, align: 'start' });
     expect(six.transitionIn).toMatchObject({ type: 'wipe', duration: 10 });

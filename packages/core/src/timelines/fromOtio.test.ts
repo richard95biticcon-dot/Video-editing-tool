@@ -53,7 +53,7 @@ describe('OpenTimelineIO from other tools', () => {
   });
 
   it('knows which files only give timecodes', () => {
-    expect(found.media.map((m) => [m.name, m.path, m.byTimecode])).toEqual([['shot 1.mxf', '/srv/footage/shot 1.mxf', true], ['shot 2', undefined, true], ['left.mov', 'left.mov', true], ['right.mov', 'right.mov', true], ['voice.wav', 'voice.wav', true]]);
+    expect(found.media.map((m) => [m.name, m.path, m.byTimecode])).toEqual([['shot 1.mxf', '/srv/footage/shot 1.mxf', true], ['shot 2', undefined, true], ['left.mov', undefined, true], ['right.mov', undefined, true], ['voice.wav', undefined, true]]);
     expect(named(seq, 'shot 1').sourceIn).toBe(3600);
   });
 

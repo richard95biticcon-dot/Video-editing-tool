@@ -121,7 +121,7 @@
 .menu {
   padding: 5px;
   min-width: 200px;
-  max-height: min(560px, var(--radix-dropdown-menu-content-available-height, 90vh));
+  max-height: min(760px, var(--radix-context-menu-content-available-height, var(--radix-dropdown-menu-content-available-height, 90vh)));
   overflow: auto;
   user-select: none;
 }
@@ -129,7 +129,7 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  height: 27px;
+  height: 25px;
   padding: 0 8px;
   border-radius: 5px;
   outline: none;
@@ -259,6 +259,10 @@
   gap: 8px;
   z-index: 90;
   width: 340px;
+}
+/* The buttons of a window are at its lower right, so messages keep out of their way. */
+body:has(.dialog:not([data-bare])) .toasts {
+  inset: 12px auto auto calc(50% - 170px);
 }
 .toast {
   display: flex;

@@ -4,8 +4,9 @@
  * In it `start` and `end` are frames of the timeline. `in` and `out` are frames of the clip at the clip's own rate, counted from its first picture, and
  * with another speed from the first picture of the clip as it plays then. -1 stands for "where the transition beside it begins or ends".
  */
+import { makeTrack } from '../defaults';
 import { exactFps } from '../time';
-import { clipEnd, trimHead, trimTail } from '../timeline';
+import { clipEnd, transitionWindows, trimHead, trimTail } from '../timeline';
 import type { Clip, Ease, Keyframe, Sequence, Track } from '../types';
 import { colorOf, decibels, fileNameOf, fpsNear, kindOf, linkUp, pathFrom, Reading, setBlend, tidyName, transitionAround, type ForeignMedia, type ForeignTimelines } from './foreign';
 import { retime, setSpeed, type Moment } from './retime';
@@ -33,6 +34,7 @@ interface Item {
 }
 
 const isTransition = (item: Item | undefined): item is Item => item?.node.name === 'transitionitem';
+const isOff = (node: XmlNode): boolean => flagOf(node, 'enabled') === false;
 
 const easeOf = (key: XmlNode): Ease => {
   const name = textOf(key, 'interpolation', 'name')?.toLowerCase() ?? textOf(key, 'interpolation')?.toLowerCase();
@@ -107,16 +109,15 @@ class XmemlReader {
     const pictures = childrenOf(video, 'track').map((track) => [track, this.items(seq, track, 'video')] as const);
     const sounds = childrenOf(audio, 'track').map((track) => [track, this.items(seq, track, 'audio')] as const);
     this.pairUp(seq, sounds.map(([, items]) => items));
-    this.nestedSound(seq, pictures.flatMap(([, items]) => items), sounds.map(([, items]) => items));
+    for (const [, items] of [...pictures, ...sounds]) this.blendCuts(seq, items);
+    this.nestedSound(seq, pictures.map(([, items]) => items.flatMap(({ clips }) => clips)), sounds);
     for (const [track, items] of pictures) this.lay(seq, track, items, 'video');
     for (const [track, items] of sounds) this.lay(seq, track, items, 'audio');
     return seq;
   }
 
   private lay(seq: Sequence, node: XmlNode, items: Item[], kind: Track['kind']): void {
-    this.blendCuts(seq, items);
-    const off = flagOf(node, 'enabled') === false;
-    this.reading.lay(seq, this.reading.track(kind, { locked: flagOf(node, 'locked') ?? false, hidden: off && kind === 'video', muted: off && kind === 'audio' }), items.flatMap((i) => i.clips));
+    this.reading.lay(seq, this.reading.track(kind, { locked: flagOf(node, 'locked') ?? false, hidden: isOff(node) && kind === 'video', muted: isOff(node) && kind === 'audio' }), items.flatMap((i) => i.clips));
   }
 
   private marker(seq: Sequence, node: XmlNode, moved: number, rate = seq.fps, range?: Clip): void {
@@ -223,7 +224,7 @@ class XmemlReader {
     const first = numberOf(code, 'frame');
     const [width, height] = [numberOf(format, 'width'), numberOf(format, 'height')];
     const media: ForeignMedia = {
-      key, name: own, ...(place ? { path: place } : {}), kind: kindOf(own, !!picture || kind === 'video'), hasVideo: !!picture || kind === 'video', hasAudio: !!sound || kind === 'audio',
+      key, name: own, ...(place && place !== own ? { path: place } : {}), kind: kindOf(own, !!picture || kind === 'video'), hasVideo: !!picture || kind === 'video', hasAudio: !!sound || kind === 'audio',
       ...(fps ? { fps } : {}), ...(frames && frames > 0 && fps ? { duration: frames / exactFps(fps) } : {}), ...(width && height && width > 0 && height > 0 ? { width, height } : {}),
       ...(first !== undefined && first >= 0 && (rateOf(code) ?? fps) ? { startsAt: first / exactFps(rateOf(code) ?? fps!) } : {}),
     };
@@ -424,7 +425,8 @@ class XmemlReader {
       const effect = childrenOf(node, 'filter').map((f) => childOf(f, 'effect')).find((e) => textOf(e, 'effectid')?.toLowerCase() === 'audiopan');
       return numberOf(this.parameter(effect, 'pan'), 'value');
     };
-    const single = (item: Item): boolean => item.node.attrs.premiereChannelType?.toLowerCase() === 'mono';
+    const type = (item: Item): string | undefined => item.node.attrs.premiereChannelType?.toLowerCase();
+    const single = (item: Item): boolean => type(item) === 'mono';
     const key = ({ node, start, end, clips: [clip] }: Item): string => [clip?.assetId ?? clip?.sequenceId, start, end, numberOf(node, 'in'), numberOf(node, 'out')].join('|');
     const hearOnly = (item: Item, side: 'left' | 'right'): void => {
       // A recording with one channel has the same on both sides.
@@ -435,14 +437,16 @@ class XmemlReader {
       for (const item of items) {
         const other = item.channel === 1 && item.clips.length ? partners.get(key(item)) : undefined;
         const [here, there] = [pan(item), other && pan(other)];
-        const apart = single(item) || (other && (single(other) || (here !== undefined && here === there)));
+        // Two that say they are the sides of a stereo sound have the same balance.
+        const pair = other && type(item) === 'stereo' && type(other) === 'stereo';
+        const apart = single(item) || (other && (single(other) || (!pair && here !== undefined && here === there)));
         if (apart || (item.channel === 2 && here === 0)) hearOnly(item, item.channel === 2 ? 'right' : 'left');
         else if (other) {
           // Whoever is linked with the other side is linked with this clip from now on.
           other.clips.splice(0, other.clips.length, ...item.clips);
           other.clips = [];
           // Hard left and hard right together are the whole sound.
-          if (Math.abs(here ?? 0) === 1) for (const clip of item.clips) clip.audio.pan = 0;
+          if (Math.abs(here ?? 0) === 1 && here !== there) for (const clip of item.clips) clip.audio.pan = 0;
         }
         if ((item.channel ?? 0) > 2 && item.clips[0]) this.reading.lose(`Channel ${item.channel} of a recording by itself`, 'all of its channels together', item.clips[0], seq.fps);
       }
@@ -450,21 +454,41 @@ class XmemlReader {
   }
 
   /** A nested timeline brings its sound along here, so what the file says about that goes to its picture. */
-  private nestedSound(seq: Sequence, pictures: Item[], sounds: Item[][]): void {
-    const key = ({ sequenceId, start, duration }: Clip): string => `${sequenceId}|${start}|${duration}`;
-    const shown = new Map(pictures.flatMap(({ clips }) => clips).filter((c) => c.sequenceId).map((c) => [key(c), c]));
+  private nestedSound(seq: Sequence, pictures: Clip[][], sounds: (readonly [track: XmlNode, items: Item[]])[]): void {
+    const shown = pictures.flatMap((clips) => clips.flatMap((clip, i) => (clip.sequenceId ? [{ clip, blendsOut: !!clip.transitionOut || (clips[i + 1]?.start === clipEnd(clip) && !!clips[i + 1]!.transitionIn) }] : [])));
     const heard = new Set<Clip>();
-    for (const item of sounds.flat()) {
+    for (const [, items] of sounds) {
+      // What blends into such a sound on its track fades by itself from now on.
+      for (const { from, to, start, end } of transitionWindows(makeTrack('audio', { clips: items.flatMap(({ clips }) => clips) }))) {
+        if (!from || !to || !from.sequenceId === !to.sequenceId) continue;
+        if (to.sequenceId) trimTail(from, end - clipEnd(from), seq.fps);
+        else trimHead(to, start - to.start, seq.fps);
+        if (to.sequenceId) from.audio.fadeOut = end - start;
+        else to.audio.fadeIn = end - start;
+        if (from.sequenceId) delete to.transitionIn;
+      }
+    }
+    for (const [track, items] of sounds) for (const item of items) {
       const [sound] = item.clips;
       if (!sound?.sequenceId) continue;
-      const picture = shown.get(key(sound));
-      if (!picture) this.reading.lose('The sound of a nested timeline without its picture', 'left out', sound, seq.fps);
-      else if (!heard.has(picture)) Object.assign(picture, { audio: sound.audio, keyframes: { ...picture.keyframes, ...sound.keyframes } });
-      if (picture) heard.add(picture);
       item.clips = [];
+      const shared = ({ clip }: { clip: Clip }): number => (clip.sequenceId === sound.sequenceId && !heard.has(clip) ? Math.min(clipEnd(clip), clipEnd(sound)) - Math.max(clip.start, sound.start) : 0);
+      const picture = shown.reduce<(typeof shown)[number] | undefined>((best, next) => (shared(next) > (best ? shared(best) : 0) ? next : best), undefined);
+      if (!picture) {
+        this.reading.lose('The sound of a nested timeline without its picture', 'left out', sound, seq.fps);
+        continue;
+      }
+      const { clip, blendsOut } = picture;
+      heard.add(clip);
+      // Beside another picture it reaches further, and here it goes along with the picture below that as well.
+      const [before, after] = [clip.start - sound.start, clipEnd(sound) - clipEnd(clip)];
+      if ((Math.abs(before) > 1 && !clip.transitionIn) || (Math.abs(after) > 1 && !blendsOut)) this.reading.lose('The sound of a nested timeline that is not as long as its picture', 'as long as the picture', clip, seq.fps);
+      const { fadeIn, fadeOut, muted } = sound.audio;
+      clip.audio = { ...sound.audio, fadeIn: clip.transitionIn ? 0 : Math.max(0, fadeIn - before), fadeOut: blendsOut ? 0 : Math.max(0, fadeOut - after), muted: muted || !sound.enabled || isOff(track) };
+      for (const [path, keys] of Object.entries(sound.keyframes)) clip.keyframes[path] = keys.map((key) => ({ ...key, t: key.t - before }));
     }
     // The sound of footage lies on tracks of its own, or it was left away on purpose.
-    for (const { clips } of pictures) for (const clip of clips) if (!heard.has(clip)) clip.audio.muted = true;
+    for (const clip of pictures.flat()) if (!heard.has(clip)) clip.audio.muted = true;
   }
 }
 

@@ -36,9 +36,10 @@ it.concurrent.each(RUNS.map((m) => [m.id, m] as const))('%s', async (id, { capab
   const done = await lab.ended(job.id);
   expect(done.error).toBeUndefined();
   expect(done.status).toBe('done');
-  const made = await lab.ready(asset.id);
+  const made = await lab.ready(done.assetIds?.[0] ?? asset.id);
   if (capability !== 'transcribe') expect(made.ai).toMatchObject({ provider, model: id, capability });
   if (capability === 'voiceover' || capability === 'transcribe') expect(made.hasTranscript).toBe(true);
+  expect(done.assetIds?.length).toBe(capability === 'split-sound' ? 3 : undefined);
   if (capability.startsWith('remove-')) expect(made.hasAlpha).toBe(true);
   if (usd) expect(done.costUsd! / usd, 'what it cost, compared with the estimate').toBeGreaterThan(0.3);
 }, 120_000);

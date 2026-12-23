@@ -33,7 +33,8 @@ async function exported(fields: Partial<ExportRequest> = {}): Promise<Job> {
   if (request.hasAudio) await call('PUT', `/exports/${job.id}/audio`, readFileSync(make(join(dir, 'sound.wav'), ...beep(0, request.frames / 30), '-ac', '2')));
   if (!['wav', 'mp3'].includes(request.format)) {
     const socket = new WebSocket(`${own.replace('http', 'ws')}/api/exports/${job.id}/frames`, { origin: own });
-    await new Promise((done) => socket.once('open', done));
+    // The call itself is answered as well.
+    await new Promise((done) => socket.once('message', done));
     const { width: w, height: h } = request;
     for (let n = 0; n < request.frames; n++) {
       const answered = new Promise((done) => socket.once('message', done));

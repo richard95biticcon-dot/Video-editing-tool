@@ -2,21 +2,24 @@
 import { describeAsset, findClip, STUDIO_PARTS, studioFindings, type Asset, type Capability, type Job, type ModelInfo, type ModelParam, type Project, type StockItem } from '@cutroom/core';
 import { z } from 'zod';
 import { api, ApiFailure } from '../../lib/api';
-import { plural } from '../../lib/format';
+import { list, plural } from '../../lib/format';
 import { jobDone, useApp } from '../../state/app';
 import { getProject, getSequence, importAssets, settleJob, useProjectStore } from '../../state/project';
 import { importFromWeb, PodcastFound, whenUsable } from '../../state/uploads';
-import { ensureFaces, ensureTranscripts, measure, remakeClip, removeBackground, spokenAssets } from '../actions';
+import { ensureFaces, ensureTranscripts, measure, remakeClip, removeBackground, splitSound, spokenAssets } from '../actions';
 import { changeClip, type Change } from '../beyond';
 import { material } from '../claude';
 import { expectedSeconds, fittingSettings } from '../fitting';
 import { canMake, CAPABILITY_NAMES, makeMany, modelsFor, pickModel, secondsSent, type MakeRequest } from '../generate';
+import { clipsHeardWith, voiceClip } from '../newSound';
 import { resultKind, ROLES } from '../outcome';
 import { episodeList } from './podcast';
 import { id, short, tool, type Hands } from './tool';
 
 const CAPABILITIES = Object.keys(CAPABILITY_NAMES) as [Capability, ...Capability[]];
 const capability = z.enum(CAPABILITIES);
+/** Nobody knows how many files come out of a recording that is split, so it has a tool of its own. */
+const oneThing = z.enum(CAPABILITIES.filter((c) => c !== 'split-sound') as [Capability, ...Capability[]]);
 const role = z.enum(['product', 'cutout', 'logo', 'talking-head', 'broll', 'testimonial', 'screen-recording', 'voiceover', 'music', 'sfx', 'reference']);
 const params = z.record(z.string(), z.union([z.string(), z.number(), z.boolean()]));
 
@@ -72,7 +75,7 @@ const place = z.object({
 });
 
 const item = z.object({
-  capability,
+  capability: oneThing,
   prompt: z.string().max(5000).optional().describe('For pictures and video: subject, action, setting, light, lens, one camera move. For voiceover: exactly the words to speak. For music: mood, instruments, tempo, no lyrics.'),
   name: z.string().min(1).max(120).describe('What it is called in the library.'),
   modelId: z.string().optional().describe('From get_models. Leave out for the best one that has a key.'),
@@ -128,8 +131,8 @@ const found = new Map<string, StockItem>();
 const lengthOf = (asset: Asset): string => (asset.duration ? `${asset.duration.toFixed(2)} s` : `${asset.width}x${asset.height}`);
 
 const jobLine = (job: Job): string => {
-  const asset = job.assetId ? getProject().assets[job.assetId] : undefined;
-  if (job.status === 'done') return `${job.id} "${job.title}": ready${asset ? `, ${asset.id}, ${lengthOf(asset)}` : ''}.`;
+  const files = (job.assetIds ?? [job.assetId]).flatMap((assetId) => getProject().assets[assetId ?? ''] ?? []);
+  if (job.status === 'done') return `${job.id} "${job.title}": ready${files.map((a) => `, ${a.id}${files.length > 1 ? ` "${a.name}"` : ''}, ${lengthOf(a)}`).join('')}.`;
   if (job.status === 'queued' || job.status === 'running') return `${job.id} "${job.title}": still being made${job.progress ? `, ${Math.round(job.progress * 100)}%` : ''}.`;
   return `${job.id} "${job.title}": ${job.status}. ${job.error ? [job.error.message, job.error.hint].filter(Boolean).join(' ') : ''}`;
 };
@@ -201,8 +204,8 @@ export const makingTools = [
       await Promise.allSettled(ids.map((jobId) => jobDone(jobId, enough)));
       signal.throwIfAborted();
       await Promise.allSettled(ids.map(async (jobId) => {
-        const { assetId, status } = jobs()[jobId]!;
-        if (assetId && status === 'done') await whenUsable(assetId, enough);
+        const { assetId, assetIds = assetId ? [assetId] : [], status } = jobs()[jobId]!;
+        if (status === 'done') await Promise.all(assetIds.map((file) => whenUsable(file, enough)));
       }));
       signal.throwIfAborted();
       return ids.map((jobId) => jobLine(jobs()[jobId]!)).join('\n');
@@ -266,26 +269,58 @@ export const makingTools = [
   tool({
     name: 'remake_clip',
     changes: true,
-    description: 'Changes the picture or sound inside a clip with AI and puts the result in its place, keeping its position, timing and effects: restyle, edit, sharpen, clean up speech, or make lips match a new voice line (lipsync, with audio). erase-from-video takes one thing out of a video or picture; the prompt only names it, such as "cup". outpaint-video paints more of the scene around a video or picture that does not have the shape of the frame, until it fills it with nothing cut off; the prompt says what belongs there, and zoom, place and crop start again. For grain, flicker or slow motion that stutters use repair_picture: it is free.',
+    description: 'Changes the picture or sound inside a clip with AI and puts the result in its place, keeping its position, timing and effects: restyle, edit, sharpen, clean up speech, let somebody else say the same words with the same pauses and feeling (change-voice; the voice is a setting, see get_models and get_voices), or make lips match a new voice line (lipsync, with audio). erase-from-video takes one thing out of a video or picture; the prompt only names it, such as "cup". outpaint-video paints more of the scene around a video or picture that does not have the shape of the frame, until it fills it with nothing cut off; the prompt says what belongs there, and zoom, place and crop start again. For grain, flicker or slow motion that stutters use repair_picture: it is free.',
     input: z.object({
       clipId: id,
-      capability: z.enum(['edit-image', 'upscale-image', 'edit-video', 'erase-from-video', 'outpaint-video', 'upscale-video', 'clean-voice', 'lipsync', 'image-to-video']),
+      capability: z.enum(['edit-image', 'upscale-image', 'edit-video', 'erase-from-video', 'outpaint-video', 'upscale-video', 'clean-voice', 'change-voice', 'lipsync', 'image-to-video']),
       prompt: z.string().max(5000).optional(),
       audio: id.optional().describe('For lipsync: the speech.'),
       references: z.array(id).max(10).optional(),
+      everywhere: z.boolean().optional().describe('For clean-voice and change-voice: every clip of the open timeline that plays the same recording, for one request. A recording that is cut into pieces needs this, or its voice changes at a cut.'),
       modelId: z.string().optional(),
       params: params.optional(),
     }),
     title: ({ capability }) => `${CAPABILITY_NAMES[capability]}: remaking a clip`,
-    async run({ clipId, audio, references, prompt, modelId, params, capability }, { signal, approve, how }) {
+    async run({ clipId, audio, references, everywhere, prompt, modelId, params, capability }, { signal, approve, how }) {
       const inputs = { ...(audio ? { audio } : {}), ...(references ? { references } : {}) };
       const asked = { ...(prompt ? { prompt } : {}), ...(modelId ? { modelId } : {}), ...(params ? { params } : {}) };
       const change = CHANGED[capability];
-      const options = { signal, approve, run: how };
+      const options = { signal, approve, run: how, ...(everywhere ? { everywhere } : {}) };
       const made = await (change ? changeClip(clipId, change, asked, options) : remakeClip(clipId, { capability, ...(Object.keys(inputs).length ? { inputs } : {}), ...asked }, options));
       if (!made) return REFUSED;
-      const shown = findClip(getSequence(), clipId)?.clip.assetId === made.id;
-      return { text: shown ? `Done: ${clipId} now shows ${made.id}, ${lengthOf(made)}. The original stays with it as another take, see next_take.` : `Done: ${made.id}, ${lengthOf(made)}. The clip was changed in the meantime, so it does not show it.`, clipIds: [clipId] };
+      const seq = getSequence();
+      const clip = findClip(seq, clipId)?.clip;
+      // A voice may be heard in a clip of its own, linked to the picture, and in every other clip of its recording.
+      const own = clip && [clip, voiceClip(seq, getProject().assets, clip)].find((c) => c.assetId === made.id);
+      const shown = everywhere ? clipsHeardWith(seq, made.id) : own ? [own] : [];
+      const file = `${made.id}, ${lengthOf(made)}`;
+      if (!shown.length) return { text: `Done: ${file}. The clip was changed in the meantime, so it does not show it.`, clipIds: [clipId] };
+      const does = shown[0]!.kind === 'audio' ? 'play' : 'show';
+      return { text: `Done: ${list(shown.map((c) => c.id))} now ${does}${shown.length > 1 ? '' : 's'} ${file}. The original stays with ${shown.length > 1 ? 'each of them' : 'it'} as another take, see next_take.`, clipIds: shown.map((c) => c.id) };
+    },
+  }),
+
+  tool({
+    name: 'split_sound',
+    changes: true,
+    description: 'Takes what is heard in a recording apart with AI into its voice, its music and its effects, each a file of its own as long as the recording, so that one can be turned down, muted, cut or replaced while the others stay: the music out of an interview, the street without the talk, a song without the singing. With clipId the parts take the place of the sound of that clip, each on its own track and in step with the picture; with assetId they only go into the library. For other parts than these three name them, above all people who talk at the same time: ["the host", "the guest"]. The original is kept. Paid for per part, up to 6 minutes at a time. To only make speech clearer use remake_clip with clean-voice or studio_voice.',
+    input: z.object({
+      clipId: id.optional(),
+      everywhere: z.boolean().optional().describe('With clipId: every clip of the open timeline from the same recording, for one request.'),
+      assetId: id.optional(),
+      parts: z.array(z.string().min(1).max(80)).min(2).max(8).optional(),
+      modelId: z.string().optional(),
+    }),
+    title: () => 'Splitting voice, music and effects',
+    async run(input, { signal, approve, how }) {
+      const split = await splitSound(input, { signal, approve, run: how });
+      if (!split) return REFUSED;
+      const { parts, laid } = split;
+      const files = parts.map((p) => `${p.id} "${p.name}" (${p.role ?? 'sound'}, ${lengthOf(p)})`).join('; ');
+      if (!input.clipId) return `Done, in the library: ${files}.`;
+      if (!laid) return `Done, in the library: ${files}. The clip was changed in the meantime, so they do not lie under it.`;
+      const lying = getSequence().tracks.flatMap((track) => track.clips.filter((c) => laid.clipIds.includes(c.id)).map((c) => ({ id: c.id, line: `${c.id} plays "${c.name}" on ${track.name}` })));
+      return { text: `Done: ${files}. Under the clip: ${lying.map((l) => l.line).join('; ')}.`, clipIds: lying.map((l) => l.id) };
     },
   }),
 

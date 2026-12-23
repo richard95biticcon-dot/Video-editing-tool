@@ -2,7 +2,7 @@
  * Plays a sequence in a canvas while it is being edited. Sound is the clock: the picture shows whatever frame the
  * listener is hearing, and leaves frames out when it cannot keep up.
  */
-import { exactFps, mediaNeeds, sequenceDuration, type MediaNeed, type Project, type Sequence } from '@cutroom/core';
+import { clipAt, exactFps, framesToSeconds, makeAsset, makeClip, makeTrack, mediaNeeds, sequenceDuration, type MediaNeed, type Project, type Sequence } from '@cutroom/core';
 import type { Compositor, DrawnLayer, Levels, MediaUrl, Player, PlayerEvents, PlayerState, Sampled, StillOptions } from './contract';
 import { LiveSound, type Run } from './audio/live';
 import { RATE } from './audio/sound';
@@ -31,6 +31,10 @@ const ROUGH_AFTER_MS = 60;
 /** Two seeks closer together than this are a drag. Playback goes on when the last one is this old. */
 const DRAG_MS = 300;
 const RESUME_MS = 180;
+/** The id of the sequence that is made of films. */
+const FILMS = 'films';
+/** Films are looked for again once nothing has been changed for this long. */
+const SETTLED_MS = 300;
 
 const sameSet = (a: ReadonlySet<string>, b: ReadonlySet<string>): boolean => a.size === b.size && [...a].every((id) => b.has(id));
 const sameLayers = (a: DrawnLayer[], b: DrawnLayer[]): boolean =>
@@ -50,6 +54,13 @@ class ScreenPlayer implements Player {
   private project: Project | null = null;
   private seq: Sequence | null = null;
   private sequenceId = '';
+  private filmsOf: Parameters<Player['setFilms']>[0] = () => [];
+  /** The films one after the other at their places. It is in the project as well, and nowhere but here. */
+  private films: Sequence | null = null;
+  /** From when on it is worth asking for films. Infinity: these are the ones there are. */
+  private askAt = 0;
+  /** How often a film could not be played, by its address. */
+  private readonly lost = new Map<string, number>();
   private readonly compositor: Compositor;
   private readonly pictures: Pictures;
   private readonly sound: LiveSound;
@@ -87,7 +98,7 @@ class ScreenPlayer implements Player {
     private readonly mediaUrl: MediaUrl,
   ) {
     const onProblem = (assetId: string, message: string) => {
-      if (this.reported.has(assetId)) return;
+      if (this.reported.has(assetId) || this.withoutFilm(assetId)) return;
       this.reported.add(assetId);
       this.emit('problem', { assetId, message });
     };
@@ -107,15 +118,27 @@ class ScreenPlayer implements Player {
     return this.status;
   }
 
+  get size(): { width: number; height: number } {
+    const { width, height } = this.compositor;
+    return { width, height };
+  }
+
   load(project: Project, sequenceId: string): void {
     if (sequenceId !== this.sequenceId) this.pause();
     this.project = project;
     this.sequenceId = sequenceId;
     this.seq = project.sequences[sequenceId] ?? null;
+    this.films = null;
+    this.askAt = performance.now() + SETTLED_MS;
     this.needs.clear();
     this.sound.load(project, sequenceId);
     if (this.run) this.follow();
     this.redraw();
+  }
+
+  setFilms(filmsOf: Parameters<Player['setFilms']>[0]): void {
+    this.filmsOf = filmsOf;
+    this.askAt = 0;
   }
 
   play({ from, to }: { from?: number; to?: number } = {}): void {
@@ -183,17 +206,27 @@ class ScreenPlayer implements Player {
   setBypass(clipIds: ReadonlySet<string>): void {
     if (sameSet(clipIds, this.bypass)) return;
     this.bypass = new Set(clipIds);
+    this.needs.clear();
     this.redraw();
   }
 
   setKept(clipIds: ReadonlySet<string>): void {
     if (sameSet(clipIds, this.kept)) return;
     this.kept = new Set(clipIds);
+    this.needs.clear();
     this.redraw();
   }
 
   levels(): Levels {
     return this.run?.levels() ?? { left: 0, right: 0, tracks: {} };
+  }
+
+  onScreen(): DrawnLayer[] {
+    if (!this.shown || !this.isFilmed(this.shown.frame)) return this.layers;
+    const { layers } = this.compositor.render(this.project!, this.sequenceId, this.shown.frame, this.pictures);
+    // Nobody has seen that yet, and the film goes on.
+    this.draw(this.shown.frame, true);
+    return layers;
   }
 
   on<K extends keyof PlayerEvents>(event: K, listener: (value: PlayerEvents[K]) => void): () => void {
@@ -271,9 +304,43 @@ class ScreenPlayer implements Player {
     else if (!this.shown?.exact || this.shown.frame !== this.at) this.wake();
   }
 
+  /** Asks for the films of what is loaded, and lines them up. */
+  private takeFilms(): void {
+    this.askAt = Infinity;
+    const [project, seq] = [this.project!, this.seq!];
+    const { width, height, fps } = seq;
+    const films = this.filmsOf(project, seq.id);
+    this.films = null;
+    this.needs.clear();
+    if (!films.length) return;
+    // Trouble with a file is only heard of once. One that comes again gets another chance, and has to be able to fail once more.
+    const idOf = (url: string) => `${url} ${this.lost.get(url) ?? 0}`;
+    const assets = films.map(({ from, to, url }) => makeAsset({ id: idOf(url), kind: 'video', name: 'Film of a section', status: 'ready', width, height, fps: exactFps(fps), duration: framesToSeconds(to - from, fps), files: { proxy: url } }));
+    const clips = films.map(({ from, to, url }) => makeClip('video', { id: `${url}@${from}`, start: from, duration: to - from, assetId: idOf(url) }));
+    this.films = { ...seq, id: FILMS, tracks: [makeTrack('video', { clips })] };
+    this.project = { ...project, assets: { ...project.assets, ...Object.fromEntries(assets.map((asset) => [asset.id, asset])) }, sequences: { ...project.sequences, [FILMS]: this.films } };
+  }
+
+  /** Whether a film is played there in place of the timeline. */
+  private isFilmed(frame: number): boolean {
+    return !!this.run && !!this.films && !this.bypass.size && !this.kept.size && !!clipAt(this.films.tracks[0]!, frame);
+  }
+
+  /** Goes on without a film that cannot be played. False when it is none. */
+  private withoutFilm(assetId: string): boolean {
+    const track = this.films?.tracks[0];
+    if (!track?.clips.some((clip) => clip.assetId === assetId)) return false;
+    track.clips = track.clips.filter((clip) => clip.assetId !== assetId);
+    this.needs.clear();
+    const url = this.project!.assets[assetId]!.files.proxy!;
+    this.lost.set(url, (this.lost.get(url) ?? 0) + 1);
+    this.emit('lost', url);
+    return true;
+  }
+
   private needsAt(frame: number): MediaNeed[] {
     let needs = this.needs.get(frame);
-    if (!needs) this.needs.set(frame, (needs = mediaNeeds(this.project!, this.seq!, frame)));
+    if (!needs) this.needs.set(frame, (needs = mediaNeeds(this.project!, this.isFilmed(frame) ? this.films! : this.seq!, frame)));
     if (this.needs.size > 600) for (const old of [...this.needs.keys()].slice(0, 300)) this.needs.delete(old);
     return needs;
   }
@@ -300,10 +367,11 @@ class ScreenPlayer implements Player {
 
   private draw(frame: number, rough: boolean): void {
     this.pictures.loose = rough;
-    const { layers } = this.compositor.render(this.project!, this.sequenceId, frame, this.pictures, { bypass: this.bypass, kept: this.kept });
+    const filmed = this.isFilmed(frame);
+    const { layers } = this.compositor.render(this.project!, filmed ? FILMS : this.sequenceId, frame, this.pictures, { bypass: this.bypass, kept: this.kept });
     this.shown = { frame, exact: !rough };
     for (const watcher of this.watchers) this.report(watcher, frame);
-    if (sameLayers(layers, this.layers)) return;
+    if (filmed || sameLayers(layers, this.layers)) return;
     this.layers = layers;
     this.emit('layers', layers);
   }
@@ -340,6 +408,7 @@ class ScreenPlayer implements Player {
   private halt(): void {
     this.sound.stop();
     this.run = null;
+    this.needs.clear();
     this.set({ waiting: false });
   }
 
@@ -356,6 +425,8 @@ class ScreenPlayer implements Player {
     this.aim = null;
     this.stop = last;
     this.run = this.sound.start({ at: frameToSample(this.at, fps), rate, from: frameToSample(first, fps), to: frameToSample(last, fps), loop });
+    this.needs.clear();
+    if (this.askAt < Infinity) this.takeFilms();
     this.set({ playing: true });
     this.lookAhead(this.at);
     this.wake();
@@ -384,6 +455,7 @@ class ScreenPlayer implements Player {
     if (!run || !this.seq) return;
     const now = performance.now();
     if (run.lost) return this.begin(this.heard(now));
+    if (now > this.askAt) this.takeFilms();
     if (!this.going && run.primed && this.pictures.ready(this.project!, this.needsAt(this.at))) {
       this.going = true;
       this.blankSince = null;

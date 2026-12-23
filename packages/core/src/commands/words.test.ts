@@ -5,7 +5,7 @@ import { captionCues } from '../subtitles';
 import { timelineWords } from '../transcripts';
 import type { CaptionWord, Project, Transcript, TranscriptWord } from '../types';
 import { undo } from '../history';
-import { toXmeml } from '../xmeml';
+import { writeTimeline } from '../timelines/write';
 import { CommandError } from './index';
 import { Editor } from './testing';
 
@@ -189,17 +189,18 @@ describe('bleep', () => {
   it('says which swear words can still be heard, and warns that another editor plays them all', () => {
     const e = talk('Speaker 1: What the fuck is this shit.');
     const heard = () => swearingHeard(timelineWords(e.project, e.seq, e.options.transcripts!), e.options.transcripts!, e.project.bleep);
+    const lost = () => writeTimeline('xmeml', e.project, e.seq, () => 'file').lost;
     expect(heard()).toEqual([2, 5]);
     e.run('bleep_words', { words: [{ assetId: 'ast_wide', from: 2, to: 2 }] });
     expect(heard()).toEqual([5]);
-    expect(toXmeml(e.project, e.seq, () => 'file').lost).toContain('bleeps (the words can be heard there)');
+    expect(lost()).toContain('bleeps (the words can be heard there)');
     e.run('set_bleep', { on: false });
     expect(heard()).toEqual([2, 5]);
     // Asking for a word that is on the list already means that it should be covered.
     e.run('bleep_words', { words: [{ assetId: 'ast_wide', from: 2, to: 2 }] });
     expect(heard()).toEqual([5]);
     e.run('set_bleep', { on: false });
-    expect(toXmeml(e.project, e.seq, () => 'file').lost).toEqual([]);
+    expect(lost()).toEqual([]);
   });
 
   it('is not fooled by harmless words', () => {

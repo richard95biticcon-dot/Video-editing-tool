@@ -3,7 +3,7 @@ import type { Appearance, Asset, FaceBox, FaceTrack, FlatSighting, Range, ShakeT
 import { ApiFailure } from '../lib/api';
 import type { Work } from '../state/tasks';
 import { faces, filmOf, matte, once, pictures, seeing, speech, stillOf } from './run';
-import type { Followed } from './seeing.worker';
+import type { Followed } from './reading';
 import type { Snapped } from './snap';
 
 export type WhisperSize = 'tiny' | 'base' | 'small';

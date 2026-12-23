@@ -13,7 +13,7 @@ export interface XmlNode {
 }
 
 /** A feature film with thousands of cuts stays well below these. */
-export const XML_LIMITS = { letters: 60_000_000, depth: 250, nodes: 1_500_000 };
+const XML_LIMITS = { letters: 60_000_000, depth: 250, nodes: 1_500_000 };
 
 const NONE: Readonly<Record<string, string>> = Object.freeze(Object.create(null) as Record<string, string>);
 const NAME = /[^\s/>"'=<]+/y;
@@ -134,4 +134,40 @@ export function numberOf(node: XmlNode | undefined, ...path: string[]): number |
 export function flagOf(node: XmlNode | undefined, name: string): boolean | undefined {
   const text = textOf(node, name)?.toLowerCase();
   return text === 'true' || text === '1' ? true : text === 'false' || text === '0' ? false : undefined;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Writing
+
+export type Content = XmlNode | string | number | false | null | undefined | readonly Content[];
+
+/** An element for a file that is written here. What is undefined among its attributes, or empty in it, is left out. */
+export function element(name: string, attrs: Readonly<Record<string, string | number | undefined>> = {}, ...content: Content[]): XmlNode {
+  const children: XmlNode[] = [];
+  let text = '';
+  const take = (part: Content): void => {
+    if (Array.isArray(part)) part.forEach(take);
+    else if (typeof part === 'string' || typeof part === 'number') text += part;
+    else if (part) children.push(part as XmlNode);
+  };
+  take(content);
+  return { name, attrs: Object.fromEntries(Object.entries(attrs).flatMap(([key, value]) => (value === undefined ? [] : [[key, String(value)]]))), children, text };
+}
+
+/** Names can hold signs that no XML may have, such as those that steered a printer. */
+const written = (text: string): string => text.replace(/(?![\t\n\r])[\p{Cc}\p{Cs}\uFFFE\uFFFF]/gu, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+export function printXml(root: XmlNode, type: string): string {
+  const lines = ['<?xml version="1.0" encoding="UTF-8"?>', `<!DOCTYPE ${type}>`];
+  const print = ({ name, attrs, children, text }: XmlNode, before: string): void => {
+    const start = `${before}<${name}${Object.entries(attrs).map(([key, value]) => ` ${key}="${written(value).replace(/"/g, '&quot;').replace(/[\t\n\r]/g, (c) => `&#${c.charCodeAt(0)};`)}"`).join('')}`;
+    if (!children.length) lines.push(text ? `${start}>${written(text).replace(/\r/g, '&#13;')}</${name}>` : `${start}/>`);
+    else {
+      lines.push(`${start}>`);
+      for (const child of children) print(child, `${before} `);
+      lines.push(`${before}</${name}>`);
+    }
+  };
+  print(root, '');
+  return `${lines.join('\n')}\n`;
 }

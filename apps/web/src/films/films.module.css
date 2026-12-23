@@ -1,0 +1,21 @@
+/* Lies in the ruler, so a press on it moves the playhead like everywhere else there. */
+.line {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+}
+.line i {
+  position: absolute;
+  inset-block: 0;
+  background: var(--line);
+}
+.line i[data-pace='ready'] {
+  background: var(--ok);
+}
+.line i[data-pace='light'] {
+  background: var(--line-strong);
+}
+.line i[data-pace='heavy'],
+.line i[data-pace='stuck'] {
+  background: var(--warn);
+}

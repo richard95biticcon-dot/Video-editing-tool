@@ -1,7 +1,7 @@
 /** ElevenLabs: speech with the time of every letter, transcription, sounds, music, voices and lip-sync. */
 import { readFile } from 'node:fs/promises';
 import { z } from 'zod';
-import { No, Queue, newId, readForm, readJson, type Answer, type Call, type Host, type StandIn } from './kit';
+import { No, Queue, check, newId, readForm, readJson, type Answer, type Call, type Host, type StandIn } from './kit';
 import { heard, spoken, type Said } from './media';
 
 const text = z.string().min(1);
@@ -20,6 +20,9 @@ const Listening = z.strictObject({
   model_id: z.enum(['scribe_v2', 'scribe_v3']), timestamps_granularity: z.enum(['none', 'word', 'character']).optional(), diarize: yes.optional(), tag_audio_events: yes.optional(), language_code: z.string().optional(),
   keyterms: z.preprocess((v) => (typeof v === 'string' ? [v] : v), z.array(z.string().max(50)).max(1000)).optional(),
 });
+
+const Changing = z.strictObject({ model_id: z.literal('eleven_voice_changer_v2'), voice_settings: z.string().optional(), seed: z.string().regex(/^\d+$/).optional(), remove_background_noise: yes.optional() });
+const Settings = z.strictObject({ stability: part.optional(), similarity_boost: part.optional(), style: part.optional(), use_speaker_boost: z.boolean().optional() });
 
 const VOICES = [
   { voice_id: 'EXAVITQu4vr4xnSDxMaL', name: 'Sarah', category: 'premade', description: 'Young adult woman with a confident and warm tone.', labels: { accent: 'american', age: 'young', gender: 'female', use_case: 'entertainment_tv', descriptive: 'professional' } },
@@ -151,6 +154,17 @@ export function elevenlabs(host: Host): StandIn {
         },
       },
       { on: 'POST', path: /^\/v1\/audio-isolation$/, paid: 'now', answer: async (call) => audio(await studio.convert(await store(call, z.strictObject({ file_format: z.string().optional() }), 'audio'), 'mp3', ['-af', 'highpass=f=90'])) },
+      {
+        on: 'POST', path: /^\/v1\/voice-changer\/([^/]+)$/, paid: 'now',
+        async answer(call) {
+          if (!all().some((v) => v.voice_id === decodeURIComponent(call.found[0]!))) throw new No('input', 'A voice with that id was not found.', 'voice_id');
+          const { fields } = readForm(call, Changing, ['audio']);
+          check(Settings, JSON.parse(fields.voice_settings ?? '{}'));
+          const said = await store(call, Changing, 'audio');
+          if ((await studio.facts(said)).seconds > 300.5) throw new No('input', 'Audio must be at most 300 seconds.', 'audio');
+          return audio(await studio.higher(said));
+        },
+      },
       {
         on: 'POST', path: /^\/v1\/voices\/add$/,
         answer(call) {

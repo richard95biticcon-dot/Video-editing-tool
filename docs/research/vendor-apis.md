@@ -1104,3 +1104,104 @@ Poll `GET https://api.sync.so/v2/generate/{id}?include=progress`: `{"id","status
 - https://help.heygen.com/en/articles/10060327-heygen-api-pricing-explained ; https://developers.heygen.com/docs/usage-limits ; https://developers.heygen.com/docs/models/avatar-6 ; https://developers.heygen.com/docs/pricing-estimate
 - https://www.hedra.com/develop/models/video/hedra-avatar ; https://www.hedra.com/develop/models/video/veo-31 ; https://www.hedra.com/develop/models/video/veed-video-background-removal
 - https://sync.so/docs/models/lipsync ; https://sync.so/pricing ; https://sync.so/docs/product/billing
+
+## 9. fal.ai: more of the scene around a video, and something taken out of it
+
+Read 2026-12-23. **Everything here is [B], from search excerpts; the pages themselves could not be opened.** Nothing was tried with a real key. The queue, uploads and errors of fal, and Kling 4 Edit, which does everything longer than 5 seconds, are in `fal-api.md`.
+
+### 9.1 Around it, told what to paint: Luma Ray 3.2 Reframe, `luma/agent/ray/v3.2/reframe`
+
+| Field | |
+|---|---|
+| `prompt` | string, required: "describes the content to paint into the newly exposed canvas area" |
+| `video_url` | string, required, 10 seconds or less |
+| `aspect_ratio` | required: `3:4`, `4:3`, `1:1`, `9:16`, `16:9`, `21:9`. No `4:5` |
+| `resolution` | `540p` (default), `720p`, `1080p` |
+| `duration` | left out, it is as long as the source; `5s` or `10s` override that. We leave it out |
+| `source_position` | optional `{x_norm, y_norm, w_norm, h_norm}`, all four or none, as fractions of the new picture. Which corner x and y mean is not said, so we leave it out and the source is fitted in |
+| `exr_export` | not needed |
+
+- Answer: `video`, a file.
+- **Price, for every source second that has begun:** $0.06 at 540p, $0.12 at 720p, $0.36 at 1080p. fal's own example: 10 s cost $0.60, $1.20 and $3.60. An overview page of fal says $0.03; the page of the model counts.
+- fal says that it keeps "the original footage frame-for-frame while controlling resolution and outpainting the surrounding canvas".
+- UNCONFIRMED: what becomes of the sound. Luma says of its own product that Reframe preserves the audio, fal says nothing. We send the film without sound and put its own sound back under the result.
+- Ray 2 Reframe is gone since 2026-11-05.
+- https://fal.ai/models/luma/agent/ray/v3.2/reframe ; the same address with `/api`, `/playground` and `/llms.txt` ; https://lumalabs.ai/ray
+
+### 9.2 Around it, without words: LTX 2.3 Reframe, `fal-ai/ltx-2.3/reframe`
+
+| Field | |
+|---|---|
+| `video_url` | required, at most 60 seconds; mp4, mov, webm, m4v, gif |
+| `aspect_ratio` | `1:1`, `4:5`, `5:4`, `9:16`, `16:9` (default) |
+| `resolution` | `720p`, `1080p` (default) |
+
+- Answer: `video`, a file. There is no field for words.
+- **Price, for the length of the source:** $0.10 per second at 720p, $0.20 at 1080p.
+- LTX says of the same call in its own API: at most 60 seconds and 1,800 pictures, and the source stands in the middle at the largest size that fits. INFERRED: the same holds at fal.
+- UNCONFIRMED: what becomes of the sound. Handled as in 9.1.
+- LTX 2.5 Reframe exists at the same prices. Its fields could not be established in full, so it is left out.
+- https://fal.ai/models/fal-ai/ltx-2.3/reframe ; the same with `/api` ; https://fal.ai/ltx-vfx ; https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-video-to-video-reframe
+
+### 9.3 Something out of it: Bria video eraser, `bria/bria_video_eraser/erase/prompt` and `…/erase/keypoints`
+
+| Field | |
+|---|---|
+| `video_url` | required, shorter than 5 seconds |
+| `prompt` | only for `prompt`, required: one short noun ("women"), without a place, a colour or an action |
+| `keypoints` | only for `keypoints`, required: a list of **strings**, `["{'x': 765, 'y': 344, 'type': 'positive'}", "{'x': 200, 'y': 200, 'type': 'negative'}"]`, in pixels of the video. `positive` goes, `negative` stays |
+| `auto_trim` | default true: cuts to 5 seconds. We send false, except for a film that has 5 seconds to the hair |
+| `preserve_audio` | default true |
+| `output_container_and_codec` | default `mp4_h264` |
+
+- Answer: `video`, a file.
+- **Price:** $0.14 per second of video, for both. The same models also stand under `bria/video/erase/prompt` and `bria/video/erase/keypoints`; we use the two addresses for which the price is given.
+- UNCONFIRMED: **which picture the places count in.** We take the first. Bria's own page about masks has a `frame_index` for that, fal does not offer it. This is the first thing to try with a real key.
+- UNCONFIRMED at fal: how large a film may be. Bria says elsewhere that at most 750 lines are worked on and that larger ones are made smaller. So fine detail can come back softer, and for a click we send at most 1,280 pixels on the long side, so that the places still fit.
+- Left out: `…/erase/mask`, which wants the mask as a film (`mask_video_url`).
+- https://fal.ai/models/bria/bria_video_eraser/erase/prompt/llms.txt ; https://fal.ai/models/bria/bria_video_eraser/erase/keypoints/llms.txt ; both with `/api` instead of `/llms.txt` ; https://fal.ai/models/bria/bria_video_eraser/erase/mask/api ; https://fal.ai/models/bria/video/erase/prompt/api ; https://fal.ai/models/bria/video/erase/keypoints/api ; https://fal.ai/learn/devs/bria-video-eraser-prompt-guide ; https://replicate.com/bria/video-erase-object ; https://docs.bria.ai/video-editing/masking-endpoints/mask-by-key-points
+
+### 9.4 What would settle the open points
+
+The type file of fal that `fal-api.md` was made from (`endpoints.ts`, commit `0bc79319`) should hold the fields of all of these. It was not opened for this section.
+
+## 10. Another voice for a recording, and a recording taken apart
+
+Read 2026-12-23. **[B], from search excerpts of the vendors' own pages; the pages themselves could not be opened.** Nothing was tried with a real key.
+
+### 10.1 ElevenLabs Voice Changer, `POST /v1/voice-changer/{voice_id}`
+
+| Field | |
+|---|---|
+| `audio` | the recording, as a file in a form. At most 300 seconds and under 50 MB |
+| `model_id` | `eleven_voice_changer_v2`. Must be sent |
+| `voice_settings` | JSON as a string: `stability`, `similarity_boost` |
+| `seed` | whole number |
+| `remove_background_noise` | default false. Otherwise music and noise are taken for a part of the voice |
+| `output_format` | in the address, not in the form |
+
+- Answer: the sound itself. **Price:** $0.12 per minute.
+- New since 2026-10-26. The old address `/v1/speech-to-speech/{voice_id}` is on its way out.
+- https://elevenlabs.io/docs/api-reference/speech-to-speech/convert ; https://elevenlabs.io/docs/overview/capabilities/voice-changer ; https://elevenlabs.io/pricing/api ; https://elevenlabs.io/docs/changelog/2026/10/26 ; https://elevenlabs.io/docs/changelog/2026/12/14
+
+### 10.2 The same through fal
+
+| Endpoint | Fields | Price |
+|---|---|---|
+| `fal-ai/elevenlabs/voice-changer` | `audio_url`, `voice` (a name, default "Rachel"), `remove_background_noise`, `output_format` | $0.30 per minute |
+| `resemble-ai/chatterboxhd/speech-to-speech` | `source_audio_url`, `target_voice` (Aurora, Blade, Britney, Carl, Cliff, Richard, Rico, Siobhan, Vicky) or `target_voice_audio_url`, `high_quality_audio` | $0.02 per minute |
+
+- Answer of both: `audio`, a file. UNCONFIRMED: how long a recording Chatterbox takes.
+- https://fal.ai/models/fal-ai/elevenlabs/voice-changer/api ; https://fal.ai/models/resemble-ai/chatterboxhd/speech-to-speech/api
+
+### 10.3 Into parts: Seed Audio 1.5, `bytedance/seed-audio-1.5/stem-separation`
+
+| Field | |
+|---|---|
+| `audio_url` | required, 2 to 360 seconds, at most 90 MB |
+| `prompt` | optional: which parts to look for, in words |
+
+- Answer: `stems`, a list of `{audio, type, description}`. `type` is `speaker`, `bgm` or `sfx`. How many come back depends on the recording.
+- **Price:** $0.05 per minute **for each part that comes back**. The price is therefore known only afterwards. Before, we count three parts, or as many as were named.
+- UNCONFIRMED: whether all parts begin at the same moment as the recording. We compare how loud both are from moment to moment and keep the difference with the files (`late`), for every service that gives a sound back. A result that is half a second shorter or longer than what was sent is mentioned in the task list.
+- https://fal.ai/models/bytedance/seed-audio-1.5/stem-separation ; https://fal.ai/learn/tools/how-to-use-seed-audio-1-5 ; https://fal.ai/seed-audio-1.5

@@ -13,7 +13,7 @@ import { Button, Dialog, Empty, IconButton, Segmented, Select, Spinner } from '.
 import css from './compare.module.css';
 import { useEarlier, useVersions } from './earlier';
 import { Pictures, type Aim, type Cut } from './Pictures';
-import { carriedIn, KINDS, kindOf, lengthsOf, othersOf, pairOf, spotOf, timelineIn, type Kind, type Side } from './sides';
+import { carriedIn, KINDS, kindOf, leftOutOf, lengthsOf, othersOf, pairOf, spotOf, timelineIn, type Kind, type Side } from './sides';
 import { closeCompare, useCompare, type Against } from './store';
 
 export function CompareHost() {
@@ -133,7 +133,7 @@ function Comparing({ project, now, from, then, name, other, failed, choice }: { 
   const takeBack = (which: Difference[]) => {
     const ids = which.map((d) => d.id);
     next.current = rows.indexOf(which[0]!);
-    if (!run('take_back', { from: then!, sequences: from!.sequences, ids }, which.length > 1 ? { groupTitle: `Take back ${plural(which.length, 'change')}` } : {})) next.current = null;
+    if (!run('take_back', { from: pair!.back.seq, sequences: pair!.back.sequences, ids }, which.length > 1 ? { groupTitle: `Take back ${plural(which.length, 'change')}` } : {})) next.current = null;
     else made.current.set(useProjectStore.getState().history.past.at(-1)!.id, ids[0]!);
   };
   const undoable = newest !== undefined && made.current.has(newest);
@@ -173,6 +173,7 @@ function Comparing({ project, now, from, then, name, other, failed, choice }: { 
         {!pair ? !failed && <span className={css.loading}><Spinner /> Opening it</span> : (
           <>
             <p className={css.sum}><b>{all.length ? plural(all.length, 'change') : 'Nothing is different.'}</b> {lengthsOf(pair.comparison, other ? name : undefined)} {carriedIn(pair.comparison)}</p>
+            {pair.returned && <p className={css.note}>{now.cameFrom ? leftOutOf(now.name, name) : leftOutOf(name, now.name)}</p>}
             {all.length > FEW && kinds.length > 1 && (
               <Segmented label="Which changes" className={css.kinds} value={shown} onChange={setKind} options={[{ value: 'all', label: 'All' }, ...kinds.map(({ value, label }) => ({ value, label, title: `${label}: ${plural(all.filter((d) => kindOf(d) === value).length, 'change')}` }))]} />
             )}

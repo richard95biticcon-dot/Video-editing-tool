@@ -1,9 +1,9 @@
 /** What can be exported, and the sums around it: size, stretch, file name, and how large the file will be. Nothing here touches the page. */
-import { ASPECTS, aspectOf, captionCues, exactFps, footprintOf, fpsRational, runCommand, secondsToFrames, sequenceDuration, SOUND_GROUPS, soundGroup, toSrt, toVtt, type AiShare, type Cue, type ExportRequest, type Project, type Sequence, type Settings, type SoundGroup, type Track } from '@cutroom/core';
+import { ASPECTS, aspectOf, captionCues, exactFps, footprintOf, fpsRational, runCommand, secondsToFrames, sequenceDuration, SOUND_GROUPS, soundGroup, toSrt, toVtt, type AiShare, type Cue, type ExportRequest, type Project, type Sequence, type Settings, type SoundGroup, type TimelineFormat, type Track } from '@cutroom/core';
 import { differences } from '../lib/names';
 import { aiShare } from '../review/made';
 
-export type FormatId = 'mp4' | 'hevc' | 'prores' | 'webm' | 'gif' | 'png' | 'jpg' | 'mp3' | 'wav' | 'srt' | 'vtt' | 'txt' | 'xml';
+export type FormatId = 'mp4' | 'hevc' | 'prores' | 'webm' | 'gif' | 'png' | 'jpg' | 'mp3' | 'wav' | 'srt' | 'vtt' | 'txt' | 'xml' | 'fcpxml' | 'otio' | 'edl';
 export type Quality = ExportRequest['quality'];
 /** What kind of thing comes out. Decides which settings mean something. */
 export type Part = 'video' | 'still' | 'sound' | 'captions' | 'edit';
@@ -22,6 +22,8 @@ export interface Format {
   alone?: boolean;
   /** Can keep the background see-through. */
   clear?: boolean;
+  /** What core calls it, when it is a timeline for another program. */
+  timeline?: TimelineFormat;
 }
 
 export const FORMATS: readonly Format[] = [
@@ -38,7 +40,10 @@ export const FORMATS: readonly Format[] = [
   { id: 'srt', name: 'SRT', about: 'For YouTube, Meta, LinkedIn and most players.', ext: 'srt', part: 'captions' },
   { id: 'vtt', name: 'VTT', about: 'For websites.', ext: 'vtt', part: 'captions' },
   { id: 'txt', name: 'Plain text', about: 'Only the words, to read or to paste somewhere.', ext: 'txt', part: 'captions' },
-  { id: 'xml', name: 'Final Cut Pro 7 XML', about: 'Read by Premiere Pro and DaVinci Resolve.', ext: 'xml', part: 'edit' },
+  { id: 'xml', name: 'XML for Premiere and Resolve', about: 'Final Cut Pro 7 XML, which both of them read. Holds most of a timeline.', ext: 'xml', part: 'edit', timeline: 'xmeml' },
+  { id: 'fcpxml', name: 'FCPXML for Final Cut Pro', about: 'DaVinci Resolve reads it as well. Holds most of a timeline.', ext: 'fcpxml', part: 'edit', timeline: 'fcpxml' },
+  { id: 'otio', name: 'OpenTimelineIO', about: 'An open format for tracks, cuts, dissolves and speed. DaVinci Resolve reads it, and so do many newer tools.', ext: 'otio', part: 'edit', timeline: 'otio' },
+  { id: 'edl', name: 'EDL', about: 'A list of the cuts, for programs that read nothing else. One track of pictures and two of sound.', ext: 'edl', part: 'edit', timeline: 'edl' },
 ];
 
 export const formatOf = (id: FormatId): Format => FORMATS.find((f) => f.id === id)!;

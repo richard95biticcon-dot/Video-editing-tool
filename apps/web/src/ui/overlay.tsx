@@ -74,7 +74,8 @@ export function Popover({ trigger, children, side = 'bottom', align = 'start', w
 export type MenuEntry =
   /** `why` says what is missing while it is disabled. */
   | { label: string; icon?: ReactNode; shortcut?: string; tone?: 'danger' | 'ai'; disabled?: boolean; why?: string; checked?: boolean; run: () => void }
-  | { label: string; icon?: ReactNode; items: MenuEntry[]; disabled?: boolean }
+  /** `clear`: what lies in it says everything without the name of this menu. */
+  | { label: string; icon?: ReactNode; items: MenuEntry[]; disabled?: boolean; tone?: 'ai'; clear?: true }
   | { heading: string }
   | 'line'
   | false
@@ -89,7 +90,7 @@ function renderEntries(entries: MenuEntry[], M: typeof DropdownMenu | typeof Con
     if ('items' in entry) {
       return (
         <M.Sub key={i}>
-          <M.SubTrigger className={css.item} disabled={entry.disabled}>
+          <M.SubTrigger className={css.item} data-tone={entry.tone} disabled={entry.disabled}>
             {entry.icon}
             <span>{entry.label}</span>
             <ChevronDown size={13} style={{ transform: 'rotate(-90deg)' }} />

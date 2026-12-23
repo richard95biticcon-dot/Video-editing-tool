@@ -11,6 +11,7 @@
  */
 import type { AdStructure, Awareness, BeatRole } from './marketing/types';
 import type { SavedTitle } from './shelf';
+import type { TimelineFormat } from './timelines/foreign';
 
 export const SCHEMA_VERSION = 1;
 export const SILENCE_DB = -60;
@@ -78,6 +79,8 @@ export interface GenerationInfo {
   jobId?: string;
   /** Assets this one was made from. */
   sourceAssetIds?: string[];
+  /** Seconds by which everything in it comes later than in the recording it was made from, as measured. Services add a little silence, or lose some. */
+  late?: number;
 }
 
 export interface Asset {
@@ -100,6 +103,8 @@ export interface Asset {
   startsAt?: number;
   hasVideo: boolean;
   hasAudio: boolean;
+  /** How many channels its sound has. Left out when that is not known, as for files added before it was kept; those count as stereo. */
+  channels?: number;
   hasAlpha: boolean;
   /** Goes round and round, as a moving GIF does. `duration` is one round, and a clip of it can be as long as one likes. */
   loops?: boolean;
@@ -1047,6 +1052,8 @@ export interface Sequence {
   posts?: Record<string, PostText>;
   /** The sequence this one was copied from. */
   madeFrom?: string;
+  /** The kind of file it was opened from, when it was made in another program. */
+  cameFrom?: TimelineFormat;
   /** Only on a small moving graphic. Its last picture stays while its clip goes on. */
   scene?: SceneOrigin;
   /** What it was translated into, as a code such as "de". Left out, it is in the language it was made in. */

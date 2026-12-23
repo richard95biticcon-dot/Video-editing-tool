@@ -1,7 +1,8 @@
 import { FileText, Image, Music, Play } from 'lucide-react';
 import type { ReactNode } from 'react';
 
-const ICONS: Record<string, ReactNode> = { mp3: <Music size={18} />, wav: <Music size={18} />, srt: <FileText size={18} />, vtt: <FileText size={18} />, txt: <FileText size={18} />, xml: <FileText size={18} />, jpg: <Image size={18} />, png: <Image size={18} /> };
+const TEXT = <FileText size={18} />;
+const ICONS: Record<string, ReactNode> = { mp3: <Music size={18} />, wav: <Music size={18} />, srt: TEXT, vtt: TEXT, txt: TEXT, xml: TEXT, fcpxml: TEXT, otio: TEXT, edl: TEXT, jpg: <Image size={18} />, png: <Image size={18} /> };
 
 export const endingOf = (fileName: string): string => fileName.split('.').at(-1)!.toLowerCase();
 

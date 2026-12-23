@@ -6,7 +6,7 @@ import { CommandError } from '../commands/define';
 import { exactFps } from '../time';
 import { clipEnd, trimTail } from '../timeline';
 import type { Clip, Sequence, Track } from '../types';
-import { fileNameOf, fpsNear, framesIn, kindOf, linkUp, pathFrom, Reading, tidyName, transitionAround, type ForeignMedia, type ForeignTimelines } from './foreign';
+import { fileNameOf, fpsNear, framesIn, kindOf, linkUp, partsOf, pathFrom, Reading, tidyName, transitionAround, type ForeignMedia, type ForeignTimelines } from './foreign';
 import { ownOf, styled, takeOwn } from './own';
 import { setSpeed } from './retime';
 
@@ -35,6 +35,11 @@ const COLORS: Record<string, string> = {
   red: '#ff5a5a', pink: '#ff7ab8', orange: '#ff9a3d', yellow: '#ffd23d', green: '#4cd07d', cyan: '#4cd3e0', blue: '#5aa9ff', purple: '#9b8cff', magenta: '#e05ad0', black: '#3a3a3a', white: '#f2f2f2',
 };
 export const markerColor = (name: string): string | undefined => COLORS[name.toLowerCase()];
+/** The name of the one that comes closest to a colour. */
+export function markerName(color: string): string {
+  const far = (other: string): number => partsOf(color).reduce((sum, part, i) => sum + (part - partsOf(other)[i]!) ** 2, 0);
+  return Object.entries(COLORS).reduce((best, next) => (far(next[1]) < far(best[1]) ? next : best))[0].toUpperCase();
+}
 
 /** Deeper than any program nests, and far from where a computer gives up. */
 const DEEPEST = 60;
@@ -64,6 +69,12 @@ class OtioReader {
     if (!tracks) return;
     const start = objectAt(node, 'global_start_time');
     const seq = this.sequence(tracks, textAt(node, 'name') || textAt(tracks, 'name'), rateIn(start) ?? this.rateOf(tracks), secondsAt(start) ?? 0);
+    const { inPoint, outPoint } = ownOf(node) ?? {};
+    if (inPoint !== undefined && outPoint !== undefined && outPoint > inPoint) Object.assign(seq, { inPoint, outPoint });
+    this.sized(seq, node);
+  }
+
+  private sized(seq: Sequence, node: Json): void {
     const { width, height } = ownOf(node) ?? {};
     if (!width || !height) return;
     Object.assign(seq, { width, height });
@@ -206,7 +217,8 @@ class OtioReader {
       this.reading.lose('A nested timeline on a track for sound', 'left out', base, fps);
       return undefined;
     }
-    const inner = this.sequence(node, base.name || 'Nested timeline', fps);
+    const inner = this.sequence(node, base.name || 'Nested timeline', fpsNear(ownOf(node)?.fps) ?? fps);
+    this.sized(inner, node);
     this.reading.inside.add(inner.id);
     return this.reading.clip('sequence', { ...base, sequenceId: inner.id, sourceIn: Math.max(0, rangeAt(node, 'source_range')?.start ?? 0) });
   }
@@ -252,7 +264,7 @@ class OtioReader {
     const fps = rateIn(objectAt(objectAt(reference, 'available_range'), 'start_time'));
     if (sequence) this.reading.lose('Footage that is a folder of numbered pictures', 'waits for a video file in its place', { name: own, start: 0 });
     const media: ForeignMedia = {
-      key, name: own, ...(path ? { path } : {}), kind: kindOf(own, kind === 'video'), hasVideo: kind === 'video', hasAudio: kind === 'audio',
+      key, name: own, ...(path && path !== own ? { path } : {}), kind: kindOf(own, kind === 'video'), hasVideo: kind === 'video', hasAudio: kind === 'audio',
       ...(range && range.length > 0 ? { duration: range.length } : {}), ...(fps && fps <= 120 ? { fps } : {}), ...(range ? { startsAt: range.start } : { byTimecode: true as const }),
     };
     this.reading.media.set(key, media);

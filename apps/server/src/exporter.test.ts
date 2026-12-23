@@ -32,14 +32,14 @@ async function call<T>(method: string, path: string, body?: unknown): Promise<T>
 type Wish = { [K in keyof ExportRequest]?: ExportRequest[K] | undefined };
 const start = async (fields: Wish = {}): Promise<Job> => (await call<{ job: Job }>('POST', `/projects/${project.id}/exports`, { sequenceId: project.activeSequenceId, name: 'Ad', format: 'mp4', codec: 'h264', quality: 'draft', width: W, height: H, fps: [30, 1], frames: 30, hasAudio: false, transport: 'nv12', ...fields })).job;
 const finish = async (id: string): Promise<Job> => (await call<{ job: Job }>('POST', `/exports/${id}/finish`, {})).job;
-/** `farewell` is the last thing the server says before it hangs up. */
+/** Resolves when the server has answered the call itself, which it does before anything else. `farewell` is the last thing it says before it hangs up. */
 async function openSocket(id: string): Promise<{ socket: WebSocket; farewell: Promise<ExportAck> }> {
   const socket = new WebSocket(`${own.replace('http', 'ws')}/api/exports/${id}/frames`, { origin: own });
   const farewell = new Promise<ExportAck>((done) => {
     let last: ExportAck = { received: 0 };
     socket.on('message', (data) => (last = JSON.parse(String(data)) as ExportAck)).on('close', () => done(last));
   });
-  await new Promise<void>((done, failed) => socket.once('open', done).once('error', failed));
+  await new Promise<void>((done, failed) => socket.once('message', () => done()).once('error', failed));
   return { socket, farewell };
 }
 

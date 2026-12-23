@@ -1,11 +1,12 @@
 /** Makes one file. The only place that talks to the engine and to the export addresses of the server. */
-import { exactFps, toXmeml, withAiNote, type Asset, type ExportAck, type ExportLeft, type Job, type Project, type Settings } from '@cutroom/core';
-import type { ExportSink } from '@cutroom/engine';
-import { api, ApiFailure, mediaUrl, offline, socketUrl } from '../lib/api';
+import { exactFps, withAiNote, writeTimeline, type Asset, type ExportLeft, type Job, type Project, type Settings } from '@cutroom/core';
+import { api, mediaUrl } from '../lib/api';
+import { FrameLine } from '../lib/frameLine';
+import { HAND } from '../lib/hand';
 import { fontsBeside } from '../state/fonts';
 import type { Work } from '../state/tasks';
-import { HAND, onlyFor, readOrder, type KeptOrder } from './order';
-import { cuesOf, formatOf, onlyIn, planOf, stillFrame, stretchOf, toFile, type ExportSettings, type Quality } from './settings';
+import { onlyFor, readOrder, type KeptOrder } from './order';
+import { cuesOf, formatOf, onlyIn, planOf, stillFrame, stretchOf, toFile, type ExportSettings, type Format, type Quality } from './settings';
 
 export interface Order extends KeptOrder {
   dataDir: string;
@@ -75,7 +76,7 @@ export async function draw({ job: { id }, request, kept, ...there }: ExportLeft,
   if (!noPicture && !noSound && !noCover) return progress(null, WRITING);
   const engine = await loadEngine();
   // First of all: as long as it is open, no other window begins with the same.
-  const line = await FrameLine.open(id, kept, stop);
+  const line = await FrameLine.open(`/api/exports/${id}/frames?${new URLSearchParams({ from: String(kept), hand: HAND })}`, stop);
   const { signal } = line;
   const base = { project, sequenceId, mediaUrl, signal, ...stretch };
   const fontsDone = fontsBeside(project.assets);
@@ -130,79 +131,6 @@ function left(started: number, done: number, total: number): string {
   return `About ${seconds < 55 ? `${Math.max(5, Math.ceil(seconds / 5) * 5)} s` : `${Math.round(seconds / 60)} min`} left. `;
 }
 
-/** Messages on their way without an answer. More would only fill up memory. */
-const IN_FLIGHT = 3;
-
-/** The socket that carries the frames. Every message is answered once it is written, which sets the pace. */
-class FrameLine implements ExportSink {
-  /** The server answers the call itself, too: from then on the line belongs to this window. */
-  private unanswered = 1;
-  private readonly over = new AbortController();
-  private readonly waiting: (() => void)[] = [];
-
-  private constructor(private readonly socket: WebSocket) {
-    socket.onmessage = ({ data }) => {
-      const { error } = JSON.parse(data as string) as ExportAck;
-      if (error) this.fail(error.code === 'closing' ? offline() : new ApiFailure(error.code, error.message, error.hint, 0));
-      this.unanswered--;
-      this.wake();
-    };
-    socket.onclose = () => this.fail(offline());
-  }
-
-  /** `from` is the first frame that will come. */
-  static async open(jobId: string, from: number, signal: AbortSignal): Promise<FrameLine> {
-    const line = new FrameLine(new WebSocket(socketUrl(`/api/exports/${jobId}/frames?${new URLSearchParams({ from: String(from), hand: HAND })}`)));
-    signal.addEventListener('abort', () => line.fail(signal.reason as Error), { once: true, signal: line.signal });
-    try {
-      await line.end();
-      return line;
-    } catch (error) {
-      line.close();
-      throw error;
-    }
-  }
-
-  /** Aborted when the server does not take any more, with the reason. */
-  get signal(): AbortSignal {
-    return this.over.signal;
-  }
-
-  async write(chunk: Uint8Array): Promise<void> {
-    this.signal.throwIfAborted();
-    this.socket.send(chunk as Uint8Array<ArrayBuffer>);
-    this.unanswered++;
-    await this.until(() => this.unanswered < IN_FLIGHT);
-  }
-
-  /** Resolves when the server has written everything. */
-  end(): Promise<void> {
-    return this.until(() => this.unanswered === 0);
-  }
-
-  close(): void {
-    this.fail(new Error('This export is over.'));
-    this.socket.close(1000);
-  }
-
-  private fail(error: Error): void {
-    this.over.abort(error);
-    this.wake();
-  }
-
-  private wake(): void {
-    for (const go of this.waiting.splice(0)) go();
-  }
-
-  private async until(met: () => boolean): Promise<void> {
-    for (;;) {
-      this.signal.throwIfAborted();
-      if (met()) return;
-      await new Promise<void>((resolve) => this.waiting.push(resolve));
-    }
-  }
-}
-
 // ---------------------------------------------------------------------------------------------------------------------
 // What this window writes by itself
 
@@ -254,10 +182,11 @@ function addressOf(project: Project, dataDir: string, { id, linkedPath, files }:
   return `file://localhost/${path.split('/').map(encodeURIComponent).join('/')}`;
 }
 
-async function edit({ project, sequenceId, name, dataDir }: Order): Promise<Made> {
-  const { xml, lost } = toXmeml(project, project.sequences[sequenceId]!, (asset) => addressOf(project, dataDir, asset));
-  return { ...save(new Blob([xml], { type: 'application/xml' }), `${name}.xml`), lost };
+async function edit({ project, sequenceId, name, settings, dataDir }: Order): Promise<Made> {
+  const { timeline, ext } = formatOf(settings.format);
+  const { text, lost } = writeTimeline(timeline!, project, project.sequences[sequenceId]!, (asset) => addressOf(project, dataDir, asset));
+  return { ...save(new Blob([text], { type: 'text/plain' }), `${name}.${ext}`), lost };
 }
 
 /** What the edit file will leave out, to say so before it is made. */
-export const lostIn = (project: Project, sequenceId: string): string[] => toXmeml(project, project.sequences[sequenceId]!, () => '').lost;
+export const lostIn = (project: Project, sequenceId: string, { timeline }: Format): string[] => writeTimeline(timeline!, project, project.sequences[sequenceId]!, () => '').lost;

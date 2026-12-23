@@ -38,6 +38,8 @@ const ORDER: Record<Capability, ProviderId[]> = {
   'sound-effect': ['elevenlabs', 'fal'],
   music: ['elevenlabs', 'fal', 'google'],
   'clean-voice': ['elevenlabs', 'fal'],
+  'change-voice': ['elevenlabs', 'fal'],
+  'split-sound': ['fal'],
   'clone-voice': ['elevenlabs'],
 };
 

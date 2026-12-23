@@ -3,6 +3,7 @@ import { exactFps, findClip, type AnalysisKind, type Asset, type AssetRole, type
 import { create } from 'zustand';
 import { ensureTranscripts, measure, removeBackground } from '../../../ai/actions';
 import { makeAndWait } from '../../../ai/generate';
+import { openTimelines } from '../../../foreign/store';
 import { api, ApiFailure } from '../../../lib/api';
 import { plural } from '../../../lib/format';
 import { showError, toast } from '../../../state/app';
@@ -184,24 +185,10 @@ export function relink(asset: Asset): void {
 }
 
 function swapEverywhere(lost: Asset, freshId: string): void {
-  const project = getProject();
-  const places = usesOf(project, new Set([lost.id])).flatMap((use) => use.place ?? []);
-  const { activeSequenceId } = project;
-  const done = runTogether(`Replace "${lost.name}"`, (o) => {
-    for (const sequenceId of new Set(places.map((p) => p.sequenceId))) {
-      if (getProject().activeSequenceId !== sequenceId) run('activate_sequence', { sequenceId }, o);
-      for (const { clipId } of places.filter((p) => p.sequenceId === sequenceId)) {
-        const { card, sourceIn } = findClip(getSequence(), clipId)!.clip;
-        if (card) run('set_card', { clipIds: [clipId], fields: Object.fromEntries(Object.keys(card.fields).filter((key) => card.fields[key] === lost.id).map((key) => [key, freshId])) }, o);
-        else run('replace_media', { clipIds: [clipId], assetId: freshId, from: sourceIn }, o);
-      }
-    }
-    if (getProject().activeSequenceId !== activeSequenceId) run('activate_sequence', { sequenceId: activeSequenceId }, o);
-    if (project.brand.logoAssetId === lost.id) run('set_brand', { logoAssetId: freshId }, o);
-    if (project.clip.recipe.backdropAssetId === lost.id) run('set_clip_settings', { recipe: { backdropAssetId: freshId } }, o);
-    run('remove_assets', { assetIds: [lost.id] }, o);
-  });
-  if (done) toast(`"${lost.name}" was replaced.`, { tone: 'ok', detail: places.length ? `${plural(places.length, 'clip')} now ${places.length === 1 ? 'uses' : 'use'} the new file.` : 'It was not used on a timeline.' });
+  const done = run('replace_missing', { files: [{ missing: lost.id, assetId: freshId }] });
+  if (!done) return;
+  const { clips } = done.output;
+  toast(`"${lost.name}" was replaced.`, { tone: 'ok', detail: clips ? `${plural(clips, 'clip')} now ${clips === 1 ? 'uses' : 'use'} the new file.` : 'It was not used on a timeline.' });
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -237,15 +224,16 @@ async function addAll(wanted: { line: string; load: (projectId: string) => Promi
   const done: Added = { assetIds: [], failed: [], feeds: [] };
   for (const { line, load, rights } of wanted) {
     try {
-      const { assets, bins, skipped, feed } = await load(projectId);
+      const { assets, bins, skipped, feed, timelines = [] } = await load(projectId);
       if (getProject().id !== projectId) return done;
       if (feed) {
         done.feeds.push(feed);
         continue;
       }
       takeIn({ assets: rights ? assets.map((a) => ({ ...a, rights })) : assets, bins }, binId);
+      openTimelines(timelines);
       done.assetIds.push(...assets.map((a) => a.id));
-      if (!assets.length || skipped.length) done.failed.push(...(skipped.length ? skipped.map((s) => ({ line: s.name, reason: s.reason, url: rights?.url })) : [{ line, reason: 'Nothing usable was found there.', url: rights?.url }]));
+      if ((!assets.length && !timelines.length) || skipped.length) done.failed.push(...(skipped.length ? skipped.map((s) => ({ line: s.name, reason: s.reason, url: rights?.url })) : [{ line, reason: 'Nothing usable was found there.', url: rights?.url }]));
     } catch (error) {
       if (!(error instanceof ApiFailure)) throw error;
       done.failed.push({ line, reason: [error.message, error.hint].filter(Boolean).join(' '), url: rights?.url });
@@ -307,6 +295,8 @@ export function cleanVoice(asset: Asset): void {
 }
 
 export const animate = (assetId: string): void => openGenerate({ capability: 'image-to-video', inputs: { image: assetId } });
+export const changeVoice = (assetId: string): void => openGenerate({ capability: 'change-voice', inputs: { audio: assetId } });
+export const splitSound = (assetId: string): void => openGenerate({ capability: 'split-sound', inputs: { audio: assetId } });
 
 export function useAsProduct(ids: readonly string[]): void {
   const { imageAssetIds } = getProject().ad.product;

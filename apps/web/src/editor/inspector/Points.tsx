@@ -5,7 +5,8 @@ import { Still, Thumb, useStills } from '../../kit';
 import { Button } from '../../ui';
 import css from './making.module.css';
 
-const TALLEST = 300;
+/** All of it has to be seen at once, also in a small window. */
+const TALLEST = 'min(300px, 30vh)';
 
 interface PointsProps {
   asset: Asset;
@@ -27,7 +28,7 @@ export function Points({ asset, value, onChange, at }: PointsProps) {
   };
   return (
     <>
-      <div className={css.points} style={{ aspectRatio: ratio, maxWidth: TALLEST * ratio }} onClick={click} onContextMenu={click}>
+      <div className={css.points} style={{ aspectRatio: ratio, maxWidth: `calc(${TALLEST} * ${ratio})` }} onClick={click} onContextMenu={click}>
         {goes ? <Moment asset={asset} at={at} /> : <Thumb asset={asset} fit="contain" badge={false} scrub={false} />}
         {clicksIn(value).map((p, i) => <i key={i} data-out={p.meant === goes || undefined} style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%` }} />)}
       </div>

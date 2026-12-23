@@ -1,19 +1,21 @@
 /** Tools for files on this computer: taking them into the library, and writing finished videos. */
 import type { Asset, Job } from '@cutroom/core';
 import { z } from 'zod';
+import { askToDelete, olderThan, onDisk, roomOf, type OnDisk } from '../../export/deleting';
 import { exportFolder, sizeInWords, whyNot } from '../../export/facts';
 import { PRESETS, presetOf } from '../../export/presets';
 import { startExports, unfinished, useKept, useQueue } from '../../export/queue';
+import { lostIn } from '../../export/run';
 import { fileNames, formatOf, partsOf, unavailable } from '../../export/settings';
 import { api, ApiFailure } from '../../lib/api';
-import { clock, plural } from '../../lib/format';
+import { ago, bytes, clock, plural } from '../../lib/format';
 import { until } from '../../lib/until';
 import { reviewSequence, ruleOf } from '../../review';
 import { useApp } from '../../state/app';
 import { getProject, importAssets, useProjectStore } from '../../state/project';
 import { whenUsable } from '../../state/uploads';
 import { describeFile } from './reading';
-import { id, tool } from './tool';
+import { id, tool, type Hands } from './tool';
 
 /** Long enough to learn the lengths of a few files. Large folders go on by themselves. */
 const LOOK_MS = 20_000;
@@ -27,6 +29,11 @@ const busy = (job: Job | undefined): boolean => job?.status === 'queued' || job?
 /** Resolves when nothing is being written any more. */
 const allWritten = (signal: AbortSignal): Promise<void> => until((listen) => useApp.subscribe(listen), () => !unfinished().some(({ job }) => busy(job)), signal);
 
+const finishedFiles = async (projectId: string): Promise<OnDisk[]> => {
+  const [exports, { made }] = await Promise.all([api.exports(projectId), api.pages(projectId)]);
+  return onDisk(exports, made);
+};
+
 async function describeExports(): Promise<string> {
   const { id: projectId } = getProject();
   const folder = exportFolder(useApp.getState().settings?.dataDir ?? '', projectId);
@@ -37,12 +44,27 @@ async function describeExports(): Promise<string> {
   });
   const downloads = useQueue.getState().entries.filter((e) => e.projectId === projectId && e.made && !e.made.jobId).map((e) => `DONE ${e.fileName} (in the downloads of the browser)`);
   const { facts } = useKept.getState();
-  const done = (await api.exports(projectId)).slice(0, 30).map((job) => {
-    const { seconds, width, height, loudness } = facts[job.id] ?? {};
-    const about = [seconds && clock(seconds), width && `${width}x${height}`, loudness && `${loudness.integrated.toFixed(1)} LUFS`, sizeInWords(job.sizeBytes)].filter(Boolean).join(', ');
-    return `DONE ${folder}${job.fileName}${about ? ` (${about})` : ''}`;
+  const files = await finishedFiles(projectId);
+  const done = files.slice(0, LISTED).map(({ jobId, fileName, sizeBytes, at, isPage }) => {
+    const { seconds, width, height, loudness } = facts[jobId] ?? {};
+    const about = [seconds && clock(seconds), width && `${width}x${height}`, loudness && `${loudness.integrated.toFixed(1)} LUFS`, sizeInWords(sizeBytes), ago(at)].filter(Boolean).join(', ');
+    return `${isPage ? 'PAGE TO SHOW' : 'DONE'} ${jobId} ${folder}${fileName} (${about})`;
   });
-  return [...under, ...downloads, ...done].join('\n') || 'Nothing has been exported from this project yet.';
+  const all = files.length > 1 ? [`All ${files.length} finished files take ${bytes(roomOf(files))}${files.length > LISTED ? `. Only the newest ${LISTED} are listed here` : ''}.`] : [];
+  return [...under, ...downloads, ...done, ...all].join('\n') || 'Nothing has been exported from this project yet.';
+}
+const LISTED = 40;
+
+/** Asks the person, who sees every file, and says what became of it. */
+async function deleteExports(ids: string[] | undefined, days: number | undefined, { signal, outside }: Hands): Promise<string> {
+  const files = await finishedFiles(getProject().id);
+  const going = ids ? files.filter((f) => ids.includes(f.jobId)) : days === undefined ? [] : olderThan(files, days);
+  if (!going.length) throw new ApiFailure('not_found', ids || days === undefined ? 'None of these is a finished file.' : `No finished file is older than ${plural(days, 'day')}.`, 'get_exports lists what there is, with its ids. What is still being made is cancelled instead.', 404);
+  outside?.waitsFor('the export window asks them whether these files may be deleted');
+  const answer = await askToDelete(going.map((f) => f.jobId), outside?.client ?? 'The copilot', signal);
+  if (!answer) return 'Nothing was deleted: the person keeps these files.';
+  const gone = going.filter((f) => answer.removed.includes(f.jobId)).map((f) => f.fileName);
+  return [gone.length ? `Deleted: ${gone.join(', ')}. ${bytes(answer.freed)} are free again.` : 'Nothing was deleted.', ...answer.left.map(({ fileName, reason }) => `Still there: ${fileName}. ${reason}`)].join('\n');
 }
 
 export const fileTools = [
@@ -60,12 +82,13 @@ export const fileTools = [
       for (const path of paths) {
         signal.throwIfAborted();
         try {
-          const { assets, bins, skipped } = await api.linkPath(projectId, path);
+          const { assets, bins, skipped, timelines = [] } = await api.linkPath(projectId, path);
           if (useProjectStore.getState().project?.id !== projectId) throw new ApiFailure('invalid', 'Another project was opened in the meantime.', undefined, 409);
           importAssets(assets, bins);
           added.push(...assets);
           lines.push(...skipped.slice(0, 20).map(({ name, reason }) => `Left out: "${name}". ${reason}`));
           if (skipped.length > 20) lines.push(`… and ${skipped.length - 20} more files were left out.`);
+          lines.push(...timelines.slice(0, 20).map((t) => `"${t.name}" is a timeline of another program and was not opened. open_timeline_file does that, with the path ${t.path}`));
         } catch (error) {
           if (!(error instanceof ApiFailure)) throw error;
           lines.push(`"${path}" was not added. ${[error.message, error.hint].filter(Boolean).join(' ')}`);
@@ -82,15 +105,16 @@ export const fileTools = [
   tool({
     name: 'export_video',
     description:
-      'Writes finished files from sequences: the video for posting, a small draft, a master, a still, the sound, captions, or an edit for Premiere and Resolve. Use it when the person asks for a file. It goes on in the background while editing continues; get_exports says when files are done and where they are. Refuses what cannot be exported and says why.',
+      'Writes finished files from sequences: the video for posting, a small draft, a master, a still, the sound, captions, or the timeline itself for Premiere, Resolve, Final Cut and other editing programs. Use it when the person asks for a file. It goes on in the background while editing continues; get_exports says when files are done and where they are. Refuses what cannot be exported and says why.',
     input: z.object({
       sequenceIds: z.array(id).min(1).max(200).optional().describe('Left out: the open one.'),
       preset: z.enum(presetIds).optional().describe(`Left out: post, one MP4 for every platform. ${PRESETS.filter((p) => p.group !== 'platform').map((p) => `${p.id}: ${p.name}`).join('. ')}.`),
+      timeline: z.enum(['xml', 'fcpxml', 'otio', 'edl']).optional().describe('In place of a preset: the timeline as a file of this kind. xml: for Premiere Pro and DaVinci Resolve. fcpxml: for Final Cut Pro, also read by Resolve. otio: OpenTimelineIO. edl: only the cuts, for programs that read nothing else.'),
       name: z.string().min(1).max(120).optional().describe('The file name without its ending. May hold {sequence}, {project}, {shape}, {size}, {date} and {number}, and for ads {hook} (its number, as H1), {line} (its words), {angle} and {script}. Left out: the name of the sequence.'),
     }),
-    title: ({ sequenceIds = [] }) => (sequenceIds.length > 1 ? `Exporting ${sequenceIds.length} videos` : 'Exporting the video'),
-    async run({ sequenceIds, preset, name = '{sequence}' }, { signal }) {
-      const settings = presetOf(preset ?? 'post').settings;
+    title: ({ sequenceIds = [], timeline }) => (sequenceIds.length > 1 ? `Exporting ${sequenceIds.length} ${timeline ? 'timelines' : 'videos'}` : `Exporting the ${timeline ? 'timeline' : 'video'}`),
+    async run({ sequenceIds, preset, timeline, name = '{sequence}' }, { signal }) {
+      const settings = timeline ? { ...presetOf('edit').settings, format: timeline } : presetOf(preset ?? 'post').settings;
       const format = formatOf(settings.format);
       const impossible = unavailable(format, useApp.getState().settings?.ffmpeg);
       if (impossible) throw new ApiFailure('unsupported', impossible, undefined, 422);
@@ -110,18 +134,40 @@ export const fileTools = [
       if (stopped.length) throw new ApiFailure('invalid', stopped.map((f) => `"${f.seq.name}" cannot be exported: ${f.stop}`).join(' '), 'Put that right, or leave it out. check_video says more.', 422);
       const orders = files.flatMap(({ seq, sequenceId, name: title }) => partsOf(project, seq, title, settings).map((part) => ({ sequenceId, ...part })));
       startExports(orders);
-      return `Started: ${orders.map((o) => `${o.name}.${format.ext}`).join(', ')}. The Cutroom window draws them. When it is closed before they are done, they carry on the next time this project is opened. Call get_exports with wait: true to hear when they are done and where they are.`;
+      const lost = format.timeline ? [...new Set(ids.flatMap((sequenceId) => lostIn(project, sequenceId, format)))] : [];
+      return `Started: ${orders.map((o) => `${o.name}.${format.ext}`).join(', ')}. The Cutroom window draws them. When it is closed before they are done, they carry on the next time this project is opened. Call get_exports with wait: true to hear when they are done and where they are.${lost.length ? ` Tell the person that this does not come along, because the format cannot hold it: ${lost.join('; ')}.` : ''}`;
     },
   }),
 
   tool({
     name: 'get_exports',
-    description: 'Lists the exported files of this project with their place on the disk, length and size, those that are being written, and those that failed with the reason.',
+    description: 'Lists the exported files of this project with their ids, place on the disk, length, size and age, how much room all of them take, those that are being written, and those that have stopped or failed with the reason. manage_exports carries on with them, ends or deletes them.',
     input: z.object({ wait: z.boolean().optional().describe('Answer only when everything that is being written is done. That can take minutes.') }),
     title: ({ wait }) => (wait ? 'Waiting for the export' : 'Looking at the exports'),
     async run({ wait }, { signal }) {
       if (wait) await allWritten(signal);
       return describeExports();
+    },
+  }),
+
+  tool({
+    name: 'manage_exports',
+    description:
+      'Does something with the exports that get_exports lists. carry_on: goes on with those that have stopped, from where they stopped and with the project as it was when they were asked for. cancel: ends those that are being made, and takes stopped ones off the list. delete: deletes finished files and pages to show from this computer, for example to free room. The person sees every file and decides, and the call waits for that, so name exactly what they want gone.',
+    input: z.object({
+      action: z.enum(['carry_on', 'cancel', 'delete']),
+      ids: z.array(id).min(1).max(1000).optional(),
+      olderThanDays: z.number().min(0).max(3650).optional().describe('Only for delete, in place of ids: every finished file that is older than this.'),
+    }),
+    changes: true,
+    title: ({ action }) => ({ carry_on: 'Carrying on with exports', cancel: 'Ending exports', delete: 'Asking you what to delete' })[action],
+    async run({ action, ids, olderThanDays }, hands) {
+      if (action === 'delete') return deleteExports(ids, olderThanDays, hands);
+      const found = unfinished().filter((e) => ids?.includes(e.id) && (action === 'cancel' || e.carryOn));
+      const names = found.map((e) => e.fileName).join(', ');
+      if (!found.length) throw new ApiFailure('not_found', action === 'cancel' ? 'None of these is being made.' : 'None of these has stopped.', 'get_exports lists what there is, with its ids.', 404);
+      await Promise.all(found.map((e) => (action === 'cancel' ? e.end() : e.carryOn!())));
+      return action === 'cancel' ? `Ended: ${names}.` : `Goes on: ${names}. Call get_exports with wait: true to hear when they are done.`;
     },
   }),
 ];

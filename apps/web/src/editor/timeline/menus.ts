@@ -1,5 +1,6 @@
-import { TRANSITIONS, clipEnd, findClip, touching, type Clip, type Track, type Transition } from '@cutroom/core';
+import { TRANSITIONS, clipEnd, findClip, touching, type Asset, type Clip, type Track, type Transition } from '@cutroom/core';
 import { canMake } from '../../ai/generate';
+import { findMissing } from '../../foreign/store';
 import { againEntries } from '../../macros';
 import { noteEntries } from '../../notes/entries';
 import { showNotes, startNote } from '../../notes/store';
@@ -21,7 +22,7 @@ import { openDub } from '../dub/work';
 import { askBackground } from '../inspector/Background';
 import { markFlaw } from '../inspector/BadSeconds';
 import { isMedia } from '../inspector/clips';
-import { askChange, canAsk, canChange } from '../inspector/doors';
+import { changeEntries, voiceEntries } from '../inspector/doors';
 import { askNext } from '../inspector/NextShot';
 import { musicEntries } from '../musicFit';
 import { studioEntries } from '../studioVoice';
@@ -45,6 +46,18 @@ function clipMenu(clip: Clip, track: Track): MenuEntry[] {
   return clipEntries(clip, track, useProjectStore.getState().selection);
 }
 
+/** Needs a model that goes on from a picture. */
+const films = (label: string, go: () => void): MenuEntry => ({ label, tone: 'ai', disabled: !canMake('image-to-video'), why: 'This needs a key. Add one in the settings.', run: go });
+/** What the AI can do with one clip. Each leads to where the price is. */
+const aiEntries = (clip: Clip, track: Track, asset: Asset | undefined): MenuEntry[] => [
+  clip.kind === 'video' && asset && clip.speed !== 0 && films('Make the bad seconds again', () => markFlaw(clip)),
+  isMedia(clip) && !!touching(track, clip) && films('Film a shot up to the next clip', () => askNext(clip, true)),
+  isMedia(clip) && films('Film on from its last picture', () => askNext(clip, false)),
+  ...changeEntries(clip),
+  ...voiceEntries(clip),
+  !!clip.line && { label: 'Say this line differently', tone: 'ai', run: () => openDub({ clipId: clip.id }) },
+];
+
 /** What can be done with a selected clip and whatever is selected with it. The command search offers the same. */
 export function clipEntries(clip: Clip, track: Track, ids: string[]): MenuEntry[] {
   const many = ids.length > 1;
@@ -57,16 +70,24 @@ export function clipEntries(clip: Clip, track: Track, ids: string[]): MenuEntry[
   const previous = track.clips[index - 1];
   const joined = !!previous && clipEnd(previous) === clip.start;
   const copied = copiedClips()[0];
+  const takes = [
+    !!clip.takes && { label: 'Next take', shortcut: 'edit.take-on', run: () => switchTake() },
+    !!clip.takes && { label: 'Previous take', shortcut: 'edit.take-back', run: () => switchTake(true) },
+    !many && clipTakes(clip, asset),
+  ].filter((entry) => !!entry);
   return [
     { label: 'Split at playhead', shortcut: 'edit.split', disabled: !inside, why: 'The playhead is not inside this clip.', run: () => split() },
-    { label: 'Trim with both pictures of the cut', shortcut: 'edit.trim', run: openNearest },
-    { label: 'Bring the nearest edge to the playhead', shortcut: 'edit.extend', disabled: at === clip.start || at === clipEnd(clip), why: 'An edge is already at the playhead.', run: extendToPlayhead },
+    { label: 'Trim', clear: true, items: [
+      { label: 'Trim with both pictures of the cut', shortcut: 'edit.trim', run: openNearest },
+      { label: 'Bring the nearest edge to the playhead', shortcut: 'edit.extend', disabled: at === clip.start || at === clipEnd(clip), why: 'An edge is already at the playhead.', run: extendToPlayhead },
+    ] },
     { label: 'Copy', shortcut: 'edit.copy', run: () => void copy() },
     { label: 'Cut', shortcut: 'edit.cut', run: cut },
     { label: 'Duplicate', shortcut: 'edit.duplicate', run: duplicate },
     { label: 'Paste look', shortcut: 'edit.paste-look', disabled: !copied || ids.includes(copied.id), why: 'Copy another clip first.', run: () => pasteAttributes() },
     ...againEntries(),
     'line',
+    { label: 'With AI', tone: 'ai', clear: true, items: [...(many ? [] : aiEntries(clip, track, asset)), isMedia(clip) && { label: 'Background sound', tone: 'ai', run: () => askBackground(ids) }, { label: 'Ask the AI about this clip', tone: 'ai', run: () => askCopilot('') }] },
     timed && !many && { label: 'Speed', items: [
       ...SPEEDS.map((s): MenuEntry => ({ label: `${s * 100}%`, checked: !clip.ramp && clip.speed === s, run: () => void run('set_speed', { clipId: clip.id, speed: s }) })),
       'line',
@@ -95,20 +116,13 @@ export function clipEntries(clip: Clip, track: Track, ids: string[]): MenuEntry[
     !!clip.sequenceId && !many && { label: 'Take it apart', run: () => { const made = run('unnest_clip', { clipId: clip.id }); if (made) select(made.output.newClipIds); } },
     saveEntry(ids.flatMap((id) => findClip(getSequence(), id)?.clip ?? [])),
     'line',
-    asset && !many && { label: 'Show this frame in its file', shortcut: 'edit.match', disabled: at < clip.start || at >= clipEnd(clip), why: 'The playhead is not on this clip.', run: matchFrame },
-    asset && !many && { label: 'Show in media library', run: () => showInLibrary(asset.id) },
-    !!clip.takes && { label: 'Next take', shortcut: 'edit.take-on', run: () => switchTake() },
-    !!clip.takes && { label: 'Previous take', shortcut: 'edit.take-back', run: () => switchTake(true) },
-    !many && clipTakes(clip, asset),
+    asset && !many && { label: 'Its file', clear: true, items: [
+      { label: 'Show this frame in its file', shortcut: 'edit.match', disabled: at < clip.start || at >= clipEnd(clip), why: 'The playhead is not on this clip.', run: matchFrame },
+      { label: 'Show in media library', run: () => showInLibrary(asset.id) },
+    ] },
+    asset?.status === 'offline' && { label: 'Find missing files…', run: findMissing },
+    takes.length > 1 ? { label: 'Takes', clear: true, items: takes } : takes[0],
     asset?.hasTranscript && !many && { label: 'Edit by transcript', run: () => openLeft('transcript') },
-    clip.kind === 'video' && asset && clip.speed !== 0 && !many && { label: 'Make the bad seconds again', tone: 'ai', disabled: !canMake('image-to-video'), why: 'This needs a key. Add one in the settings.', run: () => markFlaw(clip) },
-    isMedia(clip) && !!touching(track, clip) && !many && { label: 'Film a shot up to the next clip', tone: 'ai', disabled: !canMake('image-to-video'), why: 'This needs a key. Add one in the settings.', run: () => askNext(clip, true) },
-    isMedia(clip) && !many && { label: 'Film on from its last picture', tone: 'ai', disabled: !canMake('image-to-video'), why: 'This needs a key. Add one in the settings.', run: () => askNext(clip, false) },
-    canAsk(clip) && !many && { label: 'Paint beyond the edges', tone: 'ai', disabled: !canChange(clip, 'wider'), why: 'This needs a key. Add one in the settings.', run: () => askChange(clip, 'wider') },
-    canAsk(clip) && !many && { label: 'Take something out', tone: 'ai', disabled: !canChange(clip, 'erase'), why: 'This needs a key. Add one in the settings.', run: () => askChange(clip, 'erase') },
-    isMedia(clip) && { label: 'Background sound', tone: 'ai', run: () => askBackground(ids) },
-    !!clip.line && !many && { label: 'Say this line differently', tone: 'ai', run: () => openDub({ clipId: clip.id }) },
-    { label: 'Ask the AI about this clip', tone: 'ai', run: () => askCopilot('') },
     'line',
     { label: 'Select everything after', run: () => selectForward(clip, null) },
     { label: clip.enabled ? 'Turn off' : 'Turn on', shortcut: 'edit.enable', run: toggleEnabled },
@@ -165,7 +179,7 @@ function transitionMenu(clip: Clip, where: 'start' | 'end', transition: Transiti
     where === 'start' && { label: 'Start at the cut', checked: transition.align === 'start', run: () => set({ align: 'start' }) },
     where === 'start' && { label: 'End at the cut', checked: transition.align === 'end', run: () => set({ align: 'end' }) },
     'line',
-    before && isMedia(before) && touching(track, before) === clip && { label: 'Film a shot in its place', tone: 'ai', disabled: !canMake('image-to-video'), why: 'This needs a key. Add one in the settings.', run: () => askNext(before, true) },
+    before && isMedia(before) && touching(track, before) === clip && films('Film a shot in its place', () => askNext(before, true)),
     { label: 'Use on every cut of this track', run: () => void run('set_transition', { trackId: track.id, type: transition.type, params: transition.params, seconds: secondsOf(transition.duration) }) },
     { label: 'Remove', tone: 'danger', run: () => set({ type: null }) },
   ];

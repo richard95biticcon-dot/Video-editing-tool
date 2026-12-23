@@ -1,18 +1,18 @@
 /** The sound of clips and of the track they are on. */
 import { VOICE_LEVEL, exactFps, findClip, studioFindings, type Asset, type Clip, type Sequence, type Track } from '@cutroom/core';
-import { Gauge, Sparkles, Volume2, VolumeX } from 'lucide-react';
-import { useApp } from '../../state/app';
+import { Gauge, Volume2, VolumeX } from 'lucide-react';
 import { getSequence, liveEdit, run, runEdits, useProject, useSequence, type Edit } from '../../state/project';
 import { Button, IconButton } from '../../ui';
 import { useProperty } from '../properties';
 import { hear, useHearing } from '../studioVoice';
 import { assetOf } from './clips';
+import { VoiceDoors } from './doors';
 import { Actions, ChoiceRow, PairRow, SliderRow, ToggleRow, plain, resettable, useSource, type Bind } from './fields';
 import css from './graphs.module.css';
 import { EQ_BANDS, clamp, curvePath, hzToX, toneResponse, xToHz, type Point } from './maths';
 import { MusicFitGroup } from './MusicFit';
 import { Plot } from './Plot';
-import { Group, Part, Section, openSection } from './section';
+import { Group, Part, Section } from './section';
 import { StudioVoice } from './StudioVoice';
 
 const TONE = ['audio.eqLow', 'audio.eqMid', 'audio.eqHigh'];
@@ -55,7 +55,7 @@ export function SoundSection({ clips, open }: { clips: Clip[]; open?: boolean })
       <ChoiceRow clips={clips} path="audio.channels" label="Channels" words="stereo mono left right" options={CHANNELS} />
       <SliderRow clips={clips} path="audio.compress" label="Even out" words="compressor compress voice dynamics" title="Compressor: brings quiet and loud words closer together. 40 to 60% suits a phone recording." min={0} max={1} scale={100} unit="%" />
       <Leveller clips={clips} />
-      {clips.length === 1 && <CleanVoice clip={clips[0]!} />}
+      {clips.length === 1 && <VoiceDoors clip={clips[0]!} />}
       <MusicFitGroup clips={clips} />
       <Group id="sound.repair" title="Repair" words="voice fix noise clean" about="Common faults of a recording, each with its own amount. Works on this computer, without a key." {...resettable('Repair', clips, REPAIR)}><Repair bind={bind} cleaned={cleaned} /></Group>
       <Group id="sound.tone" title="Equaliser" words="eq bass treble tone" {...resettable('Equaliser', clips, TONE)}><Tone audio={clips[0]!.audio} bind={bind} edit={(band) => ({ name: 'set_audio', input: { clipIds: ids, ...band } })} /></Group>
@@ -108,21 +108,6 @@ function Leveller({ clips }: { clips: Clip[] }) {
       </Actions>
     </Part>
   );
-}
-
-/** The form for it, with the model and the price, is with everything else the AI can do. */
-function CleanVoice({ clip }: { clip: Clip }) {
-  const speech = useProject((p) => {
-    const asset = assetOf(p, clip);
-    return !!asset?.hasAudio && asset.role !== 'music' && asset.role !== 'sfx';
-  });
-  const known = useApp((s) => s.models?.some((m) => m.capability === 'clean-voice') ?? false);
-  if (!speech || !known) return null;
-  const show = () => {
-    openSection('ai.voice');
-    openSection('ai', true);
-  };
-  return <Part words="clean voice noise echo hum isolate"><Actions><Button size="sm" variant="aiSoft" icon={<Sparkles size={13} />} title="Takes away noise, music and echo" onClick={show}>Clean up this voice</Button></Actions></Part>;
 }
 
 const GAIN = 24;

@@ -10,7 +10,7 @@ import type { Connections } from './connections';
 import type { Ask, Model } from './model';
 import type { SettingsStore } from './settings';
 import { usd, type SpendLedger } from './spend';
-import { spokenText } from './words';
+import { shorten, spokenText } from './words';
 import { newState } from './work';
 
 const ROLES: Record<AssetRole, true> = {
@@ -70,13 +70,12 @@ const RESULTS: Partial<Record<Capability, Result>> = {
   'sound-effect': { kind: 'audio', role: 'sfx', label: 'sound', fromWords: true },
   music: { kind: 'audio', role: 'music', label: 'music', fromWords: true },
   'clean-voice': { kind: 'audio', label: 'clean' },
+  'change-voice': { kind: 'audio', role: 'voiceover', label: 'in another voice' },
 };
 /** What people write there is spoken or an instruction, and does not say what can be seen or heard in the result. */
 const TELLS_NOTHING = new Set<Capability>(['voiceover', 'avatar', 'edit-image', 'edit-video', 'outpaint-video', 'erase-from-video', 'remove-background']);
 const MAX_NAME = 48;
 const MAX_DESCRIPTION = 500;
-
-const shorten = (text: string, most: number): string => (text.length <= most ? text : `${text.slice(0, most - 1).replace(/\s+\S*$/, '')}…`);
 
 function nameFor({ prompt, params, model }: Ask, { label, fromWords }: Result, [source]: Asset[]): string {
   const picked = model.params.find((p) => p.key === 'sound' || p.key === 'mood')?.options?.find((o) => o.value === (params.sound ?? params.mood) && o.value !== 'auto');
@@ -197,7 +196,10 @@ export class Generator {
     const asset = result ? await media.reserve(projectId, entryFor(request, reading, result)) : reading.sources[0]!;
     const fields = { projectId, assetId: asset.id, provider: model.provider, modelId: model.id, request, ...(price.usd !== null && { estimateUsd: price.usd }) };
     const state = newState(reading.ask, reading.notes);
-    if (!result) return { job: await jobs.start({ ...fields, kind: 'transcribe', title: `Transcribing "${asset.name}"` }, state), asset };
+    if (!result) {
+      const doing = model.capability === 'split-sound' ? ({ kind: 'split', title: `Taking "${asset.name}" apart` } as const) : ({ kind: 'transcribe', title: `Transcribing "${asset.name}"` } as const);
+      return { job: await jobs.start({ ...fields, ...doing }, state), asset };
+    }
     try {
       return { job: await jobs.start({ ...fields, kind: 'generate', title: `Making "${asset.name}"` }, state), asset };
     } catch (error) {

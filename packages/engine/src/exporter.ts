@@ -59,7 +59,7 @@ async function orStop<T>(job: Promise<T>, signal: AbortSignal | undefined): Prom
   }
 }
 
-interface RoomOptions {
+export interface RoomOptions {
   project: Project;
   sequenceId: string;
   mediaUrl: MediaUrl;
@@ -149,6 +149,9 @@ class Darkroom {
     if (lost && !this.canvas.getContext('webgl2')?.isContextLost()) throw new Error(`Frame ${frame} is not complete, because the picture of "${project.assets[lost.assetId]?.name ?? 'a clip'}" is missing there. Import the file again, or replace the clip.`);
   }
 }
+
+/** For whoever wants to set the pace: nothing is drawn while nobody asks for the next frame. */
+export const openDarkroom = (options: RoomOptions): Pick<Darkroom, 'develop' | 'dispose'> => new Darkroom(options);
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Stills

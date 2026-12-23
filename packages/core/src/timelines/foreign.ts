@@ -84,7 +84,8 @@ export function pathFrom(address: string): string {
 
 export const fileNameOf = (path: string): string => path.split(/[\\/]/).filter(Boolean).at(-1) ?? '';
 
-const PICTURE = /\.(png|jpe?g|tiff?|psd|bmp|gif|webp|hei[cf]|avif|tga|exr|dpx|svg|ai|eps)$/i;
+/** Files that stand still. A GIF can move, and the file itself says so once it is here. */
+const PICTURE = /\.(png|jpe?g|tiff?|psd|bmp|webp|hei[cf]|avif|tga|exr|dpx|svg|ai|eps)$/i;
 const SOUND = /\.(wav|mp3|m4a|aac|aiff?|flac|ogg|opus|wma|caf|bwf|ac3)$/i;
 
 /** What a file is, by its ending or else by what a timeline takes from it. */
@@ -104,6 +105,13 @@ export const heldLevel = (db: number): number => Math.round(Math.min(12, Math.ma
 const part = (value: number): string => Math.round(Math.min(1, Math.max(0, value)) * 255).toString(16).padStart(2, '0');
 /** A colour from parts between 0 and 1. */
 export const colorOf = (r: number, g: number, b: number, a = 1): string => `#${part(r)}${part(g)}${part(b)}${a < 1 ? part(a) : ''}`;
+
+/** The parts of a colour the way it is written here. Anything else counts as black, as it does in the picture. */
+export function partsOf(color: string | undefined): [r: number, g: number, b: number, a: number] {
+  const found = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})?$/i.exec(color ?? '');
+  const [r = 0, g = 0, b = 0, a = 1] = found ? found.slice(1).filter(Boolean).map((two) => parseInt(two, 16) / 255) : [];
+  return [r, g, b, a];
+}
 
 /** Counts what does not come along, so that nothing disappears without a word. */
 export class Losses {
@@ -277,11 +285,14 @@ export function transitionAround(reading: Reading, name: string | undefined, cut
   // On a sound every one is a blend.
   if (!same && clip.kind !== 'audio') reading.lose(`Transition "${tidyName(name)}"`, `the nearest one here, "${type}"`, clip, fps);
   if (align !== 'center' && Math.min(before, after) > 1) reading.lose('A transition that lies unevenly over its cut', 'lies on one side of it', clip, fps);
-  return makeTransition(clip.kind === 'audio' ? 'dissolve' : type, Math.max(1, end - start), { align, ease: 'linear', params });
+  // At constant gain, for two sounds that are the same wave, as after a cut in a song.
+  const even = clip.kind === 'audio' && /constant gain|\( ?0 ?db\)/i.test(name ?? '');
+  return makeTransition(clip.kind === 'audio' ? 'dissolve' : type, Math.max(1, end - start), { align, ease: 'linear', params, ...(even ? { same: 1 } : {}) });
 }
 
+/** By their names. Final Cut Pro 7 wrote "texturize" for the one it called Overlay. */
 const BLENDS: Record<string, BlendMode> = {
-  add: 'add', 'linear dodge': 'add', 'linear dodge (add)': 'add', additive: 'add', plus: 'add', subtract: 'subtract', difference: 'difference', multiply: 'multiply', screen: 'screen', overlay: 'overlay',
+  add: 'add', 'linear dodge': 'add', 'linear dodge (add)': 'add', additive: 'add', plus: 'add', subtract: 'subtract', difference: 'difference', multiply: 'multiply', screen: 'screen', overlay: 'overlay', texturize: 'overlay',
   hardlight: 'hard-light', 'hard light': 'hard-light', softlight: 'soft-light', 'soft light': 'soft-light', darken: 'darken', lighten: 'lighten', exclusion: 'exclusion', exclude: 'exclusion',
   'color burn': 'color-burn', 'color dodge': 'color-dodge', hue: 'hue', saturation: 'saturation', color: 'color', luminosity: 'luminosity',
 };

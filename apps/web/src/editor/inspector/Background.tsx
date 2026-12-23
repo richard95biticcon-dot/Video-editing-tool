@@ -16,7 +16,7 @@ import { targets } from '../actions';
 import { isMedia } from './clips';
 import { MakeForm, type Words } from './MakeForm';
 import css from './making.module.css';
-import { swapIn, whenMade } from './remake';
+import { swapIn, swapWhenMade } from './remake';
 import { Group, openSection, Part } from './section';
 
 const ID = 'ai.background';
@@ -85,7 +85,7 @@ function Asking({ clips }: { clips: Clip[] }) {
   const fitting = useCallback((model: ModelInfo) => backgroundSettings(model, clips, seq.fps), [clips, seq.fps]);
   const onMade = (made: Made, { name = 'Background' }: MakeRequest) => {
     const own = ownBackground(getSequence(), ids.flatMap((id) => findClip(getSequence(), id)?.clip ?? []));
-    if (own) whenMade(made, (asset) => swapIn(own.id, getProject().assets[own.assetId!]!, asset));
+    if (own) swapWhenMade(made, (asset) => swapIn(own.id, getProject().assets[own.assetId!]!, asset));
     else if (!layUnder(ids, { making: { jobId: made.jobId, name } })) toast('The sound will be in your library.', { tone: 'ai', detail: 'The shot it was made for is not there any more.' });
   };
   return (

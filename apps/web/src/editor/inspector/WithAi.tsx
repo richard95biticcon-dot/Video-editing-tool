@@ -5,14 +5,16 @@ import { useMemo, useState, type ComponentType, type KeyboardEvent } from 'react
 import { followPeople } from '../../ai/actions';
 import { CHANGES, SUFFIX } from '../../ai/beyond';
 import { CAPABILITY_NAMES, useModels, type Made, type MakeRequest } from '../../ai/generate';
+import { clipsHeardWith, clipsOf, stretchOf, voiceClip } from '../../ai/newSound';
+import { hears, isInSound } from '../../ai/outcome';
 import { AssetSlot, MakeButton, NeedsKey, priceTag, useModel } from '../../kit';
-import { ago, money } from '../../lib/format';
+import { ago, list, money } from '../../lib/format';
 import { openCutOut } from '../../local/cutout';
 import { useApp } from '../../state/app';
 import { useProject, useSequence } from '../../state/project';
 import { askCopilot, openGenerate } from '../../state/view';
 import { chooseTake } from '../../takes/clip';
-import { Button, Dialog, IconButton, Input } from '../../ui';
+import { Button, Dialog, IconButton, Input, Toggle } from '../../ui';
 import { BackgroundSound } from './Background';
 import { BadSeconds } from './BadSeconds';
 import { KIND_NAMES, assetOf, isMedia } from './clips';
@@ -21,7 +23,7 @@ import { MakeForm, Making, type Words } from './MakeForm';
 import css from './making.module.css';
 import { NextShot } from './NextShot';
 import { QuickJob } from './QuickJob';
-import { follow, swapIn, swapSound, useStartedJob, whenMade } from './remake';
+import { follow, layParts, swapIn, swapSound, swapWhenMade, useStartedJob } from './remake';
 import { aimAt, nameAfter, requestAgain, shapeLike } from './requests';
 import { Group, Part, Section } from './section';
 import { TakeOut } from './TakeOut';
@@ -42,6 +44,12 @@ export interface Task {
   suffix: string;
   role?: AssetRole;
 }
+
+const PARTS: Words = {
+  label: 'What is in it, if it is more than a voice, music and effects', example: 'Leave this empty for voice, music and effects. Or name the parts: the host, the guest, the coffee machine', ideas: [
+    ['Two people', 'The first speaker, the second speaker, everything else'], ['A song', 'The singing, the music'], ['Street', 'The person who talks, the street around them'],
+  ],
+};
 
 const TASKS: Task[] = [
   {
@@ -113,6 +121,16 @@ const TASKS: Task[] = [
     about: 'Takes away wind, traffic, music and echo, and leaves the voice.',
     does: { video: 'clean-voice', audio: 'clean-voice' },
   },
+  {
+    id: 'another', title: 'Say it in another voice', short: 'changing voices', words: 'voice changer conversion convert speech to speech swap speaker narrator anonymous disguise', action: 'Change the voice', suffix: 'another voice', role: 'voiceover',
+    about: 'Somebody else says the same words, with the same pauses and the same feeling. The lips still fit.',
+    does: { video: 'change-voice', audio: 'change-voice' },
+  },
+  {
+    id: 'apart', title: 'Split voice, music and effects', short: 'splitting recordings', words: 'separate stems take apart unmix isolate vocals instrumental karaoke remove music dialogue background speakers', action: 'Split it', suffix: 'apart',
+    about: 'Each gets a track of its own, so that you can turn one off and keep the others.',
+    does: { video: 'split-sound', audio: 'split-sound' }, prompt: { video: PARTS, audio: PARTS },
+  },
 ];
 
 export interface TaskProps {
@@ -124,7 +142,6 @@ export interface TaskProps {
 /** Those that need more than words. */
 const OWN: Partial<Record<string, ComponentType<TaskProps>>> = { stretch: BadSeconds, wider: Wider, erase: TakeOut };
 
-const list = (names: string[]): string => names.join(', ').replace(/, ([^,]*)$/, ' and $1');
 const sentence = (text: string): string => text[0]!.toUpperCase() + text.slice(1);
 
 export function AiSection({ clips }: { clips: Clip[] }) {
@@ -132,8 +149,9 @@ export function AiSection({ clips }: { clips: Clip[] }) {
   const asset = useProject((p) => (clip ? assetOf(p, clip) : undefined));
   const models = useApp((s) => s.models);
   const fitting = asset?.status === 'ready' ? TASKS.flatMap((task) => {
-    const done = task.id === 'cutout' ? asset.hasAlpha : task.id === 'voice' && !asset.hasAudio;
-    const capability = done ? undefined : task.does[asset.kind];
+    const able = task.does[asset.kind];
+    const pointless = task.id === 'cutout' ? asset.hasAlpha : able && hears(able) && !isInSound(able, asset);
+    const capability = pointless ? undefined : able;
     const known = capability ? (models ?? []).filter((m) => m.capability === capability) : [];
     return known.length ? [{ task, capability: capability!, ready: known.some((m) => m.available) }] : [];
   }) : [];
@@ -196,19 +214,35 @@ function Ask({ clips }: { clips: Clip[] }) {
 // ---------------------------------------------------------------------------------------------------------------------
 // One change
 
+/** Seconds. Most models for voices take no more in one go. */
+const ONE_REQUEST = 300;
 /** Media with these gets its own shape again, not that of the video. */
 const KEEPS_SHAPE = new Set<Capability>(['edit-image', 'edit-video']);
 
 function TaskGroup({ task, capability, clip, asset }: TaskProps) {
   const fps = useSequence((s) => s.fps);
   const [voiceId, setVoiceId] = useState<string | null>(null);
+  const [every, setEvery] = useState<boolean | null>(null);
   const model = useModel(capability, null);
   const job = useStartedJob(`${clip.id} ${task.id}`);
   const lips = capability === 'lipsync';
-  const complete = (request: MakeRequest) => aimAt(clip, asset, fps, {
-    ...request, name: nameAfter(clip.name, task.suffix), ...(task.role ?? asset.role ? { role: task.role ?? asset.role! } : {}), ...(lips && voiceId ? { inputs: { audio: voiceId } } : {}),
+  const voice = capability === 'clean-voice' || capability === 'change-voice';
+  const split = capability === 'split-sound';
+  const seq = useSequence((s) => s);
+  const assets = useProject((p) => p.assets);
+  // A voice is changed where it is heard, which can be a clip of its own.
+  const heard = voice ? voiceClip(seq, assets, clip) : clip;
+  const source = assets[heard.assetId ?? ''] ?? asset;
+  const others = useMemo(() => (voice ? clipsHeardWith(seq, source.id) : split ? clipsOf(seq, assets, source.id) : []).filter((c) => c.id !== heard.id), [voice, split, seq, assets, source.id, heard.id]);
+  const stretch = others.length ? stretchOf([heard, ...others], exactFps(fps)) : null;
+  // A recording that is cut into many clips needs one voice. Beyond the length that models take, one clip at a time still works.
+  const everywhere = stretch && (every ?? stretch.to - stretch.from <= ONE_REQUEST) ? stretch : null;
+  const role = task.role ?? source.role;
+  const complete = (request: MakeRequest) => aimAt(heard, source, fps, {
+    ...request, name: nameAfter(clip.name, task.suffix), params: { ...request.params, ...everywhere }, ...(role ? { role } : {}), ...(lips && voiceId ? { inputs: { audio: voiceId } } : {}),
   });
-  const onMade = (made: Made) => whenMade(made, (result) => (capability === 'clean-voice' ? swapSound : swapIn)(clip.id, asset, result));
+  const where = everywhere ? { ...everywhere, fps: exactFps(fps) } : { clipId: clip.id };
+  const onMade = (made: Made) => swapWhenMade(made, (result, all) => (voice ? swapSound(where, source, result, capability) : split ? layParts(where, asset, all) : swapIn(clip.id, asset, result)));
   return (
     <Group id={`ai.${task.id}`} title={task.title} words={task.words} about={task.about} summary={job ? 'Being made' : model ? priceTag(model) : undefined}>
       <Part>
@@ -218,6 +252,7 @@ function TaskGroup({ task, capability, clip, asset }: TaskProps) {
           {...(KEEPS_SHAPE.has(capability) ? { fitting: (m) => shapeLike(m, asset) } : {})} {...(capability === 'image-to-video' ? { seconds: clip.duration / exactFps(fps) } : {})}
           missing={lips && !voiceId ? 'Choose the new voice first' : undefined}
         >
+          {stretch && <Toggle label={`All ${others.length + 1} clips of this recording`} about="One request from the first to the last of them, so that it sounds the same everywhere." checked={!!everywhere} onChange={setEvery} />}
           {lips && (
             <>
               <AssetSlot label="New voice" hint="A voiceover or a recording" kinds={['audio', 'video']} role="voiceover" fits={(a) => a.hasAudio} value={voiceId} onChange={setVoiceId} />
@@ -260,7 +295,7 @@ export function Follow({ clips, why }: { clips?: Clip[]; why?: string | undefine
 // Media the AI made
 
 /** Results that replaced something, which can come back. */
-const EDITS = new Set<string>(['edit-image', 'remove-background', 'upscale-image', 'edit-video', 'outpaint-video', 'erase-from-video', 'upscale-video', 'remove-video-background', 'lipsync', 'clean-voice'] satisfies Capability[]);
+const EDITS = new Set<string>(['edit-image', 'remove-background', 'upscale-image', 'edit-video', 'outpaint-video', 'erase-from-video', 'upscale-video', 'remove-video-background', 'lipsync', 'clean-voice', 'change-voice'] satisfies Capability[]);
 
 function Origin({ clip, asset }: { clip: Clip; asset: Asset }) {
   const ai = asset.ai!;
@@ -276,7 +311,7 @@ function Origin({ clip, asset }: { clip: Clip; asset: Asset }) {
   const facts = [models.find((m) => m.id === ai.model)?.name ?? ai.model, ai.costUsd ? money(ai.costUsd) : null, ago(asset.createdAt)].filter(Boolean).join(' · ');
   const take = (started: Made) => {
     follow(key, started.jobId);
-    whenMade(started, (result) => swapIn(clip.id, asset, result));
+    swapWhenMade(started, (result) => swapIn(clip.id, asset, result));
   };
   return (
     <Part words="made with model prompt price another like this change the prompt original" className={css.origin}>

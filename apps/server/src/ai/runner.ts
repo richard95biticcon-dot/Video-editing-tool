@@ -5,20 +5,20 @@
  */
 import { readdir, rm, stat } from 'node:fs/promises';
 import { join as joinPath } from 'node:path';
-import { KEEPS_SOUND, wordsOfPart, type Asset, type Job, type Transcript, type TranscriptWord } from '@cutroom/core';
+import { KEEPS_SOUND, lateness, wordsOfPart, type Asset, type AssetRole, type Capability, type Job, type Transcript, type TranscriptWord } from '@cutroom/core';
 import { ServerError, type JobContext, type Services } from '../contracts';
 import { toServerError } from '../errors';
 import { fromUs, type Ffmpeg } from '../ffmpeg';
 import { exists } from '../files';
-import { quote } from './ask';
+import { quote, rightsOf } from './ask';
 import { findModel, vendorOf } from './catalog';
 import type { Connections } from './connections';
 import { VendorError } from './http';
 import { quietParts, readSamples } from './local/wav';
-import type { Ask, Made, Vendor } from './model';
+import type { Ask, Made, Part, Vendor } from './model';
 import type { SpendLedger } from './spend';
 import { cutUp, join } from './transcribe';
-import { estimateWords } from './words';
+import { estimateWords, shorten } from './words';
 import { inDoubt, isClosing, isUnderWay, openWork, startAfresh, type Work, type WorkState } from './work';
 
 export interface RunnerOptions {
@@ -43,6 +43,13 @@ const STOP_MS = 10_000;
 /** Links to finished files expire. Asking the vendor again gives a fresh one, up to this often. */
 const LINKS = 3;
 const KEEP_TEMP_MS = 14 * 86_400_000;
+const PARTS: Record<Part['kind'], AssetRole> = { voice: 'voiceover', music: 'music', effects: 'sfx' };
+/** Sounds that say the same as a recording, at the same moments. */
+const IN_STEP = new Set<Capability>(['clean-voice', 'change-voice', 'split-sound']);
+/** Samples and seconds that are enough to compare how loud two sounds are from moment to moment. */
+const [ROUGH, LISTENED] = [8000, 300];
+/** Seconds by which a result may be shorter or longer than what was sent before somebody should listen to it. */
+const OTHER_LENGTH = 0.5;
 /** What `fulfil` says when the file itself is the problem, and not the connection or the disk. */
 const UNUSABLE = new Set(['not_found', 'unsupported', 'invalid']);
 
@@ -77,6 +84,15 @@ class Slots {
   }
 }
 
+const MAX_ABOUT = 48;
+/** "Interview music", or what the service says about it when there are several of a kind. */
+function partName(source: string, part: Part, parts: Part[]): string {
+  const same = parts.filter((p) => p.kind === part.kind);
+  const name = `${source.replace(/\.[^.]{1,5}$/, '')} ${part.kind}`;
+  if (same.length === 1) return name;
+  return part.about ? `${name}: ${shorten(part.about, MAX_ABOUT)}` : `${name} ${same.indexOf(part) + 1}`;
+}
+
 export class Runner {
   private readonly slots = new Map<string, Slots>();
 
@@ -85,6 +101,7 @@ export class Runner {
     const onRestart = (_job: Job, state: WorkState) => (inDoubt(state) ? 'unknown' : 'resume');
     // How many may run at once is decided per vendor below, so that a queue at one does not hold up the others.
     jobs.register<WorkState>('generate', { concurrency: 100, onRestart, run: (ctx) => this.carryOut(ctx, (run) => this.make(run)) });
+    jobs.register<WorkState>('split', { concurrency: 100, onRestart, run: (ctx) => this.carryOut(ctx, (run) => this.make(run)) });
     jobs.register<WorkState>('transcribe', { concurrency: 100, onRestart, run: (ctx) => this.carryOut(ctx, (run) => this.listen(run)) });
   }
 
@@ -148,15 +165,18 @@ export class Runner {
     for (let link = 1; ; link++) {
       const made = await ask.model.run!(work.task);
       const costUsd = await this.charge(run, made.cost ?? { usd: quote(ask, made.units).usd, exact: false });
+      const cost = costUsd !== undefined && { costUsd };
       ctx.progress(null, 'Fetching the result');
       try {
+        if ('parts' in made) return { ...cost, ...(await this.deliverParts(run, made.parts, costUsd)) };
         const asset = await this.deliver(run, made, costUsd);
-        await this.caption(run, made, asset);
-        return { ...(costUsd !== undefined && { costUsd }) };
+        const { late, message } = IN_STEP.has(ask.model.capability) ? await this.compare(run, ask.inputs.audio!, [asset]) : { late: 0, message: '' };
+        await this.caption(run, made, asset, late);
+        return { ...cost, ...(message && { message }) };
       } catch (error) {
         const { code, message } = toServerError(error);
         if (!UNUSABLE.has(code)) throw error;
-        if ('url' in made.media && link < LINKS) continue;
+        if (('parts' in made || 'url' in made.media) && link < LINKS) continue;
         startAfresh(state);
         await ctx.save(state);
         throw new ServerError('vendor', `${vendor.name} finished this, but its file could not be used: ${message}`, `Try again to have it made once more.${costUsd ? ' That costs the same again.' : ''}`, 502);
@@ -164,39 +184,90 @@ export class Runner {
     }
   }
 
-  private async deliver({ ctx: { job }, ask }: Run, { media: file, patch }: Made, costUsd: number | undefined): Promise<Asset> {
+  /** Where a result comes from, as its library entry keeps it. */
+  private origin({ ctx: { job }, ask: { model, prompt, params, inputs } }: Run, costUsd: number | undefined): NonNullable<Asset['ai']> {
+    const sourceAssetIds = [inputs.image, inputs.endImage, inputs.video, inputs.audio, inputs.mask, ...inputs.references].flatMap((a) => a?.id ?? []);
+    return { provider: model.provider, model: model.id, capability: model.capability, ...(prompt && { prompt }), params, ...(costUsd !== undefined && { costUsd }), jobId: job.id, ...(sourceAssetIds.length && { sourceAssetIds }) };
+  }
+
+  private async deliver(run: Run, { media: file, patch }: Made, costUsd: number | undefined): Promise<Asset> {
+    const { job } = run.ctx;
     const { media } = this.options.services;
-    const { model, prompt, params, inputs } = ask;
     const { files } = await media.asset(job.projectId, job.assetId!);
     if (!files.original && 'path' in file && !(await exists(file.path))) throw new ServerError('not_found', 'it is not on this computer any more.', undefined, 404);
-    const sourceAssetIds = [inputs.image, inputs.endImage, inputs.video, inputs.audio, inputs.mask, ...inputs.references].flatMap((a) => a?.id ?? []);
-    const ai: Asset['ai'] = {
-      provider: model.provider, model: model.id, capability: model.capability, ...(prompt && { prompt }), params, ...(costUsd !== undefined && { costUsd }), jobId: job.id, ...(sourceAssetIds.length && { sourceAssetIds }),
-    };
-    return media.fulfil(job.projectId, job.assetId!, file, { ...patch, ai });
+    return media.fulfil(job.projectId, job.assetId!, file, { ...patch, ai: this.origin(run, costUsd) });
+  }
+
+  /** The parts of a recording get their places in the library only now. Which they are is kept, so that a job that goes on after a restart does not bring them twice. */
+  private async deliverParts(run: Run, parts: Part[], costUsd: number | undefined): Promise<Pick<Job, 'assetIds' | 'message'>> {
+    const { ctx: { job, state, save }, ask } = run;
+    const { media } = this.options.services;
+    const source = await media.asset(job.projectId, job.assetId!);
+    const rights = rightsOf(ask, [source]);
+    const ai = this.origin(run, costUsd && costUsd / parts.length);
+    const ids = (state.parts ??= []);
+    const sounds: Asset[] = [];
+    for (const [i, part] of parts.entries()) {
+      if (!ids[i]) {
+        const { id } = await media.reserve(job.projectId, {
+          kind: 'audio', name: partName(source.name, part, parts), role: PARTS[part.kind], binId: source.binId, ...(part.about && { description: part.about }), ...(rights && { rights }), ...(source.syntheticPerson && { syntheticPerson: true }), ai,
+        });
+        ids[i] = id;
+        await save(state);
+      }
+      sounds.push(await media.fulfil(job.projectId, ids[i]!, { url: part.url }, { ai }));
+    }
+    const { late, message } = await this.compare(run, source, sounds);
+    // With several voices nobody knows which of them says what.
+    const [voice, second] = sounds.filter((_, i) => parts[i]!.kind === 'voice');
+    if (voice && !second) await this.sameWords(job.projectId, source, voice, Number(ask.params.from ?? 0) - late);
+    return { assetIds: sounds.map((s) => s.id), ...(message && { message }) };
+  }
+
+  /**
+   * Whether a result says everything at the moments of its recording. Services put a little silence before a sound or lose some, and a few hundredths of a
+   * second are enough for words that no longer fit the lips. How much it is stays with the files. All parts together are what the recording was.
+   */
+  private async compare({ ctx: { job }, ask }: Run, recording: Asset, made: Asset[]): Promise<{ late: number; message: string }> {
+    const { services: { media }, ffmpeg } = this.options;
+    const from = Number(ask.params.from ?? 0);
+    const sent = (Number(ask.params.to ?? 0) || recording.duration) - from;
+    const odd = made.find((m) => Math.abs(m.duration - sent) > OTHER_LENGTH);
+    const message = odd ? `"${odd.name}" is ${Math.abs(odd.duration - sent).toFixed(1)} seconds ${odd.duration < sent ? 'shorter' : 'longer'} than what was sent. Listen whether it still fits the picture.` : '';
+    const read = async (id: string, file: 'audio' | 'original', start = 0) => readSamples(ffmpeg, ['-ss', String(start), '-t', String(Math.min(LISTENED, sent)), ...fromUs(await media.file(job.projectId, id, file))], ROUGH);
+    try {
+      const sounds = await Promise.all(made.map((m) => read(m.id, 'original')));
+      const whole = sounds.reduce((most, s) => (s.length > most.length ? s : most)).map((_, i) => sounds.reduce((sum, s) => sum + (s[i] ?? 0), 0));
+      const late = lateness(await read(recording.id, 'audio', from), whole, ROUGH);
+      if (late) for (const { id, ai } of made) await media.note(job.projectId, id, { ai: { ...ai!, late } });
+      return { late, message };
+    } catch {
+      // The result is there and paid for. Without the comparison it lies where the service says it does.
+      return { late: 0, message };
+    }
   }
 
   /** Whatever is spoken in the result, with its times, so that captions need no transcription. */
-  private async caption({ ctx: { job }, ask, vendor }: Run, made: Made, asset: Asset): Promise<void> {
-    const { media } = this.options.services;
+  private async caption({ ctx: { job }, ask, vendor }: Run, made: Made, asset: Asset, late: number): Promise<void> {
     const { model, prompt, inputs, params } = ask;
-    const store = async (transcript: Omit<Transcript, 'assetId'>) => {
-      if (transcript.words.length) await media.setTranscript(job.projectId, asset.id, { assetId: asset.id, ...transcript });
-    };
     if (model.capability === 'voiceover' || (model.script && !inputs.audio)) {
-      const words = made.words ?? (await this.timeWords(prompt, await media.file(job.projectId, asset.id, 'original')));
-      return store({ language: made.language ?? 'und', provider: vendor.id, words });
+      const words = made.words ?? (await this.timeWords(prompt, await this.options.services.media.file(job.projectId, asset.id, 'original')));
+      return this.keepWords(job.projectId, { assetId: asset.id, language: made.language ?? 'und', provider: vendor.id, words });
     }
     const from = Number(params.from ?? 0);
-    if (inputs.video && KEEPS_SOUND.has(model.capability) && asset.hasAudio) {
-      const known = await media.transcript(job.projectId, inputs.video.id);
-      if (known) await store({ language: known.language, provider: known.provider, words: wordsOfPart(known.words, from, asset.duration) });
-      return;
-    }
-    if (!inputs.audio || !['avatar', 'lipsync', 'clean-voice'].includes(model.capability)) return;
-    const known = await media.transcript(job.projectId, inputs.audio.id);
+    if (inputs.video && KEEPS_SOUND.has(model.capability) && asset.hasAudio) return this.sameWords(job.projectId, inputs.video, asset, from);
     // In lip-sync the start and end are about the footage, and the voice is used from its beginning.
-    if (known) await store({ language: known.language, provider: known.provider, words: wordsOfPart(known.words, inputs.video ? 0 : from, asset.duration) });
+    if (inputs.audio && ['avatar', 'lipsync', 'clean-voice', 'change-voice'].includes(model.capability)) await this.sameWords(job.projectId, inputs.audio, asset, inputs.video ? 0 : from - late);
+  }
+
+  /** What is known to be said in the one file is said in the other too, from this second on. */
+  private async sameWords(projectId: string, source: Pick<Asset, 'id'>, { id, duration }: Pick<Asset, 'id' | 'duration'>, from: number): Promise<void> {
+    const known = await this.options.services.media.transcript(projectId, source.id);
+    if (known) await this.keepWords(projectId, { assetId: id, language: known.language, provider: known.provider, words: wordsOfPart(known.words, from, duration) });
+  }
+
+  private async keepWords(projectId: string, transcript: Transcript): Promise<void> {
+    if (transcript.words.length) await this.options.services.media.setTranscript(projectId, transcript.assetId, transcript);
   }
 
   private async timeWords(script: string, path: string): Promise<TranscriptWord[]> {

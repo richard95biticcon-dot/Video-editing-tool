@@ -361,7 +361,7 @@ async function timelineAt(path: string): Promise<TimelineFile | null> {
   if (!size || size > MAX_TIMELINE_BYTES) return null;
   const text = decodeText(await readFile(path).catch(() => Buffer.alloc(0)));
   const name = timelineName(tidyName(basename(path)), dirname(path));
-  return timelineFormat(name, text) ? { name, text } : null;
+  return timelineFormat(name, text) ? { name, text, path } : null;
 }
 
 async function walk(root: string, folder: string, skipped: ImportResult['skipped'], { wants, until = Infinity }: { wants?: (name: string) => boolean; until?: number } = {}): Promise<{ path: string; folder: string }[]> {

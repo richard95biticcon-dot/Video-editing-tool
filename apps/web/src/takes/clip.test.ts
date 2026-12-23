@@ -95,7 +95,10 @@ describe('a version that was painted to fill the frame', () => {
 });
 
 describe('several versions that were ordered at once', () => {
-  const made = (jobId: string, assetId: string): Made => ({ jobId, asset: getProject().assets[assetId]!, estimate: { model: {} as ModelInfo, usd: 0, explain: '' }, done: Promise.resolve(getProject().assets[assetId]!) });
+  const made = (jobId: string, assetId: string): Made => {
+    const asset = getProject().assets[assetId]!;
+    return { jobId, asset, estimate: { model: {} as ModelInfo, usd: 0, explain: '' }, done: Promise.resolve(asset), all: Promise.resolve([asset]) };
+  };
   const job = (id: string, status: Job['status'], assetId?: string) => ({ id, status, kind: 'generate', projectId: getProject().id, title: id, ...(assetId ? { assetId } : {}) }) as unknown as Job;
   const finish = (id: string, assetId: string) => {
     useProjectStore.setState(({ project }) => ({ project: { ...project!, assets: { ...project!.assets, [assetId]: { ...project!.assets[assetId]!, status: 'ready', duration: 6 } } } }));

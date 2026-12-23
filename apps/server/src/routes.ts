@@ -53,7 +53,7 @@ async function heard<T>(body: Readable, work: Promise<T>): Promise<T> {
   }
 }
 
-export function apiRoutes({ projects, clients, packer, media, intake, layers, importer, analyzer, exporter, pages, remover, jobs, library, config }: MediaServices): Hono<Env> {
+export function apiRoutes({ projects, clients, packer, media, intake, layers, importer, analyzer, exporter, films, pages, remover, jobs, library, config }: MediaServices): Hono<Env> {
   const app = new Hono<Env>();
   const one = '/projects/:id/assets/:assetId';
   const ids = (c: Context): [projectId: string, assetId: string] => [c.req.param('id')!, c.req.param('assetId')!];
@@ -146,6 +146,9 @@ export function apiRoutes({ projects, clients, packer, media, intake, layers, im
       return sendFile(c, { path, mime, cache: 'no-store', saveAs: name });
     });
   }
+
+  app.post('/projects/:id/films', async (c) => c.json({ ready: await films.use(c.req.param('id'), (await read(c, z.object({ keys: z.array(z.string().max(40)).max(20_000) }))).keys) }));
+  app.get('/projects/:id/films/:key', async (c) => sendFile(c, { path: await films.file(c.req.param('id'), c.req.param('key')), mime: TYPES.mp4!, cache: 'no-store', headers: { 'content-security-policy': MEDIA_POLICY } }));
 
   app.get('/projects/:id/pages', async (c) => {
     const id = c.req.param('id');

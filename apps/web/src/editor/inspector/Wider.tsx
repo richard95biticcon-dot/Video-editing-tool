@@ -8,7 +8,7 @@ import { useSequence } from '../../state/project';
 import { groundFor } from './clips';
 import { MakeForm, type Words } from './MakeForm';
 import css from './making.module.css';
-import { swapIn, whenMade } from './remake';
+import { swapIn, swapWhenMade } from './remake';
 import { aimAt, nameAfter } from './requests';
 import { Group, Part } from './section';
 import own from './wider.module.css';
@@ -52,7 +52,7 @@ export function Wider({ task: { id, title, words, about, action }, capability, c
             <Sketch clip={clip} asset={asset} shape={ground.width / ground.height} gap={gap!} />
             <MakeForm
               id={`${id} ${asset.kind} ${gap!.sides}`} target={clip.id} capability={capability} words={(m) => (m.needsPrompt ? WORDS[gap!.sides] : undefined)} start={{ prompt: MORE }} fits={fits} fitting={fitting} omit={['aspect']}
-              complete={complete} note={note} action={action} onMade={(made: Made) => whenMade(made, (result) => swapIn(clip.id, asset, result, true))}
+              complete={complete} note={note} action={action} onMade={(made: Made) => swapWhenMade(made, (result) => swapIn(clip.id, asset, result, true))}
             >
               {still && <p className={css.why}>The whole picture is drawn anew, so look closely at faces and labels afterwards.</p>}
             </MakeForm>
@@ -69,7 +69,7 @@ function Sketch({ clip, asset, shape, gap: { sides, share } }: { clip: Clip; ass
   return (
     <figure className={own.sketch}>
       <div style={{ aspectRatio: shape }}><Still image={first} /></div>
-      <figcaption>Painted {sides === 'above and below' ? sides : 'on both sides'}: {Math.round(share * 100)}% of the frame. The middle stays as it was filmed.</figcaption>
+      <figcaption>Painted {sides === 'above and below' ? sides : 'on both sides'}: {Math.round(share * 100)}% of the frame.{asset.kind === 'image' ? '' : ' The middle stays as it was filmed.'}</figcaption>
     </figure>
   );
 }

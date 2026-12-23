@@ -1,9 +1,10 @@
 /** The menu of whatever is selected in the library. */
 import { LABEL_COLORS, type Asset, type AssetRole, type Bin } from '@cutroom/core';
 import {
-  ArrowRightToLine, AudioLines, Bookmark, Clapperboard, FileText, Film, Folder, FolderInput, FolderPlus, GitCompareArrows, Image, Info, Layers2, ListChecks, ListEnd, Package, Palette, PencilLine, PictureInPicture2, Play, Plus, Ratio, RefreshCw, Replace, Ruler, Scissors, Sparkles, Star, SwitchCamera, Tag, Trash2, Unplug,
+  ArrowRightToLine, AudioLines, Bookmark, Clapperboard, FileSearch, FileText, Film, Folder, FolderInput, FolderPlus, GitCompareArrows, Image, Info, Layers2, ListChecks, ListEnd, MicVocal, Package, Palette, PencilLine, PictureInPicture2, Play, Plus, Ratio, RefreshCw, Replace, Ruler, Scissors, Sparkles, Split, Star, SwitchCamera, Tag, Trash2, Unplug,
 } from 'lucide-react';
 import { modelsFor } from '../../../ai/generate';
+import { findMissing } from '../../../foreign/store';
 import { placeBoth } from '../../../record';
 import { getProject, useProjectStore } from '../../../state/project';
 import { writeLike } from '../../../studios/ads/state';
@@ -87,7 +88,8 @@ export function entriesFor(ids: string[]): MenuEntry[] {
 
   return tidy([
     ids.length === 1 && folders.length === 1 && { label: 'Open', icon: <Folder size={14} />, shortcut: 'enter', run: () => openFolder(folders[0]!) },
-    lost.length > 0 && { label: 'Try again', icon: <RefreshCw size={14} />, run: () => act.retry(lost.map((a) => a.id)) },
+    lost.some((a) => a.status === 'offline') && { label: 'Find missing files…', icon: <FileSearch size={14} />, run: findMissing },
+    lost.some((a) => a.status === 'error') && { label: 'Try again', icon: <RefreshCw size={14} />, run: () => act.retry(lost.filter((a) => a.status === 'error').map((a) => a.id)) },
     single && lost.length > 0 && { label: 'Use another file instead…', icon: <Unplug size={14} />, run: () => act.relink(single) },
     lost.length > 0 && 'line',
     place && { label: 'Add at the playhead', icon: <Plus size={14} />, ...(folders.length ? {} : { shortcut: 'enter' }), run: () => act.add(ids) },
@@ -109,11 +111,13 @@ export function entriesFor(ids: string[]): MenuEntry[] {
     single?.subclips?.length && single.status === 'ready' ? { label: 'Subclips', icon: <Bookmark size={14} />, items: single.subclips.map((part) => ({ label: part.name, run: () => showSubclip(single.id, part) })) } : null,
     'line',
     visual.length + heard.length > 0 && {
-      label: 'AI', icon: <Sparkles size={14} />, items: [
+      label: 'With AI', icon: <Sparkles size={14} />, tone: 'ai', items: [
         heard.length > 0 && { label: heard.every((a) => a.hasTranscript) ? 'Transcribed' : 'Transcribe', icon: <FileText size={14} />, disabled: heard.every((a) => a.hasTranscript), run: () => act.transcribe(heard.filter((a) => !a.hasTranscript).map((a) => a.id)) },
         visual.length > 0 && { label: 'Cut out the background', icon: <Scissors size={14} />, run: () => act.cutOut(visual.map((a) => a.id)) },
         single && visual.length > 0 && hasModel(single.kind) && { label: 'Sharpen', icon: <Ratio size={14} />, run: () => act.sharpen(single) },
         single && heard.length > 0 && modelsFor('clean-voice').length > 0 && { label: 'Clean up the voice', icon: <AudioLines size={14} />, run: () => act.cleanVoice(single) },
+        single && heard.length > 0 && modelsFor('change-voice').length > 0 && { label: 'Say it in another voice…', icon: <MicVocal size={14} />, run: () => act.changeVoice(single.id) },
+        single && heard.length > 0 && modelsFor('split-sound').length > 0 && { label: 'Split voice, music and effects…', icon: <Split size={14} />, run: () => act.splitSound(single.id) },
         single?.kind === 'image' && { label: 'Bring to life as a video…', icon: <Clapperboard size={14} />, run: () => act.animate(single.id) },
       ],
     },

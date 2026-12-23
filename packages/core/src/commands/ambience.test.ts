@@ -4,8 +4,8 @@ import { compare } from '../compare';
 import { makeAsset } from '../defaults';
 import { describeSequence } from '../describe';
 import { clipEnd, everyRound, handles, momentIn, positionOfSourceTime, roundOf, sourceTimeAt } from '../timeline';
+import { writeTimeline } from '../timelines/write';
 import type { Asset } from '../types';
-import { toXmeml } from '../xmeml';
 import { CommandError } from './index';
 import { Editor } from './testing';
 
@@ -135,11 +135,13 @@ describe('a sound that begins again when it is over', () => {
     const id = sound('rain', { at: 1 });
     e.run('loop_sound', { clipIds: [id], blend: 2 });
     e.run('trim_clip', { clipId: id, end: 16 });
-    const items = (): string[][] => [...toXmeml(e.project, e.seq, (a) => a.name).xml.matchAll(/<start>(\d+)<\/start><end>(\d+)<\/end><in>(\d+)<\/in><out>(\d+)<\/out>/g)].map((m) => m.slice(1));
-    expect(items()).toEqual([['30', '210', '0', '180'], ['210', '390', '0', '180'], ['390', '480', '0', '90']]);
+    const written = () => writeTimeline('xmeml', e.project, e.seq, (a) => a.name);
+    // Both sides of a stereo sound have a track of their own there, with the same clips.
+    const items = () => new Set([...written().text.matchAll(/<start>(\d+)<\/start>\s*<end>(\d+)<\/end>\s*<in>(\d+)<\/in>\s*<out>(\d+)<\/out>/g)].map((m) => m.slice(1).join(' ')));
+    expect(items()).toEqual(new Set(['30 210 0 180', '210 390 0 180', '390 480 0 90']));
     e.run('set_speed', { clipId: id, reversed: true });
-    expect(items(), 'read from its end').toEqual([['30', '120', '0', '90'], ['120', '300', '0', '180'], ['300', '480', '0', '180']]);
-    expect(toXmeml(e.project, e.seq, (a) => a.name).lost.join()).toContain('each round is a clip there');
+    expect(items(), 'counted from its end').toEqual(new Set(['30 120 150 240', '120 300 60 240', '300 480 60 240']));
+    expect(written().lost.join()).toContain('each round is a clip there');
   });
 });
 

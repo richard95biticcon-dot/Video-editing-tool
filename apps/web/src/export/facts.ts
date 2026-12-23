@@ -1,5 +1,5 @@
 /** What the export window and the copilot both need to know about a file. */
-import { clipEnd, type Project, type Sequence } from '@cutroom/core';
+import { clipEnd, hasCuts, type Project, type Sequence } from '@cutroom/core';
 import { bytes } from '../lib/format';
 import { ruleOf, type Finding } from '../review';
 import { hasCaptions, hasSound, stretchOf, type ExportSettings, type Format } from './settings';
@@ -12,10 +12,11 @@ function isInside(seq: Sequence, { clipIds }: Finding, range: ExportSettings['ra
 }
 
 /** Only what really makes a file impossible. Everything else is up to the person. */
-export function whyNot(project: Project, seq: Sequence, { part }: Format, range: ExportSettings['range'], found: Finding[]): string | null {
+export function whyNot(project: Project, seq: Sequence, { part, timeline }: Format, range: ExportSettings['range'], found: Finding[]): string | null {
   const stops = found.filter((f) => f.severity === 'blocker');
   if (stops.some((f) => ruleOf(f) === 'empty')) return 'It is empty.';
   if (part === 'captions') return hasCaptions(seq) ? null : 'It has no captions yet.';
+  if (timeline === 'edl' && !hasCuts(seq)) return 'An EDL only knows cuts between files, and there are none in it.';
   // A still shows by itself whether the one moment can be drawn.
   if (part === 'edit' || part === 'still') return null;
   if (part === 'sound' && !hasSound(project, seq)) return 'Nothing in it makes a sound.';

@@ -38,6 +38,8 @@ export interface Model extends Omit<ModelInfo, 'available'> {
   rate?(ask: Ask): number | null;
   /** Units that will be billed. Left out: one, the seconds asked for, the length of the input, or the characters. */
   units?(ask: Ask): number;
+  /** What those units are, where their number alone would puzzle people. */
+  counts?(ask: Ask): string;
   /** Rules that single settings cannot express. Throws "invalid". */
   check?(ask: Ask): void;
   /** What the vendor's terms say about using the result, where they limit it. */
@@ -49,7 +51,7 @@ export interface Model extends Omit<ModelInfo, 'available'> {
   /** Voices known by name, for a model that also takes others. */
   voices?: [id: string, name: string][];
   /** Left out for models that run in the browser and for the ones with a route of their own. */
-  run?(task: Task): Promise<Made>;
+  run?(task: Task): Promise<Made | TakenApart>;
   /** Transcription instead: the words of one piece of sound, timed from the start of that piece. */
   listen?(task: Task, sound: PreparedFile): Promise<Heard>;
   /** Longest piece `listen` takes, in seconds. */
@@ -122,17 +124,32 @@ export interface Pace {
   limit?: number;
 }
 
-export interface Made {
-  /** `soundOf`: a film whose sound goes under it, for a vendor that does not say what becomes of the sound. */
-  media: { path: string } | { url: string; soundOf?: string };
+interface Billed {
   /** `exact` when the vendor named the amount, false when it is worked out from what the vendor says it used. */
   cost?: { usd: number; exact: boolean };
   /** Units the vendor counted, when it does not name an amount. */
   units?: number;
+}
+
+export interface Made extends Billed {
+  /** `soundOf`: a film whose sound goes under it, for a vendor that does not say what becomes of the sound. */
+  media: { path: string } | { url: string; soundOf?: string };
   /** Word timings of a voiceover. Left out: the app works them out from the text and the recording. */
   words?: TranscriptWord[];
   language?: string;
   patch?: Partial<Pick<Asset, 'hasAlpha' | 'beats' | 'bpm'>>;
+}
+
+/** What is heard in one recording, in files of their own that are all as long as it. Nobody knows before how many there will be. */
+export interface TakenApart extends Billed {
+  parts: Part[];
+}
+
+export interface Part {
+  kind: 'voice' | 'music' | 'effects';
+  url: string;
+  /** What is heard in it, in the words of the service. */
+  about?: string;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

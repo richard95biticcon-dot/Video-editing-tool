@@ -1,13 +1,14 @@
 /** Files and folders of the project: a list that can hold thousands, chosen from like in any file manager. */
 import { LABEL_COLORS, type Asset, type AssetKind, type SavedSearch } from '@cutroom/core';
-import { Bookmark, ChevronRight, Columns2, Copy, FilePlus2, FolderOpen, FolderPlus, Info, LayoutGrid, Link, ListFilter, Menu as MenuIcon, MoreHorizontal, Plus, SearchX, SlidersHorizontal, Star, Tags, Trash2, Upload, Video, X } from 'lucide-react';
+import { Bookmark, ChevronRight, Columns2, Copy, FileInput, FilePlus2, FileSearch, FolderOpen, FolderPlus, Info, LayoutGrid, Link, ListFilter, Menu as MenuIcon, MoreHorizontal, Plus, SearchX, SlidersHorizontal, Star, Tags, Trash2, Upload, Video, X } from 'lucide-react';
 import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type RefObject } from 'react';
+import { findMissing, missingFiles } from '../../../foreign/store';
 import { bytes, clock, cx, plural } from '../../../lib/format';
 import { dragPointer } from '../../../lib/pointer';
 import { comboOf } from '../../../lib/shortcuts';
 import { record } from '../../../record';
 import { getProject, useProject } from '../../../state/project';
-import { pickAndImport, reportImport } from '../../../state/uploads';
+import { pickAndImport, reportImport, TIMELINE_TYPES } from '../../../state/uploads';
 import { useReveal } from '../../../state/view';
 import { openTakes } from '../../../takes/store';
 import { canStand, LEAST, MOST } from '../../../takes/which';
@@ -29,9 +30,11 @@ export const importEntries = (): MenuEntry[] => [
   { label: 'Files…', icon: <Upload size={14} />, run: () => upload(false) },
   { label: 'A whole folder…', icon: <FolderOpen size={14} />, run: () => upload(true) },
   { label: 'From a link or a path…', icon: <Link size={14} />, run: () => setMedia({ dialog: { type: 'link' } }) },
+  { label: 'A timeline from another program…', icon: <FileInput size={14} />, run: () => void pickAndImport({ accept: TIMELINE_TYPES }).catch(reportImport) },
   { label: 'Record camera or screen…', icon: <Video size={14} />, run: record },
   'line',
   { label: 'New folder', icon: <FolderPlus size={14} />, run: () => act.newFolder(act.currentFolder()) },
+  missingFiles().length > 0 && { label: 'Find missing files…', icon: <FileSearch size={14} />, run: findMissing },
 ];
 
 function useShown() {
@@ -56,7 +59,7 @@ function useShown() {
     for (const search of kept) all.set(search.id, listLibrary({ assets, bins }, used, { ...questionOf(search, bins), sort: 'newest' }).assets.length);
     return all;
   }, [assets, bins, kept, used]);
-  return { ...shown, ids, used, binId, allBins: bins, searches: kept, open: open ? searches?.[open] : undefined, counts, total: Object.keys(assets).length };
+  return { ...shown, ids, used, binId, allBins: bins, searches: kept, open: open ? searches?.[open] : undefined, counts, total: Object.keys(assets).length, missing: missingFiles(assets).length };
 }
 
 export function Library() {
@@ -429,6 +432,7 @@ function Status({ shown }: { shown: Shown }) {
   return (
     <div className={css.status}>
       <span>{shown.assets.length ? `${plural(shown.assets.length, 'file')} · ${bytes(files.reduce((sum, a) => sum + a.sizeBytes, 0))}` : plural(shown.bins.length, 'folder')}</span>
+      {shown.missing > 0 && <button type="button" className={css.missing} onClick={findMissing}>{shown.missing} missing</button>}
       {layout === 'grid' && <span className={css.size}><Slider label="Size of the pictures" min={64} max={240} step={4} value={size} onChange={(next) => setMedia({ size: next })} /></span>}
       <IconButton size="sm" side="top" label={layout === 'grid' ? 'Show as a list' : 'Show as pictures'} icon={layout === 'grid' ? <MenuIcon size={14} /> : <LayoutGrid size={14} />} onClick={() => setMedia({ layout: layout === 'grid' ? 'list' : 'grid' })} />
     </div>

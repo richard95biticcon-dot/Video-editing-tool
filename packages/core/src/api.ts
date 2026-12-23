@@ -288,6 +288,8 @@ export interface ImportResult {
 export interface TimelineFile {
   name: string;
   text: string;
+  /** Where it lies, when it was found by a path. */
+  path?: string;
 }
 
 export interface LookBody {
@@ -312,7 +314,8 @@ export type MediaFile = (typeof MEDIA_FILES)[number];
 // ---------------------------------------------------------------------------------------------------------------------
 // Jobs: anything slow
 
-export type JobKind = 'import' | 'analyze' | 'generate' | 'transcribe' | 'export' | 'download' | 'page';
+/** "split" takes a recording apart. It works on a file that is there, and what comes of it are new ones. */
+export type JobKind = 'import' | 'analyze' | 'generate' | 'split' | 'transcribe' | 'export' | 'download' | 'page';
 
 /**
  * "unknown" is deliberate. When the connection drops while a paid request is being sent, the vendor may or may not have
@@ -334,6 +337,8 @@ export interface Job {
   updatedAt: number;
   /** The media being made or worked on. */
   assetId?: string;
+  /** The parts of a recording that was taken apart, once they are there. */
+  assetIds?: string[];
   provider?: ProviderId;
   modelId?: string;
   estimateUsd?: number;
@@ -434,6 +439,8 @@ export type Capability =
   | 'sound-effect'
   | 'music'
   | 'clean-voice'
+  | 'change-voice'
+  | 'split-sound'
   | 'clone-voice';
 
 export interface ModelParam {
@@ -472,8 +479,8 @@ export interface ModelInfo {
     length?: [min: number, max: number];
   };
   params: ModelParam[];
-  /** `usd` per unit. null when the vendor does not publish it. */
-  price: { unit: 'image' | 'second' | 'minute' | 'hour' | 'thousand characters' | 'item' | 'megapixel'; usd: number; note?: string } | null;
+  /** `usd` per unit. null when the vendor does not publish it. "minute and part": each file that comes out is paid for by its length. */
+  price: { unit: 'image' | 'second' | 'minute' | 'minute and part' | 'hour' | 'thousand characters' | 'item' | 'megapixel'; usd: number; note?: string } | null;
   /** False when its key is missing. */
   available: boolean;
   /** Runs without any key. */
@@ -770,6 +777,14 @@ export interface RemovedExports {
   /** Bytes. */
   freed: number;
 }
+
+// Small films of sections that take longer to draw than to play, see sections.ts. A window draws one once and plays that from then on. They
+// have limited room: what nobody has used for longest goes first.
+//
+// POST /api/projects/:id/films { keys } -> { ready: string[] }              those of them that are there. Asking counts as using them
+// GET  /api/projects/:id/films/:key                                         one of them, as MP4 without sound
+// WebSocket /api/projects/:id/films/:key?width=&height=&frames=&num=&den=   one NV12 frame per message, answered with ExportAck like those of an
+//                                                                           export. After the last answer the film is there
 
 // ---------------------------------------------------------------------------------------------------------------------
 // A page to show to somebody: finished exports in one HTML file that needs neither internet nor this server

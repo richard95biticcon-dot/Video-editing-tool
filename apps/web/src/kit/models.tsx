@@ -21,6 +21,8 @@ export function priceTag(model: ModelInfo): string {
   const { usd, unit } = model.price;
   return `${usd < 0.01 ? `$${usd}` : money(usd)} per ${unit}`;
 }
+/** With what the price depends on, where there is room for it. */
+const wholePrice = (model: ModelInfo): string => [priceTag(model), !model.free && model.price?.note].filter(Boolean).join(' ');
 
 /** Offers the way to a key when nothing for this job has one. */
 export function NeedsKey({ capability, children }: { capability: Capability; children?: ReactNode }) {
@@ -45,7 +47,7 @@ export function ModelSelect({ capability, value, onChange, id, fits = () => true
       value={value ?? models.find((m) => m.available)?.id ?? null}
       placeholder="Needs a key"
       onChange={onChange}
-      options={models.map((m) => ({ value: m.id, label: m.name, about: `${m.about.replace(/\.$/, '')}. ${m.available ? priceTag(m) : `Needs a ${providerName(m.provider)} key`}.`, disabled: !m.available }))}
+      options={models.map((m) => ({ value: m.id, label: m.name, about: `${m.about.replace(/\.$/, '')}. ${m.available ? wholePrice(m) : `Needs a ${providerName(m.provider)} key`}.`, disabled: !m.available }))}
     />
   );
 }
@@ -63,7 +65,9 @@ function Setting({ param: p, model, value, onChange }: { param: ModelParam; mode
   if (p.type === 'toggle') return <Toggle label={p.label} {...(p.about ? { about: p.about } : {})} checked={value === true} onChange={onChange} />;
   if (p.type === 'number') {
     const { min = 0, max = 100, step = 1 } = p;
-    return <Row label={p.label} {...title}><SliderNumber label={p.label} min={min} max={max} step={step} value={Number(value)} digits={step < 0.1 ? 2 : step < 1 ? 1 : 0} {...(p.key === 'seconds' ? { unit: 's' } : {})} onChange={onChange} /></Row>;
+    // The unit stands behind the number, and a narrow row has no room for it twice.
+    const timed = p.key === 'seconds';
+    return <Row label={timed ? 'Length' : p.label} {...title}><SliderNumber label={p.label} min={min} max={max} step={step} value={Number(value)} digits={step < 0.1 ? 2 : step < 1 ? 1 : 0} {...(timed ? { unit: 's' } : {})} onChange={onChange} /></Row>;
   }
   if (p.type === 'select') {
     const options = (p.options ?? []).map((o) => ({ value: String(o.value), label: o.label }));

@@ -16,6 +16,7 @@ import { GoOverHost } from './editor/panels/captions/GoOver';
 import { ShorterHost } from './editor/shorter/ShorterDialog';
 import { TableHost } from './editor/table/TableDialog';
 import { VersionsHost } from './editor/versions/VersionsDialog';
+import { ForeignHost } from './foreign/OpenTimeline';
 import { AssetPicker } from './kit';
 import { MacroWindows } from './macros';
 import { CutOutHost } from './local/cutout';
@@ -112,6 +113,7 @@ function ProjectPage({ id, mode }: { id: string; mode: Mode }) {
       <CutOutHost />
       <RecordHost />
       <NotesHost />
+      <ForeignHost />
       <CompareHost />
       <TakesHost />
       <MacroWindows />

@@ -7,6 +7,7 @@ import { bytes } from '../lib/format';
 import { showError, toast, useApp } from '../state/app';
 import { getProject, run, useProject, useProjectStore } from '../state/project';
 import { openExport, useExport } from '../state/view';
+import { useDeleting } from './deleting';
 import { orderOf, pick, stopOf, weigh, type Picked, type Weight } from './page';
 import { showFiles, useExportPage } from './queue';
 
@@ -48,17 +49,18 @@ export async function makePage(order: PageOrder): Promise<PageMade> {
   return made;
 }
 
-/** What can go in and what was made, asked for again whenever another file is finished. */
+/** What can go in and what was made, asked for again whenever another file is finished or some are deleted. */
 export function useProjectPages(): { found: ProjectPages | null; error: Error | null; reload: () => void } {
   const projectId = useProject((p) => p.id);
   const finished = useApp((s) => Object.values(s.jobs).filter((j) => j.projectId === projectId && (j.kind === 'export' || j.kind === 'page') && j.status === 'done').length);
+  const deleted = useDeleting((s) => s.times);
   const [state, setState] = useState<{ found: ProjectPages | null; error: Error | null }>({ found: null, error: null });
   const [again, setAgain] = useState(0);
   useEffect(() => {
     let current = true;
     api.pages(projectId).then((found) => current && setState({ found, error: null }), (error: Error) => current && setState((s) => ({ ...s, error })));
     return () => void (current = false);
-  }, [projectId, finished, again]);
+  }, [projectId, finished, deleted, again]);
   return { ...state, reload: () => setAgain((n) => n + 1) };
 }
 

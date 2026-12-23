@@ -7,7 +7,7 @@
  */
 import { CommandError } from '../commands/define';
 import { exactFps } from '../time';
-import { clipEnd } from '../timeline';
+import { clipEnd, trimHead, trimTail } from '../timeline';
 import type { Clip, Ease, Keyframe, Sequence, TrackRole } from '../types';
 import { colorOf, fileNameOf, fpsNear, framesIn, heldLevel, kindOf, linkUp, pathFrom, Reading, setBlend, tidyName, transitionAround, type ForeignMedia, type ForeignTimelines } from './foreign';
 import { retime, type Moment } from './retime';
@@ -53,6 +53,13 @@ interface Laid {
 const MOST_STEPS = 1_000_000;
 
 const ROLES: Record<string, TrackRole> = { dialogue: 'voice', music: 'music', effects: 'sfx' };
+
+/** Blend modes have numbers, and their name behind it in brackets may be left out: "4 (Multiply)". */
+export const BLEND_NUMBERS: Record<number, string> = {
+  0: 'Normal', 2: 'Subtract', 3: 'Darken', 4: 'Multiply', 5: 'Color Burn', 6: 'Linear Burn', 8: 'Add', 9: 'Lighten', 10: 'Screen', 11: 'Color Dodge', 12: 'Linear Dodge', 14: 'Overlay', 15: 'Soft Light', 16: 'Hard Light',
+  17: 'Vivid Light', 18: 'Linear Light', 19: 'Pin Light', 20: 'Hard Mix', 22: 'Difference', 23: 'Exclusion', 25: 'Stencil Alpha', 26: 'Stencil Luma', 27: 'Silhouette Alpha', 28: 'Silhouette Luma', 29: 'Behind', 31: 'Alpha Add', 32: 'Premultiplied Mix',
+};
+const blendIn = (mode: string | undefined): string | undefined => BLEND_NUMBERS[Number(/^\s*(\d+)/.exec(mode ?? '')?.[1])] ?? mode;
 
 /** The part of a picture that fills the frame, as the size and place the whole picture has then. */
 function framed([left = 0, top = 0, right = 0, bottom = 0]: number[], aspect: number): { scale: number; x: number; y: number } {
@@ -167,8 +174,14 @@ class FcpxmlReader {
       const [start, end] = [frame(from), frame(from + (secondsOf(node.attrs.duration) ?? 0))];
       const name = node.attrs.name ?? childOf(node, 'filter-video')?.attrs.name;
       const { fps } = this.seq;
-      const joined = before && after && clipEnd(before) === after.start;
       if (end <= start) return;
+      // Without places of their own both clips go on under it, and meet in the middle.
+      const cut = start + Math.floor((end - start) / 2);
+      if (before && after && after.start < clipEnd(before) && cut > before.start && cut < clipEnd(after)) {
+        trimTail(before, cut - clipEnd(before), fps);
+        trimHead(after, cut - after.start, fps);
+      }
+      const joined = before && after && clipEnd(before) === after.start;
       if (joined) after.transitionIn = transitionAround(this.reading, name, after.start, start, end, after, fps);
       else if (after) after.transitionIn = transitionAround(this.reading, name, after.start, after.start, after.start + end - start, after, fps);
       else if (before) before.transitionOut = transitionAround(this.reading, name, clipEnd(before), clipEnd(before) - (end - start), clipEnd(before), before, fps);
@@ -178,6 +191,7 @@ class FcpxmlReader {
       if (node.name === 'transition') {
         blend(undefined);
         waiting = node;
+        if (node.attrs.offset === undefined && next > spot.clock) next -= secondsOf(node.attrs.duration) ?? 0;
         continue;
       }
       const offset = secondsOf(node.attrs.offset) ?? next;
@@ -319,7 +333,15 @@ class FcpxmlReader {
       return [];
     }
     this.reading.inside.add(inner.id);
-    return this.emit('sequence', node, spot, { sequenceId: inner.id }, secondsOf(content.attrs.tcStart) ?? 0);
+    const clips = this.emit('sequence', node, spot, { sequenceId: inner.id }, secondsOf(content.attrs.tcStart) ?? 0);
+    const { srcEnable } = node.attrs;
+    if (srcEnable === 'video' || spot.sound === 'off') for (const clip of clips) clip.audio.muted = true;
+    else if (srcEnable === 'audio' || spot.sound === 'only') {
+      // Here its sound cannot lie on a track without it.
+      for (const clip of clips) Object.assign(clip, { opacity: 0, keyframes: Object.fromEntries(Object.entries(clip.keyframes).filter(([path]) => path !== 'opacity')) });
+      if (clips[0]) this.reading.lose('A nested timeline of which only the sound is used', 'its picture is there and see-through', clips[0], this.seq.fps);
+    }
+    return clips;
   }
 
   private footage(node: XmlNode, asset: XmlNode | undefined, spot: Spot): Clip[] {
@@ -350,12 +372,14 @@ class FcpxmlReader {
     const address = childrenOf(asset, 'media-rep').find((r) => r.attrs.kind !== 'proxy-media')?.attrs.src ?? attrs.src;
     const place = address ? pathFrom(address) : undefined;
     const name = tidyName((place && fileNameOf(place)) || attrs.name || node.attrs.name, 'Clip');
-    const seen = attrs.hasVideo === undefined ? node.name !== 'audio' : attrs.hasVideo === '1';
+    // What a file does not have is left out. Only where neither is said, the element has to tell.
+    const says = attrs.hasVideo !== undefined || attrs.hasAudio !== undefined;
+    const seen = says ? attrs.hasVideo === '1' : node.name !== 'audio';
     const duration = secondsOf(attrs.duration);
     const kind = kindOf(name, seen);
     const startsAt = secondsOf(attrs.start);
     const media: ForeignMedia = {
-      key, name, ...(place ? { path: place } : {}), kind: seen && duration === 0 ? 'image' : kind, hasVideo: seen, hasAudio: attrs.hasAudio === '1' || (attrs.hasAudio === undefined && kind !== 'image'),
+      key, name, ...(place && place !== name ? { path: place } : {}), kind: seen && duration === 0 ? 'image' : kind, hasVideo: seen, hasAudio: says ? attrs.hasAudio === '1' : kind !== 'image',
       ...(duration ? { duration } : {}), ...(seen ? this.formatOf(attrs.format) : {}), ...(startsAt !== undefined && kind !== 'image' ? { startsAt } : {}),
     };
     this.reading.media.set(key, media);
@@ -541,7 +565,7 @@ class FcpxmlReader {
           continue;
         }
         if (name === 'adjust-blend') {
-          setBlend(reading, clip, attrs.mode, seq.fps);
+          setBlend(reading, clip, blendIn(attrs.mode), seq.fps);
           const amount = Number(attrs.amount ?? 1);
           if (Number.isFinite(amount)) clip.opacity *= Math.min(1, Math.max(0, amount));
           animate('opacity', keysOf(setting, 'amount', (v) => Math.min(1, Math.max(0, v))), (v) => (clip.opacity = v));
@@ -570,7 +594,10 @@ class FcpxmlReader {
       if (name === 'adjust-colorConform' && (attrs.conformType ?? 'conformNone') === 'conformNone') continue;
       if (sound ? heard : clip.kind !== 'audio') lose(`"${name.slice(7).replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().replace(/^eq$|(?<= )eq$/, 'EQ')}" of a clip`);
     }
-    if (clip.kind === 'audio' && childrenOf(node, 'audio-channel-source').some((s) => s.attrs.enabled === '0' || s.children.length)) lose('Settings of single sound channels');
+    const channels = childrenOf(node, 'audio-channel-source').filter((s) => s.attrs.enabled !== '0');
+    if (heard && channels.some((s) => s.children.length)) lose('Settings of single sound channels');
+    const [only] = channels;
+    if (heard && channels.length === 1 && /^[12]$/.test(only!.attrs.srcCh ?? '')) clip.audio.channels = only!.attrs.srcCh === '1' ? 'left' : 'right';
   }
 
   /** Width and height of the fitted picture as fractions of the frame. */

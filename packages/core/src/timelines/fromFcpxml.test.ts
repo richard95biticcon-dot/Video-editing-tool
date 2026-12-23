@@ -142,6 +142,27 @@ describe('what FCPXML allows', () => {
     expect(moving!.keyframes['transform.scale']!.map((k) => [k.t, Math.round(k.v * 100) / 100])).toEqual([[0, 1], [49, 2]]);
   });
 
+  it('knows blend modes by their numbers', () => {
+    const [one, two, three, four] = ['4 (Multiply)', '14', 'Screen', '17'].map((mode) => read(around(`<asset-clip ref="a" name="x" duration="2s"><adjust-blend mode="${mode}" amount="0.5"/></asset-clip>`)));
+    expect([one, two, three, four].map((found) => found!.sequences[0]!.tracks[0]!.clips[0]!.blend)).toEqual(['multiply', 'overlay', 'screen', 'normal']);
+    expect(lostIn(four!)).toEqual(['Blend mode "Vivid Light" → the clip covers what is below it (1)']);
+  });
+
+  it('lets both clips go on under a transition that has no place of its own', () => {
+    const { sequences: [seq] } = read(around('<asset-clip ref="a" name="one" start="1s" duration="5s"/><transition name="Cross Dissolve" duration="2s"/><asset-clip ref="a" name="two" start="1s" duration="5s"/><transition duration="1s"/>'));
+    expect(places(seq!, 'video')).toEqual([['video one 0-100', 'video two 100-200']]);
+    const [one, two] = seq!.tracks[0]!.clips;
+    expect(two).toMatchObject({ sourceIn: 2, transitionIn: { type: 'dissolve', duration: 50, align: 'center' }, transitionOut: { duration: 25 } });
+    expect(one!.transitionOut).toBeUndefined();
+  });
+
+  it('takes a file for what it says that it has', () => {
+    const has = (attrs: string): boolean[] => read(around('<asset-clip ref="b" name="x" duration="2s"/>', `<asset id="b" name="B" duration="40s" ${attrs}/>`)).media.flatMap((m) => [m.hasVideo, m.hasAudio]);
+    expect(has('hasAudio="1"')).toEqual([false, true]);
+    expect(has('hasVideo="1"')).toEqual([true, false]);
+    expect(has('')).toEqual([true, true]);
+  });
+
   it('reads the points of a speed on either clock', () => {
     const footage = '<asset id="b" name="B" start="3600s" duration="40s" hasVideo="1" format="f"><media-rep src="file:///B.mov"/></asset>';
     const clip = (start: number, points: [number, number][]): string => `<asset-clip ref="b" name="x" start="${start}s" duration="2s"><timeMap>${points.map(([time, value]) => `<timept time="${time}s" value="${value}s" interp="linear"/>`).join('')}</timeMap></asset-clip>`;

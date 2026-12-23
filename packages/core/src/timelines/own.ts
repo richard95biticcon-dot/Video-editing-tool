@@ -15,7 +15,8 @@ const pan = z.number().min(-1).max(1);
 const frames = z.number().int().min(0).max(1e7);
 
 const clip = z.object({
-  fit, opacity: share, blend, fill: hex,
+  fit, opacity: share, blend, fill: hex, preservePitch: z.boolean(),
+  ramp: z.array(z.object({ t: share, speed: z.number().min(0.05).max(20) })).min(2).max(24),
   transform: z.object({ x: place, y: place, scale: z.number().min(0).max(100), scaleX: z.number().min(0).max(100), scaleY: z.number().min(0).max(100), rotation: z.number().min(-36000).max(36000), anchorX: place, anchorY: place, flipX: z.boolean(), flipY: z.boolean() }).partial(),
   crop: z.object({ left: share, top: share, right: share, bottom: share }).partial(),
   audio: z.object({ volume: level, pan, channels: z.enum(['stereo', 'left', 'right', 'mono']), muted: z.boolean(), fadeIn: frames, fadeOut: frames }).partial(),
@@ -23,7 +24,7 @@ const clip = z.object({
   text: z.object({ text: z.string().min(1).max(1000), width: z.number().min(0.05).max(1), style: textStyle }),
 }).partial();
 
-const own = z.object({ width: size, height: size, clip, track: z.object({ volume: level, pan }) }).partial();
+const own = z.object({ width: size, height: size, fps: z.number().min(1).max(240), inPoint: frames, outPoint: frames, clip, track: z.object({ volume: level, pan }) }).partial();
 
 export type Own = z.output<typeof own>;
 export type OwnClip = z.output<typeof clip>;
@@ -38,7 +39,7 @@ export function ownOf(node: Record<string, unknown>): Own | null {
 
 /** Lays it onto a clip that was made from what every program understands. */
 export function takeOwn(to: Clip, { text, keyframes = {}, transform, crop, audio, ...plain }: OwnClip): void {
-  Object.assign(to, plain, {
+  Object.assign(to, plain, plain.ramp ? { speed: 1 } : {}, {
     transform: { ...to.transform, ...transform }, crop: { ...to.crop, ...crop }, audio: { ...to.audio, ...audio },
     keyframes: Object.fromEntries(Object.entries(keyframes).filter((entry) => entry[1])),
   });

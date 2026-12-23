@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { matchRecordings, type Recording } from './align';
+import { lateness, matchRecordings, type Recording } from './align';
 import { seeded } from './commands/testing';
 import { peakToByte } from './peaks';
 
@@ -69,5 +69,32 @@ describe('matchRecordings', () => {
     expect(await matchRecordings(recording(event), recording(talk(60, 2)))).toBeNull();
     expect(await matchRecordings(recording(event), recording(new Float32Array(60 * RATE)))).toBeNull();
     expect(await matchRecordings(recording(event), recording(heard(event, 40, 60, { noise: 4 })))).toBeNull();
+  });
+});
+
+describe('lateness', () => {
+  /** Another voice: a tone in place of the noise, as loud from moment to moment, on a level of its own. */
+  const voiced = (sound: Float32Array, pitch: number): Float32Array => {
+    let level = 0;
+    return sound.map((v, i) => (level = Math.max(Math.abs(v), level * 0.995)) * 0.4 * Math.sin((2 * Math.PI * pitch * i) / RATE));
+  };
+  /** Silence before it, or a beginning that is missing. */
+  const shifted = (sound: Float32Array, seconds: number): Float32Array => {
+    const by = Math.round(seconds * RATE);
+    return Float32Array.from({ length: sound.length + by }, (_, i) => sound[i - by] ?? 0);
+  };
+  const speech = event.slice(0, 20 * RATE);
+
+  it.each([0.12, 0.026, -0.045, 0.5])('finds a result that comes %f seconds late, also in another voice', (seconds) => {
+    for (const made of [speech, voiced(speech, 240), heard(speech, 0, 20, { noise: 0.05 })]) expect(Math.abs(lateness(speech, shifted(made, seconds), RATE) - seconds)).toBeLessThan(0.0051);
+  });
+
+  it('leaves alone what is in step, or off by less than anybody notices', () => {
+    for (const seconds of [0, 0.004, -0.005]) expect(lateness(speech, shifted(voiced(speech, 110), seconds), RATE)).toBe(0);
+  });
+
+  it('says nothing about a sound that has nothing to compare', () => {
+    const tone = Float32Array.from({ length: 20 * RATE }, (_, i) => 0.3 * Math.sin((2 * Math.PI * 300 * i) / RATE));
+    for (const [a, b] of [[speech, talk(20, 9)], [speech, new Float32Array(20 * RATE)], [tone, shifted(tone, 0.1)], [new Float32Array(0), speech]] as const) expect(lateness(a, b, RATE)).toBe(0);
   });
 });

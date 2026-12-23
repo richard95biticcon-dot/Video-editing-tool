@@ -19,7 +19,7 @@ test('asks for the part of a video that the clip plays', () => {
   const footage = makeAsset({ id: 'v', kind: 'video', name: 'talk.mp4', duration: 60 });
   const clip = makeClip('video', { id: 'c', start: 0, duration: 60, sourceIn: 12, speed: 2 });
   expect(aimAt(clip, footage, 30, { capability: 'edit-video', params: { seed: 3 } })).toEqual({ capability: 'edit-video', inputs: { video: 'v' }, params: { from: 12, to: 16, seed: 3 } });
-  expect(aimAt(clip, footage, 30, { capability: 'clean-voice' }).inputs).toEqual({ audio: 'v' });
+  for (const capability of ['clean-voice', 'change-voice', 'split-sound'] as const) expect(aimAt(clip, footage, 30, { capability }).inputs).toEqual({ audio: 'v' });
   expect(aimAt(clip, photo, 30, { capability: 'edit-image' })).toEqual({ capability: 'edit-image', inputs: { image: 'photo' }, params: {} });
 });
 
@@ -33,6 +33,14 @@ test('makes the same request again, with another seed and without files that are
   expect(requestAgain(made, job, files, [model('another')])).toMatchObject({ prompt: 'at the sea', inputs: { image: 'second', references: ['photo'] } });
   expect(requestAgain(made, undefined, files, [])).toBeNull();
   expect(requestAgain(photo, undefined, files, [model('fal/edit')])).toBeNull();
+});
+
+test('hears the film again that a voice came from', () => {
+  const footage = makeAsset({ id: 'v', kind: 'video', name: 'talk.mp4', duration: 60 });
+  const made = makeAsset({ id: 'm', kind: 'audio', name: 'talk, another voice', role: 'voiceover', ai: { provider: 'fal', model: 'fal/voices', capability: 'change-voice', params: { voice: 'Aurora', from: 12, to: 16 }, sourceAssetIds: ['v'] } });
+  expect(requestAgain(made, undefined, { v: footage }, [{ ...model('fal/voices'), capability: 'change-voice' }])).toEqual({
+    capability: 'change-voice', modelId: 'fal/voices', name: 'talk, another voice', role: 'voiceover', params: { voice: 'Aurora', from: 12, to: 16 }, inputs: { audio: 'v' },
+  });
 });
 
 test('takes endings off names, and nothing else', () => {

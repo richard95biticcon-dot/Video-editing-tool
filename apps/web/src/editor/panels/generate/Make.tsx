@@ -15,7 +15,7 @@ import { PanelBody, Section } from '../parts';
 import { begin, setForm, useBench, useForm } from './bench';
 import css from './generate.module.css';
 import type { JobKind, Slot } from './jobs';
-import { capabilityOf, prepare, presentInputs, settingsFor, type Form } from './prepare';
+import { capabilityOf, prepare, presentInputs, settingsFor, wordless, type Form } from './prepare';
 import { Results } from './Results';
 import { Shots } from './Shots';
 
@@ -70,7 +70,7 @@ function WithModel({ job, form, assets, capability }: { job: JobKind; form: Form
       <PanelBody>
         <div className={css.form}>
           <Slots job={job} form={form} assets={assets} model={model ?? models[0] ?? null} />
-          {job.prompt && !(model?.script && model.capability === 'avatar' && form.inputs.audio) && <Words job={job} form={form} model={model} onStart={start} />}
+          {job.prompt && !(model && wordless(model)) && !(model?.script && model.capability === 'avatar' && form.inputs.audio) && <Words job={job} form={form} model={model} onStart={start} />}
         </div>
         <Section title="Model">
           {model ? <Choices job={job} form={form} model={model} models={models} /> : <NeedsKey capability={capability} />}
@@ -78,7 +78,7 @@ function WithModel({ job, form, assets, capability }: { job: JobKind; form: Form
         <div ref={results}><Results job={job} /></div>
       </PanelBody>
       <footer className={css.foot}>
-        <PlaceToggle job={job} on={places} versions={versions} />
+        {!job.shelved && <PlaceToggle job={job} on={places} versions={versions} />}
         <Button variant="ai" block busy={busy} disabled={!request} icon={<Sparkles size={14} />} onClick={start}>
           {missing ?? (versions > 1 ? `Make ${versions} versions` : 'Make it')}
           {!missing && total !== undefined && <span className={css.price}>{total === null ? 'price unknown' : total === 0 ? 'free' : money(total)}</span>}
@@ -161,7 +161,7 @@ function Words({ job, form, model, onStart }: { job: JobKind; form: Form; model:
       />
       <div className={css.tools}>
         {job.shots && <Shots onPick={(text, seconds) => setForm(job.id, { prompt: text, values: { seconds, ...form.values } })} />}
-        {claude && model && <Button size="sm" variant="aiSoft" icon={<Sparkles size={13} />} busy={work !== null} onClick={improve}>{prompt.trim() ? 'Improve it' : 'Write it for me'}</Button>}
+        {claude && model && !job.prompt?.names && <Button size="sm" variant="aiSoft" icon={<Sparkles size={13} />} busy={work !== null} onClick={improve}>{prompt.trim() ? 'Improve it' : 'Write it for me'}</Button>}
         {before !== null && !work && <Button size="sm" variant="ghost" icon={<CornerUpLeft size={13} />} onClick={() => { write(before); setBefore(null); }}>Mine again</Button>}
         {script && prompt.trim() && <small>About {Math.round(speakingSeconds(prompt, Number(form.values.speed) || 1))} s spoken</small>}
       </div>

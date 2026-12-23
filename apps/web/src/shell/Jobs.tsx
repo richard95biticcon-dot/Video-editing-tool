@@ -5,6 +5,7 @@ import { othersOf } from '../export/claims';
 import { useQueue } from '../export/queue';
 import { ago, bytes, money } from '../lib/format';
 import { useAssistantNews, useSystemNews } from '../notify';
+import { isMaking, isReady } from '../notify/news';
 import { alreadyTold, showError, toast, useApp } from '../state/app';
 import { useProject } from '../state/project';
 import { cancelJob, dismissJob, numbered, ownFailures, quietJobs, retryJob } from '../state/tasks';
@@ -26,7 +27,7 @@ export function JobsButton() {
     .filter((j) => j.projectId === projectId && (j.kind !== 'export' || j.id.startsWith('here_') || j.status === 'done' || elsewhere.includes(j)))
     .sort((a, b) => b.createdAt - a.createdAt);
   // Import steps are only worth a line while they run or when they fail; the media itself shows the result.
-  const listed = jobs.filter((j) => active(j) || j.status === 'failed' || j.status === 'unknown' || j.kind === 'export' || j.kind === 'page' || j.kind === 'generate' || j.kind === 'transcribe').slice(0, 60);
+  const listed = jobs.filter((j) => active(j) || j.status === 'failed' || j.status === 'unknown' || j.kind === 'export' || j.kind === 'page' || j.kind === 'transcribe' || isMaking(j)).slice(0, 60);
   const running = jobs.filter(active).length + uploads.filter((u) => !u.error).length;
   useNews(jobs);
   useSystemNews();
@@ -64,7 +65,7 @@ export function JobsButton() {
 function JobLine({ job }: { job: Job }) {
   const bad = job.status === 'failed' || job.status === 'unknown';
   const cost = job.costUsd ?? job.estimateUsd;
-  const byAi = job.kind === 'generate' && isMadeByAi({ ai: job.request });
+  const byAi = isMaking(job) && isMadeByAi({ ai: job.request });
   return (
     <article>
       <div>
@@ -76,6 +77,7 @@ function JobLine({ job }: { job: Job }) {
       </div>
       {active(job) && <Progress value={job.status === 'queued' ? 0 : job.progress} {...(byAi ? { tone: 'ai' as const } : {})} />}
       {bad && <p data-bad><CircleAlert size={12} /> {job.error?.message} {job.error?.hint}</p>}
+      {job.status === 'done' && job.message && <p>{job.message}</p>}
       {job.status === 'done' && job.downloadUrl ? (
         <a href={job.downloadUrl} download={job.fileName}><Download size={13} /> {job.fileName}{job.sizeBytes ? ` (${bytes(job.sizeBytes)})` : ''}</a>
       ) : (
@@ -91,7 +93,7 @@ function JobLine({ job }: { job: Job }) {
 function tell(job: Job): void {
   if (job.status === 'failed' || job.status === 'unknown') {
     if (!ownFailures.has(job.id) && !alreadyTold(job.error?.message)) toast(`${job.title} did not finish.`, { tone: 'error', detail: [job.error?.message, job.error?.hint].filter(Boolean).join(' ') });
-  } else if (job.status === 'done' && job.kind === 'generate' && !quietJobs.has(job.id)) toast(`${job.title} is ready.`, { tone: 'ai', action: { label: 'Show', run: () => openLeft('media') } });
+  } else if (job.status === 'done' && isMaking(job) && !quietJobs.has(job.id)) toast(isReady(job), { tone: 'ai', action: { label: 'Show', run: () => openLeft('media') } });
 }
 
 /** Tells the user when something they were waiting for is ready or has failed. */

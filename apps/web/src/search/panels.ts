@@ -26,6 +26,7 @@ import { getProject, getSequence, run, select } from '../state/project';
 import { currentFrame } from '../state/transport';
 import { askCopilot, openLeft, setView, useView, type LeftTab } from '../state/view';
 import { on, under, type Entry, type Row } from './entries';
+import { filmRows } from './films';
 
 const PANEL_WORDS: Record<LeftTab, string> = {
   media: 'library files footage import bin project browser stock', generate: 'ai make create video image voice music', transcript: 'transcript text based editing words script find search', captions: 'subtitles import srt vtt', text: 'titles headline type font',
@@ -159,6 +160,7 @@ export function picture(): Entry[] {
       { id: 'preview.bypass', label: 'Without colour and effects', words: 'bypass before after compare original disable grade look', detail: bypass ? 'On now' : 'Off now', run: () => setView({ bypass: !bypass }) },
       ...SCOPE_KINDS.map((kind): Row => ({ id: `scope.${kind}`, label: `Scope: ${SCOPES[kind].name}`, words: 'scopes monitor measure levels colour color', icon: SquareActivity, detail: scopes.includes(kind) ? 'On now' : 'Off now', run: () => toggleScope(kind) })),
       ...DETAIL.map(([value, name]): Row => ({ id: `detail.${name}`, label: `Preview in ${name} detail`, words: 'playback resolution quality proxy faster smooth', icon: Gauge, detail: quality === value ? 'In use' : undefined, run: () => setView({ quality: value }) })),
+      ...filmRows(),
     ]),
   ];
 }

@@ -4,6 +4,7 @@ import {
   Camera, ChevronFirst, ChevronLast, Eye, Maximize, Pause, Play, Repeat, SkipBack, SkipForward, SquareSplitHorizontal, StepBack, StepForward, Volume2, VolumeX,
 } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { drawNow, isDrawingNow } from '../../films/maker';
 import { mediaUrl } from '../../lib/api';
 import { colorAt } from '../../lib/pixels';
 import { dragged, endDrag, hasFiles } from '../../lib/drag';
@@ -243,6 +244,7 @@ function TransportBar({ player }: { player: Player | null }) {
   const seq = useSequence((s) => s);
   const selection = useProjectStore((s) => s.selection);
   const bypass = useView((s) => s.bypass);
+  const drawAhead = useView((s) => s.drawAhead);
   const stills = useStills((s) => s.open);
   const length = sequenceDuration(seq);
   const placements = () => placementsFor(getSequence(), targetPlatforms(getProject()));
@@ -307,6 +309,9 @@ function TransportBar({ player }: { player: Player | null }) {
             'line',
             { heading: 'Preview detail (exports are always full)' },
             ...([1, 0.5, 0.25] as const).map((q) => ({ label: { 1: 'Full', 0.5: 'Half', 0.25: 'Quarter' }[q], checked: quality === q, run: () => setView({ quality: q }) })),
+            { heading: 'Playback' },
+            { label: 'Draw heavy sections now', disabled: isDrawingNow(), why: 'They are being drawn.', run: drawNow },
+            { label: 'Draw heavy sections when idle', checked: drawAhead, run: () => setView({ drawAhead: !drawAhead }) },
           ]}
         />
         <IconButton label="Save this frame as a picture" shortcut="edit.still" icon={<Camera size={15} />} disabled={!player || !length} onClick={() => void saveStill().catch(showError)} side="top" />

@@ -34,6 +34,15 @@ interface Running {
 const PREFIX = 'stretch-';
 export const overtaken = (): ServerError => new ServerError('conflict', 'Another window has drawn more of this export in the meantime.', 'Carry on with it again.', 409);
 
+/** Resolves when the encoder has taken it, which is what keeps memory flat. */
+export async function writeFrame({ stdin, ended }: Pick<Running, 'stdin' | 'ended'>, frame: Buffer): Promise<void> {
+  await Promise.race([new Promise<void>((resolve, reject) => stdin.write(frame, (error) => (error ? reject(error) : resolve()))), ended]).catch(async (error) => {
+    // A closed pipe says nothing; how the encoder ended does.
+    await ended;
+    throw error;
+  });
+}
+
 export class Stretches {
   /** Frames that were taken, also those of a stretch that is not complete. */
   taken = 0;
@@ -71,12 +80,7 @@ export class Stretches {
 
   async write(frame: Buffer): Promise<void> {
     this.current ??= await this.begin();
-    const { stdin, ended } = this.current;
-    await Promise.race([new Promise<void>((resolve, reject) => stdin.write(frame, (error) => (error ? reject(error) : resolve()))), ended]).catch(async (error) => {
-      // A closed pipe says nothing; how the encoder ended does.
-      await ended;
-      throw error;
-    });
+    await writeFrame(this.current, frame);
     this.taken++;
     if (this.complete || this.taken % this.film.step === 0) this.end(this.current);
   }

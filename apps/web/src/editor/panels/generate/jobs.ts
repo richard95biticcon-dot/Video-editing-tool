@@ -19,7 +19,8 @@ export interface JobKind {
   /** With two, a picture gets the first and a video the second. */
   does: [Capability] | [picture: Capability, video: Capability];
   slots?: Partial<Record<Slot, SlotInfo>>;
-  prompt?: { label: string; example: string; rows?: number };
+  /** `names`: a list of things, with nothing in it that could be written better. */
+  prompt?: { label: string; example: string; rows?: number; names?: true };
   /** Starting points, a click away: what the button says and what it writes. */
   ideas?: [name: string, text: string][];
   /** The shot library fits. */
@@ -28,6 +29,8 @@ export interface JobKind {
   versions?: true;
   /** Goes on the timeline unless the person says otherwise. */
   places: boolean;
+  /** Its results only go into the library. */
+  shelved?: true;
   /** What the result is called, after the name of the file it was made from. */
   suffix?: string;
 }
@@ -73,6 +76,7 @@ export const GROUPS: { id: string; label: string; jobs: JobKind[] }[] = [
     id: 'voice', label: 'Voice', jobs: [
       { id: 'voiceover', label: 'Voiceover', does: ['voiceover'], places: true, prompt: { label: 'Words to speak', example: 'I had this pan for a week before I got it. Then the eggs just slid off.', rows: 6 } },
       { id: 'copy-voice', label: 'Copy a voice', does: ['clone-voice'], places: false },
+      { id: 'other-voice', label: 'Change a voice', does: ['change-voice'], places: false, suffix: 'another voice', slots: { audio: { label: 'Recording', hint: 'Its words, pauses and feeling stay', kinds: ['audio', 'video'], sound: true } } },
     ],
   },
   {
@@ -110,6 +114,11 @@ export const GROUPS: { id: string; label: string; jobs: JobKind[] }[] = [
       },
       { id: 'lips', label: 'New words', does: ['lipsync'], places: false, suffix: 'new words', slots: { video: { label: 'Video of the person', hint: 'Their lips will follow the new voice', kinds: ['video'] }, audio: { label: 'New voice', hint: 'A voiceover or a recording', kinds: ['audio', 'video'], role: 'voiceover', sound: true } } },
       { id: 'clean', label: 'Clean voice', does: ['clean-voice'], places: false, suffix: 'clean voice', slots: { audio: { label: 'Recording', hint: 'Wind, traffic, music and echo go', kinds: ['audio', 'video'], sound: true } } },
+      {
+        id: 'split', label: 'Split sound', does: ['split-sound'], places: false, shelved: true, slots: { audio: { label: 'Recording', hint: 'Its voice, music and effects become files of their own', kinds: ['audio', 'video'], sound: true } },
+        prompt: { label: 'Its parts, if you want others', example: 'The host, the guest, the coffee machine', rows: 2, names: true },
+        ideas: [['Two people', 'The first speaker, the second speaker, everything else'], ['A song', 'The singing, the music']],
+      },
     ],
   },
 ];

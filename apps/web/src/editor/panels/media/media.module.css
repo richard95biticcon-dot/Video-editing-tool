@@ -413,6 +413,15 @@
   white-space: nowrap;
   color: var(--text-3);
 }
+.missing {
+  flex: none;
+  margin-right: 8px;
+  color: var(--warn);
+  white-space: nowrap;
+}
+.missing:hover {
+  text-decoration: underline;
+}
 .size {
   width: 84px;
   margin-right: 6px;

@@ -59,6 +59,12 @@ describe('opening a timeline of another program', () => {
     expect(named(e.seq, 'Interview one.mov', 'audio').linkId).toBe(named(e.seq, 'Interview one.mov', 'video').linkId);
   });
 
+  it('counts as the work of people, also when the copilot opens it', () => {
+    const e = withFiles(interview, product);
+    e.run('open_timeline', { name: 'Launch.xml', text: PREMIERE }, { actor: 'ai' });
+    expect(new Set(e.seq.tracks.flatMap((t) => t.clips.map((c) => c.origin)))).toEqual(new Set(['human']));
+  });
+
   it('shows every picture as large as it was, whatever its file is measured in', () => {
     const e = withFiles(interview, product);
     open(e, 'Launch.xml', PREMIERE);
@@ -110,6 +116,7 @@ describe('opening a timeline of another program', () => {
     const e = withFiles(interview, product, { id: 'ast_other', kind: 'video', name: 'Another.mov', duration: 200, width: 1920, height: 1080, hasAudio: true });
     const out = open(e, 'Launch.xml', PREMIERE, { media: { 'file-1': 'ast_other', 'file-2': null } });
     expect(out.media.map((m) => [m.assetId === 'ast_other', m.missing])).toEqual([[true, false], [false, true], [false, true]]);
+    expect(out.media[0]!.doubt).toBe('It is 100.1 s long there and 200 s here.');
     expect(saidBy(() => open(e, 'Launch.xml', PREMIERE, { media: { 'file-1': 'ast_none' } }))).toMatch(/ast_none/);
   });
 
@@ -137,6 +144,14 @@ describe('opening a timeline of another program', () => {
     const out = open(e, 'Launch.xml', PREMIERE);
     expect(out.media[0]).toMatchObject({ assetId: 'ast_int', doubt: 'It is 100.1 s long there and 20 s here.' });
     expect(out.lost.map((l) => `${l.what}: ${l.count}`)).toContain('More of "interview ONE.MOV" than there is in the file here: 2');
+  });
+
+  it('takes the one that came last when several files could be it, and says so', () => {
+    const [old, fresh] = [{ ...interview, id: 'ast_old', createdAt: 1 }, { ...interview, id: 'ast_new', createdAt: 2 }];
+    for (const files of [[old, fresh], [fresh, old]]) expect(open(withFiles(...files), 'Launch.xml', PREMIERE).media[0]).toMatchObject({ assetId: 'ast_new', doubt: 'Several files here have this name. This is the one that came last.' });
+    const [known] = open(withFiles({ ...old, startsAt: 3600 * 1.001 }, fresh), 'Launch.xml', PREMIERE).media;
+    expect(known).toMatchObject({ assetId: 'ast_old' });
+    expect(known!.doubt).toBeUndefined();
   });
 
   it('brings nested timelines along, and only the ones that are asked for', () => {

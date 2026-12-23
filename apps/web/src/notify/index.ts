@@ -59,7 +59,7 @@ function show({ kind, title, body, tag }: News): void {
       window.focus();
       message.close();
       if (kind === 'export' || kind === 'page') void import('../export/queue').then((m) => m.showFiles(), showError);
-      else if (kind === 'generate') openLeft('media');
+      else if (kind === 'generate' || kind === 'split') openLeft('media');
     };
   } catch {
     // Some browsers have the name and not the thing. The message inside the page is still there.

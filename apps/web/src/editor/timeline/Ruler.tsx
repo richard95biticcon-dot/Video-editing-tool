@@ -1,5 +1,6 @@
 import { clockTime, exactFps, sequenceDuration, timecode, type Marker } from '@cutroom/core';
 import { useEffect, useRef, type CSSProperties } from 'react';
+import { FilmLine } from '../../films/Line';
 import { writerOf } from '../../notes/words';
 import { useProjectStore, useSequence } from '../../state/project';
 import { RULER, rulerStep } from './geometry';
@@ -46,6 +47,7 @@ export function Ruler({ from, width, zoom, ppf }: { from: number; width: number;
   return (
     <div className={css.ruler} data-ruler onPointerDown={scrub} style={{ height: RULER }}>
       <canvas ref={canvas} style={{ left: from, width, height: RULER }} aria-hidden />
+      <FilmLine from={from} width={width} ppf={ppf} />
       {(inPoint !== null || outPoint !== null) && (
         <>
           <div className={css.range} style={{ left: (inPoint ?? 0) * ppf, width: ((outPoint ?? Math.max(end, inPoint ?? 0)) - (inPoint ?? 0)) * ppf }} />

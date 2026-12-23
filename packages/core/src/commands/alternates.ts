@@ -13,7 +13,7 @@ const replaceMedia = editCommands.find((c) => c.name === 'replace_media') as Ext
 const trimClip = editCommands.find((c) => c.name === 'trim_clip') as Extract<(typeof editCommands)[number], { name: 'trim_clip' }>;
 
 /** Gives a sound the one of another file, so far after the beginning of the picture as it was. What the file does not have is cut off. */
-function putSound(clip: Clip, take: Asset, from: number, fps: number): void {
+export function putSound(clip: Clip, take: Asset, from: number, fps: number): void {
   Object.assign(clip, { assetId: take.id, name: take.name, sourceIn: from });
   const pace = sourceSpan(clip, fps) / clip.duration;
   if (from < 0 && pace > 0) {

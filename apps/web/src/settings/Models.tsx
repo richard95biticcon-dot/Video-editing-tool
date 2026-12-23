@@ -12,7 +12,7 @@ import { companyName } from './spending';
 const JOBS: [title: string, capabilities: Capability[]][] = [
   ['Videos', ['text-to-video', 'image-to-video', 'avatar', 'lipsync', 'edit-video', 'outpaint-video', 'erase-from-video', 'upscale-video', 'remove-video-background']],
   ['Pictures', ['text-to-image', 'edit-image', 'remove-background', 'upscale-image']],
-  ['Sound and words', ['voiceover', 'clone-voice', 'clean-voice', 'music', 'sound-effect', 'transcribe']],
+  ['Sound and words', ['voiceover', 'clone-voice', 'clean-voice', 'change-voice', 'split-sound', 'music', 'sound-effect', 'transcribe']],
 ];
 
 const EFFORT = {

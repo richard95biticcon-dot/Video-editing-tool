@@ -1,6 +1,7 @@
 /** Getting files and whole folders into the project. */
 import type { Asset, AssetRole, Feed } from '@cutroom/core';
 import { create } from 'zustand';
+import { openTimelines, timelineIn } from '../foreign/store';
 import { api, ApiFailure } from '../lib/api';
 import { plural } from '../lib/format';
 import { notesIn, openArrivals } from '../notes/store';
@@ -80,6 +81,13 @@ export async function importFiles(files: PickedFile[], options: ImportOptions = 
         try {
           if (await isPack(file)) {
             skipped.push({ name: file.name, reason: 'It is a whole project. Go to the start page and open it there.' });
+            drop(id);
+            resolve([]);
+            return;
+          }
+          const timeline = await timelineIn(file, path);
+          if (timeline) {
+            openTimelines([timeline]);
             drop(id);
             resolve([]);
             return;
@@ -232,7 +240,9 @@ export async function pickAndImport(options: ImportOptions & { folder?: boolean;
   return files.length ? importFiles(files, rest) : [];
 }
 
-export const MEDIA_TYPES = 'video/*,audio/*,image/*,.mkv,.mov,.mxf,.avi,.webm,.cube,.srt,.vtt,.ttf,.otf,.woff2';
+/** Timelines of other programs. */
+export const TIMELINE_TYPES = '.xml,.fcpxml,.otio,.edl';
+export const MEDIA_TYPES = `video/*,audio/*,image/*,.mkv,.mov,.mxf,.avi,.webm,.cube,.srt,.vtt,.ttf,.otf,.woff2,${TIMELINE_TYPES}`;
 
 export function reportImport(error: unknown): void {
   showError(error, 'The import did not finish.');

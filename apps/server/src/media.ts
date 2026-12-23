@@ -66,6 +66,10 @@ export class MediaService implements Media {
     return this.library.change(projectId, assetId, (r) => fail(r, message));
   }
 
+  note(projectId: string, assetId: string, facts: Partial<Asset>): Promise<Asset> {
+    return this.library.change(projectId, assetId, (r) => void Object.assign(r.asset, facts, { id: assetId }));
+  }
+
   async asset(projectId: string, assetId: string): Promise<Asset> {
     return this.library.asset(projectId, await this.library.find(projectId, assetId));
   }

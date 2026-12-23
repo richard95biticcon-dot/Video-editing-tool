@@ -1,6 +1,7 @@
 /** What to ask for when the media of a clip is changed or made once more. */
 import { exactFps, sourceSpan, type Asset, type AssetKind, type Capability, type Clip, type GenerateRequest, type Job, type ModelInfo, type Project } from '@cutroom/core';
 import type { MakeRequest } from '../../ai/generate';
+import { hears, slotFor } from '../../ai/outcome';
 
 type Inputs = NonNullable<GenerateRequest['inputs']>;
 type Params = NonNullable<GenerateRequest['params']>;
@@ -16,8 +17,7 @@ export function nameAfter(name: string, done: string): string {
 
 /** Adds the media of a clip to a request. Only the part the clip plays is sent, and paid for, when the model allows that. */
 export function aimAt(clip: Clip, asset: Asset, fps: number, request: MakeRequest): MakeRequest {
-  const slot = asset.kind === 'image' ? 'image' : asset.kind === 'audio' || request.capability === 'clean-voice' ? 'audio' : 'video';
-  return { ...request, inputs: { [slot]: asset.id, ...request.inputs }, params: { ...(asset.kind === 'image' ? {} : { from: clip.sourceIn, to: clip.sourceIn + sourceSpan(clip, exactFps(fps)) }), ...request.params } };
+  return { ...request, inputs: { [slotFor(request.capability, asset.kind)]: asset.id, ...request.inputs }, params: { ...(asset.kind === 'image' ? {} : { from: clip.sourceIn, to: clip.sourceIn + sourceSpan(clip, exactFps(fps)) }), ...request.params } };
 }
 
 /** The shape on offer that comes closest to a picture's own. */
@@ -34,6 +34,7 @@ export function shapeLike(model: ModelInfo, { width, height }: Pick<Asset, 'widt
 
 /** Only the kind of each source file was kept with the result, not what it was used as. */
 function inputsFrom(capability: Capability, sources: Asset[]): Inputs {
+  if (hears(capability)) return sources[0] ? { audio: sources[0].id } : {};
   const of = (kind: AssetKind) => sources.filter((a) => a.kind === kind).map((a) => a.id);
   const [first, ...more] = of('image');
   const [video] = of('video');

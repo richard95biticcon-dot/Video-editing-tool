@@ -2,8 +2,11 @@
 import { allClips, exactFps, findClip, type Asset, type Clip, type Job } from '@cutroom/core';
 import { create } from 'zustand';
 import type { Made } from '../../ai/generate';
+import { giveParts, giveSound, type For } from '../../ai/newSound';
+import { list } from '../../lib/format';
 import { showError, toast, useApp } from '../../state/app';
 import { getSequence, run, runTogether, select, settleJob, undo, useProjectStore, type RunOptions } from '../../state/project';
+import { quietJobs } from '../../state/tasks';
 import { chooseTake, chooseWhole, giveVersion } from '../../takes/clip';
 
 export const active = (job: Job): boolean => job.status === 'queued' || job.status === 'running';
@@ -25,6 +28,17 @@ export function useStartedJob(key: string): Job | undefined {
 const inLibrary = (result: Asset): void => void toast(`"${result.name}" is in your library.`, { tone: 'ai', detail: 'The clip it was made for has changed, so it was not swapped in.' });
 
 const newest = (): number | undefined => useProjectStore.getState().history.past.at(-1)?.id;
+/** Takes back what has just gone into clips, also when other things were done since. */
+function putBack(clipIds: readonly string[], before: Asset, result: Asset): { label: string; run: () => void } {
+  const entry = newest();
+  const back = () => {
+    if (newest() === entry) return undo();
+    const still = clipIds.filter((id) => findClip(getSequence(), id)?.clip.assetId === result.id);
+    if (still.length === 1) chooseTake(still[0]!, before.id);
+    else if (still.length) run('keep_take', { assetId: before.id, clipIds: still });
+  };
+  return { label: 'Put it back', run: back };
+}
 
 /**
  * Puts the result into the clip it was made for, unless that was removed or given other media in the meantime. What was there stays with the clip as
@@ -34,30 +48,45 @@ export function swapIn(clipId: string, before: Asset, result: Asset, whole = fal
   const given = giveVersion(clipId, before.id, result.id, { whole });
   if (!given) return inLibrary(result);
   if (given === 'kept') return void toast(`"${result.name}" is ready.`, { tone: 'ai', life: 9000, detail: 'You chose another take of this clip in the meantime, so it stays with the clip as one more.', action: { label: 'Show it', run: () => void (whole ? chooseWhole : chooseTake)(clipId, result.id) } });
-  const entry = newest();
-  const back = () => {
-    if (newest() === entry) undo();
-    else if (findClip(getSequence(), clipId)?.clip.assetId === result.id) chooseTake(clipId, before.id);
-  };
-  toast(`"${result.name}" is in the clip now.`, { tone: 'ai', life: 9000, detail: `${whole ? 'It fills the frame, and all of what was there is seen. ' : ''}What was there before stays with the clip as another take.`, action: { label: 'Put it back', run: back } });
+  toast(`"${result.name}" is in the clip now.`, { tone: 'ai', life: 9000, detail: `${whole ? 'It fills the frame, and all of what was there is seen. ' : ''}What was there before stays with the clip as another take.`, action: putBack([clipId], before, result) });
 }
 
-/** The sound of a video goes onto a track of its own first, so that the picture keeps its original. */
-export function swapSound(clipId: string, before: Asset, result: Asset): void {
-  const clip = findClip(getSequence(), clipId)?.clip;
-  if (clip?.assetId !== before.id) return inLibrary(result);
-  const own = clip.kind === 'audio' ? clip : allClips(getSequence()).map((c) => c.clip).find((c) => c.kind === 'audio' && c.linkId && c.linkId === clip.linkId && c.assetId === before.id);
-  const done = runTogether('Clean up the voice', (options) => {
-    const target = own?.id ?? run('detach_audio', { clipId }, options).output.clipId;
-    run('keep_take', { clipIds: [target], assetId: result.id }, options);
+const VOICES = { 'clean-voice': ['Clean up the voice', 'The clean voice is in.'], 'change-voice': ['Say it in another voice', 'The other voice is in.'] } as const;
+
+/** Lets clips be heard with a voice that was made from their own. */
+export function swapSound(where: For, before: Asset, result: Asset, what: keyof typeof VOICES): void {
+  const [step, ready] = VOICES[what];
+  const given = giveSound(where, before.id, result.id, step);
+  if (!given) return inLibrary(result);
+  const { clipIds, shown } = given;
+  if (!shown) return void toast(`"${result.name}" is ready.`, { tone: 'ai', life: 9000, detail: 'You chose another take of this sound in the meantime, so it stays with the clip as one more.', action: { label: 'Play it', run: () => run('keep_take', { assetId: result.id, clipIds }) } });
+  const several = clipIds.length > 1;
+  toast(ready, {
+    tone: 'ai', life: 9000, action: putBack(clipIds, before, result),
+    detail: `${several ? `All ${clipIds.length} clips of this recording play it. ` : ''}It is on a track for voices, linked to the picture. The original stays with ${several ? 'each of them' : 'it'} as another take.`,
   });
-  if (done) toast('The clean voice is in.', { tone: 'ai', detail: own ? 'The original stays with the clip as another take.' : 'It is on a track of its own, linked to the picture. The original stays with it as another take.' });
+}
+
+/** Puts the parts of a recording under its clips, each on a track of its own. */
+export function layParts(where: For, before: Asset, parts: readonly Asset[]): void {
+  const laid = giveParts(where, before.id, parts);
+  if (!laid) return void toast(`The parts of "${before.name}" are in your library.`, { tone: 'ai', detail: 'They could not be put under the clip they were made for.' });
+  const action = { label: 'Put it back', run: undo };
+  const tracks = `${laid.tracks.length > 1 ? 'tracks' : 'track'} ${list(laid.tracks)}`;
+  if (parts.length === 1) toast(`Only one part was found: "${parts[0]!.name}".`, { tone: 'ai', life: 9000, detail: `It is on the ${tracks}. Listen once whether anything is missing.`, action });
+  else toast('Its sound is in parts now.', { tone: 'ai', life: 9000, detail: `They are on the ${tracks}. Turn one down or off, and the others stay.`, action });
 }
 
 /** Waits for something that was started, then does this with it. A task that fails is announced by the app itself. */
-export function whenMade(made: Made, use: (result: Asset) => void): void {
+export function whenMade(made: Made, use: (result: Asset, all: readonly Asset[]) => void): void {
   const failed = () => ['failed', 'cancelled'].includes(useApp.getState().jobs[made.jobId]?.status ?? '');
-  made.done.then(use).catch((error) => failed() || showError(error));
+  made.all.then((all) => use(all[0]!, all)).catch((error) => failed() || showError(error));
+}
+
+/** The same for what goes into a clip. The swap says where it went, so nothing else has to say that it is ready. */
+export function swapWhenMade(made: Made, swap: (result: Asset, all: readonly Asset[]) => void): void {
+  quietJobs.add(made.jobId);
+  whenMade(made, swap);
 }
 
 /** Starts a fresh placeholder where a clip without media is. */

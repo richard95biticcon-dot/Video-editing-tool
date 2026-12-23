@@ -34,6 +34,8 @@ export interface ViewState {
   quality: 1 | 0.5 | 0.25;
   /** The picture without colour and effects, to compare. */
   bypass: boolean;
+  /** Sections that would stutter are drawn beforehand while nobody does anything. */
+  drawAhead: boolean;
   /** Waveform and the like, beside the picture. */
   scopes: ScopeKind[];
   /** The copilot shows its plan and waits for a yes before it changes anything. */
@@ -50,6 +52,8 @@ export const useView = create<ViewState>()(
     (): ViewState => ({
       leftTab: 'media', leftOpen: true, leftWidth: 340, rightTab: 'inspector', copilotOpen: false, copilotWidth: 380, rightOpen: true, rightWidth: 330, timelineHeight: 340,
       zoom: 60, tool: 'select', snapping: true, rippleTrim: false, safeZones: false, guides: false, overlay: 'transform', quality: 1, bypass: false, scopes: [], planFirst: false,
+      // While the app itself is being built, every reload would make all of them anew.
+      drawAhead: !import.meta.env.DEV,
       clipList: false, clipListWidth: 300, notes: false,
     }),
     { name: 'cutroom.view', version: 1, partialize: ({ tool: _tool, overlay: _overlay, bypass: _bypass, ...rest }) => rest },

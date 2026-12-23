@@ -1,4 +1,5 @@
 /** Brings finished frames back to memory without making the CPU wait for the GPU. */
+import { nap } from '../media/breathe';
 import type { Gpu, Layer2D, Shader } from './gpu';
 
 type Bytes = Uint8Array<ArrayBuffer>;
@@ -120,20 +121,11 @@ export class Readback {
   private wait(): void {
     if (this.waiting || !this.queue.length) return;
     this.waiting = true;
-    const look = () => {
+    void nap().then(() => {
       this.waiting = false;
       this.collect();
       this.wait();
-    };
-    // Timers in a hidden tab fire once a second, which would stall an export; messages are never held back.
-    if (typeof document !== 'undefined' && document.hidden) {
-      const channel = new MessageChannel();
-      channel.port1.onmessage = () => {
-        channel.port1.close();
-        look();
-      };
-      channel.port2.postMessage(null);
-    } else setTimeout(look, 1);
+    });
   }
 
   /** Hands out finished frames, oldest first. */

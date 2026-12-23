@@ -105,6 +105,8 @@ export interface PlayerEvents {
   layers: DrawnLayer[];
   /** Media this browser cannot decode; shown to the user once per asset. */
   problem: { assetId: string; message: string };
+  /** The address of a film that cannot be played. Its section is drawn again. */
+  lost: string;
 }
 
 export interface Levels {
@@ -132,11 +134,26 @@ export interface StillOptions {
   without?: ReadonlySet<string>;
 }
 
+/** A film of a section of the timeline, with one picture for each of its frames. */
+export interface SectionFilm {
+  from: number;
+  /** Exclusive. */
+  to: number;
+  url: string;
+}
+
 export interface Player {
   /** Hands over the current project. Called on every change, so it must be cheap; an unchanged clip keeps its decoder. */
   load(project: Project, sequenceId: string): void;
+  /**
+   * Where to ask for films that show sections of a sequence as it is now. They take less work, so they are played in place of these sections; whatever
+   * stands still is drawn as always. It is asked when playing begins, and meanwhile whenever changes have come to rest or it is handed over again.
+   */
+  setFilms(filmsOf: (project: Project, sequenceId: string) => readonly SectionFilm[]): void;
   readonly frame: number;
   readonly state: PlayerState;
+  /** Of the picture, in device pixels. */
+  readonly size: { width: number; height: number };
   play(options?: { from?: number; to?: number }): void;
   pause(): void;
   /** Newest request wins, so dragging the playhead stays responsive. */
@@ -151,6 +168,8 @@ export interface Player {
   /** Dims everything on these clips but the colours that are kept. */
   setKept(clipIds: ReadonlySet<string>): void;
   levels(): Levels;
+  /** What is on screen right now, and where. While a film plays, "layers" says nothing of it. */
+  onScreen(): DrawnLayer[];
   on<K extends keyof PlayerEvents>(event: K, listener: (value: PlayerEvents[K]) => void): () => void;
   /** Hands over pixels of what is on screen, this many times a second at most and always once it comes to rest. Playback does not notice. */
   watch(width: number, perSecond: number, listener: (sampled: Sampled) => void): () => void;
