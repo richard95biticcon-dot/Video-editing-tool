@@ -1,0 +1,400 @@
+{
+  "categories": [
+    { "id": "offers-monetization", "title": "Offers & Monetization" },
+    { "id": "acquisition", "title": "Lead Generation & Traffic" },
+    { "id": "copy-persuasion", "title": "Copy & Persuasion" },
+    { "id": "strategy-brand", "title": "Strategy & Brand" },
+    { "id": "content-audience", "title": "Content & Audience" },
+    { "id": "conversion-sales", "title": "Conversion & Sales" },
+    { "id": "retention-growth", "title": "Retention & Growth" },
+    { "id": "playbooks", "title": "Business-Model Playbooks" },
+    { "id": "modern-edge", "title": "Modern Edge" },
+    { "id": "masters", "title": "The Masters" }
+  ],
+  "tracks": [
+    {
+      "id": "offers",
+      "title": "Irresistible Offers",
+      "category": "offers-monetization",
+      "tagline": "Build offers so good people feel foolish saying no.",
+      "scope": "Designing the offer itself: the value equation, dream outcomes and problem mapping, delivery vehicles, offer stacking, bonuses, guarantees and risk reversal, honest scarcity and urgency, and naming. Not here: choosing the price point (pricing), sequencing upsells and continuity (money-models), writing the sales page (sales-pages-vsl).",
+      "thinkers": ["Alex Hormozi — $100M Offers", "Dan Kennedy — Magnetic Marketing", "Jay Abraham — risk reversal", "Russell Brunson — the Stack (Expert Secrets)", "Eugene Schwartz — the mechanism (Breakthrough Advertising)"]
+    },
+    {
+      "id": "pricing",
+      "title": "Pricing Strategy & Psychology",
+      "category": "offers-monetization",
+      "tagline": "Charge what the outcome is worth — and make the price feel obvious.",
+      "scope": "Setting and changing prices: value-based pricing, willingness-to-pay research, anchoring and decoys, tiers and packaging, raising prices, discount and promotion policy, price testing, premium positioning. Not here: what goes into the offer (offers) or the order of upsells (money-models).",
+      "thinkers": ["Hermann Simon — Confessions of the Pricing Man", "Madhavan Ramanujam — Monetizing Innovation", "Thomas Nagle — The Strategy and Tactics of Pricing", "Dan Ariely — Predictably Irrational", "Alex Hormozi — premium pricing"]
+    },
+    {
+      "id": "money-models",
+      "title": "Money Models: Upsells, Downsells & Continuity",
+      "category": "offers-monetization",
+      "tagline": "Sequence your offers so every customer pays for the next one.",
+      "scope": "The sequence of offers that maximizes cash per customer: attraction offers, upsells, downsells, continuity and subscriptions, payment plans, order bumps, and funding acquisition from first-30-day cash. Not here: designing a single core offer (offers), setting price levels (pricing), funnel page mechanics (funnels).",
+      "thinkers": ["Alex Hormozi — $100M Money Models", "Russell Brunson — the value ladder (DotCom Secrets)", "Jay Abraham — three ways to grow a business", "Dan Kennedy — back-end and continuity income"]
+    },
+    {
+      "id": "lead-generation",
+      "title": "The Lead Generation Engine",
+      "category": "acquisition",
+      "tagline": "Get strangers to raise their hands — predictably.",
+      "scope": "The system for generating engaged leads: lead magnets, the core four (warm outreach, cold outreach, content, paid ads) as a portfolio, lead getters (customers, employees, agencies, affiliates), qualification, and scaling by doing more, better, new. Not here: deep outbound execution (cold-outreach), ad platform mechanics (paid-social, paid-search), referral program design (referrals-wom).",
+      "thinkers": ["Alex Hormozi — $100M Leads", "Chet Holmes — The Ultimate Sales Machine", "Dean Jackson — lead magnets and the 9-word email", "Dan Kennedy — message, market, media"]
+    },
+    {
+      "id": "cold-outreach",
+      "title": "Cold Outreach & Outbound",
+      "category": "acquisition",
+      "tagline": "Start conversations with people who have never heard of you.",
+      "scope": "Outbound prospecting done well: list building, cold email, cold calling, LinkedIn and DM outreach, personalization at scale, sequences and follow-up, deliverability, and booking meetings. Not here: the sales conversation itself (sales-closing) or the overall lead portfolio (lead-generation).",
+      "thinkers": ["Aaron Ross — Predictable Revenue", "Jeb Blount — Fanatical Prospecting", "Chet Holmes — the Dream 100", "Alex Hormozi — cold outreach in $100M Leads"]
+    },
+    {
+      "id": "paid-social",
+      "title": "Paid Social Advertising",
+      "category": "acquisition",
+      "tagline": "Buy attention on Meta, TikTok and beyond — profitably.",
+      "scope": "Running paid social as a system: account and campaign structure, audiences and broad targeting, budgets and bidding, creative testing process, scaling, measurement with limited tracking, and troubleshooting. Not here: making the ads themselves (ad-creative) or search and shopping campaigns (paid-search).",
+      "thinkers": ["Alex Hormozi — paid ads in $100M Leads", "Perry Marshall — 80/20 Sales and Marketing", "Les Binet and Peter Field — The Long and the Short of It", "Claude Hopkins — Scientific Advertising"]
+    },
+    {
+      "id": "paid-search",
+      "title": "Google Ads & Paid Search",
+      "category": "acquisition",
+      "tagline": "Capture demand at the exact moment people go looking.",
+      "scope": "Search, shopping and automated campaign types: keyword and intent strategy, match types and negatives, ad copy and assets, bidding strategies, feeds, landing page alignment, and account diagnostics. Not here: organic search (seo) or social ad platforms (paid-social).",
+      "thinkers": ["Perry Marshall — Ultimate Guide to Google Ads", "Brad Geddes — Advanced Google AdWords", "Frederick Vallaeys — Unlevel the Playing Field", "Eugene Schwartz — stages of awareness"]
+    },
+    {
+      "id": "ad-creative",
+      "title": "Ad Creative, Hooks & Angles",
+      "category": "acquisition",
+      "tagline": "Make ads people stop for, watch, and act on.",
+      "scope": "Concepting and producing ads: creative research, angles and big ideas, hooks, hook-story-offer structure, UGC and founder ads, static and video formats, creative briefs, iteration and fatigue. Not here: campaign setup and budgets (paid-social, paid-search) or organic short-form strategy (short-form-video).",
+      "thinkers": ["David Ogilvy — Ogilvy on Advertising", "Bill Bernbach — the creative revolution", "Russell Brunson — hook, story, offer", "Eugene Schwartz — Breakthrough Advertising", "John Caples — Tested Advertising Methods"]
+    },
+    {
+      "id": "seo",
+      "title": "SEO & AI Search Visibility",
+      "category": "acquisition",
+      "tagline": "Be the answer — in search engines and in AI assistants.",
+      "scope": "Earning organic discovery: search intent, keyword and topic research, topical authority, on-page and technical fundamentals, links and digital PR for SEO, local and product SEO basics, and visibility inside AI-generated answers. Not here: content operations in general (content-marketing) or paid search (paid-search).",
+      "thinkers": ["Rand Fishkin — Lost and Founder and audience research", "Brian Dean — the skyscraper technique", "Marcus Sheridan — They Ask, You Answer", "Aleyda Solis — international and technical SEO practice"]
+    },
+    {
+      "id": "partnerships-affiliates",
+      "title": "Partnerships, Affiliates & Influencers",
+      "category": "acquisition",
+      "tagline": "Borrow trust and audiences other people already built.",
+      "scope": "Growth through other people's audiences: joint ventures and host-beneficiary deals, affiliate programs, influencer and creator partnerships, co-marketing, channel partners, and partner recruitment and enablement. Not here: customer referral programs (referrals-wom) or press coverage (pr-publicity).",
+      "thinkers": ["Jay Abraham — host-beneficiary relationships", "Alex Hormozi — affiliates as lead getters ($100M Leads)", "Chet Holmes — the Dream 100", "Russell Brunson — Traffic Secrets"]
+    },
+    {
+      "id": "pr-publicity",
+      "title": "PR, Publicity & Earned Media",
+      "category": "acquisition",
+      "tagline": "Earn attention you cannot buy.",
+      "scope": "Getting covered and talked about: newsworthiness, pitching journalists and newsletters, newsjacking, founder thought leadership, books and original research as marketing assets, stunts, and crisis basics. Not here: podcast strategy (podcasting) or paid influencer deals (partnerships-affiliates).",
+      "thinkers": ["Ryan Holiday — Trust Me, I'm Lying and Perennial Seller", "David Meerman Scott — The New Rules of Marketing and PR", "Seth Godin — Purple Cow", "Edward Bernays — the origins of public relations"]
+    },
+    {
+      "id": "referrals-wom",
+      "title": "Referrals, Word of Mouth & Virality",
+      "category": "acquisition",
+      "tagline": "Turn happy customers into your best channel.",
+      "scope": "Engineering talk and referrals: why things spread, remarkable products, referral program design and incentives, asking for referrals, reviews and testimonials as fuel, viral loops, and measuring word of mouth. Not here: partner and affiliate deals (partnerships-affiliates) or community building (community-building).",
+      "thinkers": ["Jonah Berger — Contagious (STEPPS)", "Seth Godin — Purple Cow", "Fred Reichheld — The Ultimate Question (NPS)", "John Jantsch — The Referral Engine", "Alex Hormozi — referrals in $100M Leads"]
+    },
+    {
+      "id": "offline-direct-mail",
+      "title": "Direct Mail, Offline & Traditional Media",
+      "category": "acquisition",
+      "tagline": "Win in the channels your competitors abandoned.",
+      "scope": "Offline response marketing: direct mail formats and lists, lumpy mail, print, radio, TV and out-of-home, events and trade shows, tracking offline response, and combining offline with digital follow-up. Not here: local business playbooks (local-business) or the history of the copywriting greats (legends-direct-response).",
+      "thinkers": ["Dan Kennedy — The Ultimate Sales Letter", "Gary Halbert — The Boron Letters", "Claude Hopkins — Scientific Advertising", "Lester Wunderman — Being Direct"]
+    },
+    {
+      "id": "copywriting",
+      "title": "Direct-Response Copywriting",
+      "category": "copy-persuasion",
+      "tagline": "Write words that make people act.",
+      "scope": "The craft of persuasive writing: research, awareness and sophistication, headlines, leads, bullets, proof, voice, structure formulas, editing, and calls to action across any medium. Not here: full sales page and VSL architecture (sales-pages-vsl), email sequences (email-marketing), ad hooks (ad-creative).",
+      "thinkers": ["Eugene Schwartz — Breakthrough Advertising", "John Caples — Tested Advertising Methods", "Gary Halbert — The Boron Letters", "Joseph Sugarman — The Adweek Copywriting Handbook", "Gary Bencivenga — proof-driven persuasion", "Robert Collier — The Robert Collier Letter Book"]
+    },
+    {
+      "id": "sales-pages-vsl",
+      "title": "Sales Pages & Video Sales Letters",
+      "category": "copy-persuasion",
+      "tagline": "Build the page that does the selling while you sleep.",
+      "scope": "Long-form selling assets end to end: sales letter architecture, VSL scripting, above-the-fold, the offer section, proof placement, FAQs and objections, order forms, and page-level testing. Not here: sentence-level copy craft (copywriting), webinar pitches (webinars-launches), general landing page CRO (conversion-optimization).",
+      "thinkers": ["Dan Kennedy — The Ultimate Sales Letter", "Gary Halbert — sales letter structure", "Jon Benson — the video sales letter", "Russell Brunson — DotCom Secrets", "Eugene Schwartz — Breakthrough Advertising"]
+    },
+    {
+      "id": "email-marketing",
+      "title": "Email Marketing & Newsletters",
+      "category": "copy-persuasion",
+      "tagline": "Own the relationship — and the revenue it creates.",
+      "scope": "Email as a profit center: welcome and nurture sequences, broadcasts and promotions, subject lines, segmentation, deliverability, list hygiene, re-engagement, and running a newsletter as a media asset. Not here: getting subscribers in the first place (lead-generation), automation tooling and CRM design (marketing-automation).",
+      "thinkers": ["Seth Godin — Permission Marketing", "Russell Brunson — the Soap Opera Sequence (DotCom Secrets)", "Andre Chaperon — story-driven autoresponders", "Ben Settle — daily email", "Dean Jackson — the 9-word email"]
+    },
+    {
+      "id": "storytelling",
+      "title": "Storytelling & Brand Narrative",
+      "category": "copy-persuasion",
+      "tagline": "Make people feel it, remember it, and repeat it.",
+      "scope": "Story as a marketing tool: story structure, the customer as hero, founder and origin stories, the epiphany bridge, case-study stories, strategic narrative for companies, and telling stories in short formats. Not here: brand strategy and distinctive assets (brand-strategy) or video production (youtube, short-form-video).",
+      "thinkers": ["Donald Miller — Building a StoryBrand", "Russell Brunson — the Epiphany Bridge (Expert Secrets)", "Joseph Campbell — the hero's journey", "Chip and Dan Heath — Made to Stick", "Matthew Dicks — Storyworthy"]
+    },
+    {
+      "id": "persuasion-psychology",
+      "title": "Persuasion & Behavioral Science",
+      "category": "copy-persuasion",
+      "tagline": "Understand why people really say yes.",
+      "scope": "The psychology under every tactic: influence principles, cognitive biases and heuristics, loss aversion and framing, behavior design, habit and motivation, choice architecture, and the ethics of using all of it. Not here: price-specific psychology (pricing) or writing techniques (copywriting).",
+      "thinkers": ["Robert Cialdini — Influence and Pre-Suasion", "Daniel Kahneman — Thinking, Fast and Slow", "Richard Thaler and Cass Sunstein — Nudge", "BJ Fogg — the Fogg Behavior Model", "Rory Sutherland — Alchemy"]
+    },
+    {
+      "id": "marketing-strategy",
+      "title": "Marketing Strategy & Planning",
+      "category": "strategy-brand",
+      "tagline": "Decide where to play and how to win before you spend a dollar.",
+      "scope": "The strategic layer: diagnosis before tactics, segmentation and targeting, objectives, the marketing mix, budgeting and allocation, the one-page plan, annual and quarterly planning, and aligning marketing with the business model. Not here: positioning statements (positioning), growth experimentation (growth-strategy), brand building (brand-strategy).",
+      "thinkers": ["Mark Ritson — diagnosis, strategy, tactics", "Richard Rumelt — Good Strategy Bad Strategy", "Allan Dib — The 1-Page Marketing Plan", "Philip Kotler — segmentation, targeting, positioning", "Roger Martin — Playing to Win"]
+    },
+    {
+      "id": "positioning",
+      "title": "Positioning & Category Design",
+      "category": "strategy-brand",
+      "tagline": "Own a clear place in the customer's mind.",
+      "scope": "Making a product obviously different and better for someone specific: competitive alternatives, unique attributes and value, market category choice, category creation, differentiation, messaging hierarchy, and repositioning. Not here: choosing the niche itself (market-selection) or long-term brand assets (brand-strategy).",
+      "thinkers": ["Al Ries and Jack Trout — Positioning: The Battle for Your Mind", "April Dunford — Obviously Awesome", "Christopher Lochhead and co-authors — Play Bigger", "W. Chan Kim and Renée Mauborgne — Blue Ocean Strategy", "Rosser Reeves — the unique selling proposition"]
+    },
+    {
+      "id": "brand-strategy",
+      "title": "Brand Building That Compounds",
+      "category": "strategy-brand",
+      "tagline": "Build the memory structures that make you the easy choice.",
+      "scope": "How brands actually grow: mental and physical availability, distinctive assets, category entry points, balancing brand building with activation, brand identity and voice, consistency, and measuring brand. Not here: positioning decisions (positioning) or narrative technique (storytelling).",
+      "thinkers": ["Byron Sharp — How Brands Grow", "Jenni Romaniuk — Building Distinctive Brand Assets", "Les Binet and Peter Field — The Long and the Short of It", "Marty Neumeier — The Brand Gap", "David Aaker — Building Strong Brands"]
+    },
+    {
+      "id": "customer-research",
+      "title": "Customer Research & Jobs To Be Done",
+      "category": "strategy-brand",
+      "tagline": "Know your buyer better than they know themselves.",
+      "scope": "Finding out what customers actually want and why they buy: interviews, jobs to be done and switch moments, surveys, voice-of-customer mining, review and community research, personas that are useful, and turning findings into messaging. Not here: choosing which market to serve (market-selection) or experiment design (conversion-optimization).",
+      "thinkers": ["Clayton Christensen — Competing Against Luck", "Bob Moesta — Demand-Side Sales 101", "Rob Fitzpatrick — The Mom Test", "Ryan Levesque — Ask", "Tony Ulwick — outcome-driven innovation"]
+    },
+    {
+      "id": "market-selection",
+      "title": "Niche, Market & ICP Selection",
+      "category": "strategy-brand",
+      "tagline": "Pick the crowd that is already starving.",
+      "scope": "Choosing who to serve: evaluating markets by pain, purchasing power, reachability and growth, niching down, ideal customer profiles, demand validation before building, market sizing, and when to expand or switch. Not here: researching existing customers in depth (customer-research) or how to position against alternatives (positioning).",
+      "thinkers": ["Gary Halbert — the starving crowd", "Alex Hormozi — picking a market ($100M Offers)", "Seth Godin — the smallest viable audience (This Is Marketing)", "Geoffrey Moore — Crossing the Chasm", "Kevin Kelly — 1,000 True Fans"]
+    },
+    {
+      "id": "content-marketing",
+      "title": "Content Strategy & Systems",
+      "category": "content-audience",
+      "tagline": "Publish with a plan — and turn content into pipeline.",
+      "scope": "Content as a business system: content strategy, pillars and formats, answering buyer questions, editorial calendars, repurposing and distribution, content operations and teams, and measuring content's contribution. Not here: platform-specific tactics (short-form-video, youtube, social-organic), SEO mechanics (seo), newsletters (email-marketing).",
+      "thinkers": ["Joe Pulizzi — Content Inc.", "Marcus Sheridan — They Ask, You Answer", "Gary Vaynerchuk — the content model and Jab, Jab, Jab, Right Hook", "Ann Handley — Everybody Writes", "Alex Hormozi — content in $100M Leads"]
+    },
+    {
+      "id": "short-form-video",
+      "title": "Short-Form Video",
+      "category": "content-audience",
+      "tagline": "Win the first second — then earn the next thirty.",
+      "scope": "Organic short-form on TikTok, Reels and Shorts: hooks, retention structure, formats and series, scripting and editing choices, trends versus originals, posting systems, and turning views into followers and leads. Not here: paid ad creative (ad-creative) or long-form video (youtube).",
+      "thinkers": ["Gary Vaynerchuk — Day Trading Attention", "Jonah Berger — Contagious", "Chip and Dan Heath — Made to Stick", "MrBeast — retention-first video principles"]
+    },
+    {
+      "id": "youtube",
+      "title": "YouTube & Long-Form Video",
+      "category": "content-audience",
+      "tagline": "Build a library that sells for you for years.",
+      "scope": "Growing and monetizing with long-form video: idea selection, titles and thumbnails, retention scripting, channel strategy, search versus browse, production workflows, analytics, and turning viewers into customers. Not here: short-form (short-form-video) or podcasts (podcasting).",
+      "thinkers": ["Derral Eves — The YouTube Formula", "MrBeast — packaging and retention principles", "Paddy Galloway — channel strategy", "Gary Vaynerchuk — document, don't create"]
+    },
+    {
+      "id": "social-organic",
+      "title": "Organic Social Growth",
+      "category": "content-audience",
+      "tagline": "Grow an audience on LinkedIn, X and Instagram without paying for reach.",
+      "scope": "Text- and image-led social growth: platform-native writing, profile and funnel setup, content formats per platform, engagement and networking tactics, consistency systems, and moving followers to owned channels. Not here: video-first platforms (short-form-video, youtube) or the business model of being a creator (personal-brand).",
+      "thinkers": ["Gary Vaynerchuk — Jab, Jab, Jab, Right Hook", "Justin Welsh — the solo-business content system", "Nicolas Cole — The Art and Business of Online Writing", "Rand Fishkin — zero-click content"]
+    },
+    {
+      "id": "personal-brand",
+      "title": "Personal Brand & Creator Business",
+      "category": "content-audience",
+      "tagline": "Become the person your market thinks of first.",
+      "scope": "Building a business around a person: point of view and niche of one, authority and credibility assets, the creator business model, audience monetization paths, productizing expertise, and protecting reputation and energy. Not here: platform growth tactics (social-organic, short-form-video, youtube).",
+      "thinkers": ["Kevin Kelly — 1,000 True Fans", "Gary Vaynerchuk — Crushing It!", "Seth Godin — Linchpin and Tribes", "Russell Brunson — the Attractive Character (DotCom Secrets)", "Dan Koe — the one-person business"]
+    },
+    {
+      "id": "podcasting",
+      "title": "Podcasting & Audio",
+      "category": "content-audience",
+      "tagline": "Earn hours of attention instead of seconds.",
+      "scope": "Podcasts as a marketing channel: show concept and positioning, guesting on other shows, interview craft, production workflows, audience growth, repurposing episodes, sponsorship and monetization, and using a show for relationship building. Not here: YouTube growth mechanics (youtube) or PR pitching (pr-publicity).",
+      "thinkers": ["Joe Pulizzi — Content Inc.", "Seth Godin — permission and trust", "Chet Holmes — the Dream 100 applied to guests", "Kevin Kelly — 1,000 True Fans"]
+    },
+    {
+      "id": "community-building",
+      "title": "Community & Membership Businesses",
+      "category": "content-audience",
+      "tagline": "Turn an audience into a place people pay to belong.",
+      "scope": "Designing and running communities and memberships: purpose and identity, onboarding, engagement loops and rituals, moderation and culture, pricing and tiers for memberships, retention, events, and community-led growth. Not here: general churn reduction for any business (retention-ltv) or referral programs (referrals-wom).",
+      "thinkers": ["Seth Godin — Tribes", "Robbie Kellman Baxter — The Membership Economy", "Kevin Kelly — 1,000 True Fans", "Priya Parker — The Art of Gathering", "Alex Hormozi — community as a retention lever"]
+    },
+    {
+      "id": "funnels",
+      "title": "Funnels & Customer Journeys",
+      "category": "conversion-sales",
+      "tagline": "Design the path from stranger to buyer to repeat buyer.",
+      "scope": "Funnel architecture: mapping the customer journey, funnel types and when to use each, opt-in and tripwire flows, thank-you and confirmation pages, follow-up paths, funnel math and diagnosing the constraint. Not here: offer sequencing economics (money-models), page-level testing (conversion-optimization), webinar funnels (webinars-launches).",
+      "thinkers": ["Russell Brunson — DotCom Secrets", "Ryan Deiss — the Customer Value Journey", "Elias St. Elmo Lewis — AIDA", "Eliyahu Goldratt — the theory of constraints (The Goal)", "Dean Jackson — before, during and after units"]
+    },
+    {
+      "id": "conversion-optimization",
+      "title": "Conversion Optimization & Landing Pages",
+      "category": "conversion-sales",
+      "tagline": "Get more buyers from the traffic you already have.",
+      "scope": "Research-driven optimization: conversion research, heuristics for evaluating pages, landing page anatomy, forms and checkout, trust and friction, A/B testing discipline, prioritizing tests, and what to do with low traffic. Not here: long-form sales letters (sales-pages-vsl) or funnel architecture (funnels).",
+      "thinkers": ["Peep Laja — conversion research (CXL)", "Bryan Eisenberg — Call to Action", "Flint McGlaughlin — the MECLABS conversion heuristic", "Chris Goward — You Should Test That (the LIFT model)", "Steve Krug — Don't Make Me Think", "Ron Kohavi — Trustworthy Online Controlled Experiments"]
+    },
+    {
+      "id": "webinars-launches",
+      "title": "Webinars, Launches & Challenges",
+      "category": "conversion-sales",
+      "tagline": "Compress attention into a selling event.",
+      "scope": "Event-based selling: webinar structure and pitch, launch sequences, challenges and workshops, registration and show-up rates, live versus evergreen, open and close cart, and post-event follow-up. Not here: one-to-one sales calls (sales-closing) or static sales pages (sales-pages-vsl).",
+      "thinkers": ["Russell Brunson — the Perfect Webinar (Expert Secrets)", "Jeff Walker — Launch (Product Launch Formula)", "Dan Kennedy — event-based marketing", "Robert Cialdini — commitment and consistency"]
+    },
+    {
+      "id": "sales-closing",
+      "title": "Sales Conversations & Closing",
+      "category": "conversion-sales",
+      "tagline": "Help people decide — without pressure or tricks.",
+      "scope": "One-to-one selling: discovery and diagnosis, call structure, presenting the offer, handling objections, negotiation, follow-up, setter and closer roles, call reviews and sales metrics. Not here: getting the meeting (cold-outreach) or one-to-many selling (webinars-launches).",
+      "thinkers": ["Alex Hormozi — the CLOSER framework", "Neil Rackham — SPIN Selling", "Matthew Dixon and Brent Adamson — The Challenger Sale", "Chris Voss — Never Split the Difference", "David Sandler — the Sandler Selling System", "Daniel Pink — To Sell Is Human"]
+    },
+    {
+      "id": "retention-ltv",
+      "title": "Retention, Churn & Lifetime Value",
+      "category": "retention-growth",
+      "tagline": "Keep the customers you worked so hard to win.",
+      "scope": "Making customers stay, succeed and buy again: onboarding and first wins, activation, churn diagnosis and prevention, customer success, repeat purchase and expansion, win-back campaigns, and the economics of lifetime value. Not here: upsell offer design (money-models) or community design (community-building).",
+      "thinkers": ["Joey Coleman — Never Lose a Customer Again", "Nir Eyal — Hooked", "Fred Reichheld — The Loyalty Effect", "Lincoln Murphy — customer success and desired outcomes", "Alex Hormozi — retention and churn checkpoints"]
+    },
+    {
+      "id": "growth-strategy",
+      "title": "Growth Systems & Experimentation",
+      "category": "retention-growth",
+      "tagline": "Build a machine that finds the next win on purpose.",
+      "scope": "Growth as a discipline: growth models and loops, north star metrics, the pirate funnel, channel selection, experiment design and prioritization, growth team rituals, product-market fit signals, and scaling what works. Not here: page-level A/B testing craft (conversion-optimization) or analytics plumbing (analytics-attribution).",
+      "thinkers": ["Sean Ellis and Morgan Brown — Hacking Growth", "Dave McClure — pirate metrics (AARRR)", "Brian Balfour — growth loops and the four fits", "Andrew Chen — The Cold Start Problem", "Gabriel Weinberg and Justin Mares — Traction"]
+    },
+    {
+      "id": "analytics-attribution",
+      "title": "Analytics, Attribution & Unit Economics",
+      "category": "retention-growth",
+      "tagline": "Know your numbers — and which ones actually matter.",
+      "scope": "Measuring marketing honestly: CAC, LTV, payback and contribution margin, blended versus channel metrics, attribution models and their limits, incrementality and holdout tests, marketing mix modeling basics, cohorts, dashboards and reporting. Not here: experiment prioritization (growth-strategy) or CRM tooling (marketing-automation).",
+      "thinkers": ["Avinash Kaushik — Web Analytics 2.0", "Alex Hormozi — LTV to CAC and client-financed acquisition", "Les Binet and Peter Field — marketing effectiveness research", "Byron Sharp — How Brands Grow"]
+    },
+    {
+      "id": "marketing-automation",
+      "title": "Marketing Automation, CRM & Ops",
+      "category": "retention-growth",
+      "tagline": "Make follow-up happen every time, without you.",
+      "scope": "The operational backbone: CRM design and data hygiene, lifecycle stages, lead scoring and routing, speed to lead, triggered automations across email, SMS and chat, tech stack selection, and documentation and handoffs. Not here: writing the emails (email-marketing) or analytics and attribution (analytics-attribution).",
+      "thinkers": ["Ryan Deiss — the Customer Value Journey", "Chet Holmes — pigheaded discipline and follow-up", "Michael Gerber — The E-Myth Revisited (systems)", "Dean Jackson — unconverted leads"]
+    },
+    {
+      "id": "b2b-marketing",
+      "title": "B2B Marketing & Demand Generation",
+      "category": "playbooks",
+      "tagline": "Create demand in markets where most buyers are not buying yet.",
+      "scope": "Marketing to businesses: buying committees and long cycles, demand creation versus demand capture, account-based marketing, B2B content and events, sales and marketing alignment, pipeline metrics, and B2B brand. Not here: product launches and messaging (product-marketing) or outbound execution (cold-outreach).",
+      "thinkers": ["Geoffrey Moore — Crossing the Chasm", "John Dawes — the 95-5 rule", "Chris Walker — demand generation versus lead generation", "Matthew Dixon and Brent Adamson — The Challenger Customer"]
+    },
+    {
+      "id": "product-marketing",
+      "title": "Product Marketing & Go-To-Market",
+      "category": "playbooks",
+      "tagline": "Take products to market so the right people get it instantly.",
+      "scope": "The product marketing function: go-to-market strategy, messaging frameworks, launches and tiering, competitive intelligence, sales enablement, product-led growth motions, packaging input, and adoption. Not here: core positioning theory (positioning) or B2B demand programs (b2b-marketing).",
+      "thinkers": ["April Dunford — Sales Pitch", "Wes Bush — Product-Led Growth", "Geoffrey Moore — the whole product concept", "Clayton Christensen — jobs to be done"]
+    },
+    {
+      "id": "ecommerce",
+      "title": "E-commerce & DTC Growth",
+      "category": "playbooks",
+      "tagline": "Sell more products to more people, more often.",
+      "scope": "Growing online stores: product pages and merchandising, average order value, bundles and subscriptions, store email and SMS flows, marketplaces, new customer versus returning revenue, contribution margin and cash planning. Not here: ad account management (paid-social, paid-search) or general CRO method (conversion-optimization).",
+      "thinkers": ["Jay Abraham — three ways to grow a business", "Byron Sharp — How Brands Grow", "Ezra Firestone — DTC lifecycle marketing practice", "Alex Hormozi — $100M Money Models"]
+    },
+    {
+      "id": "local-business",
+      "title": "Local Business Marketing",
+      "category": "playbooks",
+      "tagline": "Become the obvious choice in your town.",
+      "scope": "Marketing for location-based businesses: local search and map listings, reviews and reputation, local offers and promotions, neighborhood partnerships, local ads, walk-in and phone conversion, and reactivating past customers. Not here: direct mail craft (offline-direct-mail) or agency and coaching models (agency-services).",
+      "thinkers": ["Alex Hormozi — the Gym Launch playbook", "Dan Kennedy — No B.S. marketing for local businesses", "John Jantsch — Duct Tape Marketing", "Chet Holmes — The Ultimate Sales Machine"]
+    },
+    {
+      "id": "agency-services",
+      "title": "Agencies, Coaches & Service Businesses",
+      "category": "playbooks",
+      "tagline": "Sell expertise without selling your hours.",
+      "scope": "Marketing and packaging expertise: specialization, productized services, case studies and proof, authority marketing, proposals and pitching, value-based fees, client acquisition systems, and capacity-aware growth. Not here: sales call technique (sales-closing) or creator business models (personal-brand).",
+      "thinkers": ["Blair Enns — The Win Without Pitching Manifesto", "David C. Baker — The Business of Expertise", "Alan Weiss — Million Dollar Consulting", "Alex Hormozi — $100M Offers for services"]
+    },
+    {
+      "id": "marketing-ai",
+      "title": "AI for Marketers",
+      "category": "modern-edge",
+      "tagline": "Use AI as leverage — without sounding like everyone else.",
+      "scope": "Practical AI in marketing work: prompting and context building, research and synthesis, drafting and editing with a human standard, creative production, personalization, building repeatable AI workflows and agents, evaluation and quality control, and what stays human. Not here: AI search visibility (seo) or automation plumbing (marketing-automation).",
+      "thinkers": ["Ethan Mollick — Co-Intelligence", "Claude Hopkins — Scientific Advertising (test everything)", "David Ogilvy — research before writing", "Seth Godin — remarkable versus average"]
+    },
+    {
+      "id": "ethics-compliance",
+      "title": "Marketing Ethics, Trust & Compliance",
+      "category": "modern-edge",
+      "tagline": "Persuade honestly — and stay out of trouble.",
+      "scope": "Doing marketing that deserves trust: honest claims and substantiation, testimonials and endorsements, disclosure, privacy and consent basics, email and SMS rules, dark patterns and where the line is, pricing transparency, and building a culture of trust. Educational, not legal advice; rules vary by country.",
+      "thinkers": ["Seth Godin — All Marketers Are Liars and This Is Marketing", "Robert Cialdini — the ethics of influence", "David Ogilvy — the consumer is not a moron", "Rory Sutherland — Alchemy"]
+    },
+    {
+      "id": "marketer-career",
+      "title": "The Marketer's Career & Craft",
+      "category": "modern-edge",
+      "tagline": "Become the marketer companies fight over.",
+      "scope": "Growing as a marketer: skill stacks and the T-shape, portfolios and proof of work, learning by shipping, freelancing and consulting, working with founders and sales, hiring and managing marketers and agencies, and leading a marketing function. Not here: personal brand tactics (personal-brand).",
+      "thinkers": ["Seth Godin — Linchpin", "Cal Newport — So Good They Can't Ignore You", "David Ogilvy — Confessions of an Advertising Man", "Peter Drucker — The Effective Executive"]
+    },
+    {
+      "id": "legends-direct-response",
+      "title": "Legends of Direct Response",
+      "category": "masters",
+      "tagline": "The giants who invented modern marketing — decoded for today.",
+      "scope": "One module per legend, each distilling that person's system as a whole, how their ideas fit together, where they were right, where time has moved on, and how to use them now: Claude Hopkins, John Caples, David Ogilvy, Eugene Schwartz, Gary Halbert, Dan Kennedy, Jay Abraham, and Joseph Sugarman with Gary Bencivenga. Teach the thinker's worldview and method rather than repeating single-tactic lessons from other tracks.",
+      "thinkers": ["Claude Hopkins", "John Caples", "David Ogilvy", "Eugene Schwartz", "Gary Halbert", "Dan Kennedy", "Jay Abraham", "Joseph Sugarman", "Gary Bencivenga"]
+    },
+    {
+      "id": "modern-masters",
+      "title": "Modern Masters, Decoded",
+      "category": "masters",
+      "tagline": "The thinkers shaping marketing right now — and how to go one step further.",
+      "scope": "One module per modern master, each distilling that person's system as a whole, the logic that connects their ideas, the strongest criticisms, and an upgraded way to apply them: Alex Hormozi, Russell Brunson, Seth Godin, Gary Vaynerchuk, Byron Sharp, Mark Ritson, April Dunford, and Robert Cialdini. Teach the thinker's worldview and method rather than repeating single-tactic lessons from other tracks.",
+      "thinkers": ["Alex Hormozi", "Russell Brunson", "Seth Godin", "Gary Vaynerchuk", "Byron Sharp", "Mark Ritson", "April Dunford", "Robert Cialdini"]
+    }
+  ]
+}

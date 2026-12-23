@@ -1,0 +1,18 @@
+{
+  "name": "marketers-guild",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Membership community + learning platform for people who love marketing.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "content:validate": "node scripts/validate-curriculum.mjs && node scripts/validate-lessons.mjs --quiet",
+    "content:stats": "node scripts/content-stats.mjs"
+  }
+}

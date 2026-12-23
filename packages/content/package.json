@@ -1,0 +1,17 @@
+{
+  "name": "@guild/content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency parser, validator and loader for the lesson library.",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.mjs"
+    },
+    "./node": {
+      "types": "./node.d.ts",
+      "default": "./node.mjs"
+    }
+  }
+}
