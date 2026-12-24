@@ -234,24 +234,6 @@
   opacity: 0.75;
   font-weight: 400;
 }
-.getting {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 8px;
-}
-.getting > span {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-.getting > :nth-child(n + 3) {
-  grid-column: 1 / -1;
-}
-.getting small {
-  color: var(--text-3);
-}
 .heard {
   display: flex;
   align-items: center;

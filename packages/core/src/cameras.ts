@@ -4,8 +4,9 @@
  */
 import { speakers } from './floor';
 import { byteToPeak, type Peaks } from './peaks';
+import { exactFps } from './time';
 import type { Range } from './transcripts';
-import type { FaceBox, FaceTrack, Ran } from './types';
+import type { Asset, FaceBox, FaceTrack, Ran } from './types';
 
 export interface Speaking extends Range {
   who: string;
@@ -21,6 +22,17 @@ export interface View extends Range {
 
 export interface Shot extends Range {
   assetId: string;
+}
+
+const RATES = [23.976, 24, 25, 29.97, 30, 50, 59.94, 60] as const;
+
+/** The frame of a cut from these cameras: the shape and the frame rate of the one with the most picture. Null when none of them has one. */
+export function frameLike(cameras: readonly Pick<Asset, 'width' | 'height' | 'fps'>[]): { width: number; height: number; fps?: number } | null {
+  const [largest] = [...cameras].sort((a, b) => b.width * b.height - a.width * a.height);
+  if (!largest?.width) return null;
+  const even = (side: number) => Math.round((side * 1080) / Math.min(largest.width, largest.height) / 2) * 2;
+  const fps = RATES.reduce<number>((best, rate) => (Math.abs(exactFps(rate) - largest.fps) < Math.abs(exactFps(best) - largest.fps) ? rate : best), RATES[0]);
+  return { width: even(largest.width), height: even(largest.height), ...(largest.fps ? { fps } : {}) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

@@ -109,7 +109,7 @@ export const soundTools = [
 function wayOf(by: 'microphones' | 'transcript' | 'mouths', cameras: { shows: string }[], microphones: string[], transcriptOf: string | undefined): CameraPlan['by'] {
   if (by === 'mouths') return by;
   const people = by === 'microphones' ? microphones : transcriptOf ? speakersIn(transcriptOf) : [];
-  if (people.length < 2) throw new ApiFailure('invalid', by === 'microphones' ? 'That needs the microphones of at least two people.' : 'That needs a transcript that tells at least two speakers apart.', 'Go by something else, or ask which recordings there are.', 0);
+  if (people.length < 2) throw new ApiFailure('invalid', by === 'microphones' ? 'That needs the microphones of at least two people.' : 'That needs a transcript that tells at least two speakers apart.', by === 'microphones' ? 'Go by something else, or ask which recordings there are.' : 'Get the words of one recording with transcribe, and have its voices told apart with tell_voices_apart.', 0);
   const unknown = cameras.find(({ shows }) => shows !== 'everybody' && !people.includes(shows));
   if (unknown) throw new ApiFailure('invalid', `"${unknown.shows}" is nobody whose voice can be told.`, `Use "everybody" or one of: ${people.join(', ')}.`, 0);
   return by === 'microphones' ? { microphones } : { transcript: transcriptOf! };

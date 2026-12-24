@@ -296,6 +296,8 @@ export interface FaceTrack {
   samples: FaceBox[][];
   /** The parts that were looked at, in seconds of the file. Left out: all of it. */
   ranges?: { start: number; end: number }[];
+  /** The parts in which the mouth of somebody who is alone in the picture was watched as well. Older looks left that out. */
+  mouths?: { start: number; end: number }[];
 }
 
 /** Two beats of a piece of music around which it sounds alike: what follows one can follow the other. Seconds in the file. */
@@ -1595,6 +1597,8 @@ export interface Ran {
   at: number;
   /** Seconds on that clock that go by in one second of the file. No two devices run quite alike. */
   pace: number;
+  /** Whom a camera shows, by name, as somebody said when the cameras were cut. Empty: everybody. */
+  shows?: string[];
 }
 
 /** A word nobody should hear. Kept by its place in the file, so that it is still found after a new transcript. */

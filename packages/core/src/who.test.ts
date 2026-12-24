@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { FaceBox } from './types';
-import { listenerFirst, tellingParts, whoIsWho, type Pointed } from './who';
+import { makeAsset, makeProject } from './defaults';
+import type { Asset, FaceBox, Project } from './types';
+import { listenerFirst, saidDuring, tellingParts, whoIsIn, whoIsWho, type Pointed } from './who';
 
 const EVERY = 0.2;
 type Place = [x: number, y: number, w: number, h: number];
@@ -129,6 +130,52 @@ describe('whose face it is', () => {
     expect(who.faceAt({ t: 58, x: 0.1, y: 0.5 })).toBeNull();
     // The picture that shows everybody.
     expect(who.angles[0]!.at).toBeLessThan(50);
+  });
+});
+
+describe('several cameras and a recorder that ran beside each other', () => {
+  /** Tom asks and Maya answers at length, on the clock of the recorder. The cameras were started one after the other and have no words. */
+  const words = [['Tom', 0, 10], ['Maya', 10, 40], ['Tom', 40, 50], ['Maya', 50, 100]].flatMap(([speaker, from, to]) => Array.from({ length: (Number(to) - Number(from)) * 2 }, (_, i) => ({ text: 'word', start: Number(from) + i / 2, end: Number(from) + i / 2 + 0.4, speaker: speaker as string })));
+  const BEGAN = { wide: 2, one: 4, two: 6 };
+  const voiceAt = (second: number) => words.find((w) => second >= w.start && second <= w.end)?.speaker;
+  /** `open` says how far a mouth is open while each of them speaks, face by face. */
+  const camera = (id: keyof typeof BEGAN, places: Place[], open: Record<string, number>[], name = `${id}.mp4`): Asset => makeAsset({
+    id, name, kind: 'video', duration: 90,
+    faces: { interval: EVERY, samples: Array.from({ length: 450 }, (_, i) => places.map(([x, y, w, h], f) => ({ x: x + 0.01 * Math.sin(i + f), y, w, h, talk: open[f]?.[voiceAt(i * EVERY + BEGAN[id]) ?? ''] ?? 0 }))) },
+  });
+  const cameras = (more: Partial<Record<keyof typeof BEGAN, Asset>> = {}): Asset[] => Object.values({ wide: camera('wide', WIDE, [{ Tom: 0.1 }, { Maya: 0.1 }]), one: camera('one', HIM, [{ Tom: 0.1 }]), two: camera('two', HER, [{ Maya: 0.1 }]), ...more });
+  const project = (files: Asset[], shows: Partial<Record<keyof typeof BEGAN, string[]>> = {}): Project => makeProject('Night Shift', 'edit', {
+    assets: Object.fromEntries([makeAsset({ id: 'recorder', name: 'recorder.wav', kind: 'audio', duration: 110 }), ...files].map((a) => [a.id, a])),
+    together: [{ id: 'evt', recordings: [{ assetId: 'recorder', at: 0, pace: 1 }, ...files.map((a) => ({ assetId: a.id, at: BEGAN[a.id as keyof typeof BEGAN], pace: 1, ...(shows[a.id as keyof typeof BEGAN] ? { shows: shows[a.id as keyof typeof BEGAN]! } : {}) }))] }],
+  });
+  const transcripts = { recorder: { assetId: 'recorder', language: 'en', provider: 'test', words } };
+  const shown = (project: Project) => Object.fromEntries(['wide', 'one', 'two'].map((id) => [id, whoIsIn(project, id, transcripts).angles.map((a) => a.people.map((p) => (p.by ? `${p.name} (${p.by})` : '?')).join(' + ')).join(' | ')]));
+
+  it('are told by the words of the recorder and the mouths in the pictures, not by who says the most', () => {
+    expect(shown(project(cameras()))).toEqual({ wide: 'Tom (heard) + Maya (heard)', one: 'Tom (heard)', two: 'Maya (heard)' });
+    expect(saidDuring(project(cameras()), 'one', transcripts)[0]).toMatchObject({ start: -4, speaker: 'Tom' });
+  });
+
+  it('show whoever is left over where a mouth cannot be seen, unless it moves with the voice of somebody else', () => {
+    expect(shown(project(cameras({ one: camera('one', HIM, []) })))).toMatchObject({ one: 'Tom (guess)', two: 'Maya (heard)' });
+    // A second camera on her, from the side.
+    expect(shown(project(cameras({ one: camera('one', HIM, [{ Maya: 0.015 }]) }))).one).toBe('?');
+    expect(shown(project(cameras({ one: camera('one', HIM, []), two: camera('two', HER, []) })))).toMatchObject({ one: '?', two: '?' });
+    expect(shown(project(cameras({ one: camera('one', HIM, [], 'B-cam Tom.mp4'), two: camera('two', HER, []) })))).toMatchObject({ one: 'Tom (guess)', two: 'Maya (guess)' });
+  });
+
+  it('show whom somebody said they do, also before anybody has looked for faces', () => {
+    const named = project(cameras({ one: camera('one', HIM, []), two: camera('two', HER, []) }), { wide: [], one: ['tom'], two: ['Maya'] });
+    expect(shown(named)).toMatchObject({ one: 'Tom (told)', two: 'Maya (told)' });
+    // A name by which nobody is heard says nothing.
+    expect(shown(project(cameras({ one: camera('one', HIM, []) }), { one: ['Speaker 1'] })).one).toBe('Tom (guess)');
+    const unseen = project(cameras().map(({ faces, ...a }) => a), { one: ['Tom'] });
+    expect([whoIsIn(unseen, 'one', transcripts).always?.name, whoIsIn(unseen, 'two', transcripts).always, whoIsIn(unseen, 'wide', transcripts).always]).toEqual(['Tom', undefined, undefined]);
+  });
+
+  it('leave one camera beside a recorder as it was: whoever is alone in it and speaks the most', () => {
+    const alone = project([{ ...camera('two', HER, []), scenes: [] }]);
+    expect(whoIsIn(alone, 'two', transcripts).angles[0]!.people[0]).toMatchObject({ name: 'Maya', by: 'heard' });
   });
 });
 

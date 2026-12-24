@@ -11,7 +11,9 @@ import { SLIP } from './glimpses';
 import type { Box } from './layout';
 import { STILL } from './motion';
 import { pictureOnCanvas, spotOnCanvas } from './picture';
+import { isNumbered, sameName } from './speakers';
 import { clipEnd, sourceTimeAt } from './timeline';
+import { ranWith, sameMoment } from './together';
 import { correctedWords, mergeRanges, type Range } from './transcripts';
 import type { Asset, FaceBox, FaceTrack, Project, Sequence, TranscriptWord } from './types';
 import { firstAbove } from './util';
@@ -64,6 +66,8 @@ export interface Who {
   names: (look: number) => readonly (string | undefined)[];
   /** The face that somebody means by a place in the picture at a second of the file. */
   faceAt: (point: Pick<Pointed, 't' | 'x' | 'y'>) => FaceOf | null;
+  /** The one person whom a camera shows from beginning to end while others show somebody else, and about where their face is. */
+  always?: { name: string; x: number; y: number };
 }
 
 /** A shot as it was looked at. */
@@ -255,8 +259,15 @@ function voicesByLook(words: readonly Spoken[], interval: number): Map<number, S
   return out;
 }
 
-/** Tells several people in one picture apart by whose mouth moves when. The surest comes first. */
-function byMouths({ shots, places }: Setup, samples: FaceTrack['samples'], heard: ReadonlyMap<number, ReadonlySet<string>>): { place: number; name: string }[] {
+interface Mouth {
+  place: number;
+  name: string;
+  /** How much more it moves with this voice than with the others. */
+  more: number;
+}
+
+/** Tells the people in one picture by whose mouth moves when, also somebody who is alone in it. The surest comes first. */
+function byMouths({ shots, places }: Setup, samples: FaceTrack['samples'], heard: ReadonlyMap<number, ReadonlySet<string>>, least = MOVES): Mouth[] {
   const sums = new Map<string, { of: number[]; looks: number }>();
   for (const { looks, at } of shots) {
     looks.forEach((look, i) => {
@@ -266,16 +277,18 @@ function byMouths({ shots, places }: Setup, samples: FaceTrack['samples'], heard
       samples[look]!.forEach((box, b) => at[i]![b]! >= 0 && (talk[at[i]![b]!] = box.talk ?? 0));
       const all = talk.reduce((sum, v) => sum + v, 0);
       const entry = sums.get(voice) ?? { of: places.map(() => 0), looks: 0 };
-      talk.forEach((v, p) => (entry.of[p]! += v - (all - v) / (places.length - 1)));
+      talk.forEach((v, p) => (entry.of[p]! += v - (all - v) / Math.max(1, places.length - 1)));
       entry.looks++;
       sums.set(voice, entry);
     });
   }
   const usual = [...sums].filter(([, { looks }]) => looks >= LOOKS).map(([name, { of, looks }]) => ({ name, of: of.map((v) => v / looks) }));
+  // There is no other mouth to compare this one with, only other voices.
+  if (places.length < 2 && usual.length < 2) return [];
   return usual.flatMap(({ name, of }) => {
     const others = usual.filter((u) => u.name !== name);
     return of.map((own, place) => ({ name, place, more: own - (others.length ? others.reduce((sum, u) => sum + u.of[place]!, 0) / others.length : 0) }));
-  }).filter(({ more }) => more >= MOVES).sort((a, b) => b.more - a.more);
+  }).filter(({ more }) => more >= least).sort((a, b) => b.more - a.more);
 }
 
 /** The places of two people who sit apart, from left to right. */
@@ -298,18 +311,36 @@ function onTheLeft(cast: readonly Cast[], [a, b]: readonly string[]): string | n
   return Math.min(first, second) <= -ASIDE && Math.max(first, second) >= ASIDE ? (first < second ? a! : b!) : null;
 }
 
+/** What is known about a camera because others ran beside it. */
+export interface Beside {
+  /** Whom it shows, as somebody said when the cameras were cut. Empty for everybody, left out while nobody has said it. */
+  shows?: readonly string[] | undefined;
+  /** Whom it probably shows when it shows one person. */
+  likely: () => string | null;
+}
+
+/** One shot from the beginning to the end. */
+const NO_CUTS: readonly number[] = [];
+/** Where a face probably is as long as nobody has looked for it. */
+const MIDDLE = { x: 0.5, y: 0.45 };
+
 /** `words` name whoever speaks the way the project calls them. */
-export function whoIsWho({ faces, scenes, duration }: Filmed, words: readonly Spoken[], pointed: readonly Pointed[] = []): Who {
-  // Without knowing where the camera changes, two people who take turns in the picture would be one.
-  if (!faces || !scenes) return { angles: [], names: () => [], faceAt: () => null };
+export function whoIsWho({ faces, scenes, duration }: Filmed, words: readonly Spoken[], pointed: readonly Pointed[] = [], beside?: Beside): Who {
+  // Without knowing where the camera changes, two people who take turns in the picture would be one. One of several cameras is left running.
+  const cuts = scenes ?? (beside && NO_CUTS);
+  const shows = beside?.shows ?? [];
+  if (!faces || !cuts) return { angles: [], names: () => [], faceAt: () => null, ...(shows.length === 1 && !cuts?.length ? { always: { name: shows[0]!, ...MIDDLE } } : {}) };
   const { interval, samples } = faces;
-  const setups = setupsIn(faces, scenes, duration);
+  const setups = setupsIn(faces, cuts, duration);
   const told = pointed.flatMap(({ name, ...point }) => {
     const face = faceIn(setups, faces, point);
     return face ? [{ ...face, name }] : [];
   });
   const voices = mainVoices(words);
   const heard = voices.length > 1 ? voicesByLook(words, interval) : null;
+  // It films the same people whoever speaks, so how much somebody says beside their picture means nothing.
+  const running = beside && !cuts.length ? beside : null;
+  const able = shows.length ? voices.filter((v) => shows.includes(v)) : voices;
   const alone = setups.filter((s) => s.places.length === 1).map((setup) => ({ setup, spoken: spokenIn(words, setup.shots) }));
 
   const cast = setups.flatMap((setup): Cast[] => {
@@ -320,7 +351,16 @@ export function whoIsWho({ faces, scenes, duration }: Filmed, words: readonly Sp
       if (name) row.forEach((who, p) => who?.name === name && (row[p] = undefined));
       row[place] = { name: name || null, by: 'told' };
     }
+    if (row.length === 1 && shows.length === 1) row[0] ??= { name: shows[0]!, by: 'told' };
     if (!heard) return [{ setup, row }];
+    if (row.length === 1 && running) {
+      const [mouth] = byMouths(setup, samples, heard, MOVES / 3);
+      const sure = mouth && mouth.more >= MOVES;
+      const name = sure ? mouth.name : running.likely();
+      // Not when the mouth moves with another voice, however little.
+      if (name && (!mouth || mouth.name === name)) row[0] ??= { name, by: sure ? 'heard' : 'guess' };
+      return [{ setup, row }];
+    }
     if (row.length === 1) {
       const { spoken } = alone.find((a) => a.setup === setup)!;
       const more = talksMore(spoken, alone.reduce((sum, a) => (a.setup === setup ? sum : new Map([...sum, ...[...a.spoken].map(([name, v]) => [name, v + (sum.get(name) ?? 0)] as const)])), new Map<string, number>()));
@@ -330,11 +370,11 @@ export function whoIsWho({ faces, scenes, duration }: Filmed, words: readonly Sp
       if (!row[0] && name) row[0] = { name, by: 'heard' };
       return [{ setup, row }];
     }
-    const free = () => voices.filter((v) => !row.some((who) => who?.name === v));
+    const free = () => able.filter((v) => !row.some((who) => who?.name === v));
     for (const { place, name } of byMouths(setup, samples, heard)) if (!row[place] && free().includes(name)) row[place] = { name, by: 'heard' };
     // Whoever is left over has the face that is left over.
     const [open, left] = [row.flatMap((who, p) => (who ? [] : [p])), free()];
-    if (row.filter((who) => !who || who.name).length === voices.length && open.length === 1 && left.length === 1) row[open[0]!] = { name: left[0]!, by: own.length ? 'told' : 'heard' };
+    if (row.filter((who) => !who || who.name).length === able.length && open.length === 1 && left.length === 1) row[open[0]!] = { name: left[0]!, by: own.length ? 'told' : 'heard' };
     return [{ setup, row }];
   });
 
@@ -350,7 +390,11 @@ export function whoIsWho({ faces, scenes, duration }: Filmed, words: readonly Sp
   const order = cast.map(({ setup: { places } }) => [...places.keys()].sort((p, q) => places[p]!.x - places[q]!.x));
   const shots = cast.flatMap((c) => c.setup.shots.map((shot) => ({ shot, row: c.row }))).sort((a, b) => a.shot.start - b.shot.start);
   const starts = shots.map(({ shot }) => shot.start);
+  const [only, another] = cast;
+  const [face, second] = only?.setup.places ?? [];
+  const name = only ? only.row[0]?.name : shows.length === 1 && shows[0];
   return {
+    ...(running && name && !another && !second ? { always: { name, ...(face ? { x: face.x, y: face.y } : MIDDLE) } } : {}),
     angles: cast.map(({ setup, row }, a) => {
       const look = bestSeen(setup, samples);
       const seen = placesAt(setup, samples, look);
@@ -403,15 +447,53 @@ export function listenerFirst({ angles }: Who, words: readonly Spoken[], { start
   return null;
 }
 
-type Known = Pick<Project, 'assets' | 'brand' | 'fixes' | 'people' | 'voices' | 'knownFaces'>;
+type Known = Pick<Project, 'assets' | 'brand' | 'fixes' | 'people' | 'voices' | 'knownFaces' | 'together'>;
 
-/** Who is who in a recording of a project, with everything that was said and pointed out in it. */
-export function whoIsIn(project: Known, assetId: string, transcripts: Transcripts): Who {
+/**
+ * What was said while a recording ran, on its own clock. A camera often has no words of its own, or they do not say who speaks: then the recording that
+ * ran beside it and tells the voices apart speaks for it.
+ */
+export function saidDuring(project: Known, assetId: string, transcripts: Transcripts): readonly Spoken[] {
+  const wordsOf = (id: string) => correctedWords(project, id, transcripts[id]?.words ?? []);
+  const own = wordsOf(assetId);
+  if (mainVoices(own).length > 1) return own;
+  const event = ranWith(project, assetId);
+  const here = event.find((r) => r.assetId === assetId);
+  const [best] = event.flatMap((r) => (r === here ? [] : [{ r, words: wordsOf(r.assetId) }])).filter(({ words }) => mainVoices(words).length > 1).sort((a, b) => b.words.length - a.words.length);
+  return here && best ? best.words.map((w) => ({ ...w, start: sameMoment(best.r, here, w.start), end: sameMoment(best.r, here, w.end) })) : own;
+}
+
+const partsOf = (name: string): string[] => name.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((part) => part.length > 1);
+/** Whose name is in the name of a file, when it is that of one person: "B-cam Tom.mp4". */
+function namedIn(file: string, people: readonly string[]): string | null {
+  const parts = new Set(partsOf(file));
+  const [one, another] = people.filter((name) => !isNumbered(name) && partsOf(name).some((part) => parts.has(part)));
+  return one && !another ? one : null;
+}
+
+/** Who is who in a recording of a project, with everything that was said and pointed out in it, and what is known from the cameras that ran beside it. */
+export const whoIsIn = (project: Known, assetId: string, transcripts: Transcripts): Who => lookedInto(project, assetId, transcripts, true);
+
+function lookedInto(project: Known, assetId: string, transcripts: Transcripts, askOthers: boolean): Who {
   const found = project.assets[assetId];
   // Inside an edit, reading thousands of faces through the draft would take seconds.
   const asset = found && isDraft(found) ? original(found)! : found;
   const pointed = (project.knownFaces?.[assetId] ?? []).flatMap(({ person, ...at }) => (person && !project.people?.[person] ? [] : [{ ...at, name: person ? project.people![person]!.name : '' }]));
-  return whoIsWho(asset ?? { duration: 0 }, correctedWords(project, assetId, transcripts[assetId]?.words ?? []), pointed);
+  const words = saidDuring(project, assetId, transcripts);
+  const event = ranWith(project, assetId);
+  const others = event.filter((r) => r.assetId !== assetId && project.assets[r.assetId]?.kind === 'video');
+  if (!asset || !others.length) return whoIsWho(asset ?? { duration: 0 }, words, pointed);
+  const heard = [...new Set(words.flatMap((w) => w.speaker ?? []))];
+  const said = event.find((r) => r.assetId === assetId)?.shows ?? [];
+  const shows = said.flatMap((name) => heard.find((h) => sameName(h, name)) ?? []);
+  // Of several people, the one whom no other camera has for itself.
+  const leftOver = () => {
+    const taken = others.map((r) => lookedInto(project, r.assetId, transcripts, false).always?.name);
+    const [one, another] = mainVoices(words).filter((name) => !taken.includes(name));
+    return one && !another ? one : null;
+  };
+  // Names that nobody is heard by any more say nothing.
+  return whoIsWho(asset, words, pointed, { shows: shows.length === said.length ? shows : [], likely: () => namedIn(asset.name, heard) ?? (askOthers ? leftOver() : null) });
 }
 
 const holds = ({ cx, cy, width, height }: Box, x: number, y: number): boolean => Math.abs(x - cx) < width / 2 && Math.abs(y - cy) < height / 2;
@@ -430,15 +512,17 @@ export function shownAt(project: Known & Pick<Project, 'sequences'>, seq: Sequen
       const clip = clipAtFrame(whole, frame - whole.start);
       const box = roughBox(project, seq, clip);
       const asset = project.assets[whole.assetId ?? ''];
-      if (box && whole.kind === 'video' && asset?.faces?.samples.length) {
-        const look = lookNear(asset, sourceTimeAt(whole, frame - whole.start, seq.fps));
+      if (box && whole.kind === 'video' && asset) {
+        const { names, always } = castIn(asset.id);
+        const look = asset.faces?.samples.length ? lookNear(asset, sourceTimeAt(whole, frame - whole.start, seq.fps)) : -1;
+        const found = (look < 0 ? [] : names(look)).map((name, i) => ({ ...asset.faces!.samples[look]![i]!, name }));
         const map = pictureOnCanvas({ clip, motion: STILL, sourceTime: 0 }, asset, seq);
-        castIn(asset.id).names(look).forEach((name, i) => {
-          const { x, y } = asset.faces!.samples[look]![i]!;
+        // Whoever has a camera to themselves is there as well where nobody looked, or while they turn their head away.
+        for (const { x, y, name } of found.length || !always ? found : [always]) {
           const at = spotOnCanvas(map, { x, y, width: 0, height: 0, turn: 0 });
           const visible = at.cx > 0 && at.cx < seq.width && at.cy > 0 && at.cy < seq.height && holds(upright(box), at.cx, at.cy) && !over.some((o) => holds(o, at.cx, at.cy));
           if (visible) seen.push(name);
-        });
+        }
       }
       if (box && hides(clip, project.assets)) over.push(upright(box));
     }

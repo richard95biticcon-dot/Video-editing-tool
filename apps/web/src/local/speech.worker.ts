@@ -1,11 +1,11 @@
 /** Writes down what is said in a recording, with a time for every word. */
 import type { TranscriptWord } from '@cutroom/core';
-import { ALL_FORMATS, AudioSampleSink, Input, UrlSource } from 'mediabunny';
 import wasmLoader from 'onnxruntime-web/ort-wasm-simd-threaded.asyncify.mjs?url';
 import wasm from 'onnxruntime-web/ort-wasm-simd-threaded.asyncify.wasm?url';
 import { Refusal, serve, type Tell } from './calls';
 import type { WhisperSize } from './index';
 import { MODEL_CACHE } from './models';
+import { soundOf } from './sound';
 import { cutAt, isSilent, LONGEST_PIECE, onTime, RATE, remark, together, wordsOf, type Heard, type Listener } from './speech';
 
 const MB = 1024 * 1024;
@@ -70,39 +70,6 @@ async function whisper(size: WhisperSize, onCard: boolean, tell: Tell, instead =
     return chunks;
   };
   return { language, knows: (code) => `<|${code}|>` in ids, words };
-}
-
-/** The sound as one channel with the rate the model expects, in stretches as they come from the file. */
-async function* soundOf(url: string): AsyncGenerator<{ samples: Float32Array; end: number; total: number }> {
-  const input = new Input({ source: new UrlSource(url), formats: ALL_FORMATS });
-  const track = await input.getPrimaryAudioTrack().catch(() => null);
-  if (!track || !(await track.canDecode())) throw new Refusal('The sound of this file could not be read.', 'Wait until it is prepared, or import it again.');
-  const total = await track.computeDuration();
-  let position = 0;
-  let sum = 0;
-  let count = 0;
-  for await (const sample of new AudioSampleSink(track).samples()) {
-    const { numberOfFrames: frames, numberOfChannels: channels, sampleRate } = sample;
-    const planes = Array.from({ length: channels }, (_, planeIndex) => {
-      const plane = new Float32Array(frames);
-      sample.copyTo(plane, { planeIndex, format: 'f32-planar' });
-      return plane;
-    });
-    sample.close();
-    const out: number[] = [];
-    const step = RATE / sampleRate;
-    for (let i = 0; i < frames; i++) {
-      for (const plane of planes) sum += plane[i]! / channels;
-      count++;
-      position += step;
-      if (position < 1) continue;
-      position -= 1;
-      out.push(sum / count);
-      sum = 0;
-      count = 0;
-    }
-    yield { samples: Float32Array.from(out), end: sample.timestamp + frames / sampleRate, total };
-  }
 }
 
 /** Goes through a recording piece by piece. */

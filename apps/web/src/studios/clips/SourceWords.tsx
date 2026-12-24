@@ -1,37 +1,26 @@
-import { languageName, type Asset, type Job } from '@cutroom/core';
+import { languageName, type Asset } from '@cutroom/core';
 import { Captions, Check, Play, RotateCcw, Sparkles } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { ensureTranscripts } from '../../ai/actions';
 import type { MakeRequest } from '../../ai/generate';
 import { inPlaceOf, saveFix } from '../../editor/panels/transcript/fixes';
-import { isRunning, OwnTranscript, transcriptName, useLastTry, useListening, VoicesApart, WentWrong } from '../../editor/panels/transcript/Listening';
+import { Getting, isRunning, KEEPS_ON, OwnTranscript, transcriptName, useLastTry, useListening, VoicesApart, WentWrong } from '../../editor/panels/transcript/Listening';
+import { HowMany } from '../../editor/panels/transcript/TellApart';
 import { doubtsIn, sameElsewhere, textOf, type Span, type SpokenWord } from '../../editor/panels/transcript/text';
 import { ModelSelect, useEstimate, useModel } from '../../kit';
 import { money, plural } from '../../lib/format';
-import { showError, toast } from '../../state/app';
+import { toast } from '../../state/app';
 import { endCoalescing, run, useProject, useProjectStore } from '../../state/project';
-import { cancelJob } from '../../state/tasks';
-import { Button, Chips, Field, Input, Popover, Progress, Row, Select, Spinner, Tag, TextArea } from '../../ui';
+import { Button, Chips, Field, Input, Popover, Row, Select, Tag, TextArea } from '../../ui';
 import { LANGUAGES } from './languages';
 import { pauseStage, playStage } from './playback';
 import css from './source.module.css';
-
-/** While somebody listens. */
-function Getting({ job }: { job: Job }) {
-  return (
-    <div className={css.getting} role="status">
-      <span><Spinner size={13} /> {job.message ?? (job.status === 'queued' ? 'Waiting for its turn' : 'Listening to the recording')}</span>
-      <Button size="sm" variant="ghost" onClick={() => void cancelJob(job.id).catch(showError)}>Stop</Button>
-      <Progress value={job.progress} tone="ai" />
-      <small>You can go on with something else. It keeps running while this window is open.</small>
-    </div>
-  );
-}
 
 /** Gets the transcript: where nobody has listened to the recording yet, or once more with another model. `onStarted` also comes when a file was taken instead. */
 export function GetWords({ asset, again, onStarted }: { asset: Asset; again?: boolean; onStarted?: () => void }) {
   const [modelId, setModelId] = useState<string | null>(null);
   const [language, setLanguage] = useState('auto');
+  const [people, setPeople] = useState<number>();
   const model = useModel('transcribe', modelId);
   const { job, busy, start } = useListening([asset]);
   const ready = asset.hasAudio && asset.duration > 0;
@@ -40,22 +29,23 @@ export function GetWords({ asset, again, onStarted }: { asset: Asset; again?: bo
   const listen = () => start(async () => {
     if (!model) return;
     onStarted?.();
-    await ensureTranscripts([asset.id], { modelId: model.id, quiet: 'also failures', ...(again ? { again } : {}), ...(language === 'auto' ? {} : { language }), ...(typeof usd === 'number' ? { approvedUsd: usd } : {}) });
+    await ensureTranscripts([asset.id], { modelId: model.id, quiet: 'also failures', ...(again ? { again } : {}), ...(language === 'auto' ? {} : { language }), ...(people ? { people } : {}), ...(typeof usd === 'number' ? { approvedUsd: usd } : {}) });
   });
-  if (isRunning(job)) return <Getting job={job} />;
+  if (isRunning(job)) return <Getting job={job}>{KEEPS_ON}</Getting>;
   return (
     <div className={css.form}>
       {!again && <p>With the words of the recording, moments are found for you and clips get captions.</p>}
       <WentWrong job={job} model={model} />
       <Row label="Listen with"><ModelSelect capability="transcribe" value={model?.id ?? null} onChange={setModelId} /></Row>
       <Row label="Language"><Select label="Language" value={language} onChange={setLanguage} options={[{ value: 'auto', label: 'Find out by itself' }, ...LANGUAGES]} /></Row>
+      {model?.params.some((p) => p.key === 'people') && <HowMany value={people} onChange={setPeople} />}
       <Button variant="ai" block busy={busy} disabled={!request || !!error} icon={<Sparkles size={14} />} onClick={listen}>
         {again ? 'Listen again' : 'Get the words'}{usd !== undefined && usd !== null && <span className={css.price}>{usd === 0 ? 'free' : money(usd)}</span>}
       </Button>
       {asset.hasAudio && <OwnTranscript asset={asset} {...(onStarted ? { onDone: onStarted } : {})} />}
       <small>
         {error ? error.message : !asset.hasAudio ? 'This recording has no sound.' : !ready ? 'You can start as soon as the file is ready.'
-          : model?.inBrowser ? 'Runs on this computer: nothing is uploaded and it costs nothing. It is slower, and does not tell speakers apart.'
+          : model?.inBrowser ? 'Runs on this computer: nothing is uploaded and it costs nothing. It is slower, and tells voices apart only by how they sound: surer when you say how many people speak.'
             : `${model?.voicesApart ? 'Tells speakers apart.' : 'Does not tell speakers apart.'} Names to spell right are passed along.`}
       </small>
       <VoicesApart model={model} onPick={setModelId} />
@@ -87,7 +77,7 @@ export function WordsCard({ asset, words }: { asset: Asset; words: SpokenWord[] 
       </header>
       {!words || !transcript ? <GetWords asset={asset} /> : (
         <>
-          {isRunning(job) ? <Getting job={job} /> : (
+          {isRunning(job) ? <Getting job={job}>{KEEPS_ON}</Getting> : (
             <p className={css.heard}><Check size={13} /> {words.length.toLocaleString('en')} words{people > 1 ? `, ${people} speakers` : ''}{languageName(transcript.language) && `, ${languageName(transcript.language)}`}{transcript.provider === 'file' && ', from a file'}</p>
           )}
           {transcript.provider === 'file' && !isRunning(job) && <small className={css.rough}>When each word is said was worked out from the times of the lines. Cuts are a little more exact after listening to the recording itself.</small>}

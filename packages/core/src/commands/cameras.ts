@@ -1,11 +1,12 @@
 /** Edits for recordings of the same event: lining them up, one cut from several cameras, and changing the camera by hand. */
 import { z } from 'zod';
 import type { Match } from '../align';
+import { frameLike } from '../cameras';
 import { isKeptClosed } from '../closed';
 import { makeClip, makeSequence, numbered } from '../defaults';
 import { exactFps } from '../time';
 import { clipEnd, insertClip, isFree, removeClip, sourceSpan, splitClip, trimHead, withPartners, type ClipLocation } from '../timeline';
-import { alongside, knownMatch, noteTogether, ranWith } from '../together';
+import { alongside, knownMatch, noteShown, noteTogether, ranWith } from '../together';
 import type { Asset, Clip, Ran, Track, TrackRole } from '../types';
 import { clone } from '../util';
 import { command, CommandError, type CommandContext } from './define';
@@ -30,16 +31,6 @@ function ownEffects(ctx: CommandContext, clip: Clip): void {
     effect.id = id;
   }
 }
-
-/** The size of a sequence in the shape of some footage. */
-function sizeFor({ width, height }: Asset): { width: number; height: number } {
-  const scale = 1080 / Math.min(width, height);
-  return { width: Math.round((width * scale) / 2) * 2, height: Math.round((height * scale) / 2) * 2 };
-}
-
-const RATES = [23.976, 24, 25, 29.97, 30, 50, 59.94, 60] as const;
-/** The frame rate a sequence can have that comes closest to that of a file. */
-const nearestRate = (fps: number): number => RATES.reduce((best, rate) => (Math.abs(exactFps(rate) - fps) < Math.abs(exactFps(best) - fps) ? rate : best));
 
 const bareName = (name: string): string => name.replace(/\.\w{2,4}$/, '');
 
@@ -165,22 +156,25 @@ export const cameraCommands = [
     description: 'Makes a sequence from recordings of the same event: one camera after the other on the main track, with the chosen sounds under every shot. Everything in it is an ordinary clip.',
     input: z.object({
       name: z.string().max(200).default('Several cameras'),
-      recordings: z.array(z.object({ assetId: z.string(), at: z.number().describe('When it began, in seconds on a clock that all of them share.'), pace })).min(2),
+      recordings: z.array(z.object({
+        assetId: z.string(), at: z.number().describe('When it began, in seconds on a clock that all of them share.'), pace,
+        shows: z.array(z.string().trim().min(1).max(80)).max(20).optional().describe('Whom a camera shows, by name. An empty list: everybody.'),
+      })).min(2),
       shots: z.array(z.object({ assetId: z.string(), start: z.number(), end: z.number() })).min(1).describe('Seconds on the shared clock, in order.'),
       sounds: z.array(z.string()).min(1).describe('The recordings that are heard.'),
     }),
     run(ctx, input) {
       const [first, ...others] = input.recordings as [Ran, ...Ran[]];
       for (const other of others) noteTogether(ctx.project, first.assetId, other.assetId, { offset: (other.at - first.at) / first.pace, pace: other.pace / first.pace }, () => ctx.newId('evt'));
+      noteShown(ctx.project, input.recordings);
       const ran = (assetId: string): Ran => {
         const found = input.recordings.find((r) => r.assetId === assetId);
         if (!found) throw new CommandError(`"${ctx.asset(assetId).name}" is not among the recordings.`);
         return found;
       };
-      const cameras = input.shots.map((s) => ctx.asset(s.assetId));
-      const largest = cameras.reduce((a, b) => (b.width * b.height > a.width * a.height ? b : a));
-      if (!largest.width) throw new CommandError(`"${largest.name}" has no picture.`, 'Shots need recordings of cameras.');
-      const seq = makeSequence({ id: ctx.newId('seq'), name: numbered(input.name, Object.values(ctx.project.sequences)), ...sizeFor(largest), ...(largest.fps ? { fps: nearestRate(largest.fps) } : {}), createdAt: ctx.now });
+      const frame = frameLike(input.shots.map((s) => ctx.asset(s.assetId)));
+      if (!frame) throw new CommandError(`"${ctx.asset(input.shots[0]!.assetId).name}" has no picture.`, 'Shots need recordings of cameras.');
+      const seq = makeSequence({ id: ctx.newId('seq'), name: numbered(input.name, Object.values(ctx.project.sequences)), ...frame, createdAt: ctx.now });
       for (const track of seq.tracks) track.id = ctx.newId('trk');
       ctx.project.sequences[seq.id] = seq;
       ctx.project.activeSequenceId = seq.id;

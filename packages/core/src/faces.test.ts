@@ -28,6 +28,21 @@ describe('addFaces', () => {
   it('needs no ranges any more once everything was searched', () => {
     expect(addFaces(track({ start: 0, end: 50 }), track({ start: 50, end: 100 }), 100).ranges).toBeUndefined();
   });
+
+  it('looks again where nobody watched the mouth of somebody who is alone, and keeps that', () => {
+    const old: FaceTrack = { interval: 1, samples: Array.from({ length: 100 }, () => [face]) };
+    const look = (...ranges: { start: number; end: number }[]): FaceTrack => ({ ...track(...ranges), samples: track(...ranges).samples.map((s) => s.map((f) => ({ ...f, talk: 0.3 }))), mouths: ranges });
+    expect(unseen(film(old), [{ start: 10, end: 20 }])).toEqual([]);
+    expect(unseen(film(old), [{ start: 10, end: 20 }], true)).toEqual([{ start: 10, end: 20 }]);
+    const partly = addFaces(old, look({ start: 10, end: 20 }), 100);
+    expect([partly.samples[15]![0]!.talk, partly.samples[50]![0]!.talk, partly.ranges]).toEqual([0.3, undefined, undefined]);
+    expect(unseen(film(partly), [{ start: 5, end: 25 }], true)).toEqual([{ start: 5, end: 10 }, { start: 20, end: 25 }]);
+    const all = addFaces(partly, look({ start: 0, end: 100 }), 100);
+    expect(unseen(film(all), [{ start: 0, end: 100 }], true)).toEqual([]);
+    // A look that knows less does not take the place of it.
+    expect(addFaces(all, track({ start: 0, end: 50 }), 100)).toBe(all);
+    expect(facesIn(partly, { start: 15, end: 45 }).mouths).toEqual([{ start: 0, end: 5 }]);
+  });
 });
 
 describe('facesIn', () => {

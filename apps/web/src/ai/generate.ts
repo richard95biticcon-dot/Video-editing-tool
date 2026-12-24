@@ -12,6 +12,7 @@ import { jobDone, setJobs, useApp } from '../state/app';
 import { fetchTranscript, getProject, importAssets, run } from '../state/project';
 import { expectNumber, isLong, ownFailures, quietJobs, runTask, type Work } from '../state/tasks';
 import { addCutout, cutoutName, whenUsable } from '../state/uploads';
+import { addVoices } from './apart';
 
 export type MakeRequest = Omit<EstimateRequest, 'projectId' | 'approvedUsd'>;
 
@@ -267,6 +268,8 @@ function makeHere(modelId: string, request: MakeRequest, title: string, signal?:
         const transcript = await transcribeHere(asset, { ...(params.language && params.language !== 'auto' ? { language: String(params.language) } : {}), ...(params.size ? { size: params.size as WhisperSize } : {}) }, tools);
         await api.saveTranscript(getProject().id, asset.id, transcript);
         await fetchTranscript(asset.id);
+        // The words are there either way. Without voices, the card that shows them says so and offers it again.
+        if (params.people !== '1') await addVoices(asset, transcript, Number(params.people) || undefined, tools).catch((error: unknown) => tools.signal.aborted && Promise.reject(error as Error));
         return getProject().assets[asset.id] ?? asset;
       }
       case 'local/flat-background':

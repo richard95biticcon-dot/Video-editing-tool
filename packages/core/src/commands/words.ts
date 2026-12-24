@@ -10,6 +10,7 @@ import { freeColor, giveTurn, isNumbered, personNamed, sameName, stretchesOf } f
 import { exactFps } from '../time';
 import { chooseNumbers, chooseStrong } from '../strong';
 import { clipEnd, findClip, sequenceDuration } from '../timeline';
+import { renameShown } from '../together';
 import { correctedWords, timelineWords } from '../transcripts';
 import type { Clip, Person, Project, Track, TranscriptWord } from '../types';
 import { clone } from '../util';
@@ -88,9 +89,14 @@ function claim(ctx: CommandContext, voice: string, person: Person, scripts: Scri
   return found;
 }
 
+const howToSay = (ctx: CommandContext): string => ctx.actor === 'ai'
+  ? 'Have the voices told apart with tell_voices_apart, or say who speaks where with set_speaker.'
+  : 'Have the voices told apart under Speakers in the script, or select there what somebody says and choose "Who says this".';
+const unsaid = (ctx: CommandContext): CommandError => new CommandError('Nobody has said who speaks yet.', howToSay(ctx));
+
 function unknownVoice(ctx: CommandContext, name: string): CommandError {
   const names = voicesHeard(scriptsOf(ctx));
-  return new CommandError(`Nobody called "${name}" is heard.`, names.length ? `Speakers: ${names.join(', ')}.` : 'The transcripts do not tell speakers apart. Say who speaks where with set_speaker.');
+  return new CommandError(`Nobody called "${name}" is heard.`, names.length ? `Speakers: ${names.join(', ')}.` : howToSay(ctx));
 }
 
 /** The person behind a name. A voice that only has a number so far becomes a person under that number. */
@@ -240,6 +246,7 @@ export const wordCommands = [
         if (everywhere || id === input.assetId) for (const face of faces) if (person && face.person === person.id) face.person = target.id;
       }
       if (!joins) target.name = input.name;
+      renameShown(project, before?.name ?? input.speaker, target.name, input.assetId);
       if (before && everywhere) relabel(ctx, before, target);
       settle(ctx);
       return { speaker: target.name, joined: joins };
@@ -293,9 +300,7 @@ export const wordCommands = [
       const tracks = ctx.seq.tracks.filter((t) => t.role === 'captions' && t.clips.length);
       if (!tracks.length) throw new CommandError('There are no captions yet.', 'Make them first with add_captions.');
       for (const track of tracks) ctx.assertEditable(track);
-      if (input.on && !knowSpeakers(ctx)) {
-        throw new CommandError('Nobody has said who speaks yet.', ctx.actor === 'ai' ? 'Transcribe with a service that tells speakers apart, or mark who speaks in the script (set_speaker).' : 'Say it in the Transcript panel, or have it written down by a model that tells voices apart.');
-      }
+      if (input.on && !knowSpeakers(ctx)) throw unsaid(ctx);
       if (input.on) settle(ctx);
       for (const track of tracks) colorBySpeaker(ctx, track, input.on);
       return { on: input.on, speakers: input.on ? Object.values(ctx.project.people ?? {}).map(({ name, color }) => ({ name, color })) : [] };
@@ -310,9 +315,10 @@ export const wordCommands = [
       const words = timelineWords(ctx.project, ctx.seq, ctx.transcripts);
       const heard = [...new Set(words.flatMap((w) => w.speaker ?? []))];
       const wanted = input.speakers?.map((name) => heard.find((h) => sameName(h, name)) ?? name) ?? heard;
-      for (const name of input.speakers ? wanted : []) if (!heard.includes(name)) throw new CommandError(`"${name}" does not speak on this sequence.`, heard.length ? `Heard here: ${heard.join(', ')}.` : 'Nobody has said who speaks yet; use set_speaker.');
+      for (const name of input.speakers ? wanted : []) if (!heard.includes(name)) throw new CommandError(`"${name}" does not speak on this sequence.`, heard.length ? `Heard here: ${heard.join(', ')}.` : howToSay(ctx));
       const nameless = wanted.filter(isNumbered);
-      if (!wanted.length || nameless.length === wanted.length) throw new CommandError(nameless.length ? 'These speakers have no names yet.' : 'Nobody has said who speaks yet.', nameless.length ? 'Name them first with name_speaker.' : 'Say it with set_speaker.');
+      if (!wanted.length) throw unsaid(ctx);
+      if (nameless.length === wanted.length) throw new CommandError('These speakers have no names yet.', 'Name them first with name_speaker.');
       if (nameless.length) ctx.note(`${nameless.join(' and ')} got no label, because ${nameless.length > 1 ? 'they have no names' : 'there is no name'} yet.`);
       const titles = ctx.seq.tracks.flatMap((t) => t.clips.filter((c) => c.text));
       const addText = graphicsCommands.find((c) => c.name === 'add_text')!;

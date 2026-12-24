@@ -82,11 +82,6 @@
 .form b {
   font-weight: 600;
 }
-.busy {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
 .price {
   padding-left: 6px;
   opacity: 0.75;
@@ -94,6 +89,11 @@
 }
 
 /* Who speaks */
+.several {
+  display: grid;
+  gap: 8px;
+  padding: 10px 6px 12px;
+}
 .anchor {
   position: fixed;
   width: 0;

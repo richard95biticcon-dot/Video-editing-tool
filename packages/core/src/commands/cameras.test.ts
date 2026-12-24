@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { describeSequence } from '../describe';
 import { ranWith, sameMoment } from '../together';
 import { sourceTimeAt } from '../timeline';
-import type { Clip } from '../types';
+import type { Clip, Transcript } from '../types';
 import { undo } from '../history';
 import { Editor } from './testing';
 
@@ -11,8 +11,8 @@ import { Editor } from './testing';
  * "ben" at 40.
  */
 const BEGAN = { left: 10, right: 14.02, anna: 3.0137, ben: 40 };
-function film() {
-  const e = new Editor();
+function film(transcripts: Record<string, Transcript> = {}) {
+  const e = new Editor({ transcripts });
   const file = (id: keyof typeof BEGAN, kind: 'video' | 'audio', duration: number) => ({ ...e.project.assets[kind === 'video' ? 'ast_wide' : 'ast_voice']!, id, name: `${id}.${kind === 'video' ? 'mp4' : 'wav'}`, duration });
   e.project = { ...e.project, assets: { ...e.project.assets, left: file('left', 'video', 60), right: file('right', 'video', 60), anna: file('anna', 'audio', 90), ben: file('ben', 'audio', 20) } };
   return e;
@@ -176,6 +176,56 @@ describe('cut_cameras', () => {
     expect(voices.map((t) => t.clips.length)).toEqual([6, 4]);
     expect(voices[1]!.clips[0]!.start).toBe(300);
     for (const track of voices) for (const clip of track.clips) expect(e.track('main').clips.find((c) => c.linkId === clip.linkId)!.start).toBeLessThanOrEqual(clip.start);
+  });
+});
+
+describe('whom a camera shows', () => {
+  /** On the clock of the talk, "Speaker 2" is heard from 30 to 40 and "Speaker 1" from 40 to 60, both by one microphone. */
+  const words = Array.from({ length: 60 }, (_, i) => ({ text: `w${i}`, start: 30 - BEGAN.anna + i / 2, end: 30.4 - BEGAN.anna + i / 2, speaker: i < 20 ? 'Speaker 2' : 'Speaker 1' }));
+  function talk(shows: boolean) {
+    const e = film({ anna: { assetId: 'anna', language: 'en', provider: 'test', words } });
+    const whom: Record<string, string[]> = { left: ['Speaker 1'], right: ['Speaker 2'] };
+    const recordings = (['left', 'right', 'anna'] as const).map((assetId) => ({ assetId, at: BEGAN[assetId], ...(shows && whom[assetId] ? { shows: whom[assetId] } : {}) }));
+    e.run('cut_cameras', { recordings, shots: Array.from({ length: 6 }, (_, i) => ({ assetId: i % 2 ? 'right' : 'left', start: 30 + 4 * i, end: 34 + 4 * i })), sounds: ['anna'] });
+    return e;
+  }
+  const kept = (e: Editor) => Object.fromEntries(e.project.together![0]!.recordings.map((r) => [r.assetId, r.shows]));
+
+  it('is kept, and follows the names that the voices get later', () => {
+    const e = talk(true);
+    expect(kept(e)).toEqual({ left: ['Speaker 1'], right: ['Speaker 2'], anna: undefined });
+    e.run('name_speaker', { speaker: 'Speaker 1', name: 'Tom' });
+    e.run('name_speaker', { speaker: 'Speaker 2', name: 'Ruth', assetId: 'anna' });
+    e.run('name_speaker', { speaker: 'Ruth', name: 'Ruth Adler' });
+    expect(kept(e)).toEqual({ left: ['Tom'], right: ['Ruth Adler'], anna: undefined });
+    // The same number in a recording of something else is somebody else.
+    const other = talk(true);
+    other.run('name_speaker', { speaker: 'Speaker 1', name: 'Ana', assetId: 'ast_wide' }, { transcripts: { ast_wide: { assetId: 'ast_wide', language: 'en', provider: 'test', words } } });
+    expect(kept(other).left).toEqual(['Speaker 1']);
+  });
+
+  it('is not lost when two groups of recordings turn out to be one', () => {
+    const e = film();
+    const from = (picture: 'left' | 'right', sound: 'anna' | 'ben', start: number, shows?: string[]) => e.run('cut_cameras', {
+      recordings: [{ assetId: sound, at: BEGAN[sound] }, { assetId: picture, at: BEGAN[picture], ...(shows ? { shows } : {}) }], shots: [{ assetId: picture, start, end: start + 4 }], sounds: [sound],
+    });
+    from('left', 'anna', 20, ['Tom']);
+    from('right', 'ben', 41, ['Ruth']);
+    from('right', 'anna', 20);
+    expect(e.project.together).toHaveLength(1);
+    expect(kept(e)).toEqual({ left: ['Tom'], right: ['Ruth'], anna: undefined, ben: undefined });
+  });
+
+  it('decides on whose picture a name label comes', () => {
+    const labels = (shows: boolean) => {
+      const e = talk(shows);
+      e.run('name_speaker', { speaker: 'Speaker 1', name: 'Tom' });
+      e.run('name_speaker', { speaker: 'Speaker 2', name: 'Ruth' });
+      return Object.fromEntries(e.run<{ labels: { speaker: string; start: number }[] }>('add_name_labels', {}).labels.map((l) => [l.speaker, Math.round(l.start * 10) / 10]));
+    };
+    // She speaks first, while his camera is on.
+    expect(labels(false)).toEqual({ Ruth: 0.4, Tom: 10.4 });
+    expect(labels(true)).toEqual({ Ruth: 4.2, Tom: 10.4 });
   });
 });
 

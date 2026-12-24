@@ -2,7 +2,7 @@
  * What the AI buttons all over the app do: fetch whatever is missing (a transcript, a face track, a cutout), then run the
  * edit that needed it. The copilot has the same abilities as tools.
  */
-import { addFaces, allClips, audibleClips, clipSource, exactFps, findClip, momentRanges, shareInSight, unseen, type AnalysisKind, type Asset, type Clip, type CommandInput, type Job, type Range, type Sequence } from '@cutroom/core';
+import { addFaces, allClips, audibleClips, clipSource, exactFps, findClip, momentRanges, unseen, type AnalysisKind, type Asset, type Clip, type CommandInput, type Job, type Range } from '@cutroom/core';
 import { api, ApiFailure } from '../lib/api';
 import { plural } from '../lib/format';
 import { findFaces } from '../local';
@@ -11,7 +11,7 @@ import { fetchTranscript, getProject, getSequence, mergeAsset, oldWords, run, us
 import { isLong, runTask } from '../state/tasks';
 import { cutoutName, whenUsable } from '../state/uploads';
 import { giveVersion } from '../takes/clip';
-import { CAPABILITY_NAMES, make, makeAndWait, makeMany, type MakeOptions, type MakeRequest } from './generate';
+import { CAPABILITY_NAMES, make, makeAndWait, makeMany, pickModel, type MakeOptions, type MakeRequest } from './generate';
 import { clipsHeardWith, clipsOf, giveParts, giveSound, stretchOf, voiceClip, type For } from './newSound';
 import { hears, slotFor } from './outcome';
 
@@ -27,6 +27,8 @@ export interface TranscribeOptions extends MakeOptions {
   language?: string;
   /** Also those that have a transcript. The new one takes its place. */
   again?: boolean;
+  /** How many speak in each of them, for the way that goes by the sound of the voices. Services find that out by themselves. */
+  people?: number;
 }
 
 /** The transcripts of these files that are being made at the moment. */
@@ -52,7 +54,7 @@ export async function awaitTranscripts(assetIds: string[], signal?: AbortSignal)
 const isArriving = ({ status }: Asset): boolean => status === 'uploading' || status === 'processing';
 
 /** Makes sure these have transcripts, asking about the price once for all of them. False when the person said no. */
-export async function ensureTranscripts(assetIds: string[], { modelId, language, again, ...options }: TranscribeOptions = {}): Promise<boolean> {
+export async function ensureTranscripts(assetIds: string[], { modelId, language, again, people, ...options }: TranscribeOptions = {}): Promise<boolean> {
   const { signal } = options;
   // Nobody should pay twice for the same words.
   await awaitTranscripts(assetIds, signal);
@@ -63,9 +65,13 @@ export async function ensureTranscripts(assetIds: string[], { modelId, language,
   await Promise.all(unheard.filter(isArriving).map((a) => whenUsable(a.id, signal, (now) => !isArriving(now))));
   const missing = unheard.map((a) => assetOf(a.id)).filter((a) => a.hasAudio);
   if (!missing.length) return true;
-  const requests = missing.map((a): MakeRequest => ({
-    capability: 'transcribe', name: `Transcript of ${a.name}`, inputs: { audio: a.id }, ...(modelId ? { modelId } : {}), ...(language ? { params: { language } } : {}),
-  }));
+  const requests = missing.map((a): MakeRequest => {
+    const counts = people && pickModel('transcribe', modelId, a.duration).params.some((p) => p.key === 'people');
+    return {
+      capability: 'transcribe', name: `Transcript of ${a.name}`, inputs: { audio: a.id }, ...(modelId ? { modelId } : {}),
+      params: { ...(language ? { language } : {}), ...(counts ? { people: String(people) } : {}) },
+    };
+  });
   const started = await makeMany(missing.length === 1 ? requests[0]!.name! : `Transcripts of ${plural(missing.length, 'file')}`, requests, options);
   if (!started) return false;
   const ended = await Promise.allSettled(started.map((s) => (s.status === 'fulfilled' ? s.value.done : Promise.reject(s.reason as Error))));
@@ -86,17 +92,18 @@ const SHORT = 60;
 /**
  * Finds out where faces are, so that the frame can follow them. Free: it runs in this browser. `needed` says which parts of
  * a long recording matter. Without it: those that are used in clips, or chosen for them. `around` seconds more are looked at on
- * both sides, so that moving an edge does not start another search.
+ * both sides, so that moving an edge does not start another search. With `mouths` it has to be known as well how the mouth of somebody
+ * who is alone in the picture moves.
  */
-export async function ensureFaces(assetIds: string[], signal?: AbortSignal, needed: (assetId: string) => Range[] = inUse, around = 1): Promise<void> {
+export async function ensureFaces(assetIds: string[], signal?: AbortSignal, needed: (assetId: string) => Range[] = inUse, around = 1, mouths = false): Promise<void> {
   await Promise.all([...new Set(assetIds)].map(async (id) => {
     const asset = assetOf(id);
     if (asset.kind !== 'video' && asset.kind !== 'image') return;
     const all: Range[] = [{ start: 0, end: asset.duration }];
     const wanted = needed(id);
-    const missing = unseen(asset, asset.duration < SHORT || !wanted.length ? all : wanted);
+    const missing = unseen(asset, asset.duration < SHORT || !wanted.length ? all : wanted, mouths);
     if (asset.faces && !missing.length) return;
-    const parts = unseen(asset, missing.map(({ start, end }) => ({ start: start - around, end: end + around })));
+    const parts = unseen(asset, missing.map(({ start, end }) => ({ start: start - around, end: end + around })), mouths);
     const seconds = parts.reduce((sum, { start, end }) => sum + end - start, 0);
     await runTask({ title: `Finding people in ${asset.name}`, kind: 'analyze', assetId: id, long: isLong(seconds), ...(signal ? { signal } : {}) }, async (work) => {
       const found = await findFaces(asset, work, parts);
@@ -146,26 +153,6 @@ export async function captionTimeline(input: CommandInput<'add_captions'> = {}, 
 export async function tightenSpeech(input: CommandInput<'tighten_speech'> = {}, { run: how, ...options }: Extra = {}): Promise<boolean> {
   const { id: on } = getSequence();
   return (await ensureTranscripts(spokenAssets(), options)) && run('tighten_speech', input, { ...how, on }) !== null;
-}
-
-/** Seconds. To look through a longer film for what moves would take minutes. */
-const WATCHED = 1200;
-
-/** What the frame can go with in these clips: faces, and in films without any whatever moves. Without clip ids: in every video on the sequence. Free. */
-export async function ensureSubjects(seq: Sequence, clipIds?: readonly string[], signal?: AbortSignal): Promise<void> {
-  const clips = allClips(seq).map(({ clip }) => clip).filter((c) => c.kind === 'video' && c.assetId && (!clipIds || clipIds.includes(c.id)));
-  const ids = [...new Set(clips.map((c) => c.assetId!))];
-  await ensureFaces(ids, signal, (id) => clips.filter((c) => c.assetId === id).map((c) => clipSource(c, seq.fps)));
-  const faceless = ids.map(assetOf).filter((a) => a.status === 'ready' && a.duration <= WATCHED && !a.worth?.along && !a.faces?.samples.some((found) => found.length) && shareInSight(a, seq) < 0.98);
-  // Without it, such a shot only shows its middle.
-  await Promise.all(faceless.map(({ id }) => measure(id, ['worth'], signal).catch(() => signal?.throwIfAborted())));
-}
-
-/** Keeps people in the picture by panning with them, and where nobody is seen what moves. Without clip ids: every video on the open sequence. */
-export async function followPeople(input: CommandInput<'auto_reframe'> = {}, { run: how, signal }: Extra = {}): Promise<boolean> {
-  const seq = getSequence();
-  await ensureSubjects(seq, input.clipIds, signal);
-  return run('auto_reframe', input, { ...how, on: seq.id }) !== null;
 }
 
 /** The see-through version of a picture or video. Null when the person said no to the price. */

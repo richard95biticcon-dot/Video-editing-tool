@@ -147,6 +147,8 @@ export interface CameraPlan {
   cameras: { assetId: string; shows: string[] }[];
   /** How it is found out who speaks. People are known by the file of their microphone, by their name in the transcript, or by the file of their camera. */
   by: { microphones: string[] } | { transcript: string } | 'mouths';
+  /** What people are called who are known by a file. The project remembers whom a camera shows, for name labels and for whoever the picture follows. */
+  called?: Record<string, string>;
   /** The recordings that are heard. */
   sounds: string[];
   rhythm: Rhythm;
@@ -157,6 +159,8 @@ export interface CamerasCut {
   shots: number;
   seconds: number;
   fits: Fit[];
+  /** Cameras that show one person who is never heard or seen to speak. Everybody else is shown instead. */
+  silent: Asset[];
 }
 
 /** Seconds between two looks at how loud it is. */
@@ -166,7 +170,7 @@ const STEP = 0.01;
 export const speakersIn = (assetId: string): string[] => [...new Set(correctedWords(getProject(), assetId, useProjectStore.getState().transcripts[assetId]?.words ?? []).flatMap((w) => w.speaker ?? []))];
 
 /** Lines the recordings up, finds out who speaks when, and makes a sequence that shows whoever that is. */
-export async function cutCameras({ name, cameras, by, sounds, rhythm }: CameraPlan, { run: how, signal }: How = {}): Promise<CamerasCut> {
+export async function cutCameras({ name, cameras, by, called = {}, sounds, rhythm }: CameraPlan, { run: how, signal }: How = {}): Promise<CamerasCut> {
   const { id: projectId } = getProject();
   const decisive = by === 'mouths' ? [] : 'transcript' in by ? [by.transcript] : by.microphones;
   const [first, ...others] = [...new Set([...cameras.map((c) => c.assetId), ...decisive, ...sounds])].map((id) => {
@@ -188,6 +192,7 @@ export async function cutCameras({ name, cameras, by, sounds, rhythm }: CameraPl
   const words = (id: string) => correctedWords(getProject(), id, transcripts[id]?.words ?? []).map((w) => ({ ...w, start: ran(id).at + w.start * ran(id).pace, end: ran(id).at + w.end * ran(id).pace }));
   const turns = await turnsOf(by, { cameras, range, levels, words, ran }, signal);
   if (!turns.length) throw new ApiFailure('invalid', by === 'mouths' ? 'No mouth was seen to move.' : 'Nobody was heard to speak.', 'Choose another way of finding out who speaks.', 0);
+  const silent = cameras.filter(({ shows }) => shows.length && !turns.some((t) => shows.includes(t.who))).map(({ assetId }) => assetOf(assetId)!);
 
   const heardWords = [...new Set([...decisive, ...sounds])].flatMap(words).sort((a, b) => a.start - b.start).map((w) => ({ start: w.start - range.start, end: w.end - range.start }));
   const together = [...levels.values()].reduce((sum, next) => sum.map((db, i) => Math.max(db, next[i]!)));
@@ -195,9 +200,16 @@ export async function cutCameras({ name, cameras, by, sounds, rhythm }: CameraPl
   const views = cameras.map(({ assetId, shows }): View => ({ assetId, who: shows, wide: !shows.length, start: ran(assetId).at, end: ran(assetId).end }));
   const shots = decideShots(views, turns, range, rhythm, ({ start, end }) => range.start + quiet({ start: start - range.start, end: end - range.start }));
   if (getProject().id !== projectId) throw new DOMException('Another project was opened', 'AbortError');
-  const recordings = [...all].map(([assetId, { at, pace }]): Ran => ({ assetId, at, pace }));
+  const namesOn = (assetId: string): string[] | undefined => {
+    const names = cameras.find((c) => c.assetId === assetId)?.shows.map((who) => (by !== 'mouths' && 'transcript' in by ? who : called[who]));
+    return names?.every((n) => n !== undefined) ? names : undefined;
+  };
+  const recordings = [...all].map(([assetId, { at, pace }]): Ran => {
+    const shows = namesOn(assetId);
+    return { assetId, at, pace, ...(shows ? { shows } : {}) };
+  });
   const { output } = run('cut_cameras', { recordings, shots, sounds, ...(name ? { name } : {}) }, { ...how, strict: true });
-  return { ...output, fits };
+  return { ...output, fits, silent };
 }
 
 interface Heard {
@@ -211,7 +223,7 @@ interface Heard {
 async function turnsOf(by: CameraPlan['by'], { cameras, range, levels, words, ran }: Heard, signal?: AbortSignal): Promise<Speaking[]> {
   if (by === 'mouths') {
     const close = cameras.filter((c) => c.shows.length).map((c) => c.assetId);
-    await ensureFaces(close, signal, (id) => [{ start: 0, end: assetOf(id)!.duration }]);
+    await ensureFaces(close, signal, (id) => [{ start: 0, end: assetOf(id)!.duration }], 0, true);
     return turnsByMouths(close.map((id) => ({ who: id, faces: assetOf(id)!.faces!, ...ran(id) })), range);
   }
   if ('transcript' in by) return turnsByWords(words(by.transcript));

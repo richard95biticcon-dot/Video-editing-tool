@@ -98,10 +98,11 @@ export const local: Vendor = {
       oneOf('way', 'How', 'follow', [['follow', 'Follow what moves'], ['blend', 'Fade from one to the next, for water, smoke and crowds']]),
     ], 300, smoothMotion),
     repair('local/steady-light', 'No flicker', 'Free: evens out the pulse and the bands that lamps leave in a picture.', [], 1800, steadyFootage),
-    inBrowser('local/whisper', 'transcribe', 'Whisper in your browser', 'Free and private: nothing leaves your computer. Slower than a service, and it does not tell speakers apart. The first run downloads the model.', 'audio', [
+    { ...inBrowser('local/whisper', 'transcribe', 'Whisper in your browser', 'Free and private: nothing leaves your computer. Slower than a service. Tells voices apart by how they sound, which works best when you say how many people speak. The first run downloads the model.', 'audio', [
       LANGUAGE,
-      oneOf('size', 'Model', 'base', [['tiny', 'Tiny, fastest'], ['base', 'Base'], ['small', 'Small, most accurate']]),
-    ], true),
+      oneOf('people', 'People who speak', 'auto', [['auto', 'Find out by itself'], ...['One', 'Two', 'Three', 'Four', 'Five', 'Six'].map((label, i) => [String(i + 1), label] as [string, string])]),
+      oneOf('size', 'Model', 'base', [['tiny', 'Tiny, fastest, leaves things out'], ['base', 'Base'], ['small', 'Small, most accurate']]),
+    ], true), voicesApart: true },
     inBrowser('local/person-matte', 'remove-video-background', 'Person cut-out in your browser', 'Free: cuts people out of a video. It knows people only, no products or pets, and fine hair stays a little rough.', 'video', [], true),
     inBrowser('local/thing-matte', 'remove-video-background', 'Click to cut out', 'Free: click on what you want to keep, such as a product, a pet or a hand, and it is cut out wherever it goes. Works in front of busy backgrounds, one thing at a time. It takes a good deal longer than the one for people.', 'video', [
       line('points', 'Points', '', 'Where to click, as x,y from 0 to 1, separated by semicolons. A minus in front marks something to leave out. In front of them goes the second of the recording in whose picture they are, and clicks in other pictures correct it there: “1.5: 0.4,0.5; -0.1,0.2 | 4: 0.6,0.5”. Without a second they are in the first picture.'),

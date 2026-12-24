@@ -10,11 +10,13 @@ import { getProject, getSequence } from '../../state/project';
 import { combinationsOf } from '../../studios/ads/craft/due';
 import { awaitWords, locatePeople } from '../../studios/ads/flow';
 import { findCameras, findPeople, needsCamera, needsFaces } from '../../studios/clips/produce';
-import { awaitTranscripts, ensureBeats, ensureSubjects } from '../actions';
+import { awaitTranscripts, ensureBeats } from '../actions';
 import { material, plainly } from '../claude';
+import { ensureSubjects } from '../framing';
 import { ensureLevels } from '../levels';
 import { ensureRhythm } from '../rhythm';
 import { ensureShots } from '../shots';
+import { ensureWho, filmsOn } from '../who';
 import { inSentences, planFirst, type Answer, type Hands } from './tool';
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -95,6 +97,7 @@ const BEFORE: Before = {
   snap_cuts_to_beat: (_, seq, signal) => (seq.id === getSequence().id ? ensureBeats(signal) : Promise.resolve()),
   cut_to_music: ({ shots, songId }, seq, signal) => ensureRhythm([...(songId ? [songId] : musicOn(getProject(), seq).map((m) => m.asset.id)), ...shots.map((s) => s.assetId)], { signal }),
   auto_reframe: ({ clipIds }, seq, signal) => ensureSubjects(seq, clipIds, signal),
+  add_name_labels: (_, seq, signal) => ensureWho(filmsOn(seq), signal),
   async update_versions({ from, to }, seq, signal) {
     const { sequences } = getProject();
     await findIn(sequences[from ?? seq.id] ?? seq, to.flatMap((id) => sequences[id] ?? []), signal);

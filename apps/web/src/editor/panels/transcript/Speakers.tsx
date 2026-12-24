@@ -1,13 +1,15 @@
 import { isNumbered, sameName, SPEAKER_COLORS } from '@cutroom/core';
 import { ChevronDown, ScanFace, Users, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { labelSpeakers } from '../../../ai/who';
 import { clock, cx, plural } from '../../../lib/format';
-import { toast } from '../../../state/app';
+import { showError, toast } from '../../../state/app';
 import { run, runTogether, select, undo, useProject, useSequence } from '../../../state/project';
 import { Button, Field, IconButton, Input, Popover, Toggle } from '../../../ui';
 import { openWho } from '../../who/WhoDialog';
 import { captionTrack } from '../captions/lines';
 import css from './script.module.css';
+import { TellAgain, TellApart } from './TellApart';
 import type { Span, SpokenWord } from './text';
 import { namelessIn, refsOf, voicesIn, type Voice } from './voices';
 import type { WordsProps } from './Words';
@@ -24,13 +26,19 @@ export function Speakers({ words }: { words: SpokenWord[] }) {
   const voices = open ? voicesIn(project, words) : [];
   const nameless = open ? namelessIn(words) : [];
   const named = voices.filter((v) => !isNumbered(v.name));
+  /** With several recordings it would have to be said which one is meant. The Clips studio has the list of each. */
+  const [told, ...others] = [...new Set(voices.flatMap((v) => v.files))];
+  const only = told && !others.length ? project.assets[told] : undefined;
   const flip = (id: string) => setChosen(id === chosen ? null : id);
   const fold = (away = false) => {
     setChosen(null);
     if (away) setOpen(false);
   };
-  const label = () => {
-    const done = run('add_name_labels', {});
+  const [labelling, setLabelling] = useState(false);
+  const label = async () => {
+    setLabelling(true);
+    const done = await labelSpeakers().catch((error: unknown) => (showError(error), null));
+    setLabelling(false);
     if (!done?.output.labels.length) return;
     setOpen(false);
     select(done.output.labels.map((l) => l.clipId));
@@ -53,16 +61,22 @@ export function Speakers({ words }: { words: SpokenWord[] }) {
               <button type="button" aria-expanded={chosen === id} onClick={() => flip(id)}>
                 <Dot /><b>Who speaks in "{project.assets[id]?.name}"?</b><ChevronDown size={13} />
               </button>
-              {chosen === id && <SpeakerForm assetId={id} others={voices} onDone={fold} />}
+              {chosen === id && <><SpeakerForm assetId={id} others={voices} onDone={fold} /><Several assetId={id} /></>}
             </li>
           ))}
         </ul>
-        <small>Several people in one recording and only one name? Select what one of them says and choose "Who says this".</small>
+        {only && <TellAgain asset={only} />}
+        <small>Somebody has the wrong line? Select it in the script and choose "Who says this".</small>
         {captions?.clips.length ? <Toggle checked={captions.captionStyle?.speakerColors ?? false} onChange={(on) => void run('color_captions_by_speaker', { on })} label="Captions in these colours" /> : null}
-        <Button block disabled={!named.length} title={named.length ? undefined : 'Give somebody a name first'} onClick={label}>Add name labels</Button>
+        <Button block busy={labelling} disabled={!named.length} title={named.length ? undefined : 'Give somebody a name first'} onClick={() => void label()}>Add name labels</Button>
       </div>
     </Popover>
   );
+}
+
+function Several({ assetId }: { assetId: string }) {
+  const asset = useProject((p) => p.assets[assetId]);
+  return asset && <div className={css.several}><p>Or do several people speak in it?</p><TellApart asset={asset} /></div>;
 }
 
 const Dot = ({ color }: { color?: string }) => <i className={cx(css.dot, !color && css.nobody)} style={color ? { '--c': color } as CSSProperties : undefined} />;

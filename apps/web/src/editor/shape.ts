@@ -1,6 +1,6 @@
 /** Another shape for a timeline, or a copy in one, and the way out for footage that is cut off at its edges then. */
 import { allClips, cutOffShots, shareInSight, type CommandInput, type Project, type Sequence } from '@cutroom/core';
-import { followPeople } from '../ai/actions';
+import { followPeople } from '../ai/framing';
 import { plural } from '../lib/format';
 import { toast } from '../state/app';
 import { getProject, getSequence, run, undo } from '../state/project';

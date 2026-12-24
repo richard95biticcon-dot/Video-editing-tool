@@ -1,6 +1,7 @@
 /** Tools that bring media into the project: generating it, finding it, reading it off the web, and measuring what is there. */
-import { bestStretches, bringsVoice, castOf, changesIn, describeAsset, findClip, hasResults, languageName, quote, spokenLevels, STUDIO_PARTS, studioFindings, whyNotBuilt, type Asset, type BeatSource, type Capability, type FreeSound, type Job, type ModelInfo, type ModelParam, type Project, type StockItem, type Voice } from '@cutroom/core';
+import { bestStretches, bringsVoice, castOf, changesIn, describeAsset, findClip, hasResults, languageName, MOST_VOICES, quote, spokenLevels, STUDIO_PARTS, studioFindings, whyNotBuilt, type Asset, type BeatSource, type Capability, type FreeSound, type Job, type ModelInfo, type ModelParam, type Project, type StockItem, type Voice } from '@cutroom/core';
 import { z } from 'zod';
+import { sampleOf } from '../../editor/panels/transcript/voices';
 import { api, ApiFailure } from '../../lib/api';
 import { list, plural } from '../../lib/format';
 import { verdict, whenOf } from '../../settings/findings';
@@ -9,6 +10,7 @@ import { getProject, getSequence, importAssets, settleJob, useProjectStore } fro
 import { importFromWeb, PodcastFound, whenUsable } from '../../state/uploads';
 import { findCard, follow, isMaking, setCard, type Card } from '../../studios/ads/media/card';
 import { awaitTranscripts, ensureFaces, ensureTranscripts, measure, remakeClip, removeBackground, splitSound, spokenAssets } from '../actions';
+import { tellVoicesIn } from '../apart';
 import { changeClip, type Change } from '../beyond';
 import { cutOutClip } from '../cutOut';
 import { material } from '../claude';
@@ -17,7 +19,7 @@ import { canMake, CAPABILITY_NAMES, makeMany, modelsFor, pickModel, secondsSent,
 import { ensureLevels } from '../levels';
 import { clipsHeardWith, voiceClip } from '../newSound';
 import { resultKind, ROLES } from '../outcome';
-import { lookForPeople, severalSpeak, whoNow } from '../who';
+import { lookForPeople, severalSpeak, spokenIn, whoNow } from '../who';
 import { ledTo, mustBeKnown } from './addresses';
 import { episodeList } from './podcast';
 import { id, short, tool, type Hands } from './tool';
@@ -346,21 +348,43 @@ export const makingTools = [
     input: z.object({
       assetIds: z.array(id).max(40).optional().describe('Leave out for everything heard on the open sequence.'), language: z.string().max(10).optional().describe('Two-letter code; found out by itself when left out.'),
       modelId: id.optional().describe('From get_models. Left out: the usual one. Only some tell voices apart.'),
+      people: z.number().int().min(1).max(MOST_VOICES).optional().describe('How many speak, if you know: helps the free model tell voices apart.'),
       again: z.boolean().default(false).describe('Listens once more to files that have a transcript and replaces it, for example with a model that tells voices apart when the words do not say who speaks.'),
     }),
     title: ({ assetIds }) => (assetIds?.length === 1 ? `Transcribing "${short(getProject().assets[assetIds[0]!]?.name ?? 'a file', 32)}"` : 'Transcribing'),
-    async run({ assetIds = spokenAssets(), language, modelId, again }, { signal, approve }) {
+    async run({ assetIds = spokenAssets(), language, modelId, people, again }, { signal, approve }) {
       const { assets } = getProject();
       const unknown = assetIds.find((a) => !assets[a]);
       if (unknown) throw new ApiFailure('not_found', `There is no media "${unknown}".`, undefined, 404);
       if (!assetIds.length) return 'Nothing on the open sequence can be heard.';
-      if (!(await ensureTranscripts(assetIds, { signal, approve, again, ...(language ? { language } : {}), ...(modelId ? { modelId } : {}) }))) return REFUSED;
+      if (!(await ensureTranscripts(assetIds, { signal, approve, again, ...(language ? { language } : {}), ...(modelId ? { modelId } : {}), ...(people ? { people } : {}) }))) return REFUSED;
       const { transcripts } = useProjectStore.getState();
       return assetIds.map((a) => {
         const words = transcripts[a]?.words;
         const voices = new Set(words?.flatMap((w) => w.speaker ?? [])).size;
         return `${a} "${assets[a]!.name}": ${words ? `${plural(words.length, 'word')}, ${voices ? `${plural(voices, 'voice')} told apart` : 'without who says them'}` : 'has no sound'}`;
       }).join('\n');
+    },
+  }),
+
+  tool({
+    name: 'tell_voices_apart',
+    changes: true,
+    description:
+      'Finds out who says what in a recording whose transcript does not say it, or says it wrongly, by how the voices sound. Free, on this computer, seconds for an hour of talk. It is much surer when you give the number of people: look at the picture or ask. ' +
+      'The voices are called Speaker 1, Speaker 2 and so on in the order in which they begin; say who they are with name_speaker, and put single lines right with set_speaker. Services that tell voices apart are more exact, but cost money: see transcribe.',
+    input: z.object({ assetId: id, people: z.number().int().min(1).max(MOST_VOICES).optional().describe('How many speak. Left out: found out.') }),
+    title: ({ assetId }) => `Telling the voices apart in "${short(getProject().assets[assetId]?.name ?? 'a file', 32)}"`,
+    async run({ assetId, people }, { signal, how }) {
+      const { voices, alike } = await tellVoicesIn(assetId, { signal, how, ...(people ? { people } : {}) });
+      if (voices < 2) return 'Only one voice was heard. If several people speak, say how many.';
+      const said = spokenIn(assetId);
+      const lines = [...new Set(said.flatMap((w) => w.speaker ?? []))].map((name) => {
+        const mine = said.filter((w) => w.speaker === name);
+        const part = sampleOf(said, name)!;
+        return `${name}: ${plural(mine.length, 'word')}, e.g. at ${part.start.toFixed(1)}s "${short(mine.filter((w) => w.start >= part.start && w.end <= part.end).map((w) => w.text).join(' '), 90)}"`;
+      });
+      return `${plural(voices, 'voice')} told apart.${alike ? ' Two of them sound much alike, so lines may be with the wrong one: check a few against the picture or the sense.' : ''}\n${material('the transcript', lines.join('\n'))}`;
     },
   }),
 

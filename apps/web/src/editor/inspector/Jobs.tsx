@@ -1,7 +1,8 @@
 /** What the AI can do with the whole sequence in one go. */
 import { CAPTION_PRESETS, brandedCaptions, captionsFor, jumpsOn, sequenceDuration, smoothable, type CommandInput, type Sequence } from '@cutroom/core';
 import { useMemo, useState } from 'react';
-import { ensureBeats, ensureTranscripts, followPeople, spokenAssets } from '../../ai/actions';
+import { ensureBeats, ensureTranscripts, spokenAssets } from '../../ai/actions';
+import { followPeople } from '../../ai/framing';
 import { plural } from '../../lib/format';
 import { toast } from '../../state/app';
 import { getProject, getSequence, run, undo, useProject, useProjectStore, useSequence } from '../../state/project';

@@ -2,8 +2,8 @@
 import { canReplace, exactFps, isMadeByAi, type Asset, type AssetKind, type AssetRole, type Capability, type Clip } from '@cutroom/core';
 import { ArrowUp, Undo2 } from 'lucide-react';
 import { useMemo, useState, type ComponentType, type KeyboardEvent } from 'react';
-import { followPeople } from '../../ai/actions';
 import { CHANGES, SUFFIX } from '../../ai/beyond';
+import { followPeople } from '../../ai/framing';
 import { CAPABILITY_NAMES, useModels, type Made, type MakeRequest } from '../../ai/generate';
 import { clickedOut } from '../../ai/cutOut';
 import { clipsHeardWith, clipsOf, stretchOf, voiceClip } from '../../ai/newSound';

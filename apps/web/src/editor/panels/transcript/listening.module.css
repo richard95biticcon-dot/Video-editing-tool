@@ -37,3 +37,44 @@
   font-weight: 400;
   color: var(--text-3);
 }
+.tell {
+  display: grid;
+  gap: 10px;
+}
+.tell small {
+  color: var(--text-3);
+}
+.again {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  color: var(--text-3);
+}
+.again button {
+  color: var(--text-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.again button:hover {
+  color: var(--text);
+}
+.getting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.getting > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.getting > [role='progressbar'],
+.getting > small {
+  grid-column: 1 / -1;
+}
+.getting > small {
+  color: var(--text-3);
+}

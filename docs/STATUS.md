@@ -18,7 +18,7 @@ All of these are written, tested, and looked at in the page. "Not tried" is what
 | Picture engine, decoding, sound, playback, export | `packages/engine` | Only tried with software graphics, where an export runs at 3 to 11 frames a second. A real graphics card should be far quicker, but nobody has measured it |
 | Media server: files, folders, smooth copies, projects, tasks, exports | `apps/server/src` | macOS and Windows, see "The seventh round" for what was done for a Mac without one |
 | Keys, prices, limits, 90 models (79 of six services, 11 free ones on this computer), the Claude proxy, built-in sounds, music and scratch voice | `apps/server/src/ai` | Every real service. Requests follow the documentation and pass against strict stand-ins |
-| Free models in the browser: words, people, faces, plain backgrounds, anything somebody clicks on | `apps/web/src/local` | Words (Whisper) ran here with the smallest model on 47 seconds of real speech; the app downloads the next size up. People cut-outs have soft edges and fail on a white backdrop |
+| Free models in the browser: words, people, faces, plain backgrounds, anything somebody clicks on | `apps/web/src/local` | Words (Whisper) ran here with the smallest model, which leaves whole sentences out of a noisy recording. The next size up, which the app downloads, was asked by itself: it left nothing out of four made-up minutes, with a clean sound and with the noisy one of a camera. People cut-outs have soft edges and fail on a white backdrop |
 | Timeline, preview, shortcuts, menus | `apps/web/src/editor` | |
 | Inspector | `apps/web/src/editor/inspector` | Lip sync, clean voice, restyle and sharpen with a real result |
 | Media, text, elements, effects, transitions, audio, script and captions panels, brand kit | `apps/web/src/editor/panels`, `brandkit` | The microphone |
@@ -124,7 +124,9 @@ papers that jobs come with, and everything a Mac does differently.
 | "Compare now": every paid model against what its service publishes today, free of charge, before anybody pays | `server/src/ai/published`, `web/src/settings/{Published.tsx,findings.ts}` | Finished, against pretend services. HeyGen publishes nothing to compare with; of OpenAI and Google only the names of the models can be compared |
 | The free voice: choose among the voices of the computer; it knows which language a line is in | `server/src/ai/local/{speakers,speech}.ts`, `core/src/language.ts`, `web/src/ai/fitting.ts` | Finished. The voices of a Mac were never heard: its list was typed from memory. Apple allows them for personal use only, so they stay a stand-in for a real one |
 | The preview comes closer: pinch, wheel, keys, the View menu | `web/src/editor/preview/near.ts`, `web/src/lib/wheel.ts` | Finished. A real trackpad was not at hand |
+| "How to use it": the guide inside of the app, opened at the part that fits, and all keys. The copilot looks up where something stands instead of guessing | `web/src/help`, `web/src/ai/agent/helping.ts` | Finished |
 | The search understands whole sentences ("make it faster", "get rid of the noise"); messages keep away from the work | `web/src/search/rank.ts`, `web/src/ui/quiet.ts` | Finished |
+| Who says what without a key: voices are told apart by how they sound, heard, named and used for captions, labels and the cut between cameras | `core/src/tellApart.ts`, `web/src/ai/apart.ts`, `web/src/editor/panels/transcript/TellApart.tsx`, `web/src/editor/cameras/Voices.tsx` | Finished, with computer voices. 711 of 713 words of a made-up podcast went to the right person |
 | Undo is still there after a reload, for six days; every timeline opens where it was left; steps are small | `core/src/{patch,history}.ts`, `web/src/state/{steps,left}.ts` | Finished, in Chromium. An edit less than a second before the reload can cost the steps, not the edit |
 
 **The Mac.** Two pairs of files differed only in capitals, and on a Mac the app did not even build. `apps/server/src/names.test.ts` now fails when that happens again.
@@ -234,7 +236,8 @@ Earlier in December, on the same kind of computer:
 - The copilot has no tool that draws a map.
 - Keys of other programs come from published lists. Two could not be confirmed, see the notes in `web/src/keys/sets.ts`.
 - A recording of more than six minutes cannot be taken apart in one go. Of parts that came back too short nothing goes on the timeline; they are in the library.
-- Telling speakers apart by itself needs ElevenLabs. Without it the names are set by hand.
+- Without a key voices are told apart by how they sound (`core/src/tellApart.ts`). It was tuned with four computer voices, made harder with noise, rooms and music, and
+  never heard real people. Voices that are much alike get mixed up, and it says so. A word or two thrown in can stay with whoever spoke before.
 - Without a key, the parts of an ad that is copied are told by English words only.
 - The question whether somebody agreed is asked for pictures: photos used for presenters, and those filed as a person when something new is made from them. New
   words for filmed people (lip sync, another language) are not asked about.

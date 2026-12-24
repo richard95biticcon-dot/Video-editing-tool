@@ -1,7 +1,8 @@
-/** Compares the sound of recordings, to find out whether they are of the same event and how they lie on each other. */
-import { decodePeaks, matchRecordings, type Match, type Recording } from '@cutroom/core';
+/** Compares the sound of recordings, to find out whether they are of the same event and how they lie on each other, and the voices in one of them. */
+import { decodePeaks, matchRecordings, tellApart, VoiceEar, type Match, type Recording, type ToldApart, type TranscriptWord } from '@cutroom/core';
 import { ALL_FORMATS, AudioSampleSink, Input, UrlSource } from 'mediabunny';
 import { Refusal, serve, type Tell } from './calls';
+import { soundOf } from './sound';
 
 /** What is read of a recording: its waveform as a whole, and the sound itself only where the two may fit. */
 export interface Listened {
@@ -44,6 +45,20 @@ const jobs = {
   /** How the second recording lies on the first, or null when that cannot be said. */
   async match(_: Tell, a: Listened, b: Listened): Promise<Match | null> {
     return matchRecordings(await recording(a), await recording(b));
+  },
+  /** Which voice says each of these words. `people` is how many speak, if somebody knows. */
+  async voices({ progress }: Tell, url: string, words: Pick<TranscriptWord, 'text' | 'start' | 'end'>[], people: number | undefined): Promise<ToldApart | null> {
+    const ear = new VoiceEar();
+    let told = -1;
+    for await (const { samples, end, total } of soundOf(url)) {
+      ear.hear(samples);
+      const share = Math.min(1, end / total);
+      if (share - told < 0.01) continue;
+      told = share;
+      progress(share * 0.9, 'Listening to the voices');
+    }
+    progress(null, 'Telling the voices apart');
+    return tellApart(ear, words, people);
   },
 };
 

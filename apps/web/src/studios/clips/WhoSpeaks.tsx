@@ -4,6 +4,7 @@ import { Play, ScanFace, UserRound, Users } from 'lucide-react';
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useWho } from '../../ai/who';
 import { SpeakerForm } from '../../editor/panels/transcript/Speakers';
+import { TellAgain, TellApart } from '../../editor/panels/transcript/TellApart';
 import type { SpokenWord } from '../../editor/panels/transcript/text';
 import { sampleOf, voicesIn, type Voice } from '../../editor/panels/transcript/voices';
 import { portraitOf, sureness } from '../../editor/who/faces';
@@ -48,7 +49,8 @@ export function SpeakersCard({ asset, words }: { asset: Asset; words: SpokenWord
             );
           })}
         </ul>
-      ) : <Nobody assetId={asset.id} />}
+      ) : <Nobody asset={asset} />}
+      {voices.length > 0 && <TellAgain asset={asset} />}
       {film && voices.length > 1 && (known ? (
         <p className={css.known}>{known.text}{known.open && <button type="button" onClick={() => openWho(asset.id)}>Check it</button>}</p>
       ) : looking && <p className={css.known}><Spinner size={12} /> Looking for their faces</p>)}
@@ -100,14 +102,15 @@ export function WhoRow({ asset }: { asset: Asset }) {
 }
 
 /** The transcript has words without voices. */
-function Nobody({ assetId }: { assetId: string }) {
+function Nobody({ asset }: { asset: Asset }) {
   const [open, setOpen] = useState(false);
   return (
     <div className={css.form}>
-      <p>The words do not say who speaks. If it is one person, give them a name. If there are several, choose "Listen again" above: some models tell their voices apart.</p>
+      <p>The words do not say who speaks. If it is one person, give them a name.</p>
       <Popover open={open} onOpenChange={setOpen} width={270} trigger={<Button block>One person speaks</Button>}>
-        <SpeakerForm assetId={assetId} others={[]} onDone={() => setOpen(false)} />
+        <SpeakerForm assetId={asset.id} others={[]} onDone={() => setOpen(false)} />
       </Popover>
+      <TellApart asset={asset} />
     </div>
   );
 }

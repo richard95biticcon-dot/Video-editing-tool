@@ -1,4 +1,4 @@
-/** Looks for faces in a still or, five times a second, in a video, and watches the mouths when there are several people. */
+/** Looks for faces in a still or, five times a second, in a video, and watches the mouths. Of somebody who is alone as well: another camera can show whom they talk to. */
 import { FaceDetector, FaceLandmarker } from '@mediapipe/tasks-vision';
 import type { FaceTrack, Range } from '@cutroom/core';
 import { CanvasSink } from 'mediabunny';
@@ -47,13 +47,11 @@ async function start(tell: Tell, onCard: boolean): Promise<Look> {
     const spare = Math.max(width, height) - side;
     const squares = spare < side * 0.1 ? [] : [0, spare / 2, spare].flatMap((at) => found(cut(frame, width > height ? at : 0, width > height ? 0 : at, side, side), width > height ? at : 0, width > height ? 0 : at));
     const faces = distinct([...found(frame, 0, 0), ...squares]).sort((a, b) => b.w * b.h - a.w * a.h);
-    if (faces.length > 1) {
-      for (const face of faces.slice(0, MOUTHS)) {
-        const size = 1.6 * Math.max(face.w * width, face.h * height);
-        const [shape] = mouths.model.detect(cut(frame, face.x * width - size / 2, face.y * height - size / 2, size, 256)).faceBlendshapes;
-        const open = shape?.categories.find((c) => c.categoryName === 'jawOpen')?.score;
-        if (open !== undefined) face.open = open;
-      }
+    for (const face of faces.slice(0, MOUTHS)) {
+      const size = 1.6 * Math.max(face.w * width, face.h * height);
+      const [shape] = mouths.model.detect(cut(frame, face.x * width - size / 2, face.y * height - size / 2, size, 256)).faceBlendshapes;
+      const open = shape?.categories.find((c) => c.categoryName === 'jawOpen')?.score;
+      if (open !== undefined) face.open = open;
     }
     detector.awake();
     mouths.awake();
@@ -100,7 +98,7 @@ const jobs = {
       if (shot) samples[place] = look(shot.canvas as OffscreenCanvas);
       tell.progress(done / places.length, 'Looking for faces');
     }
-    return { interval: EVERY, samples: trackFaces(samples, [...cuts]), ranges };
+    return { interval: EVERY, samples: trackFaces(samples, [...cuts]), ranges, mouths: ranges };
   },
 };
 

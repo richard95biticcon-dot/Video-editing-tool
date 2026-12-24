@@ -53,7 +53,7 @@ export const pictures = (): Remote<PictureJobs> => connect<PictureJobs>(new Work
 export const faces = (): Remote<FaceJobs> => connect<FaceJobs>(new Worker(new URL('./faces.worker.ts', import.meta.url), { type: 'module' }), explain('Looking for faces'));
 export const glances = (): Remote<GlanceJobs> => connect<GlanceJobs>(new Worker(new URL('./glance.worker.ts', import.meta.url), { type: 'module' }), explain('Looking for a cover'));
 export const lettering = (): Remote<LetteringJobs> => connect<LetteringJobs>(new Worker(new URL('./lettering.worker.ts', import.meta.url), { type: 'module' }), explain('Looking for captions'));
-export const listening = (): Remote<ListeningJobs> => connect<ListeningJobs>(new Worker(new URL('./listening.worker.ts', import.meta.url), { type: 'module' }), explain('Comparing the sound'));
+export const listening = (what = 'Comparing the sound'): Remote<ListeningJobs> => connect<ListeningJobs>(new Worker(new URL('./listening.worker.ts', import.meta.url), { type: 'module' }), explain(what));
 export const matte = (): Remote<MatteJobs> => connect<MatteJobs>(new Worker(new URL('./matte.worker.ts', import.meta.url), { type: 'module' }), explain('Separating people from the background'));
 export const seeing = (): Remote<SeeingJobs> => connect<SeeingJobs>(new Worker(new URL('./seeing.worker.ts', import.meta.url), { type: 'module' }), explain('Looking at the film'));
 export const speech = (): Remote<SpeechJobs> => connect<SpeechJobs>(new Worker(new URL('./speech.worker.ts', import.meta.url), { type: 'module' }), explain('Transcribing'));

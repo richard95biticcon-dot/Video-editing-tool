@@ -1,21 +1,30 @@
 /** Models that run in this browser: free, private, no key. Each one downloads its model the first time it is used. */
-import type { Appearance, Asset, FaceBox, FaceTrack, FlatSighting, Range, ShakeTrack, Sighting, Transcript } from '@cutroom/core';
+import type { Appearance, Asset, FaceBox, FaceTrack, FlatSighting, Range, ShakeTrack, Sighting, ToldApart, Transcript, TranscriptWord } from '@cutroom/core';
 import { ApiFailure } from '../lib/api';
 import { clock } from '../lib/format';
 import type { Work } from '../state/tasks';
-import { faces, fastest, filmOf, matte, once, pictures, seeing, speech, stillOf, things } from './run';
+import { faces, fastest, filmOf, listening, matte, once, pictures, seeing, speech, stillOf, things } from './run';
 import type { Followed } from './reading';
 import type { Snapped } from './snap';
 
 export type WhisperSize = 'tiny' | 'base' | 'small';
 
+function soundIn({ files, hasAudio, name }: Asset): string {
+  const url = files.audio ?? files.original;
+  if (!hasAudio || !url) throw new ApiFailure('silent', `"${name}" has no sound to listen to.`, 'Choose a video or sound file with speech in it.', 0);
+  return url;
+}
+
 /** Word-timed transcript of a video or sound file. `language` is a code such as "en", or absent to detect it. */
 export async function transcribeHere(asset: Asset, { language, size = 'base' }: { language?: string; size?: WhisperSize }, work: Work): Promise<Transcript> {
-  const url = asset.files.audio ?? asset.files.original;
-  if (!asset.hasAudio || !url) throw new ApiFailure('silent', `"${asset.name}" has no sound to transcribe.`, 'Choose a video or sound file with speech in it.', 0);
+  const url = soundIn(asset);
   const found = await fastest('speech', work, (onCard) => once(speech(), work, ({ call }) => call('transcribe', [onCard, url, size, language], work.progress)));
   return { assetId: asset.id, provider: `local/whisper-${size}`, ...found };
 }
+
+/** Which voice says each of these words, by how the voices sound. `people` is how many speak, if somebody knows. Null when too little is said to tell. */
+export const tellVoices = (asset: Asset, words: readonly TranscriptWord[], people: number | undefined, work: Work): Promise<ToldApart | null> =>
+  once(listening('Telling the voices apart'), work, ({ call }) => call('voices', [soundIn(asset), words.map(({ text, start, end }) => ({ text, start, end })), people], work.progress));
 
 /**
  * Cuts a product out of a plain backdrop. PNG with transparency, same size as the picture. `tolerance` goes from 1 to 100;

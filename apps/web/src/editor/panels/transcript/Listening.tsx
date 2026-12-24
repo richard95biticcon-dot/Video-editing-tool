@@ -1,12 +1,13 @@
 /** What every form that asks for the words of a recording shares: the last try and what came of it, a transcript somebody has already, and models that tell voices apart. */
 import type { Asset, Job, ModelInfo } from '@cutroom/core';
 import { CircleAlert, FileText, Users } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useModels } from '../../../ai/generate';
 import { priceTag, providerName } from '../../../kit';
 import { openSettings, showError, useApp } from '../../../state/app';
+import { cancelJob } from '../../../state/tasks';
 import { giveTranscript, pickFiles, TRANSCRIPT_TYPES } from '../../../state/uploads';
-import { Button } from '../../../ui';
+import { Button, Progress, Spinner } from '../../../ui';
 import css from './listening.module.css';
 
 export const transcriptName = ({ name }: Pick<Asset, 'name'>): string => `Transcript of ${name}`;
@@ -38,6 +39,21 @@ export function useListening(assets: Asset[]): { job: Job | undefined; busy: boo
     }).finally(() => setBusy(false));
   };
   return { job, busy, start };
+}
+
+export const KEEPS_ON = 'You can go on with something else. It keeps running while this window is open.';
+
+/** While somebody listens. Before there is a task, there is nothing to stop. */
+export function Getting({ job, saying = 'Listening to the recording', children }: { job: Job | undefined; saying?: string; children?: ReactNode }) {
+  const now = isRunning(job) ? job : undefined;
+  return (
+    <div className={css.getting} role="status">
+      <span><Spinner size={13} /> {now?.message ?? (now?.status === 'queued' ? 'Waiting for its turn' : saying)}</span>
+      {now && <Button size="sm" variant="ghost" onClick={() => void cancelJob(now.id).catch(showError)}>Stop</Button>}
+      <Progress value={now ? now.progress : null} tone="ai" />
+      {children && <small>{children}</small>}
+    </div>
+  );
 }
 
 /** What went wrong the last time with this model. It stays until somebody tries again or goes another way. */

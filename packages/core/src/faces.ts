@@ -30,12 +30,13 @@ export function momentsToMake({ clip: { candidates } }: Pick<Project, 'clip'>, n
   return named ?? (kept.length ? kept : open('suggested')).slice(0, MOST_CLIPS);
 }
 
-/** The parts of these ranges nobody has looked at yet. */
-export function unseen({ kind, duration, faces }: Pick<Asset, 'kind' | 'duration' | 'faces'>, needed: readonly Range[]): Range[] {
+/** The parts of these ranges nobody has looked at yet. With `mouths`, a look that did not watch the mouth of somebody who is alone does not count. */
+export function unseen({ kind, duration, faces }: Pick<Asset, 'kind' | 'duration' | 'faces'>, needed: readonly Range[], mouths = false): Range[] {
   const wanted = mergeRanges(needed.map(({ start, end }) => ({ start: Math.max(0, start), end: Math.min(duration, end) })));
   if (!faces) return wanted;
-  if (kind === 'image' || !faces.ranges) return [];
-  return subtractRanges(wanted, faces.ranges).filter((r) => r.end - r.start > faces.interval);
+  const seen = mouths ? (faces.mouths ?? []) : faces.ranges;
+  if (kind === 'image' || !seen) return [];
+  return subtractRanges(wanted, seen).filter((r) => r.end - r.start > faces.interval);
 }
 
 export const facesKnown = (asset: Asset, needed: readonly Range[]): boolean => asset.faces !== undefined && !unseen(asset, needed).length;
@@ -45,18 +46,20 @@ export function addFaces(known: FaceTrack | undefined, found: FaceTrack, duratio
   const { interval, ranges } = found;
   if (!ranges) return found;
   const before = known?.interval === interval ? known : undefined;
-  if (before && !before.ranges) return before;
-  const all = mergeRanges([...(before?.ranges ?? []), ...ranges]);
+  if (before && !before.ranges && !found.mouths) return before;
+  const all = mergeRanges([...(before ? (before.ranges ?? [{ start: 0, end: duration }]) : []), ...ranges]);
+  const mouths = mergeRanges([...(before?.mouths ?? []), ...(found.mouths ?? [])]);
   const looked = (at: number) => ranges.some((r) => at >= r.start - interval && at <= r.end + interval);
   const samples = Array.from({ length: Math.max(before?.samples.length ?? 0, found.samples.length) }, (_, i) =>
     (looked(i * interval) && found.samples[i]?.length ? found.samples[i] : before?.samples[i]) ?? []);
   const everything = all.length === 1 && all[0]!.start <= interval && all[0]!.end >= duration - interval;
-  return { interval, samples, ...(everything ? {} : { ranges: all }) };
+  return { interval, samples, ...(everything ? {} : { ranges: all }), ...(mouths.length ? { mouths } : {}) };
 }
 
 /** What is known about a part of a file, for one that holds only this part. */
-export function facesIn({ interval, samples, ranges }: FaceTrack, { start, end }: Range): FaceTrack {
+export function facesIn({ interval, samples, ranges, mouths }: FaceTrack, { start, end }: Range): FaceTrack {
   const first = Math.round(start / interval);
-  const seen = ranges?.flatMap((r) => (r.end > start && r.start < end ? [{ start: Math.max(start, r.start) - start, end: Math.min(end, r.end) - start }] : []));
-  return { interval, samples: samples.slice(first, first + Math.ceil((end - start) / interval) + 1), ...(seen && { ranges: seen }) };
+  const inside = (parts: readonly Range[] | undefined) => parts?.flatMap((r) => (r.end > start && r.start < end ? [{ start: Math.max(start, r.start) - start, end: Math.min(end, r.end) - start }] : []));
+  const [seen, watched] = [inside(ranges), inside(mouths)];
+  return { interval, samples: samples.slice(first, first + Math.ceil((end - start) / interval) + 1), ...(seen && { ranges: seen }), ...(watched && { mouths: watched }) };
 }

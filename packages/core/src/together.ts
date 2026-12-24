@@ -1,6 +1,7 @@
 /** Recordings of the same event, made side by side: several cameras, and microphones that ran on their own. */
 import type { Match } from './align';
 import { originOf } from './alternates';
+import { sameName } from './speakers';
 import { exactFps } from './time';
 import { clipEnd, positionOfSourceTime, sourceSpan, trimHead, trimTail } from './timeline';
 import { clone } from './util';
@@ -15,7 +16,7 @@ export function ranWith({ together, assets }: Known, assetId: string): Ran[] {
   const [known, origin] = [eventOf(assetId), file && originOf(assets, file)];
   const event = known ?? (origin && eventOf(origin.id));
   return (event?.recordings ?? []).flatMap((r) => {
-    if (!known && r.assetId === origin!.id) return [{ assetId, at: r.at + origin!.at * r.pace, pace: r.pace }];
+    if (!known && r.assetId === origin!.id) return [{ ...r, assetId, at: r.at + origin!.at * r.pace }];
     return assets[r.assetId] ? [r] : [];
   });
 }
@@ -53,10 +54,29 @@ export function noteTogether(project: Known, one: string, two: string, { offset:
   const old = other?.recordings.find((r) => r.assetId === b);
   if (other && other !== event) {
     const clock = found.pace / old!.pace;
-    event.recordings.push(...other.recordings.map((r) => ({ assetId: r.assetId, at: found.at + (r.at - old!.at) * clock, pace: r.pace * clock })));
+    event.recordings.push(...other.recordings.map((r) => ({ ...r, at: found.at + (r.at - old!.at) * clock, pace: r.pace * clock })));
     all.splice(all.indexOf(other), 1);
   } else if (old) Object.assign(old, found);
   else event.recordings.push(found);
+}
+
+/** The recordings that are kept in the project as those of events, not copies of them. */
+const kept = ({ together = [] }: Known): Ran[] => together.flatMap((t) => t.recordings);
+
+/** Notes whom cameras show, as somebody said it. Where nobody did, what was said before stays. */
+export function noteShown(project: Known, cameras: readonly { assetId: string; shows?: string[] | undefined }[]): void {
+  for (const { assetId, shows } of cameras) {
+    const file = project.assets[assetId];
+    const id = kept(project).some((r) => r.assetId === assetId) ? assetId : file && originOf(project.assets, file)?.id;
+    const own = shows && kept(project).find((r) => r.assetId === id);
+    if (own) own.shows = [...shows];
+  }
+}
+
+/** A voice has another name now. With `assetId` only among the recordings that ran with that one, because the same number is somebody else elsewhere. */
+export function renameShown(project: Known, from: string, to: string, assetId?: string): void {
+  const own = assetId === undefined ? kept(project) : ranWith(project, assetId).flatMap((r) => kept(project).find((k) => k.assetId === r.assetId) ?? []);
+  for (const r of own) if (r.shows?.some((name) => sameName(name, from))) r.shows = [...new Set(r.shows.map((name) => (sameName(name, from) ? to : name)))];
 }
 
 /** Seconds by which picture and sound may drift apart within one clip before it is played at the pace of its own clock. */
