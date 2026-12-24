@@ -3,7 +3,7 @@ import { original } from 'immer';
 import { z } from 'zod';
 import { canReplace, isFootage, isReplaceable, soundsOf, soundWithin, spareTake } from '../alternates';
 import { backgroundLevel, UNMEASURED } from '../ambience';
-import { isBalanced, isMixed, keepLevel, markBalanced, voiceAmong } from '../balance';
+import { heardAs, isMixed, joinVoices, keepLevel } from '../balance';
 import { follow, goAlong, isKeptClosed, mainTrack, nearestCut, reorder } from '../closed';
 import { makeClip, makeSequence, makeTrack } from '../defaults';
 import { sharedEdges } from '../edges';
@@ -13,7 +13,6 @@ import { keepOnFilm } from '../follow';
 import { withoutGlimpses } from '../glimpses';
 import { headlineOf } from '../headlines';
 import { inkNew } from '../legible';
-import { playedLoudness } from '../levels';
 import { alongMove, motionPreset, travels } from '../motion';
 import { stopMusic } from '../musicFit';
 import { settleTimed } from '../repair';
@@ -260,11 +259,11 @@ function inItsPlace(ctx: CommandContext, id: string, gone: ReadonlySet<string>):
   return other.clip.id;
 }
 
-/** Another file in a clip. Its timing, position, effects and animation stay, and in a finished mix how loud it is: the decibels it was turned by for that. */
-function replaceIn(ctx: CommandContext, seq: Sequence, { clip, track }: ClipLocation, asset: Asset, from: number): number {
+/** Another file in a clip. Its timing, position, effects and animation stay, and in a finished mix how loud it is: what it was turned by for that. */
+function replaceIn(ctx: CommandContext, seq: Sequence, { clip, track }: ClipLocation, asset: Asset, from: number): { by: number; why: string } {
   const { assets } = ctx.project;
   const before = assets[clip.assetId ?? ''];
-  const [level, balanced] = [isMixed(assets, seq) ? playedLoudness(assets, clip) : undefined, isBalanced(assets, clip)];
+  const was = isMixed(assets, seq) && heardAs(assets, { clip, track });
   const seat = showInstead(ctx.project, seq, clip);
   const speaks = track.role === 'voice' || (!clip.audio.muted && wordsOver(seq, clip, seq.fps).some((w) => w.ref?.startsWith(`${clip.assetId}:`)));
   const whole = speaks && !unheardAfter(ctx, seq, clip);
@@ -300,21 +299,10 @@ function replaceIn(ctx: CommandContext, seq: Sequence, { clip, track }: ClipLoca
   if (inOther) for (const word of wordsOver(seq, clip, seq.fps)) if (word.ref) word.ref = inOther(word.ref) ?? word.ref;
   // Who shows only a part of a recording wants no more of it.
   if (whole && !inOther) tellVoice(ctx, seq, clip, asset, before);
-  return keepLevel(assets, clip, level, balanced);
+  return was ? keepLevel(ctx.project, seq, { clip, track }, was) : { by: 0, why: '' };
 }
 
-/** Among voices that were set next to each other, a new one would otherwise stand out by as much as it was recorded louder or quieter. */
-function joinVoices(ctx: CommandContext, clipId: string): void {
-  const place = ctx.clip(clipId);
-  const { audio } = place.clip;
-  const like = voiceAmong(ctx.project, ctx.seq, place);
-  if (!like) return;
-  const by = like.volume - audio.volume;
-  audio.volume = like.volume;
-  if (like.even) audio.even = true;
-  markBalanced(ctx.project.assets, place.clip);
-  if (Math.abs(by) >= 0.5) ctx.note(`Turned ${by > 0 ? 'up' : 'down'} by ${Math.abs(Math.round(by * 10) / 10)} dB, so that it is as loud as the other voices.`, true);
-}
+const turned = (by: number, why: string): string => `Turned ${by > 0 ? 'up' : 'down'} by ${Math.abs(by)} dB, ${why}.`;
 
 /** The same in every clip that shows one file, on all timelines or on some. */
 function replaceFile(ctx: CommandContext, old: Asset, asset: Asset, only: readonly string[] | undefined, from: number | undefined): string[] {
@@ -474,7 +462,8 @@ export const editCommands = [
       if (input.motion) clip.motionLoop = { id: input.motion.id, duration: ctx.frames(input.motion.seconds ?? motionPreset(input.motion.id)!.seconds) || clip.duration, strength: input.motion.strength ?? 1 };
       if (role === 'music' && range.to === undefined && range.duration === undefined) endWithPicture(ctx, clip);
       putClip(ctx, clip, { role, mode: input.at === undefined && !input.toEnd && input.mode === 'place' ? 'append' : input.mode, ...receiver(ctx, clip, input) });
-      if (input.volume === undefined) joinVoices(ctx, clip.id);
+      const by = input.volume === undefined ? joinVoices(ctx.project, ctx.seq, ctx.clip(clip.id)) : 0;
+      if (Math.abs(by) >= 0.5) ctx.note(turned(by, 'so that it is as loud as the other voices'), true);
       if (clip.kind !== 'audio') tellLost(ctx, [{ seq: ctx.seq, clip }]);
       return ctx.describe(clip.id);
     },
@@ -954,8 +943,8 @@ export const editCommands = [
       if (!clipIds.length) throw new CommandError('Nothing was named in whose place it goes.', 'Give clipIds, or in insteadOf the file whose place it takes.');
       const drawn = clipIds.map((id) => ctx.clip(id).clip).find((c) => !isReplaceable(c));
       if (drawn) throw new CommandError(`"${drawn.name}" shows no file that another one could stand in for.`, 'add_clip puts a picture or a film there, delete_clips takes this away.');
-      const turned = clipIds.map((id) => replaceIn(ctx, ctx.seq, ctx.clip(id), asset, from ?? 0)).find(Boolean);
-      if (turned) ctx.note(`Turned ${turned > 0 ? 'up' : 'down'} by ${Math.abs(turned)} dB, so that it is as loud as what was there.`);
+      const level = clipIds.map((id) => replaceIn(ctx, ctx.seq, ctx.clip(id), asset, from ?? 0)).find(({ by }) => by);
+      if (level) ctx.note(turned(level.by, level.why));
       tellLost(ctx, clipIds.map((id) => ({ seq: ctx.seq, clip: ctx.clip(id).clip })));
       return { replaced: clipIds };
     },

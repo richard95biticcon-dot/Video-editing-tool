@@ -1,5 +1,5 @@
 /** The menu of whatever is selected in the library. */
-import { isFootage, LABEL_COLORS, soundRole, type Asset, type AssetRole, type Bin } from '@cutroom/core';
+import { isFootage, LABEL_COLORS, mayTalk, soundRole, wasHeard, type Asset, type AssetRole, type Bin } from '@cutroom/core';
 import {
   ArrowRightToLine, AudioLines, Bookmark, BookOpenText, Clapperboard, Columns2, FileSearch, FileText, Film, Folder, FolderInput, FolderPlus, GitCompareArrows, Image, Info, Layers2, ListChecks, ListEnd, MicVocal, Music, Package, Palette, PencilLine, PictureInPicture2, Play, Plus, Ratio, RefreshCw, Replace, Ruler, Scissors, Sparkles, Split, Star, SwitchCamera, Tag, Trash2, Unplug,
 } from 'lucide-react';
@@ -14,7 +14,6 @@ import type { MenuEntry } from '../../../ui';
 import { openCameras } from '../../cameras/CamerasDialog';
 import { openLike } from '../../inspector/Like';
 import { openMontage } from '../../montage/open';
-import { mayTalk } from '../../paper/lines';
 import { openPaper } from '../../paper/PaperDialog';
 import { replaceWith } from '../../replace';
 import { showSubclip } from '../../sourceLink';
@@ -124,7 +123,7 @@ export function entriesFor(ids: string[]): MenuEntry[] {
     'line',
     visual.length + heard.length > 0 && {
       label: 'With AI', icon: <Sparkles size={14} />, tone: 'ai', items: [
-        heard.length > 0 && { label: heard.every((a) => a.hasTranscript) ? 'Transcribed' : 'Transcribe', icon: <FileText size={14} />, disabled: heard.every((a) => a.hasTranscript), run: () => act.transcribe(heard.filter((a) => !a.hasTranscript).map((a) => a.id)) },
+        heard.length > 0 && { label: heard.every(wasHeard) ? 'Transcribed' : 'Transcribe', icon: <FileText size={14} />, disabled: heard.every(wasHeard), run: () => act.transcribe(heard.filter((a) => !wasHeard(a)).map((a) => a.id)) },
         visual.length > 0 && { label: 'Cut out the background', icon: <Scissors size={14} />, run: () => act.cutOut(visual.map((a) => a.id)) },
         single && visual.length > 0 && hasModel(single.kind) && { label: 'Sharpen', icon: <Ratio size={14} />, run: () => act.sharpen(single) },
         single && heard.length > 0 && modelsFor('clean-voice').length > 0 && { label: 'Clean up the voice', icon: <AudioLines size={14} />, run: () => act.cleanVoice(single) },

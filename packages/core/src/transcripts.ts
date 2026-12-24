@@ -2,6 +2,7 @@
 import { isFiller } from './captions';
 import type { Transcripts } from './commands/define';
 import { whoSpeaks } from './speakers';
+import { speaksIn } from './sounds';
 import { exactFps } from './time';
 import { clipEnd, goesOnWith, heardTracks, positionOfSourceTime, sourceSpan } from './timeline';
 import type { Asset, Clip, Project, Sequence, Spelling, Track, Transcript, TranscriptWord } from './types';
@@ -229,6 +230,7 @@ export function subtractRanges(from: Range[], remove: Range[]): Range[] {
 export function speechInSource(asset: Asset, transcripts: Transcripts): Range[] | null {
   const words = transcripts[asset.id]?.words;
   if (words?.length) return mergeRanges(words.map((w) => ({ start: w.start, end: w.end })), 0.05);
+  if (speaksIn(asset) === false) return [];
   if (asset.silences) return subtractRanges([{ start: 0, end: asset.duration }], asset.silences.map(([start, end]) => ({ start, end })));
   return null;
 }

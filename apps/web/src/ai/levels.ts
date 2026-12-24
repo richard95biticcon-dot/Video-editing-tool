@@ -1,5 +1,8 @@
-/** How loud the passages of a recording are, so that a clip can play them evenly. It is found out once for each file, is free and takes some seconds. */
-import { allClips, heardFrom, heardLong, spokenLevels, type Asset, type Project } from '@cutroom/core';
+/**
+ * How loud the passages of a recording are, so that a clip can play them evenly, and whether somebody speaks in it at all. Both are found out once for each
+ * file, are free and take some seconds.
+ */
+import { allClips, heardFrom, heardLong, heardTracks, speaksIn, spokenLevels, surelyTalks, talks, type Asset, type Project, type Sequence } from '@cutroom/core';
 import { useEffect } from 'react';
 import { getProject, useProject, useProjectStore } from '../state/project';
 import { measure } from './actions';
@@ -8,19 +11,32 @@ import { orStopped } from './shots';
 /** By the recording and its sound, which is another one after the file has changed. One that could not be measured stays here as well: the task list has said why. */
 const asked = new Map<string, Promise<unknown>>();
 
+const once = ({ id, files }: Asset, what: 'levels' | 'silence'): Promise<unknown> => {
+  const key = `${what} ${id} ${files.audio ?? ''}`;
+  if (!asked.has(key)) asked.set(key, measure(id, [what]).catch(() => {}));
+  return asked.get(key)!;
+};
+const canBeHeard = ({ hasAudio, status }: Asset): boolean => hasAudio && status !== 'offline' && status !== 'error';
+
 /** Of these files, the recordings whose passages are not known and could be, because it is known what is said in them. */
 function unknown({ assets }: Project, ids: Iterable<string>): Asset[] {
   const recordings = [...new Set(ids)].flatMap((id) => (assets[id] && !spokenLevels(assets, assets[id]) ? heardFrom(assets, assets[id]).recording : []));
-  return [...new Set(recordings)].filter((a) => a.hasAudio && a.hasTranscript && a.status !== 'offline' && a.status !== 'error');
+  return [...new Set(recordings)].filter((a) => a.hasTranscript && canBeHeard(a));
 }
 
 /** Makes sure that they are known as far as they can be. Never fails: a recording that cannot be read is played as it is. */
 export async function ensureLevels(ids: Iterable<string>, signal?: AbortSignal): Promise<void> {
-  await orStopped(Promise.all(unknown(getProject(), ids).map(({ id, files }) => {
-    const key = `${id} ${files.audio ?? ''}`;
-    if (!asked.has(key)) asked.set(key, measure(id, ['levels']).catch(() => {}));
-    return asked.get(key);
-  })), signal);
+  await orStopped(Promise.all(unknown(getProject(), ids).map((a) => once(a, 'levels'))), signal);
+}
+
+/** Listens whether somebody speaks in the shots of a timeline, where nothing says so yet. Files are listened to when they come in, but not those from before the app did that. */
+export async function ensureVoices(seq: Sequence, signal?: AbortSignal): Promise<void> {
+  const { assets } = getProject();
+  const shots = new Set(heardTracks(seq, assets).flatMap((track) => track.clips.flatMap(({ assetId = '' }) => {
+    const asset = assets[assetId];
+    return asset && canBeHeard(asset) && speaksIn(asset) === undefined && talks(track, asset) && !surelyTalks(track, asset) ? asset : [];
+  })));
+  await orStopped(Promise.all([...shots].map((asset) => once(asset, 'silence'))), signal);
 }
 
 /** Finds it out in the background while these recordings are worked on. */

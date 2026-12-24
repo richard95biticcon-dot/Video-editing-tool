@@ -1,5 +1,5 @@
 /** What the app can do: keys, tools, menus, the AI, settings and the pages of the studios. What lies in the panels is in panels.ts. */
-import { audibleClips, chaptersOf, clipEnd, clipsThatDiffer, cutOffShots, entrances, findClip, finishedClips, FOLLOWS, mainTrack, momentOf, openRemarks, sequenceDuration, tempoOf } from '@cutroom/core';
+import { audibleClips, chaptersOf, clipEnd, clipsThatDiffer, cutOffShots, entrances, findClip, finishedClips, FOLLOWS, mainTrack, momentOf, openRemarks, sequenceDuration, tempoOf, wasHeard } from '@cutroom/core';
 import { AppWindow, ArrowRight, AudioLines, BadgeDollarSign, BookmarkPlus, Bot, CalendarClock, Captions, ChartColumn, CircleHelp, Clapperboard, Columns2, Command, Copy, FileInput, FileOutput, FileSearch, FileText, Flag, FolderInput, Gauge, GraduationCap, History, Home, ImageUp, Import, Inbox, KeyRound, Keyboard, Layers, LayoutTemplate, Link, ListChecks, ListRestart, ListVideo, Maximize, Megaphone, MessageSquareShare, MessageSquareText, MousePointerClick, Music, Paintbrush, Palette, PanelLeft, PanelsTopLeft, PenLine, Podcast, RefreshCw, Scissors, Settings2, Sparkles, Tags, Type, Users, Video, type LucideIcon } from 'lucide-react';
 import { speakToCopilot } from '../ai/chat/voice';
 import { severalSpeak } from '../ai/who';
@@ -223,7 +223,7 @@ function recordingHere(mode: Mode): string | undefined {
   const project = getProject();
   if (mode === 'clips') return sourceOf(project)?.id;
   const heard = [...new Set(audibleClips(project, getSequence()).map((c) => c.asset))];
-  const silent = heard.filter((a) => !a.hasTranscript);
+  const silent = heard.filter((a) => !wasHeard(a));
   const [one, ...more] = silent.length ? silent : heard;
   return more.length ? undefined : one?.id;
 }

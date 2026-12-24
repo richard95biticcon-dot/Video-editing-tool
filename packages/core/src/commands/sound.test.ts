@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { describeClip } from '../describe';
 import { redo, undo } from '../history';
-import type { SpokenLevel } from '../types';
+import type { Asset, SpokenLevel } from '../types';
 import type { CommandInput } from './index';
 import { Editor } from './testing';
 
@@ -11,6 +11,7 @@ describe('balance_mix', () => {
   /** Two recordings of voices, music under them, and an effect, as they come out of a rough cut. */
   function rough() {
     const e = new Editor();
+    e.project = { ...e.project, assets: { ...e.project.assets, ast_wide: { ...e.project.assets['ast_wide']!, voiced: 0.9 } } };
     const loud = e.run('add_clip', { assetId: 'ast_wide', to: 6 }).clipId;
     const loudToo = e.run('add_clip', { assetId: 'ast_wide', from: 20, to: 24 }).clipId;
     const quiet = e.run('add_clip', { assetId: 'ast_voice', at: 11, role: 'voice' }).clipId;
@@ -45,6 +46,51 @@ describe('balance_mix', () => {
     levels[1]!.loudness = -52;
     e.run('balance_mix', { levels });
     expect(e.lastNotes.join(' ')).toContain('"voice.mp3" is so quiet that it could not be raised enough.');
+  });
+
+  describe('with a shot in which only wind is heard', () => {
+    /** Four quiet seconds in front of the first voice. */
+    function windy(more: Partial<Asset>) {
+      const film = rough();
+      const { e } = film;
+      e.project = { ...e.project, assets: { ...e.project.assets, hill: { ...e.project.assets['ast_wide']!, id: 'hill', name: 'hill.mp4', voiced: undefined, ...more } as Asset } };
+      const wind = e.run('add_clip', { assetId: 'hill', at: 0, to: 4, mode: 'insert' }).clipId;
+      const balance = (loudness: number) => e.run<{ effects: { clipId: string }[] }>('balance_mix', { levels: [...film.levels, { clipIds: [wind], loudness, loudest: loudness + 3 }] });
+      return { ...film, wind, balance };
+    }
+
+    it('it stays as quiet as it is, and the voices as loud as they were to be', () => {
+      const { e, volume, wind, loud, quiet, balance } = windy({ voiced: 0 });
+      balance(-46);
+      expect(volume(wind)).toBe(0);
+      expect(-12 + volume(loud)).toBeCloseTo(-16, 5);
+      expect(-27.3 + volume(quiet)).toBeCloseTo(-16, 5);
+      expect(e.lastNotes.join(' ')).not.toContain('hill.mp4');
+      // Howling is turned down like any other noise.
+      expect(balance(-9).effects.map((c) => c.clipId)).toContain(wind);
+      expect(-6 + volume(wind)).toBeCloseTo(-17, 5);
+    });
+
+    it('that nobody has listened to, the same, and it says why', () => {
+      const { e, volume, wind, loud, balance } = windy({});
+      balance(-46);
+      expect([volume(wind), volume(loud)]).toEqual([0, -4]);
+      expect(e.lastNotes[1]).toContain('"hill.mp4" was not turned up, because nobody knows yet whether somebody speaks in it. If somebody does, choose that in the library under "What it is", then balance once more.');
+      expect(e.clip(wind).audio.balanced).toBeDefined();
+      balance(-9);
+      expect(-9 + volume(wind)).toBeCloseTo(-16, 5);
+      e.run('set_asset', { assetIds: ['hill'], role: 'talking-head' });
+      e.run('set_audio', { clipIds: [wind], volume: 0 });
+      balance(-22);
+      expect(volume(wind)).toBeCloseTo(6, 5);
+    });
+
+    it('is one of the voices when nobody knows of any other', () => {
+      const e = new Editor();
+      const { clipId } = e.run('add_clip', { assetId: 'ast_wide', to: 6 });
+      e.run('balance_mix', { levels: [{ clipIds: [clipId], loudness: -25, loudest: -20 }] });
+      expect(e.clip(clipId).audio.volume).toBeCloseTo(9, 5);
+    });
   });
 
   it('counts the level of the track, and leaves it as it is', () => {
@@ -146,7 +192,7 @@ describe('balance_mix', () => {
       expect(e.lastNotes.join(' ')).not.toContain('passages');
       levels[0]!.clipIds.push(e.run('add_clip', { assetId: 'ast_wide', from: 30, to: 40 }).clipId);
       e.run('balance_mix', { levels });
-      expect(e.lastNotes.at(-1)).toBe('Loud and quiet passages in "wide.mp4" stay, because nobody knows yet what is said in it. Choose "Get the words" in the Transcript, then balance once more.');
+      expect(e.lastNotes.at(-1)).toBe('Loud and quiet passages in "wide.mp4" stay, because nobody knows yet what is said in it. Choose "Get the words" in the Script panel, then balance once more.');
       e.run('balance_mix', { levels }, { actor: 'ai' });
       expect(e.lastNotes.at(-1)).toContain('Call transcribe for it');
     });
@@ -176,7 +222,7 @@ describe('balance_mix', () => {
       e.run('set_audio', { clipIds: [quiet], even: true });
       expect(e.lastNotes).toEqual(['All passages in it are equally loud already, so nothing changes.']);
       e.run('set_audio', { clipIds: [music], even: true });
-      expect(e.lastNotes[0]).toBe('Nobody knows yet what is said in "music.mp3", so its passages stay as they were recorded. Choose "Get the words" in the Transcript first.');
+      expect(e.lastNotes[0]).toBe('Nobody knows yet what is said in "music.mp3", so its passages stay as they were recorded. Choose "Get the words" in the Script panel first.');
       e.run('set_audio', { clipIds: [music], even: true }, { actor: 'ai' });
       expect(e.lastNotes[0]).toContain('Call transcribe for it first.');
     });
@@ -234,6 +280,53 @@ describe('balance_mix', () => {
       const more = e.run('add_clip', { assetId: 'ast_wide', from: 40, to: 44, role: 'main', mode: 'append' }).clipId;
       expect(e.clip(more).audio).toMatchObject({ volume: first!.audio.volume, even: true });
       expect(e.clip(e.run('add_clip', { assetId: 'ast_quiet', to: 4, role: 'main', mode: 'append' }).clipId).audio.volume).toBeCloseTo(first!.audio.volume + 9, 5);
+    });
+
+    describe('and is no voice, or nobody knows', () => {
+      /** With a windy hill, 30 dB quieter than the first film, and a street that is louder than it. Nobody speaks there, or has listened yet. */
+      function outside(voiced?: number) {
+        const film = mixed();
+        const { e } = film;
+        const place = (id: string, loudness: number) => ({ ...e.project.assets['ast_wide']!, id, name: `${id}.mp4`, loudness, voiced }) as Asset;
+        e.project = { ...e.project, assets: { ...e.project.assets, hill: place('hill', -42), street: place('street', -9) } };
+        film.before();
+        return film;
+      }
+
+      it('it is not turned up like one', () => {
+        for (const voiced of [0, undefined]) {
+          const { e, volume } = outside(voiced);
+          expect(volume(e.run('add_clip', { assetId: 'hill', to: 4 }).clipId)).toBe(0);
+          expect(e.lastNotes).toEqual([]);
+        }
+        const { e, volume } = outside();
+        expect(volume(e.run('add_clip', { assetId: 'street', to: 4 }).clipId)).toBeCloseTo(-7, 5);
+      });
+
+      it('it does not get what was done for the voice that was there', () => {
+        for (const [voiced, why] of [[0, 'nobody speaks in it'], [undefined, 'nobody knows yet whether somebody speaks in it']] as const) {
+          const { e, volume, quiet, loud } = outside(voiced);
+          e.run('set_asset', { assetIds: ['ast_voice'], role: 'voiceover' });
+          const more = e.run('add_clip', { assetId: 'ast_quiet', to: 4 }).clipId;
+          expect([volume(more), volume(loud), volume(quiet)]).toEqual([5, -4, 11.3]);
+          e.run('replace_media', { clipIds: [more], assetId: 'hill' });
+          expect(volume(more)).toBe(0);
+          expect(e.lastNotes).toContain(`Turned down by 5 dB, because ${why}.`);
+          e.run('replace_media', { clipIds: [loud], assetId: 'hill' });
+          expect(volume(loud)).toBe(-4);
+          // But it goes down as far as it has to.
+          e.run('replace_media', { clipIds: [loud], assetId: 'street' });
+          expect(volume(loud)).toBe(-4 - 33);
+        }
+      });
+
+      it('a voice that comes where it was is set like the others', () => {
+        const { e, volume } = outside(0);
+        const { clipId } = e.run('add_clip', { assetId: 'hill', to: 4 });
+        e.run('replace_media', { clipIds: [clipId], assetId: 'ast_quiet' });
+        expect(volume(clipId)).toBeCloseTo(5, 5);
+        expect(e.lastNotes).toContain('Turned up by 5 dB, so that it is as loud as the other voices.');
+      });
     });
 
     it('is as loud as what it takes the place of', () => {

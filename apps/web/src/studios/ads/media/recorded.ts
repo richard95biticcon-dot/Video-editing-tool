@@ -1,7 +1,6 @@
 /** What was recorded for the lines of an ad: which takes there are of each line, and putting them on the cards. Free, and without any key. */
-import { findTakes, isSilent, mayHoldTakes, type AdScript, type AdWorkspace, type Asset, type LineTake, type Project, type ScriptLine, type Transcripts } from '@cutroom/core';
+import { findTakes, isSilent, mayHoldTakes, mayTalk, type AdScript, type AdWorkspace, type Asset, type LineTake, type Project, type ScriptLine, type Transcripts } from '@cutroom/core';
 import { create } from 'zustand';
-import { mayTalk } from '../../../editor/paper/lines';
 import { plural } from '../../../lib/format';
 import { onlyQuiet } from '../../../record';
 import { toast } from '../../../state/app';

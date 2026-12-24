@@ -78,7 +78,7 @@ export function WordsCard({ asset, words }: { asset: Asset; words: SpokenWord[] 
       {!words || !transcript ? <GetWords asset={asset} /> : (
         <>
           {isRunning(job) ? <Getting job={job}>{KEEPS_ON}</Getting> : (
-            <p className={css.heard}><Check size={13} /> {words.length.toLocaleString('en')} words{people > 1 ? `, ${people} speakers` : ''}{languageName(transcript.language) && `, ${languageName(transcript.language)}`}{transcript.provider === 'file' && ', from a file'}</p>
+            <p className={css.heard}><Check size={13} /> {words.length ? [`${words.length.toLocaleString('en')} words`, people > 1 && `${people} speakers`, languageName(transcript.language), transcript.provider === 'file' && 'from a file'].filter(Boolean).join(', ') : 'Nobody says a word in it.'}</p>
           )}
           {transcript.provider === 'file' && !isRunning(job) && <small className={css.rough}>When each word is said was worked out from the times of the lines. Cuts are a little more exact after listening to the recording itself.</small>}
           {doubts.length > 0 && (

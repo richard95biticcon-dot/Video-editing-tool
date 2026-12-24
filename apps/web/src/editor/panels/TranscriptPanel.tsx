@@ -1,4 +1,4 @@
-import { chapterTitle, clipEnd, coveredWords, cutOf, cutsOf, exactFps, pausesOn, repeatsIn, type Project, type Range } from '@cutroom/core';
+import { chapterTitle, clipEnd, coveredWords, cutOf, cutsOf, exactFps, mayTalk, pausesOn, repeatsIn, type Project, type Range } from '@cutroom/core';
 import { Ellipsis, ListOrdered, Play, TextSelect, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { cleanly, useShots } from '../../ai/shots';
@@ -12,7 +12,6 @@ import { mark } from '../../studios/clips/edits';
 import { linesOf } from '../../studios/clips/moments';
 import { Button, Empty, IconButton, Menu, RightClick, Tip, type MenuEntry } from '../../ui';
 import { addChapter } from '../actions';
-import { mayTalk } from '../paper/lines';
 import { openPaper } from '../paper/PaperDialog';
 import { ownVideoEntries } from '../passage';
 import { Panel } from './parts';

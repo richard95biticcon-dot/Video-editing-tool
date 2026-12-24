@@ -1,4 +1,4 @@
-import { ASPECTS, heardLines, heardOnce, piecesOf, withoutCameras, type CommandInput, type PaperLine } from '@cutroom/core';
+import { ASPECTS, heardLines, heardOnce, mayTalk, piecesOf, withoutCameras, type CommandInput, type PaperLine } from '@cutroom/core';
 import { KeyRound, ListChecks, Sparkles, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { create } from 'zustand';
@@ -16,7 +16,7 @@ import { byName } from '../panels/media/listing';
 import { voicesIn } from '../panels/transcript/voices';
 import { chooseLines, choosePrice, lettersIn } from './choose';
 import { Cut } from './Cut';
-import { hasPicture, isAboutList, isUsed, keepRows, mayTalk, rowsOf, scriptOf, usualShape, whatCame, withTheirFolders, type Entry, type Row } from './lines';
+import { hasPicture, isAboutList, isUsed, keepRows, rowsOf, scriptOf, usualShape, whatCame, withTheirFolders, type Entry, type Row } from './lines';
 import { hear, stopHearing } from './listening';
 import css from './paper.module.css';
 import { Said } from './Said';

@@ -46,6 +46,7 @@ describe('on request', () => {
     expect(asset.beats!.length).toBeGreaterThanOrEqual(23);
     expect(asset.loudness).toBeLessThan(-10);
     expect(asset.silences).toBeInstanceOf(Array);
+    expect(asset.voiced).toBe(0);
   });
 
   it('finds what sounds alike in music, and its beats on the way', async () => {

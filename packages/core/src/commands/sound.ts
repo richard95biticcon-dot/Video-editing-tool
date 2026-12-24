@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { balance, duckBy, isBalanced, markBalanced, turnBy, volumeOf, type Change } from '../balance';
 import { soundsOnCut } from '../cutsound';
 import { heardLong, spokenLevels, unevenIn } from '../levels';
+import { speaksIn, wasHeard } from '../sounds';
 import { exactFps } from '../time';
 import { removeClip } from '../timeline';
 import type { Asset, Clip } from '../types';
@@ -36,7 +37,7 @@ export function evenedOut({ project, seq }: CommandContext, clips: readonly Clip
 
 /** A voice whose passages cannot be compared, because nobody has listened to what it says. */
 const longWithoutWords = ({ project: { assets }, fps }: CommandContext, clips: readonly Clip[]): Asset | undefined =>
-  heardLong(assets, clips, fps).find((asset) => !asset.hasTranscript && !spokenLevels(assets, asset));
+  heardLong(assets, clips, fps).find((asset) => !wasHeard(asset) && !spokenLevels(assets, asset));
 
 export const soundCommands = [
   command({
@@ -55,7 +56,7 @@ export const soundCommands = [
     run(ctx, { levels }) {
       const { seq } = ctx;
       const { assets } = ctx.project;
-      const { changes, spoken: talking, duck, voices, faint } = balance(ctx.project, seq, levels, exactFps(seq.fps));
+      const { changes, spoken: talking, unsure, duck, voices, faint } = balance(ctx.project, seq, levels, exactFps(seq.fps));
       const free = changes.filter(({ track }) => ctx.canEdit(track));
       for (const { clip, by } of free) turnBy(clip, by);
       const ours = talking.flatMap(({ clip, track }) => (ctx.canEdit(track) ? clip : []));
@@ -70,13 +71,15 @@ export const soundCommands = [
       Object.assign(seq, { loudness: target, masterVolume: 0 });
 
       const of = (group: Change['group']) => free.filter((c) => c.group === group);
+      const nameOf = ({ assetId = '', name }: Clip) => assets[assetId]?.name ?? name;
       const [spoken, music, effects] = [of('voice'), of('music'), of('effects')];
       const said = [
         evenedOut(ctx, evened),
         spoken.length ? `${voices > 1 ? 'Voices are equally loud now' : 'Voice'}: ${listChanges(spoken)}.` : '',
         music.length || making.length ? `Music: ${[music.length ? listChanges(music) : '', making.length ? 'goes down while someone speaks' : ''].filter(Boolean).join(', ')}.` : '',
         effects.length ? `Turned down so they do not cover the voice: ${listChanges(effects)}.` : '',
-        faint.length ? `"${ctx.project.assets[faint[0]!.assetId ?? '']?.name ?? faint[0]!.name}" is so quiet that it could not be raised enough.` : '',
+        faint.length ? `"${nameOf(faint[0]!)}" is so quiet that it could not be raised enough.` : '',
+        unsure.length ? `"${nameOf(unsure[0]!)}" was not turned up, because ${speaksIn(assets[unsure[0]!.assetId ?? ''] ?? {}) === false ? 'nothing in it sounds like a voice' : 'nobody knows yet whether somebody speaks in it'}. If somebody does, ${ctx.actor === 'ai' ? 'say so with set_asset (role voiceover or talking-head)' : 'choose that in the library under "What it is"'}, then balance once more.` : '',
         free.length < changes.length ? 'Locked tracks stayed as they were.' : '',
       ].filter(Boolean);
       if (!said.length && !levelled) ctx.note('The sound was balanced already. Nothing had to change.');
@@ -86,7 +89,7 @@ export const soundCommands = [
         ctx.note(`The finished file comes out at ${target} LUFS.`);
       }
       const wordless = longWithoutWords(ctx, ours);
-      if (wordless) ctx.note(`Loud and quiet passages in "${wordless.name}" stay, because nobody knows yet what is said in it. ${ctx.actor === 'ai' ? 'Call transcribe for it, then this once more.' : 'Choose "Get the words" in the Transcript, then balance once more.'}`);
+      if (wordless) ctx.note(`Loud and quiet passages in "${wordless.name}" stay, because nobody knows yet what is said in it. ${ctx.actor === 'ai' ? 'Call transcribe for it, then this once more.' : 'Choose "Get the words" in the Script panel, then balance once more.'}`);
       const about = (list: Change[]) => list.map(({ clip, by }) => ({ clipId: clip.id, by: Math.round(by * 10) / 10, volume: Math.round(volumeOf(clip) * 10) / 10 }));
       return { changed: free.map((c) => c.clip.id), evened: evened.map((c) => c.id), voices: about(spoken), music: about(music), effects: about(effects), duckingOn: making.map((t) => t.name), loudness: target };
     },

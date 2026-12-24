@@ -61,6 +61,13 @@ export class Film {
     return this;
   }
 
+  /** A file as it is before anybody has listened to what is said in it. */
+  unheard(id: string): this {
+    const { hasTranscript: _hasTranscript, ...asset } = this.project.assets[id]!;
+    this.project = { ...this.project, assets: { ...this.project.assets, [id]: asset } };
+    return this;
+  }
+
   check(sequenceId = this.project.activeSequenceId, now?: number): Finding[] {
     return reviewSequence(this.project, sequenceId, this.transcripts, now);
   }

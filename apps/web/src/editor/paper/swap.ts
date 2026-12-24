@@ -1,8 +1,7 @@
 /** What could be said in the place of a line that is on the timeline, and how long that takes. */
-import { clipEnd, exactFps, heardOnce, piecesOf, saidBy, timelineWords, type Asset, type Project, type Sequence, type Take, type Transcripts } from '@cutroom/core';
+import { clipEnd, exactFps, heardOnce, mayTalk, piecesOf, saidBy, timelineWords, type Asset, type Project, type Sequence, type Take, type Transcripts } from '@cutroom/core';
 import { byName } from '../panels/media/listing';
 import type { Stretch } from './Fix';
-import { mayTalk } from './lines';
 
 export interface SaidNow {
   assetId: string;

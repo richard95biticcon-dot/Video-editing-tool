@@ -2,7 +2,7 @@
  * What the AI buttons all over the app do: fetch whatever is missing (a transcript, a face track, a cutout), then run the
  * edit that needed it. The copilot has the same abilities as tools.
  */
-import { addFaces, allClips, audibleClips, clipSource, cutInUse, exactFps, findClip, momentShows, unseen, type AnalysisKind, type Asset, type CommandInput, type Job, type Range } from '@cutroom/core';
+import { addFaces, allClips, audibleClips, clipSource, cutInUse, exactFps, findClip, momentShows, unseen, wasHeard, type AnalysisKind, type Asset, type CommandInput, type Job, type Range } from '@cutroom/core';
 import { api, ApiFailure } from '../lib/api';
 import { plural } from '../lib/format';
 import { findFaces } from '../local';
@@ -48,7 +48,7 @@ export async function awaitTranscripts(assetIds: string[], signal?: AbortSignal)
     await fetchTranscript(id);
   }));
   const { transcripts } = useProjectStore.getState();
-  await Promise.allSettled([...new Set(assetIds)].filter((id) => !transcripts[id] && getProject().assets[id]?.hasTranscript).map(fetchTranscript));
+  await Promise.allSettled([...new Set(assetIds)].filter((id) => !transcripts[id] && wasHeard(getProject().assets[id] ?? {})).map(fetchTranscript));
 }
 
 const isArriving = ({ status }: Asset): boolean => status === 'uploading' || status === 'processing';

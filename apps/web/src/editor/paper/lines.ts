@@ -1,5 +1,5 @@
 /** The two lists of the paper cut: what was said on the recordings, and what is used of it. */
-import { ASPECTS, linesIn, NO_ROOM, paperShape, wordFinder, type Asset, type CommandInput, type CommandOutput, type PaperLine, type Project, type Sequence, type Take, type Transcripts } from '@cutroom/core';
+import { ASPECTS, linesIn, mayTalk, NO_ROOM, paperShape, wordFinder, type Asset, type CommandInput, type CommandOutput, type PaperLine, type Project, type Sequence, type Take, type Transcripts } from '@cutroom/core';
 import { clock, plural } from '../../lib/format';
 
 /** A line the way `set_paper_cut` takes it: by its id when it is on the list, else by its words. */
@@ -13,8 +13,6 @@ export interface Script {
   words: Take['words'];
 }
 
-const NOT_SPEECH: ReadonlySet<string> = new Set(['broll', 'product', 'cutout', 'logo', 'music', 'sfx']);
-export const mayTalk = (asset: Asset): boolean => (asset.kind === 'video' || asset.kind === 'audio') && asset.hasAudio && (Boolean(asset.hasTranscript) || !NOT_SPEECH.has(asset.role ?? ''));
 export const hasPicture = (asset: Asset): boolean => asset.kind === 'image' || (asset.kind === 'video' && asset.duration > 0);
 
 /**

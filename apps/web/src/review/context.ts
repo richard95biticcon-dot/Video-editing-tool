@@ -1,6 +1,6 @@
 /** Everything the rules ask about a sequence, worked out once. */
 import {
-  DEFAULT_CAPTION_PRESET, SILENCE_DB, areaFor, captionPreset, cardPictures, clipEnd, exactFps, frameOfSourceTime, fromMoment, gainOf, heardTracks, lessonsOf, platformsFor, playedLoudness, positionOfSourceTime, runsAsAd, safeArea, sequenceDuration, timelineWords,
+  DEFAULT_CAPTION_PRESET, SILENCE_DB, areaFor, captionPreset, cardPictures, clipEnd, exactFps, frameOfSourceTime, fromMoment, gainOf, heardTracks, lessonsOf, platformsFor, playedLoudness, positionOfSourceTime, runsAsAd, safeArea, sequenceDuration, surelyTalks, talks, timelineWords,
   visibleTracks,
   type Asset, type CaptionStyle, type Clip, type Lesson, type Project, type SafeArea, type Sequence, type TimelineWord, type Track, type Transcripts,
 } from '@cutroom/core';
@@ -120,13 +120,10 @@ export const during = <T extends Placed>(list: T[], start: number, end: number):
 
 export const tracksOf = (list: Placed[]): Track[] => [...new Set(list.map((p) => p.track))];
 
-const SPEECH: ReadonlySet<string> = new Set(['voiceover', 'talking-head', 'testimonial']);
-const NOT_SPEECH: ReadonlySet<string> = new Set(['broll', 'product', 'cutout', 'logo', 'music', 'sfx']);
-
 /** Somebody certainly speaks here. */
-export const isSpeech = ({ track, asset }: { track: Track; asset: Asset }): boolean => SPEECH.has(asset.role ?? '') || !!asset.hasTranscript || (track.role === 'voice' && !NOT_SPEECH.has(asset.role ?? ''));
+export const isSpeech = ({ track, asset }: { track: Track; asset: Asset }): boolean => !!asset.hasTranscript || surelyTalks(track, asset);
 /** Somebody may speak here. Goes by the same signs as the mixer, which turns the music down for these clips. */
-export const isVoice = (p: { track: Track; asset: Asset }): boolean => isSpeech(p) || (p.track.role === 'main' && !NOT_SPEECH.has(p.asset.role ?? ''));
+export const isVoice = (p: { track: Track; asset: Asset }): boolean => isSpeech(p) || talks(p.track, p.asset);
 
 /** Whether a voice can be heard in a stretch of frames: by its words where they are known, else by the clip being there. */
 export const speaks = (c: Context, start: number, end: number): boolean =>

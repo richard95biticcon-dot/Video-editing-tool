@@ -24,7 +24,10 @@ describe('a file of captions', () => {
     f.run('add_clip', { assetId: 'talk', at: 0, duration: 5 });
     f.transcripts = {};
     expect(stop(f)).toBe('Its words are still being loaded.');
-    expect(stop(f.asset('talk', { hasTranscript: false }))).toBe('What is said in it was not written down yet.');
+    expect(stop(f.asset('talk', { hasTranscript: false }))).toBe('Its words are still being loaded.');
+    expect(stop(f.unheard('talk'))).toBe('What is said in it was not written down yet.');
+    f.asset('talk', { hasTranscript: false }).transcripts = { talk: { assetId: 'talk', language: 'en', provider: 'test', words: [] } };
+    expect(stop(f)).toBe('Nobody speaks in it, and it has no captions.');
     f.run('set_track', { trackId: f.track('main').id, muted: true });
     expect(stop(f)).toBe('Nobody speaks in it, and it has no captions.');
   });

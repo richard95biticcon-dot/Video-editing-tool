@@ -1,4 +1,4 @@
-import type { Asset } from '@cutroom/core';
+import { wasHeard, type Asset } from '@cutroom/core';
 import { Cpu, KeyRound, ScanText, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { SpokenWord } from '../../editor/panels/transcript/text';
@@ -28,7 +28,7 @@ export function MomentsStep() {
   const words = useSpoken(asset);
   const lines = useLines(asset);
   if (!asset) return <Empty icon={<ScanText size={24} strokeWidth={1.6} />} title="Pick a recording first." actions={<Button variant="primary" onClick={() => goTo('source')}>To the source</Button>}>Moments are found by what is said in it.</Empty>;
-  if (asset.hasTranscript && !words) return <Empty title="Loading the words…" />;
+  if (wasHeard(asset) && !words) return <Empty title="Loading the words…" />;
   return <Moments key={asset.id} asset={asset} words={words ?? NOTHING} lines={lines ?? NOTHING} />;
 }
 
@@ -87,7 +87,7 @@ function Moments({ asset, words, lines }: { asset: Asset; words: SpokenWord[]; l
       {heard ? <MomentWords asset={asset} moment={moment} words={words} lines={lines} className={css.column} /> : (
         <aside className={cx(source.side, css.column)}>
           {!none && <section className={source.card}><h3>The whole recording</h3><ByHand asset={asset} /></section>}
-          <WordsCard asset={asset} words={asset.hasTranscript ? words : null} />
+          <WordsCard asset={asset} words={wasHeard(asset) ? words : null} />
         </aside>
       )}
     </div>

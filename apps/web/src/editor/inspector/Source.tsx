@@ -1,5 +1,5 @@
 /** The file behind a clip: what it is, which part is used, and what it may be used for. */
-import { exactFps, momentIn, roundOf, sourceSpan, type Asset, type Clip, type MediaRights } from '@cutroom/core';
+import { exactFps, mayTalk, momentIn, roundOf, sourceSpan, type Asset, type Clip, type MediaRights } from '@cutroom/core';
 import { Columns2, ExternalLink, FolderSearch, MessageSquareQuote, Plus, Replace } from 'lucide-react';
 import { useState } from 'react';
 import { bytes, clock } from '../../lib/format';
@@ -11,7 +11,6 @@ import { openTakesOf } from '../../takes/store';
 import { canStand } from '../../takes/which';
 import { Button, IconButton, Input } from '../../ui';
 import { askLine } from '../paper/LineDialog';
-import { mayTalk } from '../paper/lines';
 import { askReplacement } from '../replace';
 import { assetOf } from './clips';
 import { Actions, Line, SliderRow, ToggleRow, plain } from './fields';

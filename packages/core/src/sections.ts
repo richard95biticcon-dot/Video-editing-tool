@@ -8,6 +8,7 @@ import { AIRY } from './effects';
 import { nestedFrame, visibleTracks } from './evaluate';
 import { trackAbove } from './inside';
 import { motionPreset } from './motion';
+import { speaksIn } from './sounds';
 import { exactFps } from './time';
 import { clipEnd, heardTracks, sourceTimeAt, transitionWindows, type TransitionWindow } from './timeline';
 import type { Asset, Clip, Keyframe, Project, Sequence, Track } from './types';
@@ -67,7 +68,10 @@ const clipSound = once(({ duration, sourceIn, speed, ramp, reversed, loop, audio
 const nestedLook = once(({ width, height, fps, background, scene, tracks, buses }: Sequence): Look => lookOf([width, height, fps, background, !!scene, tracks, buses]));
 /** What of a file is seen, and what is heard. What else is found out about it, and copies of it for other uses, change no picture. */
 const fileLook = once(({ id, status, files: { original, proxy, mezzanine, matte }, width, height, duration, loops, hasAlpha }: Asset): string => digest(JSON.stringify([id, status, original, proxy, mezzanine, matte, width, height, duration, loops, hasAlpha])));
-const fileSound = once(({ id, files: { peaks }, duration, loops, hasAudio, role, hasTranscript }: Asset): string => digest(JSON.stringify([id, peaks, duration, loops, hasAudio, role, hasTranscript])));
+const fileSound = once((asset: Asset): string => {
+  const { id, files: { peaks }, duration, loops, hasAudio, role, hasTranscript } = asset;
+  return digest(JSON.stringify([id, peaks, duration, loops, hasAudio, role, hasTranscript ?? (speaksIn(asset) === false ? 'nobody' : undefined)]));
+});
 const styleLook = once((style: object): string => digest(JSON.stringify(style)));
 /** Words name their font, not the file that has it. */
 const fontLook = once((assets: Project['assets']): string => digest(Object.values(assets).filter((asset) => asset.kind === 'font').map(fileLook).join()));

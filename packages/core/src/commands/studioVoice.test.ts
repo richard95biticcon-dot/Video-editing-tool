@@ -229,7 +229,7 @@ describe('the switch', () => {
     it('keeps it for another recording that was made as loud as the one before', () => {
       const { e, id } = balanced();
       const { ast_wide: wide, ast_tall: tall } = e.project.assets;
-      e.project = { ...e.project, assets: { ...e.project.assets, ast_tall: { ...tall!, loudness: wide!.loudness! + 3, voice: CLEAN } } };
+      e.project = { ...e.project, assets: { ...e.project.assets, ast_tall: { ...tall!, loudness: wide!.loudness! + 3, voiced: 0.9, voice: CLEAN } } };
       e.run('replace_media', { clipIds: [id], assetId: 'ast_tall' });
       expect(e.clip(id).audio.volume).toBe(2);
       e.run('studio_voice', { clipIds: [id] });

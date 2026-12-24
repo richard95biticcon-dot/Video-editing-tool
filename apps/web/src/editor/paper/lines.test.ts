@@ -1,18 +1,11 @@
 import { makeAsset, makeProject, makeSequence, type Asset, type PaperLine, type ProjectKind } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
-import { fatesOf, isAboutList, keepRows, marksOf, mayTalk, newEntry, rowsOf, runsOf, scriptOf, textOfLine, usualShape, weave, whatCame, whyNot, withMoved, withNew, withRest, withTheirFolders, withWords, wordsTouched, type Script } from './lines';
+import { fatesOf, isAboutList, keepRows, marksOf, newEntry, rowsOf, runsOf, scriptOf, textOfLine, usualShape, weave, whatCame, whyNot, withMoved, withNew, withRest, withTheirFolders, withWords, wordsTouched, type Script } from './lines';
 
 const asset = makeAsset({ id: 'talk', kind: 'video', name: 'talk.mp4', duration: 60, hasAudio: true });
 const words = 'It took years. Then, one day, it was done. Nobody knew.'.split(' ').map((text, i) => ({ text, start: i, end: i + 0.8 }));
 const script: Script = scriptOf({ ...makeProject('Test', 'edit'), assets: { talk: asset } }, 'talk', { talk: { assetId: 'talk', language: 'en', provider: 'test', words } })!;
 const line = (id: string, start: number, end: number, more: Partial<PaperLine> = {}): PaperLine => ({ id, assetId: 'talk', start, end, ...more });
-
-it('takes footage and music for what they are, unless somebody had them transcribed', () => {
-  expect(mayTalk(asset)).toBe(true);
-  expect(mayTalk({ ...asset, role: 'broll' })).toBe(false);
-  expect(mayTalk({ ...asset, role: 'broll', hasTranscript: true })).toBe(true);
-  expect(mayTalk({ ...asset, hasAudio: false })).toBe(false);
-});
 
 it('offers the other takes of a shoot as well, from the folder of one that is used', () => {
   const take = (id: string, more: Partial<Asset> = {}): [string, Asset] => [id, { ...asset, id, binId: 'lena', hasTranscript: true, ...more }];

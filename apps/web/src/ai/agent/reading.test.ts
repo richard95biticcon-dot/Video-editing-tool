@@ -92,7 +92,7 @@ describe('what is said', () => {
   });
 
   it('is said to be missing when nobody has written it down', async () => {
-    film.asset('talk', { hasTranscript: false });
+    film.unheard('talk');
     open({});
     await expect(read('get_transcript', { assetId: 'talk' })).rejects.toMatchObject({ message: expect.stringContaining('has no transcript yet'), hint: 'Make one with transcribe first.' });
   });

@@ -1,8 +1,7 @@
 /** Another line that somebody has recorded in the place of one on the timeline: a second hook, or a better take. */
 import { z } from 'zod';
 import { canReplace } from '../alternates';
-import { isBalanced, keepLevel } from '../balance';
-import { playedLoudness } from '../levels';
+import { heardAs, keepLevel } from '../balance';
 import { piecesOf } from '../paper';
 import { showInstead } from '../splitScreen';
 import { clipEnd, findClip, insertClip, removeClip, withPartners, type ClipLocation } from '../timeline';
@@ -51,7 +50,7 @@ export const swapLineCommands = [
       for (const { track } of [said[0]!, ...along]) if (!canReplace(asset, track.kind === 'audio')) throw new CommandError(track.kind === 'audio' ? `"${asset.name}" has no sound.` : `"${asset.name}" is only a sound, and this line is seen as well.`, 'Choose a line that was filmed.');
 
       const [{ clip, track }] = said as [ClipLocation];
-      const [level, balanced] = [playedLoudness(project.assets, clip), isBalanced(project.assets, clip)];
+      const was = heardAs(project.assets, { clip, track });
       const seats = [said[0]!, ...along].map((at) => showInstead(project, seq, at.clip));
       const end = clipEnd(said.at(-1)!.clip);
       const before = end - clip.start;
@@ -64,7 +63,7 @@ export const swapLineCommands = [
         insertClip(at.track, at.clip);
       }
       for (const seat of seats) seat();
-      keepLevel(project.assets, clip, level, balanced);
+      keepLevel(project, seq, { clip, track }, was);
       return { ...ctx.describe(clip.id), longerBy: ctx.seconds(clip.duration - before) };
     },
   }),

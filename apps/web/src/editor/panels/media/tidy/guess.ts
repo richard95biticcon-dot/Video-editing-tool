@@ -1,5 +1,5 @@
 /** What a file most likely is: by its name, by what is heard, and by a few things that can be seen without understanding the picture. */
-import { soundRole, type Asset, type AssetRole } from '@cutroom/core';
+import { soundRole, speaksIn, type Asset, type AssetRole } from '@cutroom/core';
 
 export interface Guess {
   role: AssetRole;
@@ -115,8 +115,8 @@ const NAMES: [RegExp, AssetRole][] = [
   [/\b(mood ?board|references?|inspo|inspiration|competitors?|swipe)\b/, 'reference'],
 ];
 
-/** Words a minute from which on somebody is speaking and not only heard in passing. */
-const TALK = 60;
+/** Words a minute from which on somebody is speaking and not only heard in passing. Before the words are known, the share of its seconds that sound like a voice. */
+const TALK = { words: 60, voiced: 0.5 };
 
 /**
  * `words` is how many words are spoken, when that is known. `faces` is the share of the time in which a large face is seen, when
@@ -124,7 +124,7 @@ const TALK = 60;
  */
 export function guessRole(asset: Asset, { seen, words, faces, ads = true }: { seen?: Seen | null; words?: number; faces?: number; ads?: boolean } = {}): Guess | null {
   const sound = soundRole(asset);
-  if (asset.kind === 'audio') return sound ? { role: sound, why: { voiceover: 'Sounds like somebody speaking', music: 'Plays on without a pause', sfx: 'Short, or named like one' }[sound], sure: asset.duration < 4 || Boolean(asset.hasTranscript) } : null;
+  if (asset.kind === 'audio') return sound ? { role: sound, why: { voiceover: 'Sounds like somebody speaking', music: 'Plays on without a pause', sfx: asset.duration < 4 || speaksIn(asset) !== false ? 'Short, or named like one' : 'Nobody speaks in it' }[sound], sure: asset.duration < 4 || Boolean(asset.hasTranscript) } : null;
   if (asset.kind !== 'video' && asset.kind !== 'image') return null;
   const name = asset.name.toLowerCase().replace(/\.\w+$/, '').replace(/[_.\-()]+/g, ' ');
   const named = NAMES.find(([like]) => like.test(name));
@@ -140,9 +140,10 @@ export function guessRole(asset: Asset, { seen, words, faces, ads = true }: { se
   }
   if (screen) return { role: 'screen-recording', why: 'A few exact colours and straight lines, like a screen', sure: false };
   if (seen && isBare(seen) && !spoken) return null;
-  if (faces !== undefined && faces > 0.5 && (spoken > TALK || words === undefined)) return { role: 'talking-head', why: spoken > TALK ? 'A face, and somebody speaks' : 'A face for most of the time', sure: spoken > TALK };
-  if (spoken > TALK) return { role: 'talking-head', why: 'Somebody speaks nearly all the time', sure: false };
+  const talking = words === undefined ? (asset.voiced ?? 0) > TALK.voiced : spoken > TALK.words;
+  const silent = words === undefined ? speaksIn(asset) === false : spoken < 15;
+  if (faces !== undefined && faces > 0.5 && (talking || (words === undefined && !silent))) return { role: 'talking-head', why: talking ? 'A face, and somebody speaks' : 'A face for most of the time', sure: talking };
+  if (talking) return { role: 'talking-head', why: 'Somebody speaks nearly all the time', sure: false };
   if (!asset.hasAudio) return { role: 'broll', why: 'Has no sound', sure: false };
-  if (words !== undefined && spoken < 15) return { role: 'broll', why: 'Nobody speaks', sure: false };
-  return null;
+  return silent ? { role: 'broll', why: 'Nobody speaks', sure: false } : null;
 }

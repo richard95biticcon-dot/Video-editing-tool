@@ -1,6 +1,6 @@
 /** Several shots in one frame: who shares it, and what the menu, the inspector and the library change about that. */
 import {
-  canShare, clipEnd, exactFps, findClip, heardWith, knownMatch, MOST_AT_ONCE, pictureSize, showOneMoment, soundsOf, soundWithin, splitOf, standsAlone, type Asset, type Clip, type ClipLocation,
+  canShare, clipEnd, exactFps, findClip, heardWith, knownMatch, mayTalk, MOST_AT_ONCE, pictureSize, showOneMoment, soundsOf, soundWithin, splitOf, standsAlone, type Asset, type Clip, type ClipLocation,
   type CommandInput, type Split, type SplitLayout,
 } from '@cutroom/core';
 import { pickAssets } from '../kit';
@@ -11,7 +11,6 @@ import type { MenuEntry } from '../ui';
 import { camerasOf } from './cameras/actions';
 import { frameLater } from './cameras/later';
 import { openSection } from './inspector/section';
-import { mayTalk } from './paper/lines';
 
 export const SECTION = 'split-screen';
 export const LAYOUTS: { value: SplitLayout; label: string }[] = [

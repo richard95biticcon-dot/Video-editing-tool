@@ -8,7 +8,7 @@ import { activeSequence, getProject, getSequence, openedOn, run, useProjectStore
 import { runTask, type Work } from '../state/tasks';
 import { whenUsable } from '../state/uploads';
 import { makeAndWait, modelsFor } from './generate';
-import { ensureLevels } from './levels';
+import { ensureLevels, ensureVoices } from './levels';
 
 /** Large, and only needed once something is listened to. */
 const loadEngine = () => import('@cutroom/engine');
@@ -78,6 +78,7 @@ type Levels = CommandInput<'balance_mix'>['levels'];
 /** How loud everything on a sequence is, before anybody turned it up or down, and voices with every passage as loud as the others. */
 async function listen(seq: Sequence, { signal, progress }: Work): Promise<Levels> {
   progress(0, 'Finding loud and quiet passages');
+  await ensureVoices(seq, signal);
   const { assets } = getProject();
   const voices = heardTracks(seq, assets).flatMap((track) => track.clips.filter((clip) => soundGroup(track, assets[clip.assetId ?? '']) === 'voice'));
   await ensureLevels(voices.flatMap((clip) => clip.assetId ?? []), signal);

@@ -8,6 +8,7 @@ import { spokenLevels, unevenIn } from '../levels';
 import { LOOKS } from '../looks';
 import { misfit, motionPreset } from '../motion';
 import { ANIMATABLE, animatable, readProperty, writeProperty } from '../properties';
+import { wasHeard } from '../sounds';
 import { alignFor, besideCut, seenWith } from '../splitScreen';
 import { clipEnd, findClip, handles, type ClipLocation } from '../timeline';
 import { heardWith } from '../together';
@@ -37,7 +38,8 @@ function sayIfEven(ctx: CommandContext, ids: string[]): void {
   const clips = ids.map((id) => ctx.clip(id).clip);
   const files = [...new Set(clips.flatMap((clip) => assets[clip.assetId ?? ''] ?? []))];
   const wordless = files.find((file) => !file.hasTranscript && !spokenLevels(assets, file));
-  if (wordless) ctx.note(`Nobody knows yet what is said in "${wordless.name}", so its passages stay as they were recorded. ${ctx.actor === 'ai' ? 'Call transcribe for it first.' : 'Choose "Get the words" in the Transcript first.'}`);
+  if (wordless && wasHeard(wordless)) ctx.note(`Nobody speaks in "${wordless.name}", so there are no passages to make even.`);
+  else if (wordless) ctx.note(`Nobody knows yet what is said in "${wordless.name}", so its passages stay as they were recorded. ${ctx.actor === 'ai' ? 'Call transcribe for it first.' : 'Choose "Get the words" in the Script panel first.'}`);
   else if (files.every((file) => spokenLevels(assets, file)) && !unevenIn(assets, clips, ctx.fps).passages) ctx.note('All passages in it are equally loud already, so nothing changes.');
 }
 

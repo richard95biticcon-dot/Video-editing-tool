@@ -125,11 +125,14 @@ export interface Asset {
   label?: LabelColor;
   /** Integrated loudness in LUFS, measured at import. */
   loudness?: number;
+  /** Whether somebody speaks in it. Known once it was listened to for its words, and false when there were none. */
   hasTranscript?: boolean;
   /** Scene cut times in seconds. */
   scenes?: number[];
   /** Quiet stretches measured from the audio, [start, end] in seconds. */
   silences?: [number, number][];
+  /** The share of its seconds in which something has the pitch of a voice, 0 to 1. Wind, rain and traffic have none of it, speech has it nearly all the time, and music now and then. */
+  voiced?: number;
   /** Musical beat times in seconds. */
   beats?: number[];
   bpm?: number;

@@ -1,5 +1,5 @@
 /** Numbers somebody says on the timeline, as graphics that are ready to go to their moment. */
-import { audibleClips, cardTexts, clipEnd, exactFps, spokenCards, spokenNumbers, timelineWords, type Project, type Sequence, type SpokenCard, type SpokenNumber, type TranscriptWord, type Transcripts } from '@cutroom/core';
+import { audibleClips, cardTexts, clipEnd, exactFps, spokenCards, spokenNumbers, timelineWords, wasHeard, type Project, type Sequence, type SpokenCard, type SpokenNumber, type TranscriptWord, type Transcripts } from '@cutroom/core';
 import { useDeferredValue, useMemo } from 'react';
 import { clock } from '../../../lib/format';
 import { toast } from '../../../state/app';
@@ -27,7 +27,7 @@ export const chartMade = (seq: Sequence, { number, start, until, card: { at } }:
 };
 
 /** Whether somebody talks on the timeline and nobody has written it down yet. */
-const isMissing = (project: Project, seq: Sequence, transcripts: Transcripts): boolean => audibleClips(project, seq).some(({ asset }) => !transcripts[asset.id] && !asset.hasTranscript);
+const isMissing = (project: Project, seq: Sequence, transcripts: Transcripts): boolean => audibleClips(project, seq).some(({ asset }) => !transcripts[asset.id] && !wasHeard(asset));
 
 /** The numbers on the open timeline right now. */
 export function saidNow(): { said: Said[]; missing: boolean } {

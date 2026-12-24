@@ -3,6 +3,7 @@ import { encodePeaks, PEAKS_BUCKET, peakToByte } from '@cutroom/core';
 import { createReadStream } from 'node:fs';
 import { open } from 'node:fs/promises';
 import { ServerError } from './contracts';
+import { VoiceFinder } from './voiced';
 
 export const SAMPLE_RATE = 48_000;
 const FRAME_BYTES = 4;
@@ -48,6 +49,8 @@ export interface Sound {
   /** Integrated loudness in LUFS, or null when it is silent throughout. */
   loudness: number | null;
   silences: [number, number][];
+  /** The share of its seconds in which something has the pitch of a voice, 0 to 1. */
+  voiced: number;
   /** Power as an ear weighs it, both ears together, for every `TICK`. */
   energy: number[];
 }
@@ -64,6 +67,7 @@ export async function measureSound(path: string, signal?: AbortSignal): Promise<
   /** The same for the range of voices only. */
   const voice: number[] = [];
   let [peak, sum, spoken, filled, frames] = [0, 0, 0, 0, 0];
+  const finder = new VoiceFinder();
   const state = [new Float64Array(4), new Float64Array(4)];
   const s = new Float64Array(4);
   const finish = () => {
@@ -76,6 +80,7 @@ export async function measureSound(path: string, signal?: AbortSignal): Promise<
   const [c0, c1, c2, d1, d2] = HIGH_PASS;
   const [v0, v1, v2, w1, w2] = VOICE;
   for await (const chunk of samples(path, signal)) {
+    finder.hear(chunk);
     for (let i = 0; i < chunk.length; i += 2) {
       for (let ear = 0; ear < 2; ear++) {
         const raw = chunk[i + ear]!;
@@ -109,6 +114,7 @@ export async function measureSound(path: string, signal?: AbortSignal): Promise<
     peaks: encodePeaks({ sampleRate: SAMPLE_RATE, bucket: PEAKS_BUCKET, data: Uint8Array.from(peaks) }),
     loudness: integrated(energy),
     silences: quietParts(voice),
+    voiced: finder.share(),
     energy,
   };
 }

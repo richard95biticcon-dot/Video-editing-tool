@@ -54,6 +54,19 @@ describe('what a file is', () => {
     expect(guessRole(file('IMG_1.MOV'), { seen: outdoors })).toBeNull();
   });
 
+  it('hears whether somebody speaks before the words are known', () => {
+    expect(guessRole(file('IMG_1.MOV', { voiced: 0 }), { seen: outdoors })).toMatchObject({ role: 'broll', why: 'Nobody speaks' });
+    expect(guessRole(file('IMG_1.MOV', { voiced: 0 }), { faces: 0.9 })).toMatchObject({ role: 'broll', why: 'Nobody speaks' });
+    expect(guessRole(file('IMG_1.MOV', { voiced: 0.8 }))).toMatchObject({ role: 'talking-head', why: 'Somebody speaks nearly all the time', sure: false });
+    expect(guessRole(file('IMG_1.MOV', { voiced: 0.8 }), { faces: 0.9 })).toMatchObject({ role: 'talking-head', why: 'A face, and somebody speaks', sure: true });
+    // A word here and there says neither.
+    expect(guessRole(file('IMG_1.MOV', { voiced: 0.2 }))).toBeNull();
+    // Once the words are there, they count.
+    expect(guessRole(file('IMG_1.MOV', { voiced: 0, hasTranscript: true }), { words: 140 })).toMatchObject({ role: 'talking-head' });
+    const noises = [12, 60].map((duration) => guessRole(file('REC_4.WAV', { kind: 'audio', duration, voiced: 0 })));
+    expect(noises).toMatchObject([{ role: 'sfx', why: 'Nobody speaks in it' }, { role: 'music' }]);
+  });
+
   it('tells pictures apart by their edge, their colours and what is see-through', () => {
     expect(guessRole(still('IMG_2.jpg'), { seen: bottle })).toMatchObject({ role: 'product', sure: false });
     expect(guessRole(still('a.png', { hasAlpha: true }), { seen: sign })).toMatchObject({ role: 'logo' });

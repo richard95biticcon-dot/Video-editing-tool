@@ -3,6 +3,11 @@ import { expect, it } from 'vitest';
 import { isSpoken, lastsFor, longerBy, otherTakes, saidNow, stretchTo } from './swap';
 
 const film = (id: string, more: Partial<Asset> = {}): Asset => makeAsset({ id, kind: 'video', name: `${id}.mov`, duration: 20, width: 1080, height: 1920, fps: 30, hasAudio: true, hasTranscript: true, status: 'ready', binId: 'lena', ...more });
+/** One that nobody has listened to. */
+const neverRead = (id: string, more: Partial<Asset> = {}): Asset => {
+  const { hasTranscript: _hasTranscript, ...asset } = film(id, more);
+  return asset;
+};
 const said = (assetId: string, text: string) => ({ assetId, language: 'en', provider: 'test', words: text.split(' ').map((word, i) => ({ text: word, start: 1 + i * 0.5, end: 1.4 + i * 0.5 })) });
 const transcripts = { one: said('one', 'I drink four coffees. Every day.'), two: said('two', 'My barista hates this can.') };
 
@@ -26,7 +31,7 @@ it('knows what is said in a clip now, and that nobody speaks in footage', () => 
 });
 
 it('offers the other takes of the same folder first, and names those nobody has read', () => {
-  const { project } = withClip('one', [film('alone', { binId: 'max' }), film('three', { hasTranscript: false }), film('far', { binId: 'max', hasTranscript: false })]);
+  const { project } = withClip('one', [film('alone', { binId: 'max' }), neverRead('three'), film('wind', { hasTranscript: false }), neverRead('far', { binId: 'max' })]);
   const { read, unread } = otherTakes(project.assets, 'one');
   expect(read.map((a) => a.id)).toEqual(['one', 'two', 'alone']);
   expect(unread.map((a) => a.id)).toEqual(['three']);

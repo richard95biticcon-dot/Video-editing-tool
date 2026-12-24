@@ -22,6 +22,7 @@ import {
   withOpen,
   withoutLeftovers,
   type Actor,
+  wasHeard,
   type Asset,
   type Bin,
   type Client,
@@ -675,7 +676,8 @@ export async function fetchTranscript(assetId: string): Promise<Transcript> {
     system('recount_words', { assetId, before: before.words });
     set((s) => ({ history: renumberedSteps(s.history, assetId, numbers) }));
   }
-  if (!get().project?.assets[assetId]?.hasTranscript) system('patch_asset', { assetId, fields: { hasTranscript: true } });
+  const speaks = transcript.words.length > 0;
+  if (get().project?.assets[assetId]?.hasTranscript !== speaks) system('patch_asset', { assetId, fields: { hasTranscript: speaks } });
   return transcript;
 }
 
@@ -700,7 +702,7 @@ export function oldWords(assetIds: string[], { project, transcripts }: Pick<Proj
 
 async function loadTranscripts(project: Project): Promise<void> {
   for (const asset of Object.values(project.assets)) {
-    if (asset.hasTranscript && get().project?.id === project.id && !get().transcripts[asset.id]) await fetchTranscript(asset.id).catch(() => null);
+    if (wasHeard(asset) && get().project?.id === project.id && !get().transcripts[asset.id]) await fetchTranscript(asset.id).catch(() => null);
   }
 }
 

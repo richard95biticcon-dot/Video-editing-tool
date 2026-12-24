@@ -1,4 +1,4 @@
-import { cutsOf, exactFps, heardOn, sequenceDuration, shotsOn, type Asset, type Cut, type Feed } from '@cutroom/core';
+import { cutsOf, exactFps, heardOn, sequenceDuration, shotsOn, wasHeard, type Asset, type Cut, type Feed } from '@cutroom/core';
 import { Link, Pause, Play, Upload, Video } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { addLines, isLink } from '../../editor/panels/media/actions';
@@ -98,7 +98,7 @@ function Recordings({ onFeed }: { onFeed: (feed: Feed) => void }) {
 function File({ asset, on }: { asset: Asset; on: boolean }) {
   const found = useProject((p) => p.clip.candidates.reduce((n, c) => n + +(c.assetId === asset.id && c.status !== 'rejected'), 0));
   const listening = isRunning(useLastTry([asset]));
-  const state = asset.status === 'error' ? 'Could not be read' : asset.status === 'offline' ? 'File missing' : asset.duration === 0 ? 'Being read' : listening ? 'Getting the words' : found ? plural(found, 'moment') : asset.hasTranscript ? 'Words are ready' : 'No words yet';
+  const state = asset.status === 'error' ? 'Could not be read' : asset.status === 'offline' ? 'File missing' : asset.duration === 0 ? 'Being read' : listening ? 'Getting the words' : found ? plural(found, 'moment') : asset.hasTranscript ? 'Words are ready' : wasHeard(asset) ? 'Nobody speaks in it' : 'No words yet';
   return (
     <button type="button" className={css.file} aria-current={on || undefined} onClick={() => use(asset.id)}>
       <Thumb asset={asset} scrub={false} className={css.thumb} />
@@ -171,7 +171,7 @@ function Recording({ asset }: { asset: Asset }) {
   const cut = useCutOf(asset);
   const assets = useProject((p) => p.assets);
   // Everybody can have a microphone of their own, and whoever nobody has listened to yet is missing from the words.
-  const unheard = cut ? heardOn({ assets }, cut.seq).flatMap(({ assetId }) => (assetId !== asset.id && assets[assetId] && !assets[assetId].hasTranscript ? assets[assetId] : [])) : [];
+  const unheard = cut ? heardOn({ assets }, cut.seq).flatMap(({ assetId }) => (assetId !== asset.id && assets[assetId] && !wasHeard(assets[assetId]) ? assets[assetId] : [])) : [];
   const facts = cut ? `As it is on "${cut.seq.name}". What was cut out there stays out.` : [asset.height ? `${asset.width}×${asset.height}` : 'Sound only', asset.sizeBytes ? bytes(asset.sizeBytes) : '', asset.linkedPath ? 'linked' : ''].filter(Boolean).join(', ');
   return (
     <>
