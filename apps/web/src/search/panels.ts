@@ -28,7 +28,7 @@ import { stillIn, useStills } from '../editor/stills/store';
 import { showError } from '../state/app';
 import { getProject, getSequence, run, select, useProjectStore } from '../state/project';
 import { currentFrame } from '../state/transport';
-import { askCopilot, openLeft, setView, useView, type LeftTab } from '../state/view';
+import { openLeft, setView, useView, type LeftTab } from '../state/view';
 import { on, under, type Entry, type Row } from './entries';
 import { filmRows } from './films';
 

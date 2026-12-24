@@ -1,5 +1,5 @@
 /** What everything that watches a film has in common: how far it is, what came of it, and what follows already. */
-import { clockTime, exactFps, type Clip, type Job } from '@cutroom/core';
+import { clockTime, exactFps, type Job } from '@cutroom/core';
 import { Crosshair, X } from 'lucide-react';
 import { lostWords, type Followed, type Ways } from '../../ai/seeing';
 import { showError, toast, useApp } from '../../state/app';

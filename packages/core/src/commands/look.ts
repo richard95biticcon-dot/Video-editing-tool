@@ -1,5 +1,6 @@
 /** How clips look, move and sound. */
 import { z } from 'zod';
+import { turnBy } from '../balance';
 import { neutralGrade } from '../defaults';
 import { sampleKeyframes } from '../ease';
 import { EFFECTS, defaultParams, effectDef, sanitizeParams } from '../effects';
@@ -11,7 +12,7 @@ import { alignFor, besideCut, seenWith } from '../splitScreen';
 import { clipEnd, findClip, handles, type ClipLocation } from '../timeline';
 import { heardWith } from '../together';
 import { makeTransition, TRANSITIONS, transitionDef } from '../transitions';
-import { SILENCE_DB, type Clip, type Ease, type Keyframe, type MotionRef } from '../types';
+import type { Clip, Ease, Keyframe, MotionRef } from '../types';
 import { clone } from '../util';
 import { closest, command, CommandError, type CommandContext } from './define';
 import { beat, blend, clipIds, ease, fit, grade, hex, motionIn, motionLoop, shadow, stroke } from './schemas';
@@ -191,10 +192,7 @@ export const lookCommands = [
         if (volumeBy !== undefined) {
           const points = clip.keyframes['audio.volume'] ?? [];
           if (Math.max(clip.audio.volume, ...points.map((k) => k.v)) + volumeBy > LOUDEST) full.push(clip.name);
-          // What is silent stays silent.
-          const moved = (db: number) => (db <= SILENCE_DB ? db : Math.min(LOUDEST, Math.max(SILENCE_DB, db + volumeBy)));
-          clip.audio.volume = moved(clip.audio.volume);
-          for (const point of points) point.v = moved(point.v);
+          turnBy(clip, volumeBy);
         }
         if (!clip.audio.even) delete clip.audio.even;
         if (v.deNoise && asset && !asset.voice) ctx.note(`Nobody has listened to "${asset.name}" yet, so its noise stays until ${ctx.actor === 'ai' ? 'analyze_media has measured it ("voice")' : 'it is measured'}.`);

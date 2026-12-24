@@ -1,18 +1,15 @@
 /** Another line that somebody has recorded in the place of one on the timeline: a second hook, or a better take. */
 import { z } from 'zod';
 import { canReplace } from '../alternates';
-import { isBalanced, markBalanced } from '../balance';
+import { isBalanced, keepLevel } from '../balance';
 import { playedLoudness } from '../levels';
 import { piecesOf } from '../paper';
 import { showInstead } from '../splitScreen';
 import { clipEnd, findClip, insertClip, removeClip, withPartners, type ClipLocation } from '../timeline';
 import { audibleClips } from '../transcripts';
-import type { Clip, Project, Sequence } from '../types';
-import { command, CommandError, invoke, type CommandContext } from './define';
-import { lookCommands } from './look';
+import type { Project, Sequence } from '../types';
+import { command, CommandError, type CommandContext } from './define';
 import { recordAgain } from './repair';
-
-const setAudio = lookCommands.find((c) => c.name === 'set_audio') as Extract<(typeof lookCommands)[number], { name: 'set_audio' }>;
 
 /** Those of these clips in which somebody is heard, on one track and in their order. A sound that was taken off its picture speaks for it. */
 export function saidBy(project: Pick<Project, 'assets'>, seq: Sequence, clipIds: readonly string[]): ClipLocation[] {
@@ -30,14 +27,6 @@ function whoSpeaks(ctx: CommandContext, clipIds: readonly string[]): { said: Cli
   const [from, to] = [said[0]!.clip.start, clipEnd(said.at(-1)!.clip)];
   if (said[0]!.track.clips.some((c) => !ids.has(c.id) && c.start < to && clipEnd(c) > from)) throw new CommandError('Something else lies between these clips.', 'Choose clips that follow each other.');
   return { said, along: all.filter(({ clip }) => !ids.has(clip.id) && clip.start < to && clipEnd(clip) > from) };
-}
-
-/** Turns a clip up or down by as much as its new recording is quieter or louder than the one before. */
-function keepLevel(ctx: CommandContext, clip: Clip, was: number | undefined, balanced: boolean): void {
-  const { assets } = ctx.project;
-  const now = playedLoudness(assets, clip);
-  if (was !== undefined && now !== undefined) invoke(ctx, setAudio, { clipIds: [clip.id], volumeBy: Math.round((was - now) * 10) / 10 });
-  if (balanced) markBalanced(assets, clip);
 }
 
 export const swapLineCommands = [
@@ -75,7 +64,7 @@ export const swapLineCommands = [
         insertClip(at.track, at.clip);
       }
       for (const seat of seats) seat();
-      keepLevel(ctx, clip, level, balanced);
+      keepLevel(project.assets, clip, level, balanced);
       return { ...ctx.describe(clip.id), longerBy: ctx.seconds(clip.duration - before) };
     },
   }),

@@ -88,7 +88,7 @@ describe('one project in two windows', () => {
   });
 
   it('can still take back what was done here, but nothing that the other one has built on since', () => {
-    const { base, first, second, mine, theirs } = windows();
+    const { base, first, second, mine } = windows();
     mine.run('activate_sequence', { sequenceId: second });
     mine.run('add_text', { text: 'One', at: 0, duration: 2 });
     mine.run('activate_sequence', { sequenceId: first });

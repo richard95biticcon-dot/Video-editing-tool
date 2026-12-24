@@ -2,7 +2,6 @@
 import { CAPTION_PRESETS, brandedCaptions, captionsFor, jumpsOn, sequenceDuration, smoothable, type CommandInput, type Sequence } from '@cutroom/core';
 import { useMemo, useState } from 'react';
 import { ensureBeats, ensureTranscripts, spokenAssets } from '../../ai/actions';
-import { followPeople } from '../../ai/framing';
 import { plural } from '../../lib/format';
 import { toast } from '../../state/app';
 import { getProject, getSequence, run, undo, useProject, useProjectStore, useSequence } from '../../state/project';
@@ -65,9 +64,9 @@ function Pauses({ why }: { why: string | undefined }) {
     const done = run('tighten_speech', { maxPause, fillers, reactions }, how);
     if (!done?.output.removedSeconds) return false;
     if (smooth && jumpsNow(getProject().sequences[on]).length) run('smooth_jumps', {}, how);
-    const { removedSeconds, pauses, fillers: said } = done.output;
+    const { removedSeconds, pauses, fillers: said, kept } = done.output;
     const gone = [pauses && plural(pauses, 'pause'), said && plural(said, 'filler word')].filter(Boolean).join(' and ');
-    toast(`${removedSeconds.toFixed(1)} seconds shorter.`, { tone: 'ai', life: 8000, detail: `Gone: ${gone}.`, action: { label: 'Undo', run: undo } });
+    toast(`${removedSeconds.toFixed(1)} seconds shorter.`, { tone: 'ai', life: 8000, detail: `Gone: ${gone}.${kept ? ` ${plural(kept, 'pause that is meant', 'pauses that are meant')} stayed.` : ''}`, action: { label: 'Undo', run: undo } });
   };
   return (
     <QuickJob id="jobs.pauses" title="Cut out the pauses" words="silence filler um uh tighten speech jump cut" why={why} action="Cut them out" work={work} about={`Takes out dead air and filler words and closes the gaps. Music stays whole.${useUnheard()}`}>

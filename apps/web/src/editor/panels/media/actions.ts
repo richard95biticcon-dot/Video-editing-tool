@@ -8,7 +8,7 @@ import { openTimelines } from '../../../foreign/store';
 import { api, ApiFailure } from '../../../lib/api';
 import { plural } from '../../../lib/format';
 import { showError, toast } from '../../../state/app';
-import { getProject, getSequence, importAssets, mergeAsset, run, runTogether, select, undo, useProjectStore } from '../../../state/project';
+import { getProject, getSequence, importAssets, mergeAsset, run, runTogether, select, undo } from '../../../state/project';
 import { currentFrame, seek } from '../../../state/transport';
 import { importFiles, pickFiles, whenUsable } from '../../../state/uploads';
 import { openGenerate, openLeft, showInLibrary } from '../../../state/view';

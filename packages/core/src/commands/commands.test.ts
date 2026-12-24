@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { contrast } from '../contrast';
 import { describeChanges, describeClip, describeSequence } from '../describe';
 import { evaluateScene, mediaNeeds } from '../evaluate';
-import { emptyHistory, redo, undo } from '../history';
+import { redo, undo } from '../history';
 import { checkSequence, clipEnd, sequenceDuration, sourceSpan, sourceTimeAt } from '../timeline';
 import { makeAsset } from '../defaults';
 import { soundRole } from '../sounds';
-import type { Asset, Project, Sequence, Transcript } from '../types';
+import type { Asset, Project, Transcript } from '../types';
 import { commandTools, CommandError, InputError } from './index';
 import { Editor, seeded } from './testing';
 

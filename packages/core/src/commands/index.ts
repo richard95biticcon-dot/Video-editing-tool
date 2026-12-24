@@ -94,8 +94,8 @@ export type CommandName = Def['name'];
 export type CommandInput<N extends CommandName> = z.input<Extract<Def, { name: N }>['input']>;
 export type CommandOutput<N extends CommandName> = ReturnType<Extract<Def, { name: N }>['run']>;
 
-/** They write in all timelines what the project now says, as when a word was heard wrong. That is no work on any one of them. */
-const EVERYWHERE: ReadonlySet<string> = new Set<CommandName>(['fix_words', 'name_speaker', 'set_speaker', 'style_speaker', 'set_face', 'remove_assets']);
+/** They write in all timelines what the project now says, as when a word was heard wrong, or only note something about a recording. That is no work on any one of them. */
+const EVERYWHERE: ReadonlySet<string> = new Set<CommandName>(['fix_words', 'name_speaker', 'set_speaker', 'style_speaker', 'set_face', 'keep_pauses', 'remove_assets']);
 
 /** Every edit the product can make. The editor and the AI both go through this table and nothing else. */
 export const COMMANDS: ReadonlyMap<string, CommandDef> = new Map(ALL.map((c) => [c.name, c as unknown as CommandDef]));

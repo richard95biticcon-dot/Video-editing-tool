@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { WebSocket } from 'ws';
 import { isFinished } from './jobs';
 import { startServer, type RunningServer } from './server';
-import { beep, inspect, levels, make, tempDir, testConfig, trusted, until } from './testing';
+import { beep, inspect, levels, make, tempDir, testConfig, until } from './testing';
 
 const dir = tempDir('pages');
 for (const name of Object.keys(process.env)) if (/^ANTHROPIC_|_API_KEY$|_TOKEN$/.test(name)) delete process.env[name];

@@ -11,7 +11,7 @@ import type { Hear } from '../raster/cards';
 import { blendOver, needsBelow, replaceBelow } from './blend';
 import { blur, blurSmall, halvings, SMOOTH_GLSL } from './blur';
 import { Captions } from './captions';
-import { parseColor, premultiplied, type Rgba } from './color';
+import { parseColor, premultiplied } from './color';
 import { stepsOf, type Fx, type Step } from './effects';
 import { Grades, isNeutral } from './grade';
 import type { Gpu, Layer2D, Rect, Shader, Target, Texture } from './gpu';

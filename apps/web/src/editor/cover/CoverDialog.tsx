@@ -1,5 +1,5 @@
 /** The window for the cover of a video: the moments that would work, words on top of one of them, and what to do with the picture. */
-import { clipEnd, COVERS, coverWith, exactFps, framesToSeconds, gridCrop, hasFootage, isGraphic, sequenceDuration, timecode, titlePreset, visibleTracks, type Cover, type CoverChange, type CoverOffer, type CoverTitle, type Project, type Sequence } from '@cutroom/core';
+import { clipEnd, COVERS, coverWith, exactFps, framesToSeconds, gridCrop, hasFootage, isGraphic, sequenceDuration, timecode, visibleTracks, type Cover, type CoverChange, type CoverOffer, type CoverTitle, type Project, type Sequence } from '@cutroom/core';
 import { Check, Download, FolderDown, LocateFixed } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { create } from 'zustand';

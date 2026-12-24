@@ -1,6 +1,6 @@
 /** Flat things in the picture, seen at an angle: where every point of them is shown. */
 import type { Size } from './layout';
-import type { FramePoint, Surface } from './types';
+import type { FramePoint } from './types';
 
 /** Three rows of three. A point (x, y) goes to (row1, row2) / row3, each row times (x, y, 1). */
 export type Mat3 = readonly [number, number, number, number, number, number, number, number, number];
@@ -53,8 +53,6 @@ export const sideLines = (quad: Quad): number[] => quad.flatMap((a, i) => {
   const [nx, ny] = [-(b[1] - a[1]) / length, (b[0] - a[0]) / length];
   return [nx, ny, -(nx * a[0] + ny * a[1])];
 });
-
-export const onSurface = ({ corners }: Surface, canvas: Size): Mat3 => fromSquare(quadOf(corners, canvas));
 
 /** With a lens of this strength: how far the two directions of a rectangle are from being square to each other, and its width for one unit of height, as a power of e. */
 function through([a, b, , d, e, , g, h]: Mat3, lens: number): [askew: number, shape: number] {

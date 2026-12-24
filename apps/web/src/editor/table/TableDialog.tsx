@@ -174,7 +174,7 @@ function Fill({ seq, table }: { seq: Sequence; table: Table }) {
   return (
     <Dialog
       open onClose={close} width={1060} title={TITLE} about={<>One {kind} for every row. "{seq.name}" is the pattern and stays as it is.</>}
-      footer={<>{left > 0 && <span className={css.left}>{plural(left, 'row')} left out</span>}<Button onClick={close}>Cancel</Button><Button variant="primary" disabled={!!reason || loading !== null} onClick={make}>{reason ?? `Make ${plural(chosen.length, kind)}`}</Button></>}
+      footer={<>{left > 0 && <span className={css.left}>{plural(left, 'row')} left out</span>}<Button title="The columns stay where you put them" onClick={close}>Close</Button><Button variant="primary" disabled={!!reason || loading !== null} onClick={make}>{reason ?? `Make ${plural(chosen.length, kind)}`}</Button></>}
     >
       <div className={css.fill}>
         <div className={css.setup}>

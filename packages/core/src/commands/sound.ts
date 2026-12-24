@@ -1,6 +1,6 @@
 /** Edits made from what was measured in the sound. */
 import { z } from 'zod';
-import { balance, duckBy, isBalanced, markBalanced, volumeOf, type Change } from '../balance';
+import { balance, duckBy, isBalanced, markBalanced, turnBy, volumeOf, type Change } from '../balance';
 import { soundsOnCut } from '../cutsound';
 import { heardLong, spokenLevels, unevenIn } from '../levels';
 import { exactFps } from '../time';
@@ -57,10 +57,7 @@ export const soundCommands = [
       const { assets } = ctx.project;
       const { changes, spoken: talking, duck, voices, faint } = balance(ctx.project, seq, levels, exactFps(seq.fps));
       const free = changes.filter(({ track }) => ctx.canEdit(track));
-      for (const { clip, by } of free) {
-        for (const key of clip.keyframes['audio.volume'] ?? []) key.v = Math.min(12, Math.max(-60, key.v + by));
-        clip.audio.volume = Math.min(12, Math.max(-60, clip.audio.volume + by));
-      }
+      for (const { clip, by } of free) turnBy(clip, by);
       const ours = talking.flatMap(({ clip, track }) => (ctx.canEdit(track) ? clip : []));
       const even = new Set(levels.flatMap((level) => (level.even ? level.clipIds : [])));
       const evened = ours.filter((clip) => even.has(clip.id) && !clip.audio.even);

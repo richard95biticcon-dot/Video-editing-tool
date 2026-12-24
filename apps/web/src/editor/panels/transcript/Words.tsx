@@ -7,7 +7,7 @@ import { dragPointer } from '../../../lib/pointer';
 import { useProjectStore } from '../../../state/project';
 import { Button, Input, TextArea, Toggle } from '../../../ui';
 import { saveFix } from './fixes';
-import { paragraphOf, rangesOf, rectsOf, wordNear } from './geometry';
+import { rangesOf, rectsOf, wordNear } from './geometry';
 import { Marker, MARKS, type Mark } from './highlight';
 import { isRun, layOut, looksLikeName, nextSentence, placeText, sameElsewhere, textOf, wordAt, type Paragraph, type Pause, type Run, type SpokenWord, type Span } from './text';
 import css from './words.module.css';

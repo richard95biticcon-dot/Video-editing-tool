@@ -1,12 +1,12 @@
 import { beatTimes, isSilent, totalSeconds, unstarred, type AdHook, type AdScript, type AdWorkspace, type ModelInfo } from '@cutroom/core';
-import { Clapperboard, Film, ImagePlus, Mic, Sparkles, Square, Type, Video } from 'lucide-react';
+import { Clapperboard, Film, Mic, Square, Type, Video } from 'lucide-react';
 import { useCallback, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { UsualCaptionsSelect } from '../../../editor/panels/captions/UsualCaptions';
-import { ClaudeButton, pickAsset, PricedButton, Thumb, useModel } from '../../../kit';
+import { ClaudeButton, PricedButton, Thumb, useModel } from '../../../kit';
 import { plural } from '../../../lib/format';
-import { openSettings, showError, toast, useApp } from '../../../state/app';
-import { getProject, run, useProject, useProjectStore } from '../../../state/project';
-import { Button, Empty, IconButton, Popover, Segmented, Spinner, Tip } from '../../../ui';
+import { openSettings, toast, useApp } from '../../../state/app';
+import { run, useProject, useProjectStore } from '../../../state/project';
+import { Button, Empty, Segmented, Spinner, Tip } from '../../../ui';
 import { MusicChoice } from '../../MusicChoice';
 import { onlyStills } from '../craft/match';
 import { leadingShape } from '../craft/plan';

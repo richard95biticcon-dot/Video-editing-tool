@@ -3,7 +3,7 @@
  * any length and tempo, and end on a last chord instead of being cut off. Beat times are exact, because the beats are
  * where the notes were put.
  */
-import { Filter, Room, Saw, TAU, add, between, breather, db, fall, mono, random, rise, samples, sides, stereo, type Random, type Track } from './synth';
+import { Filter, Room, Saw, TAU, add, between, breather, db, fall, mono, random, rise, samples, stereo, type Random, type Track } from './synth';
 import { RATE, WavWriter } from './wav';
 
 // ---------------------------------------------------------------------------------------------------------------------

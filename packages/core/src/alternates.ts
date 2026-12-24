@@ -4,7 +4,7 @@ import { UNSPACED } from './captions';
 import { shiftOf } from './closed';
 import type { Transcripts } from './commands/define';
 import { takesOfLines } from './recorded';
-import { allClips, clipEnd, sourceSpan, type ClipLocation } from './timeline';
+import { allClips, sourceSpan, type ClipLocation } from './timeline';
 import type { Asset, Clip, ClipTake, Sequence } from './types';
 
 type Files = Readonly<Record<string, Asset>>;

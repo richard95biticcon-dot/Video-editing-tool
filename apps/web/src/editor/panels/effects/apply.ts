@@ -1,5 +1,5 @@
 /** What a click on a card does to the clips. A second click takes it off again. */
-import { AIRY, clipEnd, effectDef, isGraded, motionPreset, type Clip, type CommandInput } from '@cutroom/core';
+import { AIRY, effectDef, isGraded, motionPreset, type Clip, type CommandInput } from '@cutroom/core';
 import { toast } from '../../../state/app';
 import { getSequence, run, runTogether, select, useProjectStore } from '../../../state/project';
 import { currentFrame } from '../../../state/transport';

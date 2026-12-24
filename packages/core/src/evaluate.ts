@@ -7,7 +7,7 @@ import { ease, sampleKeyframes } from './ease';
 import { trackAbove } from './inside';
 import { motionState, type MotionState } from './motion';
 import { floorFrame, framesToSeconds } from './time';
-import { clipAt, clipEnd, sequenceDuration, sourceTimeAt, transitionWindows, type TransitionWindow } from './timeline';
+import { clipAt, sequenceDuration, sourceTimeAt, transitionWindows, type TransitionWindow } from './timeline';
 import type { Clip, Project, Sequence, Track, Transition } from './types';
 
 export interface Layer {
@@ -179,9 +179,4 @@ export function mediaNeeds(project: Project, seq: Sequence, frame: number, depth
 export function nestedFrame(layer: Pick<Layer, 'sourceTime'>, nested: Sequence): number {
   const frame = Math.max(0, floorFrame(layer.sourceTime, nested.fps));
   return nested.scene ? Math.min(frame, Math.max(0, sequenceDuration(nested) - 1)) : frame;
-}
-
-/** Clips whose picture will be needed soon, so decoders can be warmed before the cut arrives. */
-export function upcomingClips(seq: Sequence, frame: number, ahead: number): Clip[] {
-  return visibleTracks(seq).flatMap((t) => t.clips.filter((c) => c.enabled && c.start > frame && c.start <= frame + ahead && clipEnd(c) > frame));
 }

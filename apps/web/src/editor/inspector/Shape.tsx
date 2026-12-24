@@ -4,7 +4,7 @@ import { Dices } from 'lucide-react';
 import { runEdits, useSequence } from '../../state/project';
 import { Button } from '../../ui';
 import { setProperty } from '../properties';
-import { ColorRow, Line, PairRow, SelectRow, SliderRow, ToggleRow, type Source } from './fields';
+import { ColorRow, PairRow, SelectRow, SliderRow, ToggleRow, type Source } from './fields';
 import css from './inspector.module.css';
 import { Part, Section } from './section';
 import { FillRows } from './TextStyle';

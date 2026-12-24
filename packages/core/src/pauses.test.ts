@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Editor } from './commands/testing';
 import { undo } from './history';
 import { carryWords } from './sameSound';
-import { pauseRanges, pausesOn, type Range } from './transcripts';
+import { pauseRanges, pausesOn } from './transcripts';
 import type { Transcript } from './types';
 
 const said = (list: [string, number, number][]): Transcript['words'] => list.map(([text, start, end]) => ({ text, start, end }));

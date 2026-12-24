@@ -40,7 +40,7 @@ export { isSilent, lineToRead, readableWords, readingSeconds, wordsOfHook } from
 export * from './episode';
 export * from './evaluate';
 export { frameKey, sectionsOf, type Section } from './sections';
-export { aspectSeen, flatSize, fromSquare, insideQuad, inverted, isSurface, onSurface, project, quadOf, sideLines, type Mat3, type Pair, type Quad } from './surface';
+export { aspectSeen, flatSize, fromSquare, insideQuad, inverted, isSurface, project, quadOf, sideLines, type Mat3, type Pair, type Quad } from './surface';
 export { boxAround, maskOnBox, MOST_POINTS, outlineOf, pointsInMask, pointsOnClip, seenThrough, sidesOf, trackAbove, windowsOver } from './inside';
 export * from './language';
 export * from './layout';

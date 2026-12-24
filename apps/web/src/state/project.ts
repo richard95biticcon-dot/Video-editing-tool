@@ -25,7 +25,6 @@ import {
   type Asset,
   type Bin,
   type Client,
-  type Clip,
   type CommandInput,
   type CommandName,
   type CommandOutput,

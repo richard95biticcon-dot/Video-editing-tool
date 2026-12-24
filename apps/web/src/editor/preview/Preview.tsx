@@ -17,7 +17,7 @@ import { Pins } from '../../notes/Pins';
 import { Button, IconButton, Menu, Slider, Spinner, Tip } from '../../ui';
 import { showError, toast } from '../../state/app';
 import { endLive, getProject, liveEdit, run, select, useProject, useProjectStore, useSequence } from '../../state/project';
-import { attachPlayer, currentFrame, currentSeconds, getPlayer, jumpToEdit, seek, setLoop, setVolume, step, togglePlay, useTransport } from '../../state/transport';
+import { attachPlayer, currentFrame, currentSeconds, jumpToEdit, seek, setLoop, setVolume, step, togglePlay, useTransport } from '../../state/transport';
 import { filesFromDrop } from '../../state/uploads';
 import { finishPick, pickedAsFilmed, setView, useView } from '../../state/view';
 import { addToTimeline } from '../actions';

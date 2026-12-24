@@ -1,8 +1,8 @@
 /** A mix in which every word is understood: how far each sound has to go up or down, worked out from what was measured. */
 import { busOf, gainOf } from './buses';
-import { heardFrom, playedLoudness } from './levels';
+import { heardFrom, playedLoudness, spokenLevels } from './levels';
 import { soundGroup, type SoundGroup } from './sounds';
-import { heardTracks } from './timeline';
+import { heardTracks, type ClipLocation } from './timeline';
 import { SILENCE_DB, type Asset, type Clip, type Project, type Sequence, type Track } from './types';
 
 /** LUFS that every voice is brought to. The whole mix is brought to its own loudness afterwards, so a lower level does as well when one is too quiet for this. */
@@ -79,6 +79,13 @@ export function volumeOf({ audio, keyframes }: Clip): number {
   return keys?.length ? Math.max(...keys.map((k) => k.v)) : audio.volume;
 }
 
+/** Turns a clip up or down, with every point of a volume that was animated. What is silent stays silent. */
+export function turnBy({ audio, keyframes }: Clip, by: number): void {
+  const moved = (db: number) => (db <= SILENCE_DB ? db : Math.min(MOST, Math.max(SILENCE_DB, db + by)));
+  audio.volume = moved(audio.volume);
+  for (const key of keyframes['audio.volume'] ?? []) key.v = moved(key.v);
+}
+
 /** The recording that a clip is heard with, whatever was done to its picture. */
 const heardIn = (assets: Project['assets'], { assetId = '' }: Clip): string => (assets[assetId] ? heardFrom(assets, assets[assetId]).recording.id : assetId);
 
@@ -88,6 +95,49 @@ export const markBalanced = (assets: Project['assets'], clip: Clip): void => voi
 /** Whether a clip still has the volume that "Balance everything" gave it, for the recording it did that for. */
 export const isBalanced = (assets: Project['assets'], clip: Clip): boolean =>
   clip.audio.balanced?.volume === volumeOf(clip) && clip.audio.balanced.assetId === heardIn(assets, clip);
+
+/** An ad or a clip of the studios. Its voices are equally loud from the start. */
+const madeByApp = ({ variant, built }: Sequence): boolean => Boolean(variant ?? built?.clip);
+
+/** Whether the volumes of a timeline were set next to each other, by balancing or when the app made it. What comes later has to fit in. */
+export const isMixed = (assets: Project['assets'], seq: Sequence): boolean => madeByApp(seq) || seq.tracks.some((t) => t.clips.some((c) => isBalanced(assets, c)));
+
+/** Turns a clip by as much as its new recording is quieter or louder than the one before, which it played at `was`. Returns the decibels. */
+export function keepLevel(assets: Project['assets'], clip: Clip, was: number | undefined, balanced: boolean): number {
+  const now = playedLoudness(assets, clip);
+  if (was === undefined || now === undefined) return 0;
+  const by = Math.abs(was - now) < HEARD ? 0 : Math.round((was - now) * 10) / 10;
+  turnBy(clip, by);
+  if (balanced) markBalanced(assets, clip);
+  return by;
+}
+
+/**
+ * How a voice is set that joins others which were set next to each other, by balancing or when the app made the video: as loud as they are, and more of
+ * one of them just like that one. Undefined where there are no such voices, or nobody has measured them.
+ */
+export function voiceAmong({ assets }: Pick<Project, 'assets'>, seq: Sequence, { clip, track }: Pick<ClipLocation, 'clip' | 'track'>): { volume: number; even: boolean } | undefined {
+  const isVoice = (on: Track, c: Clip) => soundGroup(on, assets[c.assetId ?? '']) === 'voice';
+  if (!isVoice(track, clip)) return undefined;
+  const others = heardTracks(seq, assets).flatMap((on) => {
+    const gain = gainOf(seq, on, assets);
+    return on.clips.flatMap((c) => (c.id !== clip.id && c.enabled && !c.audio.muted && isVoice(on, c) && volumeOf(c) > SILENCE_DB && (madeByApp(seq) || isBalanced(assets, c)) ? [{ clip: c, level: volumeOf(c) + gain }] : []));
+  }).filter((o) => o.level > SILENCE_DB);
+  const own = gainOf(seq, track, assets);
+  if (own <= SILENCE_DB) return undefined;
+  const set = (level: number, even: boolean) => ({ volume: Math.round(Math.min(MOST, Math.max(SILENCE_DB + 1, level - own)) * 10) / 10, even });
+  const twin = others.find((o) => heardIn(assets, o.clip) === heardIn(assets, clip));
+  if (twin) return set(twin.level, Boolean(twin.clip.audio.even));
+  const even = others.some((o) => o.clip.audio.even) && Boolean(spokenLevels(assets, assets[clip.assetId!]!)?.length);
+  const loudness = playedLoudness(assets, { ...clip, audio: { ...clip.audio, even } });
+  const known = others.flatMap((o) => {
+    const played = playedLoudness(assets, o.clip);
+    return played === undefined ? [] : [{ power: 10 ** ((played + o.level) / 10), frames: o.clip.duration }];
+  });
+  if (loudness === undefined || !known.length) return undefined;
+  const frames = known.reduce((sum, k) => sum + k.frames, 0);
+  return set(10 * Math.log10(known.reduce((sum, k) => sum + k.power * k.frames, 0) / frames) - loudness, even);
+}
 
 /**
  * LUFS at which a sound group comes in, before anything is done to the group: what its recordings measure at the volume they are set to, and the longer

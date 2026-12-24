@@ -5,7 +5,7 @@ import { cleanly, useShots } from '../../ai/shots';
 import { plural } from '../../lib/format';
 import { go, projectPath } from '../../lib/router';
 import { toast } from '../../state/app';
-import { getProject, getSequence, run, runTogether, select, undo, useProject, useProjectStore } from '../../state/project';
+import { getProject, getSequence, run, runTogether, select, undo, useProjectStore } from '../../state/project';
 import { getPlayer, seekSeconds } from '../../state/transport';
 import { askCopilot, openLeft } from '../../state/view';
 import { mark } from '../../studios/clips/edits';

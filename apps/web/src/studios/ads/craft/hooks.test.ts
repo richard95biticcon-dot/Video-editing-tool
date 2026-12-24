@@ -1,4 +1,4 @@
-import { emptyProduct, type Product } from '@cutroom/core';
+import type { Product } from '@cutroom/core';
 import { HOOKS } from '@cutroom/core/marketing';
 import { describe, expect, it } from 'vitest';
 import { factsOf } from './facts';

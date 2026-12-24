@@ -219,10 +219,22 @@ describe('the switch', () => {
       turned.e.run('studio_voice', { clipIds: [turned.id] });
       expect(turned.e.clip(turned.id).audio.volume).toBe(11);
       const { e, id } = balanced();
-      e.project = { ...e.project, assets: { ...e.project.assets, ast_tall: { ...e.project.assets.ast_tall!, loudness: -18, voice: CLEAN } } };
+      // Nobody knew how loud the other one is when it was put there.
       e.run('replace_media', { clipIds: [id], assetId: 'ast_tall' });
+      e.project = { ...e.project, assets: { ...e.project.assets, ast_tall: { ...e.project.assets.ast_tall!, loudness: -18, voice: CLEAN } } };
       e.run('studio_voice', { clipIds: [id] });
       expect(e.clip(id).audio.volume).toBe(2);
+    });
+
+    it('keeps it for another recording that was made as loud as the one before', () => {
+      const { e, id } = balanced();
+      const { ast_wide: wide, ast_tall: tall } = e.project.assets;
+      e.project = { ...e.project, assets: { ...e.project.assets, ast_tall: { ...tall!, loudness: wide!.loudness! + 3, voice: CLEAN } } };
+      e.run('replace_media', { clipIds: [id], assetId: 'ast_tall' });
+      expect(e.clip(id).audio.volume).toBe(2);
+      e.run('studio_voice', { clipIds: [id] });
+      expect(e.clip(id).audio.volume).toBe(2);
+      expect(e.lastNotes.at(-1)).toMatch(/^The volume stays as "Balance everything" set it\./);
     });
 
     it('says nothing about it to whoever reads the clip', () => {

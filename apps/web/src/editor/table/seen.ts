@@ -18,6 +18,8 @@ const capitals = (text: string): boolean => /\p{L}/u.test(text) && text === text
 
 /** What the columns for names and prices are called in the tables of shops. The last word of a longer name says it: "Variant Price". */
 const NAMES = /(^|\s)(product|item|article|name|title|produkt|artikel|bezeichnung|titel|produktname|artikelname|produit|nom|titre|producto|artículo|nombre|título|prodotto|articolo|nome|titolo|produto|artigo)$/iu;
+/** What tells the rows apart in a table without names, such as that of one drink in five flavours. */
+const KINDS = /(^|\s)(flavou?r|variant|variety|model|scent|sorte|geschmack|variante|modell|duft|saveur|goût|modèle|parfum|sabor|aroma|modelo|gusto|modello|profumo)$/iu;
 const PRICES = /(^|\s)(price|preis|verkaufspreis|prix|precio|prezzo|preço|prijs|pris|cena)$/iu;
 const PICTURES = /(^|[\s_-])(photo|picture|image|img|bild|foto|abbildung|imagen|immagine|imagem|afbeelding|zdjęcie)(s|er)?([\s_-](src|url|link|file|name))?$/iu;
 /** Words that somebody still has to write, such as "[Price]". */
@@ -91,7 +93,7 @@ export function columnsSeen(
   }
 
   /** A blank asks for the column that is called the same, or that is what the blank is about. */
-  const askedFor = (words: string) => usable.find((c) => c.trim().toLowerCase() === words.toLowerCase()) ?? [NAMES, PRICES].filter((what) => what.test(words)).map((what) => called(what, usable))[0];
+  const askedFor = (words: string) => usable.find((c) => c.trim().toLowerCase() === words.toLowerCase()) ?? [[NAMES, KINDS], [PRICES]].find(([what]) => what!.test(words))?.flatMap((what) => called(what, usable) ?? [])[0];
   for (const { id, text } of lines) {
     const now = best.texts.get(id) ?? text;
     const filled = now.replace(BLANK, (blank, words: string) => { const column = askedFor(words.trim()); return column ? `{${column}}` : blank; });

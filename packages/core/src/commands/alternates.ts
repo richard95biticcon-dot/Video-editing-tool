@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { alternatesOf, canReplace, goesOnAt, isPictured, joinTakes, takesOf } from '../alternates';
 import { wordsOver } from '../sameSound';
 import { exactFps } from '../time';
-import { allClips, clipEnd, handles, secondsIn, sourceSpan, trimHead, type ClipLocation } from '../timeline';
+import { allClips, handles, secondsIn, sourceSpan, trimHead, type ClipLocation } from '../timeline';
 import type { Asset, Clip } from '../types';
 import { command, CommandError, invoke, type CommandContext } from './define';
 import { editCommands } from './edit';

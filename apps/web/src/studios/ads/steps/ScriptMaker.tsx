@@ -11,7 +11,7 @@ import { lengthFor, lengthsOf, paceOf, readingRoom, ROLE_NAMES, wordBudget } fro
 import { scriptAngle, scriptPrice, structuresFor, writeNewScript, type ScriptOrder } from '../flow';
 import { BeatBar, TONES } from '../parts/BeatBar';
 import { EditText } from '../parts/EditText';
-import { angleOf, bringScript, contextFor, oneStep, pickedAngles, pickedHooks, setOpen, useAd, useClaude, useDoing, useOpen, type Doing } from '../state';
+import { angleOf, bringScript, contextFor, oneStep, pickedHooks, setOpen, useAd, useClaude, useDoing, useOpen, type Doing } from '../state';
 import css from './script.module.css';
 
 /** What is being written or read, and a way to stop it. */

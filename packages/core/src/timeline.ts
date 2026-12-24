@@ -8,7 +8,7 @@ import { busOf } from './buses';
 import { fillCaption, fillsCaption, wordsText } from './captions';
 import { travels } from './motion';
 import { makeTransition } from './transitions';
-import { exactFps, secondsToFrames } from './time';
+import { exactFps } from './time';
 import { clone } from './util';
 import type { Asset, Clip, Project, Sequence, SpeedPoint, Track, TrackRole } from './types';
 
@@ -50,8 +50,6 @@ export function heardTracks(seq: Pick<Sequence, 'tracks' | 'buses'>, assets: Pro
     return !t.muted && !bus.muted && (t.solo || bus.solo || !(audio || (video && t.kind === 'video')));
   });
 }
-
-export const findTrack = (seq: Sequence, trackId: string): Track | undefined => seq.tracks.find((t) => t.id === trackId);
 
 export function allClips(seq: Sequence): ClipLocation[] {
   return seq.tracks.flatMap((track) => track.clips.map((clip, index) => ({ track, clip, index })));
@@ -614,10 +612,6 @@ export function transitionWindows(track: Track): TransitionWindow[] {
     }
   });
   return out;
-}
-
-export function defaultTransitionFrames(seconds: number, fps: number): number {
-  return Math.max(2, secondsToFrames(seconds, fps));
 }
 
 export { makeTransition };

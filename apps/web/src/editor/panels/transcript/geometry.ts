@@ -9,7 +9,7 @@ interface Piece {
 
 const textNodes = (paragraph: Element): Text[] => [...(paragraph.querySelector('p')?.childNodes ?? [])].filter((n): n is Text => n.nodeType === Node.TEXT_NODE);
 
-export const paragraphOf = (paragraphs: Paragraph[], position: number): number => Math.max(0, lastAtOrBelow(paragraphs, position, (p) => p.first));
+const paragraphOf = (paragraphs: Paragraph[], position: number): number => Math.max(0, lastAtOrBelow(paragraphs, position, (p) => p.first));
 
 function piecesOf(sheet: Element, paragraphs: Paragraph[], span: Span): Piece[] {
   const out: Piece[] = [];

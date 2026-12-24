@@ -143,5 +143,3 @@ export function yToLevel(y: number, height: number): number {
   if (amount <= 0.03) return SILENCE_DB;
   return Math.min(12, Math.max(SILENCE_DB, 20 * Math.log10(amount ** 2)));
 }
-
-export const frameSeconds = (frames: number, fps: number): number => frames / exactFps(fps);

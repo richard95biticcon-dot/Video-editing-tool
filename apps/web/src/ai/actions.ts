@@ -2,7 +2,7 @@
  * What the AI buttons all over the app do: fetch whatever is missing (a transcript, a face track, a cutout), then run the
  * edit that needed it. The copilot has the same abilities as tools.
  */
-import { addFaces, allClips, audibleClips, clipSource, cutInUse, exactFps, findClip, momentShows, unseen, type AnalysisKind, type Asset, type Clip, type CommandInput, type Job, type Range } from '@cutroom/core';
+import { addFaces, allClips, audibleClips, clipSource, cutInUse, exactFps, findClip, momentShows, unseen, type AnalysisKind, type Asset, type CommandInput, type Job, type Range } from '@cutroom/core';
 import { api, ApiFailure } from '../lib/api';
 import { plural } from '../lib/format';
 import { findFaces } from '../local';
@@ -149,11 +149,6 @@ export type Extra = MakeOptions & { run?: RunOptions };
 export async function captionTimeline(input: CommandInput<'add_captions'> = {}, { run: how, ...options }: Extra = {}): Promise<boolean> {
   const { id: on } = getSequence();
   return (await ensureTranscripts(spokenAssets(input.trackIds), options)) && run('add_captions', input, { ...how, on }) !== null;
-}
-
-export async function tightenSpeech(input: CommandInput<'tighten_speech'> = {}, { run: how, ...options }: Extra = {}): Promise<boolean> {
-  const { id: on } = getSequence();
-  return (await ensureTranscripts(spokenAssets(), options)) && run('tighten_speech', input, { ...how, on }) !== null;
 }
 
 /** The see-through version of a picture or video. Null when the person said no to the price. */

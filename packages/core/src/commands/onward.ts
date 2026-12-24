@@ -2,7 +2,7 @@
 import { z } from 'zod';
 import { mainTrack, openedBy } from '../closed';
 import { defaultClipAudio, makeClip } from '../defaults';
-import { blendAfter, onwardFrom, stillOf, touching } from '../onward';
+import { onwardFrom, stillOf, touching } from '../onward';
 import { clipEnd, findClip, fitExtras, insertClip, trimTail, withPartners } from '../timeline';
 import type { Clip, Track } from '../types';
 import { clone } from '../util';

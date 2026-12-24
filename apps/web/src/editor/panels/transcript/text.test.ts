@@ -58,6 +58,13 @@ describe('layOut', () => {
     expect(gapsOf(tight)[0]).toEqual({ after: 2, seconds: expect.closeTo(0.8) as number });
   });
 
+  it('marks a pause that somebody wants to keep', () => {
+    const words = say('He bought two. | No way. | Really.');
+    const pauses = layOut(words, { a: { words } }, 0.7, new Set([2])).flatMap((p) => p.parts.filter((x) => !isRun(x)));
+    expect(pauses).toMatchObject([{ after: 2, meant: true }, { after: 4 }]);
+    expect(pauses[1]).not.toHaveProperty('meant');
+  });
+
   it('gives a line that is heard twice two paragraphs with their own keys', () => {
     const words = say('We nearly lost it.');
     const twice = [...words, ...words.map((w) => ({ ...w, start: w.start + 5, end: w.end + 5 }))];

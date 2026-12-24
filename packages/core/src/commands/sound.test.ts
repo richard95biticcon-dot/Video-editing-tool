@@ -182,6 +182,78 @@ describe('balance_mix', () => {
     });
   });
 
+  describe('what comes into a finished mix', () => {
+    /** The rough cut, how loud its files are, and two more: a film 9 dB quieter than the first one, and a song 6 dB quieter. */
+    function mixed() {
+      const film = rough();
+      const { e } = film;
+      const loudness: Record<string, number> = { ast_wide: -12, ast_voice: -27.3, ast_music: -10, ast_tall: -22 };
+      const assets = Object.fromEntries(Object.entries(e.project.assets).map(([id, a]) => [id, { ...a, ...(loudness[id] !== undefined && { loudness: loudness[id] }) }]));
+      e.project = { ...e.project, assets: { ...assets, ast_quiet: { ...assets['ast_wide']!, id: 'ast_quiet', name: 'second.mp4', loudness: -21 }, ast_song: { ...assets['ast_music']!, id: 'ast_song', name: 'song.mp3', loudness: -16 } } };
+      return { ...film, before: () => e.run('balance_mix', { levels: film.levels }) };
+    }
+
+    it('is a voice as loud as the others, and says so', () => {
+      const { e, volume, before } = mixed();
+      const early = e.run('add_clip', { assetId: 'ast_quiet', to: 4 }).clipId;
+      expect(volume(early)).toBe(0);
+      expect(e.lastNotes).toEqual([]);
+      before();
+      const late = e.run('add_clip', { assetId: 'ast_quiet', from: 10, to: 14 }).clipId;
+      expect(volume(late)).toBeCloseTo(5, 5);
+      expect(e.lastNotes).toEqual(['Turned up by 5 dB, so that it is as loud as the other voices.']);
+      expect(e.clip(late).audio.balanced).toEqual({ assetId: 'ast_quiet', volume: 5 });
+      // Whoever names a volume gets that.
+      expect(volume(e.run('add_clip', { assetId: 'ast_quiet', from: 20, to: 24, volume: -3 }).clipId)).toBe(-3);
+    });
+
+    it('is more of a recording set like the rest of it', () => {
+      const { e, volume, loud, before } = mixed();
+      before();
+      e.run('set_audio', { clipIds: [loud], even: true });
+      const more = e.run('add_clip', { assetId: 'ast_wide', from: 40, to: 44 }).clipId;
+      expect(volume(more)).toBe(volume(loud));
+      expect(e.clip(more).audio.even).toBe(true);
+    });
+
+    it('is no reason to touch music and effects, or a track that is turned down itself', () => {
+      const { e, volume, before } = mixed();
+      before();
+      expect(volume(e.run('add_clip', { assetId: 'ast_song', at: 30, role: 'music' }).clipId)).toBe(0);
+      expect(volume(e.run('add_clip', { assetId: 'ast_tall', at: 30, role: 'sfx' }).clipId)).toBe(0);
+      e.run('set_track', { trackId: e.track('main').id, volume: -3 });
+      expect(volume(e.run('add_clip', { assetId: 'ast_wide', from: 40, to: 44 }).clipId)).toBeCloseTo(-4, 5);
+    });
+
+    it('fits into the clips of the Clips studio too, where nobody had to balance anything', () => {
+      const { e } = mixed();
+      e.run('add_candidates', { assetId: 'ast_wide', candidates: [{ start: 4, end: 24, title: 'Eleven pounds' }] });
+      const { sequences } = e.run<{ sequences: { sequenceId: string }[] }>('build_clips', { candidateIds: [e.project.clip.candidates[0]!.id] });
+      e.run('activate_sequence', { sequenceId: sequences[0]!.sequenceId });
+      const [first] = e.track('main').clips;
+      const more = e.run('add_clip', { assetId: 'ast_wide', from: 40, to: 44, role: 'main', mode: 'append' }).clipId;
+      expect(e.clip(more).audio).toMatchObject({ volume: first!.audio.volume, even: true });
+      expect(e.clip(e.run('add_clip', { assetId: 'ast_quiet', to: 4, role: 'main', mode: 'append' }).clipId).audio.volume).toBeCloseTo(first!.audio.volume + 9, 5);
+    });
+
+    it('is as loud as what it takes the place of', () => {
+      const { e, volume, loud, music, before } = mixed();
+      e.run('replace_media', { clipIds: [loud], assetId: 'ast_quiet' });
+      expect(volume(loud)).toBe(0);
+      e.run('replace_media', { clipIds: [loud], assetId: 'ast_wide' });
+      before();
+      const was = volume(music);
+      e.run('replace_media', { clipIds: [loud], assetId: 'ast_quiet' });
+      expect(volume(loud)).toBeCloseTo(5, 5);
+      expect(e.lastNotes).toContain('Turned up by 9 dB, so that it is as loud as what was there.');
+      expect(e.clip(loud).audio.balanced).toEqual({ assetId: 'ast_quiet', volume: 5 });
+      e.run('replace_media', { clipIds: [music], assetId: 'ast_song' });
+      expect(volume(music)).toBeCloseTo(was + 6, 5);
+      e.run('replace_media', { insteadOf: 'ast_song', assetId: 'ast_music' });
+      expect(volume(music)).toBeCloseTo(was, 5);
+    });
+  });
+
   it('leaves muted clips and locked tracks alone, and says so', () => {
     const { e, levels, volume, quiet, music } = rough();
     e.run('set_audio', { clipIds: [quiet], muted: true });

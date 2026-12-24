@@ -7,7 +7,7 @@ import { compared, ownManner, TRAITS, traits, type Compared, type Manner, type T
 import { pickAsset, Thumb } from '../../kit';
 import { clock } from '../../lib/format';
 import { showError, toast } from '../../state/app';
-import { getProject, getSequence, run, select, undo, useProject } from '../../state/project';
+import { getSequence, select, undo, useProject } from '../../state/project';
 import { setView } from '../../state/view';
 import { Button, IconButton, Spinner } from '../../ui';
 import css from './like.module.css';

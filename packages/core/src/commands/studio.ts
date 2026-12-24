@@ -9,7 +9,7 @@ import { cutInUse, heardOn, saidFor, type Spoken } from '../fromCut';
 import { totalScore } from '../marketing/clips';
 import { reviewOf } from '../reviews';
 import { correctedWords, snapToSentences } from '../transcripts';
-import type { AdHook, AdScript, ClipCandidate, Project, ProofPoint, ScriptBeat } from '../types';
+import type { AdHook, AdScript, ClipCandidate, ProofPoint, ScriptBeat } from '../types';
 import { listenerFirst, whoIsIn } from '../who';
 import { finishedClips } from './clipLook';
 import { command, CommandError, type CommandContext } from './define';

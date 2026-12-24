@@ -71,6 +71,10 @@ describe('columns that a pattern shows already', () => {
     // Also where all of them cost the same: a blank has to be filled in any case.
     const same = { columns: ['Artikel', 'Preis'], rows: [{ Artikel: 'Rose', Preis: '9 €' }, { Artikel: 'Salbei', Preis: '9 €' }] };
     expect(seen(ready, [], same)?.texts).toEqual({ 0: '{Artikel}', 1: '{Preis}', 2: '{Artikel}' });
+    // One drink in two flavours. Where products have names, those count.
+    const cans = { columns: ['Flavour', 'Price'], rows: [{ Flavour: 'Orange', Price: '$3' }, { Flavour: 'Vanilla', Price: '$4' }] };
+    expect(seen(ready, [], cans)?.texts).toEqual({ 0: '{Flavour}', 1: '{Price}', 2: '{Flavour}' });
+    expect(seen(ready, [], { columns: ['Flavour', 'Product name', 'Price'], rows: cans.rows.map((r) => ({ ...r, 'Product name': `Brisk ${r.Flavour}` })) })?.texts[0]).toBe('{Product name}');
   });
 
   it('are the picture as well when there is only one, and when the photos are called like the products', () => {
