@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { Editor } from './commands/testing';
-import { clipsOf, cut, film, moment, three } from './commands/testingTalk';
-import { outOfStep } from './pairs';
+import { clipsOf, cut, film, moment, talk, three } from './commands/testingTalk';
+import { outOfStep } from './inStep';
+import { clipEnd } from './timeline';
 import type { Clip } from './types';
 
 /** Three shots of four seconds. The sounds of those named lie on a track of their own. */
@@ -168,5 +169,57 @@ describe('two microphones that ran beside the cameras', () => {
     expect(sounds.map((c) => [c.assetId, c.linkId === left.linkId])).toEqual([['left', true], ['anna', true]]);
     e.run('move_clips', { clipIds: [shot.id], mode: 'insert', by: 10 });
     expect(sounds.map((c) => e.clip(c.id).start - e.clip(shot.id).start)).toEqual([0, 0]);
+  });
+});
+
+describe('words that are left in front of a cut, heard while the shot before is seen', () => {
+  /** Ruth's "Cold." is heard while Tom listens. What she said after it is cut out, and she is seen from "Very" on. */
+  function left() {
+    const { e, cut: cutTalk } = talk();
+    cutTalk();
+    e.run('voice_first', { seconds: 0.5 });
+    e.run('cut_words', { words: [{ assetId: 'mic', from: 5, to: 6 }] });
+    return e;
+  }
+  const lies = (e: Editor, role: 'main' | 'voice'): string[] => e.track(role).clips.map((c) => `${c.assetId} ${c.start}-${clipEnd(c)} from ${c.sourceIn.toFixed(1)}`);
+  it('are not out of step, although their shot goes on with something else', () => {
+    const { e, ids } = shots(false);
+    e.run('roll_edit', { clipId: ids[1], by: 0.5, alone: true });
+    e.run('delete_ranges', { ranges: [{ start: 4.3, end: 5 }] });
+    expect([e.layout('main')[1], e.track('voice').clips.slice(1, 3).map((c) => [c.start, c.sourceIn])]).toEqual([[129, 219], [[120, 20], [129, 21]]]);
+    expect(outOfStep(e.seq).size).toBe(0);
+    // What is heard while the shot itself is seen still is.
+    e.run('move_clips', { clipIds: [e.track('voice').clips.at(-1)!.id], by: 0.1, alone: true });
+    expect([...outOfStep(e.seq).values()]).toEqual([3]);
+  });
+
+  it('get their own picture back when that shot is deleted', () => {
+    const e = left();
+    expect(lies(e, 'main')).toEqual(['tom 0-160 from 0.0', 'ruth 160-244 from 6.2', 'all 244-388 from 9.0', 'tom 388-514 from 13.8']);
+    expect(lies(e, 'voice')).toEqual(['mic 0-120 from 0.0', 'mic 120-160 from 4.0', 'mic 160-244 from 6.2', 'mic 244-364 from 9.0', 'mic 364-514 from 13.0']);
+    e.run('delete_clips', { clipIds: [e.track('main').clips[0]!.id], ripple: 'track' });
+    expect(lies(e, 'main')).toEqual(['ruth 0-40 from 4.0', 'ruth 40-124 from 6.2', 'all 124-268 from 9.0', 'tom 268-394 from 13.8']);
+    expect(lies(e, 'voice')).toEqual(['mic 0-40 from 4.0', 'mic 40-124 from 6.2', 'mic 124-244 from 9.0', 'mic 244-394 from 13.0']);
+    // Each of the two parts goes with its own words from now on.
+    const [word, rest] = e.track('main').clips;
+    expect(e.track('voice').clips.slice(0, 2).map((c) => c.linkId)).toEqual([word!.linkId, rest!.linkId]);
+    expect(word!.linkId).not.toBe(rest!.linkId);
+  });
+
+  it('take it along when their shot is put somewhere else, and the shot before ends with its own sound', () => {
+    const e = left();
+    e.run('move_clips', { clipIds: [e.track('main').clips[1]!.id], to: 0, mode: 'insert' });
+    expect(lies(e, 'main')).toEqual(['ruth 0-40 from 4.0', 'ruth 40-124 from 6.2', 'tom 124-244 from 0.0', 'all 244-388 from 9.0', 'tom 388-514 from 13.8']);
+    expect(lies(e, 'voice')).toEqual(['mic 0-40 from 4.0', 'mic 40-124 from 6.2', 'mic 124-244 from 0.0', 'mic 244-364 from 9.0', 'mic 364-514 from 13.0']);
+    expect(e.lastNotes).toEqual([]);
+  });
+
+  it.each([[1, 'ruth 160-214 from 7.2', 'mic 160-214 from 7.2', 214], [-0.5, 'ruth 160-259 from 5.7', 'mic 160-259 from 5.7', 259]] as const)('stay where they are when the beginning of their shot changes by %s s', (startBy, seen, heard, next) => {
+    const e = left();
+    e.run('trim_clip', { clipId: e.track('main').clips[1]!.id, startBy, ripple: 'all' });
+    expect(lies(e, 'main').slice(0, 2)).toEqual(['tom 0-160 from 0.0', seen]);
+    expect(lies(e, 'voice').slice(0, 3)).toEqual(['mic 0-120 from 0.0', 'mic 120-160 from 4.0', heard]);
+    // Everything behind closes up or makes room, and picture and sound stay together.
+    expect([e.track('main').clips[2]!.start, e.track('voice').clips[3]!.start, e.lastNotes]).toEqual([next, next, []]);
   });
 });

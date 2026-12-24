@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { undo } from '../history';
-import { outOfStep } from '../pairs';
+import { outOfStep } from '../inStep';
 import { clipEnd } from '../timeline';
 import type { Clip } from '../types';
 import { Editor } from './testing';

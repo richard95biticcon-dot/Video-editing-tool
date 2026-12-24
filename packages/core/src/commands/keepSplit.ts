@@ -6,7 +6,7 @@ import { seatCaptions } from '../captionSeat';
 import { piecesOf, type Piece } from '../pairs';
 import { partOf } from '../pieces';
 import { aimOf, changedSplit, linkedPictures, pictureSize, readSplit, type Split } from '../splitScreen';
-import { clipEnd, findClip, handles, insertClip, isFree, linkBefore, removeClip, splitClip, trimHead, trimTail, type ClipLocation } from '../timeline';
+import { clipEnd, consumed, findClip, handles, insertClip, isFree, linkBefore, removeClip, splitClip, trimHead, trimTail, type ClipLocation } from '../timeline';
 import type { Clip, ClipKind, Project, Sequence, Track } from '../types';
 import { clone } from '../util';
 import type { CommandContext } from './define';
@@ -90,13 +90,28 @@ function putBack(ctx: CommandContext, seq: Sequence, track: Track, clip: Clip): 
   insertClip(free ?? seq.tracks[seq.tracks.indexOf(track) + 1]!, clip);
 }
 
-/** Lets a picture be there when another one is, from its first frame to its last. */
-function putBeside(ctx: CommandContext, seq: Sequence, lead: Clip, { clip, track }: ClipLocation): void {
-  if (sameSpan(clip, lead)) return;
+/** Lets a film begin so many frames later, or sooner as far as there is more of it. Returns by how many it still begins too late. */
+function begin(ctx: CommandContext, seq: Sequence, clip: Clip, by: number): number {
+  const head = Math.min(clip.duration - 1, Math.max(by, -handles(clip, ctx.project.assets[clip.assetId ?? ''], seq.fps).head));
+  trimHead(clip, head, seq.fps);
+  return Math.max(0, head - by);
+}
+
+/** Lets a picture be there when another one is, from its first frame to its last. `head` frames of its beginning went with those of the other one. */
+function putBeside(ctx: CommandContext, seq: Sequence, lead: Clip, { clip, track }: ClipLocation, head = 0): void {
+  if (sameSpan(clip, lead) && !head) return;
   removeClip(track, clip.id);
-  stay(ctx, seq, clip, lead.start, lead.duration);
+  const late = head ? begin(ctx, seq, clip, head) : 0;
+  stay(ctx, seq, clip, lead.start + late, lead.duration - late);
   putBack(ctx, seq, track, clip);
 }
+
+type Beginning = Pick<Clip, 'id' | 'assetId' | 'speed' | 'sourceIn'>;
+const beginningOf = ({ id, assetId, speed, sourceIn }: Clip): Beginning => ({ id, ...(assetId ? { assetId } : {}), speed, sourceIn });
+
+/** How many frames went off the beginning of a film since then. Below 0, more of it is seen there. */
+const wentFrom = (was: Beginning, now: Clip, fps: number): number =>
+  (isStill(now) || now.reversed || now.ramp?.length || was.assetId !== now.assetId || was.speed !== now.speed ? 0 : Math.round((now.sourceIn - was.sourceIn) / consumed(now, 1, fps)));
 
 /** Cuts a picture where the one it is linked to was cut, and takes every piece to where that one went. What that one lost, it loses too. */
 function goWith(ctx: CommandContext, seq: Sequence, clip: Clip, track: Track, led: Clip, pieces: readonly Piece[]): void {
@@ -110,7 +125,8 @@ function goWith(ctx: CommandContext, seq: Sequence, clip: Clip, track: Track, le
     if (!rest || from >= clipEnd(rest)) return;
     const part: Clip = cut(rest, from) ?? rest;
     rest = cut(part, from + piece.clip.duration);
-    const late = part.start - from > HAIR ? part.start - from : 0;
+    const lacks = part.start - from > HAIR ? begin(ctx, seq, part, from - part.start) : 0;
+    const late = lacks > HAIR ? lacks : 0;
     stay(ctx, seq, part, piece.clip.start + late, piece.clip.duration - late);
     if (piece.clip.linkId) part.linkId = piece.clip.linkId;
     // What is left of it is still the same clip when its beginning went.
@@ -160,7 +176,7 @@ export function watchLinked(ctx: CommandContext, seq: Sequence, before: Project,
   linkedBefore.set(was, groups);
   const known = new Set(was.tracks.flatMap((t) => t.clips.map((c) => c.id)));
   // Whatever the edit itself has left together, copies as well, stays so while the main track still moves under it.
-  const together = linkedPictures(seq).map((places) => places.map((at) => at.clip.id));
+  const together = linkedPictures(seq).map((places) => places.map((at) => beginningOf(at.clip)));
   if (!groups.length && !together.length) return () => {};
 
   const edited = new Map(picturesOn(seq).map((at) => [at.clip.id, at.clip]));
@@ -179,9 +195,14 @@ export function watchLinked(ctx: CommandContext, seq: Sequence, before: Project,
   return () => {
     let now = picturesOn(seq);
     for (const places of groups) if (keepTogether(ctx, seq, before, places, { now, known, whole, held, alone })) now = picturesOn(seq);
-    for (const ids of together) {
-      const [lead, ...others] = ids.flatMap((id) => findClip(seq, id) ?? []);
-      for (const at of others) if (at.clip.linkId && at.clip.linkId === lead!.clip.linkId && ctx.canEdit(at.track)) putBeside(ctx, seq, lead!.clip, at);
+    for (const pictures of together) {
+      const [lead, ...others] = pictures.flatMap((was) => {
+        const at = findClip(seq, was.id);
+        return at ? [{ at, went: wentFrom(was, at.clip, seq.fps) }] : [];
+      });
+      for (const { at, went } of others) {
+        if (at.clip.linkId && at.clip.linkId === lead!.at.clip.linkId && ctx.canEdit(at.track)) putBeside(ctx, seq, lead!.at.clip, at, isStill(at.clip) ? 0 : lead!.went - went);
+      }
     }
   };
 }

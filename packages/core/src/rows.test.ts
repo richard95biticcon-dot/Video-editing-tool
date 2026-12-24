@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Editor } from './commands/testing';
 import { clipsOf, cut, film, moment } from './commands/testingTalk';
-import { outOfStep } from './pairs';
+import { outOfStep } from './inStep';
 import { checkSequence, clipEnd } from './timeline';
 import type { Clip } from './types';
 
@@ -53,6 +53,37 @@ describe.each([['with gaps', false], ['kept without gaps', true]])('a clip over 
     expect(e.lastNotes).toEqual(['Stopped at the end of the available media or at the neighbouring clip.']);
     e.run('stretch_clip', { clipId, seconds: 6 });
     expect(e.lastNotes).toEqual(['Stopped at the neighbouring clip.']);
+  });
+});
+
+describe.each([['with gaps', false], ['kept without gaps', true]])('a shot of a talk %s, over whose end something else is seen and heard', (_, closed) => {
+  function ended() {
+    const e = film();
+    cut(e);
+    if (closed) e.run('keep_closed_up', { on: true });
+    const shotId = e.track('main').clips[1]!.id;
+    const said = clipsOf(e, 'anna').find((c) => c.linkId === e.clip(shotId).linkId)!;
+    e.run('trim_clip', { clipId: said.id, endBy: -2, alone: true });
+    const { clipId } = e.run('add_clip', { assetId: 'ast_wide', from: 2, to: 4, at: 6, role: 'broll' });
+    const { clipId: soundId } = e.run('detach_audio', { clipId });
+    return { e, ids: { shot: shotId, own: said.id, over: clipId, its: soundId } };
+  }
+
+  it.each<[object, Record<'shot' | 'own' | 'over', number[] | null>]>([
+    [{ endBy: -1 }, { shot: [120, 210], own: [120, 180], over: [180, 210] }],
+    [{ endBy: 1 }, { shot: [120, 270], own: [120, 180], over: [180, 270] }],
+    [{ startBy: 1 }, { shot: [120, 210], own: [120, 150], over: [150, 210] }],
+    // Nothing is left of what was heard of the shot itself.
+    [{ startBy: 3 }, { shot: [120, 150], own: null, over: [120, 150] }],
+  ])('is trimmed there with that picture, whose sound goes along, and keeps its own sound: %j', (input, { shot, own, over }) => {
+    const { e, ids } = ended();
+    e.run('trim_clip', { clipId: ids.shot, ...input, ripple: 'all' });
+    const all = e.seq.tracks.flatMap((t) => t.clips);
+    const spans = Object.fromEntries(Object.entries(ids).map(([name, id]) => [name, ((c) => (c ? span(c) : null))(all.find((c) => c.id === id))]));
+    expect(spans).toEqual({ shot, own, over, its: over });
+    expect(beside(e)).toBeLessThan(1.01);
+    expect(outOfStep(e.seq).size).toBe(0);
+    expect(checkSequence(e.seq, e.project)).toEqual([]);
   });
 });
 

@@ -1,6 +1,6 @@
 /** Other takes of a shot: which files they are, which clips show one of them, where a clip goes on when another one takes its place, and which ones stay with it. */
 import type { Capability } from './api';
-import { shiftOf } from './closed';
+import { shiftOf } from './inStep';
 import type { Transcripts } from './commands/define';
 import { takesOfLines } from './recorded';
 import { allClips, sourceSpan, type ClipLocation } from './timeline';

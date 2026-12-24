@@ -12,9 +12,11 @@ import { bringsVoice } from '../filmed';
 import { keepOnFilm } from '../follow';
 import { withoutGlimpses } from '../glimpses';
 import { headlineOf } from '../headlines';
+import { heardInStep } from '../inStep';
 import { inkNew } from '../legible';
 import { alongMove, motionPreset, travels } from '../motion';
 import { stopMusic } from '../musicFit';
+import { closeRemnants } from '../remnants';
 import { settleTimed } from '../repair';
 import { moveRow, roomInRow, type End } from '../rows';
 import { carryWords, wordsOver } from '../sameSound';
@@ -156,18 +158,40 @@ const roomIn = (ctx: CommandContext, clip: Clip) => handles(clip, clip.assetId ?
 /** A clip and everything linked to it, in the order of time. */
 const linked = (ctx: CommandContext, id: string): ClipLocation[] => [...withPartners(ctx.seq, [id], false)].map((p) => ctx.clip(p)).sort((a, b) => a.clip.start - b.clip.start);
 
+/** What changes its edges together with a clip. Words that are heard in front of a shot, from before something was cut out of it, stay as they are. */
+function edgesOf(ctx: CommandContext, id: string): ClipLocation[] {
+  const [{ clip }, partners] = [ctx.clip(id), linked(ctx, id)];
+  if (clip.kind === 'audio') return partners;
+  const own = new Set(heardInStep(clip, partners.flatMap((p) => (p.clip.kind === 'audio' ? [p.clip] : [])), ctx.fps));
+  return partners.filter((p) => p.clip.kind !== 'audio' || own.has(p.clip));
+}
+
 /** Clips with the edges that move: every picture on its own, and the pieces of a sound that was cut up as one. */
 const rowsOf = (clips: ClipLocation[]): ClipLocation[][] => [...new Set(clips.map((c) => c.track))].flatMap((track) => {
   const row = clips.filter((c) => c.track.id === track.id);
   return track.kind === 'audio' ? [row] : row.map((c) => [c]);
 });
 
+/**
+ * At which ends of a shot the sound of a picture that lies over it has taken the place of its own, such as that of a second camera. The shot's own sound
+ * does not reach its edge there. It stays as it is while that edge moves, and gives way only to a shot that gets shorter than that.
+ */
+function heardFromOver(ctx: CommandContext, { clip: shot, track: lane }: ClipLocation, row: readonly ClipLocation[]): { head: boolean; tail: boolean } {
+  const { track, index } = row[0]!;
+  if (track.kind !== 'audio' || lane.role !== 'main') return { head: false, tail: false };
+  const [from, to] = [row[0]!.clip.start, clipEnd(row.at(-1)!.clip)];
+  const isOver = (sound: Clip | undefined): boolean => !!sound?.linkId && !lane.clips.some((c) => c.linkId === sound.linkId)
+    && ctx.seq.tracks.some((t) => t.kind === 'video' && t.clips.some((c) => c.linkId === sound.linkId && c.start < clipEnd(shot) && clipEnd(c) > shot.start));
+  const [before, behind] = [track.clips[index - 1], track.clips[row.at(-1)!.index + 1]];
+  return { head: from > shot.start && !!before && clipEnd(before) === from && isOver(before), tail: to < clipEnd(shot) && behind?.start === to && isOver(behind) };
+}
+
 /** Everything whose edges go along when a clip is trimmed, with what is linked to it. `done` are the clips that are trimmed anyway. */
 function alongside(ctx: CommandContext, input: { clipId: string; with?: string[] | undefined }, moved: { head: boolean; tail: boolean }, done: readonly ClipLocation[]) {
   for (const id of input.with ?? []) ctx.clip(id);
   const taken = new Set(done.map((d) => d.clip.id));
   return sharedEdges(ctx.seq, input.clipId, moved, input.with, (track) => ctx.canEdit(track)).flatMap(({ id, head, tail }) => {
-    const fresh = linked(ctx, id).filter((p) => !taken.has(p.clip.id));
+    const fresh = edgesOf(ctx, id).filter((p) => !taken.has(p.clip.id));
     for (const p of fresh) taken.add(p.clip.id);
     return rowsOf(fresh).map((row) => ({ row, head, tail }));
   });
@@ -416,7 +440,15 @@ export function cutTime(ctx: CommandContext, ranges: { start: number; end: numbe
   if (stays.length) ctx.note(`${stays.join(' and ')} ${stays.length > 1 ? 'are' : 'is'} locked${ctx.actor === 'ai' ? ' or protected from AI edits' : ''}, so everything there stays as it was.`);
   if (close) {
     const putBack = holdHeadline(ctx, merged);
+    const pictures = tracks.filter((t) => t.kind === 'video' && t.role !== 'captions');
+    const lasted = new Map(pictures.flatMap((t) => t.clips.map((c) => [c.id, c.duration])));
     extractRanges(tracks, merged, ctx.fps, ctx.clipId);
+    let gone = 0;
+    const seams = merged.map(([start, end]) => {
+      gone += end - start;
+      return end - gone;
+    });
+    closeRemnants(ctx.project, ctx.seq, pictures, seams, lasted, ctx.transcripts);
     putBack();
   } else for (const t of tracks) for (const [start, end] of merged) clearRange(t, start, end, ctx.fps, ctx.clipId);
   const removed = merged.reduce((sum, [start, end]) => sum + end - start, 0);
@@ -609,11 +641,13 @@ export const editCommands = [
         }
         if (main.track.kind === 'video') leaveSound(ctx, [main.clip]);
       }
-      const partners = input.alone ? [main] : linked(ctx, input.clipId);
+      const partners = input.alone ? [main] : edgesOf(ctx, input.clipId);
       // Of a sound that was cut into pieces only the outer edges go with the edges of its picture.
       const pieces = main.track.kind === 'audio' ? partners.filter((p) => p.track.id === main.track.id) : [main];
       const alone = input.alone || (headWanted !== 0 && pieces[0]!.clip !== main.clip) || (tailWanted !== 0 && pieces.at(-1)!.clip !== main.clip);
-      const rows = alone ? [[main]] : rowsOf(partners);
+      const own = alone ? [[main]] : rowsOf(partners);
+      const covered = alone ? [] : own.map((row) => ({ row, ...heardFromOver(ctx, main, row) })).filter((o) => o.head || o.tail);
+      const rows = own.filter((row) => !covered.some((o) => o.row === row));
       const others = alone ? [] : alongside(ctx, input, { head: headWanted !== 0, tail: tailWanted !== 0 }, partners);
       const mode = alone ? 'none' : ctx.following([...rows, ...others.map((o) => o.row)].flat().map((p) => p.track), input.ripple);
       // Over the main track a clip belongs to its moment. Only in a row of clips does it keep its place when its head goes.
@@ -645,8 +679,14 @@ export const editCommands = [
         const own = fitted([row], wanted.head, wanted.tail);
         return { row, ...own, short: own.head > wanted.head || own.tail < wanted.tail };
       };
-      const moves = [...rows.map((row) => ({ row, head, tail, short: false })), ...others.map(goes)];
-      const swallowed = moves.find(({ row, head, tail }) => clipEnd(row.at(-1)!.clip) + tail - row[0]!.clip.start - head < 1);
+      const givesWay = (o: (typeof covered)[number]) => ({
+        row: o.row, short: false, covered: true,
+        head: o.head ? Math.max(0, main.clip.start + head - o.row[0]!.clip.start) : head,
+        tail: o.tail ? Math.min(0, clipEnd(main.clip) + tail - clipEnd(o.row.at(-1)!.clip)) : tail,
+      });
+      const moves = [...rows.map((row) => ({ row, head, tail, short: false, covered: false })), ...others.map((o) => ({ ...goes(o), covered: false })), ...covered.map(givesWay)];
+      const nothingIsLeft = ({ row, head, tail }: (typeof moves)[number]) => clipEnd(row.at(-1)!.clip) + tail - row[0]!.clip.start - head < 1;
+      const swallowed = moves.find((move) => !move.covered && nothingIsLeft(move));
       if (swallowed) {
         const own = rows.includes(swallowed.row);
         throw new CommandError(`That would leave nothing of "${swallowed.row[0]!.clip.name}", which ${own ? 'is linked to' : 'goes along with'} this clip.`, own ? 'Unlink them first (link_clips with "unlink"), or trim less.' : 'Trim less, or delete it first.');
@@ -656,17 +696,24 @@ export const editCommands = [
       if (short.length) ctx.note(`${[...new Set(short)].join(', ')} could not go along that far: there is no more of it, or another clip is in the way.`);
 
       const [oldEnd, videoWas] = [clipEnd(main.clip), storyEnd(ctx.seq)];
-      const growth = tail - (stands ? 0 : head);
+      const [growth, shift] = [tail - (stands ? 0 : head), head];
       const following = mode === 'all' ? ctx.editableTracks() : mode === 'along' ? ctx.musicTracks() : [];
       const ends = mode === 'row' ? moves.map(({ row, head, tail }) => endOf(row, head, tail)) : [];
       if (ends.some((e) => e.by > 0)) moveRow(ctx.seq, ends.filter((e) => e.by > 0), canEdit);
       for (const track of ctx.editableTracks()) {
         // Right to left, and measured from each one's own end: linked sound often ends earlier or later than its picture.
         const own = moves.filter(({ row }) => row[0]!.track.id === track.id).sort((a, b) => b.row[0]!.clip.start - a.row[0]!.clip.start);
-        for (const { row, head, tail } of own) {
+        for (const move of own) {
+          const { row, head, tail } = move;
           const [first, last] = [row[0]!, row.at(-1)!];
           const [from, end] = [first.clip.start + head, clipEnd(last.clip)];
-          if (mode !== 'none' && mode !== 'row' && growth > 0) follow(track, end, growth);
+          // Behind a sound that does not reach the edge of its shot, every other one finds its place with its own picture.
+          const closes = mode !== 'none' && mode !== 'row' && !move.covered;
+          if (move.covered && nothingIsLeft(move)) {
+            for (const { clip } of row) removeClip(track, clip.id);
+            continue;
+          }
+          if (closes && growth > 0) follow(track, end, growth);
           for (const { clip } of row) {
             if (row.length > 1 && (clipEnd(clip) <= from || clip.start >= end + tail)) {
               track.clips.splice(track.clips.indexOf(clip), 1);
@@ -674,9 +721,9 @@ export const editCommands = [
             }
             const later = clip === last.clip ? tail : Math.min(0, end + tail - clipEnd(clip));
             trimEdges(clip, clip === first.clip ? head : Math.max(0, from - clip.start), later, ctx.fps);
-            if (!stands) clip.start -= head;
+            if (!stands) clip.start -= move.covered ? shift : head;
           }
-          if (mode !== 'none' && mode !== 'row' && growth < 0) follow(track, end, growth);
+          if (closes && growth < 0) follow(track, end, growth);
         }
         if (!own.length && following.includes(track)) follow(track, oldEnd, growth);
         sortTrack(track);

@@ -1,38 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { undo } from '../history';
 import { clipEnd, sourceTimeAt } from '../timeline';
-import type { Transcript } from '../types';
-import { entrances, soundLead } from '../voiceFirst';
+import { entrances } from '../voiceFirst';
 import { Editor } from './testing';
-
-const say = (words: readonly [text: string, start: number, end: number, speaker?: string][]): Transcript =>
-  ({ assetId: '', language: 'en', provider: 'test', words: words.map(([text, start, end, speaker]) => ({ text, start, end, ...(speaker ? { speaker } : {}) })) });
-
-/** Tom and Ruth in turns, on a recorder beside a camera for each of them and one for both. All of them began at the same time. */
-const TALK = say([
-  ['So', 0.4, 0.7, 'Tom'], ['how', 0.8, 1, 'Tom'], ['was', 1, 1.2, 'Tom'], ['it?', 1.2, 1.6, 'Tom'],
-  ['Cold.', 4.4, 5, 'Ruth'], ['Very', 5.4, 5.7, 'Ruth'], ['cold.', 5.7, 6.2, 'Ruth'],
-  ['And', 9.4, 9.6, 'Ruth'], ['wet.', 9.6, 10, 'Ruth'],
-  ['Why', 13.3, 13.5, 'Tom'], ['go', 13.5, 13.7, 'Tom'], ['then?', 13.7, 14.2, 'Tom'],
-]);
-function talk(transcripts: Record<string, Transcript> = { mic: TALK }, extra: Record<string, unknown> = {}) {
-  const e = new Editor({ transcripts });
-  const file = (id: string, kind: 'video' | 'audio', more = {}) => ({ ...e.project.assets[kind === 'video' ? 'ast_wide' : 'ast_voice']!, id, name: `${id}.${kind === 'video' ? 'mp4' : 'wav'}`, duration: 60, ...more });
-  e.project = { ...e.project, assets: { ...e.project.assets, tom: file('tom', 'video'), ruth: file('ruth', 'video'), all: file('all', 'video'), mic: file('mic', 'audio', extra) } };
-  const cut = (input: Record<string, unknown> = {}) => e.run('cut_cameras', {
-    recordings: ['tom', 'ruth', 'all', 'mic'].map((assetId) => ({ assetId, at: 0 })),
-    shots: [['tom', 0, 4], ['ruth', 4, 9], ['all', 9, 13], ['tom', 13, 18]].map(([assetId, start, end]) => ({ assetId, start, end })), sounds: ['mic'], ...input,
-  });
-  const shots = (): [string, number][] => e.track('main').clips.map((c) => [c.assetId!, c.start]);
-  const sounds = (): number[] => e.track('voice').clips.map((c) => c.start);
-  const leads = (): number[] => e.track('main').clips.map((c, i, all) => soundLead(e.project, e.seq, all[i - 1] ?? null, c));
-  return { e, cut, shots, sounds, leads };
-}
-/** The second of the talk that the picture shows at a frame of the timeline, to the thousandth. */
-function shown(e: Editor, frame: number): number {
-  const clip = e.track('main').clips.find((c) => c.start <= frame && clipEnd(c) > frame)!;
-  return Math.round(sourceTimeAt(clip, frame - clip.start, e.seq.fps) * 1000) / 1000;
-}
+import { say, shown, talk } from './testingTalk';
 
 describe('voice_first', () => {
   it('shows whoever begins to speak a moment after their first word, and leaves the sound alone', () => {
@@ -111,10 +82,24 @@ describe('voice_first', () => {
     e.project = { ...e.project, assets: { ...e.project.assets, tom: { ...e.project.assets.tom!, duration: 13.2 } } };
     e.run('voice_first', { seconds: 0.4 });
     expect(shots()).toEqual([['all', 0], ['ruth', 132], ['tom', 180], ['ruth', 396]]);
-    expect(e.lastNotes).toEqual(['At 2 of 2 cuts the picture comes sooner than that: the shot before has no more footage, or the new one would be over too fast.']);
+    expect(e.lastNotes).toEqual(['At 2 of 2 cuts the picture comes sooner than that: there is no more of the shot before, its lips would say what was cut out, or the new one would be over too fast.']);
     const once = shots();
     e.run('voice_first', { seconds: 0.4 });
     expect(shots()).toEqual(once);
+  });
+
+  it.each([
+    ['by their words', {}, {}],
+    ['by the pauses of the sound', { silences: [[0, 0.4], [1.6, 4.4], [6.2, 9.4], [10, 13.3], [14.2, 60]] }, { transcripts: {} }],
+  ])('shows nobody who says what was cut out, known %s', (_, extra, { transcripts }: { transcripts?: Record<string, never> }) => {
+    const { e, cut, shots, sounds } = talk(transcripts, extra);
+    cut();
+    // Ruth would go on with "And wet." while Tom is heard already.
+    e.run('delete_ranges', { ranges: [{ start: 9, end: 13.2 }] });
+    e.run('voice_first', { seconds: 0.5 });
+    expect([shots(), sounds()]).toEqual([[['tom', 0], ['ruth', 147], ['tom', 282]], [0, 120, 270]]);
+    expect(shown(e, 281)).toBeLessThan(9.4);
+    expect(e.lastNotes[0]).toMatch(/^At 1 of 2 cuts the picture comes sooner than that: .*its lips would say what was cut out/);
   });
 
   it('takes the sound off shots that are heard themselves', () => {

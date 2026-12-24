@@ -2,7 +2,8 @@
  * Nobody cuts a sentence short because of a picture. When a shot goes or gets shorter while a voice on a track of its own is still speaking, the main
  * track keeps that time and a shot beside it fills it. So every later shot stays with the words it was cut to, and no line is spoken over another.
  */
-import { footageOf, heardOver, mainTrack, overGap, sameClip, sameTiming, shiftOf, shotsUnder, whereNow, withPartner, type Footage } from './closed';
+import { footageOf, heardOver, mainTrack, overGap, sameTiming, shotsUnder, whereNow, withPartner, type Footage } from './closed';
+import { sameClip, shiftOf } from './inStep';
 import { clipEnd, handles, sourceSpan, trimHead, trimTail } from './timeline';
 import type { Asset, Clip, Sequence, Track } from './types';
 import { grouped } from './util';
@@ -113,7 +114,7 @@ export function waitForVoice(seq: Sequence, before: Sequence, { assets, canEdit,
   const [main, old] = [mainTrack(seq), mainTrack(before)];
   const voices = seq.tracks.filter((t) => t.role === 'voice' && !t.muted && t.clips.length && canEdit(t));
   if (!main?.clips.length || !old?.clips.length || !voices.length || !canEdit(main)) return null;
-  const film = footageOf(before, main.clips.map((c) => ({ ...c })), !seq.closedUp, exchanged);
+  const film = footageOf(before, seq, !seq.closedUp, exchanged);
   const { was, now, fps } = film;
   if (sameTiming(now, was)) return null;
   const cutsAlone = onlyCuts(film);
@@ -226,7 +227,7 @@ export function waitForVoice(seq: Sequence, before: Sequence, { assets, canEdit,
     }
   }
   // Whatever became of the shots, their own sound is in step with them.
-  const final = footageOf(before, main.clips.map((c) => ({ ...c })), film.gaps);
+  const final = footageOf(before, seq, film.gaps);
   for (const { clip, linked } of lines) {
     const by = linked ? withPartner(clip, final) : undefined;
     if (by !== undefined) waited.places.set(clip.id, clip.start + by);

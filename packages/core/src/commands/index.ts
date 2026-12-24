@@ -170,7 +170,8 @@ export function runCommand(project: Project, name: string, input: unknown, optio
 
 function carryOut(project: Project, def: CommandDef, input: unknown, options: RunOptions): CommandResult {
   const wanted = checkedInput(def, input);
-  const alone = (wanted as { alone?: boolean } | undefined)?.alone === true;
+  // A cut that is rolled alone leaves its sound where it is. Shots that share the frame are still one picture.
+  const alone = def.name !== 'roll_edit' && (wanted as { alone?: boolean } | undefined)?.alone === true;
   const how = { ...options, now: options.now ?? Date.now(), name: def.name, alone };
   const done: Edited = { project, notes: [], asides: [], copied: new Set() };
   const edit = <T>(by: (ctx: CommandContext) => T): T => {

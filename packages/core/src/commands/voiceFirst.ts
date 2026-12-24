@@ -2,6 +2,7 @@
 import { current, isDraft } from 'immer';
 import { z } from 'zod';
 import { recordingOf } from '../alternates';
+import { Lips } from '../lips';
 import { clipEnd, handles, trimEdges } from '../timeline';
 import { heardWith } from '../together';
 import type { Clip, Track } from '../types';
@@ -30,6 +31,7 @@ export function letVoicesLead(ctx: CommandContext, seconds: number, only?: reado
   const { assets, sequences } = project;
   const found = entrances(project, sequences[ctx.seq.id]!, ctx.transcripts).filter(({ track, after }) => ctx.canEdit(track) && (!only || only.includes(after.id)));
   const cuts = new Map(found.map((cut) => [cut.after.id, cut]));
+  const lips = new Lips(project, sequences[ctx.seq.id]!, ctx.transcripts);
   const moves: { before: Clip; after: Clip; to: number }[] = [];
   let sooner = 0;
   for (const { clips } of new Set<Track>(found.map((cut) => cut.track))) {
@@ -44,8 +46,8 @@ export function letVoicesLead(ctx: CommandContext, seconds: number, only?: reado
       const wanted = cut.voice + ctx.frames(seconds);
       // Whoever says only a word is seen while they say it, and not after it.
       const latest = Math.min(wanted, Math.floor(own - least), Math.floor((cut.voice + cut.over) / 2), after.start + handles(before, assets[before.assetId ?? ''], ctx.fps).tail);
-      // Whatever somebody has done to these clips before, both shots stay there.
-      const to = Math.min(own - 1, Math.max(before.start + 1, cut.sound, latest));
+      // Whatever somebody has done to these clips before, both shots stay there. Nobody is seen sooner than their sound, unless they are already.
+      const to = Math.min(own - 1, Math.max(before.start + 1, Math.min(cut.fits, after.start), lips.silentUntil(before, latest)));
       if (to < wanted) sooner++;
       if (to !== after.start) moves.push({ before, after, to });
       end = to;
@@ -87,7 +89,7 @@ export const voiceFirstCommands = [
       }
       const { cuts, sooner } = letVoicesLead(ctx, seconds, clipIds);
       if (!cuts) throw new CommandError('Nobody else begins to speak at a cut here.', 'It works at cuts between different recordings that are heard, such as the cameras of a conversation.');
-      if (sooner) ctx.note(`At ${sooner} of ${cuts} cuts the picture comes sooner than that: the shot before has no more footage, or the new one would be over too fast.`);
+      if (sooner) ctx.note(`At ${sooner} of ${cuts} cuts the picture comes sooner than that: there is no more of the shot before, its lips would say what was cut out, or the new one would be over too fast.`);
       return { cuts };
     },
   }),

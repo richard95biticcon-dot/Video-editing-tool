@@ -111,7 +111,7 @@ class Keeper {
       if (now && !sameTiming(was.clip, now.clip)) this.changed.push({ was, now });
     }
     const main = along ? mainTrack(seq) : undefined;
-    this.film = main ? footageOf(old, main.clips, !seq.closedUp) : null;
+    this.film = main ? footageOf(old, seq, !seq.closedUp) : null;
     this.needed = this.film !== null || this.changed.length > 0 || this.voices.some((v) => !this.now.has(v.clip.id)) || this.nowVoices.some((v) => !this.spoke.has(v.clip.id));
   }
 

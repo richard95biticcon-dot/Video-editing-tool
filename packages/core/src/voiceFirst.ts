@@ -30,6 +30,8 @@ export interface Entrance {
   sound: number;
   voice: number;
   over: number;
+  /** The first frame at which the picture fits what is heard. Before it, words are heard from in front of what was cut out there. */
+  fits: number;
 }
 
 /** Seconds. Whoever begins later than this after the cut is seen before they speak on purpose. */
@@ -51,6 +53,14 @@ export function entrances(project: Known & Pick<Project, 'fixes' | 'brand' | 'pe
     if (linkId) linked.set(linkId, [...(linked.get(linkId) ?? []), place]);
   }
   let said: { words: TimelineWord[]; starts: number[] } | undefined;
+
+  /** Where the sound begins that goes on over a frame without anything taken out. */
+  const beginning = (sounds: readonly ClipLocation[], frame: number): number => Math.max(...sounds.flatMap(({ clip, track, index }) => {
+    if (clip.start > frame || clipEnd(clip) <= frame) return [];
+    let first = index;
+    while (goesOn({ clip: track.clips[first]!, track, index: first }, seq.fps)) first--;
+    return [track.clips[first]!.start];
+  }));
 
   /** The frame at which a voice begins in a shot. Null where nobody begins, or the one who spoke before goes on. */
   const voiceIn = (sounds: readonly ClipLocation[], on: boolean): number | null => {
@@ -88,6 +98,6 @@ export function entrances(project: Known & Pick<Project, 'fixes' | 'brand' | 'pe
     if (!sounds.length) return [];
     const sound = Math.min(...sounds.map(({ clip }) => clip.start));
     const voice = voiceIn(sounds, sounds.some((place) => goesOn(place, seq.fps)));
-    return voice === null || voice - sound > SOON * rate ? [] : [{ track, before, after, sound, voice, over: Math.max(...sounds.map(({ clip }) => clipEnd(clip))) }];
+    return voice === null || voice - sound > SOON * rate ? [] : [{ track, before, after, sound, voice, over: Math.max(...sounds.map(({ clip }) => clipEnd(clip))), fits: Math.max(sound, beginning(sounds, after.start)) }];
   })));
 }

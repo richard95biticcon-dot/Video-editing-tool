@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { shotOfSound, soundsOf } from '../alternates';
 import { splitOf, splitsIn } from '../splitScreen';
-import { checkSequence, clipEnd, findClip } from '../timeline';
+import { checkSequence, clipEnd, findClip, sourceTimeAt } from '../timeline';
 import { Editor } from './testing';
+import { talk } from './testingTalk';
 
 const TALK = { ast_wide: { words: Array.from({ length: 100 }, (_, i) => ({ text: `word${i}`, start: i * 0.55, end: i * 0.55 + 0.45 })) }, ast_tall: { words: [] } } as never;
 
@@ -270,5 +271,46 @@ describe('other edits that know about it', () => {
       e.run('set_transition', { clipIds: [still], type: null }, { actor });
       expect([e.clip(still).transitionIn, e.clip(phone).transitionOut]).toEqual([undefined, undefined]);
     }
+  });
+});
+
+describe('a frame of a talk that two cameras share', () => {
+  const SHOTS = [['tom', 0, 4], ['ruth', 4, 9], ['tom', 9, 14]].map(([assetId, start, end]) => ({ assetId, start, end }));
+  /** The camera of Ruth and the one for both, from the frame at which the first shot ends. */
+  function shares(seconds: number) {
+    const { e, cut, sounds } = talk();
+    cut({ shots: SHOTS });
+    if (seconds) e.run('voice_first', { seconds });
+    e.run('show_camera', { assetId: 'all', clipIds: [e.track('main').clips[1]!.id], beside: true });
+    const small = () => e.seq.tracks.flatMap((t) => (t.role === 'main' ? [] : t.clips.filter((c) => c.assetId === 'all')));
+    /** From where to where every small picture is seen, and the second of the talk at which it and the large one are there. */
+    const spans = () => small().map((c) => {
+      const large = e.track('main').clips.find((shot) => shot.linkId === c.linkId)!;
+      const at = (clip: typeof c) => Math.round((sourceTimeAt(clip, c.start - clip.start, 30) - 1 / 60) * 1000) / 1000;
+      return { small: [c.start, clipEnd(c)], large: [large.start, clipEnd(large)], shows: [at(c), at(large)] };
+    });
+    return { e, sounds, spans };
+  }
+
+  it('shows one moment in both when a shot goes into its middle and its voice was heard first', () => {
+    const { e, sounds, spans } = shares(0.5);
+    expect(spans()).toEqual([{ small: [147, 270], large: [147, 270], shows: [4.9, 4.9] }]);
+    // Of its first part one second is heard, and three frames were seen.
+    e.run('move_clips', { clipIds: [e.track('main').clips[0]!.id], to: 5, mode: 'insert' });
+    expect(spans()).toEqual([{ small: [0, 30], large: [0, 30], shows: [4, 4] }, { small: [150, 270], large: [150, 270], shows: [5, 5] }]);
+    expect(sounds()).toEqual([0, 30, 150, 270]);
+  });
+
+  it.each([
+    [1, 0.5, [135, 270], 4.5],
+    [1, -0.5, [105, 270], 3.5],
+    [2, 0.5, [120, 285], 4],
+    [2, -0.5, [120, 255], 4],
+  ] as const)('begins and ends as a whole where cut %s beside it moves by %s s and the sound stays', (cut, by, span, second) => {
+    const { e, sounds, spans } = shares(0);
+    e.run('roll_edit', { clipId: e.track('main').clips[cut]!.id, by, alone: true });
+    expect(spans()).toEqual([{ small: span, large: span, shows: [second, second] }]);
+    expect(sounds()).toEqual([0, 120, 270]);
+    expect(checkSequence(e.seq, e.project)).toEqual([]);
   });
 });

@@ -24,7 +24,7 @@ export { jumpsOn, smoothable, type Jump } from './jumps';
 export * from './timeline';
 export { sharedEdges, type SharedEdge } from './edges';
 export { isKeptClosed, mainTrack, nearestCut, openedBy } from './closed';
-export { outOfStep } from './pairs';
+export { outOfStep } from './inStep';
 export * from './sounds';
 export * from './buses';
 export { busLoudness, isBalanced } from './balance';

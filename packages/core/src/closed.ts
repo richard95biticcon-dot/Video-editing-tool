@@ -3,8 +3,8 @@
  * up, that holds after every edit, whoever made it, and the main track closes as well.
  */
 import type { Transcripts } from './commands/define';
+import { besideWhatIsLeft, isStill, sameClip, shiftOf } from './inStep';
 import { allClips, clipEnd, closeGap, consumed, handles, insertClip, positionOfSourceTime, removeClip, sortTrack, sourceSpan, trimHead, trimTail } from './timeline';
-import { exactFps } from './time';
 import { clipsHeard } from './transcripts';
 import type { Asset, Clip, Project, Sequence, Track } from './types';
 
@@ -90,8 +90,6 @@ export function reorder(home: Track, moving: readonly { clip: Clip; from: Track 
   }
 }
 
-const isStill = (clip: Clip): boolean => (clip.kind !== 'video' && clip.kind !== 'audio' && clip.kind !== 'sequence') || !(clip.ramp?.length || clip.speed);
-
 const near = (a: number, b: number): boolean => Math.abs(a - b) < 1e-3;
 
 /** Where the picture that was at `frame` is after the edit. Null when it is no longer there. */
@@ -122,19 +120,23 @@ export interface Footage {
   /** What there was, by what links its sound to it. */
   linked: ReadonlyMap<string | undefined, Clip>;
   fps: number;
+  /** What words that are left in front of their shot go besides, so that they stay right in front of it. */
+  beside: ReadonlyMap<string, number>;
   /** Nothing of it closed up by itself, so what lies over a gap has to be told where that is. */
   gaps: boolean;
 }
 
 /** `exchanged` are clips that show something else now. What lies over them stays there, so they count as what they were. */
-export const footageOf = (before: Sequence, main: readonly Clip[], gaps: boolean, exchanged?: ReadonlySet<string>): Footage => {
+export const footageOf = (before: Sequence, seq: Sequence, gaps: boolean, exchanged?: ReadonlySet<string>): Footage => {
+  // Read from the draft once: this runs on every step of a drag, for every caption of the video.
+  const main = mainTrack(seq)?.clips.map((c) => ({ ...c })) ?? [];
   const was = mainTrack(before)?.clips ?? [];
   const asBefore = (clip: Clip): Clip => {
     const old = exchanged?.has(clip.id) ? was.find((c) => c.id === clip.id) : undefined;
     return old ? { ...old, start: clip.start, duration: clip.duration } : clip;
   };
   const now = exchanged?.size ? main.map(asBefore) : main;
-  return { was, now, known: new Set(was.map((c) => c.id)), shots: new Map(now.map((c) => [c.id, c])), linked: new Map(was.toReversed().map((c) => [c.linkId, c])), fps: before.fps, gaps };
+  return { was, now, known: new Set(was.map((c) => c.id)), shots: new Map(now.map((c) => [c.id, c])), linked: new Map(was.toReversed().map((c) => [c.linkId, c])), beside: besideWhatIsLeft(seq, before), fps: before.fps, gaps };
 };
 
 /** What a row has during a clip. It is in order, so that only the neighbours of that place are looked at. */
@@ -211,9 +213,9 @@ interface Span {
 /**
  * A scene is one thing. What begins or ends with its shots, such as the product on a card, a label or a button, still does when they get longer or
  * shorter, and what lies inside a shot stays inside it. What ran on into a later shot, such as a title over the opening, keeps its time.
- * `by` is how far the footage under it moved. Null when that says everything.
+ * `by` is how far the footage under it moved. A picture that shares the frame with it is `linked` to it. Null when that says everything.
  */
-function spanWith(clip: Clip, by: number | 'cut', film: Footage): Span | null {
+function spanWith(clip: Clip, by: number | 'cut', film: Footage, linked: boolean): Span | null {
   const shots = shotsUnder(clip, film.was, film.fps);
   const now = shots.length ? stretchOf(shots, film) : null;
   if (!now) return null;
@@ -233,7 +235,7 @@ function spanWith(clip: Clip, by: number | 'cut', film: Footage): Span | null {
   if (start === at && end === at + duration && by !== 'cut') return null;
   // It keeps in step with footage that was cut off or added in front of it, unless it only began there: then it goes along as a whole.
   const head = start - at;
-  const inStep = (last || !first) && Math.abs(head) < duration && (head > 0 || (first && end - start + head > 0));
+  const inStep = head < duration && (linked || ((last || !first) && -head < duration && (head > 0 || (first && end - start + head > 0))));
   return { start, end, head: inStep ? head : 0, free: !last && shots.length > 1 };
 }
 
@@ -350,23 +352,12 @@ export interface Along {
   crowded?: (sound: Clip, at: number, home: Track) => void;
 }
 
-export const sameClip = (a: Clip, b: Clip): boolean => a.start === b.start && a.duration === b.duration && a.sourceIn === b.sourceIn;
-
-/** Where the first moment of a file would be if the clip showed all of it. Trimming leaves that alone. Null when it changes speed on the way. */
-const origin = (clip: Clip, fps: number): number | null => (isStill(clip) || clip.reversed || clip.ramp?.length ? null : clip.start - (clip.sourceIn / clip.speed) * exactFps(fps));
-
-/** How far what a clip shows went along the timeline, whatever was cut off or added at its ends. Undefined when there is no telling. */
-export function shiftOf(before: Clip, after: Clip, fps: number): number | undefined {
-  if (sameClip({ ...after, start: before.start }, before)) return after.start - before.start;
-  const [from, to] = [origin(before, fps), origin(after, fps)];
-  return from === null || to === null || before.speed !== after.speed || before.assetId !== after.assetId ? undefined : Math.round(to - from);
-}
-
 /** How far the clip on the main track went that this one is linked to, so that a sound stays in step with its picture. */
-export function withPartner(clip: Clip, { linked, shots, fps }: Footage): number | undefined {
+export function withPartner(clip: Clip, { linked, shots, beside, fps }: Footage): number | undefined {
   const before = clip.linkId === undefined ? undefined : linked.get(clip.linkId);
   const after = before && shots.get(before.id);
-  return after && shiftOf(before, after, fps);
+  const by = after && shiftOf(before, after, fps);
+  return by === undefined ? undefined : by + (beside.get(clip.id) ?? 0);
 }
 
 /** Pictures by what links their sound to them. Those of the story come first. */
@@ -396,8 +387,7 @@ function lengthen(track: Track, clip: Clip, { start, end }: Pick<Span, 'start' |
 export function goAlong(seq: Sequence, before: Sequence, canEdit: (track: Track) => boolean, { assets, places = new Map(), gaps = false, captions = false, exchanged, pictures = false, crowded }: Along): Clip[] {
   const [main, was] = [mainTrack(seq), mainTrack(before)];
   if (!main || !was) return [];
-  // Read from the draft once: this runs on every step of a drag, for every caption of the video.
-  const film = footageOf(before, main.clips.map((c) => ({ ...c })), gaps, exchanged);
+  const film = footageOf(before, seq, gaps, exchanged);
   if (sameTiming(film.now, film.was) && !pictures) return [];
   const went: Clip[] = [];
   let known: Map<string, Clip> | undefined;
@@ -407,12 +397,33 @@ export function goAlong(seq: Sequence, before: Sequence, canEdit: (track: Track)
     const now = was && allClips(seq).find(({ clip }) => clip.id === was.id)?.clip;
     return now && shiftOf(was, now, seq.fps);
   };
+  /** Pictures over the story that got longer or shorter with their shots, by what links their sound to them. */
+  const resized = new Map<string, { was: Clip; now: Clip }>();
+  /**
+   * What is no longer seen of such a picture is no longer heard, and where it is seen longer it is heard longer. Gives the sound where that is, or
+   * null when nothing is left of it.
+   */
+  const resize = (sound: Clip, old: Track, by: number): Pick<Span, 'start' | 'end'> | null | undefined => {
+    const picture = sound.linkId && resized.get(sound.linkId);
+    if (!picture) return undefined;
+    const { was, now } = picture;
+    const pieces = old.clips.filter((c) => c.linkId === sound.linkId);
+    const [first, last] = [pieces[0]!.start, clipEnd(pieces.at(-1)!)];
+    const [head, tail] = [now.start - by - was.start, clipEnd(now) - by - clipEnd(was)];
+    const [from, to] = [Math.max(sound.start, first + head), Math.min(clipEnd(sound), last + tail)];
+    if (to <= from) return null;
+    if (from > sound.start) trimHead(sound, from - sound.start, seq.fps);
+    if (to < clipEnd(sound)) trimTail(sound, to - clipEnd(sound), seq.fps);
+    const [begins, ends] = [Math.abs(first - was.start) <= CUT, Math.abs(last - clipEnd(was)) <= CUT];
+    return { start: begins && from === first ? now.start : from + by, end: ends && to === last ? clipEnd(now) : to + by };
+  };
   // Pictures first: what is heard of them goes along with them.
   for (const track of [...seq.tracks].sort((a, b) => Number(a.kind === 'audio') - Number(b.kind === 'audio'))) {
     if (track.id === main.id || !canEdit(track) || (track.role === 'captions' && !captions)) continue;
-    const old = new Map(before.tracks.find((t) => t.id === track.id)?.clips.map((c) => [c.id, c]));
+    const lane = before.tracks.find((t) => t.id === track.id);
+    const old = new Map(lane?.clips.map((c) => [c.id, c]));
     const wanted = new Map<Clip, number | 'cut' | 'gone'>();
-    const spans = new Map<Clip, Span>();
+    const spans = new Map<Clip, Pick<Span, 'start' | 'end'>>();
     const free = new Map<Clip, number>();
     const linked = new Set<Clip>();
     for (const clip of track.clips) {
@@ -425,8 +436,9 @@ export function goAlong(seq: Sequence, before: Sequence, canEdit: (track: Track)
       // Music runs under the whole video and belongs to no shot. What the edit itself moved or made is already where it should be.
       if (place !== undefined || track.role === 'music' || !own || !sameClip(own, clip)) continue;
       const by = partner ?? pull(own, film, track.kind === 'audio');
-      const span = by === 'gone' || track.kind === 'audio' || track.role === 'captions' ? null : spanWith(own, by, film);
+      const span = by === 'gone' || track.kind === 'audio' || track.role === 'captions' ? null : spanWith(own, by, film, partner !== undefined);
       if (span) {
+        if (own.linkId) resized.set(own.linkId, { was: own, now: clip });
         if (span.head > 0) trimHead(clip, span.head, seq.fps);
         // What gets shorter makes room for the others first.
         const shorter = Math.min(0, span.end - span.start + Math.min(0, span.head) - clip.duration);
@@ -438,13 +450,18 @@ export function goAlong(seq: Sequence, before: Sequence, canEdit: (track: Track)
           trimTail(clip, shorter, seq.fps);
         }
         wanted.set(clip, span.start - Math.min(0, span.head));
-      } else if (by !== 0) wanted.set(clip, typeof by === 'number' ? clip.start + by : by);
+        continue;
+      }
+      const heard = track.kind === 'audio' && partner !== undefined ? resize(clip, lane!, partner) : undefined;
+      if (heard) spans.set(clip, heard);
+      if (heard === null) wanted.set(clip, 'gone');
+      else if (by !== 0) wanted.set(clip, typeof by === 'number' ? clip.start + by : by);
     }
     const moved = new Set<Clip>();
     const elsewhere = crowded && track.kind === 'audio' ? (clip: Clip, at: number) => { moved.add(clip); crowded(clip, at, track); } : undefined;
     const left = wanted.size ? settle(track, wanted, linked, elsewhere) : [];
     if (left.length) track.clips = track.clips.filter((c) => !left.includes(c));
-    for (const [clip, span] of spans) lengthen(track, clip, span, assets, seq.fps);
+    for (const [clip, span] of spans) if (!left.includes(clip)) lengthen(track, clip, span, assets, seq.fps);
     for (const [clip, length] of free) {
       const until = Math.min(track.clips[track.clips.indexOf(clip) + 1]?.start ?? Infinity, Math.max(clipEnd(clip), ...film.now.map(clipEnd)));
       clip.duration = length;
