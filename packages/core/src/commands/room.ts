@@ -1,7 +1,7 @@
 /** Makes room on the timeline for something new, and keeps in one piece what runs on over that place. */
 import { hides, roughBox } from '../boxes';
 import { belongsTo, mainTrack, openedBy } from '../closed';
-import { clipAt, clipEnd, handles, insertClip, openGap, removeClip, trimTail } from '../timeline';
+import { clipAt, clipEnd, handles, insertClip, openGap, removeClip, SCRAP, trimTail } from '../timeline';
 import type { Clip, ClipKind, Track } from '../types';
 import type { CommandContext } from './define';
 
@@ -18,9 +18,6 @@ export function goesOn(ctx: CommandContext, track: Track, clip: Clip, length: nu
   // A picture that fills the frame would hide what is new.
   return box && hides(clip, assets) && Math.abs(box.width) >= ctx.seq.width * 0.95 && Math.abs(box.height) >= ctx.seq.height * 0.95 ? null : length;
 }
-
-/** So many frames say nothing on their own. They would only flash by. */
-const SCRAP = 2;
 
 /** Those that others make room for: what goes into the story, or else the pictures. A sound can begin and end at other moments, and a title lies somewhere over them. */
 export function leadersOf<T extends { track: Pick<Track, 'kind' | 'role'> }>(coming: readonly T[]): readonly T[] {

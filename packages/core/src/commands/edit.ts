@@ -16,14 +16,14 @@ import { heardInStep } from '../inStep';
 import { inkNew } from '../legible';
 import { alongMove, motionPreset, travels } from '../motion';
 import { stopMusic } from '../musicFit';
-import { closeRemnants } from '../remnants';
+import { closeRemnants, dropScraps, withoutScraps } from '../remnants';
 import { settleTimed } from '../repair';
 import { moveRow, roomInRow, type End } from '../rows';
 import { carryWords, wordsOver } from '../sameSound';
 import { copyOf, exchange, ownShot, seenWith, sharers, showInstead } from '../splitScreen';
 import {
   allClips, clearRange, clipEnd, closeGap, extractRanges, filledPart, findClip, framesTo, freeTrack, handles, insertClip, isFree,
-  momentIn, removeClip, roundOf, secondsIn, sortTrack, sourceSpan, sourceTimeAt, splitClip, trackAccepts, trimEdges, trimHead, trimTail, untie, withPartners, type ClipLocation,
+  momentIn, removeClip, roundOf, SCRAP, secondsIn, sortTrack, sourceSpan, sourceTimeAt, splitClip, trackAccepts, trimEdges, trimHead, trimTail, untie, withPartners, type ClipLocation,
 } from '../timeline';
 import { soundRole } from '../sounds';
 import { exactFps } from '../time';
@@ -35,9 +35,6 @@ import { endMusic, storyEnd } from './ending';
 import { cutFirst, cutThere, moveIn, type Move } from './moveIn';
 import { cutBeside, leadersOf, makeRoom } from './room';
 import { alone, at, beat, clipIds, fit, motionLoop, ripple, toEnd, trackRole } from './schemas';
-
-/** A clip of no more frames than this is a leftover of cutting, and would flash by. */
-const SCRAP = 2;
 
 const ROLE_FOR_ASSET: Partial<Record<NonNullable<Asset['role']>, TrackRole>> = { voiceover: 'voice', music: 'music', sfx: 'sfx', logo: 'overlay', cutout: 'overlay' };
 
@@ -433,13 +430,7 @@ export function cutTime(ctx: CommandContext, ranges: { start: number; end: numbe
   const { includeMusic = false } = opts;
   // A main track that is kept without gaps closes up in any case, and everything else has to stay with it.
   const close = opts.close !== false || !!ctx.seq.closedUp;
-  const merged: [number, number][] = [];
-  const frames = ranges.map((r) => [ctx.frames(r.start), ctx.frames(r.end)] as [number, number]).filter(([a, b]) => b > a).sort((a, b) => a[0] - b[0]);
-  for (const r of frames) {
-    const last = merged[merged.length - 1];
-    if (last && r[0] <= last[1]) last[1] = Math.max(last[1], r[1]);
-    else merged.push([...r]);
-  }
+  const merged = withoutScraps(ctx.seq, ranges.map((r) => [ctx.frames(r.start), ctx.frames(r.end)] as const));
   if (!merged.length) throw new CommandError('None of the ranges has any length.', 'Each range needs end greater than start by at least one frame.');
   const moves = (t: Track) => includeMusic || t.role !== 'music';
   const tracks = ctx.editableTracks().filter(moves);
@@ -449,11 +440,12 @@ export function cutTime(ctx: CommandContext, ranges: { start: number; end: numbe
   const isConcerned = (c: Clip) => (close ? clipEnd(c) > from : merged.some(([start, end]) => c.start < end && clipEnd(c) > start));
   const stays = ctx.seq.tracks.filter((t) => moves(t) && !ctx.canEdit(t) && t.clips.some(isConcerned)).map((t) => `"${t.name}"`);
   if (stays.length) ctx.note(`${stays.join(' and ')} ${stays.length > 1 ? 'are' : 'is'} locked${ctx.actor === 'ai' ? ' or protected from AI edits' : ''}, so everything there stays as it was.`);
+  const lasted = new Map(tracks.flatMap((t) => t.clips.map((c) => [c.id, c.duration])));
   if (close) {
     const putBack = holdHeadline(ctx, merged);
     const pictures = tracks.filter((t) => t.kind === 'video' && t.role !== 'captions');
-    const lasted = new Map(pictures.flatMap((t) => t.clips.map((c) => [c.id, c.duration])));
     extractRanges(tracks, merged, ctx.fps, ctx.clipId);
+    dropScraps(tracks, lasted);
     let gone = 0;
     const seams = merged.map(([start, end]) => {
       gone += end - start;
@@ -461,7 +453,10 @@ export function cutTime(ctx: CommandContext, ranges: { start: number; end: numbe
     });
     closeRemnants(ctx.project, ctx.seq, pictures, seams, lasted, ctx.transcripts);
     putBack();
-  } else for (const t of tracks) for (const [start, end] of merged) clearRange(t, start, end, ctx.fps, ctx.clipId);
+  } else {
+    for (const t of tracks) for (const [start, end] of merged) clearRange(t, start, end, ctx.fps, ctx.clipId);
+    dropScraps(tracks, lasted);
+  }
   const removed = merged.reduce((sum, [start, end]) => sum + end - start, 0);
   const end = Math.max(0, ...tracks.flatMap((t) => t.clips.map(clipEnd)));
   // Music was cut to the length of the edit; keep it that way instead of letting it run on over black.

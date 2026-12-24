@@ -34,12 +34,14 @@ function keepTime(ctx: CommandContext, ranges: readonly Range[]): { removedSecon
   const held = heldIn(ctx, seq, ranges);
   const from = held[0]!.start;
   const at = ctx.frames(from);
+  let gone = 0;
   if (at > 0) {
     const playing = ctx.editableTracks().filter((t) => t.role === 'music' && t.clips.some((c) => c.start < at && clipEnd(c) > at));
-    cutTime(ctx, [{ start: 0, end: from }], { includeMusic: true });
+    gone = ctx.frames(cutTime(ctx, [{ start: 0, end: from }], { includeMusic: true }).removedSeconds);
     for (const { clips: [song] } of playing) if (song) song.audio.fadeIn = Math.max(song.audio.fadeIn, Math.min(ctx.frames(SWELL), song.duration));
   }
-  const rest = subtractRanges([{ start: 0, end: framesToSeconds(before, seq.fps) - from }], held.map(({ start, end }) => ({ start: start - from, end: end - from }))).filter((r) => ctx.frames(r.end) > ctx.frames(r.start));
+  const moved = (seconds: number) => framesToSeconds(Math.max(0, ctx.frames(seconds) - gone), seq.fps);
+  const rest = subtractRanges([{ start: 0, end: framesToSeconds(before - gone, seq.fps) }], held.map(({ start, end }) => ({ start: moved(start), end: moved(end) }))).filter((r) => ctx.frames(r.end) > ctx.frames(r.start));
   if (rest.length) cutTime(ctx, rest);
   const after = sequenceDuration(seq);
   return { removedSeconds: ctx.seconds(before - after), seconds: ctx.seconds(after) };

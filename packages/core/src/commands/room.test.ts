@@ -157,3 +157,36 @@ describe('A layer over all of the picture', () => {
     expect(e.clip(clipId).duration).toBe(60);
   });
 });
+
+describe('Cutting time out a frame or two beside a cut', () => {
+  const cut = (e: Editor, ...ranges: [number, number][]) => e.run<{ removedSeconds: number }>('delete_ranges', { ranges: ranges.map(([start, end]) => ({ start: start / 30, end: end / 30 })) });
+
+  it('takes along what would be left of the shot there', () => {
+    for (const [ranges, left] of [[[[61, 90]], [[0, 60], [60, 90], [90, 150]]], [[[90, 118]], [[0, 60], [60, 90], [90, 150]]], [[[20, 59], [62, 119]], [[0, 20], [20, 80]]]] as [[number, number][], number[][]][]) {
+      const { e, shots } = film();
+      cut(e, ...ranges);
+      expect(e.layout('main'), JSON.stringify(ranges)).toEqual(left);
+      expect(e.clip(shots[2]!).duration).toBe(60);
+    }
+    // A frame or two of the shot in front may go: it is cut there all the same.
+    const { e } = film();
+    expect(cut(e, [58, 90]).removedSeconds).toBeCloseTo(32 / 30, 2);
+    expect(e.layout('main')).toEqual([[0, 58], [58, 88], [88, 148]]);
+  });
+
+  it('leaves no flash of what lies over it, and lets the rest come in and leave as the whole did', () => {
+    const { e } = film();
+    const [early, late] = [[0.3, 2.4], [0.5, 1.1]].map(([at, duration]) => e.run('add_text', { text: `From ${at}`, at, duration }).clipId as string) as [string, string];
+    e.run('set_motion', { clipIds: [early, late], in: { id: 'fade' }, out: { id: 'fade' } });
+    // One frame of the first is left in front, and two of the second behind.
+    cut(e, [10, 46]);
+    const titles = e.seq.tracks.flatMap((t) => t.clips.filter((c) => c.text?.text.startsWith('From')));
+    expect(titles.map((c) => [c.text!.text, c.start, c.duration, c.motionIn?.id, c.motionOut?.id])).toEqual([['From 0.3', 10, 35, 'fade', 'fade']]);
+  });
+
+  it('keeps a passage without the last frames of the shot before it', () => {
+    const { e } = film();
+    e.run('keep_ranges', { ranges: [{ start: 59 / 30, end: 90 / 30 }, { start: 100 / 30, end: 121 / 30 }] });
+    expect(e.layout('main')).toEqual([[0, 30], [30, 50]]);
+  });
+});

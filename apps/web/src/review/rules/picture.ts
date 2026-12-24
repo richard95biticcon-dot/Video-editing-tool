@@ -1,5 +1,5 @@
 /** What people look at: is there always something, does it move, is it sharp? */
-import { PLACED, clipEnd, clipSize, halfShown, handles, hiddenBetween, jumpsToHide, motionPreset, subtractRanges, type Asset, type Clip } from '@cutroom/core';
+import { PLACED, SCRAP, clipEnd, clipSize, halfShown, handles, hiddenBetween, hides, jumpsToHide, motionPreset, overlap, roughBox, subtractRanges, type Asset, type Clip } from '@cutroom/core';
 import type { Edit } from '../../state/project';
 import { during, speaks, tracksOf, type Context, type Placed, type Rule } from '../context';
 import type { Finding } from '../finding';
@@ -33,9 +33,9 @@ export function comesThrough(c: Context, clip: Clip): boolean {
   return edges.slice(1).some((until, i) => visible(c, edges[i]!, until).some((p) => p.clip === clip));
 }
 
-/** Stretches a neighbour over an empty stretch, when it has the footage and the room. */
-function cover(c: Context, start: number, end: number, without?: Clip): Edit | null {
-  const pictures = c.shown.filter((p) => isPicture(p) && p.clip !== without && !isDrawn(p) && !p.track.locked);
+/** Stretches a neighbour over a stretch, when it has the footage and the room. */
+function cover(c: Context, start: number, end: number, { without, among = c.shown }: { without?: Clip; among?: readonly Placed[] } = {}): Edit | null {
+  const pictures = among.filter((p) => isPicture(p) && p.clip !== without && !isDrawn(p) && !p.track.locked);
   const room = ({ clip }: Placed) => handles(clip, clip.assetId ? c.project.assets[clip.assetId] : undefined, c.seq.fps);
   const free = ({ clip, track }: Placed) => during(track.clips.map((other) => ({ clip: other, track })), start, end).every((p) => p.clip === clip || p.clip === without);
   const before = pictures.findLast((p) => clipEnd(p.clip) === start && room(p).tail >= end - start && free(p));
@@ -66,16 +66,65 @@ const gaps: Rule = (c) => {
 };
 
 /** Clips of a frame or two are leftovers from cutting. They show up as a flash. */
-const SCRAP_FRAMES = 2;
-
-const scraps: Rule = (c) => c.shown.filter((p) => p.clip.duration <= SCRAP_FRAMES && (p.clip.kind === 'video' || p.clip.kind === 'image') && visible(c, p.clip.start, clipEnd(p.clip)).includes(p)).map(({ clip, track }) => {
-  const stretched = cover(c, clip.start, clipEnd(clip), clip);
+const scraps: Rule = (c) => c.shown.filter((p) => p.clip.duration <= SCRAP && (p.clip.kind === 'video' || p.clip.kind === 'image') && visible(c, p.clip.start, clipEnd(p.clip)).includes(p)).map(({ clip, track }) => {
+  const stretched = cover(c, clip.start, clipEnd(clip), { without: clip });
   return {
     id: `scrap:${clip.id}`, severity: 'problem', area: 'picture', title: 'A leftover piece flashes by', at: c.seconds(clip.start), clipIds: [clip.id],
     detail: `${quote(clip.name)} is on screen for ${clip.duration === 1 ? 'a single frame' : `${clip.duration} frames`}, which looks like a mistake.`,
     ...c.fix('Remove it', [{ name: 'delete_clips', input: { clipIds: [clip.id], ripple: stretched ? 'none' : 'all' } }, ...(stretched ? [stretched] : [])], [track]),
   };
 });
+
+/** Seconds. Nobody means a shot to be seen for only so long when there is more of it. */
+const FLASH = 0.2;
+
+/** What lies over the film begins or ends a moment beside a cut, and the shot under it flashes up between the two. */
+const flashes: Rule = (c) => {
+  const { width, height } = c.seq;
+  const frame = { cx: width / 2, cy: height / 2, width, height, rotation: 0 };
+  // One that was moved a little hides what is below it all the same.
+  const covers = (p: Placed): boolean => {
+    if (fillsFrame(p, c)) return true;
+    const box = hides(p.clip, c.project.assets) && p.clip.mask.shape === 'none' && !p.clip.key.enabled ? roughBox(c.project, c.seq, p.clip) : null;
+    return !!box && box.width * box.height > width * height * 0.9 && overlap(box, frame) > 0.95;
+  };
+  const pictures = c.shown.filter((p) => isPicture(p) && !isDrawn(p));
+  const edges = [...new Set(pictures.flatMap(({ clip }) => [clip.start, clipEnd(clip)]))].sort((a, b) => a - b);
+  /** The picture that hides all others in a stretch, and those above it. */
+  const seenIn = (start: number, end: number): Placed[] => {
+    const layers = during(pictures, start, end);
+    const at = layers.findLastIndex((p) => p.clip.start <= start && clipEnd(p.clip) >= end && covers(p));
+    return at < 0 ? [] : layers.slice(at);
+  };
+  return edges.flatMap((start, i): Finding[] => {
+    for (let j = i + 1; j < edges.length && edges[j]! - start <= FLASH * c.rate; j++) {
+      const end = edges[j]!;
+      const [seen, ...above] = seenIn(start, end);
+      const [before, after] = [seenIn(start - 1, start)[0], seenIn(end, end + 1)[0]];
+      if (!seen || seen.clip.duration <= end - start || seen.clip === before?.clip || seen.clip === after?.clip || above.some(covers) || (start && !before) || (end < c.end && !after)) continue;
+      const [first, last] = [before, after].map((p) => (p && p.track !== seen.track ? p : undefined));
+      if (!first && !last) continue;
+      const frames = end - start > 1 ? `${end - start} frames` : 'a frame';
+      const under = quote(seen.clip.name);
+      const stretched = cover(c, start, end, { among: [first, last].flatMap((p) => p ?? []) });
+      return [{
+        id: `flash:${start}`, severity: 'problem', area: 'picture', title: 'A shot flashes up for a moment', at: c.seconds(start), clipIds: [seen, first, last].flatMap((p) => p?.clip.id ?? []),
+        detail: first && last ? `${quote(first.clip.name)} ends ${frames} before ${quote(last.clip.name)} begins, so ${under} is seen between them.`
+          : first ? `${quote(first.clip.name)} ends ${frames} before the ${after ? 'cut' : 'end of the video'}, so ${under} is seen again for a moment.`
+            : `${quote(last!.clip.name)} begins ${frames} after the ${before ? 'cut' : 'beginning of the video'}, so ${under} is seen for a moment first.`,
+        ...(stretched ? c.fix('Stretch a clip over it', [stretched]) : first && last ? {} : cutMoved(c, before, seen, after, end - start)),
+      }];
+    }
+    return [];
+  });
+};
+
+/** The cut under what lies over the film goes to where that begins or ends, when the shot beside it has more to show. */
+function cutMoved(c: Context, before: Placed | undefined, seen: Placed, after: Placed | undefined, frames: number): Pick<Finding, 'fix'> {
+  const room = ({ clip }: Placed) => handles(clip, clip.assetId ? c.project.assets[clip.assetId] : undefined, c.seq.fps);
+  const [clip, by] = before?.track === seen.track && room(before).tail >= frames ? [seen.clip, frames] : after?.track === seen.track && room(after).head >= frames ? [after.clip, -frames] : [];
+  return clip && by ? c.fix('Move the cut there', [{ name: 'roll_edit', input: { clipId: clip.id, by: c.seconds(by), alone: true } }], [seen.track]) : {};
+}
 
 /** A part of the talk was cut out and the same camera goes on, though another one ran beside it. One fix hides them all, because one hidden jump often hides the next. */
 const cameraJumps: Rule = (c) => {
@@ -214,4 +263,4 @@ const enlarged: Rule = (c) => {
   });
 };
 
-export const pictureRules: Rule[] = [gaps, scraps, cameraJumps, standstill, uncovered, enlarged];
+export const pictureRules: Rule[] = [gaps, scraps, flashes, cameraJumps, standstill, uncovered, enlarged];

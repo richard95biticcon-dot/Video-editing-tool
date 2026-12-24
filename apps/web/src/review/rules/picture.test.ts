@@ -62,6 +62,62 @@ describe('gaps', () => {
   });
 });
 
+describe('a shot that flashes up beside a cut', () => {
+  /** Two shots, and a picture over the end of the first one and maybe the beginning of the second. */
+  const film = (from: number, to: number, assetId = 'still') => {
+    const it = silent();
+    it.run('add_clip', { assetId: 'broll', at: 0, from: 0, to: 4, role: 'main' });
+    it.run('add_clip', { assetId: 'talk', at: 4, from: 1, to: 5, role: 'main' });
+    it.run('add_clip', { assetId, at: from / 30, ...(assetId === 'still' ? { duration: (to - from) / 30 } : { from: 1, to: 1 + (to - from) / 30 }), role: 'broll' });
+    return it;
+  };
+
+  it('is covered by the picture that ends or begins a moment beside it', () => {
+    for (const [from, to, at, text, span] of [
+      [60, 117, 3.9, 'ends 3 frames before the cut, so "broll.mp4" is seen again for a moment.', [60, 120]],
+      [121, 180, 4, 'begins a frame after the cut, so "talk.mp4" is seen for a moment first.', [120, 180]],
+      [150, 236, 7.867, 'ends 4 frames before the end of the video, so "talk.mp4" is seen again for a moment.', [150, 240]],
+      [2, 60, 0, 'begins 2 frames after the beginning of the video, so "broll.mp4" is seen for a moment first.', [0, 60]],
+    ] as [number, number, number, string, number[]][]) {
+      const it = film(from, to);
+      const found = it.found('flash');
+      expect(found, text).toMatchObject([{ severity: 'problem', at, fix: { label: 'Stretch a clip over it' } }]);
+      expect(found[0]!.detail).toContain(text);
+      expect(it.fix('flash')).toEqual([]);
+      expect(it.track('broll').clips.map((c) => [c.start, clipEnd(c)])).toEqual([span]);
+    }
+  });
+
+  it('gets the cut moved there when the picture has nothing more to show', () => {
+    const it = silent();
+    it.run('add_clip', { assetId: 'talk', at: 0, from: 1, to: 5, role: 'main' });
+    it.run('add_clip', { assetId: 'talk', at: 4, from: 8, to: 12, role: 'main' });
+    it.run('add_clip', { assetId: 'broll', at: 122 / 30, from: 0, to: 1, role: 'broll' });
+    // Moved a little it still hides everything.
+    it.run('set_clip', { clipIds: [it.track('broll').clips[0]!.id], y: 0.004 });
+    expect(it.found('flash')).toMatchObject([{ fix: { label: 'Move the cut there' } }]);
+    expect(it.fix('flash')).toEqual([]);
+    expect(it.track('main').clips.map((c) => [c.start, clipEnd(c)])).toEqual([[0, 122], [122, 240]]);
+  });
+
+  it('is found between two pictures as well', () => {
+    const it = film(30, 60);
+    it.run('add_clip', { assetId: 'still', at: 63 / 30, duration: 1, role: 'broll' });
+    expect(it.found('flash')[0]!.detail).toContain('ends 3 frames before "still.png" begins, so "broll.mp4" is seen between them.');
+  });
+
+  it('is not one that is seen for long enough, that is as short as it is, or that a small picture lies over', () => {
+    expect(film(60, 113).found('flash')).toEqual([]);
+    expect(film(60, 120).found('flash')).toEqual([]);
+    const quick = silent();
+    for (let i = 0; i < 6; i++) quick.run('add_clip', { assetId: 'broll', at: i / 6, from: i, to: i + 1 / 6, role: 'main' });
+    expect(quick.found('flash')).toEqual([]);
+    const small = film(60, 117);
+    small.run('set_clip', { clipIds: [small.track('broll').clips[0]!.id], scale: 0.4 });
+    expect(small.found('flash')).toEqual([]);
+  });
+});
+
 describe('leftover pieces', () => {
   it('removes a single frame and lets the shot before it take over', () => {
     const film = Film.finished();

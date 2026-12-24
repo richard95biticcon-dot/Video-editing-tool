@@ -24,6 +24,13 @@ describe('chapters', () => {
     expect(chaptersOf(film([0.4, 'The lease'], [20, 'Six']).seq)).toEqual([{ start: 0, title: 'The lease' }, { start: 20, title: 'Six' }]);
   });
 
+  it('begin at the cut before their first word, so that a card there hides the new shot from its first frame', () => {
+    const e = new Editor();
+    for (const from of [0, 20, 40]) e.run('add_clip', { assetId: 'ast_wide', mode: 'append', role: 'main', from, to: from + 10 });
+    for (const [at, kind] of [[10.2, 'chapter'], [20.6, 'chapter'], [10.2, 'note']] as const) e.run('add_marker', { at, name: `${kind} ${at}`, kind });
+    expect(e.seq.markers.map((m) => [m.name, m.at])).toEqual([['chapter 10.2', 300], ['note 10.2', 306], ['chapter 20.6', 618]]);
+  });
+
   it('have a number where nobody gave a name, and there is one for a frame', () => {
     expect(chaptersOf(film([0], [20, 'Six'], [40]).seq).map((c) => c.title)).toEqual(['Chapter 1', 'Six', 'Chapter 3']);
     expect(chaptersOf(film([0, 'Start'], [20, 'Six'], [20]).seq).map((c) => c.title)).toEqual(['Start', 'Six']);

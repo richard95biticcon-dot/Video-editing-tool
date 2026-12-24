@@ -454,6 +454,9 @@ function dropWords(clip: Clip, start: number, end: number, fps: number): void {
   });
 }
 
+/** Frames. A clip that lasts no longer than this says nothing on its own. It is a leftover of cutting and would only flash by. */
+export const SCRAP = 2;
+
 /**
  * Empties a range on one track, trimming or splitting whatever crosses it. This is what "overwrite" means. `keep` names clips that are on their way
  * to a new place and may lie over others for now; without them only the clips inside the range are looked at, because an hour of captions has thousands.

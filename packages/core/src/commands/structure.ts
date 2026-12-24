@@ -2,6 +2,7 @@
 import { z } from 'zod';
 import { handedOn } from '../built';
 import { seatCaptions } from '../captionSeat';
+import { mainTrack } from '../closed';
 import { ASPECTS, aspectOf, makeSequence } from '../defaults';
 import { PLATFORMS } from '../marketing/platforms';
 import { forgetRemarks, remarksOf } from '../notes';
@@ -21,6 +22,15 @@ import { bringScenes } from './readyScenes';
 import { refit } from './reshape';
 import { cutBeside, leadersOf, makeRoom } from './room';
 import { at, hex, trackRole } from './schemas';
+
+/** Seconds that pass at most between a cut and the first word after it. */
+const BREATH = 0.35;
+
+/** A chapter begins with its first shot, not with the first word in it. A card at a later frame would let that shot flash up. */
+function cutBefore(seq: Sequence, at: number, most: number): number {
+  const shot = mainTrack(seq)?.clips.find((c) => c.start <= at && clipEnd(c) > at);
+  return shot && at - shot.start <= most ? shot.start : at;
+}
 
 export const aspect = z.enum(Object.keys(ASPECTS) as [string, ...string[]]).describe('9:16 Reels/TikTok/Shorts, 4:5 and 1:1 feed, 16:9 YouTube, 2:3 Pinterest.');
 const frameSize = z.number().int().min(16).max(8192);
@@ -204,7 +214,8 @@ export const structureCommands = [
     description: 'Drops a marker on the timeline: a note, chapter, music beat, or to-do for the user. Chapters go into the exported file, and the export window has them as a list of times for under the video: give each a short name, where a new subject begins. YouTube shows them from three on, each at least 10 seconds long. Markers stay with their moment when something before them is cut, moved or put in, and a chapter goes when all of it is cut out.',
     input: z.object({ at, name: z.string().max(300).default(''), kind: z.enum(['note', 'chapter', 'beat', 'todo']).default('note'), color: hex.optional(), duration: z.number().min(0).max(7200).default(0) }),
     run(ctx, input) {
-      const marker = { id: ctx.newId('mrk'), at: ctx.frames(input.at), duration: ctx.frames(input.duration), name: input.name, color: input.color ?? MARKER_COLORS[input.kind], kind: input.kind };
+      const at = ctx.frames(input.at);
+      const marker = { id: ctx.newId('mrk'), at: input.kind === 'chapter' ? cutBefore(ctx.seq, at, ctx.frames(BREATH)) : at, duration: ctx.frames(input.duration), name: input.name, color: input.color ?? MARKER_COLORS[input.kind], kind: input.kind };
       ctx.seq.markers.push(marker);
       ctx.seq.markers.sort((a, b) => a.at - b.at);
       return { markerId: marker.id };

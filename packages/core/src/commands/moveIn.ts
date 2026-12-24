@@ -1,6 +1,6 @@
 /** Clips that go between others: the place they leave closes, and where they come in room is made for them. */
 import { mainTrack } from '../closed';
-import { allClips, clipEnd, closeGap, insertClip, linkBefore, openGap, removeClip, splitClip, withPartners } from '../timeline';
+import { allClips, clipEnd, closeGap, insertClip, linkBefore, openGap, removeClip, SCRAP, splitClip, withPartners } from '../timeline';
 import type { Clip, Track } from '../types';
 import { laneLike } from './cameraClips';
 import { CommandError, type CommandContext } from './define';
@@ -12,9 +12,6 @@ export interface Move {
   /** A copy of the clip, at its old place. */
   clip: Clip;
 }
-
-/** So many frames say nothing on their own, in the picture or in the sound. */
-const SCRAP = 2;
 
 const isIn = (plan: readonly Move[], { id }: Clip): boolean => plan.some((m) => m.clip.id === id);
 const crosses = (clip: Clip, frame: number): boolean => clip.start < frame && clipEnd(clip) > frame;
