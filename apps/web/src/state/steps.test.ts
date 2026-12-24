@@ -171,6 +171,22 @@ describe('undo after the page was loaded again', () => {
   });
 });
 
+it('waits for them while the page is busy with something else, and not for a browser that never answers', async () => {
+  const before = await load();
+  before.run('add_text', { text: 'One', at: 0, duration: 2 });
+  await before.save();
+  vi.useFakeTimers({ toFake: ['setTimeout'] });
+  const found = (await import('./steps')).takeSteps(disk.project, disk.rev);
+  vi.advanceTimersByTime(60_000);
+  expect((await found)?.past).toHaveLength(1);
+  vi.resetModules();
+  Object.assign(globalThis, { indexedDB: { open: () => ({}) } });
+  const never = (await import('./steps')).takeSteps(disk.project, disk.rev);
+  await vi.advanceTimersByTimeAsync(2100);
+  expect(await never).toBeNull();
+  vi.useRealTimers();
+});
+
 it('writes only what is new, and everything when another window has written since', async () => {
   const [one, other] = [await load(), await load()];
   const steps = () => written.splice(0).filter((key) => (key as unknown[]).length === 2).length;

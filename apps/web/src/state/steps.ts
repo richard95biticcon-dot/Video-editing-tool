@@ -68,9 +68,14 @@ async function read({ id: projectId, updatedAt }: Project, rev: number): Promise
   return history.past.length || history.future.length ? history : null;
 }
 
+/** In short pieces. No answer can come in while the page is busy with something else, so however long that takes, it is only one of them. */
+async function patience(): Promise<null> {
+  for (let waited = 0; waited < PATIENCE; waited += 50) await new Promise((resolve) => setTimeout(resolve, 50));
+  return null;
+}
+
 /** The steps that led to this state of the project. Null when it has changed since, or nothing is known. */
-export const takeSteps = (project: Project, rev: number): Promise<History | null> =>
-  Promise.race([read(project, rev), new Promise<null>((resolve) => setTimeout(resolve, PATIENCE, null))]).catch(() => null);
+export const takeSteps = (project: Project, rev: number): Promise<History | null> => Promise.race([read(project, rev), patience()]).catch(() => null);
 
 function remove(work: IDBTransaction, projectId: string): void {
   work.objectStore('projects').delete(projectId);
