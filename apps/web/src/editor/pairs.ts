@@ -1,8 +1,8 @@
 /**
- * A shot and the sound that was taken off it are two clips on the timeline, and one thing to whoever selects them. Shots that share the frame are
- * linked as well, and each of them is a thing of its own that takes the others along through time.
+ * A shot and the sound that was taken off it, or that a recorder took down beside its camera, are two clips on the timeline, and one thing to whoever
+ * selects them. Shots that share the frame are linked as well, and each of them is a thing of its own that takes the others along through time.
  */
-import { allClips, findClip, linkedPictures, originOf, ownShot, soundsOf, withPartners, type Clip, type Project, type Sequence } from '@cutroom/core';
+import { allClips, findClip, heardWith, linkedPictures, ownShot, soundsOf, withPartners, type Clip, type ClipLocation, type Project, type Sequence } from '@cutroom/core';
 
 export const hasSound = ({ assets, sequences }: Project, { kind, assetId = '', sequenceId = '' }: Clip): boolean => (kind === 'sequence' ? !sequences[sequenceId]?.scene : !!assets[assetId]?.hasAudio);
 
@@ -19,19 +19,18 @@ export function meant(project: Project, ids: readonly string[], apart: boolean):
   const seq = project.sequences[project.activeSequenceId]!;
   const place = new Map(ids.map((id, i) => [id, i]));
   const chosen: Clip[] = [];
-  const linked = new Map<string, Clip[]>();
-  for (const { clip } of allClips(seq)) {
+  const linked = new Map<string, ClipLocation[]>();
+  for (const found of allClips(seq)) {
+    const { clip } = found;
     if (place.has(clip.id)) chosen.push(clip);
-    if (clip.kind === 'audio' && clip.linkId) linked.set(clip.linkId, [...(linked.get(clip.linkId) ?? []), clip]);
+    if (clip.linkId) linked.set(clip.linkId, [...(linked.get(clip.linkId) ?? []), found]);
   }
   chosen.sort((a, b) => place.get(a.id)! - place.get(b.id)!);
-  const recording = ({ assetId = '' }: Clip) => assets[assetId] && originOf(assets, assets[assetId]).id;
   const beside = (clip: Clip): Clip[] => {
-    const sounds = clip.kind === 'video' && clip.audio.muted ? linked.get(clip.linkId ?? '') : undefined;
-    if (!sounds) return [];
-    // Two moments of one recording can share the frame, and each of them has a sound of its own.
-    const own = sharing(seq).has(clip.id) ? soundsOf(seq, assets, clip).map((s) => s.clip) : sounds.filter((c) => recording(c) === recording(clip));
-    return own.filter((c) => !apart || place.has(c.id));
+    if (clip.kind !== 'video' || !clip.audio.muted || !clip.linkId) return [];
+    // Pictures that share the frame are in step with the recorder together, so its sound is that of none of them alone.
+    const sounds = sharing(seq).has(clip.id) ? soundsOf(seq, assets, clip, linked.get(clip.linkId)) : heardWith(project, seq, clip, linked.get(clip.linkId));
+    return sounds.flatMap(({ clip: c }) => (!apart || place.has(c.id) ? [c] : []));
   };
   const sounds = new Map(chosen.map((clip) => [clip, beside(clip)]));
   const theirs = new Set([...sounds.values()].flat());

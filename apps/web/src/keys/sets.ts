@@ -66,7 +66,7 @@ export const KEY_SETS: readonly KeySet[] = [
       'edit.nudge-back': ',', 'edit.nudge-on': '.', 'edit.nudge-back-ten': '<', 'edit.nudge-on-ten': '>',
       'edit.cut-back': 'up ;', 'edit.cut-on': "down '", 'edit.loop': 'mod+l',
       // Command+R for the speed is from memory: no list that was found names it.
-      'edit.speed': 'mod+r', 'edit.louder': { mac: 'ctrl+=', other: 'alt+=' }, 'edit.quieter': { mac: 'ctrl+-', other: 'alt+-' }, 'edit.nest': 'alt+g',
+      'edit.speed': 'mod+r', 'edit.length': { mac: 'ctrl+d', other: 'alt+d' }, 'edit.louder': { mac: 'ctrl+=', other: 'alt+=' }, 'edit.quieter': { mac: 'ctrl+-', other: 'alt+-' }, 'edit.nest': 'alt+g',
       'edit.tool-select': 'a', 'edit.tool-blade': 'b', 'edit.tool-roll': 't', 'edit.closed-up': 'p', 'edit.snapping': 'n',
       'edit.mark-in': 'i', 'edit.mark-out': 'o', 'edit.mark-clip': 'x', 'edit.mark-clear': 'alt+x',
       'edit.zoom-in': 'mod+= =', 'edit.zoom-out': 'mod+- -', 'edit.zoom-fit': 'shift+z',

@@ -6,8 +6,8 @@ import { clipEnd, trimTail } from '../timeline';
 import type { Asset, Clip, Sequence, Track } from '../types';
 import { waitForVoice, type Waited } from '../waiting';
 import type { CommandContext } from './define';
+import { endMusicAt, storyEnd } from './ending';
 import { wentWith } from './onWords';
-import { endMusicAt, storyEnd } from './repair';
 
 function tell(ctx: CommandContext, { filled, empty }: Waited): void {
   const names = [...new Set(filled.map((c) => `"${c.name}"`))].slice(0, 2).join(' and ');
@@ -17,7 +17,7 @@ function tell(ctx: CommandContext, { filled, empty }: Waited): void {
 
 function takeAlong(ctx: CommandContext, seq: Sequence, before: Sequence, main: Track, cut: ReadonlyMap<string, number>): void {
   const { assets } = ctx.project;
-  const canEdit = (track: Track) => ctx.canEdit(track);
+  const canEdit = (track: Track) => ctx.canEdit(track) && (!ctx.rows.size || ctx.rows.has(track.id));
   const heard = new Set(audibleClips(ctx.project, seq, [main.id]).map((a) => a.clip.id));
   // The sound of a shot can lie on a track of its own.
   const beside = new Set(seq.tracks.flatMap((t) => (t.kind === 'audio' && t.role !== 'music' ? t.clips.flatMap((c) => c.linkId ?? []) : [])));

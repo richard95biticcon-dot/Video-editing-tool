@@ -16,6 +16,7 @@ import { clone } from '../util';
 import { command, CommandError, type CommandContext } from './define';
 import { frameOthers } from './framing';
 import { at } from './schemas';
+import { letVoicesLead } from './voiceFirst';
 
 const pace = z.number().min(0.9).max(1.1).default(1).describe('Seconds of the first recording that go by in one second of this one.');
 
@@ -243,6 +244,7 @@ export const cameraCommands = [
       })).min(2),
       shots: z.array(z.object({ assetId: z.string(), start: z.number(), end: z.number() })).min(1).describe('Seconds on the shared clock, in order.'),
       sounds: z.array(z.string()).min(1).describe('The recordings that are heard.'),
+      voiceFirst: z.number().min(0).max(1).default(0).describe('Seconds that whoever begins to speak is heard before they are seen. 0: the picture changes in the pause before.'),
     }),
     run(ctx, input) {
       const [first, ...others] = input.recordings as [Ran, ...Ran[]];
@@ -289,6 +291,7 @@ export const cameraCommands = [
           if (piece) insertClip(track, { ...piece, linkId: picture.linkId });
         }
       }
+      if (input.voiceFirst) letVoicesLead(ctx, input.voiceFirst);
       return { sequenceId: seq.id, shots: main.clips.length, seconds: ctx.seconds(Math.max(0, ...main.clips.map(clipEnd))) };
     },
   }),

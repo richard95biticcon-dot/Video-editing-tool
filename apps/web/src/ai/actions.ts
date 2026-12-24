@@ -170,12 +170,11 @@ export function removeBackground(assetId: string, request: Partial<MakeRequest> 
  * `everywhere`: a voice changes in every clip of its recording, for one request.
  */
 export async function remakeClip(clipId: string, request: Omit<MakeRequest, 'inputs'> & { inputs?: MakeRequest['inputs'] }, { run: how, whole, everywhere, ...options }: Extra & { whole?: boolean; everywhere?: boolean } = {}): Promise<Asset | null> {
-  const seq = getSequence();
-  const { assets } = getProject();
+  const [project, seq] = [getProject(), getSequence()];
   const sound = hears(request.capability);
   const found = findClip(seq, clipId)?.clip;
-  const clip = found && sound ? voiceClip(seq, assets, found) : found;
-  const asset = clip?.assetId ? assets[clip.assetId] : undefined;
+  const clip = found && sound ? voiceClip(project, seq, found) : found;
+  const asset = clip?.assetId ? project.assets[clip.assetId] : undefined;
   if (!clip || !asset) throw new ApiFailure('invalid', 'Pick a clip with a video, picture or sound first.', undefined, 422);
   if (sound && !asset.hasAudio) throw new ApiFailure('invalid', `Nothing is heard in "${clip.name}".`, undefined, 422);
   const fps = exactFps(seq.fps);

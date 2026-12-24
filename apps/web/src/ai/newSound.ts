@@ -1,12 +1,12 @@
 /** A new sound for what clips play: a voice cleaned or changed into another one, or a recording split into voice, music and effects. */
-import { allClips, findClip, soundsOf, sourceSpan, type Asset, type Clip, type Project, type Sequence } from '@cutroom/core';
+import { allClips, findClip, heardWith, soundsOf, sourceSpan, type Asset, type Clip, type Project, type Sequence } from '@cutroom/core';
 import { getProject, run, runTogether, timelineWith, type RunOptions } from '../state/project';
 import { giveVersion } from '../takes/clip';
 
-/** Where the voice of a clip is heard: in the clip itself, or in what was taken off its picture. */
-export function voiceClip(seq: Sequence, assets: Project['assets'], clip: Clip): Clip {
+/** Where the voice of a clip is heard: in the clip itself, or in the sound beside its picture. */
+export function voiceClip(project: Pick<Project, 'assets' | 'together'>, seq: Sequence, clip: Clip): Clip {
   if (clip.kind === 'audio') return clip;
-  const sounds = soundsOf(seq, assets, clip);
+  const sounds = clip.audio.muted ? heardWith(project, seq, clip) : [];
   return (sounds.find(({ track }) => track.role === 'voice') ?? sounds[0])?.clip ?? clip;
 }
 
@@ -60,9 +60,10 @@ export function giveSound(where: For, before: string, made: string, title: strin
   if (!on) return null;
   const give = (options: RunOptions) => {
     for (const id of clipsFor(where, (seq) => clipsHeardWith(seq, before))) {
-      const { assets, sequences } = getProject();
-      const clip = findClip(sequences[on]!, id)?.clip;
-      const heard = clip && voiceClip(sequences[on]!, assets, clip);
+      const project = getProject();
+      const seq = project.sequences[on]!;
+      const clip = findClip(seq, id)?.clip;
+      const heard = clip && voiceClip(project, seq, clip);
       const own = heard?.kind === 'audio' ? heard.id : heard?.assetId === before && run('detach_audio', { clipId: id }, { ...options, on })?.output.clipId;
       const done = own && giveVersion(own, before, made, options);
       if (!own || !done) continue;

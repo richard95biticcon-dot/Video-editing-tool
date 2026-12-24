@@ -35,13 +35,15 @@ export interface NumberFieldProps {
   /** Shown value = stored value x scale; 100 turns 0..1 into percent. */
   scale?: number;
   fixed?: boolean;
+  /** Stands in a line of text, and shows its frame only when somebody is at it. */
+  inline?: boolean;
   disabled?: boolean;
   /** Shown when several clips disagree. */
   placeholder?: string;
 }
 
 /** Type, use the arrow keys, or drag sideways. Shift is ten times faster, Alt ten times finer. Simple sums like 1080/2 work. */
-export function NumberField({ value, onChange, onDone, label, min = -Infinity, max = Infinity, step = 1, digits, unit, prefix, scale = 1, fixed, disabled, placeholder = '–' }: NumberFieldProps) {
+export function NumberField({ value, onChange, onDone, label, min = -Infinity, max = Infinity, step = 1, digits, unit, prefix, scale = 1, fixed, inline, disabled, placeholder = '–' }: NumberFieldProps) {
   const [draft, setDraft] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const places = digits ?? Math.max(0, Math.min(4, -Math.floor(Math.log10(step * scale) + 1e-9)));
@@ -87,13 +89,14 @@ export function NumberField({ value, onChange, onDone, label, min = -Infinity, m
   };
 
   return (
-    <div className={cx(css.number, fixed && css.fixed)}>
+    <div className={cx(css.number, fixed && css.fixed, inline && css.inline)}>
       {prefix && <span className={css.prefix} onPointerDown={drag}>{prefix}</span>}
       <input
         ref={input}
         aria-label={label}
         inputMode="decimal"
         value={draft ?? shown}
+        style={inline ? { width: `${Math.max(3, (draft ?? shown).length) + 1.2}ch` } : undefined}
         placeholder={value === null ? placeholder : ''}
         disabled={disabled}
         onPointerDown={drag}

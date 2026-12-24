@@ -21,6 +21,7 @@ export * from './properties';
 export { moveRamp, namedRamp, rampMoment } from './ramps';
 export { jumpsOn, smoothable, type Jump } from './jumps';
 export * from './timeline';
+export { sharedEdges, type SharedEdge } from './edges';
 export { isKeptClosed, mainTrack, nearestCut, openedBy } from './closed';
 export { outOfStep } from './pairs';
 export * from './sounds';
@@ -140,7 +141,8 @@ export * from './cameras';
 export * from './mark';
 export * from './notes';
 export { atRate, compare, type Comparison, type Difference, type DifferenceKind, type Moment } from './compare';
-export { alternatesOf, canReplace, clipsShowing, endingOf, goesOnAt, heardOnce, isFootage, isMadeByAi, isPictured, isReplaceable, KEEPS_SOUND, originOf, shotOfSound, soundLead, soundsOf, soundWithin, takesOf } from './alternates';
+export { alternatesOf, canReplace, clipsShowing, endingOf, goesOnAt, heardOnce, isFootage, isMadeByAi, isPictured, isReplaceable, KEEPS_SOUND, originOf, shotOfSound, soundsOf, soundWithin, takesOf } from './alternates';
+export { entrances, FOLLOWS, heardWith, soundLead, type Entrance } from './voiceFirst';
 export {
   aimOf, canShare, copyOf, linkedPictures, MOST_AT_ONCE, ownShot, partName, pictureSize, pieceFor, roomForSmall, sharers, SPLIT_CORNERS, SPLIT_LAYOUTS, splitAreas, splitOf, standsAlone,
   type Aim, type Split, type SplitCorner, type SplitLayout, type SplitLook,

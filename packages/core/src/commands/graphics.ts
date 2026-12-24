@@ -33,7 +33,7 @@ import { command, CommandError, type CommandContext } from './define';
 import { putClip } from './edit';
 import { at, beat, captionStyle, clipIds, hex, motionIn, motionLoop, stroke, textStyle, toEnd } from './schemas';
 import { atTheFoot } from './smallPrint';
-import { cardName } from './stage';
+import { solidName } from './stage';
 
 /** The colour people know their captions by: that of the spoken word, or of the box behind it. */
 const spokenColor = (style: CaptionStyle): string => (style.animation === 'box' ? style.activeBox : style.activeColor);
@@ -256,7 +256,7 @@ export function titleStyle(ctx: CommandContext, id: string): TitleStyle {
 
 /** Somebody has chosen how the letters are told from what is behind them. */
 const namesColors = (style: StyleChanges | undefined): boolean => !!style && (['fill', 'fillTo', 'box', 'stroke'] as const).some((key) => style[key] !== undefined);
-const readable = z.boolean().optional().describe('Gives the letters another colour, an outline or a label where nobody could read them. Happens by itself unless you name colours.');
+const readable = z.boolean().optional().describe('Another colour, an outline or a label where nobody could read it. Happens by itself unless you name colours.');
 
 function beRead(ctx: CommandContext, { clip, track }: { clip: Clip; track: Track }): void {
   const ink = inkNew(ctx.project, ctx.seq, clip, track);
@@ -461,7 +461,7 @@ export const graphicsCommands = [
     description: 'Adds a full-frame colour, for backgrounds behind cut-out products, end cards and flashes.',
     input: z.object({ color: hex, at, duration: z.number().min(0.03).max(3600).default(3), trackId: z.string().optional(), role: z.enum(['main', 'broll', 'overlay']).default('main'), mode: z.enum(['place', 'append', 'insert', 'overwrite']).default('place'), beat: beat.optional() }),
     run(ctx, input) {
-      const clip = makeClip('solid', { id: ctx.clipId(), name: cardName(input.color), start: ctx.frames(input.at), duration: Math.max(1, ctx.frames(input.duration)), fill: input.color, origin: ctx.actor, ...(input.beat ? { beat: input.beat } : {}) });
+      const clip = makeClip('solid', { id: ctx.clipId(), name: solidName(input.color), start: ctx.frames(input.at), duration: Math.max(1, ctx.frames(input.duration)), fill: input.color, origin: ctx.actor, ...(input.beat ? { beat: input.beat } : {}) });
       putClip(ctx, clip, { role: input.role, mode: input.mode, ...(input.trackId ? { track: ctx.track(input.trackId) } : {}) });
       return ctx.describe(clip.id);
     },

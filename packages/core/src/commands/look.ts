@@ -1,6 +1,5 @@
 /** How clips look, move and sound. */
 import { z } from 'zod';
-import { soundsOf } from '../alternates';
 import { neutralGrade } from '../defaults';
 import { sampleKeyframes } from '../ease';
 import { EFFECTS, defaultParams, effectDef, sanitizeParams } from '../effects';
@@ -13,6 +12,7 @@ import { clipEnd, findClip, handles, type ClipLocation } from '../timeline';
 import { makeTransition, TRANSITIONS, transitionDef } from '../transitions';
 import { SILENCE_DB, type Clip, type Ease, type Keyframe, type MotionRef } from '../types';
 import { clone } from '../util';
+import { heardWith } from '../voiceFirst';
 import { closest, command, CommandError, type CommandContext } from './define';
 import { beat, blend, clipIds, ease, fit, grade, hex, motionIn, motionLoop, shadow, stroke } from './schemas';
 import { paintCard, redressOn } from './stage';
@@ -67,7 +67,7 @@ const LOUDEST = 12;
 
 /** Where a clip is heard: in the sounds beside it once they were parted, else in itself. */
 function heardIn(ctx: CommandContext, place: ClipLocation): ClipLocation[] {
-  const beside = place.clip.audio.muted ? soundsOf(ctx.seq, ctx.project.assets, place.clip) : [];
+  const beside = place.clip.audio.muted ? heardWith(ctx.project, ctx.seq, place.clip) : [];
   return beside.length ? beside : [place];
 }
 

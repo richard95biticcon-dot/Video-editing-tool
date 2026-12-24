@@ -17,7 +17,7 @@ import {
 } from './actions';
 import { findOnTimeline } from './goTo';
 import { fromViewer } from './hands';
-import { typeSpeed, typeVolume } from './inspector/typeInto';
+import { typeLength, typeSpeed, typeVolume } from './inspector/typeInto';
 import { chooseLayout, chooseOwn } from './layouts/store';
 import { matchBack, matchFrame } from './sourceLink';
 import { chosenPlace } from './preview/chosen';
@@ -98,6 +98,7 @@ export const EDITOR_SHORTCUTS: Shortcut[] = [
   { id: 'edit.louder', run: () => louder(1) },
   { id: 'edit.quieter', run: () => louder(-1) },
   { id: 'edit.speed', run: typeSpeed },
+  { id: 'edit.length', run: typeLength },
   { id: 'edit.group', run: group },
   { id: 'edit.ungroup', run: ungroup },
   { id: 'edit.link', run: toggleLink },

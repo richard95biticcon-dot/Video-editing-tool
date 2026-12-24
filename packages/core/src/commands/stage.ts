@@ -45,11 +45,11 @@ export function dressPhoto(photo: Clip, { tones }: Pick<Asset, 'tones'>, color: 
   photo.mask.shape = 'none';
 }
 
-export const cardName = (color: string): string => `Colour ${color}`;
+export const solidName = (color: string): string => `Colour ${color}`;
 
 /** Another colour for a card. It is called by its colour, unless somebody gave it a name. */
 export function paintCard(card: Clip, color: string): void {
-  if (/^Colour #[\da-f]{6,8}$/i.test(card.name)) card.name = cardName(color);
+  if (/^Colour #[\da-f]{6,8}$/i.test(card.name)) card.name = solidName(color);
   card.fill = color;
 }
 
@@ -243,10 +243,12 @@ export const stageCommands = [
       if (!wanted.length) throw new CommandError(all ? 'There is no product shot or closing card with something on it.' : 'There is nothing to arrange at this moment.', 'It works on a logo, titles, a button and the picture of a product that lie on a colour card, a photo or a film.');
       for (const { ground, product, logo, button, lines } of wanted) for (const c of [ground, product, logo, button, ...lines]) if (c) ctx.assertEditable(ctx.clip(c.id).track);
       const partsNow = () => JSON.stringify(wanted.map((s) => shotParts(s).map((c) => [c.transform, c.keyframes, c.text?.style, c.text?.width, c.card?.width])), (_, v: unknown) => (typeof v === 'number' ? Math.round(v * 1000) : v));
-      const before = partsNow();
+      const [before, sizes] = [partsNow(), wanted.map(({ logo }) => logo?.transform.scale ?? 0)];
       for (const shot of wanted) arrange(ctx, shot);
       inkTitles(ctx, new Set(wanted.flatMap((s) => [...s.lines, ...(s.button ? [s.button] : [])].map((c) => c.id))));
       if (partsNow() === before) ctx.note(wanted.length === 1 ? 'Everything on this card is in its place already.' : 'Everything on these cards is in its place already.');
+      const logos = wanted.flatMap(({ logo }, i) => (logo && logo.transform.scale < sizes[i]! * 0.98 ? [logo] : []));
+      if (logos.length) ctx.note(`The logo is ${Math.round(logos[0]!.transform.scale * 100)}% now, so that there is room for everything else on the card.`);
       return { arranged: wanted.length, from: ctx.seconds(wanted[0]!.ground.start), to: ctx.seconds(clipEnd(wanted.at(-1)!.ground)) };
     },
   }),

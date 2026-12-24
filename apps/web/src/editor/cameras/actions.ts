@@ -1,5 +1,5 @@
 /** What the menus and the Inspector offer for recordings of the same event. */
-import { alongside, clipEnd, findClip, jumpsToHide, knownMatch, ranWith, type Asset, type Clip, type CommandInput, type Jump } from '@cutroom/core';
+import { alongside, clipEnd, entrances, findClip, jumpsToHide, knownMatch, ranWith, type Asset, type Clip, type CommandInput, type Jump } from '@cutroom/core';
 import { useMemo } from 'react';
 import { ensureSubjects } from '../../ai/framing';
 import { lineUp, recordingsIn, sureness } from '../../ai/together';
@@ -92,6 +92,21 @@ export function coverJumps(how: Omit<CommandInput<'cover_jumps'>, 'missing'> = {
     tone: 'ok', action: { label: 'Undo', run: undo }, ...(left ? { detail: `${plural(left, 'jump')} stayed: no other camera shows whoever speaks there, or the shot is too short.` } : {}),
   });
   if (middle) frameLater(middle, step);
+}
+
+/** At how many cuts of the open sequence somebody else begins to speak, and at how many of these the voice comes before the picture. */
+export function useEntrances(): { cuts: number; led: number } {
+  const [project, seq, transcripts] = [useProject((p) => p), useSequence((s) => s), useProjectStore((s) => s.transcripts)];
+  return useMemo(() => {
+    const found = entrances(project, seq, transcripts).filter((cut) => !cut.track.locked);
+    return { cuts: found.length, led: found.filter((cut) => cut.after.start > cut.sound).length };
+  }, [project, seq, transcripts]);
+}
+
+/** From the search, where the panel that would show it may be closed. */
+export function voicesFirst(seconds: number): void {
+  const done = run('voice_first', { seconds });
+  if (done) toast(`The voice comes first at ${plural(done.output.cuts, 'cut')} now.`, { tone: 'ok', detail: `The picture follows ${seconds} s after the first word. How long that is can be set in Cuts, under Rhythm.`, action: { label: 'Undo', run: undo } });
 }
 
 /** The recordings that these clips come from, and those that are known to have run with them. */

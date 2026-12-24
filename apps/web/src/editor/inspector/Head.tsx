@@ -1,16 +1,17 @@
 /** The top of the panel: what is selected, its name, and what can be done with it as a whole. */
-import { SHAPE_NAMES, clipEnd, exactFps, findClip, isMadeByAi, type Clip } from '@cutroom/core';
+import { SHAPE_NAMES, exactFps, findClip, isMadeByAi, type Clip } from '@cutroom/core';
 import type { BeatRole } from '@cutroom/core/marketing';
 import { AudioLines, Blend, Captions, Clapperboard, Eye, EyeOff, Image, MessageSquareText, MoreHorizontal, Palette, Search, Shapes, SquareStack, Type, Video, X, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Thumb } from '../../kit';
 import { plural } from '../../lib/format';
-import { run, useProject, useSequence } from '../../state/project';
-import { askCopilot } from '../../state/view';
-import { IconButton, Input, Menu, Tag, type MenuEntry } from '../../ui';
+import { endLive, getProject, liveEdit, run, useProject, useSequence } from '../../state/project';
+import { askCopilot, useView } from '../../state/view';
+import { IconButton, Input, Menu, NumberField, Tag, type MenuEntry } from '../../ui';
 import type { Meant } from '../pairs';
 import { KIND_NAMES, assetOf } from './clips';
 import css from './head.module.css';
+import { endTogether, lengthEdits, lengthOf } from './lasting';
 import { foldAll, openSection } from './section';
 import { Waiting } from './Waiting';
 
@@ -35,7 +36,7 @@ export function HeadBar({ picture, title, meta, query, onQuery, children }: { pi
         <span className={css.picture}>{picture}</span>
         <div className={css.what}>
           {title}
-          <p>{meta}</p>
+          <div className={css.meta}>{meta}</div>
         </div>
         {onQuery && <IconButton size="sm" label="Find a setting" icon={<Search size={14} />} on={searching} onClick={() => onQuery(searching ? null : '')} />}
         {children}
@@ -99,12 +100,25 @@ export function ClipHead({ clips, heard, ...finding }: Meant & Finding) {
   );
 }
 
+/** One number for everything that is selected. */
+function Length({ clips }: { clips: Clip[] }) {
+  const fps = useSequence((s) => exactFps(s.fps));
+  const frames = lengthOf(clips);
+  const title = clips.length < 2 ? 'How long it is there. Type another length.' : endTogether(clips) ? 'They end together. Type how long the longest of them is there.' : 'Type how long each of them is there.';
+  const change = (seconds: number) => liveEdit(`length ${clips.map((c) => c.id).join()}`, lengthEdits(getProject(), clips, seconds, useView.getState().rippleTrim));
+  return (
+    <span className={css.length} title={title}>
+      <NumberField inline value={frames === null ? null : frames / fps} min={0.02} max={36_000} step={0.1} digits={2} unit="s" label="Length" onChange={change} onDone={endLive} />
+    </span>
+  );
+}
+
 function severalOf(clips: Clip[]) {
   const counts = new Map<Clip['kind'], number>();
   for (const { kind } of clips) counts.set(kind, (counts.get(kind) ?? 0) + 1);
   return {
     picture: <SquareStack size={16} />, title: <strong>{plural(clips.length, 'clip')}</strong>,
-    meta: counts.size === 1 ? `${KIND_NAMES[clips[0]!.kind]}. What you change here changes them all.` : [...counts].map(([kind, n]) => plural(n, KIND_NAMES[kind].toLowerCase())).join(', '),
+    meta: <><span>{counts.size === 1 ? `${KIND_NAMES[clips[0]!.kind]}. Changes go to all of them.` : [...counts].map(([kind, n]) => plural(n, KIND_NAMES[kind].toLowerCase())).join(', ')}</span><Length clips={clips} /></>,
   };
 }
 
@@ -130,19 +144,19 @@ function Title({ clip }: { clip: Clip }) {
 
 /** `sound`: it lies beside the picture, and belongs to what is selected. */
 function Facts({ clip, sound, beats }: { clip: Clip; sound: boolean; beats: boolean }) {
-  const fps = useSequence((s) => exactFps(s.fps));
   const track = useSequence((s) => findClip(s, clip.id)?.track.name);
   const made = useProject((p) => {
     const asset = assetOf(p, clip);
     return !!asset && isMadeByAi(asset);
   });
   const scene = useProject((p) => !!p.sequences[clip.sequenceId ?? '']?.scene);
-  const seconds = (clipEnd(clip) - clip.start) / fps;
   return (
     <>
       {(made || clip.origin === 'ai') && (made ? <button type="button" className={css.made} title="The AI made this. Click to see how." onClick={() => openSection('ai', true)}><Tag tone="ai">AI</Tag></button> : <Tag tone="ai" title="The AI put this here">AI</Tag>)}
-      <span>{clip.shape ? SHAPE_NAMES[clip.shape.shape] : scene ? 'Scene' : KIND_NAMES[clip.kind]}{sound && ' and sound'}, {seconds.toFixed(seconds < 10 ? 1 : 0)} s on {track}</span>
-      {beats && <Menu entries={() => beatEntries([clip])} trigger={<button type="button" className={css.beat} title="What this clip does in the story">{clip.beat ? BEATS[clip.beat] : 'Part of the story'}</button>} />}
+      <span title={`On ${track}`}>{clip.shape ? SHAPE_NAMES[clip.shape.shape] : scene ? 'Scene' : KIND_NAMES[clip.kind]}{sound && ' and sound'}</span>
+      <Length clips={[clip]} />
+      {!beats && !sound && <span>on {track}</span>}
+      {beats && <Menu entries={() => beatEntries([clip])} trigger={<button type="button" className={css.beat} title="What this clip does in the story">{clip.beat ? BEATS[clip.beat] : 'Story part'}</button>} />}
     </>
   );
 }

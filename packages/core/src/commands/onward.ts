@@ -8,7 +8,8 @@ import type { Clip, Track } from '../types';
 import { clone } from '../util';
 import { command, CommandError, invoke, type CommandContext } from './define';
 import { editCommands } from './edit';
-import { endMusic, filmLike, FOOTAGE, layAbove, storyEnd } from './repair';
+import { endMusic, storyEnd } from './ending';
+import { filmLike, FOOTAGE, layAbove } from './repair';
 
 const detachAudio = editCommands.find((c) => c.name === 'detach_audio') as Extract<(typeof editCommands)[number], { name: 'detach_audio' }>;
 

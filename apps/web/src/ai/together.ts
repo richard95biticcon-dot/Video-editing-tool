@@ -152,6 +152,8 @@ export interface CameraPlan {
   /** The recordings that are heard. */
   sounds: string[];
   rhythm: Rhythm;
+  /** Seconds that whoever begins to speak is heard before they are seen. */
+  voiceFirst?: number;
 }
 
 export interface CamerasCut {
@@ -170,7 +172,7 @@ const STEP = 0.01;
 export const speakersIn = (assetId: string): string[] => [...new Set(correctedWords(getProject(), assetId, useProjectStore.getState().transcripts[assetId]?.words ?? []).flatMap((w) => w.speaker ?? []))];
 
 /** Lines the recordings up, finds out who speaks when, and makes a sequence that shows whoever that is. */
-export async function cutCameras({ name, cameras, by, called = {}, sounds, rhythm }: CameraPlan, { run: how, signal }: How = {}): Promise<CamerasCut> {
+export async function cutCameras({ name, cameras, by, called = {}, sounds, rhythm, voiceFirst = 0 }: CameraPlan, { run: how, signal }: How = {}): Promise<CamerasCut> {
   const { id: projectId } = getProject();
   const decisive = by === 'mouths' ? [] : 'transcript' in by ? [by.transcript] : by.microphones;
   const [first, ...others] = [...new Set([...cameras.map((c) => c.assetId), ...decisive, ...sounds])].map((id) => {
@@ -208,7 +210,7 @@ export async function cutCameras({ name, cameras, by, called = {}, sounds, rhyth
     const shows = namesOn(assetId);
     return { assetId, at, pace, ...(shows ? { shows } : {}) };
   });
-  const { output } = run('cut_cameras', { recordings, shots, sounds, ...(name ? { name } : {}) }, { ...how, strict: true });
+  const { output } = run('cut_cameras', { recordings, shots, sounds, voiceFirst, ...(name ? { name } : {}) }, { ...how, strict: true });
   return { ...output, fits, silent };
 }
 

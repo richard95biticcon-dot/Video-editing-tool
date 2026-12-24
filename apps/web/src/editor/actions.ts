@@ -1,6 +1,6 @@
 /** What the keyboard, the toolbar and the menus do. Each action works out what the user means from the selection and playhead. */
 import {
-  allClips, clipEnd, copyOf, exactFps, findClip, framesToSeconds, mainTrack, nestedIn, sequenceDuration, soundWithin, sourceSpan, withPartners, type Clip, type CommandInput, type Project, type Sequence,
+  allClips, clipEnd, copyOf, exactFps, findClip, framesToSeconds, mainTrack, nestedIn, sequenceDuration, shotAt, soundWithin, sourceSpan, withPartners, type Clip, type CommandInput, type Project, type Sequence,
 } from '@cutroom/core';
 import { toast } from '../state/app';
 import { getProject, getSequence, run, runTogether, select, setFocus, undo, useProjectStore } from '../state/project';
@@ -65,14 +65,15 @@ export function trimToPlayhead(side: 'start' | 'end'): void {
   const at = currentFrame();
   const seq = getSequence();
   const chosen = chosenAt(seq, at);
-  const clip = [...chosen, ...(mainTrack(seq)?.clips ?? []), clipUnderPlayhead()].find((c) => c && at > c.start && at < clipEnd(c));
+  const clip = [...chosen, ...(mainTrack(seq)?.clips ?? []), shotAt(getProject(), seq, at)?.ground, clipUnderPlayhead()].find((c) => c && at > c.start && at < clipEnd(c));
   if (!clip) {
     toast('Put the playhead inside a clip first.');
     return;
   }
   // What is heard of a shot stays where it is when only its picture is cut, so nothing can close up.
   const lone = useProjectStore.getState().apart && chosen.includes(clip) && withPartners(seq, [clip.id], false).size > 1;
-  const result = run('trim_clip', { clipId: clip.id, [side]: seconds(at), ...(lone ? { ripple: 'none', alone: true } : { ripple: 'all' }) });
+  const others = chosen.includes(clip) ? chosen.filter((c) => c !== clip).map((c) => c.id) : [];
+  const result = run('trim_clip', { clipId: clip.id, [side]: seconds(at), ...(lone ? { ripple: 'none', alone: true } : { ripple: 'all', ...(others.length ? { with: others } : {}) }) });
   if (result && side === 'start' && !lone) seek(clip.start);
 }
 

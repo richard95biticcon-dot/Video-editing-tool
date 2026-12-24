@@ -1,4 +1,4 @@
-import { allClips, frameLike, type Asset } from '@cutroom/core';
+import { allClips, FOLLOWS, frameLike, type Asset } from '@cutroom/core';
 import { CircleAlert, Plus, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { create } from 'zustand';
@@ -30,6 +30,9 @@ type Way = 'microphones' | 'transcript' | 'mouths';
 const WAYS: { value: Way; label: string }[] = [{ value: 'microphones', label: 'Their microphone' }, { value: 'transcript', label: 'Their voice' }, { value: 'mouths', label: 'Their mouth' }];
 /** Seconds from one wide view to the next. */
 const WIDE = [{ value: '0', label: 'Only when needed' }, { value: '30', label: 'Now and then' }, { value: '12', label: 'Often' }] as const;
+const ENTERS = [
+  { value: 'seen', label: 'Seen at once', title: 'The picture changes in the pause before' }, { value: 'heard', label: 'Heard first, then seen', title: `The picture follows ${FOLLOWS} seconds after the first word. It looks less like a machine cut it` },
+] as const;
 const ONE = 'one';
 const ALL = 'all';
 
@@ -50,6 +53,7 @@ function CamerasDialog({ ids: given }: { ids: string[] }) {
   const [heard, setHeard] = useState(ALL);
   const [shortest, setShortest] = useState(2);
   const [wide, setWide] = useState<(typeof WIDE)[number]['value']>('30');
+  const [enters, setEnters] = useState<(typeof ENTERS)[number]['value']>('seen');
 
   // A camera can carry somebody's microphone too. That only matters when there are not enough separate ones.
   const offered = sounds.length > 1 ? sounds : [...sounds, ...cameras.filter((c) => c.hasAudio)];
@@ -89,7 +93,7 @@ function CamerasDialog({ ids: given }: { ids: string[] }) {
     try {
       const made = await cutCameras({
         cameras: cameras.map((c) => ({ assetId: c.id, shows: shown(c) === EVERYONE ? [] : [way === 'mouths' ? c.id : shown(c)!] })),
-        by, sounds: listened === ALL ? separate.map((a) => a.id) : [listened!], rhythm: { shortest, wideEvery: Number(wide) },
+        by, sounds: listened === ALL ? separate.map((a) => a.id) : [listened!], rhythm: { shortest, wideEvery: Number(wide) }, voiceFirst: enters === 'heard' ? FOLLOWS : 0,
         ...(way === 'microphones' ? { called: Object.fromEntries(people.map((p) => [p.id, p.name])) } : {}),
       }, { signal: mine.signal });
       close();
@@ -168,6 +172,7 @@ function CamerasDialog({ ids: given }: { ids: string[] }) {
           <span className={css.seconds}><NumberField label="Shortest shot" value={shortest} min={1} max={20} step={0.5} unit="s" onChange={setShortest} /></span>
         </Row>
         <Row label="Everybody"><Segmented label="How often everybody is shown" value={wide} options={WIDE} onChange={setWide} /></Row>
+        <Row label="A new voice"><Segmented label="How somebody comes in who begins to speak" value={enters} options={ENTERS} onChange={setEnters} /></Row>
         {frame && <Row label="Frame"><span className={css.about}>{frame.width} × {frame.height}{frame.fps ? `, ${frame.fps} fps` : ''}, like the cameras. Copy it into another shape later.</span></Row>}
       </section>
       {failed && <p ref={wrong} className={css.wrong} role="alert"><CircleAlert size={14} /><span><b>{failed.message}</b> {failed.hint}</span></p>}

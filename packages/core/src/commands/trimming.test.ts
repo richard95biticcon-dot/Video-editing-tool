@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { soundLead } from '../alternates';
 import { clipEnd } from '../timeline';
 import { timelineWords } from '../transcripts';
+import { soundLead } from '../voiceFirst';
 import { runCommand } from './index';
 import { Editor } from './testing';
 
@@ -76,7 +76,7 @@ describe('a cut of the picture alone', () => {
     const lead = (id: string) => {
       const { clips } = e.track('main');
       const i = clips.findIndex((c) => c.id === id);
-      return soundLead(e.seq, e.project.assets, clips[i - 1] ?? null, clips[i]!);
+      return soundLead(e.project, e.seq, clips[i - 1] ?? null, clips[i]!);
     };
     return { e, ids, said, captions, lead };
   }
@@ -143,4 +143,74 @@ describe('a cut of the picture alone', () => {
     expect([spans([pictures[1]]), spans([sounds[2]])]).toEqual([[[120, 240]], [[240, 360]]]);
     expect([e.clip(sounds[1]), e.clip(pictures[2])]).toEqual([undefined, undefined]);
   });
+});
+
+/** Two shots, and over the end of the second a card with words on it, as an ad ends. One line comes later than the card, one goes earlier. */
+function card() {
+  const e = new Editor();
+  for (const [from, to] of [[0, 5], [10, 13]]) e.run('add_clip', { assetId: 'ast_wide', from, to });
+  const ground = e.run('add_solid', { color: '#123456', at: 5, duration: 3, role: 'overlay', mode: 'place' }).clipId as string;
+  const [whole, late, early] = ([[5, 3], [6, 2], [5, 1]] as const).map(([at, duration], i) => e.run('add_text', { text: `Line ${i}`, at, duration }).clipId as string);
+  const music = e.run('add_clip', { assetId: 'ast_music', from: 0, to: 8, role: 'music', at: 0 }).clipId as string;
+  const spans = (): Record<string, number[]> => Object.fromEntries(Object.entries({ ground, whole, late, early, music }).map(([name, id]) => [name, [e.clip(id!).start / 30, clipEnd(e.clip(id!)) / 30]]));
+  return { e, ground, whole: whole!, late: late!, early: early!, spans };
+}
+
+describe('a card with words on it', () => {
+  it('gets longer and shorter as one thing, and the music ends with it', () => {
+    const { e, ground, spans } = card();
+    e.run('trim_clip', { clipId: ground, endBy: 1 });
+    expect(spans()).toEqual({ ground: [5, 9], whole: [5, 9], late: [6, 9], early: [5, 6], music: [0, 9] });
+    e.run('trim_clip', { clipId: ground, lasts: 3.5 });
+    expect(spans()).toEqual({ ground: [5, 8.5], whole: [5, 8.5], late: [6, 8.5], early: [5, 6], music: [0, 8.5] });
+    expect(e.lastNotes).toEqual([]);
+  });
+
+  it('takes along at each end what begins or ends there', () => {
+    const { e, ground, spans } = card();
+    e.run('trim_clip', { clipId: ground, start: 4.5, end: 8.5 });
+    expect(spans()).toEqual({ ground: [4.5, 8.5], whole: [4.5, 8.5], late: [6, 8.5], early: [4.5, 6], music: [0, 8.5] });
+  });
+
+  it('leaves the words alone when only the card is meant', () => {
+    for (const only of [{ alone: true }, { with: [] }]) {
+      const { e, ground, spans } = card();
+      e.run('trim_clip', { clipId: ground, endBy: 1, ...only });
+      expect(spans()).toMatchObject({ ground: [5, 9], whole: [5, 8], late: [6, 8] });
+    }
+  });
+
+  it('is taken along by a line of it that is trimmed together with it', () => {
+    const { e, ground, whole, late, early, spans } = card();
+    e.run('trim_clip', { clipId: whole, endBy: 0.5, with: [ground, late, early] });
+    expect(spans()).toEqual({ ground: [5, 8.5], whole: [5, 8.5], late: [6, 8.5], early: [5, 6], music: [0, 8.5] });
+    e.run('trim_clip', { clipId: whole, endBy: -0.5 });
+    expect(spans()).toMatchObject({ ground: [5, 8.5], whole: [5, 8], late: [6, 8.5] });
+  });
+
+  it('says which words cannot go that far, and refuses to swallow one', () => {
+    const { e, ground, late, spans } = card();
+    e.run('add_text', { text: 'Next', at: 8.2, duration: 1, trackId: e.seq.tracks.find((t) => t.clips.some((c) => c.id === late))!.id });
+    e.run('trim_clip', { clipId: ground, endBy: 1 });
+    expect(spans()).toMatchObject({ ground: [5, 9], whole: [5, 9], late: [6, 8.2] });
+    expect(e.lastNotes.join()).toContain('"Line 1" could not go along that far');
+    const other = card();
+    expect(() => other.e.run('trim_clip', { clipId: other.ground, endBy: -2.5 })).toThrow(/nothing of "Line 1", which goes along/);
+  });
+
+  it('on the main track moves what comes behind it', () => {
+    const e = new Editor();
+    const ground = e.run('add_solid', { color: '#123456', at: 0, duration: 2 }).clipId as string;
+    const line = e.run('add_text', { text: 'Before we begin', at: 0, duration: 2 }).clipId as string;
+    const shot = e.run('add_clip', { assetId: 'ast_wide', from: 0, to: 4 }).clipId as string;
+    const title = e.run('add_text', { text: 'On the shot', at: 3, duration: 1 }).clipId as string;
+    e.run('trim_clip', { clipId: ground, endBy: 1, ripple: 'all' });
+    expect([ground, line, shot, title].map((id) => [e.clip(id).start / 30, clipEnd(e.clip(id)) / 30])).toEqual([[0, 3], [0, 3], [3, 7], [4, 5]]);
+  });
+});
+
+it('lets the music end with a title that is pulled to a time beyond the picture', () => {
+  const { e, whole, spans } = card();
+  e.run('extend_edit', { to: 9, clipIds: [whole] });
+  expect(spans()).toMatchObject({ whole: [5, 9], music: [0, 9] });
 });

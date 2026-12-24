@@ -34,7 +34,7 @@ const NEEDS: Record<string, Need> = {
   'edit.extend': footage, 'edit.trim': footage, 'edit.transition': footage, 'edit.select-all': footage, 'edit.select-on': footage, 'edit.clips': footage, 'edit.zoom-fit': footage, 'edit.still': footage,
   'edit.delete': anything, 'edit.ripple-delete': anything, 'edit.select-none': anything,
   'edit.copy': chosen, 'edit.cut': chosen, 'edit.duplicate': chosen, 'edit.nudge-back': chosen, 'edit.nudge-on': chosen, 'edit.nudge-back-ten': chosen, 'edit.nudge-on-ten': chosen,
-  'edit.group': chosen, 'edit.ungroup': chosen, 'edit.link': chosen, 'edit.nest': chosen, 'edit.louder': here, 'edit.quieter': here, 'edit.volume': here, 'edit.speed': here,
+  'edit.group': chosen, 'edit.ungroup': chosen, 'edit.link': chosen, 'edit.nest': chosen, 'edit.louder': here, 'edit.quieter': here, 'edit.volume': here, 'edit.speed': here, 'edit.length': here,
   'edit.swap-back': here, 'edit.swap-on': here, 'edit.slip-back': chosen, 'edit.slip-on': chosen, 'edit.take-on': here, 'edit.take-back': here, 'edit.enable': here, 'edit.mute': here, 'edit.detach': here, 'edit.mark-clip': here,
   'edit.paste': copied, 'edit.paste-insert': copied, 'edit.again': () => whyNotAgain() ?? false,
   'edit.paste-look': () => (!copiedLook() && 'Copy a clip first, whose look the others should get.') || chosen(),

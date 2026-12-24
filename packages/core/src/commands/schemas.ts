@@ -15,7 +15,7 @@ export const hex = z.string().regex(/^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/, 'Use #
 export const clipIds = z.array(z.string()).min(1).describe('Clip ids.');
 export const ripple = z
   .enum(['none', 'track', 'all'])
-  .describe('What happens to later clips. "all" keeps everything in step: the main track closes up or makes room, and what lies over it goes along with its footage. "track" shifts only this track, "none" nothing.');
+  .describe('What later clips do. "all" keeps everything in step: the main track closes up or makes room, and what lies over it goes along. "track" shifts only this track.');
 export const alone = z.boolean().describe('Only this clip; the sound or picture linked to it stays as it is.');
 export const beat = z.enum(['hook', 'problem', 'agitate', 'turn', 'mechanism', 'demo', 'benefit', 'proof', 'objection', 'comparison', 'story', 'offer', 'cta']).describe('Story beat this clip serves.');
 export const trackRole = z.enum(['main', 'broll', 'overlay', 'captions', 'voice', 'music', 'sfx']);
@@ -44,11 +44,11 @@ export const textStyle = z
     italic: z.boolean(),
     size: z.number().min(4).max(1000).describe('Pixels when the short side of the frame is 1080.'),
     lineHeight: z.number().min(0.5).max(3),
-    tracking: z.number().min(-200).max(1000).describe('Letter spacing in thousandths of an em.'),
+    tracking: z.number().min(-200).max(1000).describe('Thousandths of an em.'),
     align: z.enum(['left', 'center', 'right']),
     uppercase: z.boolean(),
     fill: hex,
-    fillTo: hex.nullable().describe('Second colour for a gradient fill; null for a plain one.'),
+    fillTo: hex.nullable().describe('Second colour of a gradient; null for none.'),
     stroke,
     shadow,
     box: z.object({ mode: z.enum(['none', 'block', 'line']), color: hex, padX: z.number().min(0).max(300), padY: z.number().min(0).max(300), radius: z.number().min(0).max(999) }).partial(),

@@ -176,16 +176,20 @@ export function lineUp(clip: Clip, take: Asset, assets: Files, fps: number, tran
 /** The second of another take at which a clip begins that shows it instead of what it shows now. */
 export const goesOnAt = (clip: Clip, take: Asset, assets: Files, fps: number, transcripts?: Transcripts): number => Math.max(0, lineUp(clip, take, assets, fps, transcripts));
 
-const recordingOf = (assets: Files, { assetId }: Clip): string | undefined => (assets[assetId ?? ''] ? originOf(assets, assets[assetId!]!).id : undefined);
+/** The recording that a clip plays, whichever version of it that is. */
+export const recordingOf = (assets: Files, { assetId }: Pick<Clip, 'assetId'>): string | undefined => (assets[assetId ?? ''] ? originOf(assets, assets[assetId!]!).id : undefined);
 
 /** Frames by which a sound is out of step with a picture of the same recording. */
 const apartBy = (seq: Sequence, shot: Clip, sound: Clip): number => Math.abs(shiftOf(shot, { ...sound, assetId: shot.assetId! }, seq.fps) ?? Infinity);
 
+/** What is linked to a clip, itself included. */
+export const linkedTo = (seq: Sequence, { linkId }: Pick<Clip, 'linkId'>): ClipLocation[] => (linkId ? allClips(seq).filter(({ clip }) => clip.linkId === linkId) : []);
+
 /** What is heard of a recording beside its picture: the sound that was taken off it, a version of that, or its parts. They are linked to it. */
-export function soundsOf(seq: Sequence, assets: Files, clip: Clip): ClipLocation[] {
+export function soundsOf(seq: Sequence, assets: Files, clip: Clip, among = linkedTo(seq, clip)): ClipLocation[] {
   const origin = clip.linkId ? recordingOf(assets, clip) : undefined;
   if (!origin) return [];
-  const linked = allClips(seq).filter(({ clip: c }) => c.linkId === clip.linkId && recordingOf(assets, c) === origin);
+  const linked = among.filter(({ clip: c }) => recordingOf(assets, c) === origin);
   // Where two moments of one recording share the frame, a sound belongs to the one it is in step with.
   const others = linked.flatMap(({ clip: c }) => (c.kind === 'video' && c.id !== clip.id ? [c] : []));
   return linked.filter(({ clip: c }) => c.kind === 'audio' && c.id !== clip.id && others.every((other) => apartBy(seq, clip, c) <= apartBy(seq, other, c)));
@@ -202,14 +206,6 @@ export function shotOfSound(seq: Sequence, assets: Files, sound: Clip): Clip | u
 
 /** Whether a shot is heard itself, and not through a clip of its sound beside it. */
 export const soundWithin = (clip: Clip, assets: Files): boolean => clip.kind === 'video' && !clip.audio.muted && !!assets[clip.assetId ?? '']?.hasAudio;
-
-/** How many frames the sound changes before the picture does where two shots meet. Below 0 it changes after it. */
-export function soundLead(seq: Sequence, assets: Files, before: Clip | null, after: Clip | null): number {
-  const [next] = after ? soundsOf(seq, assets, after).filter(({ clip }) => clip.start < clipEnd(after)).sort((a, b) => a.clip.start - b.clip.start) : [];
-  if (after && next) return after.start - next.clip.start;
-  const last = before && soundsOf(seq, assets, before).filter(({ clip }) => clipEnd(clip) > before.start).sort((a, b) => clipEnd(b.clip) - clipEnd(a.clip))[0];
-  return before && last ? clipEnd(before) - clipEnd(last.clip) : 0;
-}
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Takes that stay with a clip

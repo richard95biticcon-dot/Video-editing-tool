@@ -269,6 +269,18 @@ describe('an arranged card', () => {
     expect(seen(e, closing(e).logo!).width / seen(usual, closing(usual).logo!).width).toBeGreaterThan(1.2);
   });
 
+  it('says so when the logo has to become smaller', () => {
+    const e = ad();
+    const again = () => e.run('arrange_shot', { at: closing(e).ground.start / 30 + 1 });
+    again();
+    expect(e.lastNotes.join()).not.toContain('logo');
+    // On a card with something in a place of its own nothing is arranged until somebody asks for it.
+    e.run('set_clip', { clipIds: [closing(e).button!.id], x: 0.1 });
+    e.run('set_clip', { clipIds: [closing(e).logo!.id], scale: closing(e).logo!.transform.scale * 6 });
+    again();
+    expect(e.lastNotes.join()).toMatch(/^The logo is \d+% now/);
+  });
+
   it('leaves the others alone when one of them gets a movement of its own', () => {
     const e = ad();
     const { product, lines } = closing(e);

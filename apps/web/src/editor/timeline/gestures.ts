@@ -1,5 +1,5 @@
 /** Everything the mouse can do on the timeline. Each drag previews by running the real command, so letting go never surprises. */
-import { allClips, clipEnd, findClip, isKeptClosed, ownShot, sampleKeyframes, sourceSpan, withPartners, type Clip, type Keyframe, type Track } from '@cutroom/core';
+import { allClips, clipEnd, findClip, isKeptClosed, ownShot, sampleKeyframes, sharedEdges, sourceSpan, withPartners, type Clip, type Keyframe, type Track } from '@cutroom/core';
 import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react';
 import { useKeyChoice } from '../../keys/store';
 import { speedText } from '../../lib/format';
@@ -209,8 +209,9 @@ export function pressEdge(e: Down, clip: Clip, track: Track, side: 'start' | 'en
 }
 
 /**
- * Drags one end of a clip. With the roll tool, or with Alt, both clips of a cut change and nothing else moves. Where somebody is heard Alt moves only the
- * picture, or only the sound (J and L cuts). It can be pressed and let go on the way.
+ * Drags one end of a clip. Other selected clips that end there too go along, and so does what stands on a card. With the roll tool, or with Alt, both
+ * clips of a cut change and nothing else moves. Where somebody is heard Alt moves only the picture, or only the sound (J and L cuts), and at a free end
+ * only this clip. It can be pressed and let go on the way.
  */
 function moveCut(e: Down, clip: Clip, side: 'start' | 'end', rolling: boolean): void {
   const seq = getSequence();
@@ -226,32 +227,42 @@ function moveCut(e: Down, clip: Clip, side: 'start' | 'end', rolling: boolean): 
   }
   const own = pickedWith(getProject(), clip);
   if (!useProjectStore.getState().selection.includes(clip.id)) select(own.ids, 'replace', own.apart);
+  const { selection, apart } = useProjectStore.getState();
+  const picked = apart ? [] : selection.filter((id) => id !== clip.id && !findClip(seq, id)?.track.locked);
+  // Without anybody named a card still takes along what stands on it.
+  const names = picked.length ? picked : undefined;
+  const others = sharedEdges(seq, clip.id, { head: side === 'start', tail: side === 'end' }, names, (t) => !t.locked).map((o) => o.id);
+  const linked = withPartners(seq, [clip.id], false);
+  const company = others.filter((id) => !linked.has(id)).length;
+  let lone = e.altKey;
 
   const [sound, place] = [track.kind === 'audio', { clipId: clip.id, where: side }];
   const both = [cut.before, cut.after].flatMap((c) => c?.id ?? []);
   // The cut of the sound is where a picture that moves alone sticks, so that the two can come together again.
-  const pointsFor = (): number[] => snapPoints(getProject(), seq, way === 'alone' ? new Set(both) : withPartners(seq, way === end ? [clip.id] : both, false), currentFrame());
+  const pointsFor = (): number[] => snapPoints(getProject(), seq, way === 'alone' ? new Set(both) : withPartners(seq, way === end ? [clip.id, ...(lone ? [] : others)] : both, false), currentFrame());
   const watched = (): Subject => ({ kind: 'cut', ...place, side: way });
   const moved = travel(e);
   let points = pointsFor();
   gesture(e, ({ x, y, event }) => {
     const next = wayOf(event.altKey);
-    if (next !== way) {
+    if (next !== way || (company && event.altKey !== lone)) {
       way = next;
+      lone = event.altKey;
       resetGesture();
       points = pointsFor();
       if (!sound) showPassing(watched());
     }
     const { delta, at } = snapped([cut.at], moved(x), points, event.shiftKey);
     const ripple = way === end && useView.getState().rippleTrim !== command(event);
-    if (way === end) updateGesture('trim_clip', { clipId: clip.id, [side === 'start' ? 'startBy' : 'endBy']: secondsOf(delta), ripple: ripple ? 'all' : 'none' });
+    const along = company && lone ? { with: [] } : names ? { with: names } : {};
+    if (way === end) updateGesture('trim_clip', { clipId: clip.id, [side === 'start' ? 'startBy' : 'endBy']: secondsOf(delta), ripple: ripple ? 'all' : 'none', ...along });
     else updateGestureMany([trimEdit(cut, way, delta, seq.fps, false)]);
 
     const [now, there] = [findClip(getSequence(), clip.id)!.clip, cutAt(getSequence(), place)!];
     const lead = way === 'alone' ? leadAt(getProject(), there) : 0;
     const only = `Only the ${sound ? 'sound' : 'picture'}`;
     ui({ guide: at, hint: way === end
-      ? { x, y, text: `${signed(now.duration - clip.duration)}   ${secondsOf(now.duration).toFixed(2)}s${ripple ? '  ripple' : ''}` }
+      ? { x, y, text: `${signed(now.duration - clip.duration)}   ${secondsOf(now.duration).toFixed(2)}s${ripple ? '  ripple' : ''}`, ...(company && !lone ? { keys: `${company} more along. ${printCombo('alt')}: only this one` } : {}) }
       : { x, y, text: `${way === 'both' ? 'Roll' : only} ${signed(there.at - cut.at)}${lead ? `  ${lead > 0 ? 'J' : 'L'} cut` : ''}`, ...(way === 'both' && parts ? { keys: `${printCombo('alt')}: ${only.toLowerCase()}` } : {}) } });
   }, undefined, sound ? undefined : watched());
 }

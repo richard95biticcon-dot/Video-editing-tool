@@ -51,7 +51,7 @@ export function Inspector() {
         ? [<MarkerHead id={focus.id} {...finding} />, <MarkerPanel key={focus.id} id={focus.id} />]
         : [<SequenceHead {...finding} />, <SequencePanel />];
   return (
-    <div className={css.inspector}>
+    <div className={css.inspector} data-inspector>
       {head}
       <div className={cx(css.scroll, query?.trim() && css.searching)} {...reading}>
         <Searching query={query ?? ''}>{body}</Searching>

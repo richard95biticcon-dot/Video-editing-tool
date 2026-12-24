@@ -25,7 +25,7 @@ import { markFlaw } from '../inspector/BadSeconds';
 import { SPEEDS, isMedia, slowestOf } from '../inspector/clips';
 import { changeEntries, voiceEntries } from '../inspector/doors';
 import { askNext } from '../inspector/NextShot';
-import { typeSpeed } from '../inspector/typeInto';
+import { typeLength, typeSpeed } from '../inspector/typeInto';
 import { musicEntries } from '../musicFit';
 import { addCaption } from '../panels/captions/add';
 import { askLine } from '../paper/LineDialog';
@@ -105,6 +105,7 @@ export function clipEntries(clip: Clip, track: Track, ids: string[]): MenuEntry[
     { label: 'Split at playhead', shortcut: 'edit.split', disabled: !inside, why: 'The playhead is not inside this clip.', run: () => split() },
     { label: 'Trim', clear: true, items: [
       { label: 'Trim with both pictures of the cut', shortcut: 'edit.trim', run: openNearest },
+      { label: 'Set how long it lasts', shortcut: 'edit.length', run: typeLength },
       { label: 'Bring the nearest edge to the playhead', shortcut: 'edit.extend', disabled: at === clip.start || at === clipEnd(clip), why: 'An edge is already at the playhead.', run: extendToPlayhead },
       ...(many ? [] : [...leadEntries(clip, track), ...stepEntries(sounds)]),
     ] },

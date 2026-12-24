@@ -10,8 +10,8 @@ import { clearRange, clipEnd, handles, insertClip, isFree, removeClip, trimTail,
 import type { Asset, Clip, Track } from '../types';
 import { command, CommandError, type CommandContext } from './define';
 import { clipFromAsset, putClip, sourceRange } from './edit';
+import { endMusicAt, storyEnd } from './ending';
 import { follow } from './framing';
-import { endMusicAt, storyEnd } from './repair';
 import { at } from './schemas';
 
 /** Seconds between the end of the picture and the music in which the first shot simply begins earlier. After longer, somebody left that gap on purpose. */

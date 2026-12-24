@@ -42,7 +42,7 @@ describe('a voice that was made for a clip', () => {
   it('is changed further where it is heard by now', () => {
     const id = place();
     swapSound({ clipId: id }, talk, clean, 'clean-voice');
-    const heard = voiceClip(getSequence(), getProject().assets, clip(id));
+    const heard = voiceClip(getProject(), getSequence(), clip(id));
     expect(heard.assetId).toBe('clean');
     swapSound({ clipId: id }, clean, other, 'change-voice');
     expect(sounds()).toEqual([['other', 'Voice', 0]]);
@@ -66,7 +66,7 @@ describe('a voice that was made for a clip', () => {
   it('waits as one more take when somebody chose another one', () => {
     const id = place();
     swapSound({ clipId: id }, talk, clean, 'clean-voice');
-    const heard = voiceClip(getSequence(), getProject().assets, clip(id));
+    const heard = voiceClip(getProject(), getSequence(), clip(id));
     run('keep_take', { assetId: 'talk', clipIds: [heard.id] });
     swapSound({ clipId: id }, clean, other, 'change-voice');
     expect([sounds()[0]![0], said()?.title]).toEqual(['talk', '"other" is ready.']);

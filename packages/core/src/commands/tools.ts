@@ -7,6 +7,7 @@ import { clipEnd, handles, trimHead, trimTail, withPartners } from '../timeline'
 import type { Clip, Track } from '../types';
 import { command, CommandError, type CommandContext } from './define';
 import { clipFromAsset, laneFor, putClip, receiver, sourceRange } from './edit';
+import { endMusic, storyEnd } from './ending';
 import { at, trackRole } from './schemas';
 
 const MIN_SPEED = 0.05;
@@ -54,10 +55,13 @@ export const toolCommands = [
       const by = Math.min(...rooms.map((r) => r.on), Math.max(...rooms.map((r) => -r.back), to - cut));
       if (!by) throw new CommandError(`The edge at ${ctx.at(cut)} cannot go ${to > cut ? 'later' : 'earlier'}.`, 'There is no more footage there, or another clip is in the way.');
       if (by !== to - cut) ctx.note(`Stopped at ${ctx.at(cut + by)}, where the footage ends or the next clip begins.`);
+      const videoWas = storyEnd(ctx.seq);
       for (const { left, right } of cuts) {
         if (left) trimTail(left, by, ctx.fps);
         if (right) trimHead(right, by, ctx.fps);
       }
+      // Where a shot of the main track changed, that is seen to after the edit.
+      if ([...tracks].some((t) => t.kind === 'video') && ![...tracks].some((t) => t.id === main?.id) && storyEnd(ctx.seq) !== videoWas) endMusic(ctx, videoWas);
       return { cut: ctx.seconds(cut + by), was: ctx.seconds(cut), clipIds: cuts.flatMap((c) => [c.left?.id, c.right?.id]).filter((id) => id !== undefined) };
     },
   }),

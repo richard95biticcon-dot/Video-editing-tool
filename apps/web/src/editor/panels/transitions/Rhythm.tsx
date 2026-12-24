@@ -8,7 +8,7 @@ import { showError, toast } from '../../../state/app';
 import { getSequence, run, undo, useProject, useProjectStore, useSequence } from '../../../state/project';
 import { askCopilot, openLeft } from '../../../state/view';
 import { Button, Row, Segmented, Select, SliderNumber, Toggle } from '../../../ui';
-import { coverJumps, useJumpsToHide } from '../../cameras/actions';
+import { coverJumps, useEntrances, useJumpsToHide } from '../../cameras/actions';
 import { openMontage } from '../../montage/open';
 import { findBeats, useListening } from '../listen';
 import { PanelBody, Section } from '../parts';
@@ -26,6 +26,7 @@ export const Rhythm = () => (
     <Beat />
     <PunchIns />
     <Jumps />
+    <NewVoices />
     <Section title="Pace" about="The copilot watches the edit and says where it drags.">
       <Button variant="aiSoft" icon={<Sparkles size={13} />} onClick={() => askCopilot(PACE, true)}>Ask where it drags</Button>
     </Section>
@@ -155,6 +156,21 @@ function Jumps() {
           (jumps.length > 0 || !hideable.length) && `${plural(jumps.length, 'jump')}${hideable.length ? ' to smooth' : ''}${chosen.length ? ' in the selection' : ''}${smooth.length ? `, ${smooth.length} smooth` : ''}`,
           hideable.length > 0 && `${plural(hideable.length, 'jump')} that another camera can hide`,
         ].filter(Boolean).join(', ')}</p>
+      </div>
+    </Section>
+  );
+}
+
+function NewVoices() {
+  const { follows } = useCuts();
+  const { cuts, led } = useEntrances();
+  return (
+    <Section title="Heard first, then seen" about="Where somebody else begins to speak, their voice comes first and their picture a moment later (J cuts). A conversation looks less like a machine cut it.">
+      <Row label="Picture after" title="How long after the first word whoever says it is seen"><SliderNumber label="How long after the first word whoever says it is seen" value={follows} min={0.05} max={1} step={0.05} digits={2} unit="s" onChange={(value) => setCuts({ follows: value })} /></Row>
+      <div className={css.go}>
+        <Button disabled={!cuts} onClick={() => run('voice_first', { seconds: follows })}>Let the voice come first</Button>
+        {led > 0 && <Button variant="ghost" onClick={() => run('voice_first', { seconds: 0 })}>Take it off</Button>}
+        <p>{cuts ? `${plural(cuts, 'cut')} to somebody else who speaks${led ? `, ${led === cuts ? 'all' : led} with the voice first` : ''}` : 'Nobody else begins to speak at a cut here.'}</p>
       </div>
     </Section>
   );

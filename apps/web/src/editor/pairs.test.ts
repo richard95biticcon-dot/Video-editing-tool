@@ -54,6 +54,18 @@ describe('what a selection means', () => {
   });
 });
 
+describe('a recorder beside the cameras', () => {
+  it('is the sound of every shot it is linked to', () => {
+    run('cut_cameras', {
+      recordings: [{ assetId: 'ast_talk', at: 0 }, { assetId: 'ast_voice', at: 0 }], shots: [{ assetId: 'ast_talk', start: 0, end: 4 }, { assetId: 'ast_talk', start: 6, end: 9 }], sounds: ['ast_voice'],
+    });
+    const [shots, sounds] = ['main', 'voice'].map((role) => seq().tracks.find((t) => t.role === role)!.clips.map((c) => c.id)) as [string[], string[]];
+    expect(seen([shots[0]!, sounds[0]!])).toEqual({ clips: [shots[0]], heard: [[sounds[0]]] });
+    expect(seen(shots)).toEqual({ clips: shots, heard: sounds.map((id) => [id]) });
+    expect(pickedWith(project, clip(sounds[1]!))).toEqual({ ids: expect.arrayContaining([shots[1], sounds[1]]), apart: false });
+  });
+});
+
 describe('what a click selects', () => {
   it('is the shot together with its sound', () => {
     for (const id of [shot, sound]) {

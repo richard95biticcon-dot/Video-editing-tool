@@ -91,14 +91,15 @@ export const soundTools = [
       hear: z.array(id).optional().describe('The recordings that are heard. Left out: the microphones, or else the first camera.'),
       shortestShot: z.number().min(1).max(20).default(2),
       wideEvery: z.number().min(0).max(600).default(30).describe('Seconds between two views of everybody. 0: only where nobody else can be shown.'),
+      voiceFirst: z.number().min(0).max(1).default(0).describe('Seconds that whoever begins to speak is heard before they are seen. 0.2 looks less mechanical.'),
       name: z.string().min(1).max(200).optional(),
     }),
     changes: true,
     title: ({ cameras }) => `Cutting between ${cameras.length} cameras`,
-    async run({ cameras, by, microphones = [], transcriptOf, hear, shortestShot, wideEvery, name }, { how, signal }) {
+    async run({ cameras, by, microphones = [], transcriptOf, hear, shortestShot, wideEvery, voiceFirst, name }, { how, signal }) {
       const { fits, ...made } = await cutCameras({
         cameras: cameras.map(({ assetId, shows }) => ({ assetId, shows: shows === 'everybody' ? [] : [by === 'mouths' ? assetId : shows] })),
-        by: wayOf(by, cameras, microphones, transcriptOf), sounds: hear ?? (by === 'microphones' ? microphones : [cameras[0]!.assetId]), rhythm: { shortest: shortestShot, wideEvery }, ...(name ? { name } : {}),
+        by: wayOf(by, cameras, microphones, transcriptOf), sounds: hear ?? (by === 'microphones' ? microphones : [cameras[0]!.assetId]), rhythm: { shortest: shortestShot, wideEvery }, voiceFirst, ...(name ? { name } : {}),
       }, { run: how, signal });
       return { text: `${plural(made.shots, 'shot')} in ${made.seconds.toFixed(1)}s, on the new sequence ${made.sequenceId} "${getProject().sequences[made.sequenceId]!.name}", which is open now. ${sureness(fits)}`, clipIds: [] };
     },

@@ -231,10 +231,10 @@ function TaskGroup({ task, capability, clip, asset }: TaskProps) {
   const lips = capability === 'lipsync';
   const voice = capability === 'clean-voice' || capability === 'change-voice';
   const split = capability === 'split-sound';
-  const seq = useSequence((s) => s);
-  const assets = useProject((p) => p.assets);
+  const [project, seq] = [useProject((p) => p), useSequence((s) => s)];
+  const { assets } = project;
   // A voice is changed where it is heard, which can be a clip of its own.
-  const heard = voice ? voiceClip(seq, assets, clip) : clip;
+  const heard = voice ? voiceClip(project, seq, clip) : clip;
   const source = assets[heard.assetId ?? ''] ?? asset;
   const others = useMemo(() => (voice ? clipsHeardWith(seq, source.id) : split ? clipsOf(seq, assets, source.id) : []).filter((c) => c.id !== heard.id), [voice, split, seq, assets, source.id, heard.id]);
   const stretch = others.length ? stretchOf([heard, ...others], exactFps(fps)) : null;

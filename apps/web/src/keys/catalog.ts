@@ -106,6 +106,7 @@ export const ACTIONS: readonly KeyAction[] = [
     ['louder', 'alt+=', 'Louder by 1 dB', 'too quiet volume turn up raise increase gain level sound voice music'],
     ['quieter', 'alt+-', 'Quieter by 1 dB', 'too loud volume turn down lower decrease gain level sound voice music'],
     ['speed', '', 'Set the speed', 'duration rate retime slow motion fast percent type number'],
+    ['length', '', 'Set how long it lasts', 'duration change clip length seconds longer shorter type number photo title still each all'],
     ['group', 'mod+g', 'Group', 'together join move as one'],
     ['ungroup', 'mod+shift+g', 'Ungroup', 'separate release'],
     ['link', '', 'Link or unlink', 'join sync tie release picture and sound'],

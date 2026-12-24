@@ -1,4 +1,5 @@
 /** What the cuts panel shows. It stays as it was left while other panels are open. */
+import { FOLLOWS } from '@cutroom/core';
 import { create } from 'zustand';
 import { useProjectStore } from '../../../state/project';
 import { currentFrame } from '../../../state/transport';
@@ -18,9 +19,11 @@ interface CutsState {
   within: number;
   strength: number;
   sentences: boolean;
+  /** Seconds from the first word of a new voice to its picture. */
+  follows: number;
 }
 
-export const useCuts = create<CutsState>(() => ({ tab: 'transitions', scope: 'cut', stepped: null, beatTrack: null, every: '1', within: 0.4, strength: 1, sentences: false }));
+export const useCuts = create<CutsState>(() => ({ tab: 'transitions', scope: 'cut', stepped: null, beatTrack: null, every: '1', within: 0.4, strength: 1, sentences: false, follows: FOLLOWS }));
 export const setCuts = useCuts.setState;
 
 let chosenAt = 0;

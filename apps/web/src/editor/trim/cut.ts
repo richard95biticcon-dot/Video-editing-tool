@@ -1,6 +1,6 @@
 /** What the view of a cut shows and what its keys do, worked out from the project alone. */
 import {
-  CommandError, clipEnd, exactFps, findClip, framesToSeconds, handles, isKeptClosed, runCommand, shotOfSound, soundLead, soundsOf, soundWithin, type Clip, type Project, type Sequence,
+  CommandError, clipEnd, exactFps, findClip, framesToSeconds, handles, heardWith, isKeptClosed, runCommand, shotOfSound, soundLead, soundWithin, type Clip, type Project, type Sequence,
 } from '@cutroom/core';
 import type { Edit, Focus } from '../../state/project';
 import { currentCut, edgeOf, joined, picturesOf, placesOf, sameCut, type Cut } from '../panels/transitions/cuts';
@@ -35,7 +35,7 @@ export function canPart(project: Project, { track, before, after }: Cut): boolea
   // The first shot of a track without gaps would leave a hole.
   if (!before && isKeptClosed(seq, track)) return false;
   const clips = [before, after].filter((clip) => clip !== null);
-  return clips.some((clip) => (track.kind === 'audio' ? shotOfSound(seq, project.assets, clip) : soundWithin(clip, project.assets) || soundsOf(seq, project.assets, clip).length > 0));
+  return clips.some((clip) => (track.kind === 'audio' ? shotOfSound(seq, project.assets, clip) : soundWithin(clip, project.assets) || heardWith(project, seq, clip).length > 0));
 }
 
 export function sidesOf(project: Project, cut: Cut): Side[] {
@@ -48,7 +48,7 @@ export function leadAt(project: Project, { track, before, after }: Cut): number 
   if (!before || !after) return 0;
   const seq = open(project);
   const [first, next] = track.kind === 'audio' ? [shotOfSound(seq, project.assets, before), shotOfSound(seq, project.assets, after)] : [before, after];
-  return first && next && clipEnd(first) === next.start ? soundLead(seq, project.assets, first, next) : 0;
+  return first && next && clipEnd(first) === next.start ? soundLead(project, seq, first, next) : 0;
 }
 
 const pairOf = ({ at, before, after }: Cut, left: boolean, right: boolean): Pair => [{ frame: at - 1, clip: before, edge: 'end', moves: left && before !== null }, { frame: at, clip: after, edge: 'start', moves: right && after !== null }];

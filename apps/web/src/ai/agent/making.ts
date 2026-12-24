@@ -460,7 +460,7 @@ export const makingTools = [
       const seq = getSequence();
       const clip = findClip(seq, clipId)?.clip;
       // A voice may be heard in a clip of its own, linked to the picture, and in every other clip of its recording.
-      const own = clip && [clip, voiceClip(seq, getProject().assets, clip)].find((c) => c.assetId === made.id);
+      const own = clip && [clip, voiceClip(getProject(), seq, clip)].find((c) => c.assetId === made.id);
       const shown = everywhere ? clipsHeardWith(seq, made.id) : own ? [own] : [];
       const file = `${made.id}, ${lengthOf(made)}`;
       if (!shown.length) return { text: `Done: ${file}. The clip was changed in the meantime, so it does not show it.`, clipIds: [clipId] };
