@@ -56,6 +56,7 @@ it('gives the problem to whoever the line is about', () => {
   const say = (template: string) => sayFor(template, facts.slots, facts);
   expect(say('If you can live with {pain}, keep your money.')).toBe('If you can live with sprays giving you a headache, keep your money.');
   expect(say("I told everyone I'd fixed {pain}. I hadn't.")).toBe("I told everyone I'd fixed sprays giving me a headache. I hadn't.");
+  expect(say('My whole plan for {pain} was denial.')).toBe('My whole plan for sprays giving me a headache was denial.');
   expect(say("If you're dealing with {pain}, there's one thing I'd stop doing today.")).toContain('giving you a headache');
   expect(say('I want {outcome}.')).toBeNull();
 });

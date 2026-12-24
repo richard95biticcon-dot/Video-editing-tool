@@ -149,7 +149,7 @@ function agree(template: string, values: Partial<Record<string, string[]>>, turn
 
 /** In a line in which somebody talks about themselves, the problem and the wish are theirs and not the viewer's: "I told everyone I'd fixed …". */
 function toldBy(template: string, values: Partial<Record<string, string[]>>): Partial<Record<string, string[]>> {
-  if (!/\b(?:I|my|me)\b/.test(template) || /\byou/i.test(template)) return values;
+  if (!/\b(?:I|[Mm]y|[Mm]e)\b/.test(template) || /\byou/i.test(template)) return values;
   return { ...values, pain: values.pain?.map(toMe) ?? [], outcome: values.outcome?.map(toMe) ?? [] };
 }
 
