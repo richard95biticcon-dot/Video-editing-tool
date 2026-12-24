@@ -4,6 +4,8 @@ const STEP = 24;
 const EDGE = 16;
 const PRESSED = 'button, a[href], input, textarea, select, label, summary, [role="button"], [role="slider"], [role="checkbox"], [role="radio"], [role="tab"], [role="option"], [role="menuitem"], [contenteditable="true"]';
 const ON_TOP = '[role="dialog"], [role="menu"], [role="listbox"], [data-radix-popper-content-wrapper]';
+/** A button, at every point that is looked at. */
+const PRESS = 10;
 /** A selected clip: somebody is about to work on it. */
 const CHOSEN = 6;
 /** Larger than this, in square pixels, there is enough left to press beside a message: a tile, a card. */
@@ -55,16 +57,22 @@ function costAt(x: number, y: number, known: Map<Element, number>): number {
   const pressed = under.closest(PRESSED);
   const { width, height } = (pressed ?? under).getBoundingClientRect();
   const clip = under.closest('[data-clip]');
-  const cost = pressed ? (width * height > LARGE ? 2 : 10) : clip?.matches('[data-selected]') ? CHOSEN : clip || under instanceof HTMLCanvasElement || under instanceof HTMLVideoElement ? 1 : 0;
+  const cost = pressed ? (width * height > LARGE ? 2 : PRESS) : clip?.matches('[data-selected]') ? CHOSEN : clip || under instanceof HTMLCanvasElement || under instanceof HTMLVideoElement ? 1 : 0;
   known.set(under, cost);
   return cost;
 }
 
+export interface Place {
+  left: number;
+  /** At the top of the window, and not at the bottom. */
+  high: boolean;
+}
+
 /**
- * The left edge for a stack of messages at the bottom of the window: as far to the right as there is room, and at first away from where somebody pressed last. `now` is
- * kept unless another place is clearly better.
+ * Where a stack of messages goes: at the bottom of the window, as far to the right as there is room, and at first away from where somebody pressed last. At the top when
+ * there would be something to press below it everywhere. `now` is kept unless another place is clearly better.
  */
-export function quietPlace(stack: HTMLElement, now: number | null, last: Pressed | null = null): number {
+export function quietPlace(stack: HTMLElement, now: Place | null, last: Pressed | null = null): Place {
   const { width, height } = stack.getBoundingClientRect();
   const known = new Map<Element, number>();
   const timeline = timelineCost();
@@ -73,21 +81,27 @@ export function quietPlace(stack: HTMLElement, now: number | null, last: Pressed
   const furthest = Math.max(EDGE, window.innerWidth - EDGE - width);
   // Counted from the right, so that the first place is exactly in the corner.
   const start = furthest % STEP;
-  const costs = Array.from({ length: Math.floor((furthest - start) / STEP) + Math.ceil(width / STEP) + 1 }, (_, i) => {
+  const wide = Math.ceil(width / STEP) + 1;
+  const columns = Array.from({ length: Math.floor((furthest - start) / STEP) + wide }, (_, i) => Math.min(start + i * STEP, window.innerWidth - 2));
+  const rows: Partial<Record<'low' | 'high', number[]>> = {};
+  const costsOf = (high: boolean): number[] => (rows[high ? 'high' : 'low'] ??= columns.map((x) => {
     let sum = 0;
-    const x = Math.min(start + i * STEP, window.innerWidth - 2);
-    for (let y = window.innerHeight - EDGE - 6; y > window.innerHeight - EDGE - height; y -= 14) {
+    for (let from = EDGE + 6; from < EDGE + height; from += 14) {
+      const y = high ? from : window.innerHeight - from;
       // Later on, whoever moves towards a message wants to press something in it.
       const working = now === null && last && Math.hypot(x - last.x, y - last.y) < NEAR;
       sum += (timeline(x, y) ?? costAt(x, y, known)) + (working ? 6 : 0);
     }
     return sum;
-  });
+  }));
+  const bestOf = (high: boolean) => ({ high, ...cheapest(costsOf(high), wide) });
+  let best = bestOf(false);
+  if (best.cost >= PRESS) {
+    const above = bestOf(true);
+    if (above.cost + PRESS <= best.cost) best = above;
+  }
+  const from = now && Math.round((now.left - start) / STEP);
+  const stays = now && from !== null && costsOf(now.high).slice(from, from + wide).reduce((a, b) => a + b, 0) - best.cost < WORTH_IT;
   delete stack.dataset.aside;
-  const wide = Math.ceil(width / STEP) + 1;
-  const best = cheapest(costs, wide);
-  const left = Math.max(EDGE, start + best.at * STEP);
-  if (now === null) return left;
-  const from = Math.round((now - start) / STEP);
-  return costs.slice(from, from + wide).reduce((a, b) => a + b, 0) - best.cost < WORTH_IT ? now : left;
+  return stays ? now : { left: Math.max(EDGE, start + best.at * STEP), high: best.high };
 }

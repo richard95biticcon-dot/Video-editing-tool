@@ -2,6 +2,7 @@
 import { shotAt, shotParts, type Clip } from '@cutroom/core';
 import { getProject, getSequence, run } from '../state/project';
 import type { MenuEntry } from '../ui';
+import { hasOthers, onEndCard, openSharing } from './endCard/sharing';
 import { secondsOf } from './timeline/view';
 
 const middle = (clip: Clip): number => clip.start + Math.floor(clip.duration / 2);
@@ -30,6 +31,7 @@ export function tidyEntries(clips: Clip[]): MenuEntry[] {
   const ids = clips.map((c) => c.id);
   return [
     shot && { label: shot.card ? 'Arrange this card' : 'Arrange what lies on this shot', run: () => void run('arrange_shot', { at: secondsOf(shot.at) }) },
+    hasOthers() && onEndCard(ids) && { label: 'Same end card in other videos', run: () => openSharing() },
     clips.length > 0 && clips.every((c) => c.text || c.caption) && { label: 'Make it readable', run: () => makeReadable(ids) },
     clips.length > 0 && clips.every((c) => c.caption) && { label: 'Put captions in the clear', run: clearCaptions },
   ];

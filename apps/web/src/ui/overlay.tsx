@@ -5,7 +5,7 @@ import { useShownKey } from '../keys/store';
 import { printCombo } from '../lib/shortcuts';
 import { closeToast, holdToasts, useApp } from '../state/app';
 import css from './overlay.module.css';
-import { quietPlace, type Pressed } from './quiet';
+import { quietPlace, type Place, type Pressed } from './quiet';
 
 function Key({ of }: { of: string }) {
   const key = useShownKey(of);
@@ -214,15 +214,15 @@ export function Toasts() {
   const toasts = useApp((s) => s.toasts);
   const stack = useRef<HTMLDivElement>(null);
   const pressed = useRef<Pressed | null>(null);
-  const [left, setLeft] = useState<number | null>(null);
+  const [place, setPlace] = useState<Place | null>(null);
   useEffect(() => {
     const note = ({ clientX: x, clientY: y }: PointerEvent) => (pressed.current = { x, y });
     window.addEventListener('pointerup', note, true);
     return () => window.removeEventListener('pointerup', note, true);
   }, []);
   useLayoutEffect(() => {
-    if (!toasts.length) return setLeft(null);
-    const settle = () => stack.current && !stack.current.matches(':hover') && setLeft((now) => quietPlace(stack.current!, now, pressed.current));
+    if (!toasts.length) return setPlace(null);
+    const settle = () => stack.current && !stack.current.matches(':hover') && setPlace((now) => quietPlace(stack.current!, now, pressed.current));
     settle();
     // A window or a list that opens meanwhile may have its buttons right there.
     const again = setInterval(settle, 600);
@@ -237,7 +237,7 @@ export function Toasts() {
     return () => document.removeEventListener('visibilitychange', seen);
   }, []);
   return (
-    <div ref={stack} className={css.toasts} style={left === null ? undefined : { left }} role="status" aria-live="polite" onPointerEnter={() => holdToasts(true)} onPointerLeave={() => holdToasts(document.hidden)}>
+    <div ref={stack} className={css.toasts} data-high={place?.high || undefined} style={place ? { left: place.left } : undefined} role="status" aria-live="polite" onPointerEnter={() => holdToasts(true)} onPointerLeave={() => holdToasts(document.hidden)}>
       {toasts.map((t) => {
         const Icon = TOAST_ICONS[t.tone];
         return (

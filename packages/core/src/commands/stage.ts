@@ -119,7 +119,7 @@ function bringAlong({ keyframes }: Clip, { x, y, scale }: Seat): void {
 }
 
 /** Every thing to its place. It remembers that place, so that one can tell later whether somebody has moved it. */
-function seat(project: Project, seq: Sequence, shot: Shot): void {
+export function seat(project: Project, seq: Sequence, shot: Shot): void {
   for (const place of seatsFor(project, seq, shot)) {
     const { clipId, x, y, scale, width, size } = place;
     const { clip } = findClip(seq, clipId)!;

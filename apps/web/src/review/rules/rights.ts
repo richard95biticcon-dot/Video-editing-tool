@@ -1,8 +1,8 @@
 /** May this media be used here, and does it have to be said where it comes from? */
-import { brandStyle, clearPlace, clipEnd, DEFAULT_TEXT_STYLE, inTheWay, makeClip, mergeStyle, requiredLines, takenBy, titlePreset, type Asset } from '@cutroom/core';
+import { brandStyle, clearPlace, clipEnd, DEFAULT_TEXT_STYLE, inTheWay, makeClip, mergeStyle, requiredLines, takenBy, titlePreset, wantsCredit, type Asset } from '@cutroom/core';
 import { PLATFORMS } from '@cutroom/core/marketing';
 import { appName, type Context, type Rule, type Use } from '../context';
-import { creditedPosts, creditText, isCredited, wantsCredit } from '../credits';
+import { creditedPosts, creditText, isCredited } from '../credits';
 import type { Finding } from '../finding';
 import { languageOf, openSentence, saysSo } from '../openness';
 import { lasts, listed, quote } from '../say';

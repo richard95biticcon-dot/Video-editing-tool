@@ -416,7 +416,7 @@ const filling = (project: Project, seq: Sequence, { at, words }: Cover): Clip | 
   });
 
 /** Covers stay with what they show: after an edit that moved, cut or removed clips they stand where that moment is now. */
-export function carryCovers(before: Project, after: Project): Project {
+export function carryCovers(before: Project, after: Project, became?: ReadonlyMap<string, readonly string[]>): Project {
   const moves = Object.values(after.sequences).flatMap((seq) => {
     const { cover } = seq;
     const old = before.sequences[seq.id];
@@ -424,8 +424,8 @@ export function carryCovers(before: Project, after: Project): Project {
     if (!cover || cover.gone || !old || old.tracks === seq.tracks || old.cover?.at !== cover.at) return [];
     const [then, now] = [footprintOf(pictured(before, old, cover.words)), pictured(after, seq, cover.words)];
     const shown = filling(before, old, cover);
-    const { at, gone } = placesIn(shown ? { ...then, clips: then.clips.filter((c) => c.id === shown.id) } : then, now)(cover.at);
-    if (gone) return [{ id: seq.id, at: placesIn(then, now)(cover.at).at, gone }];
+    const { at, gone } = placesIn(shown ? { ...then, clips: then.clips.filter((c) => c.id === shown.id) } : then, now, became)(cover.at);
+    if (gone) return [{ id: seq.id, at: placesIn(then, now, became)(cover.at).at, gone }];
     return at === cover.at ? [] : [{ id: seq.id, at }];
   });
   if (!moves.length) return after;

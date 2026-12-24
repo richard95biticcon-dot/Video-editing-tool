@@ -1,9 +1,9 @@
 /** A record to keep with a finished video: what was made with AI, and where everything else came from. */
-import { clipEnd, isMadeByAi, type Asset, type Project, type Sequence } from '@cutroom/core';
+import { clipEnd, isMadeByAi, wantsCredit, type Asset, type Project, type Sequence } from '@cutroom/core';
 import { APP_NAME } from '../brand';
 import { clock, plural } from '../lib/format';
 import { readContext, type Context, type Use } from './context';
-import { creditOf, creditText, wantsCredit } from './credits';
+import { creditOf, creditText } from './credits';
 import { listed, quote } from './say';
 import { disclosure, usedMedia } from './rules/rights';
 

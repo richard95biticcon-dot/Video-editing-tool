@@ -1,4 +1,4 @@
-import { allClips, exactFps, holdsSequence, sequenceDuration } from '@cutroom/core';
+import { allClips, exactFps, holdsSequence, mainTrack, sequenceDuration } from '@cutroom/core';
 import {
   AlignHorizontalJustifyStart, ArrowRightFromLine, ChevronDown, CornerLeftUp, Diamond, Flag, ListVideo, Magnet, Maximize2, MousePointer2, MoveHorizontal, Plus, Rows3, Scissors, SplitSquareHorizontal,
   StretchHorizontal, Trash2, UnfoldHorizontal, ZoomIn, ZoomOut,
@@ -16,6 +16,7 @@ import { Button, IconButton, Menu, Slider, type MenuEntry } from '../../ui';
 import { addMarker, addTransition, deleteTimeline, remove, split, toggleClosedUp, zoomToFit } from '../actions';
 import { findOnTimeline } from '../goTo';
 import { dubLabel, openDub } from '../dub/work';
+import { openSharing } from '../endCard/sharing';
 import { markedPart, ownVideoEntries } from '../passage';
 import { copyInShape } from '../shape';
 import { openShorter } from '../shorter/ShorterDialog';
@@ -110,6 +111,7 @@ export function sequenceEntries(): MenuEntry[] {
     { label: 'Texts for the post', run: () => openPosting(seq.id) },
     inside.length > 0 && { label: 'Put another one in here', items: inside.slice(0, 30).map((s) => ({ label: s.name, run: () => putIn(s.id) })) },
     all.length > 1 && { label: updateLabel(others), run: () => openVersions(seq.id) },
+    all.length > 1 && { label: 'Same end card in other videos', disabled: !mainTrack(seq)?.clips.length, why: 'It has no shots yet.', run: () => openSharing(seq.id) },
     { label: 'What changed', run: () => openCompare() },
     'line',
     { label: `Delete "${seq.name}"`, tone: 'danger', disabled: all.length === 1, why: 'A project needs one timeline at least.', run: () => deleteTimeline(seq.id) },

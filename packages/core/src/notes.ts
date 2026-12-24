@@ -204,7 +204,7 @@ export function forgetRemarks(seq: Sequence): void {
  * Remarks stay with what they are about: after an edit that moved, cut or removed clips, they stand where that moment is now. What an edit did to
  * a remark itself is left as it is.
  */
-export function carryRemarks(before: Project, after: Project): Project {
+export function carryRemarks(before: Project, after: Project, became?: ReadonlyMap<string, readonly string[]>): Project {
   const changed = Object.values(after.sequences).filter((seq) => {
     const old = before.sequences[seq.id];
     return old && old.tracks !== seq.tracks && remarksOf(seq).length > 0;
@@ -212,7 +212,7 @@ export function carryRemarks(before: Project, after: Project): Project {
   const moves = changed.flatMap((seq) => {
     const old = before.sequences[seq.id]!;
     const known = new Map(old.markers.map((m) => [m.id, m]));
-    const place = placesIn(footprintOf(old), seq);
+    const place = placesIn(footprintOf(old), seq, became);
     return remarksOf(seq).flatMap((m) => {
       const was = known.get(m.id);
       if (!was || was.at !== m.at || was.duration !== m.duration) return [];

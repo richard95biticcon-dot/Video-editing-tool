@@ -79,7 +79,7 @@ export const sameTone = (a: string | undefined, b: string | undefined): boolean 
   !!a && !!b && [1, 3, 5].reduce((sum, i) => sum + Math.abs(parseInt(a.slice(i, i + 2), 16) - parseInt(b.slice(i, i + 2), 16)), 0) <= 12;
 
 /** From where to where the same thing is shown without a gap. */
-function stretch(clips: readonly Clip[], clip: Clip): [from: number, to: number] {
+export function stretch(clips: readonly Clip[], clip: Clip): [from: number, to: number] {
   const same = clips.filter((c) => c.enabled && c.kind === clip.kind && c.assetId === clip.assetId && c.sequenceId === clip.sequenceId && c.fill === clip.fill);
   let [from, to] = [clip.start, clipEnd(clip)];
   for (let more = true; more; ) {

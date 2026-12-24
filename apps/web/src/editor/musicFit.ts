@@ -59,7 +59,24 @@ export const useFitting = create<Fitting>(() => ({ listening: {}, ways: {} }));
 
 const setListening = (id: string, on: boolean): void => useFitting.setState(({ listening }) => ({ listening: { ...listening, [id]: on } }));
 
-/** Cuts music so that it ends with the video. The first time, somebody has to listen to it, which is free and takes a few seconds. */
+/** Music can only be cut once somebody has listened to it, which is free and takes a few seconds. False when that did not work, or is going on already. */
+export async function listenTo({ id, name, repeats }: Asset): Promise<boolean> {
+  if (repeats) return true;
+  if (useFitting.getState().listening[id]) return false;
+  const project = getProject().id;
+  setListening(id, true);
+  try {
+    await measure(id, ['repeats']);
+  } catch (error) {
+    showError(error, `Could not listen to "${name}".`);
+    return false;
+  } finally {
+    setListening(id, false);
+  }
+  return getProject().id === project;
+}
+
+/** Cuts music so that it ends with the video. */
 export async function cutToFit(input: CommandInput<'fit_music'> = {}): Promise<CommandOutput<'fit_music'> | null> {
   const project = getProject();
   const music = input.clipId ? musicOf(project.assets, getSequence(), [input.clipId]) : lastMusic(project.assets, getSequence());
@@ -67,20 +84,7 @@ export async function cutToFit(input: CommandInput<'fit_music'> = {}): Promise<C
     toast('There is no music on the timeline.', { detail: 'Add some from the Audio panel first.' });
     return null;
   }
-  const { asset } = music;
-  if (!asset.repeats) {
-    if (useFitting.getState().listening[asset.id]) return null;
-    setListening(asset.id, true);
-    try {
-      await measure(asset.id, ['repeats']);
-    } catch (error) {
-      showError(error, `Could not listen to "${asset.name}".`);
-      return null;
-    } finally {
-      setListening(asset.id, false);
-    }
-    if (getProject().id !== project.id) return null;
-  }
+  if (!(await listenTo(music.asset))) return null;
   const done = run('fit_music', { ...input, clipId: music.run[0]!.id });
   if (!done) return null;
   const { clipIds, way, ways } = done.output;

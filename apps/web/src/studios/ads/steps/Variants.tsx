@@ -1,7 +1,8 @@
 import { beatTimes, changesIn, derivedFrom, exactFps, hasResults, holdsWork, sequenceDuration, timelinesOf, totalSeconds, whyNotBuilt, type AdVariant, type AdWorkspace, type Change, type Project, type Sequence } from '@cutroom/core';
-import { Check, Download, Info, Languages, Layers2, MoreHorizontal, PenLine, RefreshCw, Scissors, Sheet, Trash2, TriangleAlert } from 'lucide-react';
+import { Check, Copy, Download, Info, Languages, Layers2, MoreHorizontal, PenLine, RefreshCw, Scissors, Sheet, Trash2, TriangleAlert } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { change, openDub } from '../../../editor/dub/work';
+import { hasOthers, openSharing } from '../../../editor/endCard/sharing';
 import { openShorter } from '../../../editor/shorter/ShorterDialog';
 import { openTable } from '../../../editor/table/TableDialog';
 import { ahead, expected, updateLabel } from '../../../editor/versions/update';
@@ -247,6 +248,7 @@ function AdCard({ variant, seq, name, open, marked, wrong, onMark, onAgain }: { 
           { label: 'Make it in another language', icon: <Languages size={14} />, run: here(openDub) },
           { label: 'Fill from a table', icon: <Sheet size={14} />, run: () => openTable(variant.sequenceId) },
           updateEntry(variant.sequenceId),
+          hasOthers() && { label: 'Same end card in other videos', icon: <Copy size={14} />, run: () => openSharing(variant.sequenceId) },
           { label: renewal.label, icon: <RefreshCw size={14} />, ...(renewal.cannot ? { disabled: true, why: renewal.cannot } : {}), run: renewal.run },
           'line',
           { label: 'Remove', icon: <Trash2 size={14} />, tone: 'danger', run: () => remove([variant]) },

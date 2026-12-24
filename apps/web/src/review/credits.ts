@@ -1,8 +1,6 @@
 /** Naming the makers of what was taken from elsewhere, where their licence asks for it. */
 import type { Asset, Sequence } from '@cutroom/core';
 
-export const wantsCredit = ({ rights }: Pick<Asset, 'rights'>): boolean => /\bcc[ -]by|\battribution\b/i.test(rights?.license ?? '');
-
 /** Everything that is known about where it is from. */
 export function creditOf({ name, rights }: Pick<Asset, 'name' | 'rights'>): string {
   return [name, rights?.author && `by ${rights.author}`, rights?.source && `(${rights.source}${rights.license ? `, ${rights.license}` : ''})`, rights?.url].filter(Boolean).join(' ');

@@ -14,6 +14,7 @@ import { Editor } from './editor/Editor';
 import { CamerasHost } from './editor/cameras/CamerasDialog';
 import { CoverHost } from './editor/cover/CoverDialog';
 import { DubHost } from './editor/dub/DubDialog';
+import { useSharing } from './editor/endCard/sharing';
 import { MontageHost } from './editor/montage/MontageDialog';
 import { LineHost } from './editor/paper/LineDialog';
 import { PaperHost } from './editor/paper/PaperDialog';
@@ -42,6 +43,7 @@ import css from './shell/shell.module.css';
 
 const AdsStudio = lazy(() => import('./studios/ads/AdsStudio').then((m) => ({ default: m.AdsStudio })));
 const ClipsStudio = lazy(() => import('./studios/clips/ClipsStudio').then((m) => ({ default: m.ClipsStudio })));
+const EndCardDialog = lazy(() => import('./editor/endCard/EndCardDialog').then((m) => ({ default: m.EndCardDialog })));
 const HelpDialog = lazy(() => import('./help/HelpDialog').then((m) => ({ default: m.HelpDialog })));
 const PostingHost = lazy(() => import('./posting/PostingDialog').then((m) => ({ default: m.PostingHost })));
 const SettingsDialog = lazy(() => import('./settings/SettingsDialog').then((m) => ({ default: m.SettingsDialog })));
@@ -89,6 +91,7 @@ function ProjectPage({ id, mode }: { id: string; mode: Mode }) {
   const open = useProjectStore((s) => s.project?.id === id);
   const posting = usePosting((s) => s.sequenceId !== null);
   const wording = useWording((s) => s.open);
+  const sharing = useSharing((s) => s.fromId !== null);
 
   useLayoutEffect(() => useProjectStore.setState({ inEditor: mode === 'edit' }), [mode]);
   useEffect(() => {
@@ -133,6 +136,7 @@ function ProjectPage({ id, mode }: { id: string; mode: Mode }) {
       <VersionsHost />
       {posting && <Suspense><PostingHost /></Suspense>}
       {wording && <Suspense><WordingDialog /></Suspense>}
+      {sharing && <Suspense><EndCardDialog /></Suspense>}
       <TableHost />
       <CutOutHost />
       <CastingHost />

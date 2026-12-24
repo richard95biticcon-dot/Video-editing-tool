@@ -268,13 +268,17 @@
 
 .toasts {
   position: fixed;
-  /* The left edge comes from quiet.ts: wherever a message covers the least. */
+  /* The place comes from quiet.ts: wherever a message covers the least. */
   bottom: 16px;
   display: flex;
   flex-direction: column;
   gap: 8px;
   z-index: 90;
   width: 340px;
+}
+.toasts[data-high] {
+  top: 16px;
+  bottom: auto;
 }
 .toasts[data-aside],
 .toasts[data-aside] * {

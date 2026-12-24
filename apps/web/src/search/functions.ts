@@ -132,7 +132,7 @@ function rowsOf(kind: 'clip' | 'track', offered: Choice[], known: Known, more: (
 function clipMenu(): Entry[] {
   const ids = targets();
   const found = ids[0] ? findClip(getSequence(), ids[0]) : null;
-  const offered = found ? flat(clipEntries(found.clip, found.track, ids)).filter((e) => !e.shortcut && !/^(Transition from|Fade or wipe|Macros: |Compare )/.test(e.label)) : [];
+  const offered = found ? flat(clipEntries(found.clip, found.track, ids)).filter((e) => !e.shortcut && !/^(Transition from|Fade or wipe|Macros: |Compare |Same end card)/.test(e.label)) : [];
   const detail = found && !selectedIds().length ? `On "${found.clip.name}"` : undefined;
   return under('Clip', MousePointerClick, rowsOf('clip', offered, CLIP_MENU, ({ run, checked }) => ({ detail: checked ? (detail ? `${detail}, on now` : 'On now') : detail, run: () => {
     if (!selectedIds().length) select(ids);
@@ -159,6 +159,7 @@ function trackEntries(): Entry[] {
 const OWN_VIDEO = 'passage section part extract excerpt subclip range between in and out points separate own video new sequence teaser';
 const TIMELINE_WORDS: [RegExp, string][] = [
   [/^New sequence/, 'create timeline vertical square wide landscape portrait'], [/^Copy into another shape: 16/, 'duplicate resize aspect ratio reformat version youtube landscape tv wide horizontal'], [/^Copy into another shape: 9/, 'duplicate resize aspect ratio reformat version tiktok reels shorts stories vertical upright portrait'], [/^Copy into another shape: 1:/, 'duplicate resize aspect ratio reformat version instagram linkedin feed square'], [/^Copy into another shape/, 'duplicate resize aspect ratio reformat version instagram feed tall'], [/^Duplicate/, 'copy sequence version'], [/^Rename/, 'name title call video clip episode'],
+  [/^Same end card/, 'closing card outro logo button cta offer address share copy put into every ad all versions videos everywhere at once sign-off larger longer'],
   [/^Shorter/, 'cutdown cut down 30 15 6 second seconds make it shorter shorten trim length'], [/^Put another/, 'nest nested compound combine join merge timelines intro outro end card insert sequence'], [/^(Another language|Lines in)/, 'translate dub dubbing localise localize foreign say again correct'], [/^Fill from a table/, 'excel csv spreadsheet price list catalogue products batch data template variables fields'], [/^Texts for the post/, 'post text caption description title hashtags primary text headline ad copy copywriting write social tiktok instagram youtube facebook meta linkedin what to write beside the video show notes shownotes episode podcast'], [/^Update/, 'versions variants bring changes'], [/^Marked part/, OWN_VIDEO], [/^What changed/, 'compare difference diff before after earlier version versions side by side wipe take back revert what did i change'], [/^Delete/, 'remove sequence'],
 ];
 

@@ -174,8 +174,8 @@ function bodyOf(ctx: CommandContext, part: Sequence, cut: number): { lying: { tr
   return { lying };
 }
 
-/** An edition of both parts. What is not known of the one it comes from is left out. */
-const edition = (opening: number | undefined, body: number | undefined): Edition => ({ ...(opening === undefined ? {} : { opening }), ...(body === undefined ? {} : { body }) });
+/** With an opening of its own. What is not known of the one the rest comes from is left out. */
+const edition = (opening: number | undefined, { body, card }: Edition = {}): Edition => ({ ...(opening === undefined ? {} : { opening }), ...(body === undefined ? {} : { body }), ...(card === undefined ? {} : { card }) });
 
 interface Taken {
   /** Seconds of its own opening that stay, and of what is new. */
@@ -259,14 +259,14 @@ function giveBody(ctx: CommandContext, source: Sequence, target: Sequence, keeps
   if (target.outPoint !== null && target.outPoint > end) target.outPoint = null;
   Object.assign(target, {
     background: source.background, loudness: source.loudness, masterVolume: source.masterVolume,
-    built: { ...handedOn(source, target, true), took: edition(target.built?.took?.opening, (other ? source.edition : source.built?.took)?.body) },
+    built: { ...handedOn(source, target, true), took: edition(target.built?.took?.opening, other ? source.edition : source.built?.took) },
   });
   takeBuses(target, source);
   refit(ctx, target, [...fresh], source, captionsThere);
   if (other) keepWhole(ctx.project, target, [...fresh], whole);
   const placed = putAgain(ctx.project, was, target, { fresh: keeps ? [...fresh] : [], theirs, sameFrame: !other });
   // With things in places of its own it is another one than that.
-  target.edition = edition(target.edition?.opening, placed ? ctx.now : source.edition?.body);
+  target.edition = edition(target.edition?.opening, { ...source.edition, ...(placed ? { body: ctx.now } : {}) });
   const script = source.variant?.scriptId;
   if (script && target.variant) {
     target.variant.scriptId = script;
@@ -321,7 +321,7 @@ export function makeAgain(ctx: CommandContext, source: Sequence, target: Sequenc
   if (!sameShape(source, next)) keepWhole(ctx.project, next, all, shownWhole(ctx.project, old));
   keepClear(ctx, old, next, wished);
   const placed = putAgain(ctx.project, old, next, { fresh: all, theirs: { ...next.put }, sameFrame: sameShape(source, next) });
-  if (placed) next.edition = { opening: ctx.now, body: ctx.now };
+  if (placed) next.edition = { ...next.edition, opening: ctx.now, body: ctx.now };
   return { opening: 0, replaced, placed };
 }
 

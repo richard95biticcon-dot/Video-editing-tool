@@ -1,4 +1,4 @@
-import { arrivalFor, emptyBrand, tonesOf, type Arrival } from '@cutroom/core';
+import { arrivalFor, emptyBrand, timelinesOf, tonesOf, type Arrival } from '@cutroom/core';
 import { Film, Layers, Plus, Stamp } from 'lucide-react';
 import { useDeferredValue, useMemo, useState, type ReactNode } from 'react';
 import { BrandButton } from '../../brandkit';
@@ -8,6 +8,7 @@ import { useFindsYours, YourPieces } from '../../shelf';
 import { useProject } from '../../state/project';
 import { openLeft } from '../../state/view';
 import { Button, ColorField, IconButton, Input, Row, Segmented, Toggle } from '../../ui';
+import { cardIn, openSharing } from '../endCard/sharing';
 import { add, addAdjustment, addColor, addSequence, drag } from './elements/apply';
 import { COMBINATIONS, LOGO, SHAPES, type Element } from './elements/build';
 import { ElementCards, useLook } from './elements/ElementCards';
@@ -120,6 +121,8 @@ function Closings({ look, query }: Pick<ShownProps, 'look' | 'query'>) {
     return tonesOf({ data: look.logo.still.getContext('2d')!.getImageData(0, 0, width, height).data, width, height });
   }, [look.logo]);
   const all = useMemo(() => find(query, signOffs({ arrives: cover ? 'cover' : 'logo', line: shown, sound }, cover ? null : logo)), [query, cover, shown, sound, logo]);
+  const project = useProject((p) => p);
+  const shared = useMemo(() => !query && timelinesOf(project).length > 1 && cardIn(project, project.sequences[project.activeSequenceId]!).sure, [query, project]);
   return all.length > 0 && (
     <Section title="Sign-offs" fold="elements sign-offs" about={`${cover ? 'The cover of your podcast' : 'Your logo'} arrives, with your website. A click puts it at the end of the video.`} action={<BrandButton />}>
       {!query && (
@@ -130,6 +133,7 @@ function Closings({ look, query }: Pick<ShownProps, 'look' | 'query'>) {
         </div>
       )}
       <ElementCards all={all} look={look} over="picture" />
+      {shared && <Button size="sm" variant="ghost" title="Puts the end card of this one into the others, fitted to the shape of each" onClick={() => openSharing()}>Same end card in other videos</Button>}
     </Section>
   );
 }

@@ -29,13 +29,13 @@ interface Move extends Pick<Marker, 'id' | 'at' | 'duration'> {
   out?: true;
 }
 
-function movesIn(old: Sequence, seq: Sequence): Move[] {
+function movesIn(old: Sequence, seq: Sequence, became?: ReadonlyMap<string, readonly string[]>): Move[] {
   const known = new Map(old.markers.map((m) => [m.id, m]));
   // What the edit did to one itself is left as it is.
   const markers = seq.markers.filter((m) => isCarried(m) && known.get(m.id)?.at === m.at && known.get(m.id)?.duration === m.duration);
   if (!markers.length || old.fps !== seq.fps || !movedIn(old, seq)) return [];
   const then = footprintOf(old);
-  const place = placesIn(then, seq);
+  const place = placesIn(then, seq, became);
   /** A chapter lasts until the next one that is still there begins, so they are gone through from the last one on. */
   let next = sequenceDuration(seq);
   return markers.sort((a, b) => b.at - a.at).flatMap((m): Move[] => {
@@ -50,10 +50,10 @@ function movesIn(old: Sequence, seq: Sequence): Move[] {
   });
 }
 
-export function carryMarkers(before: Project, after: Project): Project {
+export function carryMarkers(before: Project, after: Project, became?: ReadonlyMap<string, readonly string[]>): Project {
   const moves = Object.values(after.sequences).flatMap((seq) => {
     const old = before.sequences[seq.id];
-    const found = old && old.tracks !== seq.tracks ? movesIn(old, seq) : [];
+    const found = old && old.tracks !== seq.tracks ? movesIn(old, seq, became) : [];
     return found.length ? [{ id: seq.id, found: new Map(found.map((m) => [m.id, m])) }] : [];
   });
   if (!moves.length) return after;

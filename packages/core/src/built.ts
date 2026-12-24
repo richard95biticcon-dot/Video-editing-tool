@@ -8,27 +8,48 @@ import { closingWords } from './ask';
 import { cardTexts } from './cards/table';
 import { workOn } from './clipWork';
 import { ASPECTS, aspectOf } from './defaults';
+import { endCardClips, endCardOf, type EndCard } from './endCard';
 import { voicePart } from './filmed';
+import { GIVE, musicRun } from './musicFit';
 import { clipEnd } from './timeline';
 import { apartFromLayout, byTheApp, captionLayouts, captionsByTheApp, layoutsChanged } from './putByHand';
 import { reviewCard, reviewOf } from './reviews';
-import type { AdHook, AdScript, Asset, Built, BuiltFrom, BuiltPart, Clip, Layout, Product, Project, ProofPoint, Put, ScriptBeat, Sequence, Track, VariantTag } from './types';
+import type { AdHook, AdScript, Asset, Built, BuiltFrom, BuiltPart, Clip, Edition, Layout, Product, Project, ProofPoint, Put, ScriptBeat, Sequence, Track, VariantTag } from './types';
 import { clone, digest } from './util';
-import { openingEnd, originalShape, sameShape } from './versions';
+import { hasVersions, openingEnd, originalShape, sameShape } from './versions';
 
-const PARTS = ['opening', 'body'] as const;
-type Part = (typeof PARTS)[number];
+type Part = keyof Edition;
+/** What there is in a plan. The end card is the last of the story there. */
+const PLANNED = ['opening', 'body'] as const;
+type Planned = (typeof PLANNED)[number];
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Somebody's work
 
-/** Runs across the end of the opening, or begins after it. */
-const reachesInto = (part: Part, clip: Clip, cut: number): boolean => (part === 'opening' ? clip.start < cut : clipEnd(clip) > cut);
+/** A timeline in its three parts: the opening until `cut`, the story after it, and what is on the end card. Without a card the story goes on until the end. */
+interface Parted {
+  seq: Sequence;
+  cut: number;
+  seam: number;
+  card: ReadonlySet<Clip>;
+}
 
-/** When a clip is on in one part, as a text to compare. Places in the body count from where the opening ends, so that a longer opening changes nothing after it. */
-function timesIn(part: Part, clip: Clip, cut: number): string {
-  if (part === 'opening') return `${clip.start} ${clip.sourceIn} ${clipEnd(clip) > cut ? 'on' : clip.duration}`;
-  return `${clip.start < cut ? 'on' : `${clip.start - cut} ${clip.sourceIn}`} ${clipEnd(clip) - cut}`;
+const inParts = (seq: Sequence, card: EndCard | null): Parted => ({ seq, cut: openingEnd(seq), seam: card?.seam ?? Infinity, card: new Set(card ? endCardClips(card) : []) });
+
+/** Runs across the end of the opening, or begins after it. */
+const reachesInto = (part: Planned, clip: Clip, cut: number): boolean => (part === 'opening' ? clip.start < cut : clipEnd(clip) > cut);
+
+/**
+ * When a clip is on in each part it reaches into, as a text to compare. Places count from where the part begins, so that a longer opening changes nothing in
+ * the story, and a longer story nothing on the card.
+ */
+function timesOf(clip: Clip, { cut, seam, card }: Parted): Partial<Record<Part, string>> {
+  const [start, end, own] = [clip.start, clipEnd(clip), card.has(clip)];
+  return {
+    ...(start < cut ? { opening: `${start} ${clip.sourceIn} ${end > cut ? 'on' : clip.duration}` } : {}),
+    ...(end > cut && start < seam && !own ? { body: `${start < cut ? 'on' : `${start - cut} ${clip.sourceIn}`} ${end > seam ? 'on' : end - cut}` } : {}),
+    ...(end > seam || own ? { card: `${start < seam && !own ? 'on' : `${start - seam} ${clip.sourceIn}`} ${end - seam}` } : {}),
+  };
 }
 
 const TIMES: ReadonlySet<string> = new Set(['start', 'duration', 'sourceIn']);
@@ -37,6 +58,25 @@ const heard = ({ background, loudness, masterVolume, buses, width, height, fps }
 const played = ({ id, kind, role, muted, hidden, volume, pan, duck, bus, captionStyle }: Track): unknown => [
   id, kind, role, muted, hidden, volume, pan, duck, bus, captionStyle && { ...captionStyle, y: 0, size: 0, width: 0 },
 ];
+
+/** Music that plays into the end card: what it is, apart from where it was cut and how much faster it runs so that it ends with the video. */
+function songOn({ clips, role }: Track, { seam }: Parted): string | null {
+  const [first, last] = [clips[0], clips.at(-1)];
+  if (role !== 'music' || !first || clipEnd(last!) <= seam || musicRun({ clips }, first).length < clips.length || clips.some((c) => Math.abs(c.speed / first.speed - 1) > GIVE)) return null;
+  return JSON.stringify([first.start, first.assetId, ...new Set(clips.map((c) => JSON.stringify([{ ...c.audio, fadeIn: 0, fadeOut: 0 }, c.enabled])))]);
+}
+
+/** The tracks on which the music is the same and was only cut to another length. */
+function cutToLength(a: Parted, b: Parted): Set<string> {
+  return new Set(b.seq.tracks.flatMap((track) => {
+    const old = a.seq.tracks.find((t) => t.id === track.id);
+    if (!old || old === track) return [];
+    const [was, is] = [songOn(old, a), songOn(track, b)];
+    if (was === null || was !== is || Math.abs(track.clips[0]!.speed / old.clips[0]!.speed - 1) > 2 * GIVE + 1e-6) return [];
+    const cuts = ({ clips }: Track) => clips.map((c) => `${c.sourceIn} ${c.speed}`).join();
+    return cuts(old) !== cuts(track) ? [track.id] : [];
+  }));
+}
 
 interface Changed {
   /** The parts in which something is seen or heard that was not there before, or is somewhere else. */
@@ -48,36 +88,42 @@ interface Changed {
 }
 
 /** What an edit has changed in a timeline. `scenes` are the small moving graphics that have changed inside. */
-function whatChanged(project: Project, old: Sequence, seq: Sequence, scenes: ReadonlySet<string>): Changed {
-  const [was, cut] = [openingEnd(old), openingEnd(seq)];
+function whatChanged(before: Project, project: Project, old: Sequence, seq: Sequence, scenes: ReadonlySet<string>): Changed {
+  const cards = [endCardOf(before, old), endCardOf(project, seq)] as const;
+  // One that has only just come, or is gone, is a change of the story.
+  const both = cards[0] !== null && cards[1] !== null;
+  const [was, is] = [inParts(old, both ? cards[0] : null), inParts(seq, both ? cards[1] : null)];
   const changed: Changed = { parts: new Set(), beyond: new Set(), put: {} };
   const note = (part: Part, beyond: boolean) => {
     changed.parts.add(part);
     if (beyond) changed.beyond.add(part);
   };
-  const clipsOf = ({ tracks }: Sequence) => new Map(tracks.flatMap((t) => t.clips.map((clip) => [clip.id, { clip, on: t.id }] as const)));
-  const [before, now] = [clipsOf(old), clipsOf(seq)];
-  for (const id of new Set([...before.keys(), ...now.keys()])) {
-    const [a, b] = [before.get(id), now.get(id)];
+  const songs = cutToLength(was, is);
+  if (songs.size) note('card', true);
+  const clipsOf = ({ tracks }: Sequence) => new Map(tracks.flatMap((t) => (songs.has(t.id) ? [] : t.clips.map((clip) => [clip.id, { clip, on: t.id }] as const))));
+  const [then, now] = [clipsOf(old), clipsOf(seq)];
+  for (const id of new Set([...then.keys(), ...now.keys()])) {
+    const [a, b] = [then.get(id), now.get(id)];
     if (!a || !b) {
-      for (const part of PARTS) if (reachesInto(part, (a ?? b)!.clip, a ? was : cut)) note(part, true);
+      for (const part of Object.keys(a ? timesOf(a.clip, was) : timesOf(b!.clip, is)) as Part[]) note(part, true);
       continue;
     }
     const inside = scenes.has(b.clip.sequenceId ?? '');
-    if (a.clip === b.clip && was === cut && a.on === b.on && !inside) continue;
+    if (a.clip === b.clip && was.cut === is.cut && was.seam === is.seam && was.card.has(a.clip) === is.card.has(b.clip) && a.on === b.on && !inside) continue;
     const names = Object.keys({ ...a.clip, ...b.clip }) as (keyof Clip)[];
     const same = names.every((name) => TIMES.has(name) || a.clip[name] === b.clip[name]);
     const layouts = same ? [] : layoutsChanged(a.clip, b.clip);
     const beyond = inside || a.on !== b.on || (!same && apartFromLayout(a.clip) !== apartFromLayout(b.clip));
     if (layouts.length && !byTheApp(b.clip)) changed.put[id] = layouts;
-    for (const part of PARTS) {
-      if (!reachesInto(part, a.clip, was) && !reachesInto(part, b.clip, cut)) continue;
-      const moved = timesIn(part, a.clip, was) !== timesIn(part, b.clip, cut);
+    const [from, to] = [timesOf(a.clip, was), timesOf(b.clip, is)];
+    for (const part of Object.keys({ ...from, ...to }) as Part[]) {
+      const moved = from[part] !== to[part];
       if (moved || beyond || layouts.length) note(part, moved || beyond);
     }
   }
-  const used = ({ tracks }: Sequence) => tracks.filter((t) => t.clips.length);
-  if (heard(old) !== heard(seq) || JSON.stringify(used(old).map(played)) !== JSON.stringify(used(seq).map(played))) note('body', true);
+  const used = ({ seq: { tracks }, card }: Parted, onlyCard: boolean) => JSON.stringify(tracks.filter((t) => t.clips.length && t.clips.every((c) => card.has(c)) === onlyCard).map(played));
+  if (heard(old) !== heard(seq) || used(was, false) !== used(is, false)) note('body', true);
+  if (used(was, true) !== used(is, true)) note('card', true);
   for (const track of seq.tracks) {
     const layouts = captionLayouts(old.tracks.find((t) => t.id === track.id) ?? track, track);
     if (!layouts.length) continue;
@@ -89,14 +135,10 @@ function whatChanged(project: Project, old: Sequence, seq: Sequence, scenes: Rea
 }
 
 /** The notes of each part of a timeline. What people have said about it belongs to them. */
-const notesIn = ({ tracks, markers }: Sequence, part: Part): string => {
+const notesIn = ({ tracks, markers }: Sequence, part: Planned): string => {
   const cut = openingEnd({ tracks });
   return JSON.stringify(markers.filter((m) => !m.feedback && m.at < cut === (part === 'opening')).map((m) => (part === 'opening' ? m : { ...m, at: m.at - cut })));
 };
-
-/** Whether there are others that were made from this one, or from the same as it. */
-const hasVersions = (all: readonly Sequence[], seq: Sequence): boolean =>
-  all.some((s) => s !== seq && !s.scene && (s.madeFrom === seq.id || seq.madeFrom === s.id || (seq.variant?.scriptId !== undefined && s.variant?.scriptId === seq.variant.scriptId)));
 
 /** What is known of where somebody has put things, with what they have put somewhere now. */
 function putSince({ put = {}, tracks }: Sequence, more: Record<string, Layout[]>, now: number): Record<string, Put> {
@@ -121,9 +163,10 @@ export function markWork(before: Project, after: Project, { now, copied, work }:
     if (!old || seq.scene || (old === seq && !holdsOne(seq))) return [];
     const [own, watched] = [work && seq.built && old.built === seq.built ? seq.built : null, !copied.has(seq.id) && hasVersions(all, seq)];
     if (!own && !watched) return [];
-    const { parts, beyond, put } = whatChanged(after, old, seq, scenes);
+    const { parts, beyond, put } = whatChanged(before, after, old, seq, scenes);
     const news = watched ? [...parts] : [];
-    const worked = own ? PARTS.filter((part) => !own.worked?.[part] && (beyond.has(part) || (old.markers !== seq.markers && notesIn(old, part) !== notesIn(seq, part)))) : [];
+    const noted = PLANNED.filter((part) => old.markers !== seq.markers && notesIn(old, part) !== notesIn(seq, part));
+    const worked = own ? [...new Set<Part>([...beyond, ...noted])].filter((part) => !own.worked?.[part]) : [];
     const kinds = own?.clip ? workOn(before, after, seq.id).filter((kind) => !own.clip!.work.includes(kind)) : [];
     const moved = work && Object.keys(put).length > 0 ? put : null;
     return news.length || worked.length || kinds.length || moved ? [{ seq, old, news, worked, kinds, moved }] : [];
@@ -160,7 +203,7 @@ export function holdsWork(seq: Pick<Sequence, 'built' | 'tracks' | 'put'>, again
   const cut = against === 'body' ? openingEnd(seq) : 0;
   const own = (id: string): boolean => put[id] !== undefined && !put[id].taken;
   const placed = places === 'lost' && seq.tracks.some((t) => own(t.id) || t.clips.some((c) => own(c.id) && reachesInto('body', c, cut)));
-  return Boolean(worked?.body || (against !== 'body' && worked?.opening) || (against === 'plan' && handed) || placed);
+  return Boolean(worked?.body || worked?.card || (against !== 'body' && worked?.opening) || (against === 'plan' && handed) || placed);
 }
 
 type Holder = Pick<Sequence, 'built' | 'put' | 'width' | 'height'>;
@@ -171,11 +214,12 @@ export function handedOn(source: Holder, to: Holder, kept = false): Built {
   const own = kept ? to.built : undefined;
   // In the same shape it is known in the copy as well where somebody has put things, so it is not lost when that is built again.
   const placed = source.put !== undefined && !sameShape(source, to);
-  const handed = !built || built.handed || placed || (kept ? built.worked?.body : built.worked) || own?.handed;
+  const handed = !built || built.handed === true || placed || built.worked?.body || (!kept && built.worked?.opening) || own?.handed === true;
+  const card = built?.handed || built?.worked?.card;
   // Whether anybody has worked on an opening that nothing is known about cannot be told, so it counts as work.
   const opening = kept && (!own || own.worked?.opening);
   const from = built?.from && (!kept || own?.from) ? { ...built.from, ...(own?.from ? { opening: own.from.opening } : {}) } : null;
-  return clone({ ...(opening ? { worked: { opening: true as const } } : {}), ...(handed ? { handed: true as const } : {}), ...(from ? { from } : {}) });
+  return clone({ ...(opening ? { worked: { opening: true as const } } : {}), ...(handed ? { handed: true as const } : card ? { handed: 'card' as const } : {}), ...(from ? { from } : {}) });
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -296,12 +340,12 @@ export function changesIn(project: Project, seq: Pick<Sequence, 'built' | 'varia
   if (!now) return [];
   const planned = derived ? null : plannedFor(project, variant);
   const beatsOf = { opening: planned?.beats.slice(0, 1), body: planned?.beats.slice(1) };
-  const isNew = (part: Part, what: 'words' | 'voices' | 'pictures') => from[part][what] !== now[part][what] && !(planned && holdsAlready(project, seq, planned.script, beatsOf[part]!, what));
+  const isNew = (part: Planned, what: 'words' | 'voices' | 'pictures') => from[part][what] !== now[part][what] && !(planned && holdsAlready(project, seq, planned.script, beatsOf[part]!, what));
   const [opening, body] = [isNew('opening', 'words'), isNew('body', 'words')];
   const changed: Record<Change, boolean> = {
     hook: opening && Boolean(variant.hookId), script: body || (opening && !variant.hookId),
-    voices: derived?.way !== 'translate' && PARTS.some((part) => isNew(part, 'voices')), pictures: PARTS.some((part) => isNew(part, 'pictures')),
-    brand: PARTS.some((part) => from[part].brand !== now[part].brand), music: from.music !== now.music, captions: from.captions !== now.captions,
+    voices: derived?.way !== 'translate' && PLANNED.some((part) => isNew(part, 'voices')), pictures: PLANNED.some((part) => isNew(part, 'pictures')),
+    brand: PLANNED.some((part) => from[part].brand !== now[part].brand), music: from.music !== now.music, captions: from.captions !== now.captions,
   };
   return (Object.keys(changed) as Change[]).filter((what) => changed[what]);
 }

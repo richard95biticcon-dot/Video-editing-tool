@@ -1,7 +1,7 @@
 /** Which timelines belong together, and what of one can go into another. */
 import { fieldKey, fieldsOf } from './fill';
 import { clipEnd, sequenceDuration } from './timeline';
-import type { Project, Sequence } from './types';
+import type { Edition, Project, Sequence } from './types';
 
 type Timelines = Pick<Project, 'sequences'>;
 type Frame = Pick<Sequence, 'width' | 'height'>;
@@ -75,28 +75,37 @@ function opening(seq: Sequence): string {
   return openings.get(seq)!;
 }
 
-type Part = 'opening' | 'body';
+const PARTS = ['opening', 'body', 'card'] as const satisfies (keyof Edition)[];
+type Part = (typeof PARTS)[number];
 
-/** Whether both stand as they were built from the same plan, perhaps one after the other. */
-function samePlan(a: Sequence, b: Sequence, parts: readonly Part[]): boolean {
+/** Whether this part stands in both as it was built from the same plan, perhaps in one after the other. */
+function asPlanned(a: Sequence, b: Sequence, part: Part): boolean {
   const [p, q] = [a.built?.from, b.built?.from];
-  const untouched = ({ built }: Sequence) => !built!.handed && !parts.some((part) => built!.worked?.[part]);
-  return Boolean(p && q && !a.put && untouched(a) && untouched(b)) && p!.music === q!.music && p!.captions === q!.captions && parts.every((part) => JSON.stringify(p![part]) === JSON.stringify(q![part]));
+  if (!p || !q || a.put || p.music !== q.music || p.captions !== q.captions) return false;
+  const untouched = ({ built }: Sequence) => built!.handed !== true && !built!.worked?.[part] && (part !== 'card' || !built!.handed);
+  const planned = part === 'card' ? 'body' : part;
+  return untouched(a) && untouched(b) && JSON.stringify(p[planned]) === JSON.stringify(q[planned]);
 }
 
 /**
  * Whether `seq` has all by now that is in `from`, in its body or in all of it, or lacks what was changed there last. In another shape or with another row
  * of a table it is an edition of its own, and knows which one of `from` it was made after. Null when nobody knows, because it was not noted yet.
  */
-function stepOf(from: Sequence, seq: Sequence, part: 'body' | 'all'): 'same' | 'behind' | 'other' | null {
+function stepOf(from: Sequence, seq: Sequence, which: 'body' | 'all'): 'same' | 'behind' | 'other' | null {
   if (![from, seq].some((s) => s.edition || s.built?.took)) return null;
-  const parts: Part[] = part === 'body' ? ['body'] : ['opening', 'body'];
   const has = sameShape(from, seq) && sameRow(from, seq) ? seq.edition : seq.built?.took;
   // Without a number it is as it was when the first copy was made.
-  const [there, here] = [from.edition, has].map((edition) => parts.map((p) => edition?.[p] ?? 0)) as [number[], number[]];
-  if (there.every((at, i) => at === here[i]) || samePlan(from, seq, parts)) return 'same';
-  return there.some((at, i) => at > here[i]!) ? 'behind' : 'other';
+  const ahead = (part: Part) => (from.edition?.[part] ?? 0) - (has?.[part] ?? 0);
+  // One end card for all of them is fitted to each shape, and there is nothing in it that another one would have to be made after.
+  const holdsCard = from.edition?.card !== undefined && from.edition.card === seq.edition?.card;
+  const unlike = PARTS.filter((part) => (part !== 'opening' || which === 'all') && ahead(part) !== 0 && !(part === 'card' && holdsCard) && !asPlanned(from, seq, part));
+  if (!unlike.length) return 'same';
+  return unlike.some((part) => ahead(part) > 0) ? 'behind' : 'other';
 }
+
+/** Whether there are others that were made from this one, or from the same as it. */
+export const hasVersions = (all: readonly Sequence[], seq: Sequence): boolean =>
+  all.some((s) => s !== seq && !s.scene && (s.madeFrom === seq.id || seq.madeFrom === s.id || (seq.variant?.scriptId !== undefined && s.variant?.scriptId === seq.variant.scriptId)));
 
 /** Whether somebody has put things in their place for the shape of `to`, so that they stay there when it is updated from `from`. */
 export const keepsPlaces = (from: Sequence, to: Sequence): boolean => !sameShape(from, to) || (to.row !== undefined && from.row === undefined);
@@ -182,10 +191,10 @@ export function versionsOf(project: Timelines, from: Sequence): Version[] {
 
 /** The timelines whose last changes this one does not have although it should, the latest first, with what this one is to them. */
 export function newsFor(project: Timelines, seq: Sequence): { from: Sequence; version: Version }[] {
-  const last = ({ edition }: Sequence) => Math.max(edition?.opening ?? 0, edition?.body ?? 0);
-  const has = Math.min(...[seq.edition, seq.built?.took].map((edition) => Math.min(edition?.opening ?? 0, edition?.body ?? 0)));
+  const last = ({ edition }: Sequence) => Math.max(...PARTS.map((part) => edition?.[part] ?? 0));
+  const has = (part: Part) => Math.min(seq.edition?.[part] ?? 0, seq.built?.took?.[part] ?? 0);
   return others(project, seq).flatMap((from) => {
-    if (last(from) <= has) return [];
+    if (PARTS.every((part) => (from.edition?.[part] ?? 0) <= has(part))) return [];
     const version = versionOf(project, from, seq, originalShape(project, from) !== undefined);
     return version.expected && version.step === 'behind' ? [{ from, version }] : [];
   }).sort((a, b) => last(b.from) - last(a.from));

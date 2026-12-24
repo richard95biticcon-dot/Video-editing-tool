@@ -46,6 +46,8 @@ export const GIVE = 0.02;
 const RUN = 8;
 /** A beat begins this many seconds before it is felt. */
 export const LEAD = 0.02;
+/** A silence at the end of a video that is shorter than this is only the music ringing out, seconds. */
+export const RINGS_OUT = 0.5;
 
 /** What speaks against a jump: fewer are better, and a change nobody hears is better. Half a bar more or less is a common turn in songs, a single beat is a stumble. */
 const against = ({ likeness }: Repeat, beats: number, bar: number): number => 0.15 + 1.6 * (1 - likeness) + (beats % bar === 0 ? 0 : bar === 4 && beats % 2 === 0 ? 0.2 : 0.5);

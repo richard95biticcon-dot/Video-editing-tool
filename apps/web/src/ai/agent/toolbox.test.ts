@@ -64,6 +64,7 @@ describe('the other tools', () => {
       'import spreadsheet of results': 'read_ad_results', 'relink moved files': 'find_missing_files', 'reuse from other project': 'use_from_shelf', 'comment reply bubble': 'add_card', 'subscribe like button animation': 'add_sticker', 'lock track': 'set_track',
       'send to client for approval': 'make_page', 'record screen webcam': 'open_recorder', 'change voice of recording': 'remake_clip', 'photoshop layers': 'place_layers', 'speaker names': 'add_name_labels', 'nested sequence compound clip': 'nest_clips',
       'how to do it myself where is the button menu key': 'where_is', 'podcast episode mp3 file': 'export_video', 'podcast show name cover': 'set_brand', 'podcast episode number': 'set_sequence', 'change price in all videos everywhere': 'replace_words', 'leave dramatic pause silence alone': 'keep_pauses',
+      'same end card in every video': 'share_end_card', 'bigger logo at the end of all ads': 'share_end_card', 'outro one second longer in all versions': 'share_end_card',
     };
     expect(Object.entries(wishes).filter(([wish, tool]) => !find(wish).includes(tool)).map(([wish, tool]) => `${wish}: not ${tool}, but ${find(wish).join(', ')}`)).toEqual([]);
   });

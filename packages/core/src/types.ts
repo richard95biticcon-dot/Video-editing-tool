@@ -1121,14 +1121,16 @@ export interface Put extends Partial<Record<Layout, number>> {
 export interface Edition {
   opening?: number;
   body?: number;
+  /** Of the last change that was about nothing but the end card. One card that went into many videos has the same number in all of them. */
+  card?: number;
 }
 
 /** On a timeline that the app put together by itself, see built.ts. */
 export interface Built {
-  /** Where somebody has changed it since. */
-  worked?: { opening?: true; body?: true };
-  /** It holds work that was done in another timeline. Taking that over again loses nothing, making it from the plan does. */
-  handed?: true;
+  /** Where somebody has changed it since. `card`: nothing but the end card. */
+  worked?: { opening?: true; body?: true; card?: true };
+  /** It holds work that was done in another timeline, perhaps only its end card. Taking that over again loses nothing, making it from the plan does. */
+  handed?: true | 'card';
   /** The edition of what it was made from that is in it. */
   took?: Edition;
   from?: BuiltFrom;

@@ -48,6 +48,7 @@ export interface Steps {
   readonly project: Project;
   readonly actor: Actor;
   readonly transcripts: Transcripts;
+  readonly now: number;
   /** What they have to say. Take out what means nothing to somebody who asked for the whole. */
   readonly notes: string[];
   edit<T>(by: (ctx: CommandContext) => T): T;
@@ -63,7 +64,7 @@ export function command<const N extends string, S extends z.ZodType, R>(def: Omi
  * along with every one of them: on a timeline that was only just made, nothing could tell what has moved. Inside of another edit they are all one.
  */
 export function inSteps<const N extends string, S extends z.ZodType, R>(def: Omit<CommandDef<S, R>, 'ai' | 'undoable' | 'name' | 'run'> & { name: N; ai?: boolean; undoable?: boolean; steps(step: Steps, input: z.output<S>): R }): CommandDef<S, R> & { name: N } {
-  return { ai: true, undoable: true, ...def, run: (ctx, input) => def.steps({ project: ctx.project, actor: ctx.actor, transcripts: ctx.transcripts, notes: ctx.notes, edit: (by) => by(ctx) }, input) };
+  return { ai: true, undoable: true, ...def, run: (ctx, input) => def.steps({ project: ctx.project, actor: ctx.actor, transcripts: ctx.transcripts, now: ctx.now, notes: ctx.notes, edit: (by) => by(ctx) }, input) };
 }
 
 /** Runs one command inside another, for the builders that assemble whole sequences. */
@@ -110,6 +111,8 @@ export class CommandContext {
   readonly copied = new Set<string>();
   /** Clips that show now what another one beside them did. Whatever else lies there stays, as if nothing had happened to them. */
   readonly exchanged = new Set<string>();
+  /** Clips that are gone, with those that stand for them now. What people have said about them, and a cover that shows them, goes on with these. */
+  readonly became = new Map<string, readonly string[]>();
 
   constructor(
     readonly project: Project,
