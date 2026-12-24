@@ -24,6 +24,12 @@ const isThing = (value: unknown): value is Thing => isObject(value) && !Array.is
 /** Every thing has an id, and each a different one. */
 const isRow = (values: readonly unknown[]): values is Row => new Set(values.flatMap((v) => (isThing(v) && typeof v.id === 'string' ? [v.id] : []))).size === values.length;
 
+/** Whether the fields that both have are in another order. They read differently then, although every one of them is the same. */
+function reordered(was: Thing, is: Thing): boolean {
+  const kept = Object.keys(is).filter((key) => Object.hasOwn(was, key));
+  return Object.keys(was).filter((key) => Object.hasOwn(is, key)).some((key, i) => key !== kept[i]);
+}
+
 /** Of these places the longest run that only goes up, as indexes: this is what has stayed, and everything else was moved past it. A place below 0 is none. */
 function rising(places: readonly number[]): number[] {
   // For every length of a run the index it ends with, at the lowest place that is possible.
@@ -42,6 +48,7 @@ function rising(places: readonly number[]): number[] {
 /** What leads from one project to the other, and what leads back. */
 export function patchesBetween(before: object, after: object): readonly [patches: Patch[], inverse: Patch[]] {
   const [patches, inverse]: [Patch[], Patch[]] = [[], []];
+  const anew: [Patch, Patch][] = [];
 
   /** Of two different values under the same name `noted` is asked first. It says true when it has made patches of them itself. */
   function things(was: Thing, is: Thing, there: Path, back: Path, noted?: (key: string, was: unknown, is: unknown) => boolean): void {
@@ -57,6 +64,7 @@ export function patchesBetween(before: object, after: object): readonly [patches
     }
     if (common < now.length) added(is, now, was, patches, there, inverse, back);
     if (common < old.length) added(was, old, is, inverse, back, patches, there);
+    if (there.length && reordered(was, is)) anew.push([{ op: 'set', path: there, value: is }, { op: 'set', path: back, value: was }]);
   }
 
   /** The fields that only one of two things has: `to` makes them, and `from` takes them away again. */
@@ -121,6 +129,11 @@ export function patchesBetween(before: object, after: object): readonly [patches
   }
 
   differ(before, after, [], []);
+  // Another order alone is no change. Beside one it goes along, last, when everything has its final place.
+  for (const [there, back] of patches.length ? anew : []) {
+    patches.push(there);
+    inverse.push(back);
+  }
   return [patches, inverse];
 }
 

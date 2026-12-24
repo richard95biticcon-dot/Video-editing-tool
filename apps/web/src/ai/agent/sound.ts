@@ -6,6 +6,7 @@ import type { CutSound } from '../../editor/panels/audio/kinds';
 import { ApiFailure } from '../../lib/api';
 import { plural } from '../../lib/format';
 import { getProject, getSequence, run as edit } from '../../state/project';
+import { followPeople } from '../framing';
 import { balanceSound, soundOnCuts } from '../sound';
 import { cutCameras, lineUp, speakersIn, sureness, type CameraPlan } from '../together';
 import { id, tool } from './tool';
@@ -79,7 +80,7 @@ export const soundTools = [
   tool({
     name: 'cut_between_cameras',
     description:
-      'Makes one cut from two or more cameras that filmed the same talk. Lines them up by their sound, finds out who speaks when, and shows that person, with a view of everybody now and then, no hurried shots, and the cuts in pauses. The result is a new sequence of ordinary clips; change single shots with show_camera. Use look on each camera first, to know whom it shows. Who speaks is told best by microphones, one for each person; else by a transcript that names the speakers; else by mouths, which needs cameras that show one person each and takes minutes for an hour of video.',
+      'Makes one cut from two or more cameras that filmed the same talk, as a multicam switcher does. Lines the cameras up by their sound, finds out who speaks when, and lets the picture switch to that speaker, with a view of everybody now and then, no hurried shots, and the cuts in pauses. The result is a new sequence of ordinary clips; change single shots with show_camera. Use look on each camera first, to know whom it shows. Who speaks is told best by microphones, one for each person; else by a transcript that names the speakers; else by mouths, which needs cameras that show one person each and takes minutes for an hour of video.',
     input: z.object({
       cameras: z.array(z.object({
         assetId: id,
@@ -91,17 +92,19 @@ export const soundTools = [
       hear: z.array(id).optional().describe('The recordings that are heard. Left out: the microphones, or else the first camera.'),
       shortestShot: z.number().min(1).max(20).default(2),
       wideEvery: z.number().min(0).max(600).default(30).describe('Seconds between two views of everybody. 0: only where nobody else can be shown.'),
+      sideBySide: z.boolean().default(false).describe('Where no camera shows everybody: puts the pictures of up to four people side by side for that view.'),
       voiceFirst: z.number().min(0).max(1).default(0).describe('Seconds that whoever begins to speak is heard before they are seen. 0.2 looks less mechanical.'),
       name: z.string().min(1).max(200).optional(),
     }),
     changes: true,
     title: ({ cameras }) => `Cutting between ${cameras.length} cameras`,
-    async run({ cameras, by, microphones = [], transcriptOf, hear, shortestShot, wideEvery, voiceFirst, name }, { how, signal }) {
-      const { fits, ...made } = await cutCameras({
+    async run({ cameras, by, microphones = [], transcriptOf, hear, shortestShot, wideEvery, sideBySide, voiceFirst, name }, { how, signal }) {
+      const { fits, inTheMiddle, ...made } = await cutCameras({
         cameras: cameras.map(({ assetId, shows }) => ({ assetId, shows: shows === 'everybody' ? [] : [by === 'mouths' ? assetId : shows] })),
-        by: wayOf(by, cameras, microphones, transcriptOf), sounds: hear ?? (by === 'microphones' ? microphones : [cameras[0]!.assetId]), rhythm: { shortest: shortestShot, wideEvery }, voiceFirst, ...(name ? { name } : {}),
+        by: wayOf(by, cameras, microphones, transcriptOf), sounds: hear ?? (by === 'microphones' ? microphones : [cameras[0]!.assetId]), rhythm: { shortest: shortestShot, wideEvery }, sideBySide, voiceFirst, ...(name ? { name } : {}),
       }, { run: how, signal });
-      return { text: `${plural(made.shots, 'shot')} in ${made.seconds.toFixed(1)}s, on the new sequence ${made.sequenceId} "${getProject().sequences[made.sequenceId]!.name}", which is open now. ${sureness(fits)}`, clipIds: [] };
+      if (inTheMiddle) await followPeople({ clipIds: inTheMiddle }, { run: how, signal });
+      return { text: `${plural(made.shots, 'shot')} in ${made.seconds.toFixed(1)}s, on the new sequence ${made.sequenceId} "${getProject().sequences[made.sequenceId]!.name}", which is open now.${made.shared ? ' Everybody is seen side by side at times.' : ''} ${sureness(fits)}`, clipIds: [] };
     },
   }),
 ];

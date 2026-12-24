@@ -1,16 +1,17 @@
 /** What the menus and the Inspector offer for recordings of the same event. */
-import { alongside, clipEnd, entrances, findClip, jumpsToHide, knownMatch, ranWith, type Asset, type Clip, type CommandInput, type Jump } from '@cutroom/core';
+import {
+  alongside, clipEnd, entrances, findClip, jumpsToHide, knownMatch, MOST_AT_ONCE, ranWith, splitOf, type Asset, type Clip, type CommandInput, type Jump,
+} from '@cutroom/core';
 import { useMemo } from 'react';
-import { ensureSubjects } from '../../ai/framing';
 import { lineUp, recordingsIn, sureness } from '../../ai/together';
 import { plural } from '../../lib/format';
 import { showError, toast } from '../../state/app';
-import { getProject, getSequence, run, select, undo, useProject, useProjectStore, useSequence, type RunOptions } from '../../state/project';
+import { getProject, getSequence, run, select, undo, useProject, useProjectStore, useSequence } from '../../state/project';
 import { currentFrame } from '../../state/transport';
 import type { MenuEntry } from '../../ui';
-import { startWork } from '../inspector/work';
 import { secondsOf } from '../timeline/view';
 import { openCameras } from './CamerasDialog';
+import { frameLater } from './later';
 
 /** Lines up the selected recordings, says how sure it is, and offers to switch off what is heard twice now. */
 export async function lineUpNow(clipIds: string[]): Promise<void> {
@@ -50,31 +51,35 @@ export function camerasOf(clip: Clip): Camera[] {
   return cameras.length > 1 ? cameras : [];
 }
 
-type Step = Pick<RunOptions, 'group' | 'groupTitle'>;
+/** The shots that are seen together with a clip, itself among them, from the first part of the frame to the last. */
+export const frameWith = (clip: Clip): Clip[] => splitOf(getProject(), getSequence(), clip.id)?.parts.map((p) => p.clip) ?? [clip];
 
-/** Where nobody has looked for faces yet, a new picture shows its middle. This looks for them, and moves it to whoever speaks. */
-export function frameLater(clipIds: string[], how: Step, seq = getSequence()): void {
-  const shows = new Map(clipIds.map((id) => [id, findClip(seq, id)!.clip.assetId!]));
-  toast(`Looking for whoever is in ${[...new Set(shows.values())].map((id) => `"${getProject().assets[id]!.name}"`).join(' and ')}`, { detail: 'The shot shows the middle of its picture until then. After that it goes with whoever speaks.' });
-  startWork(`camera ${clipIds[0]!}`, async (signal) => {
-    await ensureSubjects(seq, clipIds, signal);
-    for (const [id, assetId] of shows) {
-      const place = getProject().sequences[seq.id];
-      const clip = place && findClip(place, id)?.clip;
-      // It may be gone by then, or show somebody else.
-      if (clip?.assetId === assetId) run('auto_reframe', { clipIds: [id], zoom: Math.min(3, Math.max(1, clip.transform.scale)) }, { ...how, on: seq.id });
-    }
-  });
-}
-
-/** Shows another camera for whole clips, or only from a frame on. The change is there at once. */
-export function showCamera(assetId: string, clipIds: string[], from?: number): void {
-  const how = { group: `camera ${Date.now()}`, groupTitle: 'Show another camera' };
-  const done = run('show_camera', { assetId, clipIds, ...(from === undefined ? {} : { from: secondsOf(from) }) }, how);
+/** Changes which cameras are seen, for whole clips or only from a frame on. The change is there at once. Whoever had a shot selected has it after that too. */
+function change(name: 'show_camera' | 'hide_camera', groupTitle: string, input: CommandInput<'show_camera'>, chosen: (made: readonly Clip[]) => readonly Clip[]): void {
+  const how = { group: `camera ${Date.now()}`, groupTitle };
+  const { selection } = useProjectStore.getState();
+  const done = run(name, input, how);
   if (!done?.output.clipIds.length) return;
-  if (useProjectStore.getState().selection.length) select(done.output.clipIds);
+  const seq = getSequence();
+  if (selection.length) select(chosen(done.output.clipIds.flatMap((id) => findClip(seq, id)?.clip ?? [])).map((c) => c.id));
   if (done.output.inTheMiddle) frameLater(done.output.inTheMiddle, how);
 }
+
+const since = (from: number | undefined): { from?: number } => (from === undefined ? {} : { from: secondsOf(from) });
+
+/** Shows a camera in place of what these clips show. Where all shots of a frame are among them it has the frame for itself then. */
+export const showCamera = (assetId: string, clipIds: string[], from?: number): void =>
+  change('show_camera', 'Show another camera', { assetId, clipIds, ...since(from) }, (made) => made);
+
+/** Shows a camera next to what these clips show. */
+export function showBeside(assetId: string, clipIds: string[], from?: number): void {
+  const seen = new Set(clipIds.map((id) => findClip(getSequence(), id)?.clip.assetId));
+  change('show_camera', 'Show a camera beside another', { assetId, clipIds, beside: true, ...since(from) }, (made) => made.flatMap(frameWith).filter((c) => seen.has(c.assetId)));
+}
+
+/** Takes a camera out of the frames that these clips are in. Those that are left get its room. */
+export const hideCamera = (assetId: string, clipIds: string[], from?: number): void =>
+  change('hide_camera', 'Take a camera out of the frame', { assetId, clipIds, ...since(from) }, (made) => made);
 
 /** The jumps of the open sequence that another camera can hide. */
 export function useJumpsToHide(): Jump[] {
@@ -118,16 +123,24 @@ function around(clipIds: string[]): Asset[] {
 
 export function recordingEntries(clip: Clip, ids: string[]): MenuEntry[] {
   const cameras = camerasOf(clip);
+  const frame = cameras.length ? frameWith(clip) : [clip];
+  const seen = new Set(frame.map((c) => c.assetId));
   const recordings = around(ids);
   const at = currentFrame();
   const inside = ids.length === 1 && at > clip.start && at < clipEnd(clip);
   const again: MenuEntry = { label: 'Cut between these cameras…', run: () => openCameras(recordings.map((a) => a.id)) };
   // The command search lists these without the menu around them, so every name says all of it.
-  const show = ({ asset, on, ran }: Camera, say: string, from?: number): MenuEntry => ({ label: `${say} ${asset.name}`, checked: on, disabled: !ran, why: 'It did not run at this moment.', run: () => showCamera(asset.id, ids, from) });
+  const show = ({ asset, ran }: Camera, say: string, from?: number) => ({ label: `${say} ${asset.name}`, disabled: !ran, why: 'It did not run at this moment.', run: () => showCamera(asset.id, ids, from) });
+  const together: MenuEntry[] = [
+    ...(frame.length < MOST_AT_ONCE ? cameras.filter((c) => !seen.has(c.asset.id)) : [])
+      .map(({ asset, ran }) => ({ label: `Show ${asset.name} beside it`, disabled: !ran, why: 'It did not run at this moment.', run: () => showBeside(asset.id, ids) })),
+    ...(frame.length > 1 ? cameras.filter((c) => seen.has(c.asset.id)) : []).map(({ asset }) => ({ label: `Only ${asset.name}`, run: () => showCamera(asset.id, frame.map((c) => c.id)) })),
+  ];
   return [
     recordingsIn(ids) > 1 && { label: 'Line up by sound', run: () => void lineUpNow(ids) },
     cameras.length > 0 && { label: 'Cameras', items: [
-      ...cameras.map((c) => show(c, 'Show')), 'line',
+      ...cameras.map((c) => ({ ...show(c, 'Show'), checked: c.on })), 'line',
+      ...(together.length ? [...together, 'line' as const] : []),
       ...(inside ? [...cameras.filter((c) => !c.on).map((c) => show(c, 'From the playhead on, show', at)), 'line' as const] : []),
       again,
     ] },

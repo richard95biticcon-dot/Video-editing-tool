@@ -1,6 +1,7 @@
 /** What the keyboard, the toolbar and the menus do. Each action works out what the user means from the selection and playhead. */
 import {
-  allClips, clipEnd, copyOf, exactFps, findClip, framesToSeconds, mainTrack, nestedIn, sequenceDuration, shotAt, soundWithin, sourceSpan, withPartners, type Clip, type CommandInput, type Project, type Sequence,
+  allClips, canBeOne, clipEnd, copyOf, exactFps, findClip, framesToSeconds, goesOnWith, mainTrack, nestedIn, sequenceDuration, shotAt, soundWithin, withPartners, type Clip, type CommandInput, type Project,
+  type Sequence,
 } from '@cutroom/core';
 import { toast } from '../state/app';
 import { getProject, getSequence, run, runTogether, select, setFocus, undo, useProjectStore } from '../state/project';
@@ -32,20 +33,13 @@ const alone = (): { alone?: true } => (useProjectStore.getState().apart ? { alon
 
 const seconds = (frames: number, seq: Sequence = getSequence()): number => framesToSeconds(frames, seq.fps);
 
-/** The second one shows what comes right after the first, as the parts of a clip that was cut do. */
-function goesOn(a: Clip, b: Clip, fps: number): boolean {
-  if (b.start !== clipEnd(a) || b.kind !== a.kind || b.name !== a.name || b.assetId !== a.assetId || b.sequenceId !== a.sequenceId) return false;
-  const next = a.reversed ? a.sourceIn - sourceSpan(b, fps) : a.sourceIn + sourceSpan(a, fps);
-  return a.kind === 'image' || !(a.assetId ?? a.sequenceId) || Math.abs(b.sourceIn - next) * fps < 1.5;
-}
-
 /** The selected clips at a frame. Whoever has cut one of them and goes on along it still means that one, though only the part before the cut is selected. */
 function chosenAt(seq: Sequence, at: number): Clip[] {
   return selectedIds().flatMap((id) => {
     const { clip, track, index } = findClip(seq, id)!;
     const next = track.clips[index + 1];
     if (at > clip.start && at < clipEnd(clip)) return clip;
-    return next && at >= next.start && at < clipEnd(next) && goesOn(clip, next, seq.fps) ? next : [];
+    return next && at >= next.start && at < clipEnd(next) && goesOnWith(clip, next, seq.fps) ? next : [];
   });
 }
 
@@ -55,6 +49,27 @@ export function split(everything = false): void {
   const chosen = chosenAt(getSequence(), at).map((c) => c.id);
   if (everything || !chosen.length) run('split_clip', { at: seconds(at) });
   else if (run('split_clip', { at: seconds(at), clipIds: chosen, ...alone() }) && chosen.some((id) => !selection.includes(id))) select(chosen, 'replace', apart);
+}
+
+/** What can be made one clip again: the parts among the selected clips, or with one alone the parts before and after it that it goes on with. */
+export function joinable(): string[] {
+  const { tracks, fps } = getSequence();
+  const ids = new Set(targets());
+  const cuts = tracks.filter((t) => t.role !== 'captions').flatMap(({ clips }) => clips.flatMap((c, i) => (i && canBeOne(clips[i - 1]!, c, fps) ? [[clips[i - 1]!.id, c.id]] : [])));
+  const [inside, touching] = [cuts.filter((cut) => cut.every((id) => ids.has(id))), cuts.filter((cut) => cut.some((id) => ids.has(id)))];
+  return [...new Set((inside.length ? inside : touching).flat())];
+}
+
+export function join(): void {
+  const parts = joinable();
+  const chosen = parts.length ? parts : targets();
+  if (chosen.length < 2) {
+    toast('Nothing was cut here.', { detail: 'A clip can be joined with the one beside it where that goes on with the same picture or sound, as after a split.' });
+    return;
+  }
+  const { selection } = useProjectStore.getState();
+  const made = run('join_clips', { clipIds: chosen });
+  if (made && selection.length) select(made.output.clipIds);
 }
 
 /**

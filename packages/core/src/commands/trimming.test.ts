@@ -59,6 +59,22 @@ describe('trimming clips whose sound lies on a track of its own', () => {
     e.run('slide_clip', { clipId: pictures[1], by: 2 });
     expect(spans([pictures[1], sounds[1], voice])).toEqual([[135, 255], [135, 255], [255, 315]]);
   });
+
+  it('takes the sound of later shots along when a silent picture before them goes or gets shorter, even if only that track is to close', () => {
+    const { e, pictures, sounds, spans, inStep } = shots();
+    const title = e.run('add_text', { text: 'Later', at: 9, duration: 1 }).clipId;
+    const still = e.run('add_clip', { assetId: 'ast_still', at: 4, duration: 2, role: 'main', mode: 'insert' }).clipId;
+    expect([spans(pictures)[1], spans([title])[0]]).toEqual([[180, 300], [330, 360]]);
+    e.run('trim_clip', { clipId: still, endBy: -1, ripple: 'track' });
+    expect(spans(pictures)).toEqual([[0, 120], [150, 270], [270, 390]]);
+    expect(spans(sounds)).toEqual(spans(pictures));
+    e.run('delete_clips', { clipIds: [still], ripple: 'track' });
+    expect(spans(pictures)).toEqual([[0, 120], [120, 240], [240, 360]]);
+    expect(spans(sounds)).toEqual(spans(pictures));
+    expect(inStep()).toBe(true);
+    // Nothing else was to follow.
+    expect(spans([title])[0]).toEqual([330, 360]);
+  });
 });
 
 describe('a cut of the picture alone', () => {

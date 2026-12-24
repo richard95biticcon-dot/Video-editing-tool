@@ -194,6 +194,24 @@ const merged = (shots: Shot[]): Shot[] => shots.reduce<Shot[]>((out, shot) => {
   return out;
 }, []);
 
+/**
+ * Everybody in one frame where no camera shows everybody, as in a talk between two places: the closest view of each of them, side by side. Null when one
+ * view would do, or when they are too many to look at. Its name is that of all its cameras.
+ */
+export function sideBySide(views: readonly View[], most: number): View | null {
+  const people = [...new Set(views.flatMap((v) => v.who))];
+  const closest = people.map((who) => views.filter((v) => v.who.includes(who)).sort((a, b) => a.who.length - b.who.length || lasts(b) - lasts(a))[0]!);
+  const seen = views.filter((v) => closest.includes(v));
+  const both = { start: Math.max(...seen.map((v) => v.start)), end: Math.min(...seen.map((v) => v.end)) };
+  return seen.length > 1 && seen.length <= most && both.end > both.start ? { assetId: seen.map((v) => v.assetId).join(' '), who: people, wide: true, ...both } : null;
+}
+
+/** The cameras of a shot, one by one. */
+export const camerasOfShot = ({ assetId, ...time }: Shot): Shot & { beside?: string[] } => {
+  const [first, ...beside] = assetId.split(' ');
+  return { assetId: first!, ...time, ...(beside.length ? { beside } : {}) };
+};
+
 /** What can be seen for a while in place of a view: the closest other picture of whoever says most of it, or that of everybody. */
 export function otherView(views: readonly View[], turns: readonly Speaking[], assetId: string, part: Range): string | undefined {
   const share = (t: Range) => Math.min(t.end, part.end) - Math.max(t.start, part.start);

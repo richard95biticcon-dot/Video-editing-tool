@@ -100,6 +100,7 @@ const BEFORE: Before = {
   snap_cuts_to_beat: (_, seq, signal) => (seq.id === getSequence().id ? ensureBeats(signal) : Promise.resolve()),
   cut_to_music: ({ shots, songId }, seq, signal) => ensureRhythm([...(songId ? [songId] : musicOn(getProject(), seq).map((m) => m.asset.id)), ...shots.map((s) => s.assetId)], { signal }),
   auto_reframe: ({ clipIds }, seq, signal) => ensureSubjects(seq, clipIds, signal),
+  split_screen: ({ clipIds }, seq, signal) => ensureSubjects(seq, clipIds, signal),
   show_camera: (input, seq, signal) => ensureOther(input, seq, signal),
   add_name_labels: (_, seq, signal) => ensureWho(filmsOn(seq), signal),
   async update_versions({ from, to }, seq, signal) {

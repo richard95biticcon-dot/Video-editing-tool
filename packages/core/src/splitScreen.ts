@@ -2,7 +2,7 @@
  * Several shots in one frame: above each other, side by side, in a grid, or small ones in the corner of a large one. The clips are linked and come and
  * go together. How they share the frame is not written down anywhere, it is read from where they lie. So what somebody moves by hand stays there.
  */
-import { shotOfSound, soundsOf } from './alternates';
+import { shotOfSound } from './alternates';
 import { upright } from './boxes';
 import { defaultTransform } from './defaults';
 import { halfway } from './evaluate';
@@ -15,6 +15,7 @@ import { bothParts, largestPiece, middleOf, partOf, showPiece, WHOLE } from './p
 import { centreOn, coverOverflow } from './reframe';
 import { areaFor } from './safe';
 import { clipEnd, findClip, withPartners, type ClipLocation } from './timeline';
+import { heardWith } from './together';
 import type { Area, Asset, Clip, Project, Sequence } from './types';
 import { clone } from './util';
 
@@ -216,14 +217,19 @@ export function sharers({ assets }: Pick<Project, 'assets'>, seq: Sequence, clip
   return picture ? seenWith(seq, picture).filter((at) => at.clip.id !== picture.id && !showSame(at.clip, picture)) : [];
 }
 
-/** The clips of one shot: its picture and its sound, as far as they are linked. Shots that it shares the frame with are not among them. */
-export function ownShot({ assets }: Pick<Project, 'assets'>, seq: Sequence, clip: Clip): Set<string> {
+/**
+ * The clips of one shot: its picture and its sound, as far as they are linked. Shots that it shares the frame with are not among them, and neither is what
+ * a recorder took down beside several of them. That one stays for as long as one of them does, and by itself it stands for all of them.
+ */
+export function ownShot(project: Pick<Project, 'assets' | 'together'>, seq: Sequence, clip: Clip): Set<string> {
   const ids = withPartners(seq, [clip.id], false);
-  const others = sharers({ assets }, seq, clip);
+  const others = sharers(project, seq, clip);
   if (!others.length) return ids;
-  const heard = (shot: Clip): string[] => soundsOf(seq, assets, shot).map((s) => s.clip.id);
-  const own = new Set([clip.id, ...heard(clip.kind === 'audio' ? shotOfSound(seq, assets, clip)! : clip)]);
-  for (const at of others) for (const id of [at.clip.id, ...heard(at.clip)]) if (!own.has(id)) ids.delete(id);
+  const heard = (shot: Clip): string[] => heardWith(project, seq, shot).map((s) => s.clip.id);
+  const own = clip.kind === 'audio' ? shotOfSound(seq, project.assets, clip)! : clip;
+  const theirs = new Set(others.flatMap((at) => heard(at.clip)));
+  if (theirs.has(clip.id) && heard(own).includes(clip.id)) return ids;
+  for (const id of [...others.map((at) => at.clip.id), ...theirs]) ids.delete(id);
   return ids;
 }
 

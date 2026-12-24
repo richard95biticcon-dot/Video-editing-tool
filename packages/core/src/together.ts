@@ -1,11 +1,11 @@
 /** Recordings of the same event, made side by side: several cameras, and microphones that ran on their own. */
 import type { Match } from './align';
-import { originOf } from './alternates';
+import { linkedTo, originOf, recordingOf, soundsOf } from './alternates';
 import { sameName } from './speakers';
 import { exactFps } from './time';
-import { clipEnd, positionOfSourceTime, sourceSpan, trimHead, trimTail } from './timeline';
+import { clipEnd, positionOfSourceTime, sourceSpan, trimHead, trimTail, type ClipLocation } from './timeline';
 import { clone } from './util';
-import type { Clip, Project, Ran, Together } from './types';
+import type { Clip, Project, Ran, Sequence, Together } from './types';
 
 type Known = Pick<Project, 'together' | 'assets'>;
 
@@ -29,6 +29,23 @@ export function knownMatch(project: Known, a: string, b: string): Pick<Match, 'o
   const event = ranWith(project, a);
   const [first, second] = [event.find((r) => r.assetId === a), event.find((r) => r.assetId === b)];
   return first && second ? { offset: (second.at - first.at) / first.pace, pace: second.pace / first.pace } : null;
+}
+
+/** Whether two of these clips show the same moment of one event, as two cameras do that were filming then. */
+export const showOneMoment = (project: Known, clips: readonly Clip[]): boolean => clips.some((one, i) => clips.slice(i + 1).some((other) => {
+  const match = one.assetId && other.assetId && one.assetId !== other.assetId ? knownMatch(project, one.assetId, other.assetId) : null;
+  return !!match && Math.abs(match.offset + other.sourceIn * match.pace - one.sourceIn) < AT_ONCE;
+}));
+
+/** Seconds by which two pictures may be apart and still count as the same moment. */
+const AT_ONCE = 0.3;
+
+/** What is heard with a shot: the sound that was taken off it, or what a recorder beside the camera took down. Both are linked to it. */
+export function heardWith(project: Known, seq: Sequence, shot: Clip, linked = linkedTo(seq, shot)): ClipLocation[] {
+  const own = soundsOf(seq, project.assets, shot, linked);
+  if (own.length || !shot.linkId || !shot.assetId) return own;
+  const ran = new Set(ranWith(project, shot.assetId).map((r) => r.assetId));
+  return linked.filter(({ clip }) => clip.kind === 'audio' && ran.has(recordingOf(project.assets, clip) ?? ''));
 }
 
 /** Notes in the project that `b` belongs to the event of `a`. What was known to run together with `b` comes along. */

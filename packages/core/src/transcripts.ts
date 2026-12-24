@@ -3,7 +3,7 @@ import { isFiller } from './captions';
 import type { Transcripts } from './commands/define';
 import { whoSpeaks } from './speakers';
 import { exactFps } from './time';
-import { clipEnd, heardTracks, positionOfSourceTime, sourceSpan } from './timeline';
+import { clipEnd, goesOnWith, heardTracks, positionOfSourceTime, sourceSpan } from './timeline';
 import type { Asset, Clip, Project, Sequence, Spelling, Track, Transcript, TranscriptWord } from './types';
 import { firstAbove } from './util';
 
@@ -242,10 +242,6 @@ function onTimeline(clip: Clip, stretches: readonly Range[], fps: number): Range
   return stretches.filter((s) => s.end > from && s.start < to).map((s) => ({ start: positionOfSourceTime(clip, s.start, fps) / rate, end: positionOfSourceTime(clip, s.end, fps) / rate }));
 }
 
-/** Whether a recording is heard on without a break from one clip to the next, as that of a recorder is wherever another camera comes. */
-const isHeardOn = (before: Clip, after: Clip, fps: number): boolean =>
-  before.assetId === after.assetId && clipEnd(before) === after.start && Math.abs(before.sourceIn + sourceSpan(before, fps) - after.sourceIn) * fps < 1.5;
-
 /**
  * What is heard of every clip in which somebody speaks, in timeline seconds: the speech, and what is loud besides it, such as a laugh. A quiet
  * piece of sound that was only cut off from the talk, together with the picture, is a part of it.
@@ -257,7 +253,8 @@ export function clipsHeard(project: Pick<Project, 'assets'>, seq: Sequence, tran
     if (!speeches.has(asset.id)) speeches.set(asset.id, speechInSource(asset, transcripts));
     const heard = { clip, speech: onTimeline(clip, speeches.get(asset.id) ?? [], seq.fps), loud: onTimeline(clip, transcripts[asset.id]?.reactions ?? [], seq.fps) };
     const before = talks.at(-1);
-    if (before && track.kind === 'audio' && isHeardOn(before.at(-1)!.clip, clip, seq.fps)) before.push(heard);
+    // The sound of a recorder goes on wherever another camera comes.
+    if (before && track.kind === 'audio' && goesOnWith(before.at(-1)!.clip, clip, seq.fps)) before.push(heard);
     else talks.push([heard]);
   }
   return talks.filter((talk) => talk.some(({ speech }) => speech.length)).flat();

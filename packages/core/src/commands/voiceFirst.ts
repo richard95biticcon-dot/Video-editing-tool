@@ -3,8 +3,9 @@ import { current, isDraft } from 'immer';
 import { z } from 'zod';
 import { recordingOf } from '../alternates';
 import { clipEnd, handles, trimEdges } from '../timeline';
+import { heardWith } from '../together';
 import type { Clip, Track } from '../types';
-import { entrances, FOLLOWS, heardWith } from '../voiceFirst';
+import { entrances, FOLLOWS } from '../voiceFirst';
 import { command, CommandError, type CommandContext } from './define';
 import { leaveSound } from './edit';
 

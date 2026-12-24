@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calmest, decideShots, levelsOf, turnsByMicrophone, turnsByMouths, turnsByWords, type Shot, type Speaking, type View } from './cameras';
+import { calmest, camerasOfShot, decideShots, levelsOf, sideBySide, turnsByMicrophone, turnsByMouths, turnsByWords, type Shot, type Speaking, type View } from './cameras';
 import { seeded } from './commands/testing';
 import { peakToByte } from './peaks';
 
@@ -90,6 +90,27 @@ describe('decideShots', () => {
       });
       expect(Math.min(...lengths(shots))).toBeGreaterThanOrEqual(shortest - 1e-6);
     }
+  });
+});
+
+describe('sideBySide', () => {
+  const [anna, ben] = VIEWS as [View, View, View];
+
+  it('stands for the camera that shows everybody where there is none', () => {
+    const both = sideBySide([anna, ben], 4)!;
+    expect(both).toMatchObject({ who: ['Anna', 'Ben'], wide: true });
+    const turns = talk(['Anna', 0, 10], ['Ben', 10, 11.2], ['Anna', 11.2, 12.4], ['Ben', 12.4, 13.6], ['Anna', 13.6, 30]);
+    const shots = decideShots([anna, ben, both], turns, { start: 0, end: 30 }, { shortest: 2, wideEvery: 0 }, middle).map(camerasOfShot);
+    expect(shots.map(({ assetId, beside }) => [assetId, beside])).toEqual([['anna', undefined], ['anna', ['ben']], ['anna', undefined]]);
+  });
+
+  it('takes the closest view of each, while all of them ran', () => {
+    const near = view('near', ['Anna'], { start: 5, end: 40 });
+    const pair = view('pair', ['Ben', 'Cleo'], { wide: false, end: 30 });
+    expect(sideBySide([anna, near, pair], 4)).toMatchObject({ assetId: 'anna pair', start: 0, end: 30 });
+    expect(sideBySide([anna, view('two', ['Anna'], { start: 2 })], 4)).toBeNull();
+    expect(sideBySide([anna, ben, pair], 2)).toBeNull();
+    expect(sideBySide([{ ...anna, end: 5 }, { ...ben, start: 6 }], 4)).toBeNull();
   });
 });
 

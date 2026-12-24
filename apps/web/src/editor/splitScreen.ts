@@ -1,13 +1,15 @@
 /** Several shots in one frame: who shares it, and what the menu, the inspector and the library change about that. */
 import {
-  canShare, clipEnd, exactFps, findClip, MOST_AT_ONCE, pictureSize, soundsOf, soundWithin, splitOf, standsAlone, type Asset, type Clip, type ClipLocation, type CommandInput, type Split,
-  type SplitLayout,
+  canShare, clipEnd, exactFps, findClip, heardWith, knownMatch, MOST_AT_ONCE, pictureSize, showOneMoment, soundsOf, soundWithin, splitOf, standsAlone, type Asset, type Clip, type ClipLocation,
+  type CommandInput, type Split, type SplitLayout,
 } from '@cutroom/core';
 import { pickAssets } from '../kit';
 import { toast } from '../state/app';
 import { getProject, getSequence, liveEdit, run, runTogether, select, useProjectStore } from '../state/project';
 import { clipUnderPlayhead, currentFrame, currentSeconds, seek } from '../state/transport';
 import type { MenuEntry } from '../ui';
+import { camerasOf } from './cameras/actions';
+import { frameLater } from './cameras/later';
 import { openSection } from './inspector/section';
 import { mayTalk } from './paper/lines';
 
@@ -30,6 +32,9 @@ export function splitWith(ids: readonly string[]): Split | null {
   const split = ids[0] ? splitOf(getProject(), getSequence(), ids[0]) : null;
   return split && ids.every((id) => split.parts.some((p) => p.clip.id === id)) ? split : null;
 }
+
+/** Whether these are cameras that filmed one moment. Then nobody wants to see them one after the other, and to hear one is enough. */
+export const areCameras = ({ parts }: Split): boolean => showOneMoment(getProject(), parts.map((p) => p.clip));
 
 /** The first one has the first part: the lowest of those that lie over each other, else the first in time. Those that share a frame already stay beside each other. */
 function inOrder(places: readonly ClipLocation[]): string[] {
@@ -66,8 +71,10 @@ function everybody(ids: readonly string[]): string[] {
 
 /** Runs the edit, and keeps selected what was: the large one of a corner comes down to the lowest place, and is another clip there. */
 function change(clipIds: string[], order: readonly string[], wanted: Change): boolean {
-  const made = run('split_screen', { clipIds, ...wanted });
+  const how = { group: `${SECTION} ${Date.now()}`, groupTitle: 'Split screen' };
+  const made = run('split_screen', { clipIds, ...wanted }, how);
   if (!made) return false;
+  if ('inTheMiddle' in made.output && made.output.inTheMiddle) frameLater(made.output.inTheMiddle, how);
   const [first, second] = ('splits' in made.output && made.output.splits) || [];
   const now = first && !second && first.parts.length === order.length ? first.parts.map((p) => p.clipId) : order;
   const { selection, apart } = useProjectStore.getState();
@@ -95,6 +102,12 @@ export function moveForward({ parts }: Split, index: number): void {
   change(moved, moved, {});
 }
 
+/** What a recorder took down while these cameras ran, which is heard for all of them. */
+export const recorderBeside = ({ parts }: Split): Clip[] => {
+  const cameras = new Set(parts.map((p) => p.clip.assetId));
+  return areCameras({ look: null, parts }) ? heardWith(getProject(), getSequence(), parts[0]!.clip).flatMap(({ clip }) => (cameras.has(clip.assetId) ? [] : [clip])) : [];
+};
+
 /** The clips a shot is heard through: its own sound, or that beside it. */
 export function heardThrough(clip: Clip): Clip[] {
   const { assets } = getProject();
@@ -118,28 +131,55 @@ export function shotHere(): Clip | null {
 /** How many files can join a shot, or be shown together without one. */
 const roomBeside = (shot: Clip | null): number => MOST_AT_ONCE - (shot ? (splitWith([shot.id])?.parts.length ?? 1) : 0);
 
+/** The seconds of the first of these cameras during which all of them ran. Null when they are not known to have filmed the same event. */
+function whileAllRan([first, ...others]: readonly Asset[]): { from: number; duration: number } | null {
+  const ran = others.map((a) => ({ match: a.kind === 'video' && a.id !== first!.id ? knownMatch(getProject(), first!.id, a.id) : null, duration: a.duration }));
+  if (first?.kind !== 'video' || ran.some((r) => !r.match)) return null;
+  const from = Math.max(0, ...ran.map(({ match }) => match!.offset));
+  const duration = Math.min(first.duration, ...ran.map(({ match, duration: long }) => match!.offset + long * match!.pace)) - from;
+  return duration > 1 ? { from, duration } : null;
+}
+
 /** Shows files at the same time: beside a shot that is there already, or by themselves at the playhead. Of several who talk the first is heard. */
 export function showFiles(assetIds: readonly string[], layout: SplitLayout | undefined, shot: Clip | null = null): void {
   const { assets } = getProject();
   const files = assetIds.flatMap((id) => assets[id] ?? []);
   const fps = exactFps(getSequence().fps);
+  // Cameras of one event show the same moment, whenever each of them was switched on, and what is heard stays as it is.
+  const cameras = shot ? files.filter((a) => camerasOf(shot).some((c) => c.asset.id === a.id && c.ran && !c.on)) : [];
+  const event = shot ? null : whileAllRan(files);
   // Somebody who is known to talk is heard to the end. Otherwise the shortest film says when it is over.
   const said = files.find((a) => useProjectStore.getState().transcripts[a.id]?.words.length);
   const talker = shot ? undefined : (said ?? files.find(mayTalk));
   const films = files.filter((a) => a.kind === 'video').map((a) => a.duration);
   const [at, length] = shot ? [shot.start / fps, shot.duration / fps] : [currentSeconds(), said?.duration ?? (films.length ? Math.min(...films) : STILL)];
   let ids: string[] = [];
+  let later = (): void => {};
   const done = runTogether('Split screen', (options) => {
-    const made = files.map((a, i) => run('add_clip', { assetId: a.id, at, duration: Math.min(length, a.kind === 'video' ? a.duration : Infinity), role: i || shot ? 'broll' : 'main', mode: 'place' }, options)!.output.clipId);
-    ids = [...(shot ? (splitWith([shot.id])?.parts.map((p) => p.clip.id) ?? [shot.id]) : []), ...made];
-    const heard = shot?.id ?? made[talker ? files.indexOf(talker) : -1];
+    const there = shot && (splitWith([shot.id])?.parts.map((p) => p.clip.id) ?? [shot.id]);
+    const [made, middle]: [string[], string[]] = [[], []];
+    for (const a of files) {
+      const lead = event ? made[0] : cameras.includes(a) ? shot!.id : undefined;
+      if (lead) {
+        const { output } = run('show_camera', { assetId: a.id, clipIds: [lead], beside: true }, options)!;
+        made.push(output.clipIds[0]!);
+        middle.push(...(output.inTheMiddle ?? []));
+      } else {
+        const lasts = event ?? { duration: Math.min(length, a.kind === 'video' ? a.duration : Infinity) };
+        made.push(run('add_clip', { assetId: a.id, at, ...lasts, role: made.length || shot ? 'broll' : 'main', mode: 'place' }, options)!.output.clipId);
+      }
+    }
+    if (middle.length) later = () => frameLater(middle, options);
+    ids = [...(there ?? []), ...made];
+    const heard = event || (files.length === cameras.length && cameras.length) ? undefined : (shot?.id ?? made[talker ? files.indexOf(talker) : -1]);
     const { output } = run('split_screen', { clipIds: ids, ...(layout && { layout }), ...(heard && { heard: [heard] }) }, options)!;
     if ('splits' in output && output.splits?.[0]) ids = output.splits[0].parts.map((p) => p.clipId);
   });
   if (!done) return;
   select(ids);
   openSection(SECTION, true);
-  const silent = files.filter((a) => a.hasAudio && a !== talker);
+  later();
+  const silent = event ? [] : files.filter((a) => a.hasAudio && a !== talker && !cameras.includes(a));
   if (silent.length && (shot || talker)) toast(`Only "${shot?.name ?? talker!.name}" is heard.`, { detail: 'Turn the sound of the others on in the inspector, under Split screen.' });
 }
 
@@ -179,7 +219,8 @@ export function splitEntry(ids: string[]): MenuEntry {
     label: 'Split screen', items: [
       ...layoutsFor(count).map(({ value, label }) => ({ label, checked: split?.look?.layout === value, run: () => arrange(ids, { layout: value }) })),
       split && 'line',
-      split && { label: 'One after the other', run: () => arrange(ids, { layout: 'row' }) },
+      // Which of the cameras is seen alone is chosen in the menu of the cameras.
+      split && !areCameras(split) && { label: 'One after the other', run: () => arrange(ids, { layout: 'row' }) },
       split && { label: 'Over each other', run: () => arrange(ids, { layout: 'over' }) },
     ],
   };

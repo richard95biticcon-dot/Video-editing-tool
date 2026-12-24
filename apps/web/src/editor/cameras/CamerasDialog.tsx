@@ -1,4 +1,4 @@
-import { allClips, FOLLOWS, frameLike, type Asset } from '@cutroom/core';
+import { allClips, FOLLOWS, frameLike, MOST_AT_ONCE, type Asset } from '@cutroom/core';
 import { CircleAlert, Plus, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { create } from 'zustand';
@@ -12,6 +12,7 @@ import { Button, Dialog, IconButton, Input, NumberField, Row, Segmented, Select,
 import { GetTimelineWords } from '../panels/transcript/GetTimelineWords';
 import { TellAgain, TellApart } from '../panels/transcript/TellApart';
 import css from './cameras.module.css';
+import { frameLater } from './later';
 import { EVERYONE, peopleIn, personIn, recordingsFor, shownIn, type Person } from './plan';
 import { Voices } from './Voices';
 
@@ -28,8 +29,10 @@ export function CamerasHost() {
 
 type Way = 'microphones' | 'transcript' | 'mouths';
 const WAYS: { value: Way; label: string }[] = [{ value: 'microphones', label: 'Their microphone' }, { value: 'transcript', label: 'Their voice' }, { value: 'mouths', label: 'Their mouth' }];
-/** Seconds from one wide view to the next. */
-const WIDE = [{ value: '0', label: 'Only when needed' }, { value: '30', label: 'Now and then' }, { value: '12', label: 'Often' }] as const;
+/** Seconds from one view of everybody to the next. */
+const WIDE = [
+  { value: 'never', label: 'Never' }, { value: '0', label: 'Only when needed', title: 'While they talk back and forth, faster than a picture could change' }, { value: '30', label: 'Now and then' }, { value: '12', label: 'Often' },
+] as const;
 const ENTERS = [
   { value: 'seen', label: 'Seen at once', title: 'The picture changes in the pause before' }, { value: 'heard', label: 'Heard first, then seen', title: `The picture follows ${FOLLOWS} seconds after the first word. It looks less like a machine cut it` },
 ] as const;
@@ -52,7 +55,7 @@ function CamerasDialog({ ids: given }: { ids: string[] }) {
   const [shows, setShows] = useState<Record<string, string>>({});
   const [heard, setHeard] = useState(ALL);
   const [shortest, setShortest] = useState(2);
-  const [wide, setWide] = useState<(typeof WIDE)[number]['value']>('30');
+  const [wide, setWide] = useState<(typeof WIDE)[number]['value'] | null>(null);
   const [enters, setEnters] = useState<(typeof ENTERS)[number]['value']>('seen');
 
   // A camera can carry somebody's microphone too. That only matters when there are not enough separate ones.
@@ -68,6 +71,11 @@ function CamerasDialog({ ids: given }: { ids: string[] }) {
     return chosen === EVERYONE || people.some((p) => p.id === chosen) ? chosen! : (shownIn(name, people) ?? (way === 'mouths' ? ONE : null));
   };
   const frame = frameLike(cameras);
+  const everybody = cameras.some((c) => shown(c) === EVERYONE);
+  /** Without a camera that shows everybody, the closest one of each can be put side by side. */
+  const each = way === 'mouths' ? cameras.length : new Set(cameras.map(shown)).size;
+  const beside = !everybody && each > 1 && each <= MOST_AT_ONCE;
+  const often = (everybody && wide === 'never' ? '0' : wide) ?? (everybody ? '30' : '0');
   const separate = way === 'microphones' ? microphones : sounds;
   const listened = heard !== ALL && files.some((a) => a.id === heard) ? heard : separate.length ? ALL : (cameras.find((c) => c.hasAudio)?.id ?? null);
 
@@ -89,14 +97,17 @@ function CamerasDialog({ ids: given }: { ids: string[] }) {
     const mine = new AbortController();
     setWork(mine);
     setFailed(null);
+    const how = { group: `cameras ${Date.now()}`, groupTitle: 'Cut between cameras' };
     const by: CameraPlan['by'] = way === 'mouths' ? 'mouths' : way === 'transcript' ? { transcript: script!.id } : { microphones: microphones.map((a) => a.id) };
     try {
       const made = await cutCameras({
         cameras: cameras.map((c) => ({ assetId: c.id, shows: shown(c) === EVERYONE ? [] : [way === 'mouths' ? c.id : shown(c)!] })),
-        by, sounds: listened === ALL ? separate.map((a) => a.id) : [listened!], rhythm: { shortest, wideEvery: Number(wide) }, voiceFirst: enters === 'heard' ? FOLLOWS : 0,
+        by, sounds: listened === ALL ? separate.map((a) => a.id) : [listened!], rhythm: { shortest, wideEvery: often === 'never' ? 0 : Number(often) },
+        sideBySide: beside && often !== 'never', voiceFirst: enters === 'heard' ? FOLLOWS : 0,
         ...(way === 'microphones' ? { called: Object.fromEntries(people.map((p) => [p.id, p.name])) } : {}),
-      }, { signal: mine.signal });
+      }, { run: how, signal: mine.signal });
       close();
+      if (made.inTheMiddle) frameLater(made.inTheMiddle, how);
       const { silent } = made;
       const missed = silent.length ? `${list(silent.map((a) => `"${a.name}"`))} ${silent.length > 1 ? 'are' : 'is'} not in the cut, because nobody was ${way === 'mouths' ? 'seen' : 'heard'} to speak there. If that is wrong, choose another way of finding out who speaks. ` : '';
       toast(`${plural(made.shots, 'shot')} in ${clock(made.seconds)}, on a sequence of their own.`, { tone: silent.length ? 'info' : 'ok', life: 14_000, detail: `${missed}${sureness(made.fits)} Right-click a shot to show another camera.` });
@@ -171,7 +182,8 @@ function CamerasDialog({ ids: given }: { ids: string[] }) {
           <Slider label="Shortest shot" value={shortest} min={1} max={6} step={0.5} onChange={setShortest} />
           <span className={css.seconds}><NumberField label="Shortest shot" value={shortest} min={1} max={20} step={0.5} unit="s" onChange={setShortest} /></span>
         </Row>
-        <Row label="Everybody"><Segmented label="How often everybody is shown" value={wide} options={WIDE} onChange={setWide} /></Row>
+        {(everybody || beside) && <Row label="Everybody"><Segmented label="How often everybody is shown" value={often} options={everybody ? WIDE.slice(1) : WIDE} onChange={setWide} /></Row>}
+        {beside && often !== 'never' && <p className={css.about}>No camera shows everybody, so their pictures are put side by side for that.</p>}
         <Row label="A new voice"><Segmented label="How somebody comes in who begins to speak" value={enters} options={ENTERS} onChange={setEnters} /></Row>
         {frame && <Row label="Frame"><span className={css.about}>{frame.width} × {frame.height}{frame.fps ? `, ${frame.fps} fps` : ''}, like the cameras. Copy it into another shape later.</span></Row>}
       </section>

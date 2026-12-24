@@ -2,7 +2,10 @@
  * Recordings of the same event: finds out by their sound how they lie on each other, then lines them up or makes one cut of
  * several cameras. Nothing moves when that is not sure.
  */
-import { calmest, correctedWords, decideShots, findClip, knownMatch, levelsOf, turnsByMicrophone, turnsByMouths, turnsByWords, type Asset, type Clip, type Ran, type Range, type Rhythm, type Speaking, type View } from '@cutroom/core';
+import {
+  calmest, camerasOfShot, correctedWords, decideShots, findClip, knownMatch, levelsOf, MOST_AT_ONCE, sideBySide, turnsByMicrophone, turnsByMouths, turnsByWords, type Asset, type Clip, type Ran, type Range,
+  type Rhythm, type Speaking, type View,
+} from '@cutroom/core';
 import { ApiFailure } from '../lib/api';
 import { loadPeaks } from '../lib/media';
 import type { Listened } from '../local/listening.worker';
@@ -152,6 +155,8 @@ export interface CameraPlan {
   /** The recordings that are heard. */
   sounds: string[];
   rhythm: Rhythm;
+  /** Shows the cameras of everybody next to each other where a view of all of them is wanted and no camera has one. */
+  sideBySide?: boolean;
   /** Seconds that whoever begins to speak is heard before they are seen. */
   voiceFirst?: number;
 }
@@ -163,6 +168,10 @@ export interface CamerasCut {
   fits: Fit[];
   /** Cameras that show one person who is never heard or seen to speak. Everybody else is shown instead. */
   silent: Asset[];
+  /** Whether views of everybody were put together from several cameras. */
+  shared: boolean;
+  /** Clips that show the middle of their picture until somebody has looked for faces there. */
+  inTheMiddle?: string[];
 }
 
 /** Seconds between two looks at how loud it is. */
@@ -172,7 +181,7 @@ const STEP = 0.01;
 export const speakersIn = (assetId: string): string[] => [...new Set(correctedWords(getProject(), assetId, useProjectStore.getState().transcripts[assetId]?.words ?? []).flatMap((w) => w.speaker ?? []))];
 
 /** Lines the recordings up, finds out who speaks when, and makes a sequence that shows whoever that is. */
-export async function cutCameras({ name, cameras, by, called = {}, sounds, rhythm, voiceFirst = 0 }: CameraPlan, { run: how, signal }: How = {}): Promise<CamerasCut> {
+export async function cutCameras({ name, cameras, by, called = {}, sounds, rhythm, sideBySide: joined = false, voiceFirst = 0 }: CameraPlan, { run: how, signal }: How = {}): Promise<CamerasCut> {
   const { id: projectId } = getProject();
   const decisive = by === 'mouths' ? [] : 'transcript' in by ? [by.transcript] : by.microphones;
   const [first, ...others] = [...new Set([...cameras.map((c) => c.assetId), ...decisive, ...sounds])].map((id) => {
@@ -200,7 +209,8 @@ export async function cutCameras({ name, cameras, by, called = {}, sounds, rhyth
   const together = [...levels.values()].reduce((sum, next) => sum.map((db, i) => Math.max(db, next[i]!)));
   const quiet = calmest(together, STEP, heardWords);
   const views = cameras.map(({ assetId, shows }): View => ({ assetId, who: shows, wide: !shows.length, start: ran(assetId).at, end: ran(assetId).end }));
-  const shots = decideShots(views, turns, range, rhythm, ({ start, end }) => range.start + quiet({ start: start - range.start, end: end - range.start }));
+  const both = joined && !views.some((v) => v.wide) ? sideBySide(views, MOST_AT_ONCE) : null;
+  const shots = decideShots(both ? [...views, both] : views, turns, range, rhythm, ({ start, end }) => range.start + quiet({ start: start - range.start, end: end - range.start }));
   if (getProject().id !== projectId) throw new DOMException('Another project was opened', 'AbortError');
   const namesOn = (assetId: string): string[] | undefined => {
     const names = cameras.find((c) => c.assetId === assetId)?.shows.map((who) => (by !== 'mouths' && 'transcript' in by ? who : called[who]));
@@ -210,8 +220,8 @@ export async function cutCameras({ name, cameras, by, called = {}, sounds, rhyth
     const shows = namesOn(assetId);
     return { assetId, at, pace, ...(shows ? { shows } : {}) };
   });
-  const { output } = run('cut_cameras', { recordings, shots, sounds, voiceFirst, ...(name ? { name } : {}) }, { ...how, strict: true });
-  return { ...output, fits, silent };
+  const { output } = run('cut_cameras', { recordings, shots: shots.map(camerasOfShot), sounds, voiceFirst, ...(name ? { name } : {}) }, { ...how, strict: true });
+  return { ...output, fits, silent, shared: shots.some((s) => s.assetId === both?.assetId) };
 }
 
 interface Heard {

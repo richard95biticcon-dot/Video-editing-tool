@@ -53,6 +53,7 @@ export const ACTIONS: readonly KeyAction[] = [
   ...table('edit', 'Cut', ['timeline'], [
     ['split', 's c', 'Split at the playhead', 'cut razor blade add edit slice clip video shot', { alias: 'Cut here' }],
     ['split-all', 'mod+shift+k', 'Split every track', 'cut razor blade all tracks add edit'],
+    ['join', '', 'Join clips', 'through edit heal merge unite glue stitch combine undo split razor cut make one clip again'],
     ['trim-start', '[', 'Cut away everything before the playhead', 'trim top head start ripple previous edit'],
     ['trim-end', ']', 'Cut away everything after the playhead', 'trim tail end ripple next edit'],
     ['extend', 'e', 'Bring the nearest edge to the playhead', 'extend edit roll trim to playhead edge'],

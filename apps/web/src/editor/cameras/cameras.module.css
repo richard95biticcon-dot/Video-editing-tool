@@ -104,7 +104,10 @@
   grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
   gap: 6px;
 }
-.views button {
+.views > li {
+  position: relative;
+}
+.views button:not(.beside) {
   display: grid;
   gap: 3px;
   width: 100%;
@@ -127,6 +130,21 @@
 }
 .views button:disabled {
   opacity: 0.4;
+}
+.views .beside {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  color: var(--text);
+  background: rgb(0 0 0 / 0.62);
+}
+.views .beside:hover {
+  background: rgb(0 0 0 / 0.85);
 }
 .views button > span:last-child {
   overflow: hidden;

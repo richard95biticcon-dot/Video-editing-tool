@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import { rippleFor, type Following } from '../closed';
+import { mainTrack, rippleFor, type Following } from '../closed';
 import { makeTrack, numbered } from '../defaults';
 import { fontsOf } from '../fonts';
 import { type IdPrefix } from '../ids';
@@ -198,13 +198,24 @@ export class CommandContext {
   /** What follows when clips on these tracks get longer, shorter or go. "along" is done after the edit, for all tracks but the main one and those edited. */
   following(tracks: readonly Track[], wanted: 'none' | 'track' | 'all'): Following {
     const mode = rippleFor(this.seq, tracks, wanted);
+    const main = mainTrack(this.seq);
+    if (mode === 'track' && main && tracks.some((t) => t.id === main.id)) {
+      // Shots that move take their sound with them, even where nothing else is to follow. It can begin and end at other moments than they do.
+      const links = new Set(main.clips.flatMap((c) => c.linkId ?? []));
+      const rows = this.seq.tracks.filter((t) => tracks.some((other) => other.id === t.id) || t.clips.some((c) => links.has(c.linkId ?? '')));
+      if (rows.length > 1) {
+        for (const { id } of rows) this.rows.add(id);
+        this.along.add(this.seq.id);
+        return 'along';
+      }
+    }
     if (mode === 'along') this.along.add(this.seq.id);
     return mode;
   }
 
   /** The tracks with music, which belongs to no shot: it follows as far as there is room. On a main track without gaps it stays. */
   musicTracks(): Track[] {
-    return this.seq.closedUp ? [] : this.editableTracks().filter((t) => t.role === 'music');
+    return this.seq.closedUp || this.rows.size ? [] : this.editableTracks().filter((t) => t.role === 'music');
   }
 
   /** Tracks that ripple together. */

@@ -1,7 +1,7 @@
 /** What the buttons beside a finding do. */
 import { audibleClips, versionsOf } from '@cutroom/core';
 import { ensureTranscripts } from '../ai/actions';
-import { frameLater } from '../editor/cameras/actions';
+import { frameLater } from '../editor/cameras/later';
 import { openCover } from '../editor/cover/CoverDialog';
 import { go, projectPath } from '../lib/router';
 import { getProject, run, runTogether, select, useProjectStore } from '../state/project';

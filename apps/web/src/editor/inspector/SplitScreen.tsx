@@ -1,12 +1,13 @@
 /** Several shots in one frame: how they share it, what is seen of each, and who is heard. */
 import { canShare, partName, SPLIT_CORNERS, type Aim, type Clip, type Split, type SplitCorner, type SplitLayout, type SplitLook } from '@cutroom/core';
-import { ArrowDownLeft, ArrowDownRight, ArrowUp, ArrowUpLeft, ArrowUpRight, Columns2, Grid2x2, PictureInPicture2, Rows2, Volume2, VolumeX } from 'lucide-react';
+import { ArrowDownLeft, ArrowDownRight, ArrowUp, ArrowUpLeft, ArrowUpRight, Columns2, Grid2x2, PictureInPicture2, Rows2, Volume2, VolumeX, X } from 'lucide-react';
 import { useMemo, type ReactNode } from 'react';
 import { getProject, run, select, useProject, useSequence } from '../../state/project';
 import { Button, IconButton } from '../../ui';
+import { hideCamera } from '../cameras/actions';
 import { pickedWith } from '../pairs';
 import { CLOSEST, tileOf, type Tile } from '../preview/tiles';
-import { arrange, arrangeLive, heardThrough, layoutsFor, moveForward, SECTION, splitWith } from '../splitScreen';
+import { areCameras, arrange, arrangeLive, heardThrough, layoutsFor, moveForward, recorderBeside, SECTION, splitWith } from '../splitScreen';
 import { Actions, ChoiceRow, ColorRow, PairRow, plain, SliderRow, ToggleRow } from './fields';
 import css from './inspector.module.css';
 import { Part, Section } from './section';
@@ -32,7 +33,7 @@ export function SplitScreenSection({ clips }: { clips: Clip[] }) {
   const count = split?.parts.length ?? clips.length;
   return (
     <Section id={SECTION} title="Split screen" words={WORDS} about="Shows two to four shots at once" open={!!split} summary={split ? (look ? layoutsFor(count).find((l) => l.value === look.layout)?.label : 'Placed by hand') : undefined}>
-      {!split && <Part words={WORDS}><p className={css.note}>Shows these {count} shots at once. Those that follow each other are brought to the same moment.</p></Part>}
+      {!split && <Part words={WORDS}><p className={css.note}>Shows these {count} shots at once. Those that follow each other are brought to the same moment. Cameras of one event are both seen for all of it.</p></Part>}
       <ChoiceRow label="Layout" words={WORDS} property={plain<SplitLayout>(look?.layout ?? null, (layout) => arrange(ids, { layout }))} options={layoutsFor(count).map(({ value, label }) => ({ value, label: ICONS[value], title: label }))} />
       {split && !look && <Part words="by hand"><p className={css.note}>Somebody has put them where they are by hand. A layout lines them up again.</p></Part>}
       {look && <Look look={look} count={count} clipId={ids[0]!} first={upper(partName(look, count, 0, seq))} />}
@@ -79,6 +80,7 @@ function Parts({ split, chosen }: { split: Split; chosen: string[] }) {
   const own = chosen.length === 1 ? parts.find((p) => p.clip.id === chosen[0]) : undefined;
   // The large one behind small ones fills the frame, and is moved in it like any other shot.
   const tile = own ? tileOf(getProject(), seq, own.clip) : null;
+  const [cameras, recorder] = [areCameras(split), recorderBeside(split)];
   const pick = (clip: Clip) => {
     const { ids, apart } = pickedWith(getProject(), clip);
     select(ids, 'replace', apart);
@@ -88,21 +90,25 @@ function Parts({ split, chosen }: { split: Split; chosen: string[] }) {
       {tile && <Seen tile={tile} />}
       <Part words="parts order who is heard sound mute swap" className={css.list}>
         {parts.map(({ clip }, i) => {
-          const sounds = heardThrough(clip);
+          const sounds = recorder.length ? [] : heardThrough(clip);
           const heard = sounds.some((s) => !s.audio.muted);
+          // Two cameras heard the same talk. Both at once would echo.
+          const listen = () => (cameras && !heard ? arrange([clip.id], { heard: [clip.id] }) : run('set_audio', { clipIds: sounds.map((s) => s.id), muted: heard }));
           const name = look ? upper(partName(look, parts.length, i, seq)) : `${i + 1}`;
           return (
             <div key={clip.id} data-on={chosen.includes(clip.id) || undefined}>
               <button type="button" title={`Select "${clip.name}"`} onClick={() => pick(clip)}><small>{name}</small><span>{clip.name}</span></button>
-              {sounds.length > 0 && <IconButton size="sm" label={heard ? 'It is heard. Click to silence it' : 'It is silent. Click to hear it'} icon={heard ? <Volume2 size={13} /> : <VolumeX size={13} />} on={heard} onClick={() => run('set_audio', { clipIds: sounds.map((s) => s.id), muted: heard })} />}
+              {sounds.length > 0 && <IconButton size="sm" label={heard ? 'It is heard. Click to silence it' : 'It is silent. Click to hear it'} icon={heard ? <Volume2 size={13} /> : <VolumeX size={13} />} on={heard} onClick={listen} />}
               {i > 0 && <IconButton size="sm" label={look?.layout === 'corner' && i === 1 ? 'Make it the large one' : 'Change places with the one before it'} icon={<ArrowUp size={13} />} onClick={() => moveForward(split, i)} />}
+              {cameras && <IconButton size="sm" label="Take it out of the frame" icon={<X size={13} />} onClick={() => hideCamera(clip.assetId!, [clip.id])} />}
             </div>
           );
         })}
       </Part>
+      {recorder[0] && <Part words="sound heard recorder microphone"><p className={css.note}>{recorder[0].audio.muted ? `"${recorder[0].name}" belongs to all of them, and is silent.` : `"${recorder[0].name}" is heard for all of them.`}</p></Part>}
       <Part words="take apart one after the other over each other undo off">
         <Actions>
-          <Button size="sm" variant="ghost" title="Every shot fills the frame again, and they follow each other" onClick={() => arrange(chosen, { layout: 'row' })}>One after the other</Button>
+          {!cameras && <Button size="sm" variant="ghost" title="Every shot fills the frame again, and they follow each other" onClick={() => arrange(chosen, { layout: 'row' })}>One after the other</Button>}
           <Button size="sm" variant="ghost" title="Every shot fills the frame again, and they lie over each other" onClick={() => arrange(chosen, { layout: 'over' })}>Over each other</Button>
         </Actions>
       </Part>

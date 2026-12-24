@@ -32,6 +32,15 @@ describe('what an edit has changed', () => {
     expect(JSON.stringify(withPatches({ b: 2 }, patchesBetween({ b: 2 }, { a: 1, b: 2 })[0]))).toBe('{"a":1,"b":2}');
   });
 
+  it('keeps the order also where a thing was written anew with its fields in another one', () => {
+    const [before, after] = [{ clips: [{ id: 'z', x: 1 }, { id: 'a', x: 1, crop: { left: 0, top: 0, right: 0 } }] }, { clips: [{ id: 'a', x: 2, crop: { left: 0.1, right: 0, top: 0 } }] }];
+    const [patches, inverse] = patchesBetween(before, after);
+    expect(JSON.stringify(withPatches(before, patches))).toBe(JSON.stringify(after));
+    expect(JSON.stringify(withPatches(after, inverse))).toBe(JSON.stringify(before));
+    // By itself that is no change.
+    expect(patchesBetween({ crop: { left: 0, top: 0 } }, { crop: { top: 0, left: 0 } })).toEqual([[], []]);
+  });
+
   it('is one patch for a clip that was taken out, and one for everything that moved up', () => {
     const clips = row('a', 'b', 'c', 'd', 'e');
     const after = clips.filter(({ id }) => id !== 'b').map((c) => (c.id === 'a' ? c : { ...c, start: c.start - 10 }));

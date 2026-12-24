@@ -249,10 +249,10 @@ function tellVoice(ctx: CommandContext, seq: Sequence, clip: Clip, asset: Asset,
   ctx.note([...wrong, way].filter(Boolean).join(' '));
 }
 
-/** A shot that shares the frame can go from a row without gaps by itself: one of the others comes down to its place. Gives the clip that is removed. */
+/** A shot that shares the frame can go from the main track by itself: one of the others comes down to its place. Gives the clip that is removed. */
 function inItsPlace(ctx: CommandContext, id: string, gone: ReadonlySet<string>): string {
   const { clip, track } = ctx.clip(id);
-  const other = isKeptClosed(ctx.seq, track) ? seenWith(ctx.seq, clip).find((at) => !gone.has(at.clip.id) && ctx.canEdit(at.track)) : undefined;
+  const other = track.id === mainTrack(ctx.seq)?.id ? seenWith(ctx.seq, clip).find((at) => !gone.has(at.clip.id) && ctx.canEdit(at.track)) : undefined;
   if (!other) return id;
   exchange(clip, other.clip);
   ctx.exchanged.add(clip.id);
@@ -837,12 +837,7 @@ export const editCommands = [
       const mode = holes.length ? ctx.following(holes.map((d) => d.track), input.ripple) : 'none';
       const main = mainTrack(ctx.seq);
       const rows = new Set(holes.map((d) => d.track));
-      if (mode === 'track' && main && rows.has(main) && rows.size > 1) {
-        // The sound of a shot can begin and end at other moments than its picture. If every row closed by itself, all that follows would be out of step.
-        for (const { id } of rows) ctx.rows.add(id);
-        ctx.along.add(ctx.seq.id);
-        for (const d of holes.filter((d) => d.track === main).sort((a, b) => b.start - a.start)) follow(main, d.end, d.start - d.end);
-      } else if (mode === 'track' || mode === 'row') {
+      if (mode === 'track' || mode === 'row') {
         // What is linked to a clip on another track belongs to its moment and stays there.
         const stays = (clip: Clip) => mode === 'row' && [...withPartners(ctx.seq, [clip.id], false)].some((id) => !rows.has(ctx.clip(id).track));
         for (const d of holes.sort((a, b) => b.start - a.start)) follow(d.track, d.end, d.start - d.end, mode === 'row', stays);

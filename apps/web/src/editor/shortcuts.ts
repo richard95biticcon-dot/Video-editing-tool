@@ -13,7 +13,7 @@ import { openExport, setView, useView } from '../state/view';
 import { switchTake } from '../takes/clip';
 import {
   addMarker, addTransition, copy, cut, detachAudio, duplicate, extendToPlayhead, freeze, goToMark, markRange, nudge, paste, pasteAttributes, remove, selectAll, selectFromPlayhead,
-  group, louder, nest, slip, split, swap, toggleClosedUp, toggleEnabled, toggleLink, toggleMuted, trimToPlayhead, ungroup, zoomToFit,
+  group, join, louder, nest, slip, split, swap, toggleClosedUp, toggleEnabled, toggleLink, toggleMuted, trimToPlayhead, ungroup, zoomToFit,
 } from './actions';
 import { findOnTimeline } from './goTo';
 import { fromViewer } from './hands';
@@ -60,6 +60,7 @@ export const EDITOR_SHORTCUTS: Shortcut[] = [
 
   { id: 'edit.split', run: () => split() },
   { id: 'edit.split-all', run: () => split(true) },
+  { id: 'edit.join', run: join },
   { id: 'edit.trim-start', run: () => trimToPlayhead('start') },
   { id: 'edit.trim-end', run: () => trimToPlayhead('end') },
   { id: 'edit.extend', run: extendToPlayhead },

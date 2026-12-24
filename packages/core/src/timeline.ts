@@ -364,6 +364,54 @@ export function splitClip(track: Track, clip: Clip, frame: number, fps: number, 
   return right;
 }
 
+/** What a clip shows that comes from no file. */
+const drawn = ({ text, shape, card, fill }: Clip): string => JSON.stringify([text, shape, card, fill]);
+
+/** Whether a clip begins with exactly what the one before it would go on with, as after a cut at which nothing was taken out. */
+export function goesOnWith(before: Clip, after: Clip, fps: number): boolean {
+  if (clipEnd(before) !== after.start || before.kind !== after.kind || before.assetId !== after.assetId || before.sequenceId !== after.sequenceId) return false;
+  if (!before.assetId && !before.sequenceId) return drawn(before) === drawn(after);
+  if (before.kind === 'image') return true;
+  if (before.reversed !== after.reversed || before.loop !== after.loop) return false;
+  const [first, second] = before.reversed ? [after, before] : [before, after];
+  return Math.abs(first.sourceIn + sourceSpan(first, fps) - second.sourceIn) * exactFps(fps) < 1.5;
+}
+
+/** Speeds that differ by no more than this share of them are those of two clocks, and nobody hears a difference. */
+const SAME_SPEED = 0.002;
+
+/** Whether two clips can be one again: nothing was taken out between them, and the second plays as fast as the first. */
+export const canBeOne = (before: Clip, after: Clip, fps: number): boolean => goesOnWith(before, after, fps)
+  && (before.ramp?.length && after.ramp?.length ? true : !before.ramp?.length && !after.ramp?.length && Math.abs(before.speed - after.speed) <= SAME_SPEED * before.speed);
+
+/** Makes one clip of two that can be one. Its look, its sound and its movements are those of the first, and it ends like the second. */
+export function joinClips(track: Track, left: Clip, right: Clip, fps: number): void {
+  const [long, all] = [left.duration, left.duration + right.duration];
+  const until = left.reversed ? left.sourceIn + sourceSpan(left, fps) : right.sourceIn + sourceSpan(right, fps);
+  if (left.caption && right.caption) {
+    const later = long / exactFps(fps);
+    left.caption.words = [...left.caption.words, ...right.caption.words.map((w) => ({ ...w, start: w.start + later, end: w.end + later }))];
+  }
+  if (left.ramp?.length && right.ramp?.length) {
+    left.ramp = [...left.ramp.map((p) => ({ t: (p.t * long) / all, speed: p.speed })), ...right.ramp.slice(1).map((p) => ({ t: (long + p.t * right.duration) / all, speed: p.speed }))];
+  }
+  if (left.reversed) left.sourceIn = right.sourceIn;
+  shiftMove(left, 0, right.duration);
+  left.duration = all;
+  // Over an hour the clocks of two recorders are far enough apart to be seen, though between two cuts they never are.
+  if (left.assetId && left.kind !== 'image' && left.speed && !left.ramp?.length && Math.abs(left.sourceIn + sourceSpan(left, fps) - until) * exactFps(fps) > 1) {
+    const speed = ((until - left.sourceIn) * exactFps(fps)) / all;
+    if (Math.abs(speed - left.speed) <= SAME_SPEED * left.speed) left.speed = speed;
+  }
+  for (const key of ['motionOut', 'transitionOut'] as const) {
+    delete left[key];
+    if (right[key]) Object.assign(left, { [key]: right[key] });
+  }
+  left.audio.fadeOut = right.audio.fadeOut;
+  removeClip(track, right.id);
+  fitExtras(left);
+}
+
 /** Whether a sequence shows another one, directly or in one of the sequences in it. */
 export function holdsSequence({ sequences }: Pick<Project, 'sequences'>, seq: Sequence, id: string, seen = new Set<string>()): boolean {
   if (seen.has(seq.id)) return false;

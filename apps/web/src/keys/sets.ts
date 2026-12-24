@@ -43,7 +43,7 @@ export const KEY_SETS: readonly KeySet[] = [
   {
     id: 'resolve', name: 'DaVinci Resolve', source: 'https://documents.blackmagicdesign.com/SupportNotes/DaVinci_Resolve_11_Mac_Keyboard_Shortcuts.pdf',
     keys: {
-      'edit.split': 'mod+b mod+\\', 'edit.trim-start': '{', 'edit.trim-end': '}', 'edit.extend': 'e',
+      'edit.split': 'mod+b mod+\\', 'edit.join': 'alt+\\', 'edit.trim-start': '{', 'edit.trim-end': '}', 'edit.extend': 'e',
       'edit.delete': 'del', 'edit.ripple-delete': 'shift+del', 'edit.transition': DISSOLVE,
       'edit.paste-insert': 'mod+shift+v', 'edit.paste-look': 'alt+v', 'edit.select-on': 'alt+y',
       'edit.nudge-back': ',', 'edit.nudge-on': '.', 'edit.nudge-back-ten': '<', 'edit.nudge-on-ten': '>', 'edit.enable': 'd', 'edit.match': 'f',

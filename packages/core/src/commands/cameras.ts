@@ -5,52 +5,25 @@ import { frameLike } from '../cameras';
 import { isKeptClosed } from '../closed';
 import { makeClip, makeSequence, numbered } from '../defaults';
 import { shotsBeside, standIns, STAYS } from '../besides';
-import { GLIMPSE } from '../glimpses';
+import { seatCaptions } from '../captionSeat';
 import { jumpsOn, MOVED, smoothable } from '../jumps';
-import { pictureSize, showInstead, standsAlone } from '../splitScreen';
+import { MOST_AT_ONCE, pictureSize, showInstead, splitOf, standsAlone } from '../splitScreen';
 import { exactFps } from '../time';
-import { clipEnd, insertClip, isFree, positionOfSourceTime, removeClip, sourceSpan, splitClip, trimHead, withPartners, type ClipLocation } from '../timeline';
+import { clipEnd, insertClip, positionOfSourceTime, removeClip, sourceSpan, splitClip, trimHead, withPartners } from '../timeline';
 import { alongside, knownMatch, noteShown, noteTogether, ranWith } from '../together';
-import type { Asset, Clip, Ran, Track, TrackRole } from '../types';
+import type { Asset, Clip, Ran } from '../types';
 import { clone } from '../util';
+import { cutOut, filmedWith, framesOf, listed, lookFor, ranDuring, sayMissing, showBeside, showOnly, within } from './atOnce';
+import { cutLinked, keepSound, laneFor, onPicture, ownEffects, usualColor } from './cameraClips';
 import { command, CommandError, type CommandContext } from './define';
 import { frameOthers } from './framing';
 import { at } from './schemas';
+import { holdWords } from './seam';
 import { letVoicesLead } from './voiceFirst';
 
 const pace = z.number().min(0.9).max(1.1).default(1).describe('Seconds of the first recording that go by in one second of this one.');
 
-/** A picture begins with a whole one of its file. Between two of them, rounding would show some twice and others never. */
-function onPicture(clip: Clip, { fps }: Asset): Clip {
-  if (clip.kind === 'video' && fps > 0) clip.sourceIn = Math.round(clip.sourceIn * exactFps(fps)) / exactFps(fps);
-  return clip;
-}
-
-/** Ids of effects are part of keyframe paths, so every copy of a clip gets its own. */
-function ownEffects(ctx: CommandContext, clip: Clip): void {
-  for (const effect of clip.effects) {
-    const id = ctx.newId('fx');
-    for (const path of Object.keys(clip.keyframes).filter((p) => p.startsWith(`effects.${effect.id}.`))) {
-      clip.keyframes[path.replace(effect.id, id)] = clip.keyframes[path]!;
-      delete clip.keyframes[path];
-    }
-    effect.id = id;
-  }
-}
-
 const bareName = (name: string): string => name.replace(/\.\w{2,4}$/, '');
-
-/** A track where all of these fit: the one they come from, another one for the same purpose, or a new one above the last of those. */
-function laneFor(ctx: CommandContext, clips: Clip[], kind: Track['kind'], role: TrackRole, from?: Track): Track {
-  const { tracks } = ctx.seq;
-  const fits = (t: Track) => t.kind === kind && ctx.canEdit(t) && clips.every((c) => isFree(t, c.start, clipEnd(c)));
-  const found = from && fits(from) ? from : tracks.find((t) => t.role === role && fits(t));
-  if (found) return found;
-  const last = tracks.findLastIndex((t) => t.kind === kind && (t.role === role || (kind === 'video' && t.role === 'main')));
-  const track = ctx.newTrack(kind, { role });
-  tracks.splice(last < 0 ? tracks.length : last + 1, 0, track);
-  return track;
-}
 
 /** The clip as if it went on for as long as another recording, so that one beside it can keep its full length. */
 function stretched(ctx: CommandContext, clip: Clip, other: Clip, { offset, pace }: Pick<Match, 'offset' | 'pace'>): Clip {
@@ -60,31 +33,6 @@ function stretched(ctx: CommandContext, clip: Clip, other: Clip, { offset, pace 
 }
 
 const isPlain = (clip: Clip): boolean => clip.speed === 1 && !clip.ramp && !clip.reversed;
-
-/** Cuts a picture and what is linked to it at a frame, so that both halves stay in step. */
-function cutLinked(ctx: CommandContext, { clip, track }: ClipLocation, frame: number): Clip {
-  const partners = withPartners(ctx.seq, [clip.id], false);
-  const right = splitClip(track, clip, frame, ctx.fps, ctx.clipId)!;
-  for (const other of ctx.editableTracks()) {
-    const partner = other.clips.find((c) => partners.has(c.id) && c.id !== clip.id && c.start < frame && clipEnd(c) > frame);
-    if (partner) splitClip(other, partner, frame, ctx.fps, ctx.clipId);
-  }
-  return right;
-}
-
-/** Puts the sound of a clip on a track of its own, so that the picture can be exchanged. */
-function keepSound(ctx: CommandContext, clip: Clip): void {
-  const sound = makeClip('audio', { id: ctx.clipId(), name: clip.name, assetId: clip.assetId!, start: clip.start, duration: clip.duration, sourceIn: clip.sourceIn, speed: clip.speed, reversed: clip.reversed, preservePitch: clip.preservePitch, audio: { ...clip.audio }, origin: ctx.actor, ...(clip.ramp ? { ramp: clone(clip.ramp) } : {}) });
-  const volume = clip.keyframes['audio.volume'];
-  if (volume) sound.keyframes['audio.volume'] = clone(volume);
-  delete clip.keyframes['audio.volume'];
-  clip.linkId ??= ctx.newId('lnk');
-  sound.linkId = clip.linkId;
-  clip.audio.muted = true;
-  insertClip(laneFor(ctx, [sound], 'audio', 'voice'), sound);
-}
-
-const listed = (names: string[]): string => (names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : (names[0] ?? ''));
 
 /**
  * Gives pieces of a sound recorder the pictures of the cameras that ran beside it: whoever speaks, shot after shot on the main track, each linked to its
@@ -121,34 +69,29 @@ export function filmSounds(ctx: CommandContext, clipIds: readonly string[]): { p
  * Puts what another camera filmed at the same moment in place of clips, as far as they lie between two frames. `missing` are the names of those it did not
  * run with, `middle` those that show the middle of their picture, because nobody has looked for faces in it yet.
  */
-function showOther(ctx: CommandContext, camera: Asset, clipIds: readonly string[], start = 0, end = Infinity): { shown: string[]; missing: Set<string>; middle: string[] } {
-  const [event, brief] = [ranWith(ctx.project, camera.id), ctx.frames(GLIMPSE)];
+function showOther(ctx: CommandContext, camera: Asset, clipIds: readonly string[], start = 0, end = Infinity): Shown {
   const shown: string[] = [];
   const [missing, full] = [new Set<string>(), new Set<string>()];
   for (const id of clipIds) {
     const place = ctx.clip(id);
     let { clip } = place;
-    const own = event.find((r) => r.assetId === clip.assetId);
-    if (!own) {
-      missing.add(clip.name);
-      continue;
-    }
-    if (own.assetId === camera.id) continue;
+    if (clip.assetId === camera.id) continue;
     // It may have run for only a part of this clip.
-    const there = alongside(clip, clip, knownMatch(ctx.project, own.assetId, camera.id)!, camera.duration, ctx.fps);
-    // What a cut would leave of the other picture for less than a moment only flashes up.
-    const [begins, ends] = [start - clip.start < brief ? clip.start : start, clipEnd(clip) - end < brief ? clipEnd(clip) : end];
-    const [first, last] = [Math.max(begins, there?.start ?? Infinity), Math.min(ends, there ? clipEnd(there) : 0)];
-    if (last <= first) {
+    const during = ranDuring(ctx, [place], camera, start, end);
+    if (!during) {
       missing.add(clip.name);
       continue;
     }
+    const [first, last] = during;
     if (last < clipEnd(clip)) cutLinked(ctx, place, last);
     if (first > clip.start) clip = cutLinked(ctx, place, first);
-    if (!clip.audio.muted && ctx.project.assets[own.assetId]?.hasAudio) keepSound(ctx, clip);
-    const { sourceIn, speed, ramp, preservePitch } = alongside(clip, clip, knownMatch(ctx.project, own.assetId, camera.id)!, camera.duration, ctx.fps)!;
+    if (!clip.audio.muted && ctx.project.assets[clip.assetId!]?.hasAudio) keepSound(ctx, clip);
+    const { sourceIn, speed, ramp, preservePitch } = alongside(clip, clip, knownMatch(ctx.project, clip.assetId!, camera.id)!, camera.duration, ctx.fps)!;
     const frame = showInstead(ctx.project, ctx.seq, clip, true);
     if (clip.fit === 'cover' && standsAlone(clip, pictureSize(ctx.project, clip)!, ctx.seq)) full.add(clip.id);
+    // Two cameras seldom see the same colours. What was done to those of this one stays with it, unless this very shot was treated in a way of its own.
+    const [mine, theirs] = [usualColor(ctx.seq, clip.assetId!, clip.id), usualColor(ctx.seq, camera.id)];
+    if (theirs && (!mine || JSON.stringify(mine) === JSON.stringify(clip.color))) clip.color = theirs;
     Object.assign(clip, { assetId: camera.id, name: camera.name, sourceIn, speed, preservePitch, ...(ramp ? { ramp } : {}) });
     onPicture(clip, camera);
     frame();
@@ -157,10 +100,63 @@ function showOther(ctx: CommandContext, camera: Asset, clipIds: readonly string[
   return { shown, missing, middle: frameOthers(ctx, shown.map((id) => ctx.clip(id).clip), full).map((c) => c.id) };
 }
 
-/** What somebody has to do where a new picture shows its middle. For people the page looks for faces by itself, and frames the shot when it is done. */
-const lookFor = (ctx: CommandContext, middle: readonly string[]): void => {
-  if (middle.length && ctx.actor === 'ai') ctx.note(`Nobody has looked yet for faces in what these show now, so they show the middle of the picture: ${middle.join(', ')}. analyze_media with "people" looks for them, auto_reframe then moves the picture to them.`);
-};
+interface Shown {
+  shown: string[];
+  missing: Set<string>;
+  middle: string[];
+}
+
+/** Lets a camera be seen beside what these clips show, for as long as it ran. */
+function showNext(ctx: CommandContext, camera: Asset, clipIds: readonly string[], start: number, end: number): Shown {
+  const missing = new Set<string>();
+  const open = framesOf(ctx, clipIds).filter((frame) => !frame.some((at) => at.clip.assetId === camera.id)).flatMap((frame) => {
+    const during = ranDuring(ctx, frame, camera, start, end);
+    if (!during) missing.add(frame[0]!.clip.name);
+    return during ? [cutOut(ctx, frame, during)] : [];
+  });
+  const { shown, middle } = open.length ? showBeside(ctx, open, [camera]) : { shown: [], middle: [] };
+  return { shown, missing, middle };
+}
+
+/** Shows a camera in place of these clips. Where all that share a frame are meant, `everywhere` or because every one of them was named, it has the frame for itself then. */
+function showInPlace(ctx: CommandContext, camera: Asset, clipIds: readonly string[], start: number, end: number, everywhere: boolean): Shown {
+  const { project, seq } = ctx;
+  const settle = holdWords(project, seq);
+  const [missing, alone, own] = [new Set<string>(), new Set<string>(), new Set<string>()];
+  let parted = false;
+  for (const frame of framesOf(ctx, clipIds)) {
+    const there = frame.findIndex((at) => at.clip.assetId === camera.id);
+    if (frame.length < 2 || !splitOf(project, seq, frame[0]!.clip.id)?.look || !(everywhere || frame.every((at) => clipIds.includes(at.clip.id)))) {
+      const wanted = frame.filter(({ clip }) => clipIds.includes(clip.id));
+      const [one] = wanted.filter(({ clip }) => clip.assetId !== camera.id);
+      if (there >= 0 && one) {
+        // It is seen in another part already, so the two change places.
+        const other = one.clip.assetId;
+        const cut = cutOut(ctx, frame, within(ctx, one.clip, Math.max(start, one.clip.start), Math.min(end, clipEnd(one.clip))));
+        const done = showBeside(ctx, [cut], [], { order: frame.map(({ clip: { assetId } }) => (assetId === camera.id ? other! : assetId === other ? camera.id : assetId!)) });
+        own.add(done.seen.find((id) => ctx.clip(id).clip.assetId === camera.id)!);
+      } else for (const { clip } of wanted) alone.add(clip.id);
+      continue;
+    }
+    const from = there < 0 ? frame.findIndex((at) => at === filmedWith(ctx, frame, camera)) : there;
+    const [first, last] = [frame[0]!.clip.start, clipEnd(frame[0]!.clip)];
+    const during = there < 0 ? ranDuring(ctx, frame, camera, start, end) : within(ctx, frame[0]!.clip, Math.max(first, start), Math.min(last, end));
+    if (!during) {
+      missing.add(frame[Math.max(0, from)]!.clip.name);
+      continue;
+    }
+    const cut = cutOut(ctx, frame, during);
+    const { id } = showOnly(ctx, cut, cut[from]!);
+    (there < 0 ? alone : own).add(id);
+    parted = true;
+  }
+  const done = showOther(ctx, camera, [...alone], start, end);
+  if (parted) {
+    settle();
+    seatCaptions(project, seq);
+  }
+  return { shown: [...own, ...done.shown], missing: new Set([...missing, ...done.missing]), middle: done.middle };
+}
 
 export const cameraCommands = [
   command({
@@ -242,7 +238,8 @@ export const cameraCommands = [
         assetId: z.string(), at: z.number().describe('When it began, in seconds on a clock that all of them share.'), pace,
         shows: z.array(z.string().trim().min(1).max(80)).max(20).optional().describe('Whom a camera shows, by name. An empty list: everybody.'),
       })).min(2),
-      shots: z.array(z.object({ assetId: z.string(), start: z.number(), end: z.number() })).min(1).describe('Seconds on the shared clock, in order.'),
+      shots: z.array(z.object({ assetId: z.string(), beside: z.array(z.string()).max(MOST_AT_ONCE - 1).optional().describe('Cameras that are seen next to it, in one frame.'), start: z.number(), end: z.number() })).min(1)
+        .describe('Seconds on the shared clock, in order.'),
       sounds: z.array(z.string()).min(1).describe('The recordings that are heard.'),
       voiceFirst: z.number().min(0).max(1).default(0).describe('Seconds that whoever begins to speak is heard before they are seen. 0: the picture changes in the pause before.'),
     }),
@@ -273,6 +270,7 @@ export const cameraCommands = [
         return { track, asset, ran: ran(assetId) };
       });
       const begins = input.shots[0]!.start;
+      const shared = new Map<string, { cameras: string[]; clipIds: string[] }>();
       for (const shot of input.shots) {
         const asset = ctx.asset(shot.assetId);
         const [start, end] = [ctx.frames(shot.start - begins), ctx.frames(shot.end - begins)];
@@ -286,38 +284,66 @@ export const cameraCommands = [
         picture.audio.muted = true;
         picture.linkId = ctx.newId('lnk');
         insertClip(main, picture);
+        if (shot.beside?.length) {
+          const cameras = [shot.assetId, ...shot.beside];
+          shared.set(cameras.join(), { cameras, clipIds: [...(shared.get(cameras.join())?.clipIds ?? []), picture.id] });
+        }
         for (const { track, asset: sound, ran: own } of lanes) {
           const piece = lay(own, makeClip('audio', { id: ctx.clipId(), name: sound.name, assetId: sound.id, start, duration: 1, origin: ctx.actor }), sound.duration);
           if (piece) insertClip(track, { ...piece, linkId: picture.linkId });
         }
       }
       if (input.voiceFirst) letVoicesLead(ctx, input.voiceFirst);
-      return { sequenceId: seq.id, shots: main.clips.length, seconds: ctx.seconds(Math.max(0, ...main.clips.map(clipEnd))) };
+      const middle = [...shared.values()].flatMap(({ cameras, clipIds }) => showBeside(ctx, framesOf(ctx, clipIds), cameras.slice(1).map((id) => ctx.asset(id)), { order: cameras }).middle);
+      return { sequenceId: seq.id, shots: main.clips.length, seconds: ctx.seconds(Math.max(0, ...main.clips.map(clipEnd))), ...(middle.length ? { inTheMiddle: middle } : {}) };
     },
   }),
 
   command({
     name: 'show_camera', title: 'Show another camera', group: 'edit',
-    description: 'Shows what another camera filmed at the same moment, for whole clips (clipIds) or for a stretch of time (from, to). Sound, timing and everything else stay as they are, and where only a part of the picture is in sight it goes to whoever speaks in the new one. Only for recordings that were lined up by their sound, which get_timeline lists as "recorded together". Use it to change single shots of a cut between cameras; when someone says "show Ben here", find the camera that shows Ben.',
+    description: 'Shows what another camera filmed at the same moment, for whole clips (clipIds) or for a stretch of time (from, to), in place of the picture that is there, or with beside next to it in one frame. Sound, timing and everything else stay as they are, and where only a part of the picture is in sight it goes to whoever speaks in the new one. Only for recordings that were lined up by their sound, which get_timeline lists as "recorded together". Use it to change single shots of a cut between cameras; when someone says "show Ben here", find the camera that shows Ben.',
     input: z.object({
       assetId: z.string().describe('The recording to show.'),
       clipIds: z.array(z.string()).min(1).optional(),
       from: at.optional().describe('Seconds on the timeline.'),
       to: at.optional(),
+      beside: z.boolean().default(false).describe('Shows both at once, side by side. split_screen changes how they lie.'),
     }),
-    run(ctx, { assetId, clipIds, from, to }) {
+    run(ctx, { assetId, clipIds, from, to, beside }) {
       const camera = ctx.asset(assetId);
       if (camera.kind !== 'video') throw new CommandError(`"${camera.name}" has no picture.`);
       const [start, end] = [from === undefined ? 0 : ctx.frames(from), to === undefined ? Infinity : ctx.frames(to)];
       if (!clipIds && from === undefined && to === undefined) throw new CommandError('Nothing says where.', 'Give clipIds, or from and to.');
       const event = ranWith(ctx.project, assetId);
-      const chosen = ctx.seq.tracks.filter((t) => t.kind === 'video' && (clipIds || ctx.canEdit(t))).flatMap((t) => t.clips.filter((c) => c.kind === 'video' && (clipIds ? clipIds.includes(c.id) : event.some((r) => r.assetId === c.assetId)) && c.start < end && clipEnd(c) > start));
+      const chosen = ctx.seq.tracks.filter((t) => t.kind === 'video' && (clipIds || ctx.canEdit(t)))
+        .flatMap((t) => t.clips.filter((c) => c.kind === 'video' && (clipIds ? clipIds.includes(c.id) : event.some((r) => r.assetId === c.assetId)) && c.start < end && clipEnd(c) > start)).map((c) => c.id);
       if (!event.length || !chosen.length) throw new CommandError(event.length ? 'Nothing there was filmed together with it.' : `"${camera.name}" has not been lined up with other recordings.`, 'Line the recordings up by their sound first.');
-      const { shown, missing, middle } = showOther(ctx, camera, chosen.map((c) => c.id), start, end);
-      if (missing.size) ctx.note(`"${camera.name}" did not run during ${listed([...missing].map((name) => `"${name}"`))}, so that part stayed.`);
-      if (!shown.length && !missing.size) ctx.note(`"${camera.name}" is what is shown there already.`);
+      const { shown, missing, middle } = (beside ? showNext : showInPlace)(ctx, camera, chosen, start, end, !clipIds);
+      if (missing.size) sayMissing(ctx, new Map([[camera.name, missing]]));
+      else if (!shown.length) ctx.note(`"${camera.name}" is ${beside ? '' : 'what is '}shown there already.`);
       lookFor(ctx, middle);
       return { clipIds: shown, ...(middle.length ? { inTheMiddle: middle } : {}) };
+    },
+  }),
+
+  command({
+    name: 'hide_camera', title: 'Take a camera out of the frame', group: 'edit',
+    description: 'Where several cameras are seen next to each other, takes one of them out, for whole clips (clipIds) or for a stretch of time (from, to). The others get its room, and one that is left alone fills the frame. What is heard stays. The opposite of show_camera with beside.',
+    input: z.object({ assetId: z.string().describe('The recording that is not to be seen.'), clipIds: z.array(z.string()).min(1).optional(), from: at.optional(), to: at.optional() }),
+    run(ctx, { assetId, clipIds, from, to }) {
+      const camera = ctx.asset(assetId);
+      const [start, end] = [from === undefined ? 0 : ctx.frames(from), to === undefined ? Infinity : ctx.frames(to)];
+      const there = clipIds ?? ctx.editableTracks().flatMap((t) => t.clips.flatMap((c) => (c.kind === 'video' && c.assetId === assetId ? [c.id] : [])));
+      const frames = framesOf(ctx, there).filter((frame) => {
+        const [{ clip }] = frame as [(typeof frame)[number]];
+        const others = frame.filter((one) => one.clip.assetId !== assetId);
+        return clip.start < end && clipEnd(clip) > start && others.length > 0 && others.length < frame.length && filmedWith(ctx, others, camera);
+      });
+      if (!frames.length) throw new CommandError(`"${camera.name}" is not seen beside another camera there.`, 'delete_clips takes out a shot that has the frame for itself.');
+      const parts = frames.map((frame) => cutOut(ctx, frame, within(ctx, frame[0]!.clip, Math.max(start, frame[0]!.clip.start), Math.min(end, clipEnd(frame[0]!.clip)))));
+      const { seen, middle } = showBeside(ctx, parts, [], { without: new Set([assetId]) });
+      lookFor(ctx, middle);
+      return { clipIds: seen, ...(middle.length ? { inTheMiddle: middle } : {}) };
     },
   }),
 

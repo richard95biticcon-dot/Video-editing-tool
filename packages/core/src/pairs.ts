@@ -26,8 +26,10 @@ export function piecesOf(shot: Clip, now: readonly Clip[], known: ReadonlySet<st
     const piece = { clip: clip!, from: clip!.start - by, by };
     if (end(piece) > shot.start && piece.from < clipEnd(shot) && !pieces.some((p) => p.from < end(piece) - 1 && end(p) > piece.from + 1)) pieces.push(piece);
   };
-  add(now.find((c) => c.id === shot.id));
-  if (pieces.length) for (const clip of now) if (!known.has(clip.id) && clip.kind === shot.kind && linkBefore(clip, newId) === shot.linkId) add(clip);
+  const own = now.find((c) => c.id === shot.id);
+  add(own);
+  // Its beginning may be what went. A shot that shows something else now has no pieces.
+  if (!own || pieces.length) for (const clip of now) if (!known.has(clip.id) && clip.kind === shot.kind && linkBefore(clip, newId) === shot.linkId) add(clip);
   return pieces.sort((a, b) => a.from - b.from);
 }
 

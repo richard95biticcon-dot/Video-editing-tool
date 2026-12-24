@@ -1,9 +1,9 @@
 /** Cuts at which somebody is heard a moment before they are seen (J cuts): what is heard with a shot, how far the two are apart, and where a new voice begins. */
-import { linkedTo, recordingOf, soundsOf, soundWithin } from './alternates';
+import { recordingOf, soundWithin } from './alternates';
 import type { Transcripts } from './commands/define';
 import { exactFps } from './time';
-import { allClips, clipEnd, positionOfSourceTime, sourceSpan, sourceTimeAt, type ClipLocation } from './timeline';
-import { ranWith } from './together';
+import { allClips, clipEnd, goesOnWith, positionOfSourceTime, sourceTimeAt, type ClipLocation } from './timeline';
+import { heardWith } from './together';
 import { timelineWords, type TimelineWord } from './transcripts';
 import type { Clip, Project, Sequence, Track } from './types';
 import { firstAbove } from './util';
@@ -12,14 +12,6 @@ type Known = Pick<Project, 'assets' | 'together'>;
 
 /** Seconds from the first word to the picture of whoever says it, where nobody has chosen anything else. */
 export const FOLLOWS = 0.2;
-
-/** What is heard with a shot: the sound that was taken off it, or what a recorder beside the camera took down. Both are linked to it. */
-export function heardWith(project: Known, seq: Sequence, shot: Clip, linked = linkedTo(seq, shot)): ClipLocation[] {
-  const own = soundsOf(seq, project.assets, shot, linked);
-  if (own.length || !shot.linkId || !shot.assetId) return own;
-  const ran = new Set(ranWith(project, shot.assetId).map((r) => r.assetId));
-  return linked.filter(({ clip }) => clip.kind === 'audio' && ran.has(recordingOf(project.assets, clip) ?? ''));
-}
 
 /** How many frames the sound changes before the picture does where two shots meet. Below 0 it changes after it. */
 export function soundLead(project: Known, seq: Sequence, before: Clip | null, after: Clip | null): number {
@@ -47,10 +39,7 @@ const PAUSE = 0.3;
 const TOUCH = 0.15;
 
 /** Whether a sound goes on over its beginning, because the recording was only cut there and nothing was taken out. */
-function goesOn({ clip, track, index }: ClipLocation, fps: number): boolean {
-  const before = track.clips[index - 1];
-  return !!before && before.assetId === clip.assetId && clipEnd(before) === clip.start && !clip.reversed && !before.reversed && Math.abs(before.sourceIn + sourceSpan(before, fps) - clip.sourceIn) < 0.05;
-}
+const goesOn = ({ clip, track, index }: ClipLocation, fps: number): boolean => !!track.clips[index - 1] && goesOnWith(track.clips[index - 1]!, clip, fps);
 
 export function entrances(project: Known & Pick<Project, 'fixes' | 'brand' | 'people' | 'voices'>, seq: Sequence, transcripts: Transcripts): Entrance[] {
   const { assets } = project;

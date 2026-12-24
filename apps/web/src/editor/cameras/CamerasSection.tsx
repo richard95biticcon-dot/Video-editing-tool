@@ -1,5 +1,6 @@
-/** What every camera filmed at the playhead, side by side. Pressing one puts it on screen. */
-import { clipAt, clipEnd, exactFps, ranWith, sameMoment, sourceTimeAt, type Clip } from '@cutroom/core';
+/** What every camera filmed at the playhead, side by side. Pressing one puts it on screen, its plus shows it beside whoever is there. */
+import { clipAt, clipEnd, exactFps, MOST_AT_ONCE, ranWith, sameMoment, sourceTimeAt, type Clip } from '@cutroom/core';
+import { Minus, Plus } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { create } from 'zustand';
 import { Thumb } from '../../kit';
@@ -8,7 +9,7 @@ import { currentFrame, useTransport } from '../../state/transport';
 import { Segmented } from '../../ui';
 import { Line } from '../inspector/fields';
 import { Part, Section } from '../inspector/section';
-import { camerasOf, showCamera } from './actions';
+import { camerasOf, frameWith, hideCamera, showBeside, showCamera } from './actions';
 import css from './cameras.module.css';
 import { bareName } from './plan';
 
@@ -26,17 +27,31 @@ function Views({ clips, onlyRest }: { clips: Clip[]; onlyRest: boolean }) {
   const seconds = sourceTimeAt(clip, Math.min(clipEnd(clip) - 1, Math.max(clip.start, frame)) - clip.start, fps);
   const event = ranWith(getProject(), clip.assetId!);
   const own = event.find((r) => r.assetId === clip.assetId);
+  const ids = clips.map((c) => c.id);
+  const frames = clips.map(frameWith);
+  // With every shot of a frame meant, a camera that is pressed has the frame for itself.
+  const whole = frames.every((shots) => shots.every((c) => ids.includes(c.id)));
+  const since = (): number | undefined => (onlyRest ? currentFrame() : undefined);
   return (
     <ul className={css.views}>
       {cameras.map(({ asset, ran }) => {
         const there = event.find((r) => r.assetId === asset.id);
-        const on = clips.every((c) => c.assetId === asset.id);
+        const alone = clips.every((c) => c.assetId === asset.id);
+        const seen = frames.every((shots) => shots.some((c) => c.assetId === asset.id));
+        const shared = seen && frames.every((shots) => shots.length > 1);
+        const add = !seen && ran && frames.every((shots) => shots.length < MOST_AT_ONCE);
+        const beside = shared ? `Take ${asset.name} out of the frame` : `Show ${asset.name} beside it`;
         return (
           <li key={asset.id}>
-            <button type="button" aria-pressed={on} disabled={!ran} title={ran ? `Show ${asset.name}` : `${asset.name} did not run at this moment.`} onClick={() => on || showCamera(asset.id, clips.map((c) => c.id), onlyRest ? currentFrame() : undefined)}>
+            <button type="button" aria-pressed={alone || (whole && seen)} disabled={!ran} title={ran ? `${whole && shared ? 'Only' : 'Show'} ${asset.name}` : `${asset.name} did not run at this moment.`} onClick={() => alone || showCamera(asset.id, ids, since())}>
               <Thumb asset={asset} at={own && there ? Math.min(asset.duration, Math.max(0, sameMoment(own, there, seconds))) : 0} badge={false} scrub={false} />
               <span>{bareName(asset.name)}</span>
             </button>
+            {(shared || add) && (
+              <button type="button" className={css.beside} data-on={shared || undefined} aria-label={beside} title={beside} onClick={() => (shared ? hideCamera : showBeside)(asset.id, ids, since())}>
+                {shared ? <Minus size={12} /> : <Plus size={12} />}
+              </button>
+            )}
           </li>
         );
       })}
@@ -56,7 +71,7 @@ export function CamerasSection({ clips }: { clips: Clip[] }) {
   const [rest, setRest] = useState(false);
   if (!together?.length || !clips.every((c) => camerasOf(c).length)) return null;
   return (
-    <Section id="cameras" title="Cameras" words="multicam angle several switch" about="What the cameras that were lined up with this one filmed at the same moment" open>
+    <Section id="cameras" title="Cameras" words="multicam angle several switch" about="What the cameras that were lined up with this one filmed at the same moment. The plus on a picture shows it beside this one" open>
       <Part words="angle switch show"><Views clips={clips} onlyRest={rest && clips.length === 1} /></Part>
       {clips.length === 1 && <Amount rest={rest} onChange={setRest} />}
     </Section>
@@ -73,10 +88,11 @@ export function LiveCameras() {
   const frame = usePlace();
   const rest = useCutting((s) => s.rest);
   const clip = main && clipAt(main, frame);
-  if (!together?.length || !clip || !camerasOf(clip).length) return null;
+  const cameras = clip && together?.length ? camerasOf(clip) : [];
+  if (!clip || !cameras.length) return null;
   return (
-    <Section id="cameras" title="Cameras" words="multicam angle several switch live" about="Press one, also while it plays. It shows in the shot at the playhead, in all of it or from here on" open>
-      <Part words="angle switch show"><Views clips={[clip]} onlyRest={rest} /></Part>
+    <Section id="cameras" title="Cameras" words="multicam angle several switch live" about="Press one, also while it plays. It shows in the shot at the playhead, in all of it or from here on. The plus on a picture shows it beside whoever is there" open>
+      <Part words="angle switch show"><Views clips={frameWith(clip).filter((c) => cameras.some(({ asset }) => asset.id === c.assetId))} onlyRest={rest} /></Part>
       <Amount rest={rest} onChange={(on) => useCutting.setState({ rest: on })} />
     </Section>
   );

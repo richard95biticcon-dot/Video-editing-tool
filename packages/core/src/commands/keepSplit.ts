@@ -12,7 +12,7 @@ import { clone } from '../util';
 import type { CommandContext } from './define';
 import { wentWith } from './onWords';
 import { holdWords } from './seam';
-import { shareFrame, type Row } from './splitScreen';
+import { shareFrame, type Row } from './shareFrame';
 
 /** Frames by which the ends of two pictures may differ and still be meant as one. */
 const HAIR = 2;
@@ -45,7 +45,7 @@ interface Now {
 function whatIsLeft(was: Clip, now: readonly Clip[], { known, fps, newId }: Now, others: readonly Piece[]): Piece[] {
   const own = now.find((c) => c.id === was.id);
   if (!isStill(was)) {
-    const pieces = own?.assetId === was.assetId ? piecesOf(was, now, known, fps, newId) : [];
+    const pieces = (own ?? was).assetId === was.assetId ? piecesOf(was, now, known, fps, newId) : [];
     if (pieces.length || !own) return pieces;
   }
   const cut = now.filter((c) => !known.has(c.id) && sameFile(c, was) && linkBefore(c, newId) === was.linkId);
@@ -209,6 +209,9 @@ function keepTogether(ctx: CommandContext, seq: Sequence, before: Project, group
   const own = places.map(ownOf);
   if (own.every((at) => at && sameSpan(at.clip, own[0]!.clip) && at.clip.duration === led.duration) || own.every((at) => !at)) return false;
   if (own.some((at) => at && !ctx.canEdit(at.track))) return false;
+  // The edit itself has laid out those that are left.
+  const rest = own.flatMap((at) => at ?? []);
+  if (rest.length > 1 && rest.length < own.length && rest.every((at) => at.clip.linkId === rest[0]!.clip.linkId && sameSpan(at.clip, rest[0]!.clip)) && readSplit(ctx.project, seq, rest)?.look) return false;
   // Something new was put beside one of them on purpose.
   if (now.some(({ clip }) => clip.linkId && !known.has(clip.id) && own.some((at) => !!at && at.clip.linkId === clip.linkId && sameSpan(at.clip, clip)))) return false;
 

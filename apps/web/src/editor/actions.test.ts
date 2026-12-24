@@ -9,7 +9,7 @@ vi.mock('../lib/events', () => ({ onServerEvent() {}, tellServer() {}, connect()
 const { getProject, getSequence, run, select, setFocus, undo, useProjectStore } = await import('../state/project');
 const { currentFrame, seek } = await import('../state/transport');
 const { useApp } = await import('../state/app');
-const { copy, cut, deleteTimeline, duplicate, extendToPlayhead, group, louder, nest, nudge, paste, remove, split, toggleEnabled, toggleLink, toggleMuted, trimToPlayhead, ungroup } = await import('./actions');
+const { copy, cut, deleteTimeline, duplicate, extendToPlayhead, group, join, joinable, louder, nest, nudge, paste, remove, split, toggleEnabled, toggleLink, toggleMuted, trimToPlayhead, ungroup } = await import('./actions');
 
 const main = () => getSequence().tracks.find((t) => t.role === 'main')!.clips.map((c) => [c.start, clipEnd(c)]);
 const messages = () => useApp.getState().toasts.map((t) => t.title);
@@ -73,6 +73,37 @@ describe('cutting away up to the playhead', () => {
     seek(400);
     split();
     expect(messages()).toEqual(['There is nothing to cut at 0:13.3.']);
+  });
+});
+
+describe('making one clip again of one that was cut', () => {
+  const shots = () => getSequence().tracks.find((t) => t.role === 'main')!.clips;
+
+  it('needs only one of its parts, and leaves the cuts between different shots', () => {
+    for (const at of [30, 60]) {
+      seek(at);
+      split(true);
+    }
+    expect(main()).toEqual([[0, 30], [30, 60], [60, 120], [120, 240]]);
+    select([shots()[1]!.id]);
+    join();
+    expect(main()).toEqual([[0, 120], [120, 240]]);
+    expect(useProjectStore.getState().selection).toEqual([shots()[0]!.id]);
+    undo();
+    // With several selected only those are meant.
+    select(shots().slice(0, 2).map((c) => c.id));
+    join();
+    expect(main()).toEqual([[0, 60], [60, 120], [120, 240]]);
+  });
+
+  it('says why where there is nothing to join', () => {
+    select([shots()[0]!.id]);
+    expect(joinable()).toEqual([]);
+    join();
+    select(shots().map((c) => c.id));
+    join();
+    expect(messages()).toEqual(['Nothing was cut here.', 'These clips cannot be one.']);
+    expect(main()).toEqual([[0, 120], [120, 240]]);
   });
 });
 

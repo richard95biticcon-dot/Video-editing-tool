@@ -1,6 +1,6 @@
 /** Why an action of keys/catalog.ts cannot be done right now, in words that say what has to be there first. */
 import { allClips, clipEnd, sequenceDuration } from '@cutroom/core';
-import { canPaste, copiedLook, selectedIds, targets } from '../editor/actions';
+import { canPaste, copiedLook, joinable, selectedIds, targets } from '../editor/actions';
 import { openPart } from '../editor/sourceLink';
 import { shownAt } from '../editor/where';
 import { whyNotAgain } from '../macros';
@@ -31,6 +31,7 @@ const mark = (edge: 'inPoint' | 'outPoint', name: string): Need => () => getSequ
 
 const NEEDS: Record<string, Need> = {
   'edit.split': inside, 'edit.split-all': inside, 'edit.trim-start': inside, 'edit.trim-end': inside, 'edit.freeze': inside,
+  'edit.join': () => here() || (!joinable().length && 'Select the parts of a clip that was cut first.'),
   'edit.extend': footage, 'edit.trim': footage, 'edit.transition': footage, 'edit.select-all': footage, 'edit.select-on': footage, 'edit.clips': footage, 'edit.zoom-fit': footage, 'edit.still': footage,
   'edit.delete': anything, 'edit.ripple-delete': anything, 'edit.select-none': anything,
   'edit.copy': chosen, 'edit.cut': chosen, 'edit.duplicate': chosen, 'edit.nudge-back': chosen, 'edit.nudge-on': chosen, 'edit.nudge-back-ten': chosen, 'edit.nudge-on-ten': chosen,

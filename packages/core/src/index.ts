@@ -135,14 +135,14 @@ export { SIGN_OFFS, signOffGround, type SignOff } from './commands/signoffs';
 export { basisOf, clearOf, picturesOn, READY_SCENES, readyScene, sceneParts, sceneSeconds, textsOn, usualSeconds, type Blank, type ReadyScene, type SceneLook } from './readyScenes';
 export { sceneElement, type SceneElement } from './commands/scenes';
 export { lateness, matchRecordings, type Match, type Recording } from './align';
-export { alongside, knownMatch, ranWith, sameMoment } from './together';
+export { alongside, heardWith, knownMatch, ranWith, sameMoment, showOneMoment } from './together';
 export { jumpsToHide, withoutCameras } from './besides';
 export * from './cameras';
 export * from './mark';
 export * from './notes';
 export { atRate, compare, type Comparison, type Difference, type DifferenceKind, type Moment } from './compare';
 export { alternatesOf, canReplace, clipsShowing, endingOf, goesOnAt, heardOnce, isFootage, isMadeByAi, isPictured, isReplaceable, KEEPS_SOUND, originOf, shotOfSound, soundsOf, soundWithin, takesOf } from './alternates';
-export { entrances, FOLLOWS, heardWith, soundLead, type Entrance } from './voiceFirst';
+export { entrances, FOLLOWS, soundLead, type Entrance } from './voiceFirst';
 export {
   aimOf, canShare, copyOf, linkedPictures, MOST_AT_ONCE, ownShot, partName, pictureSize, pieceFor, roomForSmall, sharers, SPLIT_CORNERS, SPLIT_LAYOUTS, splitAreas, splitOf, standsAlone,
   type Aim, type Split, type SplitCorner, type SplitLayout, type SplitLook,

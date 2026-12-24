@@ -4,26 +4,10 @@ import { partOf, pieceShown } from '../pieces';
 import { coverOverflow } from '../reframe';
 import { ranWith, sameMoment } from '../together';
 import { sourceTimeAt } from '../timeline';
-import type { Clip, FaceBox, FaceTrack, Transcript } from '../types';
+import type { FaceBox, FaceTrack } from '../types';
 import { undo } from '../history';
+import { BEGAN, clipsOf, cut, film, moment, offset } from './testingTalk';
 import { Editor } from './testing';
-
-/**
- * Two cameras and two microphones of one talk. On the clock of the talk, "left" begins at 10, "right" at 14.02, "anna" at 3.0137 and
- * "ben" at 40.
- */
-const BEGAN = { left: 10, right: 14.02, anna: 3.0137, ben: 40 };
-function film(transcripts: Record<string, Transcript> = {}) {
-  const e = new Editor({ transcripts });
-  const file = (id: keyof typeof BEGAN, kind: 'video' | 'audio', duration: number) => ({ ...e.project.assets[kind === 'video' ? 'ast_wide' : 'ast_voice']!, id, name: `${id}.${kind === 'video' ? 'mp4' : 'wav'}`, duration });
-  e.project = { ...e.project, assets: { ...e.project.assets, left: file('left', 'video', 60), right: file('right', 'video', 60), anna: file('anna', 'audio', 90), ben: file('ben', 'audio', 20) } };
-  return e;
-}
-type Name = keyof typeof BEGAN;
-const offset = (from: Name, to: Name): number => BEGAN[to] - BEGAN[from];
-/** The moment of the talk that a clip lets see or hear at a frame. */
-const moment = (e: Editor, clip: Clip, frame: number): number => BEGAN[clip.assetId as Name] + sourceTimeAt(clip, frame - clip.start, e.seq.fps);
-const clipsOf = (e: Editor, assetId: string): Clip[] => e.seq.tracks.flatMap((t) => t.clips).filter((c) => c.assetId === assetId);
 
 describe('line_up', () => {
   it('lays a separate sound under every piece of the picture, and links them', () => {
@@ -148,13 +132,6 @@ describe('line_up', () => {
     expect(sameMoment(of('ben'), of('anna'), 5)).toBeCloseTo(45 - BEGAN.anna, 6);
   });
 });
-
-/** Shots of 4 seconds that change between the cameras, heard by both microphones. */
-function cut(e: Editor) {
-  const recordings = Object.entries(BEGAN).map(([assetId, at]) => ({ assetId, at, pace: 1 }));
-  const shots = Array.from({ length: 6 }, (_, i) => ({ assetId: i % 2 ? 'right' : 'left', start: 30 + 4 * i, end: 34 + 4 * i }));
-  return e.run<{ sequenceId: string; shots: number; seconds: number }>('cut_cameras', { recordings, shots, sounds: ['anna', 'ben'] });
-}
 
 describe('cut_cameras', () => {
   it('shows and lets hear the same moment everywhere', () => {

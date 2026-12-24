@@ -31,7 +31,7 @@ import { addCaption } from '../panels/captions/add';
 import { askLine } from '../paper/LineDialog';
 import { isSpoken } from '../paper/swap';
 import { studioEntries } from '../studioVoice';
-import { addChapter, addMarker, canPaste, copiedLook, copy, cut, cutMarked, duplicate, extendToPlayhead, freeze, group, markRange, nest, paste, pasteAttributes, remove, selectedIds, selectForward, split, swap, toggleEnabled, toggleMuted, ungroup } from '../actions';
+import { addChapter, addMarker, canPaste, copiedLook, copy, cut, cutMarked, duplicate, extendToPlayhead, freeze, group, join, joinable, markRange, nest, paste, pasteAttributes, remove, selectedIds, selectForward, split, swap, toggleEnabled, toggleMuted, ungroup } from '../actions';
 import { meant, pickedWith } from '../pairs';
 import { askReplacement } from '../replace';
 import { fitInto, matchFrame, partFor } from '../sourceLink';
@@ -103,6 +103,7 @@ export function clipEntries(clip: Clip, track: Track, ids: string[]): MenuEntry[
   ].filter((entry) => !!entry);
   return [
     { label: 'Split at playhead', shortcut: 'edit.split', disabled: !inside, why: 'The playhead is not inside this clip.', run: () => split() },
+    joinable().length > 0 && { label: 'Join clips', shortcut: 'edit.join', run: join },
     { label: 'Trim', clear: true, items: [
       { label: 'Trim with both pictures of the cut', shortcut: 'edit.trim', run: openNearest },
       { label: 'Set how long it lasts', shortcut: 'edit.length', run: typeLength },

@@ -19,14 +19,17 @@ export async function ensureSubjects(seq: Sequence, clipIds?: readonly string[],
   await Promise.all(faceless.map(({ id }) => measure(id, ['worth'], signal).catch(() => signal?.throwIfAborted())));
 }
 
-/** The same for what another camera filmed while clips are there, before it is shown in them. Only where a part of its picture stays out of sight. */
-export async function ensureOther({ assetId, clipIds, from = 0, to = Infinity }: CommandInput<'show_camera'>, seq: Sequence, signal?: AbortSignal): Promise<void> {
+/** The same for what another camera filmed while clips are there, before it is shown in them or beside them. Only where a part of its picture stays out of sight. */
+export async function ensureOther({ assetId, clipIds, from = 0, to = Infinity, beside }: CommandInput<'show_camera'>, seq: Sequence, signal?: AbortSignal): Promise<void> {
   const project = getProject();
   const camera = project.assets[assetId];
-  const cut = !!camera && shareInSight(camera, seq) < 0.98;
+  const cut = beside || (!!camera && shareInSight(camera, seq) < 0.98);
   const seconds = (frame: number) => framesToSeconds(frame, seq.fps);
-  const ranges = allClips(seq).flatMap(({ clip }) => {
-    if (!camera || clip.kind !== 'video' || !clip.assetId || (clipIds ? !clipIds.includes(clip.id) : seconds(clipEnd(clip)) <= from || seconds(clip.start) >= to)) return [];
+  const films = allClips(seq).flatMap(({ clip }) => (clip.kind === 'video' && clip.assetId && (clipIds ? clipIds.includes(clip.id) : seconds(clipEnd(clip)) > from && seconds(clip.start) < to) ? [{ ...clip, assetId: clip.assetId }] : []));
+  // Whoever is seen already gets less room then.
+  if (beside) await ensureSubjects(seq, films.map((c) => c.id), signal);
+  const ranges = films.flatMap((clip) => {
+    if (!camera) return [];
     const { crop: { left, right, top, bottom }, transform: { scale } } = clip;
     const match = cut || scale > 1.02 || left + right + top + bottom > 0.02 ? knownMatch(project, clip.assetId, assetId) : undefined;
     const there = match && alongside(clip, clip, match, camera.duration, seq.fps);
