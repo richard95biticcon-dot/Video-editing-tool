@@ -1,11 +1,12 @@
 /** Makes one file. The only place that talks to the engine and to the export addresses of the server. */
-import { exactFps, withAiNote, writeTimeline, type Asset, type ExportLeft, type Job, type Project, type Settings } from '@cutroom/core';
+import { exactFps, showArt, withAiNote, writeTimeline, type Asset, type ExportLeft, type Job, type Project, type Settings } from '@cutroom/core';
 import { api, mediaUrl } from '../lib/api';
 import { FrameLine } from '../lib/frameLine';
 import { HAND } from '../lib/hand';
 import { fontsBeside } from '../state/fonts';
 import { useProjectStore } from '../state/project';
 import { shortWork, waitsFor, type Work } from '../state/tasks';
+import { artPicture } from './art';
 import { onlyFor, readOrder, type KeptOrder } from './order';
 import { besideOf, cuesOf, formatOf, mixFor, planOf, stillFrame, stretchOf, toFile, type ExportSettings, type Format, type Quality } from './settings';
 
@@ -90,7 +91,8 @@ export async function draw({ job: { id }, request, kept, ...there }: ExportLeft,
       tell({ loudness: engine.measureLoudness(mix) });
       await api.exportAudio(id, engine.encodeWav(mix, settings.quality === 'high' ? 24 : 16));
     }
-    if (noCover) {
+    if (noCover && request.notes) await api.exportCover(id, await artPicture(showArt(original)!, signal));
+    else if (noCover) {
       const { coverPicture } = await import('../editor/cover/picture');
       // The same whatever stretch, size or frame rate the video gets.
       await api.exportCover(id, await coverPicture(original, sequenceId, original.sequences[sequenceId]!.cover!, { aiNote: settings.aiNote, signal }));
@@ -128,9 +130,9 @@ export async function draw({ job: { id }, request, kept, ...there }: ExportLeft,
 }
 
 /** The finished file, with what is known about it. */
-export const madeBy = (job: Job, { width, height, frames, fps: [num, den], cover }: ExportLeft['request'], drawn: Drawn): Made => ({
+export const madeBy = (job: Job, { width, height, frames, fps: [num, den], cover, notes }: ExportLeft['request'], drawn: Drawn): Made => ({
   jobId: job.id, fileName: job.fileName!, sizeBytes: job.sizeBytes ?? 0, url: job.downloadUrl ?? '', seconds: (frames * den) / num,
-  ...(width ? { width, height } : {}), ...drawn, ...(cover ? { cover } : {}),
+  ...(width ? { width, height } : {}), ...drawn, ...(cover && !notes ? { cover } : {}),
 });
 
 /** "About 2 min left. " once that can be told. */

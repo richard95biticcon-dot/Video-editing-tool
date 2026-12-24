@@ -55,6 +55,9 @@ const requestShape = z.object({
   subtitles: z.string().max(20_000_000).optional(),
   cover: z.boolean().optional(),
   chapters: z.array(z.object({ start: z.number().min(0), title: z.string().min(1).max(300) })).max(1000).optional(),
+  notes: z.object({
+    title: z.string().max(300), show: z.string().max(300).optional(), by: z.string().max(300).optional(), number: whole(1, 99_999).optional(), season: whole(1, 999).optional(), about: z.string().max(10_000).optional(),
+  }).optional(),
   madeWithAi: z.enum(['all', 'part']).optional(),
   footprint: footprintShape.optional(),
 });
@@ -66,8 +69,10 @@ function check(body: unknown): ExportRequest {
   const request = requestShape.parse(body) as ExportRequest;
   const { format, codec, transport, width, height, frames } = request;
   if (codec && !CODECS[format]?.includes(codec)) throw invalid(`${format.toUpperCase()} files cannot hold ${codec}.`);
+  if (request.notes && format !== 'mp3') throw invalid(`${format.toUpperCase()} files have no place for the title, the show and the like.`, 'Export an MP3.');
   if (!hasPicture(request)) {
     if (!request.hasAudio) throw invalid('There is no sound to export.', 'Add music or speech, or export a video.');
+    if (request.cover && format !== 'mp3') throw invalid(`${format.toUpperCase()} files have no place for a cover.`, 'Export an MP3.');
     return request;
   }
   if (width < 2 || height < 2) throw invalid('The export needs a size.');
@@ -181,7 +186,8 @@ class Session {
     const { request, folder } = this;
     const chapters = holdsChapters(request) ? join(folder, CHAPTERS) : null;
     if (chapters) await writeAtomic(chapters, chapterNotes(request.chapters!, seconds(request)));
-    return this.plan.finish({ picture: this.picture ? await this.picture.list() : '', sound: request.hasAudio ? join(folder, SOUND) : null, chapters, folder, out });
+    const cover = request.cover && !hasPicture(request) ? join(folder, COVER) : null;
+    return this.plan.finish({ picture: this.picture ? await this.picture.list() : '', sound: request.hasAudio ? join(folder, SOUND) : null, chapters, cover, folder, out });
   }
 
   /** Lets a window send the frames from this one on. */
@@ -600,7 +606,7 @@ export class Exporter {
     };
     isLong('The finished file', Number(format?.duration ?? 0), 0.1 + frame);
     // Sound of the right length would hide a picture that runs at the wrong speed. WebM does not tell them apart.
-    if (picture?.duration) isLong('The picture of the finished file', Number(picture.duration), 0.02 + frame);
+    if (hasPicture(request) && picture?.duration) isLong('The picture of the finished file', Number(picture.duration), 0.02 + frame);
   }
 
   /** An export that is not finished, also when it was begun before the server was started again. */
@@ -655,7 +661,9 @@ export class Exporter {
   }
 
   /** "Ad.mp4", then "Ad 2.mp4"… The captions and the cover get the same name, so all of them must be free. */
-  private async promise(projectId: string, { name, format, subtitles, cover }: ExportRequest): Promise<Names> {
+  private async promise(projectId: string, { name, format, subtitles, ...request }: ExportRequest): Promise<Names> {
+    // That of a sound file lies inside of it.
+    const cover = request.cover && hasPicture({ format });
     const stem = safeName(name.replace(new RegExp(`\\.${format}$`, 'i'), ''));
     for (let n = 1; ; n++) {
       const title = n > 1 ? `${stem} ${n}` : stem;

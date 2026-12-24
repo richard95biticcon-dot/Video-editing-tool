@@ -113,12 +113,12 @@ export function addCopy(ctx: CommandContext, source: Sequence, copy: Sequence): 
 /** Puts a timeline that was just made in the place of an older one, and takes over what belongs to that place: its name and tag, the texts for the post, its cover, and what people have said about it. */
 export function takePlace(ctx: CommandContext, next: Sequence, old: Sequence): Sequence {
   const { sequences, ad } = ctx.project;
-  const { id, name, createdAt, markers, madeFrom, variant, placement, runsAs, posts, verdicts, cover } = clone(old);
+  const { id, name, createdAt, markers, madeFrom, variant, placement, runsAs, posts, episode, verdicts, cover } = clone(old);
   delete sequences[next.id];
   ad.variants = ad.variants.filter((v) => v.sequenceId !== next.id);
   sequences[id] = {
     ...next, id, name, createdAt, markers: [...next.markers.filter((m) => !m.feedback), ...markers.filter((m) => m.feedback)].sort((a, b) => a.at - b.at),
-    ...(madeFrom ? { madeFrom } : {}), ...(variant ? { variant } : {}), ...(placement ? { placement } : {}), ...(runsAs ? { runsAs } : {}), ...(posts ? { posts } : {}), ...(verdicts ? { verdicts } : {}), ...(cover ? { cover } : {}),
+    ...(madeFrom ? { madeFrom } : {}), ...(variant ? { variant } : {}), ...(placement ? { placement } : {}), ...(runsAs ? { runsAs } : {}), ...(posts ? { posts } : {}), ...(episode ? { episode } : {}), ...(verdicts ? { verdicts } : {}), ...(cover ? { cover } : {}),
   };
   ctx.copied.add(id);
   return sequences[id];
@@ -295,7 +295,7 @@ export const structureCommands = [
 
   command({
     name: 'set_sequence', title: 'Sequence settings', group: 'sequence',
-    description: 'Changes a sequence (a timeline): its name, to rename it, shape or format (aspect, such as 9:16 upright, 1:1 square or 16:9 wide) or size, frame rate, background colour, loudness target, master level, the ad placement whose safe zones are shown, or the text and caption that go with the post. For another shape beside this one use duplicate_sequence with an aspect.',
+    description: 'Changes a sequence (a timeline): its name, to rename it, shape or format (aspect, such as 9:16 upright, 1:1 square or 16:9 wide) or size, frame rate, background colour, loudness target, master level, the ad placement whose safe zones are shown, the text and caption that go with the post, or the number of a podcast episode. For another shape beside this one use duplicate_sequence with an aspect.',
     input: z.object({
       sequenceId: z.string().optional(),
       name: z.string().min(1).max(200).optional(),
@@ -305,11 +305,17 @@ export const structureCommands = [
       masterVolume: z.number().min(-60).max(12).optional(),
       placement: z.string().nullable().optional().describe('Placement id, e.g. from the platform list.'),
       runsAs: z.enum(['ad', 'post']).nullable().optional().describe('Whether it runs as an ad or as a normal post. The apps cover more of an ad: a longer text and a button. null goes by the project.'),
-      posts: z.record(z.string().max(40), z.object({ title: z.string().max(200).default(''), text: z.string().max(5000).default('') })).optional().describe('What to write beside the video when it is posted, by platform: tiktok, instagram, youtube, linkedin, x, facebook (for Meta ads too: title is the headline, text the primary text), snapchat (title is the brand, text the headline), pinterest. Platforms you leave out keep theirs. Give all ads of one script the same texts. The person copies them beside the exported file.'),
+      posts: z.record(z.string().max(40), z.object({ title: z.string().max(200).default(''), text: z.string().max(5000).default('') })).optional().describe('What to write beside the video when it is posted, by platform: tiktok, instagram, youtube, linkedin, x, facebook (for Meta ads too: title is the headline, text the primary text), snapchat (title is the brand, text the headline), pinterest, podcast (the name of the episode and its show notes). Platforms you leave out keep theirs. Give all ads of one script the same texts. The person copies them beside the exported file.'),
+      episode: z.object({ number: z.number().int().min(1).max(99_999).nullable(), season: z.number().int().min(1).max(999).nullable() }).partial().optional().describe('Of a podcast.'),
     }),
     run(ctx, input) {
       const seq = ctx.sequence(input.sequenceId);
       if (input.posts) seq.posts = { ...seq.posts, ...input.posts };
+      if (input.episode) {
+        const { number = seq.episode?.number, season = seq.episode?.season } = input.episode;
+        if (number ?? season) seq.episode = { ...(number ? { number } : {}), ...(season ? { season } : {}) };
+        else delete seq.episode;
+      }
       const before = aspectOf(seq.width, seq.height);
       const was = { width: seq.width, height: seq.height };
       if (input.aspect ?? input.width ?? input.height ?? input.fps ?? input.placement) delete seq.asShot;

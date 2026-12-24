@@ -4,6 +4,7 @@ import { Scale } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { balanceSound } from '../../../ai/sound';
 import { Working } from '../../../kit';
+import { levelOptions } from '../../../lib/loudness';
 import { getSequence, liveEdit, run, useProject, useSequence } from '../../../state/project';
 import { getPlayer, useTransport } from '../../../state/transport';
 import { Button } from '../../../ui';
@@ -13,8 +14,6 @@ import { PanelBody, Section } from '../parts';
 import css from './audio.module.css';
 import { Channels } from './Channels';
 import { offOf } from './level';
-
-const TARGETS = [{ value: '-14', label: 'Social', title: '-14 LUFS, for TikTok, Instagram and YouTube' }, { value: '-16', label: 'Podcast', title: '-16 LUFS' }, { value: '-23', label: 'TV', title: '-23 LUFS, for European television' }];
 
 export function Mixer() {
   const seq = useSequence((s) => s);
@@ -30,7 +29,7 @@ export function Mixer() {
       <Section title="Everything together">
         <div className={css.lines}>
           <SliderRow label="Volume" title="How loud everything plays together, before the loudness is matched" neutral={0} min={-40} max={12} limits={[-60, 12]} step={0.1} digits={1} unit="dB" property={plain<number>(masterVolume, (value) => master('volume', { masterVolume: value }))} />
-          <ChoiceRow label="Made for" options={TARGETS} property={plain<string>(TARGETS.find((t) => Number(t.value) === loudness)?.value ?? null, (value) => void run('set_sequence', { loudness: Number(value) }))} />
+          <ChoiceRow label="Made for" options={levelOptions} property={plain<string>(levelOptions.find((t) => Number(t.value) === loudness)?.value ?? null, (value) => void run('set_sequence', { loudness: Number(value) }))} />
           <SliderRow label="Loudness" title="In LUFS. The finished file is brought to this loudness" neutral={-14} min={-24} max={-9} limits={[-30, -6]} step={0.5} digits={1} property={plain<number>(loudness, (value) => master('loudness', { loudness: value }))} />
         </div>
       </Section>

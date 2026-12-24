@@ -6,7 +6,7 @@ import { ClaudeButton, TakeTable } from '../kit';
 import { api } from '../lib/api';
 import { ago, clock, list, plural } from '../lib/format';
 import { showError } from '../state/app';
-import { openPostingForAds } from '../posting/store';
+import { openPostingFor } from '../posting/store';
 import { useProject } from '../state/project';
 import { AD_PLACES } from '../studios/ads/craft/post';
 import { postsPrice, writePosts } from '../studios/ads/posts';
@@ -146,7 +146,7 @@ function NoText({ chosen, place, copied }: { chosen: AdRow[]; place: (typeof AD_
   const ids = all.filter((id) => project.ad.variants.some((v) => v.sequenceId === id));
   const many = without.length > 1;
   // Those from the Ads studio get their texts by script, where the ads run. Any other place, and ads made by hand, have theirs in a window.
-  const action = all.length > 0 && (ids.length < all.length || !project.ad.platforms.includes(place.runsOn) ? <Button size="sm" onClick={() => openPostingForAds(all, place.id)}>Write {many ? 'them' : 'it'}</Button> : claude
+  const action = all.length > 0 && (ids.length < all.length || !project.ad.platforms.includes(place.runsOn) ? <Button size="sm" onClick={() => openPostingFor('ad', all, place.id)}>Write {many ? 'them' : 'it'}</Button> : claude
     ? <ClaudeButton size="sm" cost={() => postsPrice(ids)} onClick={() => void writePosts(ids)}>Write {many ? 'them' : 'it'}</ClaudeButton>
     : <Button size="sm" onClick={() => void writePosts(ids)}>Draft {many ? 'them' : 'it'}</Button>);
   return <Notice quiet action={action}>{plural(without.length, 'ad')} {many ? 'have' : 'has'} no text of {many ? 'their' : 'its'} own for {place.name}. {copied ? 'The text of the ad that is copied stays, which keeps a test of openings fair.' : 'The column stays empty.'}</Notice>;

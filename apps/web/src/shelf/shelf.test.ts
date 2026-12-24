@@ -177,7 +177,7 @@ it('adds a piece at the given moment and selects it', async () => {
 });
 
 it('brings the files of a brand kit along before it is used', async () => {
-  const brand = { ...emptyBrand(), name: 'House', headingFont: FAMILY, colors: ['#ffffff', '#14213d', '#ff7a1a'], tone: 'Dry' };
+  const brand = { ...emptyBrand(), name: 'House', headingFont: FAMILY, colors: ['#ffffff', '#14213d', '#ff7a1a'], tone: 'Dry', show: { name: 'House Talk', by: 'Mia', artAssetId: null } };
   server.assets = [font];
   const item = saved('brand', brand, { files: 1 });
   expect(await applyBrand(item)).toBe(true);

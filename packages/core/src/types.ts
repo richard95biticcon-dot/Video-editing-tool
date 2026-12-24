@@ -1182,8 +1182,10 @@ export interface Sequence {
   placement?: string;
   /** Set when somebody said so. Left out, it goes by what the project is for: see runsAsAd in safe.ts. */
   runsAs?: 'ad' | 'post';
-  /** What to write beside the video when it is posted, by platform: "tiktok", "instagram", "youtube"… */
+  /** What to write beside the video when it is posted, by platform: "tiktok", "instagram", "youtube", "podcast"… */
   posts?: Record<string, PostText>;
+  /** Which episode of a podcast it is. */
+  episode?: { number?: number; season?: number };
   /** The sequence this one was copied from. */
   madeFrom?: string;
   /** Left out when somebody made it by hand, and on what was built before this was noted. */
@@ -1304,8 +1306,19 @@ export interface BrandKit extends CaptionChoice {
   spellings: Spelling[];
   website: string;
   voiceId: string | null;
+  /** The podcast of this brand, when it has one. */
+  show?: Show;
   /** What somebody corrected or decided. In a project for a client most of it is kept with the client. See lessons.ts. */
   learned?: Lesson[];
+}
+
+/** What a podcast is called, for the sound files of its episodes. */
+export interface Show {
+  name: string;
+  /** Who makes it. */
+  by: string;
+  /** The square picture that apps show for it. */
+  artAssetId: string | null;
 }
 
 export interface Lesson {

@@ -141,6 +141,7 @@ export const POST_SYSTEM = `You write the text that goes with a short clip when 
 - facebook: text of one or two sentences and a question. No title.
 - linkedin: text of three to six short lines, one thought per line, starting with the lesson. No hashtags. No title.
 - x: text up to 240 characters, no hashtags. No title.
+- podcast: title up to 70 characters, the name of the episode, without the name of the show. Text of two to four sentences for the show notes: who talks, and what about. No hashtags.
 - An empty title is an empty text.
 Hashtags are welcome here where the list says so. No emoji.`;
 export const postSchema = (platforms: readonly string[]) => z.object({ posts: z.array(z.object({ platform: z.enum(platforms), title: z.string(), text: z.string() })) });

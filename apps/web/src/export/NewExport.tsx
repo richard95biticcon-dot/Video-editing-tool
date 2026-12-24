@@ -12,6 +12,7 @@ import { run, useProject } from '../state/project';
 import { Button } from '../ui';
 import { CaptionsFile } from './CaptionsFile';
 import { Chapters } from './Chapters';
+import { Episode } from './Episode';
 import css from './export.module.css';
 import { wholeSequences, type Form, type OutFile } from './form';
 import { Moment } from './Moment';
@@ -32,6 +33,7 @@ export function NewExport({ form, onClose }: { form: Form; onClose: () => void }
       <Which form={form} />
       <Late form={form} />
       <Options form={form} />
+      <Episode form={form} />
       <Versions form={form} onClose={onClose} />
       {preset.limits && <Misfits form={form} limits={preset.limits} />}
       {part === 'still' && files.length > 0 && <Moment form={form} />}

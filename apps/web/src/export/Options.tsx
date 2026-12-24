@@ -2,6 +2,7 @@
 import { ASPECTS, aspectOf, exactFps, type RemovedExports, type Sequence } from '@cutroom/core';
 import { Plus, Proportions } from 'lucide-react';
 import { useRef } from 'react';
+import { LEVELS } from '../lib/loudness';
 import { withKeys } from '../lib/shortcuts';
 import { useApp } from '../state/app';
 import { Button, IconButton, Input, Menu, Row, Segmented, Select, Toggle, type SelectOption } from '../ui';
@@ -42,6 +43,8 @@ export function Options({ form }: { form: Form }) {
             <Shape form={form} />
           </Row>
         )}
+        {part === 'sound' && <Row label="Loudness"><Select label="Loudness" value={String(settings.loudness)} onChange={(v) => change({ loudness: v === 'null' ? null : Number(v) })} options={levels(files)} /></Row>}
+        {format.id === 'mp3' && settings.sound !== 'apart' && <Row label="Podcast"><Toggle label="An episode" about="Podcast apps read the title, the show and the cover from the file." checked={settings.episode} onChange={(episode) => change({ episode })} /></Row>}
         {part === 'video' && <Row label="Frame rate">{format.id === 'gif' ? <Every form={form} /> : <Select label="Frame rate" value={String(settings.fps)} onChange={(v) => change({ fps: v === 'null' ? null : Number(v) })} options={rates(files)} />}</Row>}
       </div>
       <div>
@@ -72,6 +75,16 @@ export function Options({ form }: { form: Form }) {
 }
 
 const shortSide = ({ width, height }: Sequence): number => Math.min(width, height);
+
+const printLufs = (lufs: number): string => `${lufs} LUFS`.replace('-', '−');
+
+function levels(files: OutFile[]): SelectOption[] {
+  const own = [...new Set(files.map((f) => f.seq.loudness))];
+  return [
+    { value: 'null', label: own.length === 1 ? printLufs(own[0]!) : 'As edited', ...(own.length === 1 ? { about: 'As edited' } : {}) },
+    ...LEVELS.filter(({ lufs }) => !(own.length === 1 && own[0] === lufs)).map(({ lufs, where }) => ({ value: String(lufs), label: printLufs(lufs), about: `For ${where}` })),
+  ];
+}
 
 /** With several shapes at once only the shorter side can be named. */
 function sides(files: OutFile[]): SelectOption[] {

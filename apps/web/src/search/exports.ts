@@ -11,7 +11,7 @@ import type { Row } from './entries';
 /** What people type who look for one kind of file, by the id of its preset. */
 const KINDS: Partial<Record<string, string>> = {
   post: 'mp4 h264 video final finished social', draft: 'small quick preview proof low resolution', master: 'prores mov archive lossless high quality', clear: 'alpha transparent transparency overlay webm prores 4444',
-  gif: 'animated loop email', still: 'jpg jpeg png frame screenshot image poster', sound: 'audio mp3 wav podcast episode feed voice track soundtrack', stems: 'stem multitrack audio wav voice music effects mix',
+  gif: 'animated loop email', still: 'jpg jpeg png frame screenshot image poster', sound: 'audio mp3 wav voice track soundtrack', podcast: 'audio sound mp3 feed rss host apple spotify show notes season number id3 tags cover art chapters loudness', stems: 'stem multitrack audio wav voice music effects mix',
   captions: 'srt vtt subtitles closed cc transcript',
 };
 

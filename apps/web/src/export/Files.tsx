@@ -22,6 +22,7 @@ import { useServerFiles } from './made';
 import { chapterPost, postsOf, printPosts, type Post } from './posts';
 import { callOffWaiting, carryOn, drop, forget, startAgain, useKept, useQueue, type Entry, type Facts, type Wish } from './queue';
 import { save } from './run';
+import { DEFAULTS, isEpisode } from './settings';
 import { sheetOf } from './sheet';
 import { openPage } from './showing';
 
@@ -263,7 +264,7 @@ function Ready({ file, canShow, there }: { file: Finished; canShow: boolean; the
         ...(path ? deletions(there, file.key, file.at) : []),
       ]} />
       {open && <Player url={url} ext={ext} name={fileName} />}
-      <Posts seq={seq} chapters={file.chapters} />
+      <Posts seq={seq} chapters={file.chapters} facts={file.facts} />
     </article>
   );
 }
@@ -313,9 +314,11 @@ function Player({ url, ext, name }: { url: string; ext: string; name: string }) 
   );
 }
 
-/** The text that goes with the video, one button for each platform that has one. */
-function Posts({ seq, chapters }: Pick<Finished, 'seq' | 'chapters'>) {
-  const posts = [...(seq ? postsOf(seq) : []), ...(chapters ? [chapterPost(chapters)] : [])];
+/** The text that goes with the file, one button for each platform that has one. An episode of a podcast has its show notes, and a video everything else. */
+function Posts({ seq, chapters, facts: { settings } }: Pick<Finished, 'seq' | 'chapters' | 'facts'>) {
+  const all = seq ? postsOf(seq) : [];
+  const own = settings ? all.filter(({ id }) => (id === 'podcast') === isEpisode({ ...DEFAULTS, ...settings })) : all;
+  const posts = [...own, ...(chapters ? [chapterPost(chapters)] : [])];
   if (!posts.length) return null;
   return (
     <div className={css.posts}>

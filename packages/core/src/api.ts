@@ -821,14 +821,27 @@ export interface ExportRequest {
   transport: 'nv12' | 'rgba' | 'h264';
   /** Also write captions next to the video. */
   subtitles?: string;
-  /** Also put the cover next to the video. It is on its way as a finished JPG. */
+  /** Also put the cover next to the video, or into an MP3. It is on its way as a finished JPG. */
   cover?: boolean;
+  /** Go into an MP3. */
+  notes?: SoundNotes;
   /** Go into MP4, MOV, WebM and MP3 files, where players offer them for jumping. */
   chapters?: Chapter[];
   /** Says inside an MP4 or MOV file that AI made all or some of it. */
   madeWithAi?: AiShare;
   /** The cut that is in the file. Notes that somebody writes on it find their place by it when the timeline has changed. */
   footprint?: Footprint;
+}
+
+/** What players show for a sound file. */
+export interface SoundNotes {
+  title: string;
+  show?: string;
+  by?: string;
+  number?: number;
+  season?: number;
+  /** What it is about. */
+  about?: string;
 }
 
 export interface StartExportBody extends ExportRequest {

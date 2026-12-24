@@ -74,8 +74,8 @@ export function wearEffects(act: Act, clipIds: string[], effects: SavedEffect[])
 export const putPiece = (act: Act, { from, sequences }: SavedPiece, { at, mode = 'place' }: Place): string[] => act('add_piece', { from, sequences, at, mode }).newClipIds;
 
 /** Its logo and fonts have to be in the project. */
-export function wearBrand(act: Act, { name, logoAssetId, colors, headingFont, bodyFont, tone, avoid, spellings, website, captionPreset, captionStyle, voiceId, learned = [] }: BrandKit): void {
-  act('set_brand', clone({ name, logoAssetId, colors, headingFont, bodyFont, tone, avoid, spellings, website, captionPreset, voiceId }));
+export function wearBrand(act: Act, { name, logoAssetId, colors, headingFont, bodyFont, tone, avoid, spellings, website, captionPreset, captionStyle, voiceId, show, learned = [] }: BrandKit): void {
+  act('set_brand', clone({ name, logoAssetId, colors, headingFont, bodyFont, tone, avoid, spellings, website, captionPreset, voiceId, show: show ?? null }));
   if (captionStyle) wearUsual(act, captionStyle, 'brand');
   act('set_learned', { learned: clone(learned) });
 }

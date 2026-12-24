@@ -261,6 +261,33 @@ describe('a finished export', () => {
     }
   });
 
+  describe('an MP3 for a podcast', () => {
+    const sounding: Wish = { format: 'mp3', codec: undefined, width: 0, height: 0, frames: 45, hasAudio: true };
+    const art = () => new Uint8Array(readFileSync(make(join(dir, 'art.jpg'), '-f', 'lavfi', '-i', 'color=c=0x2060a0:s=300x300', '-frames:v', '1')));
+
+    it.each([['with chapters', [{ start: 0, title: 'Hello' }, { start: 0.7, title: 'Goodbye' }]], ['without', undefined]])('holds its title, its show, its number and its cover, %s', async (_, chapters) => {
+      const about = 'Ruth bakes at night.\nWhy "nine" is enough; and more = less. 日本';
+      const job = await start({ ...sounding, chapters, cover: true, notes: { title: 'Nine people, one oven', show: 'Night Shift', by: 'Tom & Ruth', number: 12, season: 2, about } });
+      await call('PUT', `/exports/${job.id}/audio`, sound());
+      await call('PUT', `/exports/${job.id}/cover`, art());
+      const { path, name } = await download(await finish(job.id));
+      expect(name).toBe('Ad.mp3');
+      expect(inFolder('exports')).toEqual(['Ad.mp3']);
+      const { streams, format, chapters: found } = await inspect<Found & { format: { tags: Record<string, string> }; chapters: { tags: { title: string } }[] }>(['-count_packets', '-show_streams', '-show_format', '-show_chapters', '-i', path]);
+      expect(format.tags).toMatchObject({ title: 'Nine people, one oven', album: 'Night Shift', artist: 'Tom & Ruth', album_artist: 'Tom & Ruth', track: '12', disc: '2', genre: 'Podcast', comment: about });
+      expect(streams).toMatchObject([{ codec_name: 'mp3', sample_rate: '48000' }, { codec_name: 'mjpeg', width: 300, height: 300, disposition: { attached_pic: 1 } }]);
+      expect(Number(format.duration)).toBeCloseTo(1.5, 1);
+      expect(found.map((c) => c.tags.title)).toEqual(chapters ? ['Hello', 'Goodbye'] : []);
+    });
+
+    it('is refused where no player would find that', async () => {
+      const notes = { title: 'Nine people' };
+      await expect(start({ ...sounding, format: 'wav', notes })).rejects.toMatchObject({ error: { message: expect.stringMatching(/WAV files have no place for the title/) } });
+      await expect(start({ ...sounding, format: 'wav', cover: true })).rejects.toMatchObject({ error: { message: expect.stringMatching(/WAV files have no place for a cover/) } });
+      await expect(start({ notes })).rejects.toMatchObject({ error: { message: expect.stringMatching(/MP4 files have no place/) } });
+    });
+  });
+
   describe('encoded in the browser', () => {
     /** One message per frame. The stream says it has 25 frames per second, which must not matter. */
     function encode(frames: number, ...options: string[]): Buffer[] {

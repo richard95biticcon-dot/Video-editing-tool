@@ -8,22 +8,23 @@ import { perProject } from '../state/perProject';
 import { AD_PLACES } from '../studios/ads/craft/post';
 import { PLACES } from './drafts';
 
-/** Which video the window shows. Closed when null. */
-export const usePosting = create<{ sequenceId: string | null }>(() => ({ sequenceId: null }));
-perProject(usePosting, 'sequenceId');
+/** Which video the window shows, and for which place it was opened. Closed when there is no video. */
+export const usePosting = create<{ sequenceId: string | null; place: string | null }>(() => ({ sequenceId: null, place: null }));
+perProject(usePosting, 'sequenceId', 'place');
 
 /** The texts beside this video, or beside the open one. */
 export const openPosting = (sequenceId = useProjectStore.getState().project?.activeSequenceId ?? null): void => usePosting.setState({ sequenceId });
-/** From where ads are made ready: these are ads then, and get a text for this place. */
-export function openPostingForAds(sequenceIds: readonly string[], placeId: string): void {
+/** From where videos are made ready for one place: they run as what has a text there, and get one. */
+export function openPostingFor(runsAs: 'ad' | 'post', sequenceIds: readonly string[], placeId: string): void {
   const project = getProject();
-  const posts = sequenceIds.filter((id) => !runsAsAd(project, project.sequences[id]!));
-  if (posts.length) runTogether('Run as ads', (how) => { for (const sequenceId of posts) run('set_sequence', { sequenceId, runsAs: 'ad' }, how); });
-  const ads = useChosen.getState().ads ?? usualAds(project);
-  if (!ads.includes(placeId)) useChosen.setState({ ads: [...ads, placeId] });
-  openPosting(sequenceIds[0]);
+  const others = sequenceIds.filter((id) => runsAsAd(project, project.sequences[id]!) !== (runsAs === 'ad'));
+  if (others.length) runTogether(runsAs === 'ad' ? 'Run as ads' : 'Run as posts', (how) => { for (const sequenceId of others) run('set_sequence', { sequenceId, runsAs }, how); });
+  const { posts, ads = usualAds(project) } = useChosen.getState();
+  const [key, chosen] = runsAs === 'ad' ? ['ads', ads] as const : ['posts', posts] as const;
+  if (!chosen.includes(placeId)) useChosen.setState({ [key]: [...chosen, placeId] });
+  usePosting.setState({ sequenceId: sequenceIds[0]!, place: placeId });
 }
-export const closePosting = (): void => usePosting.setState({ sequenceId: null });
+export const closePosting = (): void => usePosting.setState({ sequenceId: null, place: null });
 
 interface Chosen {
   posts: string[];

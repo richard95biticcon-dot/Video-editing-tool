@@ -226,6 +226,25 @@
 .fixed {
   color: var(--text-3);
 }
+.episode {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+}
+.episode > div {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.episode > p {
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+.count {
+  width: 56px;
+  flex: none;
+  text-align: center;
+}
 .name {
   grid-column: 1 / -1;
 }

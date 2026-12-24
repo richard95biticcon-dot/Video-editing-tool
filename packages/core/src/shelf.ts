@@ -112,7 +112,7 @@ export function nestedIn(project: Project, seq: Sequence, found: Record<string, 
 /** Takes clips, and what is linked or grouped with them, out of a sequence as a piece that can stand on its own. Null when there are none. */
 export function pieceOf(project: Project, seq: Sequence, clipIds: Iterable<string>): SavedPiece | null {
   const chosen = withPartners(seq, clipIds);
-  const { variant: _variant, posts: _posts, placement: _placement, madeFrom: _madeFrom, row: _row, closedUp: _closedUp, cover: _cover, ...rest } = seq;
+  const { variant: _variant, posts: _posts, episode: _episode, placement: _placement, madeFrom: _madeFrom, row: _row, closedUp: _closedUp, cover: _cover, ...rest } = seq;
   const from = clone<Sequence>({ ...rest, markers: [], inPoint: null, outPoint: null, tracks: seq.tracks.map((t) => ({ ...t, clips: t.clips.filter((c) => chosen.has(c.id)) })).filter((t) => t.clips.length) });
   if (!from.tracks.length) return null;
   const sequences = nestedIn(project, from);
@@ -164,7 +164,7 @@ const SLOT = '#2b2e33';
 export function templateOf(project: Project, keeps: (asset: Asset) => boolean): Project {
   const copy = clone(project);
   const { brand, ad, clip: clips } = copy;
-  const setUp = (asset: Asset): boolean => asset.kind === 'font' || asset.kind === 'lut' || asset.id === brand.logoAssetId || asset.id === clips.recipe.backdropAssetId || asset.id === clips.recipe.musicAssetId;
+  const setUp = (asset: Asset): boolean => asset.kind === 'font' || asset.kind === 'lut' || asset.id === brand.logoAssetId || asset.id === brand.show?.artAssetId || asset.id === clips.recipe.backdropAssetId || asset.id === clips.recipe.musicAssetId;
   copy.assets = Object.fromEntries(Object.entries(copy.assets).filter(([, asset]) => setUp(asset) || keeps(asset)));
   const has = (id: string | null | undefined): boolean => !!id && Object.hasOwn(copy.assets, id);
   const kept = (id: string | null): string | null => (has(id) ? id : null);

@@ -300,11 +300,11 @@ export function makeAgain(ctx: CommandContext, source: Sequence, target: Sequenc
   if (holds(ctx.project, source.tracks.flatMap((t) => t.clips), target.id)) throw new CommandError(`"${target.name}" is used inside "${source.name}", so it cannot be made from it.`, 'Leave it out.');
   const replaced = sequenceDuration(target) / exactFps(target.fps);
   const old = clone(target);
-  const { id, name, width, height, createdAt, madeFrom, variant, placement, posts, row, markers, verdicts, cover } = old;
+  const { id, name, width, height, createdAt, madeFrom, variant, placement, posts, episode, row, markers, verdicts, cover } = old;
   const { madeFrom: _made, variant: _tag, placement: _place, posts: _posts, row: _row, ...copy } = copySequence(source, ctx.newId, ctx.now);
   const next: Sequence = {
     ...copy, id, name, width, height, createdAt, built: { ...handedOn(source, old), took: { ...source.edition } }, inPoint: null, outPoint: null, markers: [...copy.markers, ...markers.filter((m) => m.feedback)].sort((a, b) => a.at - b.at), ...(verdicts ? { verdicts } : {}),
-    ...(madeFrom ? { madeFrom } : {}), ...(variant ? { variant } : {}), ...(placement ? { placement } : {}), ...(posts ? { posts } : {}), ...(cover ? { cover } : {}),
+    ...(madeFrom ? { madeFrom } : {}), ...(variant ? { variant } : {}), ...(placement ? { placement } : {}), ...(posts ? { posts } : {}), ...(episode ? { episode } : {}), ...(cover ? { cover } : {}),
   };
   ctx.project.sequences[id] = next;
   ctx.copied.add(id);

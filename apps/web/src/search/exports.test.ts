@@ -15,7 +15,7 @@ const first = (typed: string): string | undefined => ranked(typed, exportRows().
 
 describe('kinds of files', () => {
   it('are found by what people call them', () => {
-    const typed = { mp3: 'sound', 'export audio only': 'sound', 'podcast feed': 'sound', 'export as wav': 'sound', gif: 'gif', prores: 'master', 'transparent background': 'clear', 'export for tiktok': 'tiktok', subtitles: 'captions', 'save a frame': 'still', stems: 'stems' };
+    const typed = { mp3: 'sound', 'export audio only': 'sound', 'podcast feed': 'podcast', 'show notes': 'podcast', 'export as wav': 'sound', gif: 'gif', prores: 'master', 'transparent background': 'clear', 'export for tiktok': 'tiktok', subtitles: 'captions', 'save a frame': 'still', stems: 'stems' };
     expect(Object.fromEntries(Object.keys(typed).map((words) => [words, first(words)]))).toEqual(Object.fromEntries(Object.entries(typed).map(([words, id]) => [words, `export.${id}`])));
     expect(first('exported files')).toBe('project.exports');
   });

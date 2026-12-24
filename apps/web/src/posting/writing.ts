@@ -10,7 +10,7 @@ import { draftsFor } from '../studios/ads/craft/post';
 import { factsFor } from '../studios/ads/state';
 import { askForPosts, postsCost, type PostWish } from '../studios/ads/writer/post';
 import { about, POST_SYSTEM, postSchema } from '../studios/clips/prompts';
-import { chaptersIn, draftAd, draftPosts, readPosts, withChapters, type Posts } from './drafts';
+import { chaptersIn, draftAd, draftPosts, LISTS_CHAPTERS, readPosts, withChapters, type Posts } from './drafts';
 import { placesFor } from './store';
 import { subjectOf } from './subject';
 
@@ -35,7 +35,7 @@ function promptFor(seq: Sequence, places: readonly PostPlace[]): string {
   const [seconds, chapters] = [secondsOf(seq), chaptersFor(seq)];
   return [
     about({ name: (recording && assets[recording]?.name) || (seconds > LONG ? seq.name : name), topic: clip.topic, brand }),
-    seconds > LONG ? `This is not a clip but the whole video, ${clock(seconds)} long. Say what somebody gets who watches all of it. The YouTube text may be three to five sentences.${chapters ? ' A list of its chapters is put under it by itself.' : ''}` : '',
+    seconds > LONG ? `This is not a clip but the whole video, ${clock(seconds)} long. Say what somebody gets who watches all of it. The texts for YouTube and for a podcast may be three to five sentences.${chapters ? ' A list of its chapters is put under it by itself.' : ''}` : '',
     headline ? `What it promises on screen: "${headline}".` : '', material('what is said in the video', lines.join('\n')), shown.length ? material('other words in the picture', shown.join('\n')) : '',
     old.length ? `Written before, so write something different:\n${old.join('\n')}` : '', `Platforms: ${places.map((p) => p.id).join(', ')}.`,
   ].filter(Boolean).join('\n\n');
@@ -44,7 +44,7 @@ function promptFor(seq: Sequence, places: readonly PostPlace[]): string {
 async function postByClaude(seq: Sequence, places: readonly PostPlace[]): Promise<Posts> {
   const { posts } = await ask({ purpose: 'clip-posts', system: POST_SYSTEM, prompt: promptFor(seq, places), schema: postSchema(places.map((p) => p.id)) });
   const chapters = chaptersFor(seq);
-  return Object.fromEntries(posts.map(({ platform, title, text }) => [platform, { title, text: platform === 'youtube' && chapters ? withChapters(text, chapters) : text }]));
+  return Object.fromEntries(posts.map(({ platform, title, text }) => [platform, { title, text: LISTS_CHAPTERS.includes(platform) && chapters ? withChapters(text, chapters) : text }]));
 }
 
 function postFromItself(seq: Sequence): Posts {
@@ -133,15 +133,15 @@ export async function writePosts(sequenceIds: readonly string[]): Promise<void> 
   }
 }
 
-/** Where a list of chapters in the text for YouTube is missing, or is from before the last edit. */
-export function chaptersToAdd(seq: Sequence, place: PostPlace): string | null {
-  const list = place.id === 'youtube' ? chaptersFor(seq) : '';
-  return list && chaptersIn(seq.posts?.youtube?.text ?? '') !== list ? list : null;
+/** Where a list of chapters is missing in a text that should have it, or is from before the last edit. */
+export function chaptersToAdd(seq: Sequence, { id }: PostPlace): string | null {
+  const list = LISTS_CHAPTERS.includes(id) ? chaptersFor(seq) : '';
+  return list && chaptersIn(seq.posts?.[id]?.text ?? '') !== list ? list : null;
 }
 
-export function addChapters(seq: Sequence, list: string): void {
-  const { title = '', text = '' } = seq.posts?.youtube ?? {};
-  run('set_sequence', { sequenceId: seq.id, posts: { youtube: { title, text: withChapters(text, list) } } });
+export function addChapters(seq: Sequence, { id }: PostPlace, list: string): void {
+  const { title = '', text = '' } = seq.posts?.[id] ?? {};
+  run('set_sequence', { sequenceId: seq.id, posts: { [id]: { title, text: withChapters(text, list) } } });
 }
 
 /** Gives other videos the texts of this one. */

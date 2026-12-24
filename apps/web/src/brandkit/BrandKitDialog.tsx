@@ -12,13 +12,14 @@ import { useBrandKit } from './BrandButton';
 import css from './brandkit.module.css';
 import { brandPalette, readLogoColors } from './colors';
 import { Learned } from './Learned';
+import { COVER_HINT, saveShow } from './show';
 
 const COLOUR_NAMES = ['Text', 'Background', 'Accent'];
 const TONES = ['Plain and friendly, like a text from someone you know.', 'Calm and expert. Short sentences, no hype.', 'Playful and a little cheeky.', 'Bold and direct. Says the uncomfortable part out loud.'];
 
 const save = (fields: Partial<BrandKit>) => run('set_brand', fields);
 /** For typing and dragging: everything until the field is left is one undo step. */
-const saveLive = (fields: Partial<BrandKit>) => liveEdit(`brand ${Object.keys(fields).join()}`, [{ name: 'set_brand', input: fields }]);
+const saveLive = (fields: Omit<Partial<BrandKit>, 'show'>) => liveEdit(`brand ${Object.keys(fields).join()}`, [{ name: 'set_brand', input: fields }]);
 
 export function BrandKitDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
@@ -80,6 +81,13 @@ function Kit() {
         </Part>
         <Part id="learned" title="What it has learned" about="What you corrected or decided once. The AI keeps to it in everything it writes, cuts and designs.">
           <Learned />
+        </Part>
+        <Part title="Podcast" about="When you have one. It goes into the sound file of every episode, for the apps that play it.">
+          <div className={css.pair}>
+            <Field label="Name of the show">{(id) => <Input id={id} value={brand.show?.name ?? ''} maxLength={200} onChange={(e) => saveShow({ name: e.target.value })} onBlur={endLive} />}</Field>
+            <Field label="Who makes it">{(id) => <Input id={id} value={brand.show?.by ?? ''} maxLength={200} onChange={(e) => saveShow({ by: e.target.value })} onBlur={endLive} />}</Field>
+          </div>
+          <AssetSlot label="Cover of the show" kinds={['image']} hint={COVER_HINT} value={brand.show?.artAssetId ?? null} onChange={(artAssetId) => run('set_brand', { show: { artAssetId } })} />
         </Part>
         <Part title="Names that get misheard" about="When a transcript writes a name wrong, captions and scripts use your spelling.">
           <Spellings value={brand.spellings} />

@@ -16,6 +16,7 @@ export interface Work {
 
 interface Running {
   stop: AbortController;
+  rename: (title: string) => void;
   again: () => void;
   /** Whoever asked for it can stop it with this. */
   by: AbortSignal | undefined;
@@ -109,6 +110,13 @@ class Line {
 
   placeOf = (id: string): number => this.places.findIndex((p) => p.id === id);
 
+  rename(id: string, title: string): void {
+    const place = this.places.find((p) => p.id === id);
+    if (!place) return;
+    place.title = title;
+    this.tell();
+  }
+
   private tell(): void {
     this.places.forEach((p, i) => i && p.behind(this.places.slice(0, i).map(({ title }) => title)));
   }
@@ -125,6 +133,12 @@ export const putNext = (id: string): void => Object.values(lines).forEach((line)
 /** Where it stands in its line: 0 is at work, 1 comes next, and -1 is not in line. */
 export const placeInLine = (id: string): number => Math.max(...Object.values(lines).map((line) => line.placeOf(id)));
 
+/** For work whose name is only known once it has begun. */
+export function renameTask(id: string, title: string): void {
+  here.get(id)?.rename(title);
+  Object.values(lines).forEach((line) => line.rename(id, title));
+}
+
 export const waitsFor = ([next, ...more]: string[]): string => `Waits for: ${next}${more.length ? `, then ${more.length} more` : ''}`;
 
 const put = (job: Job): void => useApp.setState((s) => ({ jobs: { ...s.jobs, [job.id]: job } }));
@@ -138,7 +152,7 @@ export function runTask<T>(fields: { title: string; kind: JobKind; assetId?: str
     const stop = new AbortController();
     signal?.addEventListener('abort', () => stop.abort(signal.reason), { once: true, signal: stop.signal });
     if (signal?.aborted) stop.abort(signal.reason);
-    here.set(jobId, { stop, again: () => void attempt().catch(() => {}), by: signal });
+    here.set(jobId, { stop, rename: (title) => change({ title: (rest.title = title) }), again: () => void attempt().catch(() => {}), by: signal });
     let job: Job = { ...rest, id: jobId, projectId, status: 'queued', progress: null, provider: 'local', createdAt: Date.now(), updatedAt: Date.now(), costUsd: 0 };
     const change = (next: Partial<Job>) => put((job = { ...job, ...next, updatedAt: Date.now() }));
     put(job);

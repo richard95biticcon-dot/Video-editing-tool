@@ -9,7 +9,7 @@ vi.mock('../lib/events', () => ({ onServerEvent() {}, tellServer() {}, connect()
 
 const { useApp } = await import('./app');
 const { useProjectStore } = await import('./project');
-const { placeInLine, putNext, runTask, shortWork, workFor } = await import('./tasks');
+const { placeInLine, putNext, renameTask, runTask, shortWork, workFor } = await import('./tasks');
 
 const settled = () => new Promise((resolve) => setTimeout(resolve));
 /** Work that goes on until somebody ends it, and does not care about being stopped. */
@@ -45,6 +45,16 @@ it('does the rest one after the other, and says what each one waits for', async 
   await two.end();
   await three.end();
   expect(three.says()).toBe('done');
+});
+
+it('goes by the name that something gets once it has begun', async () => {
+  const [one, two] = [start('Ad 1.mp4', true), start('Ad 2.mp4', true)];
+  await settled();
+  renameTask(one.id, 'Ad 1 3.mp4');
+  expect([useApp.getState().jobs[one.id]!.title, two.says()]).toEqual(['Ad 1 3.mp4', 'queued. Waits for: Ad 1 3.mp4']);
+  await one.end();
+  await two.end();
+  expect(useApp.getState().jobs[one.id]).toMatchObject({ title: 'Ad 1 3.mp4', status: 'done' });
 });
 
 it('puts one that waits to the front, right behind what is at work', async () => {

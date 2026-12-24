@@ -355,6 +355,7 @@ export function describeBrand({ brand, assets }: Project): string[] {
     ['Fonts', chosen(`${brand.headingFont} / ${brand.bodyFont}`, `${plain.headingFont} / ${plain.bodyFont}`)],
     ['Own fonts', ownFonts(assets).map((f) => f.family).join('; ')],
     ['Logo', brand.logoAssetId ?? 'none in the brand kit'],
+    ['Podcast', brand.show ? [brand.show.name, brand.show.by && `by ${brand.show.by}`, brand.show.artAssetId ? `cover ${brand.show.artAssetId}` : 'no cover'].filter(Boolean).join(', ') : ''],
   ].flatMap(([label, value]) => (value!.trim() ? [`${label}: ${value}`] : []));
 }
 

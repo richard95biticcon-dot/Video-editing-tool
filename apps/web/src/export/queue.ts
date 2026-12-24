@@ -11,7 +11,7 @@ import { HAND } from '../lib/hand';
 import { until } from '../lib/until';
 import { showError, toast, useApp } from '../state/app';
 import { getProject, useProject, useProjectStore } from '../state/project';
-import { cancelJob, dismissJob, retryJob, runTask, type Work } from '../state/tasks';
+import { cancelJob, dismissJob, renameTask, retryJob, runTask, type Work } from '../state/tasks';
 import { openExport, useExport } from '../state/view';
 import { claim, isActive, letGo, oneByOne, othersOf } from './claims';
 import { readOrder } from './order';
@@ -116,7 +116,9 @@ function openProject(projectId: string): Project {
 
 /** Puts one file in the line of this window. What it writes alone takes a moment. */
 function begin(wish: Wish, fileName: string, make: (id: string, work: Work) => Promise<Made>, more: Partial<Entry> = {}): string {
-  const { jobId: id, done } = runTask({ title: fileName, kind: 'export', long: byServer({ settings: wish.settings, ...tools() }) }, async (work): Promise<void> => {
+  // Sound is mixed in a moment, however long it is.
+  const long = byServer({ settings: wish.settings, ...tools() }) && formatOf(wish.settings.format).part !== 'sound';
+  const { jobId: id, done } = runTask({ title: fileName, kind: 'export', long }, async (work): Promise<void> => {
     change(id, { made: await make(id, work) });
   });
   // The reason is shown in the list.
@@ -135,6 +137,7 @@ function leave(id: string, wish: Wish, project: Project): void {
     const job = await leaveWithServer({ ...wish, ...tools(), project });
     await claim(job.id);
     change(id, { jobId: job.id, fileName: job.fileName! });
+    renameTask(id, job.fileName!);
     remember(job.id, wish);
     return job.id;
   });

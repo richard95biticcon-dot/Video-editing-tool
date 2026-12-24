@@ -170,6 +170,7 @@ export function usesOf(project: Project, ids: ReadonlySet<string>): Use[] {
   }
   const { brand, ad, clip } = project;
   if (has(brand.logoAssetId)) uses.push({ where: 'Brand kit', what: 'Logo' });
+  if (has(brand.show?.artAssetId)) uses.push({ where: 'Brand kit', what: 'Cover of the podcast' });
   if (ad.product.imageAssetIds.some(has)) uses.push({ where: 'Ads', what: 'Product picture' });
   if (has(ad.musicAssetId)) uses.push({ where: 'Ads', what: 'Music' });
   for (const hook of ad.hooks) if (has(hook.assetId) || has(hook.voAssetId)) uses.push({ where: 'Ads', what: 'Hook' });

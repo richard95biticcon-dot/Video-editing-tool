@@ -11,7 +11,10 @@ export type Posts = Record<string, PostText>;
 export const PLACES: PostPlace[] = [
   { id: 'tiktok', name: 'TikTok', most: 2200 }, { id: 'instagram', name: 'Instagram', most: 2200 }, { id: 'youtube', name: 'YouTube', most: 5000, title: 100 },
   { id: 'linkedin', name: 'LinkedIn', most: 3000 }, { id: 'x', name: 'X', most: 280 }, { id: 'facebook', name: 'Facebook', most: 5000 },
+  { id: 'podcast', name: 'Podcast', most: 4000, title: 100, fields: { title: 'Title of the episode', text: 'Show notes' }, tip: 'Who is in it, and what they talk about' },
 ];
+/** Where a list of chapters under the text makes them. */
+export const LISTS_CHAPTERS: readonly string[] = ['youtube', 'podcast'];
 
 /** What can be used of it: a text for every place that got one, no longer than it may be there. */
 export const readPosts = (posts: Posts, places: readonly PostPlace[]): Posts => Object.fromEntries(places.flatMap((p) => {
@@ -56,13 +59,15 @@ export function draftPosts({ headline, lines, shown }: Omit<Subject, 'recording'
   const tags = tagsFor(lines, recording, topic);
   const question = lines.findLast((l) => l.endsWith('?') && l.split(' ').length > 3) ?? 'What would you have done?';
   const post = (text: string, title = ''): PostText => ({ title, text });
+  const name = cut(shorten(opening.replace(/[.]$/, ''), 12), 100);
   return {
     tiktok: post([opening, ...tags].join(' ')),
     instagram: post([opening, sentencesUpTo(said, 220), tags.join(' ')].filter(Boolean).join('\n\n')),
-    youtube: post([sentencesUpTo(said, 160) || opening, chapters, tags.slice(0, 2).join(' ')].filter(Boolean).join('\n\n'), cut(shorten(opening.replace(/[.]$/, ''), 12), 100)),
+    youtube: post([sentencesUpTo(said, 160) || opening, chapters, tags.slice(0, 2).join(' ')].filter(Boolean).join('\n\n'), name),
     linkedin: post([opening, ...said.slice(0, 4)].join('\n\n')),
     x: post(sentencesUpTo([opening, ...said], 240)),
     facebook: post([opening, question].filter((l, i, all) => all.indexOf(l) === i).join(' ')),
+    podcast: post([sentencesUpTo(said, 400) || opening, chapters].filter(Boolean).join('\n\n'), name),
   };
 }
 

@@ -2,7 +2,7 @@
  * How each kind of export is written. The picture is encoded while its frames arrive, in stretches of some seconds; when the
  * sound is there too, all of them are put into the final file without touching the picture again.
  */
-import type { Chapter, ExportRequest } from '@cutroom/core';
+import type { Chapter, ExportRequest, SoundNotes } from '@cutroom/core';
 import { fromUs, type FfmpegInfo } from './ffmpeg';
 
 type Quality = ExportRequest['quality'];
@@ -12,8 +12,11 @@ export interface Recipe {
   needs: Record<string, string>;
   /** Writes the frames that arrive on standard input into files with this ending, each with `step` frames. Null when there are none. */
   picture: { ending: string; step: number; args: string[] } | null;
-  /** The runs that make the final file `out`. `picture` is the list of the files with the picture, `chapters` a file with what `chapterNotes` wrote. */
-  finish(parts: { picture: string; sound: string | null; chapters?: string | null; folder: string; out: string }): string[][];
+  /**
+   * The runs that make the final file `out`. `picture` is the list of the files with the picture, `chapters` a file with what `chapterNotes` wrote, and
+   * `cover` a picture that goes into the file.
+   */
+  finish(parts: { picture: string; sound: string | null; chapters?: string | null; cover?: string | null; folder: string; out: string }): string[][];
 }
 
 /**
@@ -63,6 +66,10 @@ export function chapterNotes(chapters: readonly Chapter[], length: number): stri
   const plain = (title: string) => title.replace(/[\s\p{Cc}]+/gu, ' ').trim().replace(/[=;#\\]/g, '\\$&');
   return `;FFMETADATA1\n${inside.map(({ start, title }, i) => `[CHAPTER]\nTIMEBASE=1/1000\nSTART=${ms(start)}\nEND=${ms(inside[i + 1]?.start ?? length)}\ntitle=${plain(title)}\n`).join('')}`;
 }
+
+/** What players show for a sound file, by the names that all of them know. */
+const tagsOf = ({ title, show, by, number, season, about }: SoundNotes): string[] =>
+  Object.entries({ title, album: show, artist: by, album_artist: by, track: number, disc: season, comment: about, genre: 'Podcast' }).flatMap(([tag, value]) => (value ? ['-metadata', `${tag}=${value}`] : []));
 
 export function recipe(request: ExportRequest, info: FfmpegInfo): Recipe {
   const { format, quality, transport, width, height, fps } = request;
@@ -157,9 +164,12 @@ export function recipe(request: ExportRequest, info: FfmpegInfo): Recipe {
       const encoder = info.encoders.has('libmp3lame') ? 'libmp3lame' : 'libshine';
       return {
         needs: { [encoder]: 'MP3' }, picture: null,
-        finish: ({ sound: wav, chapters, out }) => {
+        finish: ({ sound: wav, chapters, cover, out }) => {
           const { input: list, notes } = notesFrom(chapters, 1);
-          return [[...fromUs(wav!), ...list, '-map', '0:a:0', ...sound('-c:a', encoder, '-b:a', quality === 'high' ? '320k' : SOUND[quality]), ...notes, '-f', 'mp3', out]];
+          const picture = cover ? ['-map', `${chapters ? 2 : 1}:v:0`, '-c:v', 'copy', '-disposition:v:0', 'attached_pic', '-metadata:s:v:0', 'comment=Cover (front)'] : [];
+          // Of the two versions of these notes, more players understand the older one.
+          const tags = request.notes ? [...tagsOf(request.notes), '-id3v2_version', '3'] : [];
+          return [[...fromUs(wav!), ...list, ...(cover ? fromUs(cover) : []), '-map', '0:a:0', ...sound('-c:a', encoder, '-b:a', quality === 'high' ? '320k' : SOUND[quality]), ...notes, ...picture, ...tags, '-f', 'mp3', out]];
         },
       };
     }

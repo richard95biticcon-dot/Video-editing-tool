@@ -1,5 +1,5 @@
 /** What can be exported, and the sums around it: size, stretch, file name, and how large the file will be. Nothing here touches the page. */
-import { ASPECTS, aspectOf, chaptersOf, ENDS_SENTENCE, exactFps, footprintOf, fpsRational, inShape, runCommand, secondsToFrames, sequenceDuration, SOUND_GROUPS, soundGroup, subtitleCues, toSrt, toVtt, type AiShare, type Cue, type ExportRequest, type Project, type Sequence, type Settings, type SoundGroup, type TimelineFormat, type Track, type Transcripts } from '@cutroom/core';
+import { ASPECTS, aspectOf, chaptersOf, ENDS_SENTENCE, episodeNotes, exactFps, footprintOf, fpsRational, inShape, runCommand, secondsToFrames, sequenceDuration, showArt, SOUND_GROUPS, soundGroup, subtitleCues, toSrt, toVtt, type AiShare, type Cue, type ExportRequest, type Project, type Sequence, type Settings, type SoundGroup, type TimelineFormat, type Track, type Transcripts } from '@cutroom/core';
 import { differences } from '../lib/names';
 import { aiShare } from '../review/made';
 
@@ -74,6 +74,10 @@ export interface ExportSettings {
   captions: 'picture' | 'file' | 'both' | 'none';
   /** What a sound file holds: the whole mix, or only one part of it. "apart" asks for a file of each part. */
   sound: 'all' | 'apart' | SoundGroup;
+  /** LUFS, for a sound file. Null: as the timeline. */
+  loudness: number | null;
+  /** An MP3 says which episode of which show it is, and holds the cover of the show. */
+  episode: boolean;
   /** Say inside the file that it was made with AI, when it was. */
   aiNote: boolean;
   range: 'all' | 'marked';
@@ -81,7 +85,7 @@ export interface ExportSettings {
   at: number;
 }
 
-export const DEFAULTS: ExportSettings = { format: 'mp4', quality: 'high', side: null, fps: null, every: 1, clear: false, captions: 'picture', sound: 'all', aiNote: true, range: 'all', at: 0 };
+export const DEFAULTS: ExportSettings = { format: 'mp4', quality: 'high', side: null, fps: null, every: 1, clear: false, captions: 'picture', sound: 'all', loudness: null, episode: false, aiNote: true, range: 'all', at: 0 };
 
 /** Sides a picture may be exported with. The largest is what the server and most graphics cards still take. */
 export const SIDES = [360, 480, 540, 720, 1080, 1440, 2160];
@@ -183,8 +187,11 @@ export function besideOf(project: Project, seq: Sequence, { format, captions, ra
   return cues.length ? toFile(cues) : null;
 }
 
-/** The project as it should look in the file: without captions in the picture, or at another frame rate. */
-function prepare(project: Project, sequenceId: string, { captions, fps, format }: ExportSettings): Project {
+/** Whether a file says which episode of which show it is. One part of the mix is for another sound program. */
+export const isEpisode = ({ format, sound, episode }: Pick<ExportSettings, 'format' | 'sound' | 'episode'>): boolean => episode && format === 'mp3' && sound === 'all';
+
+/** The project as it should look and sound in the file: without captions in the picture, at another frame rate, or louder. */
+function prepare(project: Project, sequenceId: string, { captions, fps, format, loudness }: ExportSettings): Project {
   const seq = project.sequences[sequenceId]!;
   let next = project;
   if (captions === 'none' || (captions === 'file' && takesFile(formatOf(format)))) {
@@ -193,6 +200,7 @@ function prepare(project: Project, sequenceId: string, { captions, fps, format }
     next = { ...project, sequences: { ...project.sequences, ...sequences } };
   }
   if (fps !== null && fps !== seq.fps && formatOf(format).part === 'video' && format !== 'gif') next = runCommand(next, 'set_sequence', { sequenceId, fps: fps as 30 }).project;
+  if (loudness !== null && formatOf(format).part === 'sound') next = { ...next, sequences: { ...next.sequences, [sequenceId]: { ...next.sequences[sequenceId]!, loudness } } };
   return next;
 }
 
@@ -216,17 +224,19 @@ export function planOf(project: Project, sequenceId: string, name: string, setti
   const madeWithAi = settings.aiNote ? aiIn(project, original, settings) : null;
   const shown = stretchOf(original, settings.range);
   const chapters = takesChapters(settings.format) ? chaptersOf(original, shown) : [];
+  const [filmed, episode] = [part === 'video' && settings.format !== 'gif', isEpisode(settings)];
   return {
     project: ready, stretch, every,
     request: {
       // Stills are drawn the same way, only that this window writes the file.
-      sequenceId, name, ...(server ?? { format: 'png' }), quality: settings.quality, ...sizeOf(seq, settings.side),
+      sequenceId, name, ...(server ?? { format: 'png' }), quality: settings.quality, ...(part === 'sound' ? { width: 0, height: 0 } : sizeOf(seq, settings.side)),
       fps: [num, den * every], frames: Math.ceil((stretch.to - stretch.from) / every),
       hasAudio: settings.format !== 'gif' && hasSound(project, seq),
       transport: clear && settings.clear ? 'rgba' : settings.format === 'mp4' && !encoders.includes('libx264') ? 'h264' : 'nv12',
       ...(madeWithAi ? { madeWithAi } : {}),
       ...(chapters.length ? { chapters } : {}),
-      ...(part === 'video' && settings.format !== 'gif' && original.cover && !original.cover.gone ? { cover: true } : {}),
+      ...(episode ? { notes: episodeNotes(project, original) } : {}),
+      ...((filmed && original.cover && !original.cover.gone) || (episode && showArt(project)) ? { cover: true } : {}),
       // So that notes on this video still find their place when the timeline has changed.
       ...(part === 'video' ? { footprint: footprintOf(original, shown.from, shown.to) } : {}),
     },

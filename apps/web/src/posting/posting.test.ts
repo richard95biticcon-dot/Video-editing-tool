@@ -58,6 +58,13 @@ describe('drafts for a post', () => {
     expect(youtube!.text).toMatch(/…$/);
   });
 
+  it('list the chapters where a list makes them: under a video on YouTube, and in the show notes of a podcast', () => {
+    const chapters = '0:00 Hello\n1:05 The first oven';
+    const posts = draftPosts({ headline: 'Night shift', lines: ['Hello.', 'We bake from two in the morning.'], shown: [] }, { chapters });
+    expect(posts.podcast).toEqual({ title: 'Night shift', text: `We bake from two in the morning.\n\n${chapters}` });
+    expect(Object.keys(posts).filter((id) => posts[id]!.text.includes(chapters))).toEqual(['youtube', 'podcast']);
+  });
+
   it('still have something when nothing is said', () => {
     expect(draftPosts({ headline: 'Look at this', lines: [], shown: [] }).instagram!.text).toBe('Look at this.');
     expect(draftPosts({ headline: 'Look at this', lines: [], shown: [] }).facebook!.text).toBe('Look at this. What would you have done?');

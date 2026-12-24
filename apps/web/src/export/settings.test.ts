@@ -150,6 +150,38 @@ describe('separate sound files', () => {
   });
 });
 
+describe('an episode of a podcast', () => {
+  const podcast = presetOf('podcast').settings;
+
+  it('says in the file what it is, and brings the cover of the show along', () => {
+    const f = film();
+    f.run('set_brand', { name: 'Halden' });
+    expect(request(f, podcast)).toMatchObject({ format: 'mp3', quality: 'standard', width: 0, height: 0, notes: { title: f.seq.name, show: 'Halden', by: 'Halden' } });
+    expect(request(f, podcast)).not.toHaveProperty('cover');
+    const picture = Object.values(f.project.assets).find((a) => a.kind === 'image')!;
+    f.run('set_brand', { show: { name: 'Night Shift', artAssetId: picture.id } });
+    f.run('set_sequence', { episode: { number: 12 }, posts: { podcast: { title: 'Nine people', text: 'Ruth on baking.' } } });
+    expect(request(f, podcast)).toMatchObject({ cover: true, notes: { title: 'Nine people', show: 'Night Shift', by: 'Halden', number: 12, about: 'Ruth on baking.' } });
+  });
+
+  it('only as an MP3 of the whole mix', () => {
+    const f = film();
+    for (const wish of [{ format: 'wav' }, { format: 'mp4' }, { episode: false }] as const) expect(request(f, { ...podcast, ...wish })).not.toHaveProperty('notes');
+    for (const part of partsOf(f.project, f.seq, 'Test', { ...podcast, sound: 'apart' })) expect(request(f, part.settings)).not.toHaveProperty('notes');
+  });
+
+  it('is as loud as podcast apps ask for, and the timeline keeps its own loudness', () => {
+    const f = film();
+    const { project } = plan(f, podcast);
+    expect(project.sequences[f.seq.id]!.loudness).toBe(-16);
+    expect(f.seq.loudness).toBe(-14);
+    expect(plan(f, { ...podcast, loudness: null, captions: 'none' }).project.sequences[f.seq.id]!.loudness).toBe(-14);
+    expect(plan(f, { ...podcast, captions: 'none' }).project.sequences[f.seq.id]!.loudness).toBe(-16);
+    // Only sound files offer this, so a choice made there says nothing about a video.
+    expect(plan(f, { loudness: -23 }).project.sequences[f.seq.id]!.loudness).toBe(-14);
+  });
+});
+
 describe('the project as it goes into the file', () => {
   const captions = (f: Film, extra: Partial<ExportSettings>) => plan(f, extra).project.sequences[f.seq.id]!.tracks.flatMap((t) => t.clips).filter((c) => c.caption && c.enabled).length;
 

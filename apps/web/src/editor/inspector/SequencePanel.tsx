@@ -5,6 +5,7 @@ import { useMemo } from 'react';
 import { openCompare } from '../../compare/store';
 import { copyChaptersOf, postsOf } from '../../export/posts';
 import { clock, plural } from '../../lib/format';
+import { levelOptions } from '../../lib/loudness';
 import { inOrder, shortNames } from '../../lib/names';
 import { withKeys } from '../../lib/shortcuts';
 import { openPosting } from '../../posting/store';
@@ -160,13 +161,11 @@ function PaceSection({ seq }: { seq: Sequence }) {
   );
 }
 
-const LEVELS = [{ value: '-14', label: 'Social', title: '-14 LUFS, for TikTok, Instagram and YouTube' }, { value: '-16', label: 'Podcast', title: '-16 LUFS' }, { value: '-23', label: 'TV', title: '-23 LUFS, for European television' }];
-
 function SoundSection({ seq }: { seq: Sequence }) {
   const { loudness, masterVolume } = seq;
   return (
     <Section id="seq.sound" title="Sound" words="loudness master volume" summary={`${loudness} LUFS`} changed={loudness !== -14 || masterVolume !== 0} onReset={() => run('set_sequence', { loudness: -14, masterVolume: 0 })}>
-      <ChoiceRow label="Made for" words="loudness target" options={LEVELS} property={plain<string>(LEVELS.find((l) => Number(l.value) === loudness)?.value ?? null, (value) => run('set_sequence', { loudness: Number(value) }), settled)} />
+      <ChoiceRow label="Made for" words="loudness target" options={levelOptions} property={plain<string>(levelOptions.find((l) => Number(l.value) === loudness)?.value ?? null, (value) => run('set_sequence', { loudness: Number(value) }), settled)} />
       <SliderRow label="Loudness" words="target lufs normalise" title="The finished file is brought to this loudness, in LUFS" neutral={-14} min={-24} max={-9} limits={[-30, -6]} step={0.5} digits={1} property={plain<number>(loudness, (value) => live('loudness', { loudness: value }))} />
       <SliderRow label="Volume" words="master level output" title="How loud everything plays together, before the loudness is matched" neutral={0} min={-40} max={12} limits={[-60, 12]} step={0.1} digits={1} unit="dB" property={plain<number>(masterVolume, (value) => live('master', { masterVolume: value }))} />
     </Section>

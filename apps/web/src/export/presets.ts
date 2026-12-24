@@ -51,6 +51,7 @@ export const PRESETS: readonly Preset[] = [
 
   { id: 'still', name: 'Still picture', about: 'One frame, for a cover or a thumbnail.', group: 'part', settings: { ...DEFAULTS, format: 'jpg' } },
   { id: 'sound', name: 'Sound only', about: 'The finished mix as a file of its own.', group: 'part', settings: { ...DEFAULTS, format: 'mp3' } },
+  { id: 'podcast', name: 'Podcast episode', about: 'An MP3 for wherever your podcast is hosted: as loud as podcast apps ask for, with its title, the show, the cover and the chapters in it.', group: 'part', settings: { ...DEFAULTS, format: 'mp3', quality: 'standard', loudness: -16, episode: true } },
   { id: 'stems', name: 'Separate sound files', about: 'Voices, music and effects in a file each, to go on in another sound program. They start together, are equally long and add up to the mix.', group: 'part', settings: { ...DEFAULTS, format: 'wav', sound: 'apart' } },
   { id: 'captions', name: 'Captions file', about: 'What is said, in whole lines, to upload beside a video. People switch them on and off. Also for a video without captions in the picture.', group: 'part', settings: { ...DEFAULTS, format: 'srt' } },
   { id: 'edit', name: 'Another editing program', about: 'The timeline itself, to go on in Premiere Pro, DaVinci Resolve, Final Cut Pro or another program. It points at your media files, so keep them where they are.', group: 'part', settings: { ...DEFAULTS, format: 'xml' } },

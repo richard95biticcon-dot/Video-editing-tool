@@ -36,6 +36,7 @@ export { tempoOf } from './tempo';
 export { tonesIn, tonesOf } from './tones';
 export { asksForIt, beatsOf, readBeats, repeated, rolesOfLines, type BeatMark, type Film, type FilmBeat } from './borrowed';
 export { beatTimes, lineTime, totalSeconds, type BeatTime } from './beatTimes';
+export * from './episode';
 export * from './evaluate';
 export { frameKey, sectionsOf, type Section } from './sections';
 export { aspectSeen, flatSize, fromSquare, insideQuad, inverted, isSurface, onSurface, project, quadOf, sideLines, type Mat3, type Pair, type Quad } from './surface';

@@ -5,16 +5,21 @@ import { ClaudeButton, PostCard } from '../kit';
 import { hasKey, openSettings, useApp } from '../state/app';
 import { useProject, useProjectStore } from '../state/project';
 import { Button, Menu } from '../ui';
+import { chaptersIn } from './drafts';
 import css from './posting.module.css';
-import { usePlaces } from './store';
+import { usePlaces, usePosting } from './store';
 import { othersLike } from './subject';
 import { addChapters, chaptersToAdd, copyPosts, postsPrice, useWriting, writePosts } from './writing';
+
+/** A window starts at its top, so this comes after that. */
+const intoView = (card: HTMLElement | null): void => void requestAnimationFrame(() => card?.scrollIntoView({ block: 'center' }));
 
 /** The texts beside one video, a card for every place. `all`: the videos that can be written about in one go, called `what`. */
 export function PostTexts({ seq, all, what }: { seq: Sequence; all: readonly Sequence[]; what: string }) {
   const project = useProject((p) => p);
   const transcripts = useProjectStore((s) => s.transcripts);
   const { places, others, choose } = usePlaces(project, seq);
+  const wanted = usePosting((s) => s.place);
   const writing = useWriting((s) => s.ids.includes(seq.id));
   const busy = useWriting((s) => s.ids.length > 0);
   const claude = useApp((s) => !!s.settings && hasKey('anthropic'));
@@ -38,9 +43,9 @@ export function PostTexts({ seq, all, what }: { seq: Sequence; all: readonly Seq
       {places.map((place) => {
         const list = chaptersToAdd(seq, place);
         return (
-          <div key={place.id} className={css.place}>
+          <div key={place.id} ref={place.id === wanted ? intoView : undefined} className={css.place}>
             <PostCard seq={seq} place={place} onRemove={() => choose(places.flatMap((p) => (p.id === place.id ? [] : [p.id])))} />
-            {list && !ad && <Button size="sm" variant="ghost" icon={<ListPlus size={13} />} title={list} onClick={() => addChapters(seq, list)}>{/^(?:\d+:)?\d+:\d\d /m.test(seq.posts?.youtube?.text ?? '') ? 'Bring its chapters up to date' : 'Add the chapters'}</Button>}
+            {list && !ad && <Button size="sm" variant="ghost" icon={<ListPlus size={13} />} title={list} onClick={() => addChapters(seq, place, list)}>{chaptersIn(seq.posts?.[place.id]?.text ?? '') ? 'Bring its chapters up to date' : 'Add the chapters'}</Button>}
           </div>
         );
       })}
