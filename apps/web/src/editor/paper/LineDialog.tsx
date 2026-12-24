@@ -9,6 +9,8 @@ import { showError, toast } from '../../state/app';
 import { getProject, getSequence, run, select, undo, useProject, useProjectStore } from '../../state/project';
 import { seek } from '../../state/transport';
 import { Button, Dialog, Empty, Input } from '../../ui';
+import { offerCamera } from '../cameras/actions';
+import { frameLater } from '../cameras/later';
 import { search } from '../panels/transcript/text';
 import type { Stretch } from './Fix';
 import { runsOf, scriptOf, type Script } from './lines';
@@ -32,7 +34,7 @@ function LineDialog({ clipIds }: { clipIds: string[] }) {
   const project = useProject((p) => p);
   const transcripts = useProjectStore((s) => s.transcripts);
   const now = useMemo(() => saidNow(getProject(), getSequence(), transcripts, clipIds), []);
-  const { read, unread } = useMemo(() => otherTakes(project.assets, now?.assetId ?? ''), [project.assets]);
+  const { read, unread, unseen } = useMemo(() => otherTakes(project, now ?? { assetId: '', seen: false }), [project.assets]);
   const scripts = useMemo(() => read.flatMap(({ id }) => scriptOf(project, id, transcripts) ?? []).filter((s) => s.lines.length), [read, transcripts]);
   const lines = useMemo(() => new Map(scripts.flatMap((s) => s.lines).map((l) => [keyOf(l), l])), [scripts]);
   const why = useMemo(() => new Map(judgeTakes([...lines.values()]).map((l) => [keyOf(l), l.out])), [lines]);
@@ -43,14 +45,18 @@ function LineDialog({ clipIds }: { clipIds: string[] }) {
   if (!now) return null;
 
   const put = (line: Stretch) => {
-    const done = run('swap_line', { clipIds, line });
+    const how = { group: `line ${Date.now()}`, groupTitle: 'Put another line here' };
+    const done = run('swap_line', { clipIds, line }, how);
     if (!done) return;
-    const { clipId } = done.output;
+    const { clipId, start, longerBy: more, inTheMiddle: middle } = done.output;
     close();
     select([clipId]);
     seek(findClip(getSequence(), clipId)!.clip.start);
     const captioned = getSequence().tracks.some((t) => t.role === 'captions' && t.clips.length);
-    toast('Another line is said there now.', { tone: 'ok', detail: `The video is ${longerBy(done.output.longerBy, 0)}${captioned ? ', and the captions say the new words' : ''}.`, action: { label: 'Undo', run: undo } });
+    toast('Another line is said there now.', { tone: 'ok', detail: `The video is ${longerBy(more, 0)}${captioned ? ', and the captions say the new words' : ''}.`, action: { label: 'Undo', run: undo } });
+    if (middle) frameLater(middle, how);
+    // Where the voice comes first, the picture changes up to a second after the line.
+    else offerCamera(start, start + now.seconds + more + 1, 'The picture jumps at the new line.');
   };
   const listen = async () => {
     setReading(true);
@@ -105,6 +111,7 @@ function LineDialog({ clipIds }: { clipIds: string[] }) {
             <Button size="sm" busy={reading} disabled={reading} onClick={() => void listen()}>Read what is said</Button>
           </p>
         )}
+        {unseen.length > 0 && <p className={css.notice}><span>{`${unseen.length === 1 ? `"${unseen[0]!.name}" is` : `${plural(unseen.length, 'recording')} are`} left out, because this line is seen, and nobody was filmed saying what is in ${unseen.length === 1 ? 'it' : 'them'}.`}</span></p>}
         {scripts.length ? (
           <div className={css.scroll} onClick={onClick} onKeyDown={onKeyDown}>
             {scripts.map((script) => <Takes key={script.asset.id} script={script} query={query} choice={choice} why={why} isNow={(line) => line.assetId === now.assetId && line.words.some((w) => now.words.has(w.index))} />)}

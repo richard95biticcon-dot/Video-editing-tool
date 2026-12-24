@@ -61,6 +61,7 @@ Have you cut the recording already? Then the clips come out of your cut: with it
 5. In the **Script** panel, **Clean up** takes out pauses, "um" and lines that were said twice. It lists the pauses: click one to hear it, and take its tick away when it is
    meant. Nothing shortens it from then on, also not in clips made from this recording. Select words and press Delete to cut them out of the video. Where the picture jumps
    after that, the message offers **Show the other camera**. When the same words are in other videos of the project, it offers to cut them out there as well.
+   Was something said better at another moment? Right-click the clip and choose **Another line…**: the new line comes with the camera that shows who says it.
 6. Right-click the ruler where a new subject begins and choose **Begin a chapter here**. Chapters go along with every cut you make later.
 7. For short clips, go on in the **Clips** studio. For one passage, select its words in the **Script** panel, right-click them and choose **Make its own video**.
 8. **Export**, **Podcast episode** writes the sound file for the place where your podcast is hosted: as loud as podcast apps ask for, with title, number, show, cover and

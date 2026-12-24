@@ -144,7 +144,7 @@ export { basisOf, clearOf, picturesOn, READY_SCENES, readyScene, sceneParts, sce
 export { sceneElement, type SceneElement } from './commands/scenes';
 export { lateness, matchRecordings, type Match, type Recording } from './align';
 export { alongside, heardWith, knownMatch, ranWith, sameMoment, showOneMoment } from './together';
-export { jumpsToHide, withoutCameras } from './besides';
+export { camerasBeside, jumpsToHide, withoutCameras } from './besides';
 export * from './cameras';
 export * from './mark';
 export * from './notes';

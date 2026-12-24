@@ -69,7 +69,7 @@ export function filmSounds(ctx: CommandContext, clipIds: readonly string[]): { p
  * Puts what another camera filmed at the same moment in place of clips, as far as they lie between two frames. `missing` are the names of those it did not
  * run with, `middle` those that show the middle of their picture, because nobody has looked for faces in it yet.
  */
-function showOther(ctx: CommandContext, camera: Asset, clipIds: readonly string[], start = 0, end = Infinity): Shown {
+export function showOther(ctx: CommandContext, camera: Asset, clipIds: readonly string[], start = 0, end = Infinity): Shown {
   const shown: string[] = [];
   const [missing, full] = [new Set<string>(), new Set<string>()];
   const usual = usualColors(ctx.seq);

@@ -2,7 +2,7 @@
  * Pictures for a sound that was recorded by itself while cameras ran beside it. Wherever a piece of it is used, they have what was filmed at that moment,
  * and whoever speaks is shown, in the rhythm of the timeline it is on now and not of the recording.
  */
-import { calmest, decideShots, otherView, turnsByWords, type Shot, type View } from './cameras';
+import { calmest, decideShots, otherView, turnsByWords, type Rhythm, type Shot, type View } from './cameras';
 import type { Transcripts } from './commands/define';
 import { clipSource } from './faces';
 import { GLIMPSE } from './glimpses';
@@ -23,7 +23,7 @@ export interface Played extends Range {
 }
 
 /** What the window for several cameras begins with. */
-const RHYTHM = { shortest: 2, wideEvery: 30 };
+const RHYTHM: Rhythm = { shortest: 2, wideEvery: 30 };
 /** Seconds between two places that are compared for a cut. */
 const STEP = 0.04;
 
@@ -108,7 +108,7 @@ export function jumpsToHide(project: Known, seq: Sequence, transcripts: Transcri
 }
 
 /** Which camera is seen while pieces of such recordings are heard, in seconds of the timeline. Nothing where none of them ran. */
-export function shotsBeside(project: Known, transcripts: Transcripts, played: readonly Played[]): Shot[] {
+export function shotsBeside(project: Known, transcripts: Transcripts, played: readonly Played[], rhythm: Partial<Rhythm> = {}): Shot[] {
   const runs: { cameras: Ran[]; pieces: Played[] }[] = [];
   for (const piece of played) {
     const [cameras, last] = [runningIn(project, piece), runs.at(-1)];
@@ -139,6 +139,6 @@ export function shotsBeside(project: Known, transcripts: Transcripts, played: re
       const near = cuts.reduce((best, cut) => (Math.abs(cut - at) < Math.abs(best - at) ? cut : best), Infinity);
       return Math.abs(near - at) < GLIMPSE ? near : at;
     };
-    return decideShots(views, turnsByWords(words), range, RHYTHM, calm, jumps).map(({ assetId, start, end }) => ({ assetId, start: onCut(start), end: onCut(end) })).filter((s) => s.end > s.start);
+    return decideShots(views, turnsByWords(words), range, { ...RHYTHM, ...rhythm }, calm, jumps).map(({ assetId, start, end }) => ({ assetId, start: onCut(start), end: onCut(end) })).filter((s) => s.end > s.start);
   });
 }

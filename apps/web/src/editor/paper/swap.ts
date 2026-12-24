@@ -1,5 +1,5 @@
 /** What could be said in the place of a line that is on the timeline, and how long that takes. */
-import { clipEnd, exactFps, heardOnce, mayTalk, piecesOf, saidBy, timelineWords, type Asset, type Project, type Sequence, type Take, type Transcripts } from '@cutroom/core';
+import { camerasBeside, clipEnd, exactFps, findClip, heardOnce, isPictured, mayTalk, piecesOf, saidBy, timelineWords, withoutCameras, withPartners, type Asset, type Project, type Sequence, type Take, type Transcripts } from '@cutroom/core';
 import { byName } from '../panels/media/listing';
 import type { Stretch } from './Fix';
 
@@ -11,6 +11,8 @@ export interface SaidNow {
   /** On the timeline. */
   seconds: number;
   speed: number;
+  /** Whether somebody is seen saying it, on the clip itself or on the picture that is linked to it. */
+  seen: boolean;
 }
 
 /** What is heard in clips now. Null when nobody is. */
@@ -20,18 +22,26 @@ export function saidNow(project: Project, seq: Sequence, transcripts: Transcript
   if (!first || !last) return null;
   const ids = new Set(clips.map((c) => c.id));
   const words = timelineWords(project, seq, transcripts).filter((w) => ids.has(w.clipId));
-  return { assetId: first.assetId!, words: new Set(words.map((w) => w.index)), text: words.map((w) => w.text.trim()).join(' '), seconds: (clipEnd(last) - first.start) / exactFps(seq.fps), speed: first.speed };
+  const seen = [...withPartners(seq, clipIds, false)].some((id) => findClip(seq, id)?.clip.kind === 'video');
+  return { assetId: first.assetId!, words: new Set(words.map((w) => w.index)), text: words.map((w) => w.text.trim()).join(' '), seconds: (clipEnd(last) - first.start) / exactFps(seq.fps), speed: first.speed, seen };
 }
 
 /** Whether somebody may be speaking in one of these clips. */
 export const isSpoken = (project: Project, seq: Sequence, clipIds: readonly string[]): boolean => saidBy(project, seq, clipIds).some(({ clip }) => mayTalk(project.assets[clip.assetId!]!));
 
-/** Recordings to choose from. Those in the folder of the one that is heard now come first, because they are its other takes. */
-export function otherTakes(assets: Project['assets'], assetId: string): { read: Asset[]; unread: Asset[] } {
+/**
+ * Recordings to choose from. Those in the folder of the one that is heard now come first, because they are its other takes. A voice that nobody filmed
+ * cannot be seen saying a line, so `unseen` names those that are left out for that.
+ */
+export function otherTakes(project: Pick<Project, 'assets' | 'together'>, { assetId, seen }: Pick<SaidNow, 'assetId' | 'seen'>): { read: Asset[]; unread: Asset[]; unseen: Asset[] } {
+  const { assets } = project;
   const home = assets[assetId]?.binId;
-  const talks = heardOnce(assets, Object.values(assets).filter(mayTalk));
   const isFar = (a: Asset) => Number(a.binId !== home);
+  const all = withoutCameras(project, heardOnce(assets, Object.values(assets).filter(mayTalk)), (id) => Boolean(assets[id]?.hasTranscript));
+  const fits = (a: Asset): boolean => !seen || isPictured(a) || camerasBeside(project, a.id).length > 0;
+  const talks = all.filter(fits);
   return {
+    unseen: all.filter((a) => !fits(a) && !isFar(a)).sort(byName),
     read: talks.filter((a) => a.hasTranscript).sort((a, b) => isFar(a) - isFar(b) || byName(a, b)),
     unread: talks.filter((a) => !a.hasTranscript && !isFar(a)).sort(byName),
   };

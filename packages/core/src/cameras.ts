@@ -224,7 +224,9 @@ export function otherView(views: readonly View[], turns: readonly Speaking[], as
 export function decideShots(views: readonly View[], turns: readonly Speaking[], range: Range, { shortest, wideEvery }: Rhythm, calm: (range: Range) => number, jumps: readonly number[] = []): Shot[] {
   const viewOf = (assetId: string): View => views.find((v) => v.assetId === assetId)!;
   const wides = views.filter((v) => v.wide);
-  const said = turns.filter((t) => lasts(t) >= REMARK);
+  const long = turns.filter((t) => lasts(t) >= REMARK);
+  // Where nobody says more than a remark, the longest one is what it is about.
+  const said = long.length ? long : turns.filter((t) => t.end > range.start && t.start < range.end).sort((a, b) => lasts(b) - lasts(a)).slice(0, 1);
   // A cut in the talk is the best moment for another camera.
   const rest = (room: Range): number => jumps.find((at) => at >= room.start && at <= room.end) ?? calm(room);
 

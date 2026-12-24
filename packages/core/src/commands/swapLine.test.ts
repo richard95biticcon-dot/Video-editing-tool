@@ -1,9 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { makeAsset } from '../defaults';
 import { undo } from '../history';
-import { clipEnd } from '../timeline';
+import { clipEnd, sourceTimeAt } from '../timeline';
 import type { Clip, Transcript, TranscriptWord } from '../types';
 import { Editor } from './testing';
+import { cut as cutTalk, film as filmed, moment, say, shown, talk } from './testingTalk';
 
 /** A word every 0.4 seconds from a second of the file on. */
 const spoken = (assetId: string, from: number, text: string): Transcript => ({
@@ -117,5 +118,91 @@ describe('another line in the place of one', () => {
     expect(() => e.run('swap_line', { clipIds: [main()[0]!.id], line: { assetId: 'other', from: 4, to: 40 } })).toThrow('There are no such words');
     e.project = { ...e.project, assets: { ...e.project.assets, other: { ...e.project.assets.other!, kind: 'audio' } } };
     expect(() => swap()).toThrow('only a sound');
+  });
+});
+
+describe('a line that a recorder took down beside the cameras', () => {
+  let e: Editor;
+  let shots: () => [string, number][];
+  const sound = (): Clip[] => e.track('voice').clips;
+  const swap = (clip: Clip, from: number, to: number) => e.run<{ clipId: string; longerBy: number; inTheMiddle?: string[] }>('swap_line', { clipIds: [clip.id], line: { assetId: 'mic', from, to } });
+  /** Whether the picture shows the moment that is heard, all along a piece of the sound. */
+  const inStep = (clip: Clip): boolean => [clip.start, clipEnd(clip) - 1].every((frame) => Math.abs(shown(e, frame) - sourceTimeAt(clip, frame - clip.start, e.seq.fps)) < 0.02);
+
+  beforeEach(() => {
+    const made = talk();
+    [e, shots] = [made.e, made.shots];
+    made.cut();
+  });
+
+  it('is seen on the camera that shows who says it', () => {
+    const [first, second] = sound();
+    // "Very cold." in the place of a question of Tom.
+    swap(first!, 5, 6);
+    expect(shots().slice(0, 2)).toEqual([['ruth', 0], ['ruth', clipEnd(sound()[0]!)]]);
+    expect(sound()[0]).toMatchObject({ id: first!.id, assetId: 'mic', start: 0 });
+    expect(sound()[0]!.sourceIn).toBeCloseTo(5.32, 1);
+    expect(sound().slice(0, 2).map(inStep)).toEqual([true, true]);
+    // And the question in the place of what Ruth says.
+    swap(second!, 9, 11);
+    expect(shots()[1]![0]).toBe('tom');
+    expect(sound().map(inStep)).toEqual([true, true, true, true]);
+    expect(e.track('main').clips.every((c, i, all) => c.start === (i ? clipEnd(all[i - 1]!) : 0))).toBe(true);
+  });
+
+  it('changes the camera where somebody else goes on', () => {
+    const last = sound().at(-1)!;
+    const { longerBy } = swap(last, 0, 8);
+    expect(shots().slice(3).map(([camera]) => camera)).toEqual(['tom', 'ruth']);
+    expect(sound().slice(3).map(inStep)).toEqual([true, true]);
+    expect(longerBy).toBeCloseTo((clipEnd(sound().at(-1)!) - last.start - last.duration) / e.seq.fps, 2);
+  });
+
+  it('keeps everybody in a frame that is shared', () => {
+    e.run('show_camera', { assetId: 'ruth', clipIds: [e.track('main').clips[0]!.id], beside: true });
+    const seen = () => e.seq.tracks.filter((t) => t.kind === 'video').flatMap((t) => t.clips.filter((c) => c.start === 0));
+    const before = seen().map((c) => [c.assetId, c.transform.x, c.transform.scale]);
+    swap(sound()[0]!, 5, 6);
+    expect(seen().map((c) => [c.assetId, c.transform.x, c.transform.scale])).toEqual(before);
+    expect(new Set(seen().map((c) => `${c.sourceIn} ${c.duration}`)).size).toBe(1);
+    expect(inStep(sound()[0]!)).toBe(true);
+  });
+
+  it('can come in the place of a line that was heard from the picture itself', () => {
+    const { clipId } = e.run('add_clip', { assetId: 'tom', at: 18, from: 20, to: 24, role: 'main', mode: 'insert' });
+    expect(e.clip(clipId!).audio.muted).toBe(false);
+    swap(e.clip(clipId!), 5, 6);
+    const line = sound().at(-1)!;
+    expect(line).toMatchObject({ assetId: 'mic', start: 18 * 30, linkId: e.track('main').clips.at(-1)!.linkId });
+    expect(shots().at(-1)).toEqual(['ruth', 18 * 30]);
+    expect([inStep(line), e.track('main').clips.at(-1)!.audio.muted]).toEqual([true, true]);
+  });
+
+  it('leaves a title that is linked to the old line as it is', () => {
+    const { clipId } = e.run('add_text', { text: 'Tom', at: 0.5, duration: 1 });
+    e.run('link_clips', { clipIds: [clipId!, sound()[0]!.id], action: 'link' });
+    swap(sound()[0]!, 5, 6);
+    expect(e.clip(clipId!)).toMatchObject({ kind: 'text', text: { text: 'Tom' } });
+    expect(e.clip(clipId!).assetId).toBeUndefined();
+  });
+
+  it('says so when no camera ran', () => {
+    for (const id of ['tom', 'ruth', 'all']) e.project = { ...e.project, assets: { ...e.project.assets, [id]: { ...e.project.assets[id]!, duration: 8 } } };
+    expect(() => swap(sound()[0]!, 9, 11)).toThrow('No camera ran while this was said');
+  });
+
+  it('is heard by the other microphone as well, as far as that ran', () => {
+    const words = say([['Later.', 41, 42], ['Earlier.', 20, 21]]);
+    const two = filmed({ anna: words });
+    cutTalk(two);
+    const sounds = (assetId: string) => two.seq.tracks.filter((t) => t.kind === 'audio').flatMap((t) => t.clips).filter((c) => c.assetId === assetId).sort((a, b) => a.start - b.start);
+    const last = sounds('anna').at(-1)!;
+    two.run('swap_line', { clipIds: [last.id], line: { assetId: 'anna', from: 0, to: 0 } });
+    const [anna, ben] = [sounds('anna').at(-1)!, sounds('ben').at(-1)!];
+    expect([ben.start, clipEnd(ben)]).toEqual([anna.start, clipEnd(anna)]);
+    expect(moment(two, ben, ben.start)).toBeCloseTo(moment(two, anna, anna.start), 1);
+    // Ben's microphone was switched on later than this.
+    two.run('swap_line', { clipIds: [anna.id], line: { assetId: 'anna', from: 1, to: 1 } });
+    expect(sounds('ben').some((c) => clipEnd(c) > anna.start)).toBe(false);
   });
 });

@@ -32,9 +32,20 @@ it('knows what is said in a clip now, and that nobody speaks in footage', () => 
 
 it('offers the other takes of the same folder first, and names those nobody has read', () => {
   const { project } = withClip('one', [film('alone', { binId: 'max' }), neverRead('three'), film('wind', { hasTranscript: false }), neverRead('far', { binId: 'max' })]);
-  const { read, unread } = otherTakes(project.assets, 'one');
+  const { read, unread } = otherTakes(project, { assetId: 'one', seen: true });
   expect(read.map((a) => a.id)).toEqual(['one', 'two', 'alone']);
   expect(unread.map((a) => a.id)).toEqual(['three']);
+});
+
+it('leaves out the cameras beside a recorder, and voices without a picture where the line is seen', () => {
+  const voice = (id: string) => ({ ...film(id), kind: 'audio' as const, name: `${id}.wav`, width: 0, height: 0 });
+  const { project: made, clipId } = withClip('one', [voice('recorder'), neverRead('camera'), voice('voiceover')]);
+  const project: Project = { ...made, together: [{ id: 'evt', recordings: [{ assetId: 'recorder', at: 0, pace: 1 }, { assetId: 'camera', at: 1, pace: 1 }] }] };
+  const now = saidNow(project, open(project), transcripts, [clipId])!;
+  expect(now.seen).toBe(true);
+  const { read, unread, unseen } = otherTakes(project, now);
+  expect([read, unread, unseen].map((list) => list.map((a) => a.id).sort())).toEqual([['one', 'recorder', 'two'], [], ['voiceover']]);
+  expect(otherTakes(project, { ...now, seen: false }).read.map((a) => a.id).sort()).toEqual(['one', 'recorder', 'two', 'voiceover']);
 });
 
 it('takes several lines of one recording, and says how long they last', () => {
