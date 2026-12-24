@@ -191,7 +191,7 @@ export const structureCommands = [
 
   command({
     name: 'add_marker', title: 'Add marker', group: 'sequence',
-    description: 'Drops a marker on the timeline: a note, chapter, music beat, or to-do for the user. Chapters go into the exported file, and the export window has them as a list of times for under the video: give each a short name, where a new subject begins. YouTube shows them from three on, each at least 10 seconds long.',
+    description: 'Drops a marker on the timeline: a note, chapter, music beat, or to-do for the user. Chapters go into the exported file, and the export window has them as a list of times for under the video: give each a short name, where a new subject begins. YouTube shows them from three on, each at least 10 seconds long. Markers stay with their moment when something before them is cut, moved or put in, and a chapter goes when all of it is cut out.',
     input: z.object({ at, name: z.string().max(300).default(''), kind: z.enum(['note', 'chapter', 'beat', 'todo']).default('note'), color: hex.optional(), duration: z.number().min(0).max(7200).default(0) }),
     run(ctx, input) {
       const marker = { id: ctx.newId('mrk'), at: ctx.frames(input.at), duration: ctx.frames(input.duration), name: input.name, color: input.color ?? MARKER_COLORS[input.kind], kind: input.kind };

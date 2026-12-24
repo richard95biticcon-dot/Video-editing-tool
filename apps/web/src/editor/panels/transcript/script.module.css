@@ -151,6 +151,10 @@
   display: grid;
   gap: 10px;
 }
+.form footer {
+  display: flex;
+  gap: 6px;
+}
 .person footer {
   display: flex;
   justify-content: flex-end;

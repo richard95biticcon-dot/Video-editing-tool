@@ -2,6 +2,7 @@ import { produce } from 'immer';
 import { z } from 'zod';
 import { behindNews, keepBehind } from '../behind';
 import { markWork } from '../built';
+import { carryMarkers } from '../carry';
 import { carryCovers } from '../covers';
 import { makeId, type IdPrefix } from '../ids';
 import { carryRemarks } from '../notes';
@@ -10,6 +11,7 @@ import { checkSequence, findClip } from '../timeline';
 import type { Project, Track } from '../types';
 import { buildCommands } from './build';
 import { captionByHandCommands } from './captionByHand';
+import { lateWordCommands } from './lateWords';
 import { cardCommands } from './cards';
 import { clipLookCommands } from './clipLook';
 import { closest, CommandContext, CommandError, InputError, type Actor, type CommandDef, type CommandGroup, type Transcripts } from './define';
@@ -79,7 +81,7 @@ import { timelineCommands } from './timelines';
 import { whoCommands } from './who';
 import { wholeCommands } from './whole';
 
-const ALL = [...editCommands, ...speedCommands, ...lookCommands, ...graphicsCommands, ...stageCommands, ...structureCommands, ...nestingCommands, ...smartCommands, ...framingCommands, ...libraryCommands, ...findingCommands, ...studioCommands, ...buildCommands, ...renewCommands, ...shelfCommands, ...cardCommands, ...fillCommands, ...resultCommands, ...versionCommands, ...toolCommands, ...seeingCommands, ...recordCommands, ...wordCommands, ...paperCommands, ...soundCommands, ...busCommands, ...cameraCommands, ...pieceCommands, ...splitScreenCommands, ...noteCommands, ...compareCommands, ...alternateCommands, ...partCommands, ...styleCommands, ...behindCommands, ...layerCommands, ...maskCommands, ...surfaceCommands, ...musicCommands, ...studioVoiceCommands, ...coverCommands, ...markCommands, ...routeCommands, ...stickerCommands, ...signOffCommands, ...repairCommands, ...onwardCommands, ...ambienceCommands, ...paceCommands, ...montageCommands, ...swapCommands, ...wholeCommands, ...outlineCommands, ...borrowedCommands, ...dubCommands, ...recordedCommands, ...lessonCommands, ...sceneCommands, ...readySceneCommands, ...timelineCommands, ...whoCommands, ...headlineCommands, ...clipLookCommands, ...renewClipCommands, ...captionByHandCommands] as const;
+const ALL = [...editCommands, ...speedCommands, ...lookCommands, ...graphicsCommands, ...stageCommands, ...structureCommands, ...nestingCommands, ...smartCommands, ...framingCommands, ...libraryCommands, ...findingCommands, ...studioCommands, ...buildCommands, ...renewCommands, ...shelfCommands, ...cardCommands, ...fillCommands, ...resultCommands, ...versionCommands, ...toolCommands, ...seeingCommands, ...recordCommands, ...wordCommands, ...paperCommands, ...soundCommands, ...busCommands, ...cameraCommands, ...pieceCommands, ...splitScreenCommands, ...noteCommands, ...compareCommands, ...alternateCommands, ...partCommands, ...styleCommands, ...behindCommands, ...layerCommands, ...maskCommands, ...surfaceCommands, ...musicCommands, ...studioVoiceCommands, ...coverCommands, ...markCommands, ...routeCommands, ...stickerCommands, ...signOffCommands, ...repairCommands, ...onwardCommands, ...ambienceCommands, ...paceCommands, ...montageCommands, ...swapCommands, ...wholeCommands, ...outlineCommands, ...borrowedCommands, ...dubCommands, ...recordedCommands, ...lessonCommands, ...sceneCommands, ...readySceneCommands, ...timelineCommands, ...whoCommands, ...headlineCommands, ...clipLookCommands, ...renewClipCommands, ...captionByHandCommands, ...lateWordCommands] as const;
 
 type Def = (typeof ALL)[number];
 export type CommandName = Def['name'];
@@ -189,7 +191,7 @@ function carryOut(project: Project, def: CommandDef, input: unknown, options: Ru
   const spoken = keepOnWords(project, stepped, { actor, newId, now, transcripts, canEdit, ...went });
   notes.push(...spoken.notes);
   const seated = keepSeated(project, spoken.project, { actor, newId, now });
-  const covered = carryCovers(project, carryRemarks(project, seated));
+  const covered = carryCovers(project, carryMarkers(project, carryRemarks(project, seated)));
   const next = def.undoable && !EVERYWHERE.has(def.name) ? markWork(project, covered) : covered;
   for (const [id, seq] of Object.entries(next.sequences)) {
     if (seq === project.sequences[id]) continue;

@@ -1,10 +1,19 @@
 /** The look of a shop as a brand kit: the name, the colours and the typefaces its page uses, in the terms the kit has. */
-import { contrast, emptyBrand, type BrandKit, type FontFamily, type ProductPage } from '@cutroom/core';
+import { contrast, emptyBrand, type BrandKit, type CaptionStyle, type FontFamily, type ProductPage } from '@cutroom/core';
+
+/** A look for captions that a brand has written down, as the command for the look of new captions takes it. */
+export interface OwnCaptions {
+  preset: string;
+  style: Partial<Pick<CaptionStyle, 'font' | 'weight' | 'fill' | 'activeColor'>> & { box?: { color: string } };
+  /** In the words of the paper: "Poppins, white on a deep green box". */
+  said: string;
+}
 
 export interface ShopBrand {
   kit: Partial<Pick<BrandKit, 'name' | 'website' | 'colors' | 'headingFont' | 'bodyFont' | 'captionPreset'>>;
   /** What the shop writes its titles in, when that is not here and something close takes its place. */
   instead: string | null;
+  captions?: OwnCaptions;
 }
 
 /** What comes closest to a typeface that is not here. Of the elegant ones here none can be read in small letters. */
@@ -23,7 +32,8 @@ const CAPTIONS: Partial<Record<FontFamily['mood'], string>> = { elegant: 'editor
 const plain = (name: string): string => ` ${name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
 const firstOf = (stack: string): string => (stack.split(',')[0] ?? '').trim().replace(/^["']|["']$/g, '');
 
-function typeface(stack: string, use: 1 | 2, here: readonly FontFamily[]): { family: string; same: boolean } {
+/** The one that is here for a typeface that somebody names. `use` is 1 for titles and 2 for small text. */
+export function typeface(stack: string, use: 1 | 2, here: readonly FontFamily[]): { family: string; same: boolean } {
   const first = plain(firstOf(stack));
   const same = here.find((f) => first.includes(plain(f.family)));
   return same ? { family: same.family, same: true } : { family: CLOSEST.find(([names]) => names.test(stack))![use], same: false };

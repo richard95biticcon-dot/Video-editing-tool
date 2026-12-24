@@ -33,8 +33,17 @@ describe('chapters', () => {
     const { seq } = film([0, 'Start'], [20, 'Six'], [40, 'Last']);
     const rate = seq.fps;
     expect(chaptersOf(seq, { from: 25 * rate, to: 50 * rate })).toEqual([{ start: 0, title: 'Six' }, { start: 15, title: 'Last' }]);
-    expect(chaptersOf(seq, { from: 20 * rate, to: 40 * rate })).toEqual([{ start: 0, title: 'Six' }]);
     expect(chaptersOf(film([30, 'Late']).seq, { from: 0, to: 10 * rate })).toEqual([]);
+  });
+
+  it('are none when one holds for the whole video, such as in a short part of a long one', () => {
+    const { seq } = film([0, 'Start'], [20, 'Six'], [40, 'Last']);
+    expect(chaptersOf(seq, { from: 21 * seq.fps, to: 39 * seq.fps })).toEqual([]);
+    expect(chaptersOf(film([4, 'The lease']).seq)).toEqual([]);
+  });
+
+  it('begin with the video when only a title card comes before the first', () => {
+    expect(chaptersOf(film([2.5, 'The lease'], [20, 'Six']).seq)).toEqual([{ start: 0, title: 'The lease' }, { start: 20, title: 'Six' }]);
   });
 
   it('are left out by YouTube when there are few or one is short, and that is said', () => {

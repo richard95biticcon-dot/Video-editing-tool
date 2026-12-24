@@ -261,11 +261,15 @@ export function goWithPicture(pages: CaptionPage[], cuts: readonly number[]): vo
   });
 }
 
-/** Text for a word as displayed: captions with sentence punctuation look cluttered, but ? and ! carry meaning. */
-export function displayWord(text: string, uppercase: boolean): string {
-  const cleaned = text.trim().replace(/[.,;:]+(["”’)]*)$/, '$1');
-  return uppercase ? cleaned.toUpperCase() : cleaned;
-}
+/**
+ * Words that stand together as they are drawn. The end of a caption is a break itself, and a full stop or a comma there only looks cluttered, while ? and !
+ * carry meaning. In the middle every sign stays: without it "This is Brisk. It is cold" reads as one sentence.
+ */
+export const displayWords = (texts: readonly string[], uppercase: boolean): string[] => texts.map((text, i) => {
+  const shown = i < texts.length - 1 ? text.trim() : text.trim().replace(/[.,;:]+(["”’)]*)$/, '$1');
+  return uppercase ? shown.toUpperCase() : shown;
+});
+export const displayWord = (text: string, uppercase: boolean): string => displayWords([text], uppercase)[0]!;
 
 /** Scripts written without spaces between words: Chinese, Japanese, Thai, Lao, Khmer, Burmese. */
 export const UNSPACED = /[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]/;
@@ -332,20 +336,22 @@ function withRoom(changes: Change[], last: number, free: { before: boolean; afte
 
 interface Span { start: number; end: number }
 
-/** New words over a stretch of time, longer ones for longer. */
-function spread(old: CaptionWord[], texts: string[], { start, end }: Span): CaptionWord[] {
-  const weights = texts.map((t) => t.length + 2);
-  const total = weights.reduce((a, b) => a + b, 0) || 1;
+/** Words one after the other over a stretch of time, longer ones for longer. */
+export function wordTimes(texts: readonly string[], { start, end }: Span): Span[] {
+  const total = texts.reduce((sum, t) => sum + t.length + 2, 0);
   let at = start;
+  return texts.map((text) => ({ start: at, end: (at += ((end - start) * (text.length + 2)) / total) }));
+}
+
+/** New words in the time of old ones. */
+function spread(old: CaptionWord[], texts: string[], span: Span): CaptionWord[] {
+  const times = wordTimes(texts, span);
   return texts.map((text, i) => {
-    const length = ((end - start) * weights[i]!) / total;
     // The first word keeps its link to the transcript, so correcting it again still knows what it stands for.
     const { ref, moved } = i === 0 ? (old[0] ?? {}) : {};
     const emoji = i === 0 ? old.find((w) => w.emoji)?.emoji : undefined;
     const bleep = old.some((w) => w.bleep && w.text === text);
-    const word: CaptionWord = { text, start: at, end: at + length, ...(ref ? { ref } : {}), ...(ref && moved ? { moved } : {}), ...(emoji ? { emoji } : {}), ...(bleep ? { bleep } : {}) };
-    at += length;
-    return word;
+    return { text, ...times[i]!, ...(ref ? { ref } : {}), ...(ref && moved ? { moved } : {}), ...(emoji ? { emoji } : {}), ...(bleep ? { bleep } : {}) };
   });
 }
 
@@ -379,6 +385,9 @@ const SPARE = 0.5;
 /** Seconds by which times may differ that are the same: captions begin and end on frames. */
 const SAME = 0.05;
 
+/** Seconds that so many words take to be read, and that a caption stays at least. */
+export const readingTime = (words: number): number => Math.max(1, words * 0.4);
+
 /** The words of a caption of `length` seconds one after the other over all of it, each for as long as it takes to say it. */
 export function fillCaption(words: CaptionWord[], length: number): CaptionWord[] {
   const times = spread([], words.map((w) => w.text), { start: 0, end: length });
@@ -401,24 +410,42 @@ export function rewordCaption(words: CaptionWord[], text: string, length: number
   return retimeWords(words, text, { start: first > SPARE ? 0 : first, end: length - last > SPARE ? length : last });
 }
 
-/**
- * What an edited caption says about the transcript, as entries for `project.fixes`, so that making the captions again
- * keeps the correction. Words added by hand travel with the word before them.
- */
-export function captionFixes(oldWords: CaptionWord[], text: string): Record<string, string> {
+/** What somebody typed for some words. */
+export interface Typed {
+  /** What stands in the place of each word now. An empty one joins the word before. */
+  places: string[];
+  /** What was typed in between, by the number of the word before it; -1 is in front of all of them. */
+  between: Map<number, string>;
+}
+
+const bareWord = (text: string): string => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '') || text;
+
+/** A text typed anew, told word by word. Words that are still there keep their place, also with another comma or capital, so that they keep their times. */
+export function typedAnew(words: readonly { text: string }[], text: string): Typed {
   const next = text.split(/\s+/).filter(Boolean);
-  const out: Record<string, string> = {};
-  for (const { from, to, at, until } of changesOf(oldWords, next)) {
-    const after = next.slice(at, until);
-    const host = oldWords[from - 1];
-    if (from === to && host?.ref) out[host.ref] = [host.text, ...after].join(' ');
-    oldWords.slice(from, to).forEach((word, i) => {
-      if (!word.ref) return;
-      const last = i === to - from - 1;
-      out[word.ref] = i >= after.length ? '' : last ? after.slice(i).join(' ') : after[i]!;
-    });
+  const places: string[] = [];
+  const between = new Map<number, string>();
+  let same = 0;
+  for (const { from, to, at, until } of changesOf(words.map((w) => ({ text: bareWord(w.text) })), next.map(bareWord))) {
+    const [old, after] = [to - from, next.slice(at, until)];
+    places.push(...next.slice(same, at));
+    if (!old) between.set(from - 1, after.join(' '));
+    const share = (i: number): number => (after.length > old ? Math.floor((i * after.length) / old) : i);
+    for (let i = 0; i < old; i++) places.push(after.slice(share(i), share(i + 1)).join(' '));
+    same = until;
   }
-  return out;
+  return { places: [...places, ...next.slice(same)], between };
+}
+
+/** The same without anything in between: it goes along with the word before, or with the first one. */
+export function withBetween({ places, between }: Typed): string[] {
+  return places.map((text, i) => [i ? '' : (between.get(-1) ?? ''), text, between.get(i) ?? ''].filter(Boolean).join(' '));
+}
+
+/** What an edited caption says about the transcript, as entries for `project.fixes`, so that making the captions again keeps the correction. */
+export function captionFixes(oldWords: CaptionWord[], text: string): Record<string, string> {
+  const next = withBetween(typedAnew(oldWords, text));
+  return Object.fromEntries(oldWords.flatMap(({ ref, text: was }, i) => (ref && next[i] !== was ? [[ref, next[i]!]] : [])));
 }
 
 /** A caption after corrections of the transcript, both by the `ref` of a word. Where somebody has written something else than what `was` there, it stays. */

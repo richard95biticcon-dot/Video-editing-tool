@@ -9,6 +9,7 @@ import { restingBox } from '../../inspector/clips';
 import { showGraphic } from '../../inspector/Graphic';
 import { meant } from '../../pairs';
 import { askTogether } from '../../splitScreen';
+import { staysFrom } from '../stay';
 import { spot } from '../subject';
 import type { Act, Element, Spot } from './build';
 import { MARKS } from './marks';
@@ -37,8 +38,11 @@ function whereFor(element: Element, place: Place | undefined): Spot {
   if (element.last && !place) return { at: 0, seconds: element.seconds, last: true };
   if (element.at !== undefined && !place) return { at: element.at, seconds: element.seconds };
   if (element.whole) return { at: 0, seconds: lengthOf(getSequence()) || element.seconds, ...(place?.trackId ? { trackId: place.trackId } : {}) };
-  if (place) return { at: place.at, seconds: element.seconds, ...(place.trackId ? { trackId: place.trackId } : {}) };
-  const { at, duration } = spot(element.seconds);
+  const usual = (at: number) => (element.fills ? element.seconds : staysFrom(at, element.seconds));
+  if (place) return { at: place.at, seconds: usual(place.at), ...(place.trackId ? { trackId: place.trackId } : {}) };
+  const { at, duration: wanted } = spot(element.seconds);
+  // A part of the timeline that somebody has marked is what they want.
+  const duration = wanted === element.seconds ? usual(at) : wanted;
   const picked = element.on ? selected(MARKS.includes(element)) : null;
   if (!picked) return { at, seconds: duration };
   // It goes when the thing it is about goes.

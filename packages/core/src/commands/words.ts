@@ -1,11 +1,12 @@
 /** Who says it, what nobody should hear, and emoji for captions. */
 import { z } from 'zod';
 import { bleepSpan, findBleeps, isBleeped, NO_BLEEP } from '../bleep';
+import { titleSize } from '../boxes';
 import { captionsFor } from '../captionLook';
 import { inkOn } from '../captions';
 import { dresser } from '../dress';
 import { chooseEmoji, emojiIdeas, inColor, isEmoji } from '../emoji';
-import { clearPlace, takenBy } from '../clearPlace';
+import { firstLine, labelsAmong, labelText, seatLabels } from '../labels';
 import { freeColor, giveTurn, isNumbered, personNamed, sameName, stretchesOf } from '../speakers';
 import { exactFps } from '../time';
 import { chooseNumbers, chooseStrong } from '../strong';
@@ -130,19 +131,21 @@ export function colorBySpeaker(ctx: CommandContext, track: Track, on: boolean): 
   for (const { caption } of track.clips) if (caption) delete caption.style.speakerColors;
 }
 
-const labelText = ({ name, about }: Pick<Person, 'name' | 'about'>): string => `*${name}*${about ? `\n${about}` : ''}`;
-const firstLine = (text: string): string => text.split('\n')[0]!.replace(/\*/g, '');
 /** On the dark label a dark colour could not be read. */
 const readsOnLabel = (color: string): boolean => inkOn(color) === '#101010';
 
 /** Name labels follow when a name, the line under it or the colour changes. One that was reworded by hand only gets the new name. */
 function relabel(ctx: CommandContext, before: Person, after: Person): void {
-  for (const track of Object.values(ctx.project.sequences).flatMap((seq) => seq.tracks)) {
-    for (const clip of ctx.canEdit(track) ? track.clips : []) {
+  for (const seq of Object.values(ctx.project.sequences)) {
+    for (const clip of seq.tracks.flatMap((track) => (ctx.canEdit(track) ? track.clips : []))) {
       if (!clip.text || !sameName(firstLine(clip.text.text), before.name)) continue;
       const [first, ...rest] = clip.text.text.split('\n');
+      const { width } = titleSize(clip, seq);
       clip.text.text = clip.text.text === labelText(before) ? labelText(after) : [first!.replace(firstLine(first!), after.name), ...rest].join('\n');
       clip.name = clip.text.text.replace(/\*/g, '').replace(/\s+/g, ' ').slice(0, 60);
+      // The edge at which it begins stays where it was, like those of the other labels.
+      const { transform } = clip;
+      transform.x += ((titleSize(clip, seq).width - width) * transform.scale * (transform.x > 0 ? -1 : 1)) / 2 / seq.width;
       if (clip.text.style.accent === before.color && readsOnLabel(after.color)) clip.text.style.accent = after.color;
     }
   }
@@ -330,7 +333,7 @@ export const wordCommands = [
           ctx.note(`${name} has a label already.`);
           continue;
         }
-        const isThere = (second: number) => isSeen(shown(ctx.frames(second)), name);
+        const isThere = (second: number) => isSeen(shown(ctx.frames(second)).map((face) => face.name), name);
         const time = labelTime(words, name, input.seconds, ctx.seconds(sequenceDuration(ctx.seq)), isThere);
         if (!time) {
           const others = words.some((w) => w.speaker === name && isThere((w.start + w.end) / 2) === false);
@@ -343,12 +346,10 @@ export const wordCommands = [
           // Upright video is watched on a phone.
           style: { ...(ctx.seq.height > ctx.seq.width ? { size: 52 } : {}), ...(readsOnLabel(person.color) ? { accent: person.color } : {}) },
         } as never) as { clipId: string };
-        const { clip } = findClip(ctx.seq, clipId)!;
-        // A label belongs at the bottom, but not on the captions, on a face or under the buttons of the apps.
-        const taken = takenBy(ctx.project, ctx.seq, clip)!;
-        clip.transform.y += clearPlace(ctx.project, ctx.seq, taken, taken.y, new Set([clip.id])) - taken.y;
-        made.push({ clipId, speaker: name, start: ctx.seconds(clip.start) });
+        made.push({ clipId, speaker: name, start: ctx.seconds(findClip(ctx.seq, clipId)!.clip.start) });
       }
+      const labels = made.map(({ clipId }) => findClip(ctx.seq, clipId)!.clip);
+      seatLabels(ctx.project, ctx.seq, labelsAmong(ctx.project, ctx.seq, ctx.transcripts, labels), titles.filter((c) => personNamed(ctx.project, firstLine(c.text!.text))));
       return { labels: made };
     },
   }),

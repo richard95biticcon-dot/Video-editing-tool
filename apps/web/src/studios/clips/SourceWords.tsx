@@ -104,7 +104,8 @@ function Doubt({ words, span }: { words: SpokenWord[]; span: Span }) {
   const save = (next: string) => {
     saveFix(words, span, inPlaceOf(textOf(words, span), next), true);
     setOpen(false);
-    toast(`Written as "${next}"${others ? ` in ${others + 1} places` : ''}.`, { tone: 'ok' });
+    // It says so itself where it changed several.
+    if (!others) toast(`Written as "${next}".`, { tone: 'ok' });
   };
   return (
     <Popover

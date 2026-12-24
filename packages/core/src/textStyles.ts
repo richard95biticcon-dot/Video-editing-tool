@@ -34,6 +34,9 @@ export const DEFAULT_TEXT_STYLE: TextStyle = {
   accent: '#d7f64a',
 };
 
+/** The style of what has to be there and is not meant to be noticed first. */
+export const SMALL_PRINT = 'disclaimer';
+
 export interface TitlePreset {
   id: string;
   name: string;
@@ -108,8 +111,9 @@ export const TITLE_PRESETS: TitlePreset[] = [
     style: { font: 'Caveat', weight: 700, size: 96, tracking: 0 },
   },
   {
-    id: 'disclaimer', name: 'Small print', group: 'Note', sample: 'Results vary. Based on a 28-day study of 104 people.', y: 0.33, width: 0.84,
-    style: { font: 'Inter', weight: 500, size: 26, tracking: 0, lineHeight: 1.3, fill: '#ffffffcc' },
+    // On a phone this is as large as the text of a message. Anything smaller is only there for show, and what has to be on an ad has to be read.
+    id: SMALL_PRINT, name: 'Small print', group: 'Note', sample: 'Results vary. Based on a 28-day study of 104 people.', y: 0.33, width: 0.84,
+    style: { font: 'Inter', weight: 500, size: 34, tracking: 0, lineHeight: 1.3, fill: '#ffffffcc' },
   },
 ];
 

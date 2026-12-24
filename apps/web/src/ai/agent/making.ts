@@ -1,6 +1,7 @@
 /** Tools that bring media into the project: generating it, finding it, reading it off the web, and measuring what is there. */
 import { bestStretches, bringsVoice, castOf, changesIn, describeAsset, findClip, hasResults, languageName, MOST_VOICES, quote, spokenLevels, STUDIO_PARTS, studioFindings, whyNotBuilt, type Asset, type BeatSource, type Capability, type FreeSound, type Job, type ModelInfo, type ModelParam, type Project, type StockItem, type Voice } from '@cutroom/core';
 import { z } from 'zod';
+import { writeDown } from '../../editor/panels/transcript/fixes';
 import { sampleOf } from '../../editor/panels/transcript/voices';
 import { api, ApiFailure } from '../../lib/api';
 import { list, plural } from '../../lib/format';
@@ -385,6 +386,24 @@ export const makingTools = [
         return `${name}: ${plural(mine.length, 'word')}, e.g. at ${part.start.toFixed(1)}s "${short(mine.filter((w) => w.start >= part.start && w.end <= part.end).map((w) => w.text).join(' '), 90)}"`;
       });
       return `${plural(voices, 'voice')} told apart.${alike ? ' Two of them sound much alike, so lines may be with the wrong one: check a few against the picture or the sense.' : ''}\n${material('the transcript', lines.join('\n'))}`;
+    },
+  }),
+
+  tool({
+    name: 'add_missed_words',
+    changes: true,
+    description:
+      'Writes down words that are said in a recording but missing in its transcript, because the transcriber did not hear them. They get times in the gap after the word with that number, where something is heard, and go on the captions that are there. ' +
+      'You cannot hear them yourself: use it when the person says what is missing, or the line stands in their script. For a word that is there but wrong, use fix_words.',
+    input: z.object({ assetId: id, after: z.number().int().min(-1).describe('Number of the word before them, from get_transcript. -1 puts them in front of all.'), text: z.string().trim().min(1).max(600) }),
+    title: ({ text }) => `Writing down "${short(text, 40)}"`,
+    async run({ assetId, after, text }, { signal, how }) {
+      await ensureTranscripts([assetId], { signal });
+      const said = useProjectStore.getState().transcripts[assetId]?.words ?? [];
+      if (after >= said.length) throw new ApiFailure('invalid', `The transcript has ${plural(said.length, 'word')}, so there is no word ${after}.`, 'Look at it with get_transcript.', 0);
+      const added = await writeDown(assetId, after, text, how);
+      if (!added) return `There is no time for them: the next word comes right after word ${after}. If they are said there, add them to that word with fix_words.`;
+      return `Written down as words ${added.from} to ${added.to}. The words after them have other numbers now: read the transcript again before you name any.`;
     },
   }),
 

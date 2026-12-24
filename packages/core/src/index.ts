@@ -58,7 +58,7 @@ export { behindAt, behindWords, enoughFor, groundFor, inkFor, mostOf, ownGround,
 export { samePicture, withoutTwins } from './photos';
 export * from './safe';
 export * from './transcripts';
-export { reactionsIn } from './reactions';
+export { ownSounds, reactionsIn } from './reactions';
 export { withoutGlimpses } from './glimpses';
 export { MOST_VOICES, tellApart, VOICE_RATE, VoiceEar, type ToldApart } from './tellApart';
 export { castOf, listenerFirst, mainVoices, saidDuring, tellingParts, whoIsIn, type Angle as CameraAngle, type AnglePerson, type Who } from './who';
@@ -85,6 +85,7 @@ export * from './steady';
 export * from './equations';
 export { ALONG, CORNERS, ROOMY, hiddenBetween, isAsSeen, goesAlong, isFollowed, shapeSeen, spotPaths, type FlatSighting, type Run, type Sighting } from './follow';
 export * from './history';
+export { newNumbers, renumberedSteps, withTypedIn, type TypedIn } from './heardAgain';
 export * from './log';
 export { rejoin, reunite } from './reunite';
 export * from './shelf';

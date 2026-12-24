@@ -45,6 +45,12 @@ export const storyOf = (seq: Pick<Sequence, 'tracks' | 'fps'>): Footprint => {
   return { ...whole, clips: whole.clips.filter((t) => !t.rank) };
 };
 
+/** What tells the story of a cut: its main track, or the voice where nothing is on that. */
+export function storyIn({ clips }: Footprint): Trace[] {
+  const first = Math.min(...clips.map((t) => t.rank ?? 0));
+  return clips.filter((t) => (t.rank ?? 0) === first);
+}
+
 export interface Place {
   /** Frame. */
   at: number;
@@ -111,12 +117,13 @@ export function placesIn(then: Footprint, now: Pick<Sequence, 'tracks' | 'fps'>,
     return ends.length ? ends.reduce((a, b) => (Math.abs(b.edge - limit) < Math.abs(a.edge - limit) ? b : a)).at : null;
   };
 
-  const story = then.clips.filter((c) => !c.rank).sort((a, b) => a.start - b.start);
+  const story = storyIn(then).sort((a, b) => a.start - b.start);
   /** The cut that is left where a moment was taken out. */
   const seam = (frame: number): number => {
     for (const t of story.filter((c) => c.start <= frame).reverse()) {
       const same = clipOf(t);
-      if (same && frame < end(t)) return (second(t, frame) < same.sourceIn) !== same.reversed ? same.start : clipEnd(same);
+      // One edit can cut a clip into many pieces, of which the first keeps its id. What is left right before the frame counts.
+      if (same && frame < end(t)) return behind(t, frame) ?? ((second(t, frame) < same.sourceIn) !== same.reversed ? same.start : clipEnd(same));
       const before = Math.min(frame, end(t)) - 1;
       const at = before < t.start ? null : find(t, before);
       if (at !== null) return at + 1;

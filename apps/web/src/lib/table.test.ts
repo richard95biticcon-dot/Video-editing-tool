@@ -10,6 +10,14 @@ describe('a table', () => {
     expect(readTable('Name,,Price,Price,\nPan,24,59,49,\n').columns).toEqual(['Name', 'Column 2', 'Price', 'Price 2']);
   });
 
+  it('begins below what is written about it', () => {
+    expect(readTable('"Price list, valid from 1 January",,\n,,\nName,Price,Colour\nPan,$59,#1f3a34\nPot,$49,#d8562a')).toEqual({ columns: ['Name', 'Price', 'Colour'], rows: [{ Name: 'Pan', Price: '$59', Colour: '#1f3a34' }, { Name: 'Pot', Price: '$49', Colour: '#d8562a' }] });
+    expect(readTable('Autumn\tDraft\t\t\t\nName\tPrice\tPicture\tColour\tLink\nPan\t59\tpan.jpg\tred\tshop.example').columns).toEqual(['Name', 'Price', 'Picture', 'Colour', 'Link']);
+    // Only the first column has a name: what follows are its values.
+    expect(readTable('Name,,\nPan,59,pan.jpg\nPot,49,pot.jpg').rows).toHaveLength(2);
+    expect(readTable('Name\nPan\nPot')).toEqual({ columns: ['Name'], rows: [{ Name: 'Pan' }, { Name: 'Pot' }] });
+  });
+
   it('has no rows when only one was given', () => {
     expect(readTable('Name,Price')).toEqual({ columns: ['Name', 'Price'], rows: [] });
     expect(readTable('  \n')).toEqual({ columns: [], rows: [] });

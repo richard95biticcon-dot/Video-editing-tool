@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { goWithPicture, pageWords, type CaptionPage } from './captions';
+import { displayWord, displayWords, goWithPicture, pageWords, type CaptionPage } from './captions';
 import type { TranscriptWord } from './types';
 
 /** Words that follow each other without a pause, a third of a second each. */
@@ -45,6 +45,19 @@ describe('captions of people who talk at once', () => {
     expect(pageWords(quick, { maxWords: 4 }).map((p) => p.start)).toEqual([0, 0.35, 0.7]);
     const alone = says('Ann', 0, 'only one person speaks here');
     expect(pageWords(alone, { maxWords: 1 }).map((p) => p.start)).toEqual(alone.map((w) => w.start));
+  });
+});
+
+describe('the words of a caption', () => {
+  const drawn = (text: string, uppercase = false) => displayWords(text.split(' '), uppercase).join(' ');
+  it('keep the signs in the middle, and end without a full stop or a comma', () => {
+    expect(drawn('This is Brisk. It is cold brew,')).toBe('This is Brisk. It is cold brew');
+    expect(drawn('No sugar, no queue.')).toBe('No sugar, no queue');
+    expect(drawn('Really? “Yes.”', true)).toBe('REALLY? “YES”');
+  });
+
+  it('are nothing when only a sign is left of one', () => {
+    expect([displayWord(' , ', false), displayWord('Stop!', false), displayWord('Stop.', true)]).toEqual(['', 'Stop!', 'STOP']);
   });
 });
 

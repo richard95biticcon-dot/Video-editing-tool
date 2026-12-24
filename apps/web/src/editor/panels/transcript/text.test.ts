@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { corrections, doubtsIn, fillersIn, isRun, layOut, nextSentence, sameElsewhere, search, spanOf, textOf, wordAt, type SpokenWord } from './text';
+import { corrections, doubtsIn, fillersIn, isRun, layOut, looksLikeName, nextSentence, sameElsewhere, search, spanOf, textOf, wordAt, type SpokenWord } from './text';
 
 /** "a b | c" : one word every 0.4 s, `|` adds a second of silence, "Name:" changes the speaker. */
 function say(script: string, assetId = 'a'): SpokenWord[] {
@@ -113,10 +113,20 @@ describe('corrections', () => {
   it('joins words when fewer are typed', () =>
     expect(corrections(words, { from: 2, to: 3 }, 'Ledgerly')).toEqual([{ assetId: 'a', index: 2, text: 'Ledgerly' }, { assetId: 'a', index: 3, text: '' }]));
   it('hangs extra words on the last one', () => expect(corrections(words, { from: 4, to: 4 }, 'every day')).toEqual([{ assetId: 'a', index: 4, text: 'every day' }]));
+  it('keeps the words in the middle of a passage where they are said', () =>
+    expect(corrections(say('for year and got to roles from'), { from: 0, to: 6 }, 'for years I baked and got rolls from').map(({ index, text }) => [index, text])).toEqual([[1, 'years I baked'], [4, 'rolls'], [5, '']]));
+  it('takes the place of words that were never said along', () =>
+    expect(corrections(say('Okay so yeah I went'), { from: 1, to: 4 }, 'I went').map(({ index, text }) => [index, text])).toEqual([[1, 'I'], [2, ''], [3, '']]));
   it('does nothing for an empty text', () => expect(corrections(words, { from: 4, to: 4 }, ' ')).toEqual([]));
   it('finds the same words elsewhere, but not the ones being fixed', () => {
     const more = say('Led julie said led julie, and Led Julie.');
     expect(sameElsewhere(more, { from: 0, to: 1 })).toEqual([{ from: 3, to: 4 }, { from: 6, to: 7 }]);
     expect(textOf(more, { from: 3, to: 4 })).toBe('led julie,');
+  });
+  it('knows a name by a capital letter where no sentence begins', () => {
+    const talk = say('There we go. Then Halden said there it is. Holden came. I think I\'m late, said Holden. There.');
+    const named = (word: string) => looksLikeName(talk, { from: talk.findIndex((w) => w.text.startsWith(word)), to: talk.findIndex((w) => w.text.startsWith(word)) });
+    expect(['Halden', 'Holden'].map(named)).toEqual([true, true]);
+    expect(['There', 'Then', 'I', 'I\'m', 'go'].map(named)).toEqual([false, false, false, false, false]);
   });
 });

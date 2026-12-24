@@ -1,5 +1,5 @@
 /** Lays spoken words out as readable paragraphs, and answers questions about them by position. */
-import { isFiller, sentences, type Range, type Transcript, type TranscriptWord } from '@cutroom/core';
+import { isFiller, sentences, typedAnew, withBetween, type Range, type Transcript, type TranscriptWord, type Typed } from '@cutroom/core';
 import { clock } from '../../../lib/format';
 
 /** A place in a recording the way players show it: the second that is running, not the nearest one. */
@@ -201,18 +201,35 @@ export function nextSentence(words: SpokenWord[], position: number, direction: 1
   return (direction > 0 ? starts.find((s) => s > position) : starts.findLast((s) => s < position)) ?? (direction > 0 ? words.length - 1 : 0);
 }
 
-/**
- * Spreads a corrected text over the words it replaces, as input for `fix_words`. Fewer words than before join up;
- * extra words travel with the last one.
- */
-export function corrections(words: readonly SpokenWord[], { from, to }: Span, text: string): { assetId: string; index: number; text: string }[] {
-  const typed = text.split(/\s+/).filter(Boolean);
-  const old = words.slice(from, to + 1);
-  if (!typed.length) return [];
-  return old.flatMap((word, i) => {
-    const next = i === old.length - 1 && typed.length > old.length ? typed.slice(i).join(' ') : (typed[i] ?? '');
-    return next === word.text.trim() ? [] : [{ assetId: word.assetId, index: word.index, text: next }];
-  });
+/** What somebody typed over these words, told word by word. Words that stay the same keep their times. */
+export function retyped(words: readonly SpokenWord[], { from, to }: Span, text: string): Typed {
+  const typed = typedAnew(words.slice(from, to + 1).map((w) => ({ text: w.text.trim() })), text);
+  const { places } = typed;
+  // An empty place at the start would join the sentence before, so the first word that is left begins there.
+  const first = places.findIndex(Boolean);
+  if (first > 0) [places[0], places[first]] = [places[first]!, ''];
+  return typed;
+}
+
+export interface Fix {
+  assetId: string;
+  index: number;
+  text: string;
+}
+
+/** The same as input for `fix_words`: only what is written in another way now. What was typed between two words goes along with the first of them. */
+export const fixesIn = (words: readonly SpokenWord[], { from }: Span, typed: Typed): Fix[] => withBetween(typed).flatMap((text, i) => {
+  const { assetId, index, text: old } = words[from + i]!;
+  return text === old.trim() ? [] : [{ assetId, index, text }];
+});
+
+export const corrections = (words: readonly SpokenWord[], span: Span, text: string): Fix[] => (text.trim() ? fixesIn(words, span, retyped(words, span, text)) : []);
+
+/** Something people are called, as far as it can be told from how it is written: with a capital letter where no sentence begins. */
+export function looksLikeName(words: readonly SpokenWord[], span: Span): boolean {
+  const capital = (at: number) => /^[^\p{L}\p{N}]*\p{Lu}/u.test(words[at]!.text) && !/^[^\p{L}]*I(?:['’]\p{L}+)?[^\p{L}]*$/u.test(words[at]!.text);
+  const inside = (at: number) => at > 0 && words[at - 1]!.speaker === words[at]!.speaker && !/[.!?…]["”’)]*$/.test(words[at - 1]!.text.trim());
+  return [span, ...sameElsewhere(words, span)].some(({ from, to }) => Array.from({ length: to - from + 1 }, (_, i) => from + i).some((at) => capital(at) && inside(at)));
 }
 
 /** Other places where the same thing was heard, for fixing a misheard name everywhere at once. */

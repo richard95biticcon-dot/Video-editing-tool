@@ -135,6 +135,20 @@ describe('add_caption', () => {
     expect(starts(e.clip(clipId))).toEqual([0, 0.5]);
   });
 
+  it('stays as long as its words take to be read when they change, until it is given another length', () => {
+    const { clipId } = e.run('add_caption', { text: 'Well', at: 5 });
+    const length = (text: string) => {
+      e.run('edit_caption', { clipId, text });
+      return e.clip(clipId).duration;
+    };
+    expect(length('I do not know what to say.')).toBe(84);
+    // The next one begins at 0:10.
+    expect(length('I do not know what to say to any of you, not now and not later.')).toBe(150);
+    expect(length('Well')).toBe(30);
+    e.run('trim_clip', { clipId, end: 8 });
+    expect(length('I do not know what to say.')).toBe(90);
+  });
+
   it('outlives new captions where no word is known, and gives way where one is', () => {
     const { clipId } = e.run('add_caption', { text: 'I do not know what to say.', at: 6 });
     e.run('delete_clips', { clipIds: [captions()[0]!.id], ripple: 'none' });

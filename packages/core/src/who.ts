@@ -3,7 +3,7 @@
  * at the same places, so what is known about one shot counts for all that were filmed like it. What somebody pointed out goes before everything else.
  */
 import { isDraft, original } from 'immer';
-import { hides, roughBox, upright } from './boxes';
+import { common, hides, roughBox, upright } from './boxes';
 import type { Transcripts } from './commands/define';
 import { clipAtFrame } from './evaluate';
 import { APART, lookNear, seated } from './floor';
@@ -498,16 +498,24 @@ function lookedInto(project: Known, assetId: string, transcripts: Transcripts, a
 
 const holds = ({ cx, cy, width, height }: Box, x: number, y: number): boolean => Math.abs(x - cx) < width / 2 && Math.abs(y - cy) < height / 2;
 
-/**
- * Answers whose faces can be seen at a frame of a timeline: undefined for one that nobody knows, and an empty name for somebody who never speaks. What is
- * cut off or lies behind something else is not seen.
- */
-export function shownAt(project: Known & Pick<Project, 'sequences'>, seq: Sequence, transcripts: Transcripts): (frame: number) => (string | undefined)[] {
+/** A face that can be seen in the frame, in its pixels. */
+export interface Shown {
+  /** Undefined for one that nobody knows, and empty for somebody who never speaks. */
+  name: string | undefined;
+  /** The middle of the face. */
+  x: number;
+  y: number;
+  /** The picture it is in, as far as that lies in the frame. */
+  window: Box;
+}
+
+/** Answers whose faces can be seen at a frame of a timeline. What is cut off or lies behind something else is not seen. */
+export function shownAt(project: Known & Pick<Project, 'sequences'>, seq: Sequence, transcripts: Transcripts): (frame: number) => Shown[] {
   const casts = new Map<string, Who>();
   const castIn = (id: string) => casts.get(id) ?? casts.set(id, whoIsIn(project, id, transcripts)).get(id)!;
   const videos = seq.tracks.filter((t) => t.kind === 'video' && !t.hidden).reverse();
   return (frame) => {
-    const [seen, over]: [(string | undefined)[], Box[]] = [[], []];
+    const [seen, over]: [Shown[], Box[]] = [[], []];
     for (const whole of videos.flatMap((t) => t.clips.find((c) => c.enabled && c.start <= frame && clipEnd(c) > frame) ?? [])) {
       const clip = clipAtFrame(whole, frame - whole.start);
       const box = roughBox(project, seq, clip);
@@ -517,11 +525,11 @@ export function shownAt(project: Known & Pick<Project, 'sequences'>, seq: Sequen
         const look = asset.faces?.samples.length ? lookNear(asset, sourceTimeAt(whole, frame - whole.start, seq.fps)) : -1;
         const found = (look < 0 ? [] : names(look)).map((name, i) => ({ ...asset.faces!.samples[look]![i]!, name }));
         const map = pictureOnCanvas({ clip, motion: STILL, sourceTime: 0 }, asset, seq);
+        const window = common(upright(box), { cx: seq.width / 2, cy: seq.height / 2, width: seq.width, height: seq.height, rotation: 0 });
         // Whoever has a camera to themselves is there as well where nobody looked, or while they turn their head away.
         for (const { x, y, name } of found.length || !always ? found : [always]) {
           const at = spotOnCanvas(map, { x, y, width: 0, height: 0, turn: 0 });
-          const visible = at.cx > 0 && at.cx < seq.width && at.cy > 0 && at.cy < seq.height && holds(upright(box), at.cx, at.cy) && !over.some((o) => holds(o, at.cx, at.cy));
-          if (visible) seen.push(name);
+          if (window && holds(window, at.cx, at.cy) && !over.some((o) => holds(o, at.cx, at.cy))) seen.push({ name, x: at.cx, y: at.cy, window });
         }
       }
       if (box && hides(clip, project.assets)) over.push(upright(box));

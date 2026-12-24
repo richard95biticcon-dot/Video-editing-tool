@@ -22,7 +22,7 @@ function element(ready: ReadyScene): Element {
     return [act('add_ready_scene', { scene: id, at, ...(seconds === usual ? {} : { duration: seconds }), ...(picture ? { pictures: { [wanted.name]: picture } } : {}), ...(trackId ? { trackId } : {}) }).clipId];
   };
   return {
-    id: `scene ${id}`, name, about, words: `scene moving motion graphic template ${words}`, seconds: usual, rest: 0.9, build: build(),
+    id: `scene ${id}`, name, about, words: `scene moving motion graphic template ${words}`, seconds: usual, rest: 0.9, fills: true, build: build(),
     ...(wanted ? {
       prepare: async () => {
         const picture = await choosePicture(wanted.name, wanted.hint);

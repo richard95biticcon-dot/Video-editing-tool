@@ -1,14 +1,15 @@
-import { Laugh, LocateFixed } from 'lucide-react';
+import { AudioLines, LocateFixed } from 'lucide-react';
 import {
   Fragment, memo, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type Ref,
 } from 'react';
 import { cx, plural } from '../../../lib/format';
 import { dragPointer } from '../../../lib/pointer';
 import { useProjectStore } from '../../../state/project';
-import { Button, Input, Toggle } from '../../../ui';
+import { Button, Input, TextArea, Toggle } from '../../../ui';
+import { saveFix } from './fixes';
 import { paragraphOf, rangesOf, rectsOf, wordNear } from './geometry';
 import { Marker, MARKS, type Mark } from './highlight';
-import { isRun, layOut, nextSentence, placeText, textOf, wordAt, type Paragraph, type Pause, type Run, type SpokenWord, type Span } from './text';
+import { isRun, layOut, looksLikeName, nextSentence, placeText, sameElsewhere, textOf, wordAt, type Paragraph, type Pause, type Run, type SpokenWord, type Span } from './text';
 import css from './words.module.css';
 
 /** Where the voice is, in the same seconds as the words. */
@@ -22,6 +23,8 @@ export interface WordsHandle {
   /** Scrolls a word into view. */
   reveal: (position: number) => void;
   focus: () => void;
+  /** Opens the box in which these words can be written in another way. With `more` it is ready for words that are missing after them. */
+  correct: (span: Span, more?: boolean) => void;
 }
 
 export interface WordsProps {
@@ -36,10 +39,8 @@ export interface WordsProps {
   marks?: Partial<Record<Mark, Span[]>>;
   /** Pauses at least this long are shown, in seconds. */
   minPause?: number;
-  /** Makes pauses clickable. */
-  onPause?: (pause: Pause) => void;
-  /** Makes words correctable with a double click. `everywhere` counts the other places where the same was heard. */
-  fix?: { others: (span: Span) => number; save: (span: Span, text: string, everywhere: boolean) => void };
+  /** Makes pauses clickable. `chip` is what shows the pause in the text. */
+  onPause?: (pause: Pause, chip: Element) => void;
   /** Colours for the names of speakers, and what a click on a name does. `position` is the first word of the paragraph. */
   names?: { colors: ReadonlyMap<string, string>; onOpen: (position: number, name: HTMLElement) => void };
   /** Draggable ends of a stretch of words. */
@@ -49,21 +50,25 @@ export interface WordsProps {
 }
 
 const ordered = (a: number, b: number): Span => ({ from: Math.min(a, b), to: Math.max(a, b) });
+/** Pixels that the box for one word is wide. A line of text gets all the room there is. */
+const BOX = 236;
+const isLong = ({ from, to }: Span, more: boolean): boolean => more || to > from + 1;
 
-export function Words({ words, label, clock, selection, onSelect, onWord, onDelete, marks, minPause = 0.8, onPause, fix, names, grips, className, ref }: WordsProps) {
+export function Words({ words, label, clock, selection, onSelect, onWord, onDelete, marks, minPause = 0.8, onPause, names, grips, className, ref }: WordsProps) {
   const scroller = useRef<HTMLDivElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
   const startGrip = useRef<HTMLButtonElement>(null);
   const endGrip = useRef<HTMLButtonElement>(null);
   const transcripts = useProjectStore((s) => s.transcripts);
   const paragraphs = useMemo(() => layOut(words, transcripts, minPause), [words, transcripts, minPause]);
-  const [fixing, setFixing] = useState<{ span: Span; x: number; y: number } | null>(null);
+  const [fixing, setFixing] = useState<{ span: Span; more: boolean; x: number; y: number } | null>(null);
   const [away, setAway] = useState(false);
   const live = useRef({ words, paragraphs, selection, away });
   live.current = { words, paragraphs, selection, away };
   /** The fixed end of a selection that is being extended, and where the arrow keys go on from. */
   const anchor = useRef(0);
   const head = useRef(0);
+  const fixer = useRef<(span: Span, more?: boolean) => void>(() => undefined);
   const [marker] = useState(() => new Marker());
   useEffect(() => () => marker.clear(), [marker]);
 
@@ -94,6 +99,7 @@ export function Words({ words, label, clock, selection, onSelect, onWord, onDele
       requestAnimationFrame(() => reveal(position));
     },
     focus: () => scroller.current?.focus({ preventScroll: true }),
+    correct: (span, more) => fixer.current(span, more),
   }), [reveal]);
 
   // ---- The word being said
@@ -181,7 +187,7 @@ export function Words({ words, label, clock, selection, onSelect, onWord, onDele
         onSelect(null);
         // The drag holds the pointer, so the page sends the click to the whole text instead of to the pause.
         const chip = onPause && (down.target as Element).closest('[data-pause]');
-        if (chip) onPause(pauseAt(chip));
+        if (chip) onPause(pauseAt(chip), chip);
         else go(at);
       },
       move: ({ x, y }) => {
@@ -192,15 +198,16 @@ export function Words({ words, label, clock, selection, onSelect, onWord, onDele
       threshold: 4,
     });
   };
-  const startFixing = (span: Span) => {
-    if (!fix || !sheet.current) return;
+  const startFixing = (span: Span, more = false) => {
+    if (!sheet.current) return;
     const area = sheet.current.getBoundingClientRect();
     const rects = rectsOf(sheet.current, paragraphs, span);
     const last = rects.at(-1);
     if (!last) return;
     onSelect(span);
-    setFixing({ span, x: Math.max(0, Math.min(rects[0]!.left - area.left, area.width - 236)), y: last.bottom - area.top + 5 });
+    setFixing({ span, more, x: isLong(span, more) ? 0 : Math.max(0, Math.min(rects[0]!.left - area.left, area.width - BOX)), y: last.bottom - area.top + 5 });
   };
+  fixer.current = startFixing;
 
   // ---- Keyboard
 
@@ -236,7 +243,7 @@ export function Words({ words, label, clock, selection, onSelect, onWord, onDele
     } else if ((key === 'Delete' || key === 'Backspace') && selection && onDelete) {
       done();
       onDelete(selection);
-    } else if (key === 'Enter' && fix) {
+    } else if (key === 'Enter') {
       done();
       startFixing(selection ?? { from: head.current, to: head.current });
     } else if (key === 'Escape' && selection) {
@@ -293,13 +300,13 @@ export function Words({ words, label, clock, selection, onSelect, onWord, onDele
               <button ref={endGrip} type="button" className={css.grip} data-edge="end" tabIndex={-1} aria-label="Drag to change where it ends" onPointerDown={dragGrip('end')} />
             </>
           )}
-          {fixing && fix && (
+          {fixing && (
             <FixBox
               key={`${fixing.span.from}-${fixing.span.to}`}
-              heard={textOf(words, fixing.span)}
-              others={fix.others(fixing.span)}
-              style={{ left: fixing.x, top: fixing.y }}
-              onSave={(text, everywhere) => fix.save(fixing.span, text, everywhere)}
+              words={words}
+              span={fixing.span}
+              more={fixing.more}
+              style={{ left: fixing.x, top: fixing.y, width: isLong(fixing.span, fixing.more) ? '100%' : BOX }}
               onClose={() => {
                 setFixing(null);
                 scroller.current?.focus({ preventScroll: true });
@@ -337,16 +344,24 @@ const Lines = memo(function Lines({ parts }: { parts: (Run | Pause)[] }) {
 }, (a, b) => sameText(a.parts, b.parts));
 
 const Gap = ({ seconds, reaction }: Pause) => (reaction
-  ? <i data-pause="reaction" title={`A laugh, a cheer or a clap, ${seconds.toFixed(1)} seconds long`}>{'\u2060'}<Laugh size={11} />{seconds.toFixed(1)}</i>
+  ? <i data-pause="reaction" title={`Something is heard here for ${seconds.toFixed(1)} seconds that is not written down`}>{'\u2060'}<AudioLines size={11} />{seconds.toFixed(1)}</i>
   : <i data-pause title={`A pause of ${seconds.toFixed(1)} seconds`}>{`\u2060${seconds.toFixed(1)}`}</i>);
 
-function FixBox({ heard, others, style, onSave, onClose }: { heard: string; others: number; style: CSSProperties; onSave: (text: string, everywhere: boolean) => void; onClose: () => void }) {
-  const [text, setText] = useState(heard);
+function FixBox({ words, span, more, style, onClose }: { words: SpokenWord[]; span: Span; more: boolean; style: CSSProperties; onClose: () => void }) {
+  const heard = textOf(words, span);
+  const others = useMemo(() => (more ? 0 : sameElsewhere(words, span).length), [words, span, more]);
+  const [text, setText] = useState(more ? `${heard} ` : heard);
   // A misheard name is nearly always misheard every time. "their" for "there" is not.
-  const [everywhere, setEverywhere] = useState(/\p{Lu}/u.test(heard) && heard.length > 3);
+  const [everywhere, setEverywhere] = useState(() => looksLikeName(words, span));
   const box = useRef<HTMLFormElement>(null);
-  useEffect(() => box.current?.querySelector('input')?.select(), []);
+  useEffect(() => {
+    const field = box.current?.querySelector<HTMLInputElement | HTMLTextAreaElement>('textarea, input');
+    field?.focus({ preventScroll: true });
+    field?.setSelectionRange(more ? field.value.length : 0, field.value.length);
+    box.current?.scrollIntoView({ block: 'nearest' });
+  }, []);
   const changed = text.trim() !== '' && text.trim() !== heard;
+  const Text = isLong(span, more) ? TextArea : Input;
   /** Closing takes the keyboard away from the box, which must not count as leaving it: that would save once more, or what was given up. */
   const closed = useRef(false);
   const close = () => {
@@ -355,7 +370,7 @@ function FixBox({ heard, others, style, onSave, onClose }: { heard: string; othe
   };
   const save = () => {
     if (closed.current) return;
-    if (changed) onSave(text.trim(), everywhere && others > 0);
+    if (changed) saveFix(words, span, text.trim(), everywhere && others > 0);
     close();
   };
   return (
@@ -372,14 +387,18 @@ function FixBox({ heard, others, style, onSave, onClose }: { heard: string; othe
       onKeyDown={(e) => {
         e.stopPropagation();
         if (e.key === 'Escape') close();
+        else if (e.key === 'Enter' && !e.shiftKey && e.target instanceof HTMLTextAreaElement) {
+          e.preventDefault();
+          save();
+        }
       }}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && save()}
     >
-      <Input value={text} aria-label="What was really said" onChange={(e) => setText(e.target.value)} />
+      <Text value={text} aria-label="What was really said" onChange={(e: { target: { value: string } }) => setText(e.target.value)} />
       {others > 0 && <Toggle checked={everywhere} onChange={setEverywhere} label={`Also in ${plural(others, 'other place')}`} />}
       <footer>
-        <small>Changes the text, not the video.</small>
-        <Button size="sm" type="submit" variant="primary" disabled={!changed}>Correct</Button>
+        <small>{more ? 'Type what is said after it. The video stays as it is.' : 'Changes the text, not the video.'}</small>
+        <Button size="sm" type="submit" variant="primary" disabled={!changed}>{more ? 'Add' : 'Correct'}</Button>
       </footer>
     </form>
   );

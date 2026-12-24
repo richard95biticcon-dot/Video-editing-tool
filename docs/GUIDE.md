@@ -52,6 +52,7 @@ Changed something in step 1 to 5? The ads that are out of date say so, and one b
 | Split | `S` |
 | Delete and close the gap | Shift+Delete. Delete alone leaves the gap |
 | Cut by reading | **Script**: mark words and press Delete. The video is cut there |
+| Put right what was written down wrongly | **Script**: double-click a word, or mark several and press **Correct**. Where something is said that is missing, right-click the word before it and choose **Add words after it** |
 | Take out all pauses | **Inspector** with nothing selected, **Cut out the pauses** |
 | Move, turn or size a picture | Click on it in the preview and pull |
 | See everything | Shift+Z |

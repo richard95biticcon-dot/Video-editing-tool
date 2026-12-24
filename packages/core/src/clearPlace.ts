@@ -28,7 +28,8 @@ function looksAt(seq: Sequence, { start, duration }: Pick<Wanted, 'start' | 'dur
   return Array.from({ length: looks }, (_, i) => start + Math.floor(((i + 0.5) / looks) * duration));
 }
 
-function momentsOf(project: Where, seq: Sequence, wanted: Wanted, except: ReadonlySet<string>, kinds: readonly Kind[] = SEEN): Moment[] {
+/** What stands in the frame while something is shown there, and how large that is itself. */
+export function momentsOf(project: Where, seq: Sequence, wanted: Wanted, except: ReadonlySet<string>, kinds: readonly Kind[] = SEEN): Moment[] {
   const { width, height } = wanted;
   return looksAt(seq, wanted).map((frame) => ({ things: thingsAt(project, seq, frame, { except, kinds }), size: { width, height: height + 2 * AIR * seq.height }, weight: 1 }));
 }

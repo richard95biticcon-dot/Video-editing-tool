@@ -19,14 +19,14 @@ import { Bleep } from './transcript/Bleep';
 import { pauseOf, secondsOf } from './transcript/cut';
 import { Differently, Respoken, reword, useRewording, WaitForWords } from './transcript/Differently';
 import { FindBar, useFind } from './transcript/Find';
-import { saveFix } from './transcript/fixes';
 import { GetTimelineWords } from './transcript/GetTimelineWords';
 import { useHeard } from './transcript/heard';
 import css from './transcript/script.module.css';
 import { AskWho, saysThis, Speakers, useNames } from './transcript/Speakers';
-import { doubtsIn, fillersIn, placeText, sameElsewhere, textOf, type Pause, type Span, type SpokenWord } from './transcript/text';
+import { doubtsIn, fillersIn, placeText, textOf, type Pause, type Span, type SpokenWord } from './transcript/text';
 import { cutWords, placesOf, timelineClock, useTimelineWords } from './transcript/timeline';
 import { refsOf } from './transcript/voices';
+import { Wordless } from './transcript/Wordless';
 import { Words, type WordsHandle } from './transcript/Words';
 import wordsCss from './transcript/words.module.css';
 
@@ -90,8 +90,19 @@ function Script({ project, words, missing }: { project: Project; words: SpokenWo
   };
   const shorten = ({ after, reaction }: Pause) => {
     const range = cleanly([pauseOf(words, after)])[0]!;
-    if (range.end <= range.start || !runTogether(reaction ? 'Cut out a laugh' : 'Shorten a pause', (o) => run('delete_ranges', { ranges: [range] }, o))) return;
-    toast(reaction ? `The laugh and the silence around it are cut out, ${seconds(range.end - range.start)}.` : `Pause shortened by ${seconds(range.end - range.start)}.`, { tone: 'ok', ...undoing });
+    if (range.end <= range.start || !runTogether(reaction ? 'Cut out a sound' : 'Shorten a pause', (o) => run('delete_ranges', { ranges: [range] }, o))) return;
+    toast(reaction ? `The sound and the silence around it are cut out, ${seconds(range.end - range.start)}.` : `Pause shortened by ${seconds(range.end - range.start)}.`, { tone: 'ok', ...undoing });
+  };
+  /** A sound without words that was clicked, and where it stands on the page. */
+  const [sound, setSound] = useState<{ pause: Pause; left: number; top: number } | null>(null);
+  const onPause = (pause: Pause, chip: Element) => {
+    if (!pause.reaction) return shorten(pause);
+    const { left, bottom } = chip.getBoundingClientRect();
+    setSound({ pause, left, top: bottom });
+  };
+  const withSound = (then: (pause: Pause) => void) => () => {
+    setSound(null);
+    then(sound!.pause);
   };
   const shown = selection && selection.to < words.length ? selection : null;
 
@@ -106,6 +117,8 @@ function Script({ project, words, missing }: { project: Project; words: SpokenWo
     return [
       { label: 'Cut out', shortcut: 'del', tone: 'danger', run: () => cut(span) },
       { label: 'Keep only this', run: () => keepOnly(words, span, clips) && pick(null) },
+      { label: 'Correct the text…', shortcut: 'enter', run: () => view.current?.correct(span) },
+      { label: 'Add words after it…', run: () => view.current?.correct({ from: span.to, to: span.to }, true) },
       { label: 'Say it differently…', tone: 'ai', run: () => reword('yes') },
       { label: 'Put on the paper cut', run: () => toPaper(words, span) },
       'line',
@@ -155,9 +168,8 @@ function Script({ project, words, missing }: { project: Project; words: SpokenWo
             onDelete={cut}
             marks={marks}
             minPause={maxPause}
-            onPause={shorten}
+            onPause={onPause}
             names={names}
-            fix={{ others: (span) => sameElsewhere(words, span).length, save: (span, text, everywhere) => saveFix(words, span, text, everywhere) }}
           />
         </div>
       </RightClick>
@@ -167,14 +179,21 @@ function Script({ project, words, missing }: { project: Project; words: SpokenWo
           {asking ? <AskWho onName={(name) => saysThis(words, shown, name) && setAsking(false)} onClose={() => setAsking(false)} /> : (
             <>
               <Tip label="Cuts these words out of the video and closes the gap" shortcut="del"><Button size="sm" variant="primary" onClick={() => cut(shown)}>Cut out</Button></Tip>
-              <Button size="sm" icon={<Play size={11} fill="currentColor" />} onClick={() => play(words, shown)}>Play</Button>
+              <IconButton size="sm" variant="secondary" label="Play these words" icon={<Play size={11} fill="currentColor" />} onClick={() => play(words, shown)} />
+              <Tip label="Write it the way it was said. The video stays as it is" shortcut="enter"><Button size="sm" onClick={() => view.current?.correct(shown)}>Correct</Button></Tip>
               <Tip label="Type other words, and a voice says them in place of these"><Button size="sm" variant="aiSoft" onClick={() => reword('yes')}>Say it differently</Button></Tip>
-              <Menu align="end" trigger={<Button size="sm" icon={<Ellipsis size={13} />}>More</Button>} entries={() => entries().slice(1)} />
+              <Menu align="end" trigger={<IconButton size="sm" variant="secondary" label="More" icon={<Ellipsis size={13} />} />} entries={() => entries().slice(1)} />
             </>
           )}
         </div>
       ) : <Respoken><p className={css.tip}>Select words and press Delete to cut the video. Double-click a word to correct it.</p></Respoken>}
       {form}
+      {sound && sound.pause.after < words.length - 1 && (
+        <Wordless
+          words={words} {...sound.pause} left={sound.left} top={sound.top} onClose={() => setSound(null)} onCut={withSound(shorten)}
+          onWrite={withSound(({ after }) => view.current?.correct({ from: after, to: after }, true))}
+        />
+      )}
     </Panel>
   );
 }
@@ -277,7 +296,7 @@ function CleanUp({ project, words, repeats, maxPause, setMaxPause, onShow }: { p
           <Button size="sm" disabled={!pauses.length} onClick={() => tidy({ fillers: false, maxPause })}>Shorten</Button>
         </section>
         <Row label="Longer than"><NumberField label="Shortest pause to cut" value={maxPause} min={0.2} max={3} step={0.1} unit="s" onChange={setMaxPause} /></Row>
-        {laughs > 0 && <Toggle checked={reactions} onChange={setReactions} label="Laughs and cheers as well" about={`${laughs === 1 ? 'One was' : `${laughs} were`} heard between the words. ${reactions ? 'They count as pauses now.' : 'They stay, with a breath around them.'}`} />}
+        {laughs > 0 && <Toggle checked={reactions} onChange={setReactions} label="Sounds without words as well" about={`${laughs === 1 ? 'One was' : `${laughs} were`} heard: a laugh, a clap, or a line that nobody wrote down. ${reactions ? 'They count as pauses now.' : 'They stay, with a breath around them.'}`} />}
         <section>
           <div><b>{repeats.length ? plural(repeats.length, 'repeat') : 'No repeats'}</b><small>{repeats.length ? 'The last good take stays. Click one to see it.' : 'No line was said twice or only begun.'}</small></div>
           <Button size="sm" disabled={!repeats.length} onClick={() => tidy({ repeats: true, fillers: false, maxPause: null })}>Cut out</Button>

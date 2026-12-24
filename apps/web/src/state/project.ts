@@ -5,12 +5,15 @@ import {
   emptyHistory,
   findClip,
   logOf,
+  newNumbers,
   nextOn,
+  ownSounds,
   reactionsIn,
   readLog,
   record,
   redo as redoHistory,
   rejoin,
+  renumberedSteps,
   reunite,
   runCommand,
   seal,
@@ -654,7 +657,7 @@ export function settleJob(job: Job): void {
 /** The transcript with what is heard between its words. Without a waveform a laugh cannot be told from a pause. */
 async function listened(transcript: Transcript, waveform: string | undefined): Promise<Transcript> {
   const peaks = waveform ? await loadPeaks(waveform).catch(() => null) : null;
-  return peaks ? { ...transcript, reactions: reactionsIn(transcript.words, peaks) } : transcript;
+  return peaks ? { ...transcript, ...ownSounds(transcript.words, reactionsIn(transcript.words, peaks)) } : transcript;
 }
 
 const wordsOf = ({ words }: Transcript): string => words.map((w) => w.text).join(' ');
@@ -665,7 +668,11 @@ export async function fetchTranscript(assetId: string): Promise<Transcript> {
   if (get().project?.id !== id) return transcript;
   const before = get().transcripts[assetId];
   set((s) => ({ transcripts: { ...s.transcripts, [assetId]: transcript } }));
-  if (before && wordsOf(before) !== wordsOf(transcript)) system('recount_words', { assetId, before: before.words });
+  if (before && wordsOf(before) !== wordsOf(transcript)) {
+    const numbers = newNumbers(getProject(), assetId, before.words, transcript.words);
+    system('recount_words', { assetId, before: before.words });
+    set((s) => ({ history: renumberedSteps(s.history, assetId, numbers) }));
+  }
   if (!get().project?.assets[assetId]?.hasTranscript) system('patch_asset', { assetId, fields: { hasTranscript: true } });
   return transcript;
 }

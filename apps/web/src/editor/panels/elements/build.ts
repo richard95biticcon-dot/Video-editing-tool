@@ -28,6 +28,8 @@ export interface Element {
   seconds: number;
   /** Runs along with the whole video instead. */
   whole?: boolean;
+  /** Fills the frame, so the video can go on with it past its end. Anything else would stand on black there. */
+  fills?: true;
   /** Belongs at the end of the video, and goes there when it is clicked. */
   last?: boolean;
   /** Belongs at this second, and goes there when it is clicked. */
@@ -119,7 +121,7 @@ const together = (layout?: SplitLayout): Element['build'] => (act, { at, seconds
 
 export const COMBINATIONS: Element[] = [
   {
-    id: 'end-card', name: 'End card', about: 'Your logo, one line and a button. For the last seconds.', seconds: 3,
+    id: 'end-card', name: 'End card', about: 'Your logo, one line and a button. For the last seconds.', seconds: 3, fills: true,
     build(act, spot, project) {
       const { brand, product, dark, top, bottom } = given(project);
       const ink = readableOn(dark);
@@ -154,7 +156,7 @@ export const COMBINATIONS: Element[] = [
     },
   },
   {
-    id: 'before-after', name: 'Before and after', about: 'A line moves across and uncovers the second picture. You choose the two first, or select both on the timeline.', seconds: 4, rest: 0.5, pictures: ['The picture before', 'The picture after'],
+    id: 'before-after', name: 'Before and after', about: 'A line moves across and uncovers the second picture. You choose the two first, or select both on the timeline.', seconds: 4, rest: 0.5, fills: true, pictures: ['The picture before', 'The picture after'],
     build: (act, { at, seconds }, _project, [before, after]) => act('before_after', { before: before!, after: after!, at, duration: seconds }).clipIds,
   },
   {

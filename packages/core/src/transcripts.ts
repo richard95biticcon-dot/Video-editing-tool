@@ -26,8 +26,8 @@ export const wordsOfPart = <W extends TranscriptWord>(words: readonly W[], from:
 const EDGE = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
 const bare = (text: string): string => text.normalize('NFKC').toLowerCase().replace(EDGE, '');
 
-/** Writes misheard names the right way. A name heard as several words becomes one entry that lasts as long as all of them. */
-export function respell<W extends TranscriptWord>(words: W[], spellings: Spelling[]): W[] {
+/** Writes misheard names the right way. A name heard as several words becomes one entry that lasts as long as all of them. Words that are `settled` stay. */
+export function respell<W extends TranscriptWord>(words: W[], spellings: Spelling[], settled: (word: W) => boolean = () => false): W[] {
   const rules = spellings
     .map((s) => ({ heard: s.heard.split(/\s+/).map(bare).filter(Boolean), write: s.write.trim() }))
     .filter((r) => r.heard.length && r.write)
@@ -35,7 +35,7 @@ export function respell<W extends TranscriptWord>(words: W[], spellings: Spellin
   if (!rules.length) return words;
   const out: W[] = [];
   for (let i = 0; i < words.length; ) {
-    const rule = rules.find((r) => r.heard.every((part, k) => words[i + k] && bare(words[i + k]!.text) === part));
+    const rule = rules.find((r) => r.heard.every((part, k) => words[i + k] && bare(words[i + k]!.text) === part && !settled(words[i + k]!)));
     if (!rule) { out.push(words[i++]!); continue; }
     const first = words[i]!;
     const last = words[i + rule.heard.length - 1]!;
@@ -47,6 +47,18 @@ export function respell<W extends TranscriptWord>(words: W[], spellings: Spellin
     i += rule.heard.length;
   }
   return out;
+}
+
+/** Whether a place needs a correction of its own to read like this. One that reads as it was heard does where a rule for all places would write it in another way. */
+export const needsFix = (heard: string | undefined, text: string, spellings: Spelling[]): boolean => heard?.trim() !== text || respell([{ text, start: 0, end: 1 }], spellings)[0]!.text !== text;
+
+const alike = (a: string, b: string): boolean => a.toLowerCase() === b.toLowerCase();
+
+/** The rules when `heard` is written in another way from now on. Where a rule had written it like that, that rule is meant, and taking it back leaves none. */
+export function withSpelling(rules: readonly Spelling[], heard: string, write: string): Spelling[] {
+  const back = (r: Spelling): boolean => alike(r.write, heard) && !alike(r.write, r.heard) && alike(r.heard, write);
+  const rest = rules.filter((r) => !back(r) && !alike(r.heard, heard)).map((r) => (alike(r.write, heard) ? { ...r, write } : r));
+  return rules.some(back) ? rest : [...rest, { heard, write }];
 }
 
 /**
@@ -66,7 +78,8 @@ export function correctedWords(project: Pick<Project, 'fixes' | 'brand' | 'peopl
     } else if (fix === undefined) out.push({ ...word, index });
   });
   const who = whoSpeaks(project, assetId);
-  return respell(who ? out.map((word) => ({ ...word, speaker: who(word)?.name ?? word.speaker })) : out, project.brand.spellings);
+  // What somebody wrote for this one place counts more than how a word is written everywhere.
+  return respell(who ? out.map((word) => ({ ...word, speaker: who(word)?.name ?? word.speaker })) : out, project.brand.spellings, ({ index }) => !!project.fixes[`${assetId}:${index}`]);
 }
 
 /** A laugh that comes this soon after a line belongs to it, in seconds, and this much of a long one does. */

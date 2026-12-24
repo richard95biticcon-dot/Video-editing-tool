@@ -110,8 +110,8 @@ export function judge(all: readonly Line[], { start, end }: Pick<Line, 'start' |
   const parts = lines.slice(from, to + 1);
   const reasons = [
     ASKS.test(first.text) ? 'Opens on a question.' : STAKES.test(first.text) ? 'Opens on an admission.' : NUMBER.test(first.text) ? 'Opens on a number.' : CLAIM.test(first.text) ? 'Opens on a strong claim.' : '',
-    cut ? '' : laugh ? `Ends on a laugh or a cheer${reply && `, and ${reply}`}.` : reply ? `The last line gets an answer: ${reply}.` : LANDS.test(closes.text) ? 'Ends on a conclusion.' : '',
-    lines.slice(from, last).some((l) => l.reaction) ? 'Something in it gets a loud reaction.' : '',
+    cut ? '' : laugh ? `Ends on a sound without words, such as a laugh${reply && `, and ${reply}`}.` : reply ? `The last line gets an answer: ${reply}.` : LANDS.test(closes.text) ? 'Ends on a conclusion.' : '',
+    lines.slice(from, last).some((l) => l.reaction) ? 'Something in it is loud and has no words, such as a laugh.' : '',
     parts.some((l) => (l.level ?? 0) > 1.25) ? 'The voice rises.' : '',
   ].filter(Boolean);
   const warnings = [
@@ -119,7 +119,7 @@ export function judge(all: readonly Line[], { start, end }: Pick<Line, 'start' |
       : answer ? `It opens on a long question. The answer makes sense without it: ${quoted(answer.text, 9)}.`
       : opening.leans ? 'It opens in the middle of a thought. Check that it makes sense on its own.'
       : who ? `Its first line says "${who}" before anybody knows who that is.` : '',
-    cut ? 'It stops in the middle of a sentence.' : missed ? 'A laugh comes right after its end. Take it in.' : ASKS.test(closes.text) ? 'It ends on a question. Check that the answer is not missing.' : '',
+    cut ? 'It stops in the middle of a sentence.' : missed ? 'Something is heard right after its end. Take it in if it is a laugh, or an answer that nobody wrote down.' : ASKS.test(closes.text) ? 'It ends on a question. Check that the answer is not missing.' : '',
     marks.slice(from, to + 1).some((m) => m.chores) ? 'It includes talk about the show itself.' : '',
   ].filter(Boolean);
   const ten = (value: number) => Math.round(hold(value) * 100) / 10;

@@ -2,7 +2,7 @@
  * Lays out captions and paints their words as separate tiles, so words can light up, pop and slide without being
  * painted again on every frame.
  */
-import { displayWord, type CaptionStyle, type CaptionWord } from '@cutroom/core';
+import { displayWord, displayWords, type CaptionStyle, type CaptionWord } from '@cutroom/core';
 import { layoutText, spaced, widestWord, type Layout, type Token, type Word } from './layout';
 import { drawWords, sheet, type Ink } from './text';
 
@@ -19,7 +19,9 @@ const SMALLER = [1, 0.94, 0.88, 0.82, 0.76];
 /** Room between words so that the box around the spoken one does not touch its neighbours. */
 export const boxPadding = (style: CaptionStyle): number => Math.min(style.box.padX, style.size * 0.3) * 0.95;
 
-function setPage(words: CaptionWord[], style: CaptionStyle, wrap: number, factor: number): Page {
+function setPage(together: CaptionWord[], style: CaptionStyle, wrap: number, factor: number): Page {
+  const texts = displayWords(together.map((w) => w.text), style.uppercase);
+  const words = together.map((w, i) => ({ ...w, text: texts[i]! }));
   const tokens = words.map((w, i): Token => ({ pieces: [{ text: w.text, accent: Boolean(w.emphasis) }], gap: i > 0 && spaced(words[i - 1]!.text, w.text), breaks: false }));
   // Breaking a word in two reads worse than setting the phrase a little smaller.
   const fit = Math.min(factor, Math.max(0.4, wrap / Math.max(1, widestWord(tokens, style))));
@@ -45,10 +47,7 @@ function runs(words: CaptionWord[], count: number): CaptionWord[][] {
 
 /** Keeps a caption within its number of lines: first by setting it smaller, then by showing it in parts. */
 export function pagesOf(all: readonly CaptionWord[], style: CaptionStyle, wrap: number): Page[] {
-  const words = all.flatMap((w) => {
-    const text = displayWord(w.text, style.uppercase);
-    return text ? [{ ...w, text }] : [];
-  });
+  const words = all.filter((w) => displayWord(w.text, false));
   if (!words.length) return [];
   if (style.animation === 'single') return words.map((w) => setPage([w], style, wrap, 1));
   const most = Math.max(1, Math.round(style.maxLines));

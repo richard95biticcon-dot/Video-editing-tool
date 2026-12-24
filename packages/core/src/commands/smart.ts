@@ -20,7 +20,7 @@ export const smartCommands = [
       maxPause: z.number().min(0.1).max(5).nullable().default(0.5).describe('Pauses longer than this are shortened. null leaves pauses alone.'),
       keep: z.number().min(0).max(1).default(0.1).describe('Seconds of breath left on each side of a cut.'),
       fillers: z.boolean().default(true),
-      reactions: z.boolean().default(false).describe('Cuts laughs, cheers and claps between the words as well, as if they were pauses.'),
+      reactions: z.boolean().default(false).describe('Cuts what is heard between the words as well, as if it were a pause: laughs, cheers and claps, but also a line that the transcriber missed.'),
       clipIds: z.array(z.string()).optional(),
     }),
     run(ctx, input) {

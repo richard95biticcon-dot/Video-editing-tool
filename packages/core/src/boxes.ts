@@ -125,6 +125,13 @@ export function upright({ cx, cy, width, height, rotation }: Box): Box {
   return { cx, cy, width: w * cos + h * sin, height: w * sin + h * cos, rotation: 0 };
 }
 
+/** What two upright boxes have in common. */
+export function common(a: Box, b: Box): Box | null {
+  const side = (at: 'cx' | 'cy', of: 'width' | 'height') => [Math.max(a[at] - a[of] / 2, b[at] - b[of] / 2), Math.min(a[at] + a[of] / 2, b[at] + b[of] / 2)] as const;
+  const [[left, right], [top, bottom]] = [side('cx', 'width'), side('cy', 'height')];
+  return right > left && bottom > top ? { cx: (left + right) / 2, cy: (top + bottom) / 2, width: right - left, height: bottom - top, rotation: 0 } : null;
+}
+
 /** How much of the smaller of two boxes the other one covers, 0 to 1. */
 export function overlap(one: Box, other: Box): number {
   const [a, b] = [upright(one), upright(other)];

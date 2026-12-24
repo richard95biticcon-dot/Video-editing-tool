@@ -1,5 +1,5 @@
 /** What stands in the frame that nothing else should cover, faces first of all, and where there is room beside it. */
-import { hides, overlap, roughBox, upright } from './boxes';
+import { common, hides, overlap, roughBox, upright } from './boxes';
 import { clipAtFrame } from './evaluate';
 import type { Box, Size } from './layout';
 import { STILL } from './motion';
@@ -19,6 +19,8 @@ const TO_THE_LIPS = 0.88;
 const HIDDEN = 0.6;
 /** Above the forehead, hair takes up this much of what a face does, and is a little wider. */
 const [HAIR, FULLER] = [0.4, 1.15];
+/** Below the lips the chin takes up this much, and is a little narrower. */
+const [CHIN, NARROWER] = [0.17, 0.8];
 
 export const isLogo = ({ kind, assetId }: Clip, { assets, brand }: Pick<Project, 'assets' | 'brand'>): boolean => kind === 'image' && !!assetId && (assetId === brand.logoAssetId || assets[assetId]?.role === 'logo');
 
@@ -27,13 +29,6 @@ const layersAt = (seq: Sequence, frame: number): { clip: Clip; track: Track }[] 
   const clip = track.clips.find((c) => c.enabled && c.start <= frame && clipEnd(c) > frame);
   return clip ? [{ clip, track }] : [];
 });
-
-/** What two upright boxes have in common. */
-function common(a: Box, b: Box): Box | null {
-  const side = (at: 'cx' | 'cy', of: 'width' | 'height') => [Math.max(a[at] - a[of] / 2, b[at] - b[of] / 2), Math.min(a[at] + a[of] / 2, b[at] + b[of] / 2)] as const;
-  const [[left, right], [top, bottom]] = [side('cx', 'width'), side('cy', 'height')];
-  return right > left && bottom > top ? { cx: (left + right) / 2, cy: (top + bottom) / 2, width: right - left, height: bottom - top, rotation: 0 } : null;
-}
 
 /** The faces somebody found around a moment of the file. One that is missing in a single picture was only not recognised. */
 function sampleAt({ interval, samples }: FaceTrack, time: number): Area[] {
@@ -61,11 +56,16 @@ const partOf = ({ cx, cy, width, height }: Box, of: Size): Area => ({ x: cx / of
 interface Head<T> {
   /** From the forehead to the lips. */
   face: T;
-  /** What is above the forehead, as far as the picture shows it. */
+  /** What is above the forehead, as far as the picture shows it, and what is below the lips. */
   hair: T | null;
+  chin: T | null;
 }
 
-const headOf = (face: Area): Head<Area> => ({ face, hair: { x: face.x, y: face.y - ((1 + HAIR) / 2) * face.height, width: face.width * FULLER, height: face.height * HAIR } });
+const headOf = (face: Area): Head<Area> => ({
+  face,
+  hair: { x: face.x, y: face.y - ((1 + HAIR) / 2) * face.height, width: face.width * FULLER, height: face.height * HAIR },
+  chin: { x: face.x, y: face.y + ((1 + CHIN) / 2) * face.height, width: face.width * NARROWER, height: face.height * CHIN },
+});
 
 /** The heads that can be seen at a frame, in pixels of the frame. */
 function headsAt(project: Media, seq: Sequence, frame: number, depth = 0): Head<Box>[] {
@@ -75,7 +75,7 @@ function headsAt(project: Media, seq: Sequence, frame: number, depth = 0): Head<
     const { clip, time, inner, place } = insideOf(project, seq, whole, frame, depth);
     const track = project.assets[whole.assetId ?? '']?.faces;
     const heads = inner
-      ? headsAt(project, inner.seq, inner.frame, depth + 1).map(({ face, hair }): Head<Area> => ({ face: partOf(face, inner.seq), hair: hair && partOf(hair, inner.seq) }))
+      ? headsAt(project, inner.seq, inner.frame, depth + 1).map(({ face, hair, chin }): Head<Area> => ({ face: partOf(face, inner.seq), hair: hair && partOf(hair, inner.seq), chin: chin && partOf(chin, inner.seq) }))
       : track ? sampleAt(track, time).map(headOf) : [];
     const own = roughBox(project, seq, clip);
     const window = own && common(upright(own), frameBox);
@@ -84,9 +84,9 @@ function headsAt(project: Media, seq: Sequence, frame: number, depth = 0): Head<
       const there = part && place(part);
       return there && common(there, window);
     };
-    for (const { face, hair } of heads) {
+    for (const { face, hair, chin } of heads) {
       const box = seen(face);
-      if (box && box.height >= FAR * seq.height && !over.some((o) => overlap(box, o) > HIDDEN)) found.push({ face: box, hair: seen(hair) });
+      if (box && box.height >= FAR * seq.height && !over.some((o) => overlap(box, o) > HIDDEN)) found.push({ face: box, hair: seen(hair), chin: seen(chin) });
     }
     if (hides(clip, project.assets)) over.push(window);
   }
@@ -116,8 +116,8 @@ export function photoBehind(project: Media, seq: Sequence, frame: number): { cli
   return back && asset ? { clip: clipAtFrame(back, frame - back.start), asset } : null;
 }
 
-export type Kind = 'face' | 'hair' | 'product' | 'logo' | 'words' | 'captions';
-/** What nothing should lie on. Hair is no fault, there are only better places. */
+export type Kind = 'face' | 'hair' | 'chin' | 'product' | 'logo' | 'words' | 'captions';
+/** What nothing should lie on. Hair and a chin are no fault, there are only better places. */
 export const SEEN: readonly Kind[] = ['face', 'product', 'logo', 'words', 'captions'];
 export interface InFrame {
   what: Kind;
@@ -127,7 +127,7 @@ export interface InFrame {
 }
 
 /** How much it matters that something can be seen. */
-const WORTH: Record<Kind, number> = { face: 1, words: 1, captions: 1, logo: 0.8, product: 0.6, hair: 0.1 };
+const WORTH: Record<Kind, number> = { face: 1, words: 1, captions: 1, logo: 0.8, product: 0.6, hair: 0.1, chin: 0.1 };
 /** A picture that fills more of the frame than this is the shot itself. */
 const SHOT = 0.6;
 
@@ -155,7 +155,7 @@ function piecesAt(project: Pick<Project, 'assets' | 'sequences' | 'brand' | 'ad'
 
 /** What should stay visible at a frame. */
 export function thingsAt(project: Pick<Project, 'assets' | 'sequences' | 'brand' | 'ad'>, seq: Sequence, frame: number, { kinds = SEEN, except = new Set() }: { kinds?: readonly Kind[]; except?: ReadonlySet<string> } = {}): InFrame[] {
-  const heads = headsAt(project, seq, frame).flatMap(({ face, hair }): InFrame[] => [{ what: 'face', box: face }, ...(hair ? [{ what: 'hair' as const, box: hair }] : [])]);
+  const heads = headsAt(project, seq, frame).flatMap((head) => (['face', 'hair', 'chin'] as const).flatMap((what): InFrame[] => (head[what] ? [{ what, box: head[what] }] : [])));
   return [...heads, ...piecesAt(project, seq, frame, except)].filter((t) => kinds.includes(t.what));
 }
 

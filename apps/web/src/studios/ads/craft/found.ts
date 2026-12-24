@@ -22,6 +22,8 @@ export interface FoundFact {
   evidence: string | null;
   by: 'page' | 'claude';
   on: boolean;
+  /** Which paper says it, when several were read. */
+  paper?: string;
 }
 
 export interface FoundPeople extends Omit<Audience, 'id'> {

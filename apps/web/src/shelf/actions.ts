@@ -1,7 +1,9 @@
 /** Between the shelf and the open project: saving what was made there, and putting saved things to use, each as one undo step. */
 import { findClip, type CaptionStyle, type Client, type Clip, type CommandInput, type CommandName, type Product, type Project, type SavedMacro, type ShelfContents, type ShelfItem, type ShelfItemOf, type ShelfKind } from '@cutroom/core';
 import type { Act } from '../editor/panels/elements/build';
+import { staysFrom } from '../editor/panels/stay';
 import { nothingChosen } from '../editor/panels/subject';
+import { secondsFor } from '../editor/panels/text/words';
 import { api, ApiFailure } from '../lib/api';
 import { showError, toast } from '../state/app';
 import { getProject, getSequence, importAssets, run, runTogether, saveNow, select, undo, unsaved, useProjectStore, type RunOptions } from '../state/project';
@@ -122,7 +124,8 @@ export const captionsIn = (item: ShelfItemOf<'caption'>, title: string, write: (
 /** `words` is what the new title says, if not what the saved one said. */
 export async function addSavedTitle(item: ShelfItemOf<'title'>, words = '', place: Place = { at: currentSeconds() }): Promise<void> {
   let clipId = '';
-  if (await put(item, `Title "${item.name}"`, (act, title) => { clipId = putTitle(act, title, place, words.trim() || undefined); })) select([clipId]);
+  const said = (saved: string) => words.trim() || saved;
+  if (await put(item, `Title "${item.name}"`, (act, title) => { clipId = putTitle(act, title, place, said(title.text), staysFrom(place.at, secondsFor(said(title.text)))); })) select([clipId]);
 }
 export const restyleTitles = (item: ShelfItemOf<'title'>, clipIds: string[]): Promise<boolean> => put(item, `Title style "${item.name}"`, (act, title) => wearTitle(act, clipIds, title));
 export const setHeadline = (item: ShelfItemOf<'title'>, where: HeadlinePlace): Promise<boolean> => put(item, `${where === 'clip' ? 'Headline' : 'New headlines'} in "${item.name}"`, (act, title) => wearHeadline(act, title, where));

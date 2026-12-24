@@ -399,7 +399,7 @@ export function describeTranscript(words: (TranscriptWord & { index?: number })[
     offset += s.words.length;
     return { at: s.start, line: `[${num(s.start)}-${num(s.end)}] w${first}-${last}${s.speaker ? ` ${s.speaker}` : ''}: ${text}` };
   });
-  const heard = reactions.map(({ start, end }) => ({ at: start, line: `[${num(start)}-${num(end)}] no words: a laugh, a cheer or a clap` }));
+  const heard = reactions.map(({ start, end }) => ({ at: start, line: `[${num(start)}-${num(end)}] no words: a laugh, a clap, or a line that was missed` }));
   return [...said, ...heard].sort((a, b) => a.at - b.at).map(({ line }) => line).join('\n');
 }
 

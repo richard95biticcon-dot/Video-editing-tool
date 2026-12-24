@@ -5,11 +5,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useShots } from '../../ai/shots';
 import { secondsOf } from '../../editor/panels/transcript/cut';
 import { FindBar, useFind } from '../../editor/panels/transcript/Find';
-import { saveFix } from '../../editor/panels/transcript/fixes';
 import { GetTimelineWords } from '../../editor/panels/transcript/GetTimelineWords';
 import { useHeard } from '../../editor/panels/transcript/heard';
 import { useNames } from '../../editor/panels/transcript/Speakers';
-import { doubtsIn, sameElsewhere, type Span, type SpokenWord } from '../../editor/panels/transcript/text';
+import { doubtsIn, type Span, type SpokenWord } from '../../editor/panels/transcript/text';
 import { cutWords, placesOf, timelineClock, useTimelineWords } from '../../editor/panels/transcript/timeline';
 import { Words, type WordsHandle } from '../../editor/panels/transcript/Words';
 import wordsCss from '../../editor/panels/transcript/words.module.css';
@@ -47,12 +46,13 @@ function Script({ project, words }: { project: Project; words: SpokenWord[] }) {
       <Words
         ref={view} words={words} label="What is said in this clip. Click a word to go there, double-click it to correct it"
         clock={timelineClock} selection={shown} onSelect={setSelection} onWord={(at) => words[at] && seekSeconds(words[at].start)} onDelete={cut}
-        marks={marks} names={names} fix={{ others: (span) => sameElsewhere(words, span).length, save: (span, text, everywhere) => saveFix(words, span, text, everywhere) }}
+        marks={marks} names={names}
       />
       {shown ? (
         <div className={wordsCss.actions} role="toolbar" aria-label="With the selected words">
           <small>{plural(shown.to - shown.from + 1, 'word')}, {secondsOf([cutOf(words, shown, places)]).toFixed(1)} seconds <IconButton size="sm" label="Clear the selection" shortcut="esc" icon={<X size={12} />} onClick={() => setSelection(null)} /></small>
           <Tip label="Cuts these words out of this clip and closes the gap" shortcut="del"><Button size="sm" variant="primary" onClick={() => cut(shown)}>Cut out</Button></Tip>
+          <Tip label="Write it the way it was said. The video stays as it is" shortcut="enter"><Button size="sm" onClick={() => view.current?.correct(shown)}>Correct</Button></Tip>
         </div>
       ) : <p>Double-click a word to correct it, here and in every other clip of this recording. Select words to cut them out.</p>}
       {form}

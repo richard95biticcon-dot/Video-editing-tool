@@ -745,6 +745,8 @@ export interface CaptionContent {
   style: Partial<CaptionStyle>;
   /** Person id of who says it. */
   speaker?: string;
+  /** Somebody wrote it where the transcript has nothing. New captions leave it there, as long as nobody is known to speak at that moment. */
+  byHand?: true;
 }
 
 /** Marks drawn by hand, see drawn.ts. */

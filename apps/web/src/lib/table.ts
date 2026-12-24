@@ -9,9 +9,20 @@ export interface Table {
   rows: Record<string, string>[];
 }
 
-/** The first row names the columns. Columns without a name, and names that come up twice, get one of their own. */
+/** A number, a price, a colour, an address or a file: what stands in a column, and is never the name of one. */
+const VALUE = /^[^\p{L}]*\d[^\p{L}]*$|^https?:|^www\.|\.\w{3,4}$/iu;
+/** Which row names the columns. Above the table itself many sheets have a line about it: "Price list, valid from 1 January". */
+export function headAt(rows: readonly (readonly string[])[]): number {
+  const filled = rows.map((row) => row.filter((cell) => cell.trim()));
+  const width = Math.max(0, ...filled.map((row) => row.length));
+  const at = filled.findIndex((row) => row.length > 1 && row.length >= width * 0.6);
+  return at > 0 && at < rows.length - 1 && !filled[at]!.some((cell) => VALUE.test(cell.trim())) ? at : 0;
+}
+
+/** Columns without a name, and names that come up twice, get one of their own. */
 export function readTable(text: string): Table {
-  const [head = [], ...body] = readCells(text);
+  const cells = readCells(text);
+  const [head = [], ...body] = cells.slice(headAt(cells));
   const filled = Array.from({ length: Math.max(0, head.length, ...body.map((r) => r.length)) }, (_, i) => i).filter((i) => head[i] || body.some((r) => r[i]));
   const columns: string[] = [];
   for (const i of filled) {

@@ -11,21 +11,22 @@ export interface Chapter {
 
 /** What comes before the first one that was set. A list of times has to begin at 0:00. */
 const OPENING = 'Intro';
-/** One that begins this soon begins with the video, seconds. */
-const AT_ONCE = 1;
 /** What YouTube asks for before it shows any. */
 const FEWEST = 3;
 const SHORTEST = 10;
 
-/** Those of a timeline, or of a stretch of it in frames, whose end is not part of it. Without any markers for them there are none. */
+/**
+ * Those of a timeline, or of a stretch of it in frames, whose end is not part of it. Without any markers for them there are none, and none where one
+ * holds for the whole video. The first one begins with the video when what comes before it is too short for a chapter, such as a title card.
+ */
 export function chaptersOf(seq: Sequence, { from, to }: { from: number; to: number } = { from: 0, to: sequenceDuration(seq) }): Chapter[] {
   const rate = exactFps(seq.fps);
   // Of two on the same frame the one with a name counts.
   const marks = seq.markers.filter((m) => m.kind === 'chapter' && m.at < to).sort((a, b) => a.at - b.at || a.name.length - b.name.length).filter((m, i, all) => m.at !== all[i + 1]?.at);
   // One that had begun before the stretch goes on in it.
   const [first, ...rest] = marks.map((m, i): Chapter => ({ start: Math.max(0, m.at - from) / rate, title: m.name.replace(/\s+/g, ' ').trim() || `Chapter ${i + 1}` })).filter((_, i, all) => all[i + 1]?.start !== 0);
-  if (!first) return [];
-  return first.start < AT_ONCE ? [{ ...first, start: 0 }, ...rest] : [{ start: 0, title: OPENING }, first, ...rest];
+  if (!first || (!rest.length && first.start < SHORTEST)) return [];
+  return first.start < SHORTEST ? [{ ...first, start: 0 }, ...rest] : [{ start: 0, title: OPENING }, first, ...rest];
 }
 
 /** A first name for one that begins where this is said: the first sentence, as far as a line holds it. */

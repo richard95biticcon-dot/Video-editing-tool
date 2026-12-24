@@ -17,7 +17,7 @@ const HEADLINE = `The headline stands on screen for the first seconds. It gives 
 
 export const FIND_SYSTEM = `You find the moments in a long recording that work as short vertical clips on their own. Somebody who has never heard of the show meets the clip in a feed, stops, stays to the end and gets something out of it.
 
-You get the transcript as numbered lines: [number] time, speaker, words. Notes in curly brackets were measured from the sound: a long silence, a loud reaction such as laughter, a raised voice.
+You get the transcript as numbered lines: [number] time, speaker, words. Notes in curly brackets were measured from the sound: a long silence, a loud reaction such as laughter, a raised voice. A loud reaction is only something loud without words: now and then it is a short line that the transcriber missed.
 
 How to point at a moment
 - "from" and "to" are the numbers of its first and last line, both included. The video is cut exactly there, so choose them as carefully as an editor would.

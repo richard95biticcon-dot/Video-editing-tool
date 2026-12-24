@@ -86,7 +86,7 @@
 .block i::after {
   content: 's';
 }
-/* A laugh is worth keeping, so it stands out from the pauses. */
+/* A laugh or a line that was missed is worth keeping, so it stands out from the pauses. */
 .block i[data-pause='reaction'] {
   color: var(--text);
   background: var(--bg-3);
@@ -98,9 +98,14 @@
 .sheet[data-pauses] i {
   cursor: pointer;
 }
+/* A click cuts a pause out at once. A sound opens a box first. */
 .sheet[data-pauses] i:hover {
   background: var(--danger-soft);
   color: var(--danger);
+}
+.sheet[data-pauses] i[data-pause='reaction']:hover {
+  background: var(--bg-4);
+  color: var(--text);
 }
 
 .grip {
@@ -150,7 +155,6 @@
 .fix {
   position: absolute;
   z-index: 5;
-  width: 236px;
   display: grid;
   gap: 8px;
   padding: 8px;

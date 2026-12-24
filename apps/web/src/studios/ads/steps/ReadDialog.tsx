@@ -11,6 +11,7 @@ import { alreadyThere, type FactField, type FoundFact } from '../craft/found';
 import { hostOf } from '../craft/page';
 import { StageScale } from '../parts/Stage';
 import type { FoundRule } from '../craft/brief';
+import type { PaperKind } from '../craft/papers';
 import { upper } from '../craft/wording';
 import { closeReading, factsPrice, readWithClaude, setFact, setPeople, setRule, takeFound, togglePicture, toggleShop, useReading } from '../reading';
 import { useAd, useClaude, useDoing } from '../state';
@@ -27,12 +28,24 @@ const GROUPS: { title: string; fields: FactField[] }[] = [
   { title: 'About the people', fields: ['pains', 'desires', 'language'] },
 ];
 const LABELS: Partial<Record<FactField, string>> = { name: 'Name', callIt: 'Said out loud', price: 'Price', category: 'Kind', description: 'Description', occasion: 'What people buy it for', pains: 'Bothers them', desires: 'They want', language: 'In their words' };
-const RULES = { tone: 'Tone', avoid: 'Never say', rule: 'Rule' };
+const RULES: Record<FoundRule['about'], string> = { tone: 'Tone', avoid: 'Never say', rule: 'Rule', hook: 'Hook', names: 'File names' };
+/** What a rule is for. An opening goes to the hooks, and the names to the export window. */
+const PLACES: { title: string; about: FoundRule['about'][] }[] = [{ title: 'For the brand kit', about: ['tone', 'avoid', 'rule'] }, { title: 'For the ads', about: ['hook', 'names'] }];
+const TAKEN: Record<PaperKind, string> = {
+  brief: 'The brief', guide: 'The brand guide', prices: 'The price list. "Fill from a table" in the editor makes one video for each of its rows.',
+  account: 'An export of an ad account. Nothing is taken from it here: it is for Export, "For your ad account".', notes: 'Notes on videos, not facts. Nothing is taken from them.', other: 'Only reviews and ratings are taken from it.',
+};
 const KINDS = { testimonial: 'Review', stat: 'Number', guarantee: 'Guarantee', award: 'Award', study: 'Study', press: 'Press' };
+
+/** The paper most of a group comes from. It stands beside the title, and any other one below its own line. */
+const mainPaper = (items: readonly { paper?: string }[]): string | undefined => {
+  const times = (paper: string | undefined) => items.filter((i) => i.paper === paper).length;
+  return items.map((i) => i.paper).reduce((most, paper) => (times(paper) > times(most) ? paper : most), items[0]?.paper);
+};
 
 /** What was found on the page, for the person to say yes to. Nothing gets into the ads without passing here. */
 export function ReadDialog() {
-  const { open, page, called, facts, people, rules, shop, pictures } = useReading();
+  const { open, page, called, papers, facts, people, rules, shop, pictures } = useReading();
   const ad = useAd();
   const claude = useDoing((s) => s.product);
   const hasClaude = useClaude();
@@ -65,12 +78,15 @@ export function ReadDialog() {
       <div className={css.found}>
         <div className={css.facts}>
           {claude ? <p className={css.reading}><Spinner size={12} />{claude.label}{claude.count ? `, ${plural(claude.count, 'fact')} so far` : ''}</p> : hasClaude && !people.length && !facts.some((f) => f.by === 'claude') && <p className={css.reading}><ClaudeButton size="sm" cost={factsPrice} onClick={() => void readWithClaude()}>Read it for me</ClaudeButton>Claude also finds doubts, what people use instead and their own words.</p>}
-          {groups.map((group) => (
-            <section key={group.title}>
-              <h3>{group.title}</h3>
-              <ul>{group.facts.map((fact) => <FactRow key={fact.id} fact={fact} replaces={alreadyThere(ad.product, fact).replaces} />)}</ul>
-            </section>
-          ))}
+          {groups.map((group) => {
+            const main = mainPaper(group.facts);
+            return (
+              <section key={group.title}>
+                <h3>{group.title}{main && <span>{main}</span>}</h3>
+                <ul>{group.facts.map((fact) => <FactRow key={fact.id} fact={fact} main={main} replaces={alreadyThere(ad.product, fact).replaces} />)}</ul>
+              </section>
+            );
+          })}
           {people.map((person, i) => (
             <section key={person.name}>
               <h3>{i ? 'Another group' : 'Who it is for'}</h3>
@@ -86,15 +102,26 @@ export function ReadDialog() {
               </button>
             </section>
           ))}
-          {(rules.length > 0 || shop) && (
-            <section>
-              <h3>For the brand kit</h3>
-              <ul>{shop && <ShopRow shop={shop} />}{rules.map((rule) => <RuleRow key={rule.id} rule={rule} />)}</ul>
-            </section>
-          )}
+          {PLACES.map(({ title, about }, i) => {
+            const these = about.flatMap((a) => rules.filter((r) => r.about === a));
+            const look = i === 0 ? shop : null;
+            const main = mainPaper(these);
+            return (these.length > 0 || look) && (
+              <section key={title}>
+                <h3>{title}{main && <span>{main}</span>}</h3>
+                <ul>{look && <ShopRow shop={look} guide={!!called} />}{these.map((rule) => <RuleRow key={rule.id} rule={rule} main={main} />)}</ul>
+              </section>
+            );
+          })}
           {!facts.length && !people.length && !rules.length && !shop && !claude && <p className={css.note}>Nothing new was found in the text. {pictures.length ? 'The pictures can still be used.' : 'Type the facts in, or paste the text of the page.'}</p>}
         </div>
         <div className={css.more}>
+          {papers.length > 1 && (
+            <section>
+              <h3>What they are</h3>
+              <ul className={css.papers}>{papers.map(({ name, as }) => <li key={name} data-aside={as === 'account' || as === 'notes' || undefined}><b>{name}</b>{TAKEN[as]}</li>)}</ul>
+            </section>
+          )}
           {asks && (
             <section className={css.ask}>
               <h3>Two things no page knows</h3>
@@ -122,17 +149,20 @@ export function ReadDialog() {
   );
 }
 
-/** The shop's name, colours and typefaces, taken over together: half of a look is none. */
-function ShopRow({ shop: { kit, instead, on } }: { shop: NonNullable<ReturnType<typeof useReading.getState>['shop']> }) {
+/** The name, colours and typefaces of the shop or the brand guide, taken over together: half of a look is none. */
+function ShopRow({ shop: { kit, instead, captions, on }, guide }: { shop: NonNullable<ReturnType<typeof useReading.getState>['shop']>; guide: boolean }) {
   const colors = useProjectStore((s) => s.project?.brand.colors) ?? [];
   const chosen = kit.colors && String(colors) !== String(emptyBrand().colors);
-  const what = [kit.name && `the name ${kit.name}`, kit.colors && 'the colours of the shop', kit.headingFont && `titles in ${kit.headingFont}${instead ? `, the closest there is here to ${instead}` : ''}`, kit.captionPreset && `captions in the style "${CAPTION_PRESETS.find((p) => p.id === kit.captionPreset)!.name}"`].filter(Boolean).join(', ');
+  const what = [
+    kit.name && `the name ${kit.name}`, guide && kit.website && `the address ${kit.website}`, kit.colors && (guide ? 'these colours' : 'the colours of the shop'), kit.headingFont && `titles in ${kit.headingFont}${instead ? `, the closest there is here to ${instead}` : ''}`,
+    guide && kit.bodyFont && `small text in ${kit.bodyFont}`, captions ? `captions in ${captions.said}` : kit.captionPreset && `captions in the style "${CAPTION_PRESETS.find((p) => p.id === kit.captionPreset)!.name}"`,
+  ].filter(Boolean).join(', ');
   return (
     <li>
       <div className={css.fact} data-off={!on || undefined}>
-        <button type="button" role="checkbox" aria-checked={on} aria-label="Use the look of the shop" onClick={toggleShop}>{on && <Check size={11} strokeWidth={3} />}</button>
+        <button type="button" role="checkbox" aria-checked={on} aria-label={guide ? 'Use this look' : 'Use the look of the shop'} onClick={toggleShop}>{on && <Check size={11} strokeWidth={3} />}</button>
         <span className={css.look}>
-          <span>{kit.colors?.map((color, i) => <i key={i} style={{ background: color }} title={`${['Text', 'Background', 'Buttons'][i]}: ${color}`} />)}{upper(what || 'The address of the shop')}</span>
+          <span>{kit.colors?.map((color, i) => <i key={i} style={{ background: color }} title={`${['Text', 'Background', 'Buttons'][i] ?? 'Another one'}: ${color}`} />)}{upper(what || 'The address of the shop')}</span>
           {chosen && <small>Would replace the colours that are set now</small>}
         </span>
         <em>Look</em>
@@ -141,19 +171,22 @@ function ShopRow({ shop: { kit, instead, on } }: { shop: NonNullable<ReturnType<
   );
 }
 
-function RuleRow({ rule }: { rule: FoundRule }) {
+function RuleRow({ rule, main }: { rule: FoundRule; main: string | undefined }) {
   return (
     <li>
       <div className={css.fact} data-off={!rule.on || undefined}>
         <button type="button" role="checkbox" aria-checked={rule.on} aria-label={rule.text} onClick={() => setRule(rule.id, { on: !rule.on })}>{rule.on && <Check size={11} strokeWidth={3} />}</button>
-        <span><input value={rule.text} aria-label={RULES[rule.about]} onChange={(e) => setRule(rule.id, { text: e.target.value })} onKeyDown={(e) => e.stopPropagation()} /></span>
+        <span>
+          <input value={rule.text} aria-label={RULES[rule.about]} onChange={(e) => setRule(rule.id, { text: e.target.value })} onKeyDown={(e) => e.stopPropagation()} />
+          {rule.paper !== main && <small>{rule.paper}</small>}
+        </span>
         <em>{RULES[rule.about]}</em>
       </div>
     </li>
   );
 }
 
-function FactRow({ fact, replaces }: { fact: FoundFact; replaces: string | null }) {
+function FactRow({ fact, main, replaces }: { fact: FoundFact; main: string | undefined; replaces: string | null }) {
   const label = LABELS[fact.field] ?? (fact.field === 'proof' ? KINDS[fact.kind ?? 'testimonial'] : null);
   return (
     <li>
@@ -163,6 +196,7 @@ function FactRow({ fact, replaces }: { fact: FoundFact; replaces: string | null 
           <input value={fact.text} aria-label={label ?? 'Fact'} onChange={(e) => setFact(fact.id, { text: e.target.value })} onKeyDown={(e) => e.stopPropagation()} />
           {replaces && <small>Would replace "{replaces}"</small>}
           {fact.evidence && <small title={fact.evidence}>From: "{fact.evidence}"</small>}
+          {fact.paper !== main && <small>{fact.paper}</small>}
         </span>
         {label && <em>{label}</em>}
         {fact.by === 'claude' && <Tag tone="ai"><Sparkles size={10} /></Tag>}

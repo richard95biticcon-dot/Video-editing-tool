@@ -34,8 +34,8 @@ function pose(act: Act, clipIds: string[], { scale, rotation }: SavedTitle): voi
 }
 
 /** A new title in this style. Without words of its own it says what the saved one said. Returns the clip. */
-export function putTitle(act: Act, title: SavedTitle, { at, trackId }: Place, text = title.text): string {
-  const { clipId } = act('add_text', { text, at, duration: secondsFor(text), x: within(title.x, -1, 1), y: within(title.y, -1, 1), ...lookOf(title), ...movesOf(title), ...(trackId ? { trackId } : {}) } as CommandInput<'add_text'>);
+export function putTitle(act: Act, title: SavedTitle, { at, trackId }: Place, text = title.text, seconds = secondsFor(text)): string {
+  const { clipId } = act('add_text', { text, at, duration: seconds, x: within(title.x, -1, 1), y: within(title.y, -1, 1), ...lookOf(title), ...movesOf(title), ...(trackId ? { trackId } : {}) } as CommandInput<'add_text'>);
   pose(act, [clipId], title);
   return clipId;
 }

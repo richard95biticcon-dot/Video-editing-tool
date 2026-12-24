@@ -1,10 +1,9 @@
 import type { Asset, ClipCandidate } from '@cutroom/core';
 import { X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { saveFix } from '../../editor/panels/transcript/fixes';
 import { FindBar, useFind } from '../../editor/panels/transcript/Find';
 import { useNames } from '../../editor/panels/transcript/Speakers';
-import { doubtsIn, sameElsewhere, spanOf, textOf, type Span, type SpokenWord } from '../../editor/panels/transcript/text';
+import { doubtsIn, spanOf, textOf, type Span, type SpokenWord } from '../../editor/panels/transcript/text';
 import { Words, type WordsHandle } from '../../editor/panels/transcript/Words';
 import wordsCss from '../../editor/panels/transcript/words.module.css';
 import { cx, plural } from '../../lib/format';
@@ -53,19 +52,18 @@ export function MomentWords({ asset, moment, words, lines, className }: { asset:
         onWord={(at) => words[at] && seekStage(words[at].start)}
         marks={marks}
         names={names}
-        fix={{ others: (span) => sameElsewhere(words, span).length, save: (span, text, everywhere) => saveFix(words, span, text, everywhere) }}
         grips={moment && chosen ? {
           span: chosen, onDone: endLive,
           onMove: (edge, at) => words[at] && trim(moment.id, edge, edge === 'end' ? endAt(lines, words[at].end) : words[at].start, lines),
         } : undefined}
       />
-      {selection ? <Selected {...{ asset, moment, words, lines, selection }} onDone={() => setSelection(null)} /> : <p className={css.tip}>Drag over words to mark a moment. Double-click a word to correct it, click a name to change it.</p>}
+      {selection ? <Selected {...{ asset, moment, words, lines, selection }} onCorrect={() => view.current?.correct(selection)} onDone={() => setSelection(null)} /> : <p className={css.tip}>Drag over words to mark a moment. Double-click a word to correct it, click a name to change it.</p>}
       {form}
     </section>
   );
 }
 
-function Selected({ asset, moment, words, lines, selection, onDone }: { asset: Asset; moment: ClipCandidate | undefined; words: SpokenWord[]; lines: Line[]; selection: Span; onDone: () => void }) {
+function Selected({ asset, moment, words, lines, selection, onCorrect, onDone }: { asset: Asset; moment: ClipCandidate | undefined; words: SpokenWord[]; lines: Line[]; selection: Span; onCorrect: () => void; onDone: () => void }) {
   const { start } = words[selection.from]!;
   const { end } = words[selection.to]!;
   const text = textOf(words, selection);
@@ -90,6 +88,7 @@ function Selected({ asset, moment, words, lines, selection, onDone }: { asset: A
           <Tip label="Shows these words on screen at the start"><Button size="sm" onClick={act(() => void run('set_candidate', { candidateId: moment.id, headline: plain(text).slice(0, 120) }))}>As headline</Button></Tip>
         </>
       )}
+      <Tip label="Write it the way it was said" shortcut="enter"><Button size="sm" onClick={onCorrect}>Correct</Button></Tip>
     </div>
   );
 }

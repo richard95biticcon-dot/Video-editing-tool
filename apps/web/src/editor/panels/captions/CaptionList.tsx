@@ -122,7 +122,12 @@ function Open({ clip, previous, next, fps, focus, onShow }: { clip: Clip; previo
     else return;
     e.preventDefault();
   };
-  const time = (edge: 'start' | 'end', seconds: number) => run('trim_clip', { clipId: clip.id, [edge]: seconds, ripple: 'none' });
+  /** A time beyond the other end means another moment, whichever of the two is typed first: it goes there as long as it is. */
+  const time = (edge: 'start' | 'end', seconds: number) => {
+    const [from, to] = [clip.start / fps, clipEnd(clip) / fps];
+    if (edge === 'start' ? seconds < to : seconds > from) run('trim_clip', { clipId: clip.id, [edge]: seconds, ripple: 'none' });
+    else run('move_clips', { clipIds: [clip.id], to: edge === 'start' ? seconds : Math.max(0, seconds - (to - from)) });
+  };
   return (
     <li data-id={clip.id} className={css.open}>
       <TextArea ref={box} rows={2} aria-label="Text of this caption" value={draft ?? text} onChange={(e) => write(e.target.value)} onBlur={() => (emptied ? takeOut() : finish())} onKeyDown={onKeyDown} />

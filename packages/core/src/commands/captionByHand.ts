@@ -1,17 +1,14 @@
 /** A caption written by hand: for a line that nobody wrote down, or where nobody speaks. */
 import { z } from 'zod';
-import { fillCaption } from '../captions';
+import { fillCaption, readingTime } from '../captions';
 import { seatCaptions } from '../captionSeat';
 import { makeClip } from '../defaults';
-import { pictureEnd } from '../musicFit';
 import { framesToSeconds } from '../time';
 import { clipEnd, insertClip, trimEdges } from '../timeline';
 import { command, CommandError } from './define';
-import { captionPresetId, captionTrack, styleCaptions } from './graphics';
+import { captionPresetId, captionRoom, captionTrack, styleCaptions } from './graphics';
 import { at } from './schemas';
 
-/** Seconds that a word takes to be read, and that a caption stays at least when there is room for it. */
-const [PER_WORD, LEAST] = [0.4, 1];
 /** Seconds. Nobody could read one that is there for less. */
 const ROOM = 0.3;
 
@@ -37,17 +34,16 @@ export const captionByHandCommands = [
         // Its words are over. It only stayed because nothing came after it.
         trimEdges(there, 0, start - clipEnd(there), ctx.fps);
       }
-      const next = track.clips.find((c) => c.start > start)?.start;
-      const end = pictureEnd(ctx.seq);
-      const room = (next ?? (end > start ? end : Infinity)) - start;
-      if (room < ctx.frames(ROOM)) throw new CommandError(`${next === undefined ? 'The video ends' : 'The next caption comes'} right after ${ctx.at(start)}, so nobody could read this one.`, 'Go to a moment with more room.');
+      const followed = track.clips.some((c) => c.start > start);
+      const room = captionRoom(ctx, track, start);
+      if (room < ctx.frames(ROOM)) throw new CommandError(`${followed ? 'The next caption comes' : 'The video ends'} right after ${ctx.at(start)}, so nobody could read this one.`, 'Go to a moment with more room.');
       const words = text.split(/\s+/);
-      const wanted = ctx.frames(duration ?? Math.max(LEAST, words.length * PER_WORD));
+      const wanted = ctx.frames(duration ?? readingTime(words.length));
       const length = Math.min(wanted, room);
-      if (duration !== undefined && length < wanted) ctx.note(`It ends at ${ctx.at(start + length)}, ${next === undefined ? 'with the video' : 'where the next caption begins'}.`);
+      if (duration !== undefined && length < wanted) ctx.note(`It ends at ${ctx.at(start + length)}, ${followed ? 'where the next caption begins' : 'with the video'}.`);
       const clip = makeClip('caption', {
         id: ctx.clipId(), name: text, start, duration: length, origin: ctx.actor,
-        caption: { words: fillCaption(words.map((word) => ({ text: word, start: 0, end: 0 })), framesToSeconds(length, ctx.fps)), style: {} },
+        caption: { words: fillCaption(words.map((word) => ({ text: word, start: 0, end: 0 })), framesToSeconds(length, ctx.fps)), style: {}, byHand: true },
       });
       insertClip(track, clip);
       seatCaptions(ctx.project, ctx.seq);

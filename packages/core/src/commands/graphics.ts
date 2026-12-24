@@ -4,7 +4,7 @@ import { swapper, unstarred } from '../accents';
 import { sizeInRoom, widthForWords } from '../boxes';
 import { clearPlace, takenBy } from '../clearPlace';
 import { brandedCaptions, captionChoice, captionsFor, chooseCaptions, followBrand, pickedOut } from '../captionLook';
-import { CAPTION_PRESETS, captionFixes, captionPreset, correctCaption, goWithPicture, inkOn, pageWords, retimeWords, rewordCaption, wordsText } from '../captions';
+import { CAPTION_PRESETS, captionFixes, captionPreset, correctCaption, goWithPicture, inkOn, pageWords, readingTime, retimeWords, rewordCaption, wordsText } from '../captions';
 import { changeCard, rewriteCard } from '../cards';
 import { contrast } from '../contrast';
 import { makeClip } from '../defaults';
@@ -15,21 +15,23 @@ import { shotStarts } from '../glimpses';
 import { refScale } from '../layout';
 import { inkNew } from '../legible';
 import { misfit, motionPreset, moveFits } from '../motion';
+import { pictureEnd } from '../musicFit';
 import { captionsInTheWay, captionWish, clearWidth, placeLook, putCaptions, seatCaptions, wornCaptions } from '../captionSeat';
 import { areaFor, keepSafe } from '../safe';
 import { captionsOf } from '../seams';
 import type { SavedTitle } from '../shelf';
-import { DEFAULT_TEXT_STYLE, TITLE_PRESETS, mergeStyle, titlePreset, type StyleChanges } from '../textStyles';
+import { DEFAULT_TEXT_STYLE, SMALL_PRINT, TITLE_PRESETS, mergeStyle, titlePreset, type StyleChanges } from '../textStyles';
 import { framesToSeconds } from '../time';
 import { clearRange, clipEnd, insertClip, removeClip } from '../timeline';
 import { titleStyles } from '../titleStyles';
-import { correctedWords, timelineWords, type TimelineWord } from '../transcripts';
+import { correctedWords, needsFix, timelineWords, withSpelling, type TimelineWord } from '../transcripts';
 import type { CaptionChoice, CaptionContent, CaptionStyle, CaptionWord, Clip, ShapeContent, TextStyle, TitleStyle, Track, TranscriptWord } from '../types';
 import { clone } from '../util';
 import { fileOf, voicedCaptions } from '../voiced';
 import { command, CommandError, type CommandContext } from './define';
 import { putClip } from './edit';
 import { at, beat, captionStyle, clipIds, hex, motionIn, motionLoop, stroke, textStyle, toEnd } from './schemas';
+import { atTheFoot } from './smallPrint';
 
 /** The colour people know their captions by: that of the spoken word, or of the box behind it. */
 const spokenColor = (style: CaptionStyle): string => (style.animation === 'box' ? style.activeBox : style.activeColor);
@@ -160,7 +162,7 @@ export const cutsIn = ({ project, seq, fps }: CommandContext): number[] =>
   shotStarts(project, seq, ({ kind }, { role }) => role !== 'overlay' && role !== 'captions' && ['video', 'image', 'sequence', 'solid'].includes(kind)).map((frame) => frame / fps);
 
 /** Puts words on pages, a caption clip each, replacing what was there in the same time span. `caption` makes the page that starts at so many seconds. */
-function layPages<W extends TranscriptWord>(ctx: CommandContext, track: Track, words: W[], maxWords: number, { until, cuts = cutsIn(ctx) }: { until: number; cuts?: readonly number[] }, caption: (page: W[], origin: number) => CaptionContent): string[] {
+export function layPages<W extends TranscriptWord>(ctx: CommandContext, track: Track, words: W[], maxWords: number, { until, cuts = cutsIn(ctx) }: { until: number; cuts?: readonly number[] }, caption: (page: W[], origin: number) => CaptionContent): string[] {
   const style = track.captionStyle!;
   const maxChars = Math.round((style.width * 1080) / (style.size * (style.uppercase ? 0.68 : 0.56))) * style.maxLines;
   const ids: string[] = [];
@@ -207,18 +209,30 @@ function isSpoken(words: readonly SpokenWord[], clip: Clip, fps: number): boolea
   return said > (to - from) * 0.25;
 }
 
-/** The words that are there on pages of another length. Whatever somebody decided about single ones goes along. */
+/** A word that is on a caption, in seconds of the timeline, with whatever somebody decided about it. */
+export interface WornWord extends TranscriptWord {
+  word: CaptionWord;
+  style: Partial<CaptionStyle>;
+  byHand?: boolean | undefined;
+}
+export const wornWords = (clips: readonly Pick<Clip, 'start' | 'caption'>[], fps: number): WornWord[] => clips.flatMap(({ start, caption }) => (caption?.words ?? []).map((word) => ({
+  text: word.text, start: word.start + start / fps, end: word.end + start / fps, word, style: caption!.style, byHand: caption!.byHand, ...(caption!.speaker ? { speaker: caption!.speaker } : {}),
+})));
+
+/** Puts words that are on captions on other pages. Whatever somebody decided about single ones goes along. */
+export const layWorn = (ctx: CommandContext, track: Track, words: WornWord[], until = Infinity): string[] => layPages(ctx, track, words, track.captionStyle!.maxWords, { until }, (page, origin) => ({
+  words: page.map(({ word, start, end }) => ({ ...word, start: start - origin, end: end - origin })),
+  style: new Set(page.map((w) => JSON.stringify(w.style))).size === 1 ? clone(page[0]!.style) : {},
+  ...(page[0]!.speaker ? { speaker: page[0]!.speaker } : {}),
+  ...(page.every((w) => w.byHand) ? { byHand: true } : {}),
+}));
+
+/** The words that are there on pages of another length. */
 function layAgain(ctx: CommandContext, track: Track): void {
   const { clips } = track;
-  const words = clips.flatMap(({ start, caption }) => (caption?.words ?? []).map((word) => ({
-    text: word.text, start: word.start + start / ctx.fps, end: word.end + start / ctx.fps, word, style: caption!.style, ...(caption!.speaker ? { speaker: caption!.speaker } : {}),
-  })));
+  const words = wornWords(clips, ctx.fps);
   track.clips = [];
-  layPages(ctx, track, words, track.captionStyle!.maxWords, { until: Infinity }, (page, origin) => ({
-    words: page.map(({ word, start, end }) => ({ ...word, start: start - origin, end: end - origin })),
-    style: new Set(page.map((w) => JSON.stringify(w.style))).size === 1 ? clone(page[0]!.style) : {},
-    ...(page[0]!.speaker ? { speaker: page[0]!.speaker } : {}),
-  }));
+  layWorn(ctx, track, words);
   const { maxWords } = track.captionStyle!;
   if (track.clips.length !== clips.length) ctx.note(`${track.clips.length} captions instead of ${clips.length}, with ${maxWords === 1 ? 'one word at a time' : `up to ${maxWords} words at once`}.`);
 }
@@ -266,10 +280,22 @@ function startOf(ctx: CommandContext, follows: string | undefined, preset: strin
  */
 export function reword(ctx: CommandContext, clip: Clip, text: string, heard = true, voiced = voicedCaptions(ctx.project, ctx.seq, ctx.transcripts)): void {
   const caption = clip.caption!;
-  if (!voiced(clip)) caption.words = caption.words.map(({ ref: _, moved: __, ...word }) => word);
-  else if (heard) Object.assign(ctx.project.fixes, captionFixes(caption.words, text));
+  // One that was written by hand is as long as its words take to be read, until somebody gives it another length.
+  const usual = (words: number) => Math.min(ctx.frames(readingTime(words)), captionRoom(ctx, ctx.clip(clip.id).track, clip.start));
+  const asLong = caption.byHand && clip.duration === usual(caption.words.length);
+  if (!voiced(clip)) {
+    if (caption.words.some((w) => w.ref)) caption.byHand = true;
+    caption.words = caption.words.map(({ ref: _, moved: __, ...word }) => word);
+  } else if (heard) Object.assign(ctx.project.fixes, captionFixes(caption.words, text));
+  if (asLong) clip.duration = usual(text.split(/\s+/).filter(Boolean).length);
   caption.words = rewordCaption(caption.words, text, framesToSeconds(clip.duration, ctx.fps));
   clip.name = text;
+}
+
+/** Frames that a caption may last from `start` on: until the next one comes, else until the video ends. */
+export function captionRoom({ seq }: CommandContext, track: Track, start: number): number {
+  const end = track.clips.find((c) => c.start > start)?.start ?? pictureEnd(seq);
+  return (end > start ? end : Infinity) - start;
 }
 
 /** Gives a title other words. It is called by them, and stays in the room it was given. */
@@ -319,6 +345,7 @@ export const graphicsCommands = [
       putClip(ctx, clip, { role: 'overlay', mode: 'place', ...(input.trackId ? { track: ctx.track(input.trackId) } : {}) });
       const there = ctx.clip(clip.id);
       if (input.y === undefined) keepOff(ctx, there.clip);
+      if (input.y === undefined && !input.follows && input.preset === SMALL_PRINT) atTheFoot(ctx, there.clip, p.y);
       if (input.readable ?? !(input.follows || namesColors(input.style))) beRead(ctx, there);
       return ctx.describe(clip.id);
     },
@@ -472,7 +499,7 @@ export const graphicsCommands = [
       const style = styleCaptions(ctx, track, input.preset);
       if (input.maxWords) style.maxWords = input.maxWords;
       const { timed, giveBack } = keepWords(track);
-      const byHand = track.clips.filter((c) => !c.caption?.words.some((w) => w.ref) && !isSpoken(words, c, ctx.fps));
+      const byHand = track.clips.filter((c) => c.caption?.byHand && !isSpoken(words, c, ctx.fps));
       track.clips = [];
       const ids = layCaptions(ctx, track, timed(words), style.maxWords);
       giveBack();
@@ -681,8 +708,8 @@ export const graphicsCommands = [
       for (const [key, text] of next) {
         const at = key.lastIndexOf(':');
         const heard = ctx.transcripts[key.slice(0, at)]?.words[Number(key.slice(at + 1))]?.text;
-        if (heard?.trim() === text) delete fixes[key];
-        else fixes[key] = text;
+        if (needsFix(heard, text, ctx.project.brand.spellings)) fixes[key] = text;
+        else delete fixes[key];
       }
       for (const track of Object.values(sequences).flatMap((seq) => seq.tracks)) {
         if (!ctx.canEdit(track)) continue;
@@ -730,10 +757,7 @@ export const graphicsCommands = [
           }
         }
       }
-      if (input.remember && write.trim()) {
-        const { brand } = ctx.project;
-        brand.spellings = [...brand.spellings.filter((s) => s.heard.toLowerCase() !== find.toLowerCase()), { heard: find, write }];
-      }
+      if (input.remember && write.trim()) ctx.project.brand.spellings = withSpelling(ctx.project.brand.spellings, find, write);
       if (!count && !input.remember) {
         const titles = input.titles && ctx.actor === 'ai' ? ctx.seq.tracks.flatMap((t) => t.clips.flatMap((c) => c.text?.text ?? [])) : [];
         throw new CommandError(

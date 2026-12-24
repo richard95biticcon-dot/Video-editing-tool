@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Editor } from './commands/testing';
 import { describeSpoken, describeTranscript } from './describe';
-import { reactionsIn } from './reactions';
+import { ownSounds, reactionsIn } from './reactions';
 import { pauseRanges, timelineReactions, type Range } from './transcripts';
 import type { Transcript, TranscriptWord } from './types';
 
@@ -51,6 +51,35 @@ describe('reactionsIn', () => {
   });
 });
 
+describe('ownSounds', () => {
+  const heardBeside = (word: [string, number, number], sound: Range) => {
+    const list = said([['nobody', 1, 1.3], word, ['people', 2.6, 3]]);
+    return { list, ...ownSounds(list, [sound]) };
+  };
+
+  it('gives a word that was squeezed beside its own sound the time of it', () => {
+    const before = heardBeside(['pretends', 1.92, 1.98], { start: 1.4, end: 1.87 });
+    expect(before.reactions).toEqual([]);
+    expect(before.words[1]).toEqual({ text: 'pretends', start: 1.4, end: 1.98 });
+    const behind = heardBeside(['pretends', 1.4, 1.44], { start: 1.5, end: 2 });
+    expect(behind.words[1]).toEqual({ text: 'pretends', start: 1.4, end: 2 });
+    expect(behind.words.map((w) => w.text)).toEqual(['nobody', 'pretends', 'people']);
+  });
+
+  it('leaves a sound alone that no such word stands beside, or that is too long for it', () => {
+    for (const [word, sound] of [
+      [['pretends', 2, 2.5], { start: 1.4, end: 1.87 }],
+      [['pretends', 2.3, 2.35], { start: 1.4, end: 1.87 }],
+      [['is', 1.9, 1.92], { start: 1.4, end: 1.87 }],
+      [['pretends', 2.5, 2.55], { start: 1.35, end: 2.45 }],
+    ] as [[string, number, number], Range][]) {
+      const { list, words, reactions } = heardBeside(word, sound);
+      expect(reactions).toEqual([sound]);
+      expect(words).toEqual(list);
+    }
+  });
+});
+
 describe('a laugh between the words', () => {
   const laugh = { start: 2.9, end: 3.8 };
   const make = (reactions: Transcript['reactions'] = [laugh]) => {
@@ -95,7 +124,7 @@ describe('a laugh between the words', () => {
   });
 
   it('is read out to the copilot between the lines', () => {
-    expect(describeTranscript(words, { reactions: [laugh] }).split('\n')).toEqual(['[1-2] w0-2: He bought two.', '[2.9-3.8] no words: a laugh, a cheer or a clap', '[5-5.8] w3-4: No way.']);
+    expect(describeTranscript(words, { reactions: [laugh] }).split('\n')).toEqual(['[1-2] w0-2: He bought two.', '[2.9-3.8] no words: a laugh, a clap, or a line that was missed', '[5-5.8] w3-4: No way.']);
     const e = make();
     expect(describeSpoken(e.project, e.seq, e.options.transcripts!)).toContain('[1.9-2.8] no words');
     expect(describeSpoken(e.project, e.seq, { ast_wide: { ...e.options.transcripts!.ast_wide!, reactions: undefined } as Transcript })).not.toContain('no words');

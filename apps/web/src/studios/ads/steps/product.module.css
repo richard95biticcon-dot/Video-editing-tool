@@ -724,6 +724,28 @@ p.failed {
   align-content: start;
   gap: 18px;
 }
+.papers {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.papers li {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--text-3);
+}
+.papers b {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.papers [data-aside] b {
+  color: var(--text-3);
+}
 .ask {
   display: grid;
   gap: 11px;

@@ -86,8 +86,8 @@ describe('where a moment ends', () => {
   });
   it('says so, and asks for a laugh that was left out', () => {
     const times = { start: scared!.start, end: reply!.end };
-    expect(judge(SHOW, times)!.why).toContain('Ends on a laugh or a cheer, and "No way".');
-    expect(judge(SHOW, { ...times, end: bought!.end })!.warnings).toContain('A laugh comes right after its end. Take it in.');
+    expect(judge(SHOW, times)!.why).toContain('Ends on a sound without words, such as a laugh, and "No way".');
+    expect(judge(SHOW, { ...times, end: bought!.end })!.warnings).toContain('Something is heard right after its end. Take it in if it is a laugh, or an answer that nobody wrote down.');
     expect(judge(SHOW, { ...times, end: bought!.end - 1 })).toMatchObject({ warnings: ['It stops in the middle of a sentence.'], scores: { payoff: 1 } });
   });
   it('takes in how the story turned out when that follows at once', () => {

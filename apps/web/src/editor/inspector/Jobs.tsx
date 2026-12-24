@@ -72,7 +72,7 @@ function Pauses({ why }: { why: string | undefined }) {
     <QuickJob id="jobs.pauses" title="Cut out the pauses" words="silence filler um uh tighten speech jump cut" why={why} action="Cut them out" work={work} about={`Takes out dead air and filler words and closes the gaps. Music stays whole.${useUnheard()}`}>
       <SliderRow label="Longer than" words="pause length" min={0.2} max={2} limits={[0.1, 5]} step={0.05} digits={2} unit="s" neutral={0.5} property={longer} />
       <ToggleRow label="Filler words" words="um uh" title="Um, uh and the like" property={words} />
-      <ToggleRow label="Laughs too" words="laughter applause cheer reaction" title="Laughs, cheers and claps between the words stay unless this is on" property={laughs} />
+      <ToggleRow label="Sounds without words" words="laughs laughter applause cheer clap reaction" title="Laughs, claps and lines that nobody wrote down stay unless this is on" property={laughs} />
       <ToggleRow label="Smooth jumps" words="morph cut hide" title="Whoever talks glides across each cut" property={glide} />
     </QuickJob>
   );

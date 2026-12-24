@@ -1,4 +1,4 @@
-import { displayWord, type CaptionStyle, type TextStyle } from '@cutroom/core';
+import { displayWords, type CaptionStyle, type TextStyle } from '@cutroom/core';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { cx } from '../lib/format';
 import css from './kit.module.css';
@@ -73,8 +73,8 @@ export function CaptionSample({ style, words = SAMPLE, scale, playing = false, c
   const shown = style.animation === 'single' ? [words[Math.max(0, active)] ?? words[0] ?? ''] : page;
   return (
     <span className={cx(css.sample, className)} style={{ ...letters(style, scale), ...(style.box.mode === 'none' ? {} : boxed(style, scale)) }}>
-      {shown.map((word, i) => (
-        <span key={i} className={css.sampleWord} style={style.animation === 'single' ? { color: style.activeColor } : spoken(i)}>{displayWord(word, style.uppercase)}</span>
+      {displayWords(shown, style.uppercase).map((word, i) => (
+        <span key={i} className={css.sampleWord} style={style.animation === 'single' ? { color: style.activeColor } : spoken(i)}>{word}</span>
       ))}
     </span>
   );

@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { captionFixes, retimeWords } from './captions';
+import { captionFixes, retimeWords, typedAnew, withBetween } from './captions';
 import { makeAsset, makeClip, makeProject, makeSequence } from './defaults';
 import { Editor } from './commands/testing';
 import { scenesOf, speakers } from './floor';
 import { reframe } from './reframe';
 import { areaFor, captionHeight, keepSafe, runsAsAd, safeArea, type SafeArea } from './safe';
 import { clipEnd } from './timeline';
-import { audibleClips, correctedWords, lineFrom, respell, snapToSentences, withReaction, wordFinder } from './transcripts';
+import { audibleClips, correctedWords, lineFrom, respell, snapToSentences, withReaction, withSpelling, wordFinder } from './transcripts';
 import type { ClipCandidate, FaceBox, TranscriptWord } from './types';
 
 const words = (text: string, step = 0.4): TranscriptWord[] => text.split(' ').map((t, i) => ({ text: t, start: i * step, end: i * step + step * 0.8 }));
@@ -36,6 +36,29 @@ describe('spelling and corrections', () => {
     const project = makeProject('p', 'edit');
     project.fixes = { 'a:1': 'Cutroom', 'a:2': '' };
     expect(correctedWords(project, 'a', words('meet cut room now')).map((w) => [w.index, w.text])).toEqual([[0, 'meet'], [1, 'Cutroom'], [3, 'now']]);
+  });
+
+  it('leaves a place alone that somebody corrected by hand, whatever the rules say', () => {
+    const project = makeProject('p', 'edit');
+    project.brand.spellings = [{ heard: 'There', write: 'Halden' }];
+    project.fixes = { 'a:0': 'There' };
+    expect(said(correctedWords(project, 'a', words('There we go and there we are')))).toBe('There we go and Halden we are');
+  });
+
+  it('drops a rule that is taken back, and changes one that is written in another way', () => {
+    const rules = [{ heard: 'There', write: 'two thirds' }, { heard: 'holden', write: 'Halden' }, { heard: 'cutroom', write: 'Cutroom' }];
+    expect(withSpelling(rules, 'two thirds', 'there')).toEqual(rules.slice(1));
+    expect(withSpelling(rules, 'Halden', 'Haldén')).toEqual([rules[0], { heard: 'holden', write: 'Haldén' }, rules[2], { heard: 'Halden', write: 'Haldén' }]);
+    expect(withSpelling(rules, 'Cutroom', 'CutRoom')).toEqual([...rules.slice(0, 2), { heard: 'Cutroom', write: 'CutRoom' }]);
+  });
+
+  it('puts a passage that was typed anew where its words are said', () => {
+    const typed = (text: string, next: string) => withBetween(typedAnew(words(text), next));
+    expect(typed('for year and got to roles from the oven', 'for years I baked cinnamon rolls from the oven')).toEqual(['for', 'years', 'I', 'baked', 'cinnamon', 'rolls', 'from', 'the', 'oven']);
+    expect(typed('we open at', 'we open every single night at')).toEqual(['we', 'open every single night', 'at']);
+    expect(typed('open at', 'we open at')).toEqual(['we open', 'at']);
+    expect(typed('a b', 'one two three four')).toEqual(['one two', 'three four']);
+    expect([...typedAnew(words('open at night'), 'we open late at night only').between]).toEqual([[-1, 'we'], [0, 'late'], [2, 'only']]);
   });
 
   const caption = words('we love cut room today').map((w, i) => ({ ...w, ref: `a:${i}` }));

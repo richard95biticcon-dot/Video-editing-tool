@@ -6,14 +6,16 @@ import { brandOfShop, newToKit, type ShopBrand } from '../../brandkit/shop';
 import { giveToCopilot, picturesOf, wordsOf } from '../../documents/store';
 import { api, type ApiFailure } from '../../lib/api';
 import type { Written } from '../../lib/docs';
+import { useChoice } from '../../export/form';
 import { plural } from '../../lib/format';
 import { showError, toast } from '../../state/app';
 import { perProject } from '../../state/perProject';
 import { getProject, importAssets, run, runTogether, undo } from '../../state/project';
 import { importFiles } from '../../state/uploads';
-import { readBrief, type FoundRule } from './craft/brief';
+import type { FoundRule } from './craft/brief';
 import { alreadyThere, factsFrom, SINGLE, withFacts, type Answers, type FoundFact, type FoundPeople } from './craft/found';
 import { asLink, quotesIn, readPage } from './craft/page';
+import { readTogether, type PapersRead } from './craft/papers';
 import { sortFiles } from './craft/sort';
 import { sameLine } from './craft/wording';
 import { doing, getAd } from './state';
@@ -31,16 +33,18 @@ interface Reading {
   page: ProductPage | null;
   /** The name of the document, when it is not a page. */
   called: string;
+  /** What each document was taken for, when there are several. */
+  papers: PapersRead['papers'];
   facts: FoundFact[];
   people: FoundPeople[];
   rules: FoundRule[];
-  /** How the shop looks, as far as the brand kit does not have it yet. */
+  /** How the shop or the brand looks, as far as the brand kit does not have it yet. */
   shop: (ShopBrand & { on: boolean }) | null;
   pictures: Picture[];
   /** Why the page could not be read. */
   failed: string | null;
 }
-const nothing: Reading = { open: false, page: null, called: '', facts: [], people: [], rules: [], shop: null, pictures: [], failed: null };
+const nothing: Reading = { open: false, page: null, called: '', papers: [], facts: [], people: [], rules: [], shop: null, pictures: [], failed: null };
 export const useReading = create<Reading>(() => nothing);
 export function closeReading(): void {
   for (const { file, url } of useReading.getState().pictures) if (file) URL.revokeObjectURL(url);
@@ -52,18 +56,17 @@ perProject(useReading);
 const PICKED_FIRST = 4;
 
 /** Colours that somebody chose stand until they say otherwise. Those of an empty kit are nobody's. */
-function shopOf(page: ProductPage): Reading['shop'] {
-  const { assets, brand } = getProject();
-  const found = brandOfShop(page, fontsOf(assets));
+function newLook(found: ShopBrand | null): Reading['shop'] {
+  const { brand } = getProject();
   const kit = found && newToKit(found.kit, brand);
-  return kit && Object.keys(kit).length ? { ...found, kit, on: String(brand.colors) === String(emptyBrand().colors) } : null;
+  return kit && (Object.keys(kit).length || found.captions) ? { ...found, kit, on: String(brand.colors) === String(emptyBrand().colors) } : null;
 }
 
 function show(page: ProductPage, over: Partial<Reading> = {}): void {
   const { product } = getAd();
   const facts = (over.facts ?? factsFrom(readPage(page))).filter((f) => !alreadyThere(product, f).same);
   useReading.setState({
-    ...nothing, open: true, page, shop: shopOf(page),
+    ...nothing, open: true, page, shop: newLook(brandOfShop(page, fontsOf(getProject().assets))),
     pictures: page.images.slice(0, 40).map((url, i) => ({ url, on: i < PICKED_FIRST })),
     ...over,
     // What the person has typed stands until they say otherwise.
@@ -102,9 +105,12 @@ export function readText(text: string, over: Partial<Reading> = {}): void {
 
 /** Rules that hold already are not asked about again, and a tone that somebody wrote stands until they say otherwise. */
 function newRules(rules: FoundRule[]): FoundRule[] {
-  const { tone, avoid } = getProject().brand;
-  const known = (r: FoundRule) => (r.about === 'rule' ? refuses(r.text) !== null : r.about === 'tone' ? sameLine(tone) === sameLine(r.text) : avoid.some((a) => sameLine(a) === sameLine(r.text)));
-  return rules.filter((r) => !known(r)).map((r) => ({ ...r, on: r.about !== 'tone' || !tone.trim() }));
+  const { brand: { tone, avoid }, ad } = getProject();
+  const known: Record<FoundRule['about'], (text: string) => boolean> = {
+    tone: (text) => sameLine(tone) === sameLine(text), avoid: (text) => avoid.some((a) => sameLine(a) === sameLine(text)), rule: (text) => refuses(text) !== null,
+    hook: (text) => ad.hooks.some((h) => sameLine(h.verbal) === sameLine(text)), names: (text) => useChoice.getState().pattern === text,
+  };
+  return rules.filter((r) => !known[r.about](r.text)).map((r) => ({ ...r, on: r.on && (r.about !== 'tone' || !tone.trim()) }));
 }
 
 /** Briefs, saved pages and lists of reviews say what a shop page says. They are shown the same way, for a yes to each fact. */
@@ -116,14 +122,20 @@ async function readPapers(papers: Asset[]): Promise<void> {
     else if (written) toast(`"${asset.name}" has no words, only pictures.`, { detail: 'The copilot can look at its pages.', life: 12_000, action: { label: 'Give it to the copilot', run: () => giveToCopilot([asset.id]) } });
   }
   if (!read.length) return;
-  const called = read.length === 1 ? read[0]!.asset.name : `${read.length} documents`;
-  const files = (await Promise.all(read.map(({ asset }) => picturesOf(asset).catch(() => [])))).flat();
-  const brief = readBrief(read.flatMap(({ written }) => written.blocks), called);
-  const text = read.map(({ written }) => written.text).join('\n\n');
-  readText(text, {
-    called,
+  const { assets, brand } = getProject();
+  const found = readTogether(read.map(({ asset, written }) => ({ name: asset.name, written })), fontsOf(assets), brand.colors);
+  const useful = read.filter((_, i) => found?.papers[i]!.as !== 'account' && found?.papers[i]!.as !== 'notes');
+  if (!useful.length) {
+    const [{ asset: { id, name } }] = read as [(typeof read)[number]];
+    if (found!.papers[0]!.as === 'account') toast(`"${name}" is an export of an ad account.`, { detail: 'It says nothing about the product. The finished ads are put into it under Export, "For your ad account".', life: 12_000 });
+    else toast(`"${name}" holds notes on videos.`, { detail: 'They say nothing about the product. The copilot can go through them with you.', life: 12_000, action: { label: 'Give it to the copilot', run: () => giveToCopilot([id]) } });
+    return;
+  }
+  const files = (await Promise.all(useful.map(({ asset }) => picturesOf(asset).catch(() => [])))).flat();
+  readText(useful.map(({ written }) => written.text).join('\n\n'), {
+    called: read.length === 1 ? read[0]!.asset.name : `${read.length} documents`,
     pictures: files.slice(0, 40).map((file, i) => ({ url: URL.createObjectURL(file), on: i < PICKED_FIRST, file })),
-    ...(brief ? { facts: brief.facts, people: brief.people, rules: newRules(brief.rules) } : {}),
+    ...(found ? { papers: found.papers, facts: found.facts, people: found.people, rules: newRules(found.rules), shop: newLook(found.shop) } : {}),
   });
 }
 
@@ -174,11 +186,16 @@ export async function takeFound(answers: Answers): Promise<void> {
   const [tone] = agreed('tone');
   const avoid = agreed('avoid');
   const kit = { ...(shop?.on ? shop.kit : {}), ...(tone ? { tone } : {}), ...(avoid.length ? { avoid: [...getProject().brand.avoid, ...avoid] } : {}) };
+  const hooks = agreed('hook').map((verbal) => ({ verbal }));
   runTogether('Take over what was read', (o) => {
     if (next.name && isUnnamed()) run('rename_project', { name: next.name }, o);
     if (Object.keys(next).length) run('set_product', next, o);
     if (Object.keys(kit).length) run('set_brand', kit, o);
+    if (shop?.on && shop.captions) run('set_usual_captions', { where: ['brand'], preset: shop.captions.preset, style: shop.captions.style }, o);
+    if (hooks.length) run('add_hooks', { hooks }, o);
   });
+  const [pattern] = agreed('names');
+  if (pattern) useChoice.setState({ pattern });
   for (const rule of agreed('rule')) if (!refuses(rule)) await teach(rule).catch(showError);
   const wanted = pictures.filter((p) => p.on);
   closeReading();

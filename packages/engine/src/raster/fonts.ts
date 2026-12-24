@@ -1,5 +1,5 @@
 /** Which font a style really means, and making sure it is there before a frame is drawn for good. */
-import { DEFAULT_CAPTION_PRESET, FONTS, captionPreset, cardFields, cardTexts, displayWord, nearestWeight, type CaptionStyle, type Clip, type FontFamily, type Project, type TextStyle, type Track } from '@cutroom/core';
+import { DEFAULT_CAPTION_PRESET, FONTS, captionPreset, cardFields, cardTexts, nearestWeight, wordsText, type CaptionStyle, type Clip, type FontFamily, type Project, type TextStyle, type Track } from '@cutroom/core';
 
 const FALLBACK: Record<FontFamily['mood'], string> = {
   clean: 'system-ui, sans-serif',
@@ -55,7 +55,7 @@ export async function loadFonts(project: Project, sequenceId: string): Promise<v
     for (const track of seq.tracks) {
       for (const clip of track.clips) {
         if (clip.text) want(clip.text.style, clip.text.text);
-        if (clip.caption) want(captionStyleOf(track, clip), clip.caption.words.map((w) => displayWord(w.text, false)).join(' '));
+        if (clip.caption) want(captionStyleOf(track, clip), wordsText(clip.caption.words));
         if (clip.card) for (const weight of CARD_WEIGHTS) want({ font: cardFields(clip.card).text('font'), weight, italic: false }, `${cardTexts(clip.card).join(' ')} 0123456789:%/`);
         if (clip.sequenceId) visit(clip.sequenceId);
       }
