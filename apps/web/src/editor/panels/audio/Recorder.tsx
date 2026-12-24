@@ -9,7 +9,7 @@ import { PanelBody, Section } from '../parts';
 import css from './audio.module.css';
 import { offOf } from './level';
 import { SoundRow } from './SoundRow';
-import { soundsOf } from './sounds';
+import { soundsOf } from './adding';
 import { setAudio, useAudio } from './store';
 import { heard, record, stop, throwAway, useTake } from './take';
 

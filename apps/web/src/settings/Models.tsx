@@ -8,7 +8,7 @@ import { Button, Row, Segmented, Select } from '../ui';
 import { change } from './change';
 import css from './settings.module.css';
 import type { PageProps } from './SettingsDialog';
-import { companyName } from './spending';
+import { companyName } from './sums';
 
 const JOBS: [title: string, capabilities: Capability[]][] = [
   ['Videos', ['text-to-video', 'image-to-video', 'avatar', 'lipsync', 'edit-video', 'outpaint-video', 'erase-from-video', 'upscale-video', 'remove-video-background']],

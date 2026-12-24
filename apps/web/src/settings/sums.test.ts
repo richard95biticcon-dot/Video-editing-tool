@@ -1,6 +1,6 @@
 import type { SpendEntry } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
-import { levelOf, linesOf, monthOf, purposeName, roundUp, sharesOf } from './spending';
+import { levelOf, linesOf, monthOf, purposeName, roundUp, sharesOf } from './sums';
 
 const NOW = new Date(2026, 4, 20, 15);
 const at = (day: number, hour = 12, minute = 0) => new Date(2026, 4, day, hour, minute).getTime();

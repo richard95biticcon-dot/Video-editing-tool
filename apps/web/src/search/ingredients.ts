@@ -3,7 +3,7 @@ import { AIRY, CAPTION_PRESETS, EFFECTS, LOOKS, TITLE_PRESETS, TRANSITIONS, exac
 import { AudioLines, Blend, Bookmark, Captions, Layers, ListRestart, Move, Music, Palette, Shapes, SplitSquareHorizontal, Type, WandSparkles } from 'lucide-react';
 import { modelsFor } from '../ai/generate';
 import { targets } from '../editor/actions';
-import { addMusic, builtIns, put } from '../editor/panels/audio/sounds';
+import { addMusic, builtIns, put } from '../editor/panels/audio/adding';
 import { meant } from '../editor/pairs';
 import { captionTrack } from '../editor/panels/captions/lines';
 import { applyLook, applyMotion, hasEffect, hasLook, hasMotion, toggleEffect, wearing } from '../editor/panels/effects/apply';

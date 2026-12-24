@@ -13,7 +13,7 @@ import { PanelBody, Section } from '../parts';
 import { setCuts } from '../transitions/store';
 import css from './audio.module.css';
 import { SoundRow } from './SoundRow';
-import { addMusic, soundsOf, useBuiltIn } from './sounds';
+import { addMusic, soundsOf, useBuiltIn } from './adding';
 import { setAudio, useAudio } from './store';
 
 export function Music() {

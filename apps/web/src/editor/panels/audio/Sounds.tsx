@@ -13,7 +13,7 @@ import { PanelBody, Section } from '../parts';
 import css from './audio.module.css';
 import { sorted } from './kinds';
 import { SoundRow } from './SoundRow';
-import { hear, put, putBuiltInOnCuts, putOnCuts, soundsOf, useBuiltIn } from './sounds';
+import { hear, put, putBuiltInOnCuts, putOnCuts, soundsOf, useBuiltIn } from './adding';
 
 export function Sounds() {
   const { model, choices } = useBuiltIn('sound-effect', 'sound');

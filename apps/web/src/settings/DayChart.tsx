@@ -3,7 +3,7 @@ import type { SpendEntry, SpendSummary } from '@cutroom/core';
 import { useMemo, useState, type KeyboardEvent } from 'react';
 import { money } from '../lib/format';
 import css from './settings.module.css';
-import { monthOf, roundUp } from './spending';
+import { monthOf, roundUp } from './sums';
 
 /** Days with a number under them. */
 const isNamed = (day: number): boolean => day % 7 === 1;

@@ -10,7 +10,7 @@ import { Button, NumberField, Spinner, Toggle } from '../ui';
 import { change } from './change';
 import { DayChart } from './DayChart';
 import css from './settings.module.css';
-import { companyName, levelOf, linesOf, purposeName, sharesOf, type Share } from './spending';
+import { companyName, levelOf, linesOf, purposeName, sharesOf, type Share } from './sums';
 
 export function Spending() {
   const settings = useApp((s) => s.settings!);
