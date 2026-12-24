@@ -1,5 +1,5 @@
 import { SILENCE_DB, sampleKeyframes, takesOf, type Asset, type Clip, type Sequence, type Track } from '@cutroom/core';
-import { CornerRightUp, Diamond, Gauge, Layers2, Link2, PersonStanding, Snowflake, Sparkles, VolumeX, Wand2 } from 'lucide-react';
+import { CornerRightUp, Diamond, Gauge, Layers2, Link2, PanelsTopLeft, PersonStanding, Snowflake, Sparkles, VolumeX, Wand2 } from 'lucide-react';
 import { memo, type CSSProperties } from 'react';
 import { speedText } from '../../lib/format';
 import { withKeys } from '../../lib/shortcuts';
@@ -8,6 +8,7 @@ import { select, useProject, useProjectStore, useSequence } from '../../state/pr
 import { setView } from '../../state/view';
 import { nameOfClip } from '../clipRows';
 import { openSection } from '../inspector/section';
+import { sharing } from '../pairs';
 import { openTrim } from '../trim/store';
 import { ClipPicture, NestedPicture, levelToY, storyOf } from './ClipPicture';
 import { clipLook } from './geometry';
@@ -27,6 +28,8 @@ interface Props {
   from: number;
   to: number;
   selected: boolean;
+  /** Another shot in its frame is selected, and it goes where that one goes. */
+  along: boolean;
   /** Covered by a transition at the start, in pixels. The name begins after it. */
   lead: number;
 }
@@ -40,7 +43,7 @@ function speedLabel(clip: Clip): string | null {
 /** Pixels. Below this there is nothing to see in a clip and no edge to take hold of, and an hour has thousands of such clips in view. */
 const NARROW = 6;
 
-export const ClipView = memo(function ClipView({ clip, track, asset, nested, fps, ppf, height, from, to, selected, lead }: Props) {
+export const ClipView = memo(function ClipView({ clip, track, asset, nested, fps, ppf, height, from, to, selected, along, lead }: Props) {
   const width = clip.duration * ppf;
   const inner = height - 4;
   const narrow = width < NARROW;
@@ -61,6 +64,7 @@ export const ClipView = memo(function ClipView({ clip, track, asset, nested, fps
       className={css.clip}
       data-clip={clip.id}
       data-selected={selected || undefined}
+      data-along={along || undefined}
       data-off={!clip.enabled || undefined}
       data-slim={slim || undefined}
       data-pending={waiting || undefined}
@@ -88,7 +92,7 @@ export const ClipView = memo(function ClipView({ clip, track, asset, nested, fps
             </b>
           )}
           {(clip.effects.length > 0 || clip.color.lut) && <Wand2 size={10} aria-label="Has effects" />}
-          {clip.linkId && <Link2 size={10} aria-label="Linked" />}
+          {clip.linkId && <Linked clipId={clip.id} />}
           {clip.linkId && clip.kind === 'audio' && <Step clip={clip} />}
           {hasSound && clip.audio.muted && <VolumeX size={11} aria-label="Muted" />}
           {!selected && keys.length > 0 && <Diamond size={8} fill="currentColor" aria-label="Animated" />}
@@ -137,6 +141,12 @@ function Level({ clip, width, height, ppf }: { clip: Clip; width: number; height
       <div className={css.fade} data-point style={{ left: Math.min(width - 7, outX) }} title="Fade out" onPointerDown={(e) => dragFade(e, clip, 'out')} />
     </>
   );
+}
+
+/** With its sound, or with the other pictures in its frame. */
+function Linked({ clipId }: { clipId: string }) {
+  const others = useSequence((s) => (sharing(s).get(clipId) ?? []).flatMap((c) => (c.id === clipId ? [] : [`"${c.name}"`])).join(' and '));
+  return others ? <PanelsTopLeft size={10} aria-label={`In one frame with ${others}`} /> : <Link2 size={10} aria-label="Linked" />;
 }
 
 /** Frames by which a sound is not where its picture is. */

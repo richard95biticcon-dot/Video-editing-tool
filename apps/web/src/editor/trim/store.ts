@@ -1,11 +1,12 @@
 /** The cut that is open for trimming, and what is trimmed with the mouse or a key without opening it. */
-import { framesToSeconds, withPartners, type Clip } from '@cutroom/core';
+import { findClip, framesToSeconds, type Clip } from '@cutroom/core';
 import { create } from 'zustand';
 import { toast } from '../../state/app';
 import { onOtherPlace } from '../../state/perProject';
 import { getProject, getSequence, run, select, useProjectStore } from '../../state/project';
 import { currentFrame, getPlayer, pause, seek, useTransport } from '../../state/transport';
 import { useView } from '../../state/view';
+import { pickedWith } from '../pairs';
 import { playCut } from '../panels/transitions/apply';
 import type { Cut } from '../panels/transitions/cuts';
 import { sinceChosen } from '../panels/transitions/store';
@@ -54,7 +55,7 @@ export function openTrim(place: Place, side?: Side): void {
   pause();
   const sides = sidesOf(getProject(), cut);
   const { selection } = useProjectStore.getState();
-  select(isAbout(cut, selection) ? selection : [...withPartners(getSequence(), [cut.clipId])]);
+  select(isAbout(cut, selection) ? selection : pickedWith(getProject(), findClip(getSequence(), cut.clipId)!.clip).ids);
   seek(cut.at);
   set({ ...CLOSED, open: begin({ kind: 'cut', clipId: cut.clipId, where: cut.where, side: side && sides.includes(side) ? side : sides[0]! }) });
 }

@@ -3,9 +3,10 @@ import { RAMPS, clipEnd, exactFps, findClip, namedRamp, positionOfSourceTime, ra
 import { ArrowRightToLine, Crosshair, Snowflake } from 'lucide-react';
 import { useState } from 'react';
 import { speedText } from '../../lib/format';
-import { endLive, getSequence, liveEdit, run, runEdits, useProject, useSequence, type Edit } from '../../state/project';
+import { endLive, getProject, getSequence, liveEdit, run, runEdits, useProject, useSequence, type Edit } from '../../state/project';
 import { currentFrame, seek, useTransport } from '../../state/transport';
 import { Button, IconButton, NumberField, Segmented, Slider } from '../../ui';
+import { alongside, oneOfEach } from '../pairs';
 import { Playhead } from './Animation';
 import { assetOf, hasSpeed, slowestOf } from './clips';
 import { Actions, Amount, Line, SelectRow, plain } from './fields';
@@ -20,10 +21,14 @@ const PRESETS = [0.25, 0.5, 1, 1.5, 2, 4];
 const LEVELS = [8, 4, 2, 1, 0.5, 0.25];
 const GAP = 0.02;
 
-/** The edits for these clips. Sound and picture that are linked change together, so one of them is enough. */
+/** The edits for these clips. Sound and picture that are linked change together, so one of them is enough. Shots in one frame stay as long as the first of them. */
 function speedEdits(clips: Clip[], change: Change): Edit[] {
-  const done = new Set<string>();
-  return clips.filter((clip) => hasSpeed(clip) && !(clip.linkId && (done.has(clip.linkId) || !done.add(clip.linkId)))).map((clip) => ({ name: 'set_speed', input: { clipId: clip.id, ...change } }));
+  const [seq, seen] = [getSequence(), new Set<string>()];
+  return oneOfEach(getProject(), clips.filter(hasSpeed)).map((clip) => {
+    const follows = alongside(seq, [clip.id]).some((id) => seen.has(id));
+    seen.add(clip.id);
+    return { name: 'set_speed', input: { clipId: clip.id, ...change, ...(follows && { keep: 'duration' }) } };
+  });
 }
 
 export function SpeedSection({ clips, open }: { clips: Clip[]; open?: boolean }) {

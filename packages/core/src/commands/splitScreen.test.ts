@@ -24,6 +24,12 @@ const partsIn = (e: Editor, ...ids: string[]) => ids.map((id) => {
   const { x, y, width, height } = partOf(e.clip(id), pictureSize(e.project, e.clip(id))!, e.seq);
   return [x, y, width, height].map((n) => Math.round(n * 100) / 100 + 0);
 });
+/** What is seen of its corners and its border, in reference pixels: both grow with the picture. */
+const edgesIn = (e: Editor, id: string) => {
+  const { radius, stroke, transform: { scale, scaleX, scaleY } } = e.clip(id);
+  const by = scale * Math.sqrt(scaleX * scaleY);
+  return { round: radius * by, line: stroke.width * by };
+};
 const span = (e: Editor, id: string): [number, number] => [e.clip(id).start, clipEnd(e.clip(id))];
 const linked = (e: Editor, ...ids: string[]) => new Set(ids.map((id) => e.clip(id).linkId)).size === 1 && !!e.clip(ids[0]!).linkId;
 
@@ -135,8 +141,25 @@ describe('changing a shared frame', () => {
     expect(e.track('main').clips[0]!.id).toBe(large);
     const [x, y, width, height] = partsIn(e, small!)[0]!;
     expect([x! < 0.1, y! < 0.2, Math.abs((width! * 9) / 16 - height!) < 0.02]).toEqual([true, true, true]);
-    expect(e.clip(small!)).toMatchObject({ stroke: { width: 6, color: '#ffffff' } });
+    expect(e.clip(small!).stroke.color).toBe('#ffffff');
+    expect(edgesIn(e, small!).line).toBeCloseTo(6, 1);
     expect([e.clip(large!).audio.muted, e.clip(small!).audio.muted]).toEqual([true, false]);
+  });
+
+  it('draws corners and borders as thick as asked, however large the picture is drawn', () => {
+    const { e, talk, phone } = made();
+    e.run('split_screen', { clipIds: [talk], round: 30, focus: [{ clipId: phone, x: 0.5, y: 0.5, zoom: 2.5 }] });
+    for (const id of [talk, phone]) expect(edgesIn(e, id).round, id).toBeCloseTo(30, 1);
+    for (const shape of ['own', 'square', 'circle'] as const) {
+      const { splits } = e.run<Made>('split_screen', { clipIds: [talk], layout: 'corner', shape, line: 8, round: 30, share: 0.3 });
+      const small = splits[0]!.parts[1]!.clipId;
+      expect(edgesIn(e, small).line, shape).toBeCloseTo(8, 1);
+      // Half its width is what makes a square round.
+      expect(edgesIn(e, small).round, shape).toBeCloseTo(shape === 'circle' ? (0.3 * 1080) / 2 : 30, 0);
+      e.run('replace_media', { clipIds: [small], assetId: e.clip(small).assetId === 'ast_still' ? 'ast_tall' : 'ast_still' });
+      expect(edgesIn(e, small).line, shape).toBeCloseTo(8, 1);
+      expect(splitOf(e.project, e.seq, small)!.look).toMatchObject({ layout: 'corner', line: 8 });
+    }
   });
 
   it('lets anybody be heard, and shows the spot that matters', () => {

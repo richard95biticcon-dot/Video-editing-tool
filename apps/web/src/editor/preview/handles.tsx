@@ -1,4 +1,4 @@
-import { boxContains, croppedBox, findClip, insideQuad, quadOf, refScale, type Box, type Clip } from '@cutroom/core';
+import { boxContains, croppedBox, findClip, insideQuad, quadOf, refScale, type Aim, type Box, type Clip } from '@cutroom/core';
 import type { DrawnLayer } from '@cutroom/engine';
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { cornersAt } from '../../ai/surfaces';
@@ -8,6 +8,7 @@ import { currentFrame, getPlayer, useTransport } from '../../state/transport';
 import { useView } from '../../state/view';
 import { writeOnGraphic } from '../inspector/Graphic';
 import { propertyEdits, setProperty, valueNow } from '../properties';
+import { arrange, splitWith } from '../splitScreen';
 import { edgeOf, roomAround, showsAt } from './grip';
 import { MaskBox, maskDrag } from './MaskBox';
 import { OutlinePoints } from './Outline';
@@ -17,6 +18,7 @@ import { RoutePoints } from './Route';
 import css from './preview.module.css';
 import { SafeZones } from './SafeZones';
 import { SurfaceCorners, dragCorners } from './Surface';
+import { closer, draggedTo, seamOf, seatsOf, shareAt, tileOf, type Tile } from './tiles';
 import { into, scaled, turn, type Place } from './trace';
 
 type Down = ReactPointerEvent<HTMLElement>;
@@ -25,6 +27,8 @@ const CORNERS = { nw: [-1, -1], ne: [1, -1], sw: [-1, 1], se: [1, 1] } as const;
 const SIDES = { w: [-1, 0], e: [1, 0], n: [0, -1], s: [0, 1] } as const;
 /** Milliseconds in which a second click can still follow, which opens words for typing. */
 const TWICE = 280;
+/** Pixels from which on a small picture jumps to its place in a corner of the frame. */
+const SEAT = 14;
 /** A picture that fills more of the frame than this is the shot itself, and what the apps cover of it does not matter. */
 const SHOT = 0.6;
 
@@ -35,6 +39,9 @@ function uncropped(box: Box, crop: Clip['crop']): Box {
   const d = turn(((crop.right - crop.left) / 2) * width, ((crop.bottom - crop.top) / 2) * height, box.rotation);
   return { cx: box.cx + d.x, cy: box.cy + d.y, width, height, rotation: box.rotation };
 }
+
+/** The corner that stays where it is while a small picture in it gets larger. */
+const SEATED = { 'top-left': 'nw', 'top-right': 'ne', 'bottom-left': 'sw', 'bottom-right': 'se' } as const;
 
 const placed = (box: Box): CSSProperties => ({ left: box.cx - Math.abs(box.width) / 2, top: box.cy - Math.abs(box.height) / 2, width: Math.abs(box.width), height: Math.abs(box.height), transform: `rotate(${box.rotation}deg)` });
 
@@ -134,6 +141,7 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
 
   const move = (e: Down, clip: Clip, box: Box, click?: () => void) => {
     const start = at(e);
+    const seats = seatsOf(getProject(), getSequence(), clip).map((seat) => ({ x: (seat.x + 0.5) * width - box.cx, y: (seat.y + 0.5) * height - box.cy }));
     const x0 = Number(valueNow(clip, 'transform.x'));
     const y0 = Number(valueNow(clip, 'transform.y'));
     // Size of the upright rectangle around the turned box, which is what lines up with the frame.
@@ -147,8 +155,10 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
         if (Math.abs(dx) > Math.abs(dy)) dy = 0;
         else dx = 0;
       }
-      const sx = stick(box.cx + dx, half.x, width, event.altKey);
-      const sy = stick(box.cy + dy, half.y, height, event.altKey);
+      const seat = event.altKey ? undefined : seats.find((s) => Math.hypot(s.x - dx, s.y - dy) < SEAT);
+      if (seat) [dx, dy] = [seat.x, seat.y];
+      const sx = stick(box.cx + dx, half.x, width, event.altKey || !!seat);
+      const sy = stick(box.cy + dy, half.y, height, event.altKey || !!seat);
       setLines({ x: sx.line, y: sy.line });
       updateGestureMany([...propertyEdits([clip.id], 'transform.x', x0 + (dx + sx.shift) / width), ...propertyEdits([clip.id], 'transform.y', y0 + (dy + sy.shift) / height)]);
     }, click);
@@ -234,6 +244,29 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
     });
   };
 
+  const show = (clipId: string, aim: Aim) => updateGestureMany([{ name: 'split_screen', input: { clipIds: [clipId], focus: [{ clipId, ...aim }] } }]);
+  /** Of a shot that shares the frame the picture moves inside its part. */
+  const pan = (e: Down, tile: Tile, click?: () => void) => {
+    const start = at(e);
+    live(e, (p) => show(tile.clip.id, draggedTo(tile, { x: (p.x - start.x) / width, y: (p.y - start.y) / height })), click);
+  };
+  /** Its corners bring the picture closer. Those of a small one make it larger. */
+  const grow = (e: Down, tile: Tile, box: Box, corner: keyof typeof CORNERS) => {
+    e.stopPropagation();
+    const stays = tile.look.corner && CORNERS[SEATED[tile.look.corner]];
+    const pivot = tile.small && stays ? edgeOf(box, stays) : { x: box.cx, y: box.cy };
+    const edge = edgeOf(box, CORNERS[corner]);
+    const held = holding(e, edge);
+    const away = (p: Place) => Math.hypot(p.x - pivot.x, p.y - pivot.y);
+    const from = Math.max(4, away(edge));
+    const { clip, look, small } = tile;
+    live(e, (p) => {
+      const factor = away(held(p)) / from;
+      if (small) updateGestureMany([{ name: 'split_screen', input: { clipIds: [clip.id], share: Math.min(0.85, Math.max(0.15, look.share * factor)) } }]);
+      else show(clip.id, closer(tile, factor));
+    });
+  };
+
   const mask = (clip: Clip, box: Box) => (e: Down, part: Parameters<typeof maskDrag>[2]) => {
     if (e.button !== 0) return;
     e.stopPropagation();
@@ -246,8 +279,8 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
     const p = at(e);
     const hits = under(p);
     // What is already selected keeps the drag, so a clip can be moved while something sits on top of it. Its empty edge gives way to what is seen there.
-    const chosen = hits.find((l) => selection.includes(l.clipId));
-    const current = chosen && (isSeen(chosen, p) || fills(hits[0]!) > SHOT) ? chosen : undefined;
+    const held = hits.find((l) => selection.includes(l.clipId));
+    const current = held && (isSeen(held, p) || fills(hits[0]!) > SHOT) ? held : undefined;
     const target = current ?? hits[0];
     if (!target) {
       select([]);
@@ -258,19 +291,25 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
     if (!found || found.track.locked) return;
     // Another click reaches the layer underneath, unless it is the first half of a double-click.
     const click = () => {
-      if (!current || hits.length < 2) return;
+      if (!current) return;
+      // One of several that are selected: the click means it alone.
+      if (chosen.length > 1) return select([current.clipId]);
+      if (hits.length < 2) return;
       const next = hits[(hits.indexOf(current) + 1) % hits.length]!.clipId;
       beneath.current = window.setTimeout(() => select([next]), TWICE);
     };
     const corners = cornersOf(found.clip.id);
     // Choosing it must not already push it off what it lies on.
     if (corners) return current && dragCorners(e, found.clip.id, corners, null, { width, height }, { click });
-    if (overlay === 'transform') move(e, found.clip, scaled(target.box, k), click);
+    if (overlay !== 'transform') return;
+    const tile = tileOf(getProject(), getSequence(), found.clip);
+    if (tile && !tile.small) pan(e, tile, click);
+    else move(e, found.clip, scaled(target.box, k), click);
   };
 
+  const chosen = layers.filter((l) => selection.includes(l.clipId));
   if (playing) return <div ref={root} className={css.handles} onPointerDown={press} />;
   const seq = getSequence();
-  const chosen = layers.filter((l) => selection.includes(l.clipId));
   const hovered = hover && !selection.includes(hover) ? layers.find((l) => l.clipId === hover) : null;
   return (
     <div
@@ -291,7 +330,7 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
         else writeOnGraphic();
       }}
     >
-      {moving && chosen.every((l) => fills(l) < SHOT) && <SafeZones />}
+      {moving && chosen.every((l) => fills(l) < SHOT) && !splitWith(chosen.map((l) => l.clipId)) && <SafeZones />}
       {hovered && <div className={css.outline} data-hover style={placed(scaled(hovered.box, k))} />}
       {chosen.map((layer) => {
         const found = findClip(seq, layer.clipId);
@@ -322,6 +361,15 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
             </div>
           );
         }
+        const tile = tileOf(getProject(), seq, clip);
+        if (tile && (!tile.small || tile.look.corner)) {
+          const stays = tile.small ? SEATED[tile.look.corner!] : null;
+          return (
+            <div key={clip.id} className={css.outline} style={placed(box)}>
+              {(['nw', 'ne', 'sw', 'se'] as const).filter((c) => c !== stays).map((corner) => <i key={corner} className={css.corner} data-corner={corner} title={tile.small ? 'Drag to change its size' : 'Drag to bring the picture closer'} onPointerDown={(e) => grow(e, tile, box, corner)} />)}
+            </div>
+          );
+        }
         const fixed = clip.kind === 'caption' || clip.kind === 'solid';
         const wraps = clip.kind === 'text' || clip.kind === 'card';
         const hangs = clip.text?.pin?.[0] ?? 0.5;
@@ -338,8 +386,28 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
           </div>
         );
       })}
+      {overlay === 'transform' && <SeamGrip clipIds={chosen.map((l) => l.clipId)} width={width} height={height} at={at} live={live} />}
       {lines.x !== null && <div className={css.snapLine} style={{ left: lines.x, top: 0, bottom: 0, width: 1 }} />}
       {lines.y !== null && <div className={css.snapLine} style={{ top: lines.y, left: 0, right: 0, height: 1 }} />}
     </div>
   );
+}
+
+type Live = (e: Down, move: (p: Place, event: PointerEvent) => void) => void;
+
+/** The line between the first shot in a frame and the others. Dragging it gives one of them more room. */
+function SeamGrip({ clipIds, width, height, at, live }: { clipIds: string[]; width: number; height: number; at: (e: Down) => Place; live: Live }) {
+  const split = splitWith(clipIds);
+  const seam = split && seamOf(getProject(), getSequence(), split);
+  if (!split || !seam) return null;
+  const { look, parts } = split;
+  const [first] = parts;
+  const drag = (e: Down) => {
+    if (e.button !== 0) return;
+    e.stopPropagation();
+    const start = at(e);
+    live(e, (p) => updateGestureMany([{ name: 'split_screen', input: { clipIds: [first!.clip.id], share: shareAt(look!, seam, seam.upright ? (p.x - start.x) / width : (p.y - start.y) / height) } }]));
+  };
+  const even = () => arrange([first!.clip.id], { share: look!.layout === 'grid' ? 0.5 : 1 / parts.length });
+  return <i className={css.seam} data-upright={seam.upright || undefined} style={{ [seam.upright ? 'left' : 'top']: `${seam.at * 100}%` }} title="Drag to give one of them more room. Double-click for equal parts" onPointerDown={drag} onDoubleClick={(e) => { e.stopPropagation(); even(); }} />;
 }

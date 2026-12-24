@@ -227,6 +227,19 @@ export function ownShot({ assets }: Pick<Project, 'assets'>, seq: Sequence, clip
   return ids;
 }
 
+/** The corners and the border of a picture grow with it. These are what is seen of them, in reference pixels, so that all shots in a frame get the same. */
+interface Edges {
+  round: number;
+  line: number;
+}
+const tenths = (n: number): number => Math.round(n * 10) / 10;
+const drawnAt = ({ transform: { scale, scaleX, scaleY } }: Clip): number => scale * Math.sqrt(scaleX * scaleY) || 1;
+const edgesOf = (clip: Clip): Edges => ({ round: tenths(clip.radius * drawnAt(clip)), line: tenths(clip.stroke.width * drawnAt(clip)) });
+function setEdges(clip: Clip, { round, line }: Edges): void {
+  const hundredths = (n: number): number => Math.round((n / drawnAt(clip)) * 100) / 100;
+  clip.radius = hundredths(round);
+  clip.stroke = { ...clip.stroke, width: hundredths(line) };
+}
 interface Lying {
   at: ClipLocation;
   size: Size;
@@ -246,7 +259,7 @@ function matching(order: readonly Lying[], { backdrop }: Clip, canvas: Size, lay
   const free = length - 2 * edge - (pieces - 1) * gap;
   if (gap < 0 || edge < 0 || free <= 0) return null;
   const look: SplitLook = {
-    layout, share: (first[size] * length) / free, line: Math.max(0, Math.round((gap / refScale(canvas)) * 10) / 10), color: backdrop.color, around: edge > 0, round: order[0]!.at.clip.radius, corner: null, shape: 'own',
+    layout, share: (first[size] * length) / free, line: Math.max(0, tenths(gap / refScale(canvas))), color: backdrop.color, around: edge > 0, round: edgesOf(order[0]!.at.clip).round, corner: null, shape: 'own',
   };
   const wanted = splitAreas(look, count, canvas);
   return order.every(({ area }, i) => covers(area, wanted[i]!)) ? look : null;
@@ -260,10 +273,10 @@ function smallOnes(lying: readonly Lying[], canvas: Size, room: Area): { look: S
   const one = small[0]!;
   const [width, height] = [one.area.width * canvas.width, one.area.height * canvas.height];
   const even = small.every(({ area }) => Math.abs(shapeOf(area, canvas) - 1) < 0.02);
-  const { radius, stroke } = one.at.clip;
+  const { round, line } = edgesOf(one.at.clip);
   const look: SplitLook = {
-    layout: 'corner', share: Math.max(width, height) / Math.min(canvas.width, canvas.height), line: stroke.width, color: stroke.color, around: false,
-    round: radius, corner: null, shape: !even ? 'own' : radius * refScale(canvas) > 0.48 * width ? 'circle' : 'square',
+    layout: 'corner', share: Math.max(width, height) / Math.min(canvas.width, canvas.height), line, color: one.at.clip.stroke.color, around: false,
+    round, corner: null, shape: !even ? 'own' : round * refScale(canvas) > 0.48 * width ? 'circle' : 'square',
   };
   const shapes = (order: readonly Lying[]) => order.map(({ area }) => shapeOf(area, canvas));
   for (const corner of SPLIT_CORNERS) {
@@ -424,6 +437,13 @@ export function fillFrame(clip: Clip, size: Size, canvas: Size, { x, y, zoom }: 
   clip.transform = { ...defaultTransform(), flipX, flipY, scale: tidy(zoom), x: tidy(centreOn(flipX ? 1 - x : x, room.x)), y: tidy(centreOn(flipY ? 1 - y : y, room.y)) };
 }
 
+/** A copy of a clip. Where the shots that it shares the frame with are not taken along it fills the frame. */
+export function copyOf(project: Media, seq: Sequence, clip: Clip, taken: ReadonlySet<string>): Clip {
+  const [copy, size, canvas] = [clone(clip), pictureSize(project, clip), { width: seq.width, height: seq.height }];
+  if (clip.kind !== 'audio' && size && sharers(project, seq, clip).some((at) => !taken.has(at.clip.id)) && !standsAlone(clip, size, canvas)) fillFrame(copy, size, canvas);
+  return copy;
+}
+
 /** Whether a picture has the frame for itself: it fills it, or it is shown whole in its middle. One that goes along with somebody does so on purpose. */
 export function standsAlone(clip: Clip, size: Size, canvas: Size): boolean {
   const { x, y, width, height } = partOf(clip, size, canvas);
@@ -449,8 +469,8 @@ export function layOutSplit(look: SplitLook, shots: readonly Placed[], areas: re
     }
     showPiece(clip, size, canvas, { piece: pieceFor(size, canvas, part, aim), part });
     const side = (part.width * canvas.width) / refScale(canvas);
-    clip.radius = corner && look.shape === 'circle' ? Math.ceil(side / 2) : look.round;
-    clip.stroke = corner ? { width: look.line, color: look.color } : { ...clip.stroke, width: 0 };
+    if (corner) clip.stroke = { ...clip.stroke, color: look.color };
+    setEdges(clip, { round: corner && look.shape === 'circle' ? Math.ceil(side / 2) : look.round, line: corner ? look.line : 0 });
     clip.backdrop = { ...clip.backdrop, type: !corner && clip === lowest && (look.line > 0 || look.round > 0) ? 'color' : 'none', color: look.color };
   });
 }
@@ -466,12 +486,13 @@ export function showInstead(project: Whole, seq: Sequence, clip: Clip): () => vo
   const canvas = { width: seq.width, height: seq.height };
   const [size, split] = [pictureSize(project, clip), splitOf(project, seq, clip.id)];
   if (!size || !split || (split.look?.layout === 'corner' && split.parts[0]!.clip.id === clip.id)) return () => {};
-  const part = partOf(clip, size, canvas);
+  const [part, edges] = [partOf(clip, size, canvas), edgesOf(clip)];
   return () => {
     const now = pictureSize(project, clip);
     // Of the same shape it is another take or version, and the same part of it is meant.
     if (!now || Math.abs(now.width * size.height - now.height * size.width) <= Math.max(now.width, now.height)) return;
     showPiece(clip, now, canvas, { piece: pieceFor(now, canvas, part, whatMatters(project, seq, clip, now, part)), part });
+    setEdges(clip, edges);
   };
 }
 
@@ -531,15 +552,16 @@ const PLACE = ['id', 'start', 'duration', 'linkId', 'groupId', 'beat', 'transiti
 export function changeParts(project: Whole, seq: Sequence, one: Clip, other: Clip): void {
   const canvas = { width: seq.width, height: seq.height };
   const read = (clip: Clip) => {
-    const [size, { radius, stroke, backdrop }] = [pictureSize(project, clip)!, clip];
-    return { size, aim: aimOf(clip, size, canvas), part: partOf(clip, size, canvas), edge: clone({ radius, stroke, backdrop }) };
+    const [size, { stroke, backdrop }] = [pictureSize(project, clip)!, clip];
+    return { size, aim: aimOf(clip, size, canvas), part: partOf(clip, size, canvas), colors: clone({ stroke, backdrop }), edges: edgesOf(clip) };
   };
   const [a, b] = [read(one), read(other)];
   exchange(one, other);
-  for (const [clip, { part, edge }, { size, aim }] of [[one, a, b], [other, b, a]] as const) {
+  for (const [clip, { part, colors, edges }, { size, aim }] of [[one, a, b], [other, b, a]] as const) {
     if (part.width > 1 - HAIR && part.height > 1 - HAIR) fillFrame(clip, size, canvas, aim);
     else showPiece(clip, size, canvas, { piece: pieceFor(size, canvas, part, aim), part });
-    Object.assign(clip, edge);
+    Object.assign(clip, colors);
+    setEdges(clip, edges);
   }
 }
 

@@ -2,7 +2,7 @@
  * Shapes, and ready combinations of several clips. Each one is a function that only uses commands, so the same function
  * draws the card on a made-up project and puts the thing on the real timeline.
  */
-import { areaFor, brandStyle, emptyBrand, readableOn, type BrandKit, type CommandInput, type CommandName, type CommandOutput, type Project, type StyleChanges } from '@cutroom/core';
+import { areaFor, brandStyle, emptyBrand, readableOn, type BrandKit, type CommandInput, type CommandName, type CommandOutput, type Project, type SplitLayout, type StyleChanges } from '@cutroom/core';
 
 export type Act = <N extends CommandName>(name: N, input: CommandInput<N>) => CommandOutput<N>;
 
@@ -40,6 +40,8 @@ export interface Element {
   on?: true;
   /** Pictures or videos to choose first. */
   pictures?: string[];
+  /** Shots that share the frame: those that are selected, or files the person chooses. `build` only draws its card. */
+  split?: { layout?: SplitLayout };
   /** How far along it looks most like itself, 0 to 1. */
   rest?: number;
   /** Shown this much larger on its card, for things that are small on a frame. */
@@ -109,6 +111,12 @@ const short = (texts: string[], count: number, instead: string[]): string[] => {
   return Array.from({ length: count }, (_, i) => fitting[i] ?? instead[i]!);
 };
 
+const together = (layout?: SplitLayout): Element['build'] => (act, { at, seconds }, _project, pictures) => {
+  const clipIds = pictures.map((assetId) => act('add_clip', { assetId, at, duration: seconds, role: 'broll' }).clipId);
+  const made = act('split_screen', { clipIds, ...(layout && { layout }) });
+  return 'splits' in made ? made.splits![0]!.parts.map((p) => p.clipId) : clipIds;
+};
+
 export const COMBINATIONS: Element[] = [
   {
     id: 'end-card', name: 'End card', about: 'Your logo, one line and a button. For the last seconds.', seconds: 3,
@@ -148,6 +156,14 @@ export const COMBINATIONS: Element[] = [
   {
     id: 'before-after', name: 'Before and after', about: 'A line moves across and uncovers the second picture. You choose the two first, or select both on the timeline.', seconds: 4, rest: 0.5, pictures: ['The picture before', 'The picture after'],
     build: (act, { at, seconds }, _project, [before, after]) => act('before_after', { before: before!, after: after!, at, duration: seconds }).clipIds,
+  },
+  {
+    id: 'split-screen', name: 'Split screen', about: 'Two to four shots at the same time. Select them first, or choose files for the shot at the playhead.', words: 'collage side by side stacked top bottom grid duet versus compare two videos at once layout',
+    seconds: 4, split: {}, build: together(),
+  },
+  {
+    id: 'corner-screen', name: 'In the corner', about: 'A second shot over the first one, small, in a corner. Select both first, or choose a file for the shot at the playhead.', words: 'picture in picture pip facecam webcam reaction react inset overlay two videos at once',
+    seconds: 4, split: { layout: 'corner' }, build: together('corner'),
   },
   {
     id: 'countdown-bar', name: 'Running out', about: 'A bar that gets shorter until the offer ends.', seconds: 5, rest: 0.4,

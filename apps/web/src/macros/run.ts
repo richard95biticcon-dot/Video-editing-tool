@@ -5,6 +5,7 @@
 import { allClips, findClip, needsClips, rehearse, repeatable, REPEATS, type Rehearsal, type SavedStep, type ShelfItem } from '@cutroom/core';
 import { create } from 'zustand';
 import { targets } from '../editor/actions';
+import { oneOfEach } from '../editor/pairs';
 import { shownKey } from '../keys/store';
 import { plural } from '../lib/format';
 import { printCombo } from '../lib/shortcuts';
@@ -33,7 +34,7 @@ perProject(useMacroWindow);
 /** How many clips somebody sees in these: a picture and its linked sound are one. */
 export function countClips(clipIds: readonly string[]): number {
   const seq = getSequence();
-  return new Set(clipIds.flatMap((id) => findClip(seq, id)?.clip ?? []).map((clip) => clip.linkId ?? clip.id)).size;
+  return oneOfEach(getProject(), clipIds.flatMap((id) => findClip(seq, id)?.clip ?? [])).length;
 }
 
 /** `anyway`: the person has read what does not work, and wants the rest. */

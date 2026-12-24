@@ -1,7 +1,7 @@
 /** The menu of whatever is selected in the library. */
 import { isFootage, LABEL_COLORS, soundRole, type Asset, type AssetRole, type Bin } from '@cutroom/core';
 import {
-  ArrowRightToLine, AudioLines, Bookmark, BookOpenText, Clapperboard, FileSearch, FileText, Film, Folder, FolderInput, FolderPlus, GitCompareArrows, Image, Info, Layers2, ListChecks, ListEnd, MicVocal, Music, Package, Palette, PencilLine, PictureInPicture2, Play, Plus, Ratio, RefreshCw, Replace, Ruler, Scissors, Sparkles, Split, Star, SwitchCamera, Tag, Trash2, Unplug,
+  ArrowRightToLine, AudioLines, Bookmark, BookOpenText, Clapperboard, Columns2, FileSearch, FileText, Film, Folder, FolderInput, FolderPlus, GitCompareArrows, Image, Info, Layers2, ListChecks, ListEnd, MicVocal, Music, Package, Palette, PencilLine, PictureInPicture2, Play, Plus, Ratio, RefreshCw, Replace, Ruler, Scissors, Sparkles, Split, Star, SwitchCamera, Tag, Trash2, Unplug,
 } from 'lucide-react';
 import { modelsFor } from '../../../ai/generate';
 import { giveToCopilot, openDocument } from '../../../documents/store';
@@ -18,6 +18,7 @@ import { mayTalk } from '../../paper/lines';
 import { openPaper } from '../../paper/PaperDialog';
 import { replaceWith } from '../../replace';
 import { showSubclip } from '../../sourceLink';
+import { filesEntry } from '../../splitScreen';
 import * as act from './actions';
 import { hasLayers, placeLayers } from './layers/work';
 import { LABELS, ROLES, binPath, binsInside, byName } from './listing';
@@ -89,6 +90,7 @@ export function entriesFor(ids: string[]): MenuEntry[] {
   const pair = ids.length === 2 && visual.length === 2 && visual.every((a) => a.kind === 'video');
   const screen = pair && visual.find((a) => a.role === 'screen-recording');
   const camera = pair && visual.find((a) => a.role !== 'screen-recording');
+  const beside = folders.length ? null : filesEntry(files);
 
   return tidy([
     ids.length === 1 && folders.length === 1 && { label: 'Open', icon: <Folder size={14} />, shortcut: 'enter', run: () => openFolder(folders[0]!) },
@@ -105,6 +107,7 @@ export function entriesFor(ids: string[]): MenuEntry[] {
     place && { label: 'Add at the end', icon: <ListEnd size={14} />, run: () => act.add(ids, 'append') },
     single && hasLayers(single) && { label: 'Take the layers apart…', icon: <Layers2 size={14} />, run: () => setMedia({ dialog: { type: 'layers', id: single.id } }) },
     files.length > 0 && files.every((a) => a.layer) && { label: single ? 'Add where it is in the design' : 'Put together as in the design', icon: <Layers2 size={14} />, run: () => placeLayers(inside) },
+    beside && { icon: <Columns2 size={14} />, ...beside },
     screen && camera && { label: 'Add as screen with camera', icon: <PictureInPicture2 size={14} />, run: () => placeBoth(screen, camera) },
     heard.some(mayTalk) && { label: `First cut from ${single ? 'this' : 'these'}…`, icon: <ListChecks size={14} />, run: () => openPaper(files.filter((a) => a.status === 'ready').map((a) => a.id)) },
     (visual.length > 1 || (visual[0]?.kind === 'video' && visual[0].duration > 12)) && { label: `Cut ${visual.length > 1 ? 'these' : 'this'} to music…`, icon: <Music size={14} />, run: () => openMontage({ ids: visual.map((a) => a.id) }) },

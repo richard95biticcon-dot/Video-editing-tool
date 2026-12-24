@@ -72,8 +72,12 @@ export function dragPointer(down: { clientX: number; clientY: number; pointerId:
     }
     update(event);
   };
+  /** Moving with the button down marks the text of the page, and what is marked the browser drags away by itself, with this drag cut off. */
+  const hold = (event: Event) => event.preventDefault();
   const stop = () => {
     cancelAnimationFrame(queued);
+    window.removeEventListener('selectstart', hold, true);
+    window.removeEventListener('dragstart', hold, true);
     window.removeEventListener('pointermove', onMove, true);
     window.removeEventListener('pointerup', onUp, true);
     window.removeEventListener('pointercancel', onCancel, true);
@@ -107,6 +111,8 @@ export function dragPointer(down: { clientX: number; clientY: number; pointerId:
       update(new PointerEvent('pointermove', { clientX: x, clientY: y, pointerId, altKey: event.altKey, shiftKey: event.shiftKey, ctrlKey: event.ctrlKey, metaKey: event.metaKey }));
     }
   };
+  window.addEventListener('selectstart', hold, true);
+  window.addEventListener('dragstart', hold, true);
   window.addEventListener('pointermove', onMove, true);
   window.addEventListener('pointerup', onUp, true);
   window.addEventListener('pointercancel', onCancel, true);

@@ -1,5 +1,5 @@
 /** Pictures of somebody whose mouth says something else than the voice under them, and which footage to send so that it matches. */
-import { clipEnd, exactFps, findClip, mergeRanges, sourceTimeAt, subtractRanges, visibleTracks, withPartners, type Clip, type Project, type Range, type Track } from '@cutroom/core';
+import { clipEnd, exactFps, findClip, mergeRanges, ownShot, sourceTimeAt, subtractRanges, visibleTracks, type Clip, type Project, type Range, type Track } from '@cutroom/core';
 import { fillsFrame } from '../review/rules/picture';
 
 export interface Mouth {
@@ -26,7 +26,7 @@ export function mouthsUnder(project: Project, voiceId: string, clipIds?: readonl
   if (!voice?.assetId) return [];
   const rate = exactFps(seq.fps);
   const tracks = visibleTracks(seq);
-  const linked = withPartners(seq, [voiceId], false);
+  const linked = ownShot(project, seq, voice);
   const videos = tracks.flatMap((track) => track.clips.filter((c) => c.kind === 'video' && c.enabled).map((clip) => ({ clip, track })));
   const own = videos.filter(({ clip }) => (clipIds ? clipIds.includes(clip.id) : linked.has(clip.id)));
   return (own.length || clipIds ? own : videos.filter(({ track }) => track.role === 'main')).flatMap(({ clip, track }): Mouth[] => {

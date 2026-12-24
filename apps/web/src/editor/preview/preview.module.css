@@ -29,6 +29,7 @@
   position: absolute;
   inset: 0;
   touch-action: none;
+  user-select: none;
 }
 .outline {
   position: absolute;
@@ -153,6 +154,39 @@
   bottom: 18px;
   width: 1px;
   height: 14px;
+  background: var(--accent);
+}
+/* Near one end of the line, because captions lie in its middle. */
+.seam {
+  position: absolute;
+  left: 14%;
+  width: 46px;
+  height: 18px;
+  margin: -9px -23px;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: ns-resize;
+}
+.seam[data-upright] {
+  left: auto;
+  top: 14%;
+  width: 18px;
+  height: 46px;
+  margin: -23px -9px;
+  cursor: ew-resize;
+}
+.seam::before {
+  content: '';
+  position: absolute;
+  inset: 5px 4px;
+  background: #fff;
+  border: 1.5px solid #171c05;
+  border-radius: 5px;
+}
+.seam[data-upright]::before {
+  inset: 4px 5px;
+}
+.seam:hover::before {
   background: var(--accent);
 }
 .bar {

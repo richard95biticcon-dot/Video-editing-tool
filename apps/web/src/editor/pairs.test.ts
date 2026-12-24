@@ -1,6 +1,6 @@
 import { allClips, findClip, makeAsset, makeProject, runCommand, type CommandInput, type CommandName, type Project } from '@cutroom/core';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { meant, pickedWith } from './pairs';
+import { alongside, meant, oneOfEach, pickedWith, toCopy, withOwn } from './pairs';
 
 let project: Project;
 const run = <N extends CommandName>(name: N, input: CommandInput<N>) => {
@@ -75,5 +75,38 @@ describe('what a click selects', () => {
     run('link_clips', { clipIds: [sound, still], action: 'group' });
     expect(pickedWith(project, clip(sound))).toMatchObject({ apart: false });
     expect(pickedWith(project, clip(sound)).ids).toContain(still);
+  });
+});
+
+describe('shots that share the frame', () => {
+  /** The sound of the first one lies beside it, the other is heard itself. */
+  const share = () => run('split_screen', { clipIds: [shot, whole], layout: 'stack', heard: [shot, whole] });
+
+  it('are things of their own for a click, each with its own sound', () => {
+    share();
+    expect(clip(shot).linkId).toBe(clip(whole).linkId);
+    expect(new Set(pickedWith(project, clip(shot)).ids)).toEqual(new Set([shot, sound]));
+    expect(pickedWith(project, clip(whole))).toEqual({ ids: [whole], apart: false });
+    expect(seen([shot, whole])).toEqual({ clips: [shot, whole], heard: [[sound], [whole]] });
+    // A group is moved and selected as one, whatever is in it.
+    run('link_clips', { clipIds: [shot, whole], action: 'group' });
+    expect(new Set(pickedWith(project, clip(whole)).ids)).toEqual(new Set([shot, sound, whole]));
+  });
+
+  it('go along when one of them is moved, and are not copied with it', () => {
+    share();
+    expect(alongside(seq(), [whole])).toEqual([shot]);
+    expect(alongside(seq(), [shot, whole])).toEqual([]);
+    expect(alongside(seq(), [still])).toEqual([]);
+    expect(withOwn(project, seq(), [shot])).toEqual(new Set([shot, sound]));
+    expect(withOwn(project, seq(), [shot, whole])).toEqual(new Set([shot, sound, whole]));
+    expect(toCopy(project, seq(), [whole])).toEqual({ clipIds: [whole], alone: true });
+    expect(toCopy(project, seq(), [shot, whole])).toEqual({ clipIds: [shot, whole] });
+  });
+
+  it('are counted one by one, and a shot with its sound once', () => {
+    expect(oneOfEach(project, [clip(shot), clip(sound), clip(whole)]).map((c) => c.id)).toEqual([shot, whole]);
+    share();
+    expect(oneOfEach(project, [clip(sound), clip(shot), clip(whole), clip(still)]).map((c) => c.id)).toEqual([sound, whole, still]);
   });
 });

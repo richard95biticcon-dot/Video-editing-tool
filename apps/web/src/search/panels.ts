@@ -1,5 +1,5 @@
 /** What lies in the panels: their pages, the captions, the settings of a clip and of the timeline, and how the picture is shown. */
-import { hasSubtitles, type Clip } from '@cutroom/core';
+import { canShare, hasSubtitles, type Clip } from '@cutroom/core';
 import { Blend, Captions, Eye, Gauge, MonitorCog, PanelLeft, SlidersHorizontal, SquareActivity } from 'lucide-react';
 import { meantNow, selectedIds, targets } from '../editor/actions';
 import { hasSpeed, isMedia } from '../editor/inspector/clips';
@@ -20,6 +20,7 @@ import { reword } from '../editor/panels/transcript/Differently';
 import { SCOPES, SCOPE_KINDS } from '../editor/preview/plots';
 import { fullScreen } from '../editor/preview/Preview';
 import { toggleScope } from '../editor/preview/Scopes';
+import { splitWith } from '../editor/splitScreen';
 import { matchable, matchToStill, whyNoMatch } from '../editor/stills/match';
 import { stillIn, useStills } from '../editor/stills/store';
 import { showError } from '../state/app';
@@ -103,9 +104,11 @@ const film = (clip: Clip): boolean => clip.kind === 'video';
 const written = (clip: Clip): boolean => clip.kind === 'text';
 const seen = (clip: Clip): boolean => clip.kind !== 'audio';
 const heard = (clip: Clip): boolean => hasSound(getProject(), clip);
+const shares = (clip: Clip): boolean => !!splitWith([clip.id]) || (canShare(clip) && useProjectStore.getState().selection.length > 1);
 /** "color.curves" lies in "color". */
 const CLIP_PARTS: [id: string, label: string, words: string, fits: (clip: Clip) => boolean][] = [
   ['frame', 'Position and size', 'transform place scale bigger smaller resize move zoom rotate flip mirror opacity transparency blend mode multiply center centre fit fill frame pip picture in picture', seen], ['frame.crop', 'Crop', 'trim edges cut off', isMedia],
+  ['split-screen', 'Split screen', 'share the frame several two three four videos at once side by side stacked above grid collage duet versus reaction picture in picture pip corner size border line between', shares],
   ['frame.stretch', 'Stretch and anchor', 'anchor point pivot squeeze width height', seen], ['text', 'Text settings', 'font size bigger smaller larger text letters weight bold capitals uppercase align center centre colour color gradient fill tracking spacing line height import own font', written],
   ['frame.edges', 'Corners, border, shadow', 'round rounded radius outline stroke frame drop', seen], ['text.edges', 'Outline and shadow of a title', 'stroke border drop text', written], ['text.behind', 'Words behind the person', 'text depth layer 3d in front of subject product cut out sandwich', written], ['speed', 'Speed', 'slow motion slowmo smooth optical flow frame interpolation in between judder stutter fast forward time ramp curve remapping velocity hero bullet impact time-lapse timelapse reverse backwards duration', hasSpeed],
   ['color', 'Colour', 'color grade lumetri correct exposure brightness contrast white balance temperature saturation dark darker bright brighter lighten overexposed underexposed washed out pale flat yellow blue orange warm warmer cold cooler skin', graded], ['color.match', 'Match the colours to another shot', 'color match grade same look balance automatic auto white balance reference still consistent camera', graded], ['color.wheels', 'Colour wheels', 'color lift gamma gain shadows midtones highlights', graded], ['color.curves', 'Curves', 'color rgb luma contrast', graded], ['color.hues', 'Hues', 'color hsl secondary single range', graded], ['color.kept', 'Colours that stay', 'color product packaging brand keep protect guard true splash all grey but one selective', graded],

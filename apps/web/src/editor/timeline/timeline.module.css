@@ -286,6 +286,10 @@ button.receive:hover {
 .clip[data-selected]::after {
   box-shadow: inset 0 0 0 2px var(--accent);
 }
+/* Goes along with what is selected. */
+.clip[data-along]::after {
+  border: 1px dashed var(--accent);
+}
 .clip[data-off] {
   opacity: 0.35;
 }

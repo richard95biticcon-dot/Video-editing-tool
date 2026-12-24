@@ -115,6 +115,8 @@ export interface RunOptions {
 }
 
 const isPlace = (output: unknown): output is ReturnType<CommandContext['describe']> => typeof output === 'object' && output !== null && 'clipId' in output && 'start' in output && 'end' in output;
+/** The clips that an edit has described, on their own or in a list. */
+const placesIn = (output: unknown) => [output, ...Object.values(output ?? {}).flat()].filter(isPlace);
 
 /** Says what does not fit in a call, and which fields there are when one was made up. */
 export function wrongInput(name: string, schema: z.ZodType, { issues }: z.ZodError): InputError {
@@ -175,8 +177,8 @@ function carryOut(project: Project, def: CommandDef, input: unknown, options: Ru
     const together = all.map((seq) => watchLinked(ctx, seq, project, alone));
     for (const seq of all) settleMain(ctx, seq, project.sequences[seq.id]);
     for (const keep of together) keep();
-    // Closing up can move the clip that was just described.
-    if (ctx.seq.closedUp && isPlace(output) && findClip(ctx.seq, output.clipId)) Object.assign(output, ctx.describe(output.clipId));
+    // Closing up can move the clips that were just described.
+    if (ctx.seq.closedUp) for (const place of placesIn(output)) if (findClip(ctx.seq, place.clipId)) Object.assign(place, ctx.describe(place.clipId));
     notes = [...new Set(ctx.notes)];
     asides = [...new Set(ctx.asides)];
     went = { along: ctx.along, places: ctx.places, copied: ctx.copied };

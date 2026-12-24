@@ -73,9 +73,9 @@ describe('shots that share the frame stay together', () => {
     both(({ e }) => e.run('add_clip', { assetId: 'ast_wide', from: 40, duration: 1, at: 2, mode: 'insert', role: 'main' }), ['0-60 wide/tall', '60-90 wide', '90-150 wide/tall', '150-240 still', '240-360 wide']);
   });
 
-  it('when they are moved, copied, deleted, or change their speed', () => {
+  it('when they are moved, copied, all deleted, or change their speed', () => {
     both(({ e, talk }) => e.run('move_clips', { clipIds: [talk], to: 7, mode: 'insert' }), ['0-90 still', '90-210 wide/tall', '210-330 wide']);
-    both(({ e, phone }) => e.run('delete_clips', { clipIds: [phone], ripple: 'track' }), ['0-90 still', '90-210 wide']);
+    both(({ e, talk, phone }) => e.run('delete_clips', { clipIds: [talk, phone], ripple: 'track' }), ['0-90 still', '90-210 wide']);
     both(({ e, talk }) => e.run('set_speed', { clipId: talk, speed: 2, ripple: 'track' }), ['0-60 wide/tall', '60-150 still', '150-270 wide']);
     const { e, talk, phone } = shared();
     e.run('duplicate_clips', { clipIds: [talk, phone] });
@@ -136,6 +136,46 @@ describe('a shot that loses the others', () => {
     both(({ e, phone }) => e.run('trim_clip', { clipId: phone, end: 3, alone: true }), ['0-90 wide/tall', '90-120 wide', '120-210 still', '210-330 wide']);
     both(({ e, phone }) => e.run('delete_clips', { clipIds: [phone], alone: true }), ['0-120 wide', '120-210 still', '210-330 wide']);
     both(({ e, phone }) => e.run('move_clips', { clipIds: [phone], to: 8, alone: true }), ['0-120 wide', '120-210 still', '210-240 wide', '240-330 wide+tall', '330-360 tall']);
+  });
+
+  it('fills the frame when the other one is deleted, whichever that is, and its place does not close', () => {
+    for (const ripple of ['none', 'track', 'all'] as const) {
+      both(({ e, phone }) => {
+        e.run('delete_clips', { clipIds: [phone], ripple });
+        expect(e.lastNotes).toEqual([]);
+      }, ['0-120 wide', '120-210 still', '210-330 wide']);
+      both(({ e, talk }) => e.run('delete_clips', { clipIds: [talk], ripple }), ['0-120 tall', '120-210 still', '210-330 wide']);
+    }
+    // What is deleted with it leaves a hole all the same.
+    both(({ e, phone, still }) => e.run('delete_clips', { clipIds: [phone, still], ripple: 'track' }), ['0-120 wide', '120-240 wide']);
+  });
+
+  it('is deleted together with its own sound, also by that', () => {
+    const { e, talk, phone } = shared(true);
+    const sound = e.run('detach_audio', { clipId: talk });
+    const { deleted } = e.run<{ deleted: string[] }>('delete_clips', { clipIds: [sound.clipId] });
+    expect(deleted).toHaveLength(2);
+    expect(e.seq.tracks.flatMap((t) => t.clips).filter((c) => c.kind === 'audio')).toEqual([]);
+    expect(seen(e)[0]).toBe('0-120 tall');
+    // The one that stays came down to the place on the main track.
+    expect([e.track('main').clips[0]!.id, deleted.includes(phone)]).toEqual([talk, true]);
+  });
+
+  it('tells the assistant which clip shows what when one comes down to the place of another', () => {
+    const { e, talk, phone } = shared(true);
+    const ai = new Editor({ actor: 'ai', transcripts: TALK });
+    ai.project = e.project;
+    ai.run('delete_clips', { clipIds: [talk] });
+    expect(ai.lastNotes.join(' ')).toContain(`${talk} shows "tall.mp4" now, and ${phone} is gone.`);
+  });
+
+  it('fills the frame where only one of them is copied', () => {
+    const { e, talk, phone } = shared();
+    const { newClipIds: [alone] } = e.run<{ newClipIds: string[] }>('duplicate_clips', { clipIds: [phone], at: 20, alone: true });
+    expect(e.clip(alone!)).toMatchObject({ transform: { scale: 1 }, crop: { left: 0, right: 0, top: 0, bottom: 0 } });
+    expect(e.clip(alone!).linkId).toBeUndefined();
+    const { newClipIds } = e.run<{ newClipIds: string[] }>('duplicate_clips', { clipIds: [talk], at: 30 });
+    expect(splitOf(e.project, e.seq, newClipIds[0]!)?.look?.layout).toBe('stack');
   });
 
   it('gives its room to those that stay', () => {

@@ -7,6 +7,7 @@ import { currentFrame, useTransport } from '../../state/transport';
 import { filesFromDrop } from '../../state/uploads';
 import { useView } from '../../state/view';
 import { RightClick, type MenuEntry } from '../../ui';
+import { alongside } from '../pairs';
 import { TrimMark } from '../trim/TrimMark';
 import { ClipView } from './ClipView';
 import { dropFiles, dropPayload, ghostFor } from './drop';
@@ -174,6 +175,8 @@ const Row = memo(function Row({ track, fps, ppf, from, width, quiet }: RowProps)
   const focus = useProjectStore((s) => s.focus);
   const ghost = useDragUi((s) => (s.ghost?.trackId === track.id ? s.ghost : null));
   const chosen = useMemo(() => new Set(selection), [selection]);
+  const along = useSequence((s) => alongside(s, selection).join(' '));
+  const goes = useMemo(() => new Set(along.split(' ')), [along]);
   const windows = useMemo(() => transitionWindows(track), [track]);
   /** Where the transition into a clip ends. */
   const opened = useMemo(() => new Map(windows.flatMap(({ to, end }) => (to ? [[to.id, end]] : []))), [windows]);
@@ -208,6 +211,7 @@ const Row = memo(function Row({ track, fps, ppf, from, width, quiet }: RowProps)
               from={Math.max(0, Math.floor((from - x) / STEP) * STEP)}
               to={Math.min(Math.ceil(w), Math.ceil((to - x) / STEP) * STEP)}
               selected={chosen.has(clip.id)}
+              along={goes.has(clip.id)}
               lead={Math.max(0, ((opened.get(clip.id) ?? clip.start) - clip.start) * ppf)}
             />
           );

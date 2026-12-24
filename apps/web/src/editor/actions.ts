@@ -1,12 +1,12 @@
 /** What the keyboard, the toolbar and the menus do. Each action works out what the user means from the selection and playhead. */
 import {
-  allClips, clipEnd, exactFps, findClip, framesToSeconds, mainTrack, nestedIn, sequenceDuration, soundWithin, sourceSpan, withPartners, type Clip, type CommandInput, type Project, type Sequence,
+  allClips, clipEnd, copyOf, exactFps, findClip, framesToSeconds, mainTrack, nestedIn, sequenceDuration, soundWithin, sourceSpan, withPartners, type Clip, type CommandInput, type Project, type Sequence,
 } from '@cutroom/core';
 import { toast } from '../state/app';
 import { getProject, getSequence, run, runTogether, select, setFocus, undo, useProjectStore } from '../state/project';
 import { clipUnderPlayhead, currentFrame, currentSeconds, seek, useTransport } from '../state/transport';
 import { useView } from '../state/view';
-import { meant, type Meant } from './pairs';
+import { alongside, meant, toCopy, withOwn, type Meant } from './pairs';
 import type { Cut } from './panels/transitions/cuts';
 import { HEADER, MAX_ZOOM, MIN_ZOOM } from './timeline/geometry';
 import { nameMarker } from './timeline/naming';
@@ -129,8 +129,8 @@ export function slip(frames: number): void {
 }
 
 export function duplicate(): void {
-  const clipIds = selectedIds();
-  const made = clipIds.length ? run('duplicate_clips', { clipIds, ...alone() }) : null;
+  const ids = selectedIds();
+  const made = ids.length ? run('duplicate_clips', useProjectStore.getState().apart ? { clipIds: ids, alone: true } : toCopy(getProject(), getSequence(), ids)) : null;
   if (made) select(made.output.newClipIds);
 }
 
@@ -145,16 +145,16 @@ const copiedClips = (): Clip[] => clipboard?.from.tracks.flatMap((t) => t.clips)
 /** The copied clip whose look can be given to others: the picture of a shot, and not its sound, where there is one. */
 export const copiedLook = (): Clip | undefined => copiedClips().find((c) => c.kind !== 'audio') ?? copiedClips()[0];
 
-function keep(project: Project, seq: Sequence, which: (clip: Clip) => boolean): void {
-  const from = { ...seq, markers: [], tracks: seq.tracks.map((t) => ({ ...t, clips: t.clips.filter(which) })) };
+function keep(project: Project, seq: Sequence, ids: ReadonlySet<string>): void {
+  const from = { ...seq, markers: [], tracks: seq.tracks.map((t) => ({ ...t, clips: t.clips.filter((c) => ids.has(c.id)).map((c) => copyOf(project, seq, c, ids)) })) };
   clipboard = { from, sequences: nestedIn(project, from) };
 }
 
 export function copy(): void {
   const { selection, apart } = useProjectStore.getState();
-  const ids = apart ? new Set(selection) : withPartners(getSequence(), selection);
+  const ids = apart ? new Set(selection) : withOwn(getProject(), getSequence(), selection);
   if (!ids.size) return;
-  keep(getProject(), getSequence(), (c) => ids.has(c.id));
+  keep(getProject(), getSequence(), ids);
   const { length } = meant(getProject(), [...ids], apart).clips;
   toast(length === 1 ? 'Clip copied.' : `${length} clips copied.`, { life: 1500 });
 }
@@ -164,7 +164,10 @@ export function cut(): void {
   if (!clipIds.length || !run('delete_clips', { clipIds, ...alone() })) return;
   // What belonged to a shot went with it. It comes back with it where that is pasted.
   const left = new Set(allClips(getSequence()).map(({ clip }) => clip.id));
-  keep(project, seq, (c) => !left.has(c.id));
+  const gone = new Set(allClips(seq).flatMap(({ clip }) => (left.has(clip.id) ? [] : [clip.id])));
+  // Another shot in the frame came down to the place of one that was cut, and is that clip now.
+  for (const id of clipIds) if (left.has(id)) gone.delete(alongside(seq, [id]).find((other) => gone.has(other) && !clipIds.includes(other)) ?? '');
+  keep(project, seq, new Set([...gone, ...clipIds]));
 }
 
 export function paste(mode: 'place' | 'insert' | 'overwrite' = 'place'): void {

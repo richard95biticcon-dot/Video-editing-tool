@@ -32,6 +32,7 @@ import { addChapter, addMarker, canPaste, copiedLook, copy, cut, duplicate, exte
 import { meant, pickedWith } from '../pairs';
 import { askReplacement } from '../replace';
 import { fitInto, matchFrame, partFor } from '../sourceLink';
+import { splitEntry } from '../splitScreen';
 import { tidyEntries } from '../tidy';
 import { titleEntry } from '../titleStyles';
 import { openNearest } from '../trim/store';
@@ -125,6 +126,7 @@ export function clipEntries(clip: Clip, track: Track, ids: string[]): MenuEntry[
     soundWithin(clip, project.assets) && !many && { label: 'Detach audio', shortcut: 'edit.detach', run: () => void run('detach_audio', { clipId: clip.id }) },
     ...recordingEntries(clip, own),
     partEntries(own),
+    splitEntry(own),
     titleEntry(clips),
     ...behindEntries(clips),
     ...insideEntries(clips),

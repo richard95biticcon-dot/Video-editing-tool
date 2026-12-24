@@ -8,6 +8,7 @@ import { currentFrame, currentSeconds, seek } from '../../../state/transport';
 import { restingBox } from '../../inspector/clips';
 import { showGraphic } from '../../inspector/Graphic';
 import { meant } from '../../pairs';
+import { askTogether } from '../../splitScreen';
 import { spot } from '../subject';
 import type { Act, Element, Spot } from './build';
 import { MARKS } from './marks';
@@ -86,6 +87,14 @@ export async function add(element: Element, place?: Place): Promise<void> {
   if (element.made && !place) {
     select([element.made]);
     return showEnd([element.made]);
+  }
+  if (element.split) {
+    // Where it was dropped is a shot that something goes beside.
+    if (place) {
+      select([]);
+      seek(Math.round(place.at * exactFps(getSequence().fps)));
+    }
+    return askTogether(element.split.layout);
   }
   // Choosing takes a while, and the playhead can move meanwhile.
   const where = whereFor(element, place);

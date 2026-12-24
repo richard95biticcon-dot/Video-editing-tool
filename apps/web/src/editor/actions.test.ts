@@ -6,10 +6,10 @@ vi.hoisted(() => {
 });
 vi.mock('../lib/events', () => ({ onServerEvent() {}, tellServer() {}, connect() {} }));
 
-const { getProject, getSequence, run, select, setFocus, useProjectStore } = await import('../state/project');
+const { getProject, getSequence, run, select, setFocus, undo, useProjectStore } = await import('../state/project');
 const { currentFrame, seek } = await import('../state/transport');
 const { useApp } = await import('../state/app');
-const { deleteTimeline, extendToPlayhead, group, louder, nest, nudge, remove, split, toggleEnabled, toggleLink, toggleMuted, trimToPlayhead, ungroup } = await import('./actions');
+const { copy, cut, deleteTimeline, duplicate, extendToPlayhead, group, louder, nest, nudge, paste, remove, split, toggleEnabled, toggleLink, toggleMuted, trimToPlayhead, ungroup } = await import('./actions');
 
 const main = () => getSequence().tracks.find((t) => t.role === 'main')!.clips.map((c) => [c.start, clipEnd(c)]);
 const messages = () => useApp.getState().toasts.map((t) => t.title);
@@ -181,6 +181,55 @@ describe('a shot and the sound beside it', () => {
     seek(264);
     trimToPlayhead('start');
     expect([main().slice(-2), spans('voice'), currentFrame()]).toEqual([[[120, 252], [264, 360]], [[240, 360]], 264]);
+  });
+});
+
+describe('one of two shots that share the frame', () => {
+  const all = () => getSequence().tracks.flatMap((t) => t.clips);
+  const films = () => all().filter((c) => c.kind === 'video').map((c) => [c.name, c.start, clipEnd(c), c.transform.y]);
+  let [upper, lower] = ['', ''];
+  /** Alone on the timeline, each in its half. */
+  beforeEach(() => {
+    run('add_assets', { assets: ['talk', 'hands'].map((id) => makeAsset({ id, kind: 'video', name: id, duration: 60, width: 1080, height: 1920, hasAudio: true })) });
+    run('delete_clips', { clipIds: all().map((c) => c.id) });
+    [upper, lower] = ['talk', 'hands'].map((assetId, i) => run('add_clip', { assetId, from: 0, to: 4, at: 0, role: i ? 'broll' : 'main' })!.output.clipId) as [string, string];
+    run('split_screen', { clipIds: [upper, lower], layout: 'stack' });
+  });
+
+  it('is copied and pasted by itself, and fills the frame there', () => {
+    select([lower]);
+    copy();
+    expect(messages().at(-1)).toBe('Clip copied.');
+    seek(120);
+    paste();
+    expect(films().filter(([, start]) => start === 120)).toEqual([['hands', 120, 240, 0]]);
+    expect(all().filter((c) => c.kind === 'video')).toHaveLength(3);
+  });
+
+  it('is cut out with the other one left in the whole frame, and comes back alone', () => {
+    for (const [id, name, other] of [[upper, 'talk', 'hands'], [lower, 'hands', 'talk']] as const) {
+      select([id]);
+      cut();
+      expect(films(), name).toEqual([[other, 0, 120, 0]]);
+      seek(120);
+      paste();
+      expect(films(), name).toEqual(expect.arrayContaining([[other, 0, 120, 0], [name, 120, 240, 0]]));
+      undo();
+      undo();
+    }
+  });
+
+  it('is duplicated without the other, and both of them with the frame they share', () => {
+    select([lower]);
+    duplicate();
+    expect([films().length, films().filter(([name]) => name === 'hands').map((f) => f[3])]).toEqual([3, expect.arrayContaining([0])]);
+    undo();
+    select([upper, lower]);
+    duplicate();
+    const copies = useProjectStore.getState().selection.map((id) => all().find((c) => c.id === id)!);
+    expect(copies.map((c) => [c.name, Math.sign(c.transform.y)]).sort()).toEqual([['hands', expect.any(Number)], ['talk', expect.any(Number)]]);
+    expect(new Set(copies.map((c) => c.linkId)).size).toBe(1);
+    expect(copies[0]!.linkId).not.toBe(all().find((c) => c.id === upper)!.linkId);
   });
 });
 

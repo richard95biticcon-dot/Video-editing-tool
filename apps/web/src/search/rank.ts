@@ -19,7 +19,7 @@ interface Reading {
   label: string;
   names: string[];
   words: string[];
-  /** The words as written, to find several of them that belong together. */
+  /** The name and the words as written, to find several of them that belong together. */
   said: string;
   around: string[];
 }
@@ -27,7 +27,7 @@ interface Reading {
 const known = new WeakMap<Findable, Reading>();
 function read(item: Findable): Reading {
   let reading = known.get(item);
-  if (!reading) known.set(item, (reading = { label: plain(item.label), names: split(item.label), words: split(item.words ?? ''), said: ` ${split(item.words ?? '').join(' ')} `, around: [...split(item.group), ...split(item.detail ?? '')] }));
+  if (!reading) known.set(item, (reading = { label: plain(item.label), names: split(item.label), words: split(item.words ?? ''), said: [item.label, item.words ?? ''].map((text) => ` ${split(text).join(' ')} `).join('|'), around: [...split(item.group), ...split(item.detail ?? '')] }));
   return reading;
 }
 

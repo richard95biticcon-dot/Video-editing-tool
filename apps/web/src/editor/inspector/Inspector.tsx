@@ -28,6 +28,7 @@ import { CardSection, ShapeSection } from './Shape';
 import { SoundSection } from './Sound';
 import { SourceSection } from './Source';
 import { SpeedSection } from './Speed';
+import { SplitScreenSection } from './SplitScreen';
 import { TakesSection } from './Takes';
 import { TextSection } from './Text';
 import { AiSection } from './WithAi';
@@ -105,6 +106,7 @@ function ClipSections({ clips, heard }: Meant) {
       {scene && <SceneSection key={clips[0]!.id} clip={clips[0]!} scene={scene} />}
       {all('solid') && <CardSection clips={clips} />}
       {all('adjustment') && <ColorSection clips={clips} open />}
+      {footage && <SplitScreenSection clips={clips} />}
       {visible && <FrameSection clips={clips} open={!drawn && !all('adjustment')} />}
       {!listening && sound}
       {all('video') && <CameraScreenSection key={clips[0]!.assetId} clips={clips} />}

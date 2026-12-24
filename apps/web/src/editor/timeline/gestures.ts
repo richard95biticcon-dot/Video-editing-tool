@@ -1,5 +1,5 @@
 /** Everything the mouse can do on the timeline. Each drag previews by running the real command, so letting go never surprises. */
-import { allClips, clipEnd, findClip, isKeptClosed, sampleKeyframes, sourceSpan, withPartners, type Clip, type Keyframe, type Track } from '@cutroom/core';
+import { allClips, clipEnd, findClip, isKeptClosed, ownShot, sampleKeyframes, sourceSpan, withPartners, type Clip, type Keyframe, type Track } from '@cutroom/core';
 import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react';
 import { useKeyChoice } from '../../keys/store';
 import { speedText } from '../../lib/format';
@@ -11,7 +11,7 @@ import { currentFrame, seek } from '../../state/transport';
 import { useView } from '../../state/view';
 import { selectForward } from '../actions';
 import { openClip } from '../openClip';
-import { meant, pickedWith } from '../pairs';
+import { meant, pickedWith, toCopy } from '../pairs';
 import { edgeOf, joined } from '../panels/transitions/cuts';
 import { canPart, cutAt, leadAt, trimEdit, type Side, type Subject } from '../trim/cut';
 import { endPassing, showPassing } from '../trim/store';
@@ -103,7 +103,7 @@ function movingClips(e: Down, clip: Clip, track: Track, choose: boolean): Handle
   let copies: string[] = [];
   const put = (go: typeof run, to: number, mode: 'overwrite' | 'insert'): void => {
     const input = { clipIds: ids, mode, ...where };
-    const made = copying ? go('duplicate_clips', { ...input, at: secondsOf(to) }) : go('move_clips', { ...input, to: secondsOf(to) });
+    const made = copying ? go('duplicate_clips', { ...input, ...(alone ? {} : toCopy(getProject(), seq, ids)), at: secondsOf(to) }) : go('move_clips', { ...input, to: secondsOf(to) });
     if (made) copies = 'newClipIds' in made.output ? made.output.newClipIds : [];
   };
   const takeCopies = () => copies.length && select(copies);
@@ -282,7 +282,7 @@ function replaying(move: Handlers['move'], click?: () => void, trims?: Subject):
 }
 
 function slip(e: Down, clip: Clip): void {
-  select([...withPartners(getSequence(), [clip.id], false)]);
+  select([...ownShot(getProject(), getSequence(), clip)]);
   const moved = travel(e);
   gesture(e, ({ x, y }) => {
     const { speed } = clip;
@@ -293,7 +293,7 @@ function slip(e: Down, clip: Clip): void {
 
 function slide(e: Down, clip: Clip): void {
   const seq = getSequence();
-  select([...withPartners(seq, [clip.id], false)]);
+  select([...ownShot(getProject(), seq, clip)]);
   const moved = travel(e);
   const points = snapPoints(getProject(), seq, new Set([clip.id]), currentFrame()).filter((p) => p !== clip.start && p !== clipEnd(clip));
   gesture(e, ({ x, y, event }) => {

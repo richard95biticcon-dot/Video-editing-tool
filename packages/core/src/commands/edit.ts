@@ -17,7 +17,7 @@ import { RAMPS } from '../properties';
 import { rampMoment, rampOnto } from '../ramps';
 import { settleTimed } from '../repair';
 import { carryWords, wordsOver } from '../sameSound';
-import { exchange, ownShot, seenWith, showInstead } from '../splitScreen';
+import { copyOf, exchange, ownShot, seenWith, sharers, showInstead } from '../splitScreen';
 import {
   allClips, clampSpeed, clearRange, clipEnd, closeGap, consumed, extractRanges, filledPart, findClip, framesTo, freeTrack, handles, insertClip, isFree,
   momentIn, openGap, removeClip, roundOf, secondsIn, sortTrack, sourceSpan, sourceTimeAt, splitClip, trackAccepts, trimHead, trimTail, untie, withPartners, type ClipLocation,
@@ -228,12 +228,13 @@ function tellVoice(ctx: CommandContext, seq: Sequence, clip: Clip, asset: Asset,
 }
 
 /** A shot that shares the frame can go from a row without gaps by itself: one of the others comes down to its place. Gives the clip that is removed. */
-function inItsPlace(ctx: CommandContext, id: string, gone: readonly string[]): string {
+function inItsPlace(ctx: CommandContext, id: string, gone: ReadonlySet<string>): string {
   const { clip, track } = ctx.clip(id);
-  const other = isKeptClosed(ctx.seq, track) ? seenWith(ctx.seq, clip).find((at) => !gone.includes(at.clip.id) && ctx.canEdit(at.track)) : undefined;
+  const other = isKeptClosed(ctx.seq, track) ? seenWith(ctx.seq, clip).find((at) => !gone.has(at.clip.id) && ctx.canEdit(at.track)) : undefined;
   if (!other) return id;
   exchange(clip, other.clip);
   ctx.exchanged.add(clip.id);
+  if (ctx.actor === 'ai') ctx.note(`${id} shows "${clip.name}" now, and ${other.clip.id} is gone.`);
   return other.clip.id;
 }
 
@@ -769,10 +770,18 @@ export const editCommands = [
 
   command({
     name: 'delete_clips', title: 'Delete', group: 'edit',
-    description: 'Removes clips and what is linked to them. ripple "track" or "all" also closes the hole they leave.',
+    description: 'Removes clips and what is linked to them. ripple "track" or "all" also closes the hole they leave. Of shots that share the frame only those go that are named, and the others fill it.',
     input: z.object({ clipIds, ripple: ripple.default('none'), alone: alone.optional() }),
     run(ctx, input) {
-      const ids = input.alone ? new Set(input.clipIds.map((id) => inItsPlace(ctx, id, input.clipIds))) : withPartners(ctx.seq, input.clipIds);
+      const named = new Set(input.clipIds);
+      const isLeft = ({ clip }: ClipLocation): boolean => !named.has(clip.id);
+      const parting = new Set(input.clipIds.filter((id) => !ctx.clip(id).clip.groupId && sharers(ctx.project, ctx.seq, ctx.clip(id).clip).some(isLeft)));
+      const single = input.alone ? input.clipIds : [...new Set([...parting].flatMap((id) => [...ownShot(ctx.project, ctx.seq, ctx.clip(id).clip)]))];
+      const together = input.alone ? [] : withPartners(ctx.seq, input.clipIds.filter((id) => !parting.has(id)));
+      // Where one of them was, the others are seen.
+      const gone = new Set([...named, ...single]);
+      const filled = new Set(single.map((id) => inItsPlace(ctx, id, gone)));
+      const ids = new Set([...filled, ...together]);
       const doomed = [...ids].map((id) => ctx.clip(id)).map(({ clip, track }) => ({ id: clip.id, ties: [clip.linkId, clip.groupId], start: clip.start, end: clipEnd(clip), track }));
       const kept = [...withPartners(ctx.seq, [...ids], false)].filter((id) => !ids.has(id)).map((id) => ctx.clip(id).clip);
       const row = input.alone && doomed.find((d) => isKeptClosed(ctx.seq, d.track) && kept.some((c) => c.linkId === d.ties[0]) && d.track.clips.some((c) => c.start >= d.end && !ids.has(c.id)))?.track;
@@ -786,20 +795,21 @@ export const editCommands = [
       untie(allClips(ctx.seq).map(({ clip }) => clip), doomed.flatMap((d) => d.ties));
       // The sound of a shot, or the picture over a sound, still needs that time.
       const open = input.alone && kept.length > 0;
-      if (open && input.ripple !== 'none') ctx.note('The place stays open, because the rest of the shot is still there.');
-      const mode = open ? 'none' : ctx.following(doomed.map((d) => d.track), input.ripple);
+      if (open && input.ripple !== 'none' && !parting.size) ctx.note('The place stays open, because the rest of the shot is still there.');
+      const holes = open ? [] : input.alone ? doomed : doomed.filter((d) => !filled.has(d.id));
+      const mode = holes.length ? ctx.following(holes.map((d) => d.track), input.ripple) : 'none';
       const main = mainTrack(ctx.seq);
       if (mode === 'track' || mode === 'row') {
-        const rows = new Set(doomed.map((d) => d.track));
+        const rows = new Set(holes.map((d) => d.track));
         // What is linked to a clip on another track belongs to its moment and stays there.
         const stays = (clip: Clip) => mode === 'row' && [...withPartners(ctx.seq, [clip.id], false)].some((id) => !rows.has(ctx.clip(id).track));
-        for (const d of doomed.sort((a, b) => b.start - a.start)) follow(d.track, d.end, d.start - d.end, mode === 'row', stays);
+        for (const d of holes.sort((a, b) => b.start - a.start)) follow(d.track, d.end, d.start - d.end, mode === 'row', stays);
       } else if (mode === 'along') {
-        for (const d of doomed.filter((d) => d.track.id === main!.id).sort((a, b) => b.start - a.start)) for (const track of [main!, ...ctx.musicTracks()]) follow(track, d.end, d.start - d.end);
+        for (const d of holes.filter((d) => d.track.id === main!.id).sort((a, b) => b.start - a.start)) for (const track of [main!, ...ctx.musicTracks()]) follow(track, d.end, d.start - d.end);
       } else if (mode === 'all') {
         // Merge what was removed into time ranges first, so a picture and its sound close one gap, not two.
         const ranges: [number, number][] = [];
-        for (const d of doomed.sort((a, b) => a.start - b.start)) {
+        for (const d of holes.sort((a, b) => a.start - b.start)) {
           const last = ranges[ranges.length - 1];
           if (last && d.start <= last[1]) last[1] = Math.max(last[1], d.end);
           else ranges.push([d.start, d.end]);
@@ -851,7 +861,8 @@ export const editCommands = [
       const start = Math.min(...sources.map((s) => s.clip.start));
       const end = Math.max(...sources.map((s) => clipEnd(s.clip)));
       const target = input.at !== undefined ? ctx.frames(input.at) : end;
-      const copies = sources.map(({ clip, track }) => ({ track: destination(track), clip: clone(clip) }));
+      const taken = new Set(sources.map((s) => s.clip.id));
+      const copies = sources.map(({ clip, track }) => ({ track: destination(track), clip: copyOf(ctx.project, ctx.seq, clip, taken) }));
       if (input.mode === 'insert') makeRoom(ctx, copies.map((c) => c.track), target, end - start);
       const links = new Map<string, string>();
       const inRow = goesInRow(ctx, copies.map((c) => c.track), input.mode);
