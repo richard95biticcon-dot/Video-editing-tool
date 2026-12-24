@@ -10,8 +10,16 @@ import { cutAt, isSilent, LONGEST_PIECE, onTime, RATE, remark, together, wordsOf
 
 const MB = 1024 * 1024;
 
-/** `instead` is what a person can do when the model cannot be fetched. */
-async function whisper(size: WhisperSize, tell: Tell, instead = 'connect a transcription service under Settings'): Promise<Listener> {
+/** The graphics card is many times faster. A program that only pretends to be one is slower than the processor. */
+async function hasCard(): Promise<boolean> {
+  type Card = { info?: { architecture?: string; isFallbackAdapter?: boolean } };
+  const card = await (navigator as Navigator & { gpu?: { requestAdapter: () => Promise<Card | null> } }).gpu?.requestAdapter().catch(() => null);
+  return !!card && !card.info?.isFallbackAdapter && card.info?.architecture !== 'swiftshader';
+}
+
+/** `onCard` says whether the graphics card may be used, `instead` what a person can do when the model cannot be fetched. */
+async function whisper(size: WhisperSize, onCard: boolean, tell: Tell, instead = 'connect a transcription service under Settings'): Promise<Listener> {
+  const card = onCard && (await hasCard());
   const { env, pipeline, Tensor } = await import('@huggingface/transformers');
   env.cacheKey = MODEL_CACHE;
   env.allowLocalModels = false;
@@ -19,10 +27,9 @@ async function whisper(size: WhisperSize, tell: Tell, instead = 'connect a trans
   // Without this the library fetches its engine from a public server. Ours comes with the app.
   const here = (path: string) => new URL(path, location.href).href;
   env.backends.onnx.wasm!.wasmPaths = { mjs: here(wasmLoader), wasm: here(wasm) };
-  const gpu = !!(await (navigator as Navigator & { gpu?: { requestAdapter: () => Promise<unknown> } }).gpu?.requestAdapter().catch(() => null));
   const parts = new Map<string, [number, number]>();
   const listen = await pipeline('automatic-speech-recognition', `onnx-community/whisper-${size}_timestamped`, {
-    ...(gpu ? { device: 'webgpu' as const, dtype: { encoder_model: 'fp32', decoder_model_merged: 'q4' } as const } : { device: 'wasm' as const, dtype: 'q8' as const }),
+    ...(card ? { device: 'webgpu' as const, dtype: { encoder_model: 'fp32', decoder_model_merged: 'q4' } as const } : { device: 'wasm' as const, dtype: 'q8' as const }),
     progress_callback: (event) => {
       if (event.status !== 'progress') return;
       parts.set(event.file, [event.loaded, event.total]);
@@ -52,10 +59,14 @@ async function whisper(size: WhisperSize, tell: Tell, instead = 'connect a trans
     const inputs = (await processor!(samples)) as object;
     const answer = (await model.generate({ ...inputs, decoder_input_ids: new Tensor('int64', [BigInt(start)], [1, 1]), max_new_tokens: 1 } as never)) as InstanceType<typeof Tensor>;
     const last = Number((answer.data as BigInt64Array).at(-1));
-    return Object.entries(ids).find(([, id]) => id === last)?.[0].replace(/[<|>]/g, '') ?? 'en';
+    const found = Object.entries(ids).find(([, id]) => id === last);
+    if (card && !found) throw new Error('The model did not answer with a language.');
+    return found?.[0].replace(/[<|>]/g, '') ?? 'en';
   };
   const words = async (samples: Float32Array, spoken: string): Promise<Heard['words']> => {
     const { chunks = [] } = (await listen(samples, { language: spoken, task: 'transcribe', return_timestamps: 'word' })) as { chunks?: Heard['words'] };
+    // A card that calculates wrongly answers with the first entry of the vocabulary, over and over.
+    if (card && /^[!\s]{4,}$/.test(chunks.map(({ text }) => text).join(''))) throw new Error('The model heard nothing but exclamation marks.');
     return chunks;
   };
   return { language, knows: (code) => `<|${code}|>` in ids, words };
@@ -130,16 +141,16 @@ export async function transcribe(url: string, listener: Listener, language: stri
 
 /** Kept between the short things that somebody says to the app, one after the other. */
 let ready: Promise<Listener> | null = null;
-const prepared = (tell: Tell): Promise<Listener> => (ready ??= whisper('base', tell, 'type it').catch((error: unknown) => {
+const prepared = (onCard: boolean, tell: Tell): Promise<Listener> => (ready ??= whisper('base', onCard, tell, 'type it').catch((error: unknown) => {
   ready = null;
   throw error;
 }));
 
 const jobs = {
-  transcribe: async (tell: Tell, url: string, size: WhisperSize, language: string | undefined) => transcribe(url, await whisper(size, tell), language, tell),
-  prepare: async (tell: Tell): Promise<void> => void (await prepared(tell)),
+  transcribe: async (tell: Tell, onCard: boolean, url: string, size: WhisperSize, language: string | undefined) => transcribe(url, await whisper(size, onCard, tell), language, tell),
+  prepare: async (tell: Tell, onCard: boolean): Promise<void> => void (await prepared(onCard, tell)),
   /** `reads` are the languages of the person, the first one first. */
-  hear: async (tell: Tell, samples: Float32Array, reads: string[]) => remark(samples, await prepared(tell), reads),
+  hear: async (tell: Tell, onCard: boolean, samples: Float32Array, reads: string[]) => remark(samples, await prepared(onCard, tell), reads),
 };
 
 export type SpeechJobs = typeof jobs;

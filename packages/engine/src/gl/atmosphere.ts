@@ -77,7 +77,7 @@ void main() {
     vec2 wide = shownSize(mix(0.8, 1.9, near));
     // A drop is brighter in front, where it falls, and fades behind.
     float along = clamp((d.y + half_) / (2.0 * half_), 0.0, 1.0);
-    float streak = (1.0 - smoothstep(wide.x * 0.3, wide.x * 1.3, abs(d.x))) * step(abs(d.y), half_) * along * smoothstep(1.0, 0.94, along);
+    float streak = (1.0 - smoothstep(wide.x * 0.3, wide.x * 1.3, abs(d.x))) * step(abs(d.y), half_) * along * (1.0 - smoothstep(0.94, 1.0, along));
     clear *= 1.0 - streak * sqrt(wide.y) * filled(id) * mix(0.26, 0.5, near);
   }
   // Rain takes a little light and colour out of what lies behind it.
@@ -127,7 +127,8 @@ void main() {
     float clock = uTime * uSpeed * (0.5 + 0.7 * rand(id)) + rand(id + ivec3(0, 0, 10)) * 9.0;
     int turn = int(floor(clock));
     ivec3 now = id + ivec3(0, 0, 100 + turn * 7);
-    float blink = pow(sin(fract(clock) * 3.14159), 4.0) * filled(now);
+    float wave = sin(fract(clock) * 3.14159);
+    float blink = wave * wave * wave * wave * filled(now);
     if (blink <= 0.0) continue;
     float large = rand(now + ivec3(0, 0, 1));
     float arm = mix(16.0, 58.0, large * large) * uStar * (0.6 + 0.4 * blink);
@@ -209,7 +210,8 @@ void main() {
     vec2 phase = vec2(rand(id + ivec3(0, 0, 40)), rand(id + ivec3(0, 0, 50))) * 6.2832;
     vec2 d = (fract(q) - 0.5 - (vec2(rand(id + ivec3(0, 0, 20)), rand(id + ivec3(0, 0, 30))) - 0.5) * 0.5 - sin(uTime * uSpeed * 0.5 + phase) * 0.09) * cell;
     // It shines while it turns towards the light.
-    float shine = 0.25 + 0.75 * pow(0.5 + 0.5 * sin(uTime * uSpeed * (0.5 + 1.3 * rand(id + ivec3(0, 0, 60))) + phase.x), 2.0);
+    float turned = 0.5 + 0.5 * sin(uTime * uSpeed * (0.5 + 1.3 * rand(id + ivec3(0, 0, 60))) + phase.x);
+    float shine = 0.25 + 0.75 * turned * turned;
     light += uColor * (1.0 - smoothstep(size.x * 0.1, size.x * 1.2, length(d))) * size.y * filled(id) * shine * mix(3.4, 0.85, sqrt(near));
   }
   outColor = dithered(vec4(lit(c, light), c.a));

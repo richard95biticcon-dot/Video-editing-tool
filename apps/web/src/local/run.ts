@@ -30,6 +30,25 @@ export async function once<R, T>(remote: { end: (reason?: unknown) => void } & R
   }
 }
 
+/** What the graphics card of this computer has failed at. */
+const beyondCard = new Set<string>();
+
+/**
+ * Has a model work on the graphics card, and when that goes wrong, all over again without it: slower, but it works everywhere. Every try needs a worker of
+ * its own, because a library may answer with its first failure for good. `what` names the kind of work.
+ */
+export async function fastest<T>(what: 'covers' | 'faces' | 'people' | 'speech', { progress }: Pick<Work, 'progress'>, ask: (onCard: boolean) => Promise<T>): Promise<T> {
+  const onCard = !beyondCard.has(what);
+  try {
+    return await ask(onCard);
+  } catch (error) {
+    if (!onCard || !(error instanceof ApiFailure) || error.code !== 'browser') throw error;
+    beyondCard.add(what);
+    progress(null, 'That did not work here. Trying another way, which takes longer');
+    return ask(false);
+  }
+}
+
 export const pictures = (): Remote<PictureJobs> => connect<PictureJobs>(new Worker(new URL('./pictures.worker.ts', import.meta.url), { type: 'module' }), explain('Cutting out'));
 export const faces = (): Remote<FaceJobs> => connect<FaceJobs>(new Worker(new URL('./faces.worker.ts', import.meta.url), { type: 'module' }), explain('Looking for faces'));
 export const glances = (): Remote<GlanceJobs> => connect<GlanceJobs>(new Worker(new URL('./glance.worker.ts', import.meta.url), { type: 'module' }), explain('Looking for a cover'));

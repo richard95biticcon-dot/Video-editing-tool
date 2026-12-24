@@ -813,7 +813,7 @@ const EFFECT_PROGRAMS: Record<string, Program> = {
       return out;
     },
   },
-  vignette: simple(VIGNETTE, (p) => ({ uStart: 0.25 + p('size') * 0.9 - p('softness') * 0.75, uEnd: 0.25 + p('size') * 0.9 + p('softness') * 0.85 })),
+  vignette: simple(VIGNETTE, (p) => ({ uStart: 0.25 + p('size') * 0.9 - p('softness') * 0.75, uEnd: 0.251 + p('size') * 0.9 + p('softness') * 0.85 })),
   'light-leak': simple(LEAK, (p) => ({ uHue: p('hue'), uSpeed: p('speed') })),
   flash: simple(FLASH, (p, fx) => ({ uLight: p('amount') * (1 - fraction(fx.time / p('period'))) ** 4 })),
 

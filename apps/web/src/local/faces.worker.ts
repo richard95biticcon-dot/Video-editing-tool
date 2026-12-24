@@ -3,7 +3,7 @@ import { FaceDetector, FaceLandmarker } from '@mediapipe/tasks-vision';
 import type { FaceTrack, Range } from '@cutroom/core';
 import { CanvasSink } from 'mediabunny';
 import { Refusal, serve, type Tell } from './calls';
-import { fastest, files, modelAt } from './mediapipe';
+import { files, modelAt, ready } from './mediapipe';
 import { loadModel } from './models';
 import { distinct, trackFaces, type Face } from './track';
 import { CutFinder, openFilm } from './video';
@@ -15,19 +15,20 @@ const MOUTHS = 4;
 
 type Look = (frame: OffscreenCanvas) => Face[];
 
-async function start(tell: Tell): Promise<Look> {
+async function start(tell: Tell, onCard: boolean): Promise<Look> {
   const what = 'finding faces';
-  const delegate = fastest();
-  const detector = await FaceDetector.createFromOptions(files, {
+  const detector = await ready(onCard, async ({ delegate, canvas }) => FaceDetector.createFromOptions(files, {
     baseOptions: { modelAssetBuffer: await loadModel(modelAt('face_detector/blaze_face_full_range/float16/1/blaze_face_full_range.tflite'), what, tell), delegate },
+    canvas,
     runningMode: 'IMAGE',
     minDetectionConfidence: 0.55,
-  });
-  const mouths = await FaceLandmarker.createFromOptions(files, {
+  }), (model, drawing) => model.detect(drawing).detections.length > 0);
+  const mouths = await ready(onCard, async ({ delegate, canvas }) => FaceLandmarker.createFromOptions(files, {
     baseOptions: { modelAssetBuffer: await loadModel(modelAt('face_landmarker/face_landmarker/float16/1/face_landmarker.task'), what, tell), delegate },
+    canvas,
     runningMode: 'IMAGE',
     outputFaceBlendshapes: true,
-  });
+  }), (model, drawing) => model.detect(drawing).faceBlendshapes.length > 0);
   const part = new OffscreenCanvas(1, 1);
   const cut = (frame: OffscreenCanvas, x: number, y: number, size: number, to: number) => {
     part.width = part.height = to;
@@ -38,7 +39,7 @@ async function start(tell: Tell): Promise<Look> {
   return (frame) => {
     const { width, height } = frame;
     const found = (image: OffscreenCanvas, left: number, top: number): Face[] =>
-      detector.detect(image).detections.flatMap(({ boundingBox: box, categories }) =>
+      detector.model.detect(image).detections.flatMap(({ boundingBox: box, categories }) =>
         box ? [{ x: (left + box.originX + box.width / 2) / width, y: (top + box.originY + box.height / 2) / height, w: box.width / width, h: box.height / height, score: categories[0]?.score ?? 0 }] : [],
       );
     // The model sees a small square. Looking at overlapping squares as well finds faces that are small in a wide picture.
@@ -49,17 +50,19 @@ async function start(tell: Tell): Promise<Look> {
     if (faces.length > 1) {
       for (const face of faces.slice(0, MOUTHS)) {
         const size = 1.6 * Math.max(face.w * width, face.h * height);
-        const [shape] = mouths.detect(cut(frame, face.x * width - size / 2, face.y * height - size / 2, size, 256)).faceBlendshapes;
+        const [shape] = mouths.model.detect(cut(frame, face.x * width - size / 2, face.y * height - size / 2, size, 256)).faceBlendshapes;
         const open = shape?.categories.find((c) => c.categoryName === 'jawOpen')?.score;
         if (open !== undefined) face.open = open;
       }
     }
+    detector.awake();
+    mouths.awake();
     return faces;
   };
 }
 
 const jobs = {
-  still: async (tell: Tell, url: string): Promise<FaceTrack> => {
+  still: async (tell: Tell, onCard: boolean, url: string): Promise<FaceTrack> => {
     const response = await fetch(url);
     const bitmap = await createImageBitmap(await response.blob()).catch(() => {
       throw new Refusal('Your browser cannot open this picture.', 'Save it as PNG or JPEG and import it again.');
@@ -67,14 +70,14 @@ const jobs = {
     const scale = Math.min(1, LONGEST / Math.max(bitmap.width, bitmap.height));
     const frame = new OffscreenCanvas(Math.round(bitmap.width * scale), Math.round(bitmap.height * scale));
     frame.getContext('2d')!.drawImage(bitmap, 0, 0, frame.width, frame.height);
-    const look = await start(tell);
+    const look = await start(tell, onCard);
     return { interval: 1, samples: trackFaces([look(frame)], []) };
   },
 
   /** `scenes` holds the cuts the server found, `ranges` the parts to look at, in order and apart from each other. Both in seconds. */
-  film: async (tell: Tell, url: string, duration: number, scenes: readonly number[], ranges: Range[]): Promise<FaceTrack> => {
+  film: async (tell: Tell, onCard: boolean, url: string, duration: number, scenes: readonly number[], ranges: Range[]): Promise<FaceTrack> => {
     const film = await openFilm(url);
-    const look = await start(tell);
+    const look = await start(tell, onCard);
     const count = Math.max(1, Math.ceil(duration / EVERY));
     const { displayWidth: width, displayHeight: height } = film.track;
     const scale = Math.min(1, LONGEST / Math.max(width, height));

@@ -1,7 +1,7 @@
 /** Looks through the open timeline for frames that would work as its cover. */
 import { chooseCovers, coverMoments, COVERS, hasFootage, nearbyMoments, productsAt, quietStretches, type CoverLook, type CoverOffer, type Sequence } from '@cutroom/core';
 import { ApiFailure } from '../../lib/api';
-import { glances, once } from '../../local/run';
+import { fastest, glances, once } from '../../local/run';
 import { getProject, getSequence } from '../../state/project';
 import type { Work } from '../../state/tasks';
 import { coverPixels } from './picture';
@@ -40,8 +40,8 @@ export async function findCovers({ signal, progress }: Work): Promise<Covers> {
   const stretches = quietStretches(project, seq);
   const moments = coverMoments(stretches, fps);
   if (!moments.length) throw new ApiFailure('no_picture', 'Nothing on this timeline can be seen for long enough.', 'Put footage or a picture on it, or choose the moment yourself.', 0);
-  return once(glances(), { signal, progress }, async ({ call }) => {
-    const blind = await call('prepare', [], progress);
+  return fastest('covers', { progress }, (onCard) => once(glances(), { signal, progress }, async ({ call }) => {
+    const blind = await call('prepare', [onCard], progress);
     const looks: CoverLook[] = [];
     const lookAt = async (frames: number[], from: number, to: number) => {
       const inOrder = [...new Set(frames)].filter((frame) => looks.every((l) => l.frame !== frame)).sort((a, b) => a - b);
@@ -59,5 +59,5 @@ export async function findCovers({ signal, progress }: Work): Promise<Covers> {
     const found = { offers, blind, width, height };
     known.set(tracks, found);
     return found;
-  });
+  }));
 }

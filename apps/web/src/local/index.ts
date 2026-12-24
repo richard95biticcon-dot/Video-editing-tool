@@ -3,7 +3,7 @@ import type { Appearance, Asset, FaceBox, FaceTrack, FlatSighting, Range, ShakeT
 import { ApiFailure } from '../lib/api';
 import { clock } from '../lib/format';
 import type { Work } from '../state/tasks';
-import { faces, filmOf, matte, once, pictures, seeing, speech, stillOf, things } from './run';
+import { faces, fastest, filmOf, matte, once, pictures, seeing, speech, stillOf, things } from './run';
 import type { Followed } from './reading';
 import type { Snapped } from './snap';
 
@@ -13,7 +13,7 @@ export type WhisperSize = 'tiny' | 'base' | 'small';
 export async function transcribeHere(asset: Asset, { language, size = 'base' }: { language?: string; size?: WhisperSize }, work: Work): Promise<Transcript> {
   const url = asset.files.audio ?? asset.files.original;
   if (!asset.hasAudio || !url) throw new ApiFailure('silent', `"${asset.name}" has no sound to transcribe.`, 'Choose a video or sound file with speech in it.', 0);
-  const found = await once(speech(), work, ({ call }) => call('transcribe', [url, size, language], work.progress));
+  const found = await fastest('speech', work, (onCard) => once(speech(), work, ({ call }) => call('transcribe', [onCard, url, size, language], work.progress)));
   return { assetId: asset.id, provider: `local/whisper-${size}`, ...found };
 }
 
@@ -55,7 +55,7 @@ export async function cutOutObject(asset: Asset, points: CutPoint[], work: Work)
 /** Separates people from the background of a video, or of a part of it. Returns a grayscale H.264 MP4 whose frames have the same times as the picture. */
 export async function mattePerson(asset: Asset, work: Work, part?: Range): Promise<Blob> {
   const { full, proxy } = filmOf(asset);
-  return once(matte(), work, ({ call }) => call('matte', [full, proxy, part], work.progress));
+  return fastest('people', work, (onCard) => once(matte(), work, ({ call }) => call('matte', [onCard, full, proxy, part], work.progress)));
 }
 
 const cutsOf = ({ scenes }: Asset): readonly number[] => scenes ?? [];
@@ -115,9 +115,9 @@ function inPicture(asset: Asset): { ask: Ask; end: () => void } {
 
 /** Where faces are and how much each mouth moves, for reframing that follows whoever speaks. In a video only these parts are looked at. */
 export async function findFaces(asset: Asset, work: Work, parts: Range[]): Promise<FaceTrack> {
-  if (asset.kind === 'image') return once(faces(), work, ({ call }) => call('still', [stillOf(asset)], work.progress));
+  if (asset.kind === 'image') return fastest('faces', work, (onCard) => once(faces(), work, ({ call }) => call('still', [onCard, stillOf(asset)], work.progress)));
   const { full, proxy } = filmOf(asset);
-  return once(faces(), work, ({ call }) => call('film', [proxy ?? full, asset.duration, asset.scenes ?? [], parts], work.progress));
+  return fastest('faces', work, (onCard) => once(faces(), work, ({ call }) => call('film', [onCard, proxy ?? full, asset.duration, asset.scenes ?? [], parts], work.progress)));
 }
 
 

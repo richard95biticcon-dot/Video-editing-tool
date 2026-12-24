@@ -1,7 +1,7 @@
 /** Writes down what somebody says to the app, with the free speech model. It stays ready for a while, so that the next sentence is written at once. */
 import { wordsText } from '@cutroom/core';
 import type { Tell } from './calls';
-import { speech } from './run';
+import { fastest, speech } from './run';
 import { RATE } from './speech';
 
 /** Milliseconds without a word after which the memory of the model is free again. */
@@ -33,7 +33,7 @@ async function using<T>(work: (remote: ReturnType<typeof speech>) => Promise<T>)
 }
 
 /** Gets the model while the person is still speaking. */
-export const prepareToHear = (progress: Tell['progress']): Promise<void> => using((remote) => remote.call('prepare', [], progress));
+export const prepareToHear = (progress: Tell['progress']): Promise<void> => fastest('speech', { progress }, (onCard) => using((remote) => remote.call('prepare', [onCard], progress)));
 
 /** Languages that the model has another name for than the browser. */
 const NAMES: Record<string, string> = { nb: 'no', fil: 'tl' };
@@ -50,5 +50,5 @@ async function samplesOf(recording: Blob): Promise<Float32Array> {
 /** What was said in a recording of the microphone. Empty when there was nothing to hear. */
 export async function hear(recording: Blob, progress: Tell['progress']): Promise<string> {
   const samples = await samplesOf(recording);
-  return wordsText(await using((remote) => remote.call('hear', [samples, reads()], progress)));
+  return wordsText(await fastest('speech', { progress }, (onCard) => using((remote) => remote.call('hear', [onCard, samples, reads()], progress))));
 }

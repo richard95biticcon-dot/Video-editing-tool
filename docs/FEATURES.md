@@ -229,7 +229,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Keyframe any setting, with easing | Animate effects over time | Every number | `set_keyframes` | must | Built |
 | Graph editor | Shape motion by curve | Curve editor for every step | `set_keyframes` with easing | should | Built |
 | Saved effect presets | Reuse a look | Looks and sets of effects are kept under "Yours" in the Effects panel | `save_to_shelf`, `use_from_shelf` | should | Built |
-| In, out and loop animations | One-click entrances and exits | 27 motions | `set_motion` | must | Built |
+| In, out and loop animations | One-click entrances and exits | 28 motions | `set_motion` | must | Built |
 | Blur a face or number plate | Privacy | Follow something: blur, pixelate or cover it wherever it goes. Hide faces: everybody, or only those you choose. The face finder has not run on real footage here | `follow_thing`, `hide_faces`, `follow_rest` | should | Built |
 | Social effects | Glitch, shake, VHS, light leak | Glitch, shake, VHS, light leak | `add_effect` | should | Built |
 | Weather and particles | Snow, rain, sparks over the picture | Effects, Atmosphere: snow, rain, mist, confetti, sparkle, soft lights, embers and dust, each with its amount, size and speed. They fall on through every cut | `add_effect` | could | Built |

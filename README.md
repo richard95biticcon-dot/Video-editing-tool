@@ -3,7 +3,7 @@
 An AI-driven video editor for two jobs: short clips cut from long recordings, and ads. Everything you can do by hand on the timeline, the AI can do
 too, and you can take over at any point. It runs on your own computer, with your own API keys.
 
-It is being built. `docs/STATUS.md` says what works today.
+It is being built. `docs/STATUS.md` says what works today, and `docs/GUIDE.md` how to make an ad, clips and everything else with it.
 
 ## Set up on a Mac
 

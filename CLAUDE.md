@@ -38,7 +38,7 @@ in the environment, never in the repo. Projects are saved in `data/` (or `CUTROO
 | `apps/server` | Hono server on 127.0.0.1: files, ffmpeg, jobs, projects, exports; `ai/` holds keys, prices, budget, vendors and the Claude proxy; `outside/` other assistants. Seams in `contracts.ts` |
 | `apps/web` | React 19 + Vite. `editor/` timeline, preview, panels, inspector; `studios/` ads and clips; `ai/` generation and the copilot (`ai/agent/`); `state/`; `ui/` controls; `kit/` media and model controls; `local/` AI that runs in the browser; `review/` the check; `export/`; `films/` sections drawn ahead; `casting/` people for ads; `repairs/`, `sounds/`, `record/`; `foreign/` timelines of other programs; `documents/` briefs and other papers; `shelf/`, `clients/`, `brandkit/` what is kept for every project; `search/`, `keys/`, `macros/` |
 | `tools/standin` | A stand-in server with three filled projects, and `npm run look` for pictures of a page |
-| `docs` | Status, scope, research with sources, and the brief of every part |
+| `docs` | Status, scope, a guide for whoever makes videos with it, research with sources, and the brief of every part |
 
 ## How it hangs together
 

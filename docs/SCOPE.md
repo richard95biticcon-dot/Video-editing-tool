@@ -3,7 +3,7 @@
 What gets built, how it fits together, in which phases, and when a phase counts as done. Written 22 December 2026, with the numbers of 23 December.
 
 - Where every part stands today: [`STATUS.md`](STATUS.md)
-- All 348 features one by one, by hand and with AI: [`FEATURES.md`](FEATURES.md)
+- All 358 features one by one, by hand and with AI: [`FEATURES.md`](FEATURES.md)
 - Facts with sources: [`research/`](research)
 
 ## 1. What it is
@@ -42,9 +42,9 @@ Done when a one-hour recording gives ten clips that need no more than small corr
 | - | - | - |
 | Product | Fills in the product, drops pictures, gives an address | Reads the page: name, price, claims, reviews, pictures. A person says yes to each |
 | Pictures | Picks and orders them | Removes the background, puts the product in a new scene |
-| Angles | Chooses who the ad speaks to and why they would care | Suggests angles from a library of 24, filled in for this product |
+| Angles | Chooses who the ad speaks to and why they would care | Suggests angles from a library of 25, filled in for this product |
 | Hooks | Picks, writes, scores | Writes variations on 79 proven patterns: what is said, shown and written in the first three seconds |
-| Script | Edits line by line, sees the length in seconds | Writes in one of 18 structures, keeps to claims that were confirmed |
+| Script | Edits line by line, sees the length in seconds | Writes in one of 19 structures, keeps to claims that were confirmed |
 | Storyboard | Puts real footage, stock or AI shots on each line | Suggests footage for each line, makes the missing shots |
 | Voice | Records, or picks a voice | Speaks every hook and script; an AI presenter if wanted |
 | Variations | Chooses hooks × scripts × voices × shapes | Builds every combination as its own editable timeline |
@@ -55,8 +55,8 @@ Done when a product address and a folder of footage give twelve different ads th
 
 ## 4. The editor
 
-Seventeen groups of features, measured against Premiere Pro, DaVinci Resolve and CapCut. Today: **317 built, 8 partly built, 10 not yet, 13 left out on
-purpose.** All 131 features that clips and ads cannot do without are built.
+Seventeen groups of features, measured against Premiere Pro, DaVinci Resolve and CapCut. Today: **327 built, 10 partly built, 8 not yet, 13 left out on
+purpose.** All 132 features that clips and ads cannot do without are built.
 
 | Group | What it has to do |
 | - | - |
@@ -67,7 +67,7 @@ purpose.** All 131 features that clips and ads cannot do without are built.
 | Layout | Shapes 9:16, 4:5, 1:1, 16:9, 2:3; follow people; blurred background; safe areas of every platform |
 | Layers | 18 ways of blending, masks, green screen, cut-outs of people and products |
 | Colour | Correction, wheels, curves, eight colour ranges, looks, `.cube` files |
-| Effects and motion | 33 effects, 27 motions, points in time with a curve editor |
+| Effects and motion | 41 effects, 28 motions, points in time with a curve editor |
 | Cuts | 18 transitions, on one cut or on all |
 | Text | 15 styles, shapes, badges, buttons, name labels, your own fonts, brand kit |
 | Captions | Word by word, 13 styles, picked-out words, spellings, translation, files in and out |

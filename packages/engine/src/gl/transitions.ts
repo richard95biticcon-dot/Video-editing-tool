@@ -334,7 +334,7 @@ void main() {
   float fine = clouds(q * 2.3 + vec2(-t * 2.6, -t * 0.9), 8);
   float d = uv.x + (uv.y - 0.5) * 0.4 + (broad - 0.5) * 1.1 + (fine - 0.5) * 0.28 - mix(-0.75, 1.75, t);
   // The front crosses the frame, and at the middle it covers everything while the shots change behind it.
-  float heat = (exp(-d * d * 3.2) * smoothstep(0.0, 0.35, power) * 0.85 + pow(power, 4.0) * 0.62) * (0.45 + 1.1 * fine);
+  float heat = (exp(-d * d * 3.2) * smoothstep(0.0, 0.35, power) * 0.85 + power * power * power * power * 0.62) * (0.45 + 1.1 * fine);
   vec4 c = mix(from(vPos), to(vPos), 1.0 - smoothstep(-0.1, 0.1, d + (0.5 - t) * 0.8));
   vec3 light = vec3(0.82, 0.09, 0.02) * smoothstep(0.02, 0.45, heat);
   light = mix(light, vec3(1.0, 0.4, 0.05), smoothstep(0.3, 0.75, heat));

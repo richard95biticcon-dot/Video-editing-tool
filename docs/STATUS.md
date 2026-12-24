@@ -1,6 +1,6 @@
 # Status
 
-Updated 23 December 2026. Read this first when carrying on, and update it whenever a piece is finished.
+Updated 24 December 2026. Read this first when carrying on, and update it whenever a piece is finished.
 
 **In one line:** the whole tool is there and works from start to finish on a Linux computer without any key: a recording becomes finished clips, a
 product becomes a set of ads, both open in the editor, and exported files are right. What nobody has done yet is run it on a Mac and with real API keys.
@@ -13,10 +13,10 @@ All of these are written, tested, and looked at in the page. "Not tried" is what
 
 | Part | Where | Not tried, or known to be missing |
 | - | - | - |
-| Project document, 201 edits, undo, captions, looks, transitions, building ads and clips | `packages/core` | |
-| Marketing library: 79 hooks, 24 angles, 18 structures, 49 shots, 25 calls to action, 17 placements, 65 rules | `packages/core/src/marketing` | Rules and placements are of December 2026 and age |
+| Project document, 208 edits, undo, captions, looks, transitions, building ads and clips | `packages/core` | |
+| Marketing library: 79 hooks, 25 angles, 19 structures, 49 shots, 25 calls to action, 17 placements, 65 rules | `packages/core/src/marketing` | Rules and placements are of December 2026 and age |
 | Picture engine, decoding, sound, playback, export | `packages/engine` | Only tried with software graphics, where an export runs at 3 to 11 frames a second. A real graphics card should be far quicker, but nobody has measured it |
-| Media server: files, folders, smooth copies, projects, tasks, exports | `apps/server/src` | macOS and Windows |
+| Media server: files, folders, smooth copies, projects, tasks, exports | `apps/server/src` | macOS and Windows, see "The seventh round" for what was done for a Mac without one |
 | Keys, prices, limits, 90 models (79 of six services, 11 free ones on this computer), the Claude proxy, built-in sounds, music and scratch voice | `apps/server/src/ai` | Every real service. Requests follow the documentation and pass against strict stand-ins |
 | Free models in the browser: words, people, faces, plain backgrounds, anything somebody clicks on | `apps/web/src/local` | Words (Whisper) ran here with the smallest model on 47 seconds of real speech; the app downloads the next size up. People cut-outs have soft edges and fail on a white backdrop |
 | Timeline, preview, shortcuts, menus | `apps/web/src/editor` | |
@@ -106,19 +106,56 @@ and one timeline was cut only by hand, the way somebody from Premiere would.
 | Translated ads and clips say when their original has changed, and only what is new is translated and spoken again. The sentence that something was made with AI is in the language of the video | `core/src/{again,heardAgain}.ts`, `web/src/ai/dub.ts`, `web/src/review/openness.ts` | Finished. Nobody who speaks these languages has read the sentences |
 | One project in two windows: what is done in one arrives in the other | `core/src/reunite.ts`, `web/src/state/project.ts` | Finished |
 
+## The seventh round: what a shop and a phone bring along, and the Mac
+
+Two more people who had never seen the app: a small shop that has photos of a candle and no key, and somebody with a folder of phone videos and a song. Then the
+papers that jobs come with, and everything a Mac does differently.
+
+| Part | Where | State |
+| - | - | - |
+| Ads for a small shop: angles, hooks, words and reviews that fit what it sells, prices, a last day for orders, photos to the edge, titles that keep clear of the thing | `web/src/studios/ads/craft`, `web/src/brandkit/shop.ts`, `core/src/reviews.ts` | Finished, on one made-up shop. The words on the screen that go on from the voice begin with a small letter, and the post texts of one test are all the same |
+| "Cut to music": a folder of films becomes a video on the beat, with the best seconds of each, sorted by the time they were filmed | `web/src/editor/montage`, `web/src/ai/rhythm.ts`, `core/src/{montage,beatTimes}.ts` | Finished. What moves in a shot and which seconds are best was tuned on drawn films. Filming times of a real camera were not seen |
+| Documents: briefs, scripts, brand guides and reviews as Word, PowerPoint, PDF and text. A finished script becomes ads with its own hooks | `web/src/lib/{docs,pdf,zip,xml}.ts`, `web/src/documents`, `web/src/studios/ads/{reading.ts,steps/ReadDialog.tsx}` | Finished, on papers made for the purpose. Photos are taken out of a PDF only when they lie in it as JPEG. Text that runs from right to left counts as not readable |
+| Tables: Excel files wherever a table is taken, one ad per row that finds its own columns, the results of the ad account | `web/src/lib/{table,xlsx}.ts`, `web/src/editor/table` | Finished. No price list of a real shop was at hand |
+| The sheet of the own ad account (Meta, TikTok, Google) filled in with the finished ads | `web/src/export/{pattern,filling}.ts`, `AccountPage.tsx` | Finished, on sheets made up from what the platforms write about them. Nothing was uploaded |
+| Split screen: two to four shots at once, by hand and by the copilot | `core/src/splitScreen.ts`, `core/src/commands/{splitScreen,keepSplit}.ts`, `web/src/editor/{splitScreen.ts,inspector/SplitScreen.tsx,preview/tiles.ts}` | Finished |
+| A route on a map or photo, falling snow and lights, 31 built-in sounds | `core/src/commands/route.ts`, `web/src/editor/panels/elements`, `server/src/ai/local` | Finished. The sounds are computed, and nobody has listened to them |
+| Photos of cameras (CR3, NEF, ARW, DNG and others) | `server/src/raw.ts`, `core/src/cameraFiles.ts` | Finished, on files built for the purpose. The finished picture that lies in such a file is used, not its raw data. RAW video cannot be opened |
+| "Compare now": every paid model against what its service publishes today, free of charge, before anybody pays | `server/src/ai/published`, `web/src/settings/{Published.tsx,findings.ts}` | Finished, against pretend services. HeyGen publishes nothing to compare with; of OpenAI and Google only the names of the models can be compared |
+| The free voice: choose among the voices of the computer; it knows which language a line is in | `server/src/ai/local/{speakers,speech}.ts`, `core/src/language.ts`, `web/src/ai/fitting.ts` | Finished. The voices of a Mac were never heard: its list was typed from memory. Apple allows them for personal use only, so they stay a stand-in for a real one |
+| The preview comes closer: pinch, wheel, keys, the View menu | `web/src/editor/preview/near.ts`, `web/src/lib/wheel.ts` | Finished. A real trackpad was not at hand |
+| The search understands whole sentences ("make it faster", "get rid of the noise"); messages keep away from the work | `web/src/search/rank.ts`, `web/src/ui/quiet.ts` | Finished |
+| Undo is still there after a reload, for six days; every timeline opens where it was left; steps are small | `core/src/{patch,history}.ts`, `web/src/state/{steps,left}.ts` | Finished, in Chromium. An edit less than a second before the reload can cost the steps, not the edit |
+
+**The Mac.** Two pairs of files differed only in capitals, and on a Mac the app did not even build. `apps/server/src/names.test.ts` now fails when that happens again.
+What else is different there was gone through by reading and imitating: which browser opens, Control-click, letters typed with Option, keys that macOS keeps for
+itself, folders that belong to iCloud or Photos, the right to read a folder or a drive, and the two builds of ffmpeg that npm brings (4.4 for Apple chips, one of 2018 for
+Intel). All tests of the server pass with an ffmpeg as old as that. None of it was seen on a real Mac.
+
 ## Next, in this order
 
-1. **First run on the MacBook.** `npm install`, `npm start`, import a real folder, cut, export. Write down here what differs from Linux: the free voice uses
-   the Mac's own `say`, ffmpeg can use the Mac's video chip, and the preview and export use its graphics card.
-2. **Each service once, with its cheapest model**, starting with Claude, then ElevenLabs, then fal. Tick them off in the table "What makes what" in
+1. **First run on the MacBook.** `npm install`, `npm start`, import a real folder, cut, export. Not in a folder that iCloud keeps in step (Documents and Desktop can be).
+   Write down here what differs from Linux: the free voice uses the Mac's own `say`, ffmpeg can use the Mac's video chip, and the preview and export use its
+   graphics card.
+2. **Each service once, with its cheapest model**, starting with Claude, then ElevenLabs, then fal. Before the first one: Settings, Models, "Compare now" costs nothing
+   and lists what a service has changed since; "Copy for Claude Code" hands that list over. Tick the services off in the table "What makes what" in
    `docs/SCOPE.md`. A wrong field shows up as a failed task with the service's own message; the requests are in `apps/server/src/ai/vendors`.
 3. **A real recording of an hour** through the Clips studio (a test picture of an hour went well), and **a real product** through the Ads studio.
 4. The features marked "Partly" and "must" in `docs/FEATURES.md`, then phase 9 in `docs/SCOPE.md`.
 
-## Last full check, 23 December 2026
+## Last full check, 24 December 2026
 
 On Linux, without a graphics card and without real keys:
-- All 4333 tests, the types, and every test in the browser pass. The rest of this list is of 22 December.
+- All 5,906 tests outside of the browser, the types, and all 225 picture, sound and playback tests in the browser pass.
+- 620 made-up editing sessions with chance edits, looked at after every edit: does anything overlap, do captions and lines sit where they belong, does undo give back
+  exactly what was there. Three of them fail in rare ways that are known: a slid shot leaves two sounds over each other for 0.07 seconds, a line that began with a
+  first shot of a single frame stays with that shot, and in one ad a still is lost after its neighbours were deleted.
+- An hour of talk on the timeline in the finished page (`npm start`): a trim takes a third to half a second, undo a quarter, a reload about one and a half. In `npm run dev` the
+  same edits take many seconds, because React's development version compares every property of every clip.
+- Models that run in the browser on a graphics card were tried on an imitated one: transcription, faces and people give the same answer as on the processor. When a
+  card cannot do it or is lost on the way, the work starts again on the processor (`fastest` in `apps/web/src/local/run.ts`).
+
+Earlier in December, on the same kind of computer:
 - Clips: a talk of 4:51 became three clips, exported as 1080x1920 H.264 at -14 LUFS.
 - Ads: six files became five ads of 33 seconds with the person kept in the picture. One was exported and checked.
 - With pretend services: keys, reading a product page, five voices, five pictures with the price asked first, three ads, a copilot message.
@@ -145,6 +182,11 @@ On Linux, without a graphics card and without real keys:
 - Where a moment begins and ends well is judged by English words. Other languages get the rules that need no words: pauses, laughs, camera changes.
 - In a timeline with gaps, moving a shot that has a J cut keeps the lead of its sound over the empty stretch, as in Premiere.
 - Playing backwards and faster than four times is silent.
+- With an hour on the timeline and all of it in sight, a zoom step takes up to half a second.
+- In a split screen the dividing line of "Compare with a still" and the part of a shot that is seen can shift a little when they are dragged there and back.
+
+**Browsers**
+- Built and tried in Chromium. Chrome and Edge are what to use; Safari and Firefox were never tried.
 
 **Following, masks and surfaces**
 - What is laid on a screen was measured on made-up films only, one of them with a drawn phone in front of real people. Corners marked more than about 3 % of
@@ -181,6 +223,7 @@ On Linux, without a graphics card and without real keys:
   lists what is lost before the file is written.
 - When a timeline comes back from another program while the own one is open, its changes are listed there, not taken over.
 - Finished videos are copied out of their folder one by one or together with it; there is no button that downloads all of them. The table of files is a CSV file, no .xlsx.
+- A logo as SVG that comes by path or web address is refused where ffmpeg cannot read drawings. Dropped into the page it works everywhere, because the browser draws it.
 
 **AI and money**
 - Hedra and HeyGen have models without a published price. The app always asks before using them.

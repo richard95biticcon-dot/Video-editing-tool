@@ -16,7 +16,7 @@ export class Refusal extends Error {
   constructor(
     message: string,
     readonly hint: string,
-    readonly code = 'browser',
+    readonly code = 'refused',
   ) {
     super(message);
   }
