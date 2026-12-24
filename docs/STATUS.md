@@ -154,7 +154,21 @@ somebody who makes a podcast with three cameras and a recorder. Everything was m
 | Levels that stay right: a voice that joins a finished mix, a file that takes the place of another. The server hears whether anybody speaks in a film, so that wind is not turned up like a voice | `server/src/voiced.ts`, `core/src/{sounds,balance}.ts`, `web/src/ai/{sound,levels}.ts` | Finished. Tuned with computer voices, computed sounds and some 35 noises. Nobody has listened to a balanced mix |
 | The check goes by the platform a video is exported for | `web/src/review/check.ts`, `web/src/export` | Finished |
 
+## Read once more
+
+Two readers who had not written any of it went through everything from the eighth round and proved each fault they named: 24 in `core` and the server, 21 in the app. All
+of them are mended, 39 with a test of their own. Then cutting itself was tried with random edits, tens of thousands at a time, and with a made-up episode in the page.
+
+| Part | Where | State |
+| - | - | - |
+| Lines, last words and pauses cut out of a talk from several cameras leave no flash of whoever said them, and whoever is seen says what is heard. Another line brings the camera that shows who says it, also when a recorder took it down | `core/src/{inStep,lips,closed,waiting,remnants}.ts`, `core/src/commands/{voiceFirst,swapLine,onWords}.ts` | Finished, with drawn people. What is left stands under "Known gaps" |
+| Something put between two shots, shots moved and copied, time cut out: no scraps of a frame or two, no voice torn apart, titles as long as they were | `core/src/commands/{room,moveIn,edit}.ts`, `core/src/remnants.ts` | Finished |
+| The check finds a shot that only flashes up beside a cut. When it goes by an app that the video was not made for, the video keeps clear of that one's buttons from then on | `web/src/review`, `core/src/safe.ts` | Finished |
+| Long timelines answer sooner: 6,300 clips on one hour, a cut in 78 ms, a shot deleted and closed up in 209 ms, both without drawing | `core/src/{timeline,closed,pairs,transcripts}.ts` | Finished |
+
 ## Next, in this order
+
+What only a person with a Mac, own footage and own keys can find out stands in `docs/FIRST-REAL-USE.md`, as a list to tick off. In short:
 
 1. **First run on the MacBook.** `npm install`, `npm start`, import a real folder, cut, export. Not in a folder that iCloud keeps in step (Documents and Desktop can be).
    Write down here what differs from Linux: the free voice uses the Mac's own `say`, ffmpeg can use the Mac's video chip, and the preview and export use its
@@ -163,15 +177,18 @@ somebody who makes a podcast with three cameras and a recorder. Everything was m
    and lists what a service has changed since; "Copy for Claude Code" hands that list over. Tick the services off in the table "What makes what" in
    `docs/SCOPE.md`. A wrong field shows up as a failed task with the service's own message; the requests are in `apps/server/src/ai/vendors`.
 3. **A real recording of an hour** through the Clips studio (a test picture of an hour went well), and **a real product** through the Ads studio.
-4. The features marked "Partly" and "must" in `docs/FEATURES.md`, then phase 9 in `docs/SCOPE.md`.
+4. What is marked "Partly" or "Not yet" in `docs/FEATURES.md`; every "must" is built. Posting to platforms and ad accounts (phase 10 in `docs/SCOPE.md`) comes first, and
+   needs developer accounts of the owner.
 
 ## Last full check, 24 December 2026
 
 On Linux, without a graphics card and without real keys:
-- All 5,906 tests outside of the browser, the types, and all 225 picture, sound and playback tests in the browser pass.
+- All 6,649 tests outside of the browser, the types, and all 225 picture, sound and playback tests in the browser pass.
 - 620 made-up editing sessions with chance edits, looked at after every edit: does anything overlap, do captions and lines sit where they belong, does undo give back
-  exactly what was there. Three of them fail in rare ways that are known: a slid shot leaves two sounds over each other for 0.07 seconds, a line that began with a
-  first shot of a single frame stays with that shot, and in one ad a still is lost after its neighbours were deleted.
+  exactly what was there. Two of them fail in rare ways that are known: a slid shot leaves two sounds over each other for 0.07 seconds, and in one ad a still is lost
+  after its neighbours were deleted.
+- About 141,000 chance edits in made-up talks from several cameras: picture and sound stay together to within about three frames, which is rounding between frame rates,
+  apart from the cases under "Known gaps". 1,500 things put between shots and 900 pieces of time cut out left five scraps of a frame or two.
 - An hour of talk on the timeline in the finished page (`npm start`): a trim takes a third to half a second, undo a quarter, a reload about one and a half. In `npm run dev` the
   same edits take many seconds, because React's development version compares every property of every clip.
 - Models that run in the browser on a graphics card were tried on an imitated one: transcription, faces and people give the same answer as on the processor. When a
@@ -207,6 +224,8 @@ Earlier in December, on the same kind of computer:
 - With an hour on the timeline and all of it in sight, a zoom step takes up to half a second.
 - In a split screen the dividing line of "Compare with a still" and the part of a shot that is seen can shift a little when they are dragged there and back.
 - A cut between cameras stays on whoever answers when somebody throws in less than two seconds.
+- When words are cut out of a talk from several cameras, a view of everybody that is used only once, for one person's turn, counts as showing that person alone, and a few
+  frames of other lips can be left there. The same goes for a shot that is trimmed by hand until it is shorter than the time by which its voice comes first.
 - Find and replace does not find a phrase that goes over two spoken sentences. Names of timelines and rules kept with a client are not in its list.
 - A closing card that is put into other videos replaces theirs, also where somebody had changed it by hand. The pictures in the window show it before.
 

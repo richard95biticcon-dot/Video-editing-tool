@@ -72,7 +72,7 @@ purpose.** All 132 features that clips and ads cannot do without are built.
 | Text | 15 styles, shapes, badges, buttons, name labels, your own fonts, brand kit |
 | Captions | Word by word, 13 styles, picked-out words, spellings, translation, files in and out |
 | Sound | Levels drawn on the clip, equaliser, evening out, cleaning, music that ducks under speech, −14 LUFS |
-| Export | Ten platforms, a podcast episode, H.264, HEVC, ProRes, WebM, GIF, stills, sound, caption files, XML for Premiere and Resolve |
+| Export | Nine platforms, a podcast episode, H.264, HEVC, ProRes, WebM, GIF, stills, sound, caption files, XML for Premiere and Resolve |
 
 ## 5. The AI
 
@@ -156,8 +156,8 @@ Details for whoever builds on it: [`CLAUDE.md`](../CLAUDE.md).
 
 ## 9. Left out on purpose
 
-Editing several cameras at once by hand, 3D, broadcast and cinema formats, surround sound, plug-ins of other companies, film sound work, drawing effects node
-by node. Clips and ads do not need them, and each would cost weeks. The XML export opens a project in Premiere or Resolve for the rare case.
+3D, broadcast and cinema formats, surround sound, plug-ins of other companies, film sound work, drawing effects node by node. Clips and ads do not need them, and each would cost
+weeks. The XML export opens a project in Premiere or Resolve for the rare case.
 
 ## 10. Risks
 

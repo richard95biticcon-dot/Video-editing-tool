@@ -90,8 +90,10 @@ leave ticked.
 | To do this | Do that |
 | - | - |
 | Put something on the timeline | Pull it there, or press the plus on it |
+| Put something between two shots | Hold Ctrl (Cmd on a Mac) while you pull it there. What comes after moves along |
 | Shorten or lengthen | Pull an edge, or type the length at the top of the **Inspector**. `[` and `]` cut up to the playhead. What ends together on a card goes together; hold Alt for one thing alone |
 | Split | `S`. To undo a split later, select both parts, right-click, **Join clips** |
+| Hear somebody before they are seen | Hold Alt (Option on a Mac) and pull the cut in the picture. Its sound stays where it is |
 | Delete and close the gap | Shift+Delete. Delete alone leaves the gap |
 | Cut by reading | **Script**: mark words and press Delete. The video is cut there |
 | Put right what was written down wrongly | **Script**: double-click a word, or mark several and press **Correct**. Where something is said that is missing, right-click the word before it and choose **Add words after it** |
@@ -134,6 +136,9 @@ It uses the same tools as you, you watch every step, and one **Undo** takes back
 
 **Export** runs a check first: words under the buttons of the app, captions nobody can read, claims without proof, music without a licence, a missing note that AI made something.
 It goes by the app you export for. What it finds can be opened and put right from the list. Then look at the file once on your phone, with the sound off, and once with it on.
+
+When you check for an app the video was not made for, and let something be moved there, the video keeps clear of that app's buttons from then on. **Safe zone** in the
+**Inspector** says so, and **Only the usual apps** takes it back.
 
 What stands beside the video is written under **Texts for the post**, in the menu of the timeline's name: a text for every app, for clips, ads and whole episodes. With a
 Claude key they are written, without one they are put together from what the video says. When the timeline has chapters, **Add the chapters** puts them under the

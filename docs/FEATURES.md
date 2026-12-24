@@ -107,7 +107,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Beat detection | Marks music beats for cutting | Found by themselves as soon as a song lies on the timeline: a dot for every beat, a larger one for every bar, and edges stick to them | `snap_cuts_to_beat` | should | Built |
 | Cut many shots to a song | Lays a folder onto the beat in one go | "Cut to music" from the menu of films or of a song, Cuts or the search. Shows the plan first: long shots where the song is quiet, short ones where it is full, the best seconds of every film, real slow motion, in the order of filming | `cut_to_music` | should | Built |
 | Grouping | Treat several clips as one | Group and ungroup, with a key | `link_clips` | should | Built |
-| Gap, black and flash-frame check | Finds accidental holes and slivers of 1 to 3 frames | Check before export. Ads and clips that the app builds have no gaps, and stay without them ("Without gaps") | `check_video` | must | Built |
+| Gap, black and flash-frame check | Finds accidental holes and slivers of 1 to 3 frames | Check before export: holes, scraps, and a shot that only flashes up beside a cut, each with a button that puts it right. Ads and clips that the app builds have no gaps, and stay without them ("Without gaps") | `check_video` | must | Built |
 | Timeline compare | Shows what changed between two versions | Versions, "What changed": every difference in words, and "Take this back" for each | `compare_versions`, `take_back_changes` | should | Built |
 | Duplicate by modifier drag | Copy while moving | Alt and drag |  | should | Built |
 | Zoom and navigation | Fit timeline, zoom to cursor, jump between cuts | Plus, minus, fit, wheel |  | must | Built |
