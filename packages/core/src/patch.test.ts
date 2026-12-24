@@ -23,6 +23,15 @@ describe('what an edit has changed', () => {
     ]);
   });
 
+  it('keeps the fields of a thing in their order', () => {
+    const [before, after] = [{ clips: [{ id: 'a', x: 1, link: 'b', group: 'c', y: 2 }] }, { clips: [{ id: 'a', x: 1, fade: 3, y: 2, name: 'n' }] }];
+    const [patches, inverse] = patchesBetween(before, after);
+    expect(JSON.stringify(withPatches(before, patches))).toBe(JSON.stringify(after));
+    expect(JSON.stringify(withPatches(after, inverse))).toBe(JSON.stringify(before));
+    // Also in the project itself.
+    expect(JSON.stringify(withPatches({ b: 2 }, patchesBetween({ b: 2 }, { a: 1, b: 2 })[0]))).toBe('{"a":1,"b":2}');
+  });
+
   it('is one patch for a clip that was taken out, and one for everything that moved up', () => {
     const clips = row('a', 'b', 'c', 'd', 'e');
     const after = clips.filter(({ id }) => id !== 'b').map((c) => (c.id === 'a' ? c : { ...c, start: c.start - 10 }));

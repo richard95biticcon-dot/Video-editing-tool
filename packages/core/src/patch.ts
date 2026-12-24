@@ -8,7 +8,8 @@ import { firstAbove } from './util';
 
 export type Path = readonly (string | number)[];
 export type Patch =
-  | { op: 'set'; path: Path; value: unknown }
+  /** `next` is the field that comes after a new one. Some things are recognised by their text, and there the order counts. */
+  | { op: 'set'; path: Path; value: unknown; next?: string }
   | { op: 'unset'; path: Path }
   /** In a row: from `at` on, `out` things leave and those of `put` take their place. */
   | { op: 'splice'; path: Path; at: number; out: number; put: readonly unknown[] }
@@ -44,25 +45,28 @@ export function patchesBetween(before: object, after: object): readonly [patches
 
   /** Of two different values under the same name `noted` is asked first. It says true when it has made patches of them itself. */
   function things(was: Thing, is: Thing, there: Path, back: Path, noted?: (key: string, was: unknown, is: unknown) => boolean): void {
+    const [old, now] = [Object.keys(was), Object.keys(is)];
     let common = 0;
-    for (const key of Object.keys(is)) {
+    for (const key of now) {
       const [a, b] = [was[key], is[key]];
       if (a === b && a !== undefined) common++;
       else if (Object.hasOwn(was, key)) {
         common++;
         if (!noted?.(key, a, b)) differ(a, b, [...there, key], [...back, key]);
-      } else {
-        patches.push({ op: 'set', path: [...there, key], value: b });
-        inverse.push({ op: 'unset', path: [...back, key] });
       }
     }
-    const old = Object.keys(was);
-    if (common === old.length) return;
-    for (const key of old) {
-      if (Object.hasOwn(is, key)) continue;
-      patches.push({ op: 'unset', path: [...there, key] });
-      inverse.push({ op: 'set', path: [...back, key], value: was[key] });
-    }
+    if (common < now.length) added(is, now, was, patches, there, inverse, back);
+    if (common < old.length) added(was, old, is, inverse, back, patches, there);
+  }
+
+  /** The fields that only one of two things has: `to` makes them, and `from` takes them away again. */
+  function added(thing: Thing, keys: string[], other: Thing, to: Patch[], path: Path, from: Patch[], back: Path): void {
+    keys.forEach((key, i) => {
+      if (Object.hasOwn(other, key)) return;
+      const next = keys.slice(i + 1).find((k) => Object.hasOwn(other, k));
+      to.push({ op: 'set', path: [...path, key], value: thing[key], ...(next === undefined ? {} : { next }) });
+      from.push({ op: 'unset', path: [...back, key] });
+    });
   }
 
   function rows(was: Row, is: Row, there: Path, back: Path): void {
@@ -130,8 +134,15 @@ export function withPatches<T extends object>(project: T, patches: readonly Patc
     own.add(copy);
     return copy as Thing;
   };
-  const next = copied(project, []);
-  const at = (path: Path): Thing => path.reduce<Thing>((parent, key) => (parent[key] = copied(parent[key], path)) as Thing, next);
+  const root: Thing = { project };
+  const at = (path: Path): Thing => ['project', ...path].reduce<Thing>((parent, key) => (parent[key] = copied(parent[key], path)) as Thing, root);
+  /** What had a field put in or taken out is made anew, in its order. */
+  const remade = (path: Path, fields: [string, unknown][]): void => {
+    const thing = Object.fromEntries(fields);
+    own.add(thing);
+    if (path.length) at(path.slice(0, -1))[path.at(-1)!] = thing;
+    else root.project = thing;
+  };
   for (const patch of patches) {
     const { path } = patch;
     if (patch.op === 'splice') (at(path) as unknown as unknown[]).splice(patch.at, patch.out, ...patch.put.map((one) => freeze(one, true)));
@@ -139,9 +150,14 @@ export function withPatches<T extends object>(project: T, patches: readonly Patc
       const row = at(path);
       for (let i = patch.from; i < patch.to; i++) ((row[i] = copied(row[i], path))[patch.field] as number) += patch.by;
     }
-    else if (patch.op === 'set') at(path.slice(0, -1))[path.at(-1)!] = freeze(patch.value, true);
-    else delete at(path.slice(0, -1))[path.at(-1)!];
+    else {
+      const [place, key] = [path.slice(0, -1), path.at(-1)!];
+      const thing = at(place);
+      if (patch.op === 'unset') remade(place, Object.entries(thing).filter(([field]) => field !== key));
+      else if (patch.next === undefined || Object.hasOwn(thing, key)) thing[key] = freeze(patch.value, true);
+      else remade(place, Object.entries(thing).flatMap((field) => (field[0] === patch.next ? [[String(key), freeze(patch.value, true)], field] : [field])));
+    }
   }
   for (const copy of own) Object.freeze(copy);
-  return next as T;
+  return root.project as T;
 }
