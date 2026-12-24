@@ -116,7 +116,7 @@ function Own({ card }: { card: Card }) {
   const transcripts = useProjectStore((s) => s.transcripts);
   // A recording of the line itself is on the list of takes, where it brings its sound.
   const takes = useRecorded(card).get(card.id);
-  const matches = useMemo(() => choicesFor({ role: card.role, visual: card.visual, vo: card.vo, shotId: card.shotId, seconds: card.seconds }, { assets, ad: { product } }, transcripts).filter((m) => !takes?.some((t) => t.assetId === m.asset.id) && (m.asset.id !== card.assetId || Math.abs(m.sourceIn - card.sourceIn) > 0.5)).slice(0, 6), [assets, product, transcripts, takes, card.visual, card.vo, card.shotId, card.assetId, card.sourceIn]);
+  const matches = useMemo(() => choicesFor({ role: card.role, visual: card.visual, vo: card.vo || card.overlay, shotId: card.shotId, seconds: card.seconds }, { assets, ad: { product } }, transcripts).filter((m) => !takes?.some((t) => t.assetId === m.asset.id) && (m.asset.id !== card.assetId || Math.abs(m.sourceIn - card.sourceIn) > 0.5)).slice(0, 6), [assets, product, transcripts, takes, card.visual, card.vo, card.shotId, card.assetId, card.sourceIn]);
   const choose = () => void pickAsset({ title: `Picture for "${card.name}"`, about: card.visual, kinds: ['video', 'image'] }).then((id) => id && givePicture(card, id, 0, sourceOf(getProject().assets[id]!)));
   return (
     <>

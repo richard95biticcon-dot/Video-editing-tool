@@ -936,9 +936,10 @@ export interface Clip {
 
   /**
    * Where a product, a logo, a button or a line was put when its shot was arranged. While all of them still stand there the shot is arranged again by
-   * itself, when its words, its frame or the captions change. See commands/stage.ts.
+   * itself, when its words, its frame or the captions change. `full` is the size that letters had before they made room for something, so that they can
+   * grow again. See commands/stage.ts.
    */
-  seat?: { x: number; y: number; scale: number; width?: number; size?: number };
+  seat?: { x: number; y: number; scale: number; width?: number; size?: number; full?: number };
   /**
    * Only on the headline of a clip cut from a recording: the height the app found for it where one picture fills the frame. One that stands
    * anywhere else was moved by somebody and stays there. See commands/seam.ts.

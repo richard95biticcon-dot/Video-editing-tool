@@ -1,6 +1,6 @@
 /** Whether the words of a script fit their time, and how to make them fit. */
-import { totalSeconds, type BeatTime, type ScriptBeat } from '@cutroom/core';
-import { timeBeats, wordBudget } from './script';
+import { readingSeconds, totalSeconds, type BeatTime, type ScriptBeat } from '@cutroom/core';
+import { readingRoom, timeBeats, wordBudget } from './script';
 import { countWords } from './wording';
 
 export interface WordFit {
@@ -17,6 +17,11 @@ export function wordFit(times: readonly BeatTime[], pace: number): WordFit {
   const [words, left, room] = [count(times), count(open), wordBudget(totalSeconds(open), pace)];
   return { words, room: left ? words - left + room : null, over: left > room * 1.12 };
 }
+
+/** The same for a script in which nobody speaks: every text has to be read before the next one comes. */
+export const readFit = (times: readonly BeatTime[]): WordFit => ({
+  words: times.reduce((n, t) => n + countWords(t.overlay), 0), room: readingRoom(times.map((t) => t.seconds)), over: times.some((t) => readingSeconds(t.overlay) > t.seconds + 0.3),
+});
 
 /** The lengths that bring a script to `total` seconds, for the beats that can still be planned. Empty when that changes nothing. */
 export function fitTo(beats: readonly ScriptBeat[], times: readonly BeatTime[], total: number, pace: number): Pick<ScriptBeat, 'id' | 'seconds'>[] {

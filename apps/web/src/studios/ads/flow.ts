@@ -1,6 +1,6 @@
 /** What the main button of each step does, with the library of this app or with Claude. */
-import { ASPECTS, beatTimes, type AdAngle, type AdHook, type AdScript, type AdWorkspace, type Asset, type BeatSource, type ModelInfo, type Project, type Range, type ScriptBeat } from '@cutroom/core';
-import { getAngle, type AdStructure, type HookFamily } from '@cutroom/core/marketing';
+import { ASPECTS, beatTimes, isSilent, type AdAngle, type AdHook, type AdScript, type AdWorkspace, type Asset, type BeatSource, type ModelInfo, type Project, type Range, type ScriptBeat } from '@cutroom/core';
+import { getAngle, nobodySpeaks, type AdStructure, type HookFamily } from '@cutroom/core/marketing';
 import { create } from 'zustand';
 import { awaitTranscripts, comingTranscripts, ensureFaces } from '../../ai/actions';
 import { spokenBefore } from '../../ai/dub';
@@ -18,7 +18,7 @@ import { suggestTest, varyFromLibrary, writeHooks, type Direction, type HookDraf
 import { EFFORT, framesFrom, needOf, type Frame, type Need } from './craft/makeable';
 import { fillPictures, onlyStills } from './craft/match';
 import { angleOfMost, leadingShape } from './craft/plan';
-import { emptyScript, fitStructures, lengthFor, otherLines, paceOf, reviewShown, secondsFor, sourceForShot, writeScript, type BeatDraft, type StructureFit } from './craft/script';
+import { emptyScript, fitStructures, lengthFor, otherLines, paceOf, reviewShown, sourceForShot, timeFor, writeScript, type BeatDraft, type StructureFit } from './craft/script';
 import type { fitTo } from './craft/timing';
 import { isEarlierVoice } from './craft/voices';
 import { cardOfBeat, cardOfHook, follow, isBeingSpoken, isMaking, setCard, type Card as StoryCard } from './media/card';
@@ -332,7 +332,9 @@ export async function writeNewScript({ empty = false, by = empty ? 'library' : b
   const naming = (name: string) => (ad.scripts.length && !scriptId ? `${name} ${letter(ad.scripts.length)}` : name);
   if (by === 'library') {
     const [hook = null, ...others] = hooks;
-    const options = { awareness, seconds, pace, hook, openings: others.map((h) => h.verbal), patternId: angle?.patternId ?? null, ending: ad.scripts.length };
+    // Each script asks in another way than those before it that are heard, or read, like it.
+    const ending = ad.scripts.filter((s) => isSilent(s) === nobodySpeaks(shape)).length;
+    const options = { awareness, seconds, pace, hook, openings: others.map((h) => h.verbal), patternId: angle?.patternId ?? null, ending };
     keep(naming(shape.name), empty ? emptyScript(shape, options) : writeScript(shape, facts, options));
     return;
   }
@@ -363,7 +365,7 @@ export async function rewriteBeat(script: AdScript, beat: ScriptBeat, title: str
   useVersions.setState({ [beat.id]: { title, list: [] } });
   if (by === 'library') {
     const angle = angleOf(getAd(), script.angleId);
-    return add(otherLines(beat, script.beats.indexOf(beat), script.structureId, contextFor(getAd(), angle).facts, angle?.patternId).slice(0, 6).map((line) => ({ ...line, visual: '', shotId: null })));
+    return add(otherLines(beat, script.beats.indexOf(beat), script.structureId, contextFor(getAd(), angle).facts, angle?.patternId, isSilent(script)).slice(0, 6).map((line) => ({ ...line, visual: '', shotId: null })));
   }
   await doing('beat', 'Claude is writing other versions', ({ signal, count }) => {
     let n = 0;
@@ -377,9 +379,9 @@ export async function rewriteBeat(script: AdScript, beat: ScriptBeat, title: str
   }, beat.id);
 }
 
-/** Puts another version into a beat, with the time it takes to say it. */
+/** Puts another version into a beat, with the time it takes to say or read it. */
 export function takeVersion(script: AdScript, beat: ScriptBeat, { vo, overlay, visual, shotId }: Version): void {
-  const needs = secondsFor(vo, paceOf(getAd().voice.speed));
+  const needs = timeFor({ vo, overlay }, paceOf(getAd().voice.speed));
   run('set_beat', { scriptId: script.id, beatId: beat.id, vo, overlay, ...reviewShown(getAd().product, { ...beat, vo }, beat.vo), ...(visual ? { visual, ...(shotId ? { shotId } : {}) } : {}), ...(needs > beat.seconds ? { seconds: needs } : {}) }, oneStep('Use another version'));
 }
 
@@ -396,7 +398,8 @@ const isScriptCard = ({ source, shotId }: Pick<StoryCard, 'source' | 'shotId'>):
 
 /** The cards of a test: its hooks, and the beats of the script that follow behind each of them. */
 function cardsOf(ad: AdWorkspace, script: AdScript | null): { hooks: StoryCard[]; beats: StoryCard[] } {
-  const hooks = pickedHooks(ad).map((h) => cardOfHook(ad, h));
+  const silent = script !== null && isSilent(script);
+  const hooks = pickedHooks(ad).map((h) => cardOfHook(ad, h, silent));
   return { hooks, beats: script ? script.beats.slice(hooks.length ? 1 : 0).map((b) => cardOfBeat(script, b)) : [] };
 }
 
@@ -413,7 +416,7 @@ export function choosePictures(script: AdScript | null, options: RunOptions): nu
   const [first] = beats;
   const beside = (card: StoryCard, i: number) => (card.scriptId ? [...(i ? [beats[i - 1]!] : hooks), ...beats.slice(i + 1, i + 2)] : first ? [first] : []).map((c) => c.id);
   const open = new Set(openCards(ad, script, true).map((c) => c.id));
-  const places = [...hooks, ...beats].map((c) => ({ ...c, card: isScriptCard(c), settled: !open.has(c.id), beside: beside(c, beats.indexOf(c)) }));
+  const places = [...hooks, ...beats].map((c) => ({ ...c, vo: c.vo || c.overlay, card: isScriptCard(c), settled: !open.has(c.id), beside: beside(c, beats.indexOf(c)) }));
   const found = fillPictures(places, getProject(), useProjectStore.getState().transcripts);
   for (const { id, match: { asset, sourceIn }, source } of found) {
     if (hooks.some((h) => h.id === id)) run('set_hook', { hookId: id, assetId: asset.id, sourceIn }, options);
@@ -429,7 +432,7 @@ async function loadWords(): Promise<void> {
   await Promise.allSettled(missing.map((a) => fetchTranscript(a.id)));
 }
 
-const shotFor = ({ id, vo, visual, seconds }: StoryCard): WantedShot => ({ id, line: vo, visual, seconds });
+const shotFor = ({ id, vo, overlay, visual, seconds }: StoryCard): WantedShot => ({ id, line: vo || overlay, read: !vo, visual, seconds });
 export function shotsPrice(): number {
   const project = getProject();
   return shotsCost(project, useProjectStore.getState().transcripts, openCards(project.ad, openScript(project.ad, useOpen.getState().scriptId), true).map(shotFor));

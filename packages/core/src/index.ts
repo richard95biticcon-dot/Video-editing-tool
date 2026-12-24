@@ -36,6 +36,7 @@ export { tempoOf } from './tempo';
 export { tonesIn, tonesOf } from './tones';
 export { asksForIt, beatsOf, readBeats, repeated, rolesOfLines, type BeatMark, type Film, type FilmBeat } from './borrowed';
 export { beatTimes, lineTime, totalSeconds, type BeatTime } from './beatTimes';
+export { isSilent, lineToRead, readableWords, readingSeconds, wordsOfHook } from './silent';
 export * from './episode';
 export * from './evaluate';
 export { frameKey, sectionsOf, type Section } from './sections';

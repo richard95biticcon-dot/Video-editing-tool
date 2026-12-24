@@ -4,8 +4,8 @@ import { z } from 'zod';
 import { givenBy } from '../cards';
 import { coveredBy, COVERS_MORE } from '../clearPlace';
 import { contrast, sameTone } from '../contrast';
-import { behindWords, groundFor, inkFor, ownGround, showsOn, type Ink } from '../legible';
-import { arrangedShots, logoBy, needs, shotParts, seatedShots, seatsFor, shotAt, sizeChosen, type Seat, type Shot } from '../stage';
+import { behindWords, groundFor, inkFor, logoVersions, ownGround, showsOn, standsOutOn, type Ink } from '../legible';
+import { arrangedShots, logoBy, needs, shotParts, seatedShots, seatsFor, shotAt, sizeChosen, sizeMeant, type Seat, type Shot } from '../stage';
 import { SEEN } from '../standing';
 import { mergeStyle } from '../textStyles';
 import { clipEnd, findClip } from '../timeline';
@@ -20,15 +20,25 @@ const BUTTON = 1.7;
 
 const assetOf = (project: Project, clip: Clip | null): Asset | undefined => (clip ? project.assets[clip.assetId ?? ''] : undefined);
 
+/** How well a logo can be told from a colour. One that was saved on a plain colour stands in a box on any other. */
+const seenOn = ({ tones }: Asset, color: string): number => (!tones ? 1 : tones.ground ? (sameTone(tones.ground, color) ? 1 : 0.4) : showsOn(tones, color));
+
+/** The version of the brand's logo for a card of this colour. The one that is there stays as long as it can be seen, and so does the logo of somebody else. */
+function signOn(project: Project, logo: Asset, color: string): Asset {
+  if (seenOn(logo, color) >= CLEAR.logo) return logo;
+  const versions = logoVersions(project);
+  return (versions.includes(logo) && versions.find((v) => seenOn(v, color) >= CLEAR.logo)) || logo;
+}
+
 /** A colour for the card on which the logo and the product can both be seen: the one it has, if that will do, else one of the brand's own. */
 export function groundUnderAll(project: Project, logo: Asset | undefined, product: Asset | undefined, now: string): string {
-  const { light, dark } = givenBy(project);
+  const { light, dark, accent } = givenBy(project);
   const own = product && !product.hasAlpha ? product.tones?.ground : undefined;
   const fits = (color: string) => {
-    const at = { logo: !logo?.tones ? 1 : logo.tones.ground ? (sameTone(logo.tones.ground, color) ? 1 : 0.4) : showsOn(logo.tones, color), product: product?.hasAlpha && product.tones ? showsOn(product.tones, color) : 1 };
+    const at = { logo: logo ? seenOn(signOn(project, logo, color), color) : 1, product: product?.hasAlpha && product.tones ? standsOutOn(product.tones, color) : 1 };
     return { color, good: at.logo >= CLEAR.logo && at.product >= CLEAR.product, share: Math.min(at.logo / CLEAR.logo, at.product / CLEAR.product) };
   };
-  const all = [...(own ? [own] : []), now, ...(logo?.tones?.ground ? [logo.tones.ground] : []), dark, light, '#101010', '#ffffff'].map((c) => fits(c.slice(0, 7)));
+  const all = [...(own ? [own] : []), now, ...(logo?.tones?.ground ? [logo.tones.ground] : []), dark, light, accent, '#101010', '#ffffff'].map((c) => fits(c.slice(0, 7)));
   return (all.find((c) => c.good) ?? all.toSorted((a, b) => b.share - a.share)[0]!).color;
 }
 
@@ -124,13 +134,14 @@ export function seat(project: Project, seq: Sequence, shot: Shot): void {
     const { clipId, x, y, scale, width, size } = place;
     const { clip } = findClip(seq, clipId)!;
     const given = sizeChosen(clip) ? clip.seat!.size : undefined;
+    const full = clip.text && given === undefined ? sizeMeant(clip) : 0;
     const larger = clipId === shot.logo?.id ? logoBy(clip) : 1;
     bringAlong(clip, place);
     Object.assign(clip.transform, { x, y, ...(scale === undefined ? {} : { scale }) });
     if (clip.text && width !== undefined) clip.text.width = width;
     if (clip.text && size !== undefined) clip.text.style.size = size;
     if (clip.card && width !== undefined) clip.card.width = width;
-    clip.seat = { x, y, scale: clip.transform.scale / larger, ...(clip.text ? { width: clip.text.width, size: given ?? clip.text.style.size } : clip.card ? { width: clip.card.width } : {}) };
+    clip.seat = { x, y, scale: clip.transform.scale / larger, ...(clip.text ? { width: clip.text.width, size: given ?? clip.text.style.size, ...(full > clip.text.style.size ? { full } : {}) } : clip.card ? { width: clip.card.width } : {}) };
   }
 }
 
@@ -205,7 +216,11 @@ function paint(ctx: CommandContext, shot: Shot): void {
     const color = groundUnderAll(project, logo, product, shot.ground.fill ?? '#111111');
     paintCard(shot.ground, color);
     if (shot.product && product && !product.hasAlpha) dressPhoto(shot.product, product, color);
-    if (shot.logo) logoOnCard(shot.logo);
+    if (shot.logo) {
+      const sign = logo && signOn(project, logo, color);
+      if (sign && sign !== logo) Object.assign(shot.logo, { assetId: sign.id, name: sign.name });
+      logoOnCard(shot.logo);
+    }
     const button = shot.button?.text?.style;
     if (button && contrast(button.box.color, color) < BUTTON) button.box.color = [given.accent, given.light, given.dark, '#ffffff', '#101010'].find((c) => contrast(c, color) >= BUTTON)!;
   } else if (shot.logo && logo?.tones) logoOnFilm(ctx, shot.logo, logo.tones);

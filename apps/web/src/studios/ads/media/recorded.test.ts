@@ -13,7 +13,7 @@ vi.mock('../../../lib/events', () => ({ onServerEvent() {}, tellServer() {}, con
 const { useApp } = await import('../../../state/app');
 const { getProject, run, undo, useProjectStore } = await import('../../../state/project');
 const { isUsed, lacksTakes, putTakes, recordings, useListening } = await import('./recorded');
-const { cardOfBeat } = await import('./card');
+const { cardOfBeat, cardOfHook, findCard, onlyRead } = await import('./card');
 
 const heard = (assetId: string, ...lines: [number, string][]): Transcript =>
   ({ assetId, language: 'en', provider: 'test', words: lines.flatMap(([at, line]) => line.split(' ').map((text, i) => ({ text, start: at + i * 0.25, end: at + i * 0.25 + 0.2 }))) });
@@ -86,4 +86,22 @@ it('says what is missing before anything can be found', () => {
 it('asks nobody to pay for listening to b-roll, to music or to silence', () => {
   const assets = [file('ast_a'), file('ast_b', { role: 'broll' }), file('ast_m', { kind: 'audio', role: 'music' }), file('ast_q', { silences: [[0, 60]] }), file('ast_p', { status: 'processing' })];
   expect(recordings(Object.fromEntries(assets.map((a) => [a.id, a])), {}).unheard.map((a) => a.id)).toEqual(['ast_a']);
+});
+
+it('knows a script in which nobody speaks: its hooks are read, and there is no take to look for', () => {
+  open([file('ast_a'), file('ast_v', { kind: 'audio', role: 'voiceover', duration: 3 })], [TAKES]);
+  const { id: scriptId } = getProject().ad.scripts[0]!;
+  for (const { id: beatId } of beats()) run('set_beat', { scriptId, beatId, vo: '', overlay: 'Look at this' });
+  const hookId = run('add_hooks', { hooks: [{ verbal: LINES[0]!, onScreen: 'again?', picked: true }] })!.output.hooks[0]!.id;
+  run('set_hook', { hookId, voAssetId: 'ast_v' });
+  const { ad } = getProject();
+  expect(onlyRead(ad)).toBe(true);
+  expect(cardOfHook(ad, ad.hooks[0]!, true)).toMatchObject({ quiet: true, vo: '', overlay: LINES[0], voAssetId: null });
+  expect(findCard(hookId, true)!.vo).toBe('');
+  expect(findCard(hookId)).toMatchObject({ quiet: false, vo: LINES[0], voAssetId: 'ast_v' });
+  expect(cardOfBeat(ad.scripts[0]!, beats()[1]!)).toMatchObject({ quiet: true, overlay: 'Look at this' });
+  expect(lacksTakes(getProject(), useProjectStore.getState().transcripts, scriptId)).toContain('Nobody speaks in this script');
+  run('set_beat', { scriptId, beatId: beats()[1]!.id, vo: LINES[1]! });
+  expect(onlyRead(getProject().ad)).toBe(false);
+  expect(lacksTakes(getProject(), useProjectStore.getState().transcripts, scriptId)).toBeNull();
 });

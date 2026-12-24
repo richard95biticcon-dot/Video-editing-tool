@@ -70,7 +70,8 @@ export async function filmLines(cards: Card[], by?: { how: RunOptions; openedBy:
     const made = files.camera ?? files.screen;
     const asset = made && (await measured(made.id));
     if (!asset || !line) return;
-    const card = findCard(line.id);
+    // Where nobody speaks, what can be heard while the product is filmed is no line.
+    const card = findCard(line.id, cards.find((c) => c.id === line.id)?.quiet);
     if (!card) {
       toast(`The card of "${asset.name}" is gone.`, { detail: 'The take is in your library.' });
       return;

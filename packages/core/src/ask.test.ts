@@ -42,6 +42,18 @@ describe('the words on a closing card', () => {
     expect(words(beat('Jetzt kaufen'), german)).toEqual({ line: '', button: 'Jetzt kaufen' });
   });
 
+  it('knows the language of an ad without a voice, which has few words', () => {
+    const first = (overlay: string) => beat(overlay, { role: 'hook' });
+    expect(words(beat('Free shipping until Sunday'), first('Cold till morning'))).toEqual({ line: 'Free shipping until Sunday', button: 'Shop now' });
+    // None of these words is in every English sentence, but the page of the product is full of such words.
+    const [cold, kalt] = [{ description: 'Keeps your water cold for a whole day.' }, { description: 'Hält dein Wasser einen ganzen Tag lang kalt.' }];
+    expect(words(beat('Halden bottle, big sale'), first('24 hours cold'), cold).button).toBe('Shop now');
+    expect(words(beat('29 €, Versand kostenlos'), first('Kalt bis morgen'), kalt).button).toBe('');
+    expect(words(beat('29 €, Versand kostenlos'), first('Kalt bis morgen'), { ...kalt, url: 'halden.de' }).button).toBe('halden.de');
+    // Written in another language for people elsewhere.
+    expect(words(beat('29 €, Versand kostenlos'), first('Bleibt kalt bis zum nächsten Morgen'), cold).button).toBe('');
+  });
+
   it('keeps to what somebody wrote for the button, also when that is nothing', () => {
     expect(words(beat('$34', { button: 'Get the bottle' }))).toEqual({ line: '$34', button: 'Get the bottle' });
     expect(words(beat('$34', { button: '' }))).toEqual({ line: '$34', button: '' });

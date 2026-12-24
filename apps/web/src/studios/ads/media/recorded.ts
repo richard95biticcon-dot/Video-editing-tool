@@ -1,5 +1,5 @@
 /** What was recorded for the lines of an ad: which takes there are of each line, and putting them on the cards. Free, and without any key. */
-import { findTakes, mayHoldTakes, type AdScript, type AdWorkspace, type Asset, type LineTake, type Project, type ScriptLine, type Transcripts } from '@cutroom/core';
+import { findTakes, isSilent, mayHoldTakes, type AdScript, type AdWorkspace, type Asset, type LineTake, type Project, type ScriptLine, type Transcripts } from '@cutroom/core';
 import { create } from 'zustand';
 import { mayTalk } from '../../../editor/paper/lines';
 import { plural } from '../../../lib/format';
@@ -14,7 +14,8 @@ import { isFilmed } from './film';
 /** The lines that are heard in the test. With hooks in it, the script's own opening never runs. */
 function cardsOf(ad: AdWorkspace, script: AdScript | null): Card[] {
   const hooks = pickedHooks(ad);
-  return [...hooks.map((h) => cardOfHook(ad, h)), ...(script?.beats ?? []).slice(hooks.length ? 1 : 0).map((b) => cardOfBeat(script!, b))].filter((c) => c.vo.trim());
+  const silent = script !== null && isSilent(script);
+  return [...hooks.map((h) => cardOfHook(ad, h, silent)), ...(script?.beats ?? []).slice(hooks.length ? 1 : 0).map((b) => cardOfBeat(script!, b))].filter((c) => c.vo.trim());
 }
 
 let known: { from: unknown[]; found: ReadonlyMap<string, LineTake[]> }[] = [];
@@ -60,7 +61,8 @@ export function recordings(assets: Readonly<Record<string, Asset>>, transcripts:
 
 /** What is missing before takes can be looked for. */
 export function lacksTakes({ ad, assets }: Project, transcripts: Transcripts, scriptId: string | null): string | null {
-  if (!cardsOf(ad, openScript(ad, scriptId)).length) return 'No line of the script is spoken. Write the script first.';
+  const script = openScript(ad, scriptId);
+  if (!cardsOf(ad, script).length) return script && isSilent(script) ? 'Nobody speaks in this script, so there are no takes to look for.' : 'No line of the script is spoken. Write the script first.';
   const { heard, unheard } = recordings(assets, transcripts);
   return heard.length || unheard.length ? null : 'Nobody says anything in your library yet. Film the script, or import your recordings.';
 }

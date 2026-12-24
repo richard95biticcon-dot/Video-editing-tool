@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { overlap, roughBox, upright } from '../boxes';
+import { changesIn } from '../built';
 import { contrast } from '../contrast';
 import { makeAsset } from '../defaults';
 import { clipAtFrame } from '../evaluate';
@@ -114,6 +115,16 @@ describe('a closing card', () => {
     }
   }
 
+  it('has a photo for its ground only when nothing lies on the thing in it', () => {
+    const wide = (x: number, y: number, width: number, height: number) => picture('oak', 1600, 900, null, '#4a2f1c', { x: 0, y: 0, w: 1, h: 1 }, { hasAlpha: false, tones: { colors: '4a2f1c'.repeat(64), busy: '1'.repeat(64), main: { x, y, width, height } } });
+    // In the middle of the picture it would be under the words and the button.
+    const middle = closing(ad({ aspect: '16:9', product: wide(0.4, 0.2, 0.2, 0.7) }));
+    expect([middle.ground.kind, middle.product?.name]).toEqual(['solid', 'oak']);
+    // In a corner nothing comes near it.
+    const corner = closing(ad({ aspect: '16:9', product: wide(0.02, 0.75, 0.12, 0.23) }));
+    expect([corner.ground.kind, corner.product]).toEqual(['image', null]);
+  });
+
   it('sets a long offer smaller before the product becomes hard to make out', () => {
     for (const aspect of ['9:16', '4:5', '1:1', '16:9']) {
       const e = ad({ aspect, overlay: 'Cold for 24 hours. Warm coffee for 12. Free returns for 60 days, no questions asked.' });
@@ -122,6 +133,20 @@ describe('a closing card', () => {
       expect(Math.max(width / e.seq.width, height / e.seq.height), aspect).toBeGreaterThan(0.2);
       expect(lines[0]!.text!.style.size, aspect).toBeGreaterThanOrEqual(38);
     }
+  });
+
+  it('does not shrink the offer to small print for a larger can beside it', () => {
+    const can = picture('can', 800, 2000, null, '#2255aa', { x: 0.05, y: 0.02, w: 0.9, h: 0.96 }, { role: 'cutout' });
+    const e = ad({ product: can, captions: false, overlay: 'Free shipping on the first pack until 31 January' });
+    const { product, lines, button } = closing(e);
+    expect(lines[0]!.text!.style.size).toBeGreaterThanOrEqual(50);
+    expect(button!.text!.style.size).toBe(64);
+    // It still is the largest thing on the card.
+    expect(seen(e, product!).height / e.seq.height).toBeGreaterThan(0.25);
+    // Where few words keep their size beside it, it takes the room.
+    const few = closing(ad({ product: can, captions: false, overlay: '$34', aspect: '4:5' }));
+    expect(few.product!.transform.x).toBeLessThan(-0.1);
+    expect(few.lines[0]!.text!.style.size).toBe(68);
   });
 
   it('lets a product that somebody made grow or move do so, as large as there is room for in the end', () => {
@@ -176,6 +201,39 @@ describe('a closing card', () => {
     expect(product).toMatchObject({ radius: 0, shadow: { enabled: false }, mask: { shape: 'none' }, backdrop: { type: 'edges' } });
   });
 
+  it('shows what was cut out of the photo, if the library has that, on the colour of the brand', () => {
+    const free = picture('free', 1200, 1600, null, '#101010', { x: 0.36, y: 0.12, w: 0.28, h: 0.7 }, { role: 'cutout', ai: { provider: 'local', model: 'cut', capability: 'remove-background', sourceAssetIds: [BOTTLE.id] } });
+    const build = (assetId?: string) => {
+      const e = ad();
+      e.run('add_assets', { assets: [free] });
+      const [{ id: scriptId, beats }] = e.project.ad.scripts as [(typeof e.project.ad.scripts)[number]];
+      if (assetId) e.run('set_beat', { scriptId, beatId: beats[1]!.id, assetId });
+      e.run('build_ads', { scriptIds: [scriptId], hookIds: [], aspects: ['9:16'] });
+      expect(changesIn(e.project, e.seq)).toEqual([]);
+      return closing(e);
+    };
+    expect(build().product).toMatchObject({ assetId: free.id, radius: 0 });
+    // The photo itself, where somebody asked for it.
+    expect(build(BOTTLE.id).product!.assetId).toBe(BOTTLE.id);
+  });
+
+  it('takes the version of the logo that can be read on the colour that the product needs', () => {
+    const white = picture('white', 900, 300, null, '#ffffff', { x: 0.05, y: 0.2, w: 0.9, h: 0.6 }, { role: 'logo' });
+    const pale = picture('pale', 1200, 1600, null, '#e8dfcf', { x: 0.3, y: 0.1, w: 0.4, h: 0.8 }, { role: 'cutout' });
+    const e = ad({ product: pale });
+    // With the green one alone nothing suits both of them, and the logo has to be seen.
+    expect(closing(e).logo!.assetId).toBe(LOGO.id);
+    e.run('add_assets', { assets: [white] });
+    e.run('build_ads', { scriptIds: [e.project.ad.scripts[0]!.id], hookIds: [], aspects: ['9:16'] });
+    const { ground, logo } = closing(e);
+    expect([ground.fill, logo!.assetId]).toEqual([GREEN, white.id]);
+    // Another product on the same card gets the other one back.
+    e.run('add_assets', { assets: [CUTOUT] });
+    e.run('set_clip', { clipIds: [ground.id], fill: CREAM });
+    e.run('replace_media', { clipIds: [closing(e).product!.id], assetId: CUTOUT.id });
+    expect([closing(e).ground.fill, closing(e).logo!.assetId]).toEqual([CREAM, LOGO.id]);
+  });
+
   it('shows the photo in a frame on a colour that somebody chose for the card, and as part of the card on its own again', () => {
     const e = ad();
     const { ground, product } = closing(e);
@@ -194,8 +252,12 @@ describe('a closing card', () => {
   });
 
   it('makes the product as large as it can without the words', () => {
-    const [with_, without] = [ad(), ad({ overlay: '', logo: false })].map((e) => seen(e, closing(e).product!).height);
-    expect(without!).toBeGreaterThan(with_! * 1.15);
+    const [e, bare] = [ad(), ad({ logo: false })];
+    // Without words of its own the card would say name and price, so they are taken away by hand.
+    const { lines, button, ground } = closing(bare);
+    bare.run('delete_clips', { clipIds: [...lines, button!].map((c) => c.id), ripple: 'none' });
+    bare.run('arrange_shot', { at: ground.start / 30 + 1 });
+    expect(seen(bare, closing(bare).product!).height).toBeGreaterThan(seen(e, closing(e).product!).height * 1.15);
   });
 });
 
@@ -213,6 +275,22 @@ describe('an arranged card', () => {
     e.run('set_text', { clipIds: [closing(e).lines[0]!.id], text: '$34 today. Free returns for 60 days, and a new lid when yours breaks.' });
     expect(places(e)).not.toEqual(before);
     apart(e);
+  });
+
+  it('gives the letters back the size they had once there is room again', () => {
+    const e = ad();
+    const size = () => closing(e).lines[0]!.text!.style.size;
+    const write = (text: string) => e.run('set_text', { clipIds: [closing(e).lines[0]!.id], text });
+    write('$34');
+    const large = size();
+    write('Cold for 24 hours. Warm coffee for 12. Free returns for 60 days, no questions asked, and a new lid when yours breaks.');
+    expect(size()).toBeLessThan(large);
+    write('$34');
+    expect(size()).toBe(large);
+    // A size that somebody chose is no longer a question of room.
+    e.run('set_text', { clipIds: [closing(e).lines[0]!.id], style: { size: 44 } });
+    write('$34, free returns');
+    expect(size()).toBe(44);
   });
 
   it('makes room for the longer words of another language, on a timeline that is new', () => {

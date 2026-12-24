@@ -1,4 +1,4 @@
-import type { AdHook } from '@cutroom/core';
+import { readingSeconds, type AdHook } from '@cutroom/core';
 import { getAngle } from '@cutroom/core/marketing';
 import { Eye, Frame, Lightbulb, OctagonAlert, Plus, Replace, TriangleAlert, Volume2, VolumeX, X } from 'lucide-react';
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
@@ -15,7 +15,7 @@ import { hookCondition, PARTS, scoreHook, type HookScore } from '../craft/score'
 import { paceOf } from '../craft/script';
 import { countWords, lower, secondsToSay } from '../craft/wording';
 import { addProposals, dropProposal, takeProposal, useProposals, varyHook, varyPrice } from '../flow';
-import { cardOfHook, givePicture, usableAsset } from '../media/card';
+import { cardOfHook, givePicture, onlyRead, usableAsset } from '../media/card';
 import { hookDraft } from '../media/draft';
 import { ShotPicker, Trouble } from '../media/ShotPicker';
 import { canSpeak, speak } from '../media/speech';
@@ -46,7 +46,7 @@ export function HookPanel({ hook }: { hook: AdHook }) {
         {tab === 'score' && <ScoreTab hook={hook} score={score} />}
         {tab === 'vary' && <VaryTab hook={hook} />}
         {tab === 'picture' && <ShotPicker card={cardOfHook(ad, hook)} aspect={aspect} />}
-        {tab === 'voice' && <><VoiceChoice /><VoiceTake card={cardOfHook(ad, hook)} /></>}
+        {tab === 'voice' && (onlyRead(ad) ? <VoiceTake card={cardOfHook(ad, hook, true)} /> : <><VoiceChoice /><VoiceTake card={cardOfHook(ad, hook)} /></>)}
       </div>
     </aside>
   );
@@ -61,15 +61,16 @@ function Phone({ hook, score }: { hook: AdHook; score: HookScore }) {
   const { zones, aloud } = useLook();
   const { ad, assets, brand } = project;
   const card = cardOfHook(ad, hook);
+  const read = onlyRead(ad);
   const angle = angleOf(ad, hook.angleId);
   const picture = usableAsset(assets, hook.assetId);
   const stand = useMemo(() => (picture ? null : (matchFootage({ role: 'hook', visual: hook.visual, vo: hook.verbal, shotId: hook.shotId, seconds: 3 }, { assets, ad: { product: ad.product } }, transcripts)[0] ?? null)), [picture, assets, ad.product, transcripts, hook.visual, hook.verbal, hook.shotId]);
   const shown = useDeferredValue(hook);
   const aspect = leadingShape(project);
-  const draft = useMemo(() => hookDraft(project, transcripts, shown, stand && { assetId: stand.asset.id, sourceIn: stand.sourceIn }, aspect), [shown, stand, aspect, assets, brand, ad.voice, ad.platforms, ad.captionPreset, ad.captionStyle, transcripts]);
+  const draft = useMemo(() => hookDraft(project, transcripts, shown, stand && { assetId: stand.asset.id, sourceIn: stand.sourceIn }, aspect, read), [shown, stand, aspect, read, assets, brand, ad.voice, ad.platforms, ad.captionPreset, ad.captionStyle, transcripts]);
   const pace = paceOf(ad.voice.speed);
   const words = countWords(hook.verbal);
-  const silent = !hook.voAssetId && canSpeak();
+  const silent = !read && !hook.voAssetId && canSpeak();
   const hush = useRef(() => {});
   useEffect(() => () => hush.current(), []);
   const playing = (on: boolean) => {
@@ -88,7 +89,7 @@ function Phone({ hook, score }: { hook: AdHook; score: HookScore }) {
         </div>
         <label className={css.inTest}><Switch label="In the test" checked={hook.picked} onChange={(picked) => run('set_hook', { hookId: hook.id, picked })} />In the test</label>
         <dl>
-          <dt>Said in</dt><dd data-long={words > 14 || undefined}>{secondsToSay(hook.verbal, pace).toFixed(1)} s, {words} words</dd>
+          <dt>{read ? 'Read in' : 'Said in'}</dt><dd data-long={words > 14 || undefined}>{(read ? readingSeconds(hook.verbal) : secondsToSay(hook.verbal, pace)).toFixed(1)} s, {words} words</dd>
           <dt>Opens as</dt><dd>{familyName(hook)}</dd>
           {angle && <><dt>Argues</dt><dd title={angle.title}>{angle.title}</dd></>}
           {!picture && !stand && hook.visual && <><dt>Shows</dt><dd className={css.shows} title={hook.visual}>{hook.visual}</dd></>}

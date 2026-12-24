@@ -1,5 +1,5 @@
 import type { AdScript } from '@cutroom/core';
-import { beatsToTimeline, ROLE_CRAFT, type AdStructure, type BeatRole } from '@cutroom/core/marketing';
+import { beatsToTimeline, nobodySpeaks, ROLE_CRAFT, type AdStructure, type BeatRole } from '@cutroom/core/marketing';
 import { FileText, Film, FileVideo, Square, Trash2, TriangleAlert, Wand2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { ClaudeButton } from '../../../kit';
@@ -7,7 +7,7 @@ import { plural } from '../../../lib/format';
 import { run, useProject } from '../../../state/project';
 import { Button, Dialog, IconButton, Segmented, Select, Spinner, Tag, Tip } from '../../../ui';
 import { chooseAd, rename, setRole, useDoubts } from '../borrow';
-import { lengthFor, lengthsOf, paceOf, ROLE_NAMES, wordBudget } from '../craft/script';
+import { lengthFor, lengthsOf, paceOf, readingRoom, ROLE_NAMES, wordBudget } from '../craft/script';
 import { scriptAngle, scriptPrice, structuresFor, writeNewScript, type ScriptOrder } from '../flow';
 import { BeatBar, TONES } from '../parts/BeatBar';
 import { EditText } from '../parts/EditText';
@@ -46,6 +46,8 @@ export function ScriptMaker({ replace, onClose }: { replace: AdScript | null; on
   const seconds = chosen !== null && lengths.includes(chosen) ? chosen : lengthFor(structure, awareness);
   const [wish, setWish] = useState('');
   const [least, most] = structure.seconds;
+  const silent = nobodySpeaks(structure);
+  const beats = beatsToTimeline(structure, seconds);
   const round = (n: number) => n.toFixed(n % 1 ? 1 : 0);
   const write = (how: Pick<ScriptOrder, 'by' | 'empty'>) => {
     onClose();
@@ -60,7 +62,7 @@ export function ScriptMaker({ replace, onClose }: { replace: AdScript | null; on
         <>
           <div className={css.makerLength}>
             <Segmented label="Length" value={String(seconds)} options={lengths.map((l) => ({ value: String(l), label: `${l} s` }))} onChange={(v) => setChosen(Number(v))} />
-            <small data-off={seconds < least || seconds > most || undefined}>{seconds < least ? `Tight. It usually takes ${least} s.` : seconds > most ? `Long. It usually ends by ${most} s.` : `Room for about ${wordBudget(seconds, paceOf(ad.voice.speed))} words`}</small>
+            <small data-off={seconds < least || seconds > most || undefined}>{seconds < least ? `Tight. It usually takes ${least} s.` : seconds > most ? `Long. It usually ends by ${most} s.` : `Room for about ${silent ? `${readingRoom(beats.map((b) => b.duration))} words to read` : `${wordBudget(seconds, paceOf(ad.voice.speed))} words`}`}</small>
           </div>
           <Tip label="Voice, text and picture stay empty. Each beat says what belongs in it."><Button variant="ghost" onClick={() => write({ empty: true })}>Only the beats</Button></Tip>
           {claude && <input className={css.wish} value={wish} aria-label="What the script should be like" placeholder="Set it on a Sunday morning" onChange={(e) => setWish(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') write({ by: 'claude' }); e.stopPropagation(); }} />}
@@ -90,7 +92,7 @@ export function ScriptMaker({ replace, onClose }: { replace: AdScript | null; on
             {fits.map((f) => (
               <li key={f.structure.id}>
                 <button type="button" role="radio" aria-checked={f === open} onClick={() => setOpen({ structureId: f.structure.id })}>
-                  <span><b>{f.structure.name}</b>{f.structure.from ? <Tag>From a video</Tag> : f === best && <Tag tone="accent">Best fit</Tag>}</span>
+                  <span><b>{f.structure.name}</b>{nobodySpeaks(f.structure) && <Tag>No voice</Tag>}{f.structure.from ? <Tag>From a video</Tag> : f === best && <Tag tone="accent">Best fit</Tag>}</span>
                   <BeatBar beats={f.structure.beats.map((b, n) => ({ id: String(n), role: b.role, name: b.name, seconds: b.share }))} />
                 </button>
               </li>
@@ -103,12 +105,12 @@ export function ScriptMaker({ replace, onClose }: { replace: AdScript | null; on
           {doubt && <p className={css.real}><TriangleAlert size={14} />{doubt}</p>}
           {open.real && <p className={css.real}><Film size={14} />{open.real}</p>}
           <ol>
-            {beatsToTimeline(structure, seconds).map((b, i) => (
+            {beats.map((b, i) => (
               <li key={i} data-tone={TONES[b.role]}>
                 <time>{round(b.start)}–{round(b.start + b.duration)} s{b.counted && <small>{plural(b.counted.shots, 'shot')}<br />{b.counted.words ? plural(b.counted.words, 'word') : 'no words'}</small>}</time>
                 <div>
                   {structure.from && i > 0 && <Select className={css.role!} label={`What beat ${i + 1} is there for`} value={b.role} options={ROLES} onChange={(role) => setRole(structure, i, role as BeatRole)} />}
-                  {(!structure.from || !i || b.name !== ROLE_NAMES[b.role]) && <b>{b.name}</b>} {b.goal}<small>{b.vo}</small>
+                  {(!structure.from || !i || b.name !== ROLE_NAMES[b.role]) && <b>{b.name}</b>} {b.goal}<small>{silent ? b.overlay : b.vo}</small>
                 </div>
               </li>
             ))}

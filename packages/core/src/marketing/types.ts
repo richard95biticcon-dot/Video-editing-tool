@@ -124,6 +124,8 @@ export interface AdStructure {
   /** Best total length in seconds. */
   seconds: [min: number, max: number];
   awareness: Awareness[];
+  /** Nobody speaks in it. What it says stands in the picture. */
+  silent?: true;
   beats: Beat[];
   /** The ad it was read from, when it is none of the library: its file, if there is one, and how long it is. */
   from?: { assetId: string | null; seconds: number };

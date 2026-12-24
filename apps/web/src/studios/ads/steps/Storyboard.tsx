@@ -1,4 +1,4 @@
-import { beatTimes, totalSeconds, type AdHook, type AdScript, type AdWorkspace, type ModelInfo } from '@cutroom/core';
+import { beatTimes, isSilent, totalSeconds, unstarred, type AdHook, type AdScript, type AdWorkspace, type ModelInfo } from '@cutroom/core';
 import { Clapperboard, Film, ImagePlus, Mic, Sparkles, Square, Type, Video } from 'lucide-react';
 import { useCallback, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { UsualCaptionsSelect } from '../../../editor/panels/captions/UsualCaptions';
@@ -50,7 +50,7 @@ function Board({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
   const finding = useDoing((s) => s.storyboard);
   const claude = useClaude();
   const hooks = pickedHooks(ad);
-  const hookCards = hooks.map((h) => cardOfHook(ad, h));
+  const hookCards = hooks.map((h) => cardOfHook(ad, h, isSilent(script)));
   const beatCards = script.beats.map((b) => cardOfBeat(script, b));
   const cards = [...hookCards, ...beatCards];
   // With hooks in the test, the script's own opening never runs.
@@ -102,13 +102,16 @@ function Board({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
       <aside className={css.panel}>
         <div className={css.phone}><AdPhone draft={draft} script={script} hook={front} from={times.find((t) => t.id === card.id)?.start ?? 0} times={times} onTime={onTime} /></div>
         <PhoneTools seconds={totalSeconds(times)} hook={front} onHook={(hookId) => { useFront.setState({ hookId }); if (!card.scriptId) setOpen({ cardId: hookId }); }} />
-        <div className={css.line}><b>{card.name}</b>{card.vo ? <p>{card.vo}</p> : <p>No spoken line</p>}</div>
+        <div className={css.line}><b>{card.name}</b><p>{lineOf(card)}</p></div>
         <Segmented label="Picture or voice" className={css.tabs} value={tab} onChange={setTab} options={[{ value: 'picture', label: 'Picture' }, { value: 'voice', label: 'Voice' }]} />
         <div key={card.id} className={css.tabBody}>{tab === 'picture' ? <ShotPicker card={card} aspect={aspect} /> : <VoiceTake card={card} />}</div>
       </aside>
     </div>
   );
 }
+
+/** What is said in a card, or read where nobody speaks in the whole ad. */
+const lineOf = ({ vo, overlay, quiet }: Card): string => vo || (quiet ? unstarred(overlay) || 'Nothing to read yet' : 'No spoken line');
 
 function Shelf({ title, about, children }: { title: string; about: string; children: ReactNode }) {
   return (
@@ -161,7 +164,7 @@ function StoryCard({ card, open, playing, takes, shown, stand = 'Product photo',
           {card.voAssetId && <i aria-label="Has a voice"><Mic size={11} /></i>}
         </span>
         <span className={css.name}><b>{card.name}</b><small>{state}</small></span>
-        <span className={css.words}>{card.vo || 'No spoken line'}</span>
+        <span className={css.words}>{lineOf(card)}</span>
       </button>
       {waiting && <Trouble card={card} small />}
     </li>
@@ -176,14 +179,15 @@ function Sound({ ad, script, seconds }: { ad: AdWorkspace; script: AdScript; sec
   // Jobs decide which lines still wait for a voice.
   useApp((s) => s.jobs);
   const assets = useProject((p) => p.assets);
+  const silent = isSilent(script);
   const { missing, old, coming } = speaker ? voiceOrders(ad, script, speaker, assets) : { missing: [], old: [], coming: 0 };
   return (
     <>
       <div className={css.sound}>
         <div>
           <span>Voice</span>
-          {speaker
-            ? <><div className={css.voice}><AdVoice model={speaker} /></div>
+          {silent ? <small>Nobody speaks in this script. Its words are read on the screen.</small>
+            : speaker ? <><div className={css.voice}><AdVoice model={speaker} /></div>
               {missing.length > 0 ? <PricedButton size="sm" requests={missing.map((o) => o.request)} start={(agreed) => makeForCards('Voices', missing, agreed)}>{`Make ${plural(missing.length, 'voice')}`}</PricedButton> : (coming > 0 || !old.length) && <small>{coming > 0 ? `${plural(coming, 'voice')} on the way.` : 'Every line has a voice.'}</small>}</>
             : <small>Record or upload each line, or <button type="button" onClick={() => openSettings('keys')}>add a key</button> for a service that speaks.</small>}
         </div>
@@ -191,10 +195,12 @@ function Sound({ ad, script, seconds }: { ad: AdWorkspace; script: AdScript; sec
           <span>Music</span>
           <MusicChoice use="ad" value={ad.musicAssetId} seconds={seconds} onChange={(musicAssetId) => run('set_ad_settings', { musicAssetId })} />
         </div>
-        <div>
-          <span>Captions</span>
-          <UsualCaptionsSelect className={css.captions!} where="ads" choice={ad} />
-        </div>
+        {!silent && (
+          <div>
+            <span>Captions</span>
+            <UsualCaptionsSelect className={css.captions!} where="ads" choice={ad} />
+          </div>
+        )}
         <div>
           <span>Shapes</span>
           <PlacesMenu />

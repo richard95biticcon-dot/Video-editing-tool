@@ -1,6 +1,6 @@
 /** Scripts without AI: a structure from the library, filled with lines that this product's facts can carry. */
-import { reviewIn, type AdAngle, type BeatSource, type Product, type ScriptBeat } from '@cutroom/core';
-import { beatsToTimeline, CLIP_CTAS, CTAS, getAngle, getShot, getStructure, ROLE_CRAFT, STRUCTURES, type AdStructure, type Awareness, type BeatRole, type TimedBeat } from '@cutroom/core/marketing';
+import { lineToRead, readableWords, readingSeconds, reviewIn, type AdAngle, type BeatSource, type Product, type ScriptBeat } from '@cutroom/core';
+import { beatsToTimeline, CLIP_CTAS, CTAS, getAngle, getShot, getStructure, nobodySpeaks, ROLE_CRAFT, STRUCTURES, type AdStructure, type Awareness, type BeatRole, type TimedBeat } from '@cutroom/core/marketing';
 import { plural } from '../../../lib/format';
 import { labelFor, sayFor, type Facts } from './facts';
 import type { HookDraft } from './hooks';
@@ -20,6 +20,8 @@ export function reviewShown(product: Pick<Product, 'proof'>, { role, vo, review 
 }
 
 export const LENGTHS = [15, 20, 30, 45, 60] as const;
+/** For structures that can be this short. */
+const SHORT = [6, 10] as const;
 export const ROLE_NAMES = Object.fromEntries(Object.entries(ROLE_CRAFT).map(([role, { name }]) => [role, name])) as Record<BeatRole, string>;
 export const SOURCE_NAMES: Record<BeatSource, string> = { footage: 'Your footage', product: 'Product picture', 'ai-image': 'AI picture', 'ai-video': 'AI video', stock: 'Stock', avatar: 'Presenter', text: 'Text card' };
 
@@ -29,6 +31,11 @@ export const paceOf = (speed: number): number => Math.min(3.3, 2.7 * (speed || 1
 /** A beat needs its line, and a moment after it for the picture to land. */
 export const secondsFor = (vo: string, pace: number): number => (vo.trim() ? Math.round((secondsToSay(vo, pace) + 0.25) * 10) / 10 : 0);
 
+/** What a beat needs for its words. They are said, or read where it has no spoken line. */
+export const timeFor = ({ vo, overlay = '' }: { vo: string; overlay?: string }, pace: number): number => (vo.trim() ? secondsFor(vo, pace) : Math.ceil(readingSeconds(overlay) * 10) / 10);
+
+/** How many words can be read in beats of these lengths, one after the other. */
+export const readingRoom = (seconds: readonly number[]): number => seconds.reduce((n, s) => n + readableWords(s), 0);
 /** How many words fit, leaving a fifth of the time to the picture. */
 export const wordBudget = (seconds: number, pace: number): number => Math.floor(seconds * pace * 0.85);
 
@@ -100,6 +107,26 @@ function filled(versions: readonly Version[], values: Values, facts: Facts): Lin
   });
 }
 
+/** Says that something comes, and not what. */
+const ONLY_LEADS = /^(?:here's the difference|and the price\?|there are |and then there's this)/i;
+/** Seen beside a voice it is enough to name the thing or its price. */
+const NAMES_IT: ReadonlySet<BeatRole> = new Set(['turn', 'offer', 'cta']);
+const QUOTE = /["“]([^"”]+)["”]\s*/;
+/** As many words as one text on the screen should have. */
+const AT_ONCE = 9;
+/** What stands in the picture where nobody says the line: a customer's words, or as much of it as can be read at once. The text beside a voice, such as "sound familiar?", says nothing by itself. */
+function toRead({ vo, overlay }: Line, role: BeatRole): string {
+  const shown = overlay === DETAIL ? '' : overlay;
+  if (!vo || (shown && NAMES_IT.has(role))) return shown;
+  // Of a doubt, the answer.
+  const said = role === 'objection' ? vo.replace(QUOTE, '') : vo;
+  const quote = QUOTE.exec(said)?.[1];
+  if (quote && countWords(quote) > 2 && countWords(quote) <= 14) return `"${quote}"`;
+  const all = sentences(said).filter((s) => !ONLY_LEADS.test(s));
+  const text = all.reduce((so, s) => (countWords(so) + countWords(s) <= AT_ONCE ? `${so} ${s}` : so), all.shift() ?? said);
+  return upper(countWords(text) <= AT_ONCE || hasBlank(text) ? text : (asLabel(text) ?? (shown || text))).replace(/^([^.?!]*)\.$/, '$1');
+}
+
 /** A short fact for the screen that is not heard, or nothing. */
 function detailFor({ benefits, features, known }: Facts, heard: string): string {
   return [...[...benefits, ...features].map(asLabel), known.unitprice?.[0]].find((text) => !!text && countWords(text) <= 6 && overlap(text, heard) < 0.5) ?? '';
@@ -159,17 +186,18 @@ export interface Ending {
 const PROMISES_NOTHING: ReadonlySet<string> = new Set(['soft-look']);
 const CLIP_ONLY: ReadonlySet<string> = new Set(CLIP_CTAS);
 
-export function endings(facts: Facts, awareness: Awareness): Ending[] {
+/** The ways to ask that this shop has, best first. `silent`: nobody says them, so each stands on the closing card. */
+export function endings(facts: Facts, awareness: Awareness, silent = false): Ending[] {
   const values = valuesOf(facts);
-  const own = OWN_ENDINGS.flatMap(({ id, name, stages, versions, why }): Ending[] => {
-    const [line] = filled(versions, values, facts);
-    return line ? [{ id, name, ...line, why, fits: stages.includes(awareness), sure: true }] : [];
+  const own = OWN_ENDINGS.flatMap(({ id, name, stages, versions, read, why }): Ending[] => {
+    const [line] = filled(silent ? versions.map(([vo]): Version => [vo, read]) : versions, values, facts);
+    return line && (!silent || line.overlay) ? [{ id, name, ...line, ...(silent && { vo: '', overlay: upper(line.overlay) }), why, fits: stages.includes(awareness), sure: true }] : [];
   });
   const library = CTAS.filter((c) => !CLIP_ONLY.has(c.id)).flatMap((c): Ending[] => {
     const at = c.verbal.findIndex((v) => sayFor(v, values, facts) !== null);
     if (at < 0) return [];
     const [line] = filled([[c.verbal[at]!, [c.onScreen[at], ...c.onScreen].filter(Boolean).join(' | ')]], values, facts);
-    return [{ id: c.id, name: c.name, ...line!, why: c.why, fits: c.awareness.includes(awareness), sure: PROMISES_NOTHING.has(c.id) }];
+    return [{ id: c.id, name: c.name, ...line!, ...(silent && { vo: '', overlay: upper(line!.overlay) }), why: c.why, fits: c.awareness.includes(awareness), sure: PROMISES_NOTHING.has(c.id) }];
   });
   return [...own, ...library].sort((a, b) => Number(b.fits && b.sure) - Number(a.fits && a.sure) || Number(b.fits) - Number(a.fits) || Number(b.sure) - Number(a.sure));
 }
@@ -181,8 +209,8 @@ export function endings(facts: Facts, awareness: Awareness): Ending[] {
  * Gives every beat time for its words, then takes what is over from the beats that have some to spare. A script with too
  * many words stays too long, which is shown rather than hidden: nobody can speak faster to make it fit.
  */
-export function timeBeats<T extends Pick<ScriptBeat, 'vo' | 'seconds'>>(beats: T[], total: number, pace: number): T[] {
-  const least = beats.map((b) => Math.max(secondsFor(b.vo, pace), 1));
+export function timeBeats<T extends Pick<ScriptBeat, 'vo' | 'seconds'> & { overlay?: string }>(beats: T[], total: number, pace: number): T[] {
+  const least = beats.map((b) => Math.max(timeFor(b, pace), 1));
   const share = beats.reduce((n, b) => n + b.seconds, 0) || 1;
   const wanted = beats.map((b, i) => Math.max(least[i]!, (b.seconds / share) * total));
   const over = wanted.reduce((a, b) => a + b, 0) - total;
@@ -192,14 +220,15 @@ export function timeBeats<T extends Pick<ScriptBeat, 'vo' | 'seconds'>>(beats: T
 }
 
 /** The lengths to choose from. When it is built like another ad, that of the ad is one of them. */
-export const lengthsOf = (structure: AdStructure | undefined): number[] => [...new Set([...LENGTHS, ...(structure?.from ? [Math.round(structure.from.seconds)] : [])])].sort((a, b) => a - b);
+export const lengthsOf = (structure: AdStructure | undefined): number[] =>
+  [...new Set([...(structure ? SHORT.filter((l) => l >= structure.seconds[0]) : []), ...LENGTHS, ...(structure?.from ? [Math.round(structure.from.seconds)] : [])])].sort((a, b) => a - b);
 
 /** The length that suits how much the viewer knows, inside what the structure can carry. When it is built like another ad: as long as that one. */
 export function lengthFor(structure: AdStructure, awareness: Awareness): number {
   if (structure.from) return Math.round(structure.from.seconds);
   const wanted = { unaware: 45, problem: 30, solution: 30, product: 20, most: 15 }[awareness];
   const [from, to] = structure.seconds;
-  const inside = LENGTHS.filter((l) => l >= from && l <= to);
+  const inside = lengthsOf(structure).filter((l) => l >= from && l <= to);
   return [...(inside.length ? inside : LENGTHS)].sort((a, b) => Math.abs(a - wanted) - Math.abs(b - wanted))[0]!;
 }
 
@@ -229,6 +258,9 @@ export interface Circumstances {
   opening?: string;
 }
 
+/** How well a structure suits somebody who has photos and nothing that moves: with a voice, with the name and the price, or with a few lines of text. */
+const WITH_PHOTOS: Readonly<Record<string, number>> = { [SAYS_WHAT_IT_CAN]: 60, 'product-and-price': 50, 'text-over-broll': 20 };
+
 /** Every structure there is to choose from, the best one first. Those of other ads come before the library: somebody brought them here to use them. */
 export function fitStructures(facts: Facts, angle: Pick<AdAngle, 'patternId' | 'awareness'> | null, { others = [], stills = false, opening = '' }: Circumstances = {}): StructureFit[] {
   const listed = getAngle(angle?.patternId ?? '')?.structures ?? [];
@@ -239,9 +271,9 @@ export function fitStructures(facts: Facts, angle: Pick<AdAngle, 'patternId' | '
     const suits = structure.awareness.includes(awareness);
     const real = NEEDS_REAL[structure.id] ?? (stills && NEEDS_FILM.has(structure.id) ? 'Needs a film: the point is to see it happen.' : null);
     const beats = writeScript(structure, facts, { awareness, seconds: lengthFor(structure, awareness), pace: paceOf(1), hook });
-    const complete = beats.filter((b) => !hasBlank(b.vo)).length / beats.length;
+    const complete = beats.filter((b) => !hasBlank(b.vo || b.overlay)).length / beats.length;
     // Whoever has photos and nothing else can make this one today.
-    const now = !stills ? 0 : structure.id === SAYS_WHAT_IT_CAN ? 60 : NEEDS_FILM.has(structure.id) ? -40 : 0;
+    const now = !stills ? 0 : (WITH_PHOTOS[structure.id] ?? (NEEDS_FILM.has(structure.id) ? -40 : 0));
     const score = (place >= 0 ? 40 - place * 6 : 0) + (suits ? 25 : 0) + complete * 25 - (complete < 1 ? 30 : 0) - (real ? 22 : 0) + (structure.id === 'problem-demo-proof-cta' ? 8 : 0) + now;
     const why = now > 0 ? 'Works with the photos you have. ' : place >= 0 ? 'Made for this angle. ' : '';
     return { structure, score, reason: `${why}${structure.summary}`, real };
@@ -271,10 +303,13 @@ function blank({ role, name, shots, duration }: TimedBeat): BeatDraft {
   return { role, name, shotId, seconds: Math.max(0.5, Math.round(duration * 10) / 10), source: sourceForShot(shotId), vo: '', overlay: '', visual: '' };
 }
 
+/** What the first beat says and shows with this hook in it. Where nobody speaks, its line is read. */
+export const openingWords = (hook: Pick<HookDraft, 'verbal' | 'onScreen'>, silent: boolean): Line => (silent ? { vo: '', overlay: lineToRead(hook) } : { vo: hook.verbal, overlay: hook.onScreen });
+
 /** Only the beats, for somebody who writes the words. The hook of the test keeps its place. */
 export const emptyScript = (structure: AdStructure, { seconds, pace, hook }: Pick<ScriptOptions, 'seconds' | 'pace' | 'hook'>): BeatDraft[] =>
   timeBeats(beatsToTimeline(structure, seconds).map((beat, i): BeatDraft => (
-    i || !hook ? blank(beat) : { ...blank(beat), vo: hook.verbal, overlay: hook.onScreen, visual: hook.visual, ...(hook.shotId ? { shotId: hook.shotId, source: sourceForShot(hook.shotId) } : {}) }
+    i || !hook ? blank(beat) : { ...blank(beat), ...openingWords(hook, nobodySpeaks(structure)), visual: hook.visual, ...(hook.shotId ? { shotId: hook.shotId, source: sourceForShot(hook.shotId) } : {}) }
   )), seconds, pace);
 
 interface Option extends Line {
@@ -311,6 +346,8 @@ function bestSet([place, ...rest]: readonly Place[], left: number, said: readonl
  */
 const WORTH: Partial<Record<BeatRole, readonly [best: number, step: number]>> = { cta: [40, 5], turn: [16, 1], offer: [10, 0.5], proof: [7, 0.4], benefit: [5, 0.3] };
 const PLANNED = [10, 1] as const;
+/** Where nobody speaks, the name stands beside its price or the price is never told. */
+const PRICED = [10, 8] as const;
 /** Nothing but the name, and something about it that leaves out what it is called. */
 const [ONLY_NAMED, UNNAMED] = [8, 7];
 /** The first line there is for the argument of the angle. */
@@ -324,17 +361,19 @@ function chooseLines(structure: AdStructure, facts: Facts, asks: readonly Ending
   const free = structure.id === SAYS_WHAT_IT_CAN;
   const values = valuesOf(facts);
   const figures = [values.price?.[0], facts.reviews].filter((f) => f != null);
+  const silent = nobodySpeaks(structure);
   const opening = hook?.verbal ?? '';
   const others = openings.flatMap(sentences);
   const named = clean(sayFor('This is {product}.', values, facts) ?? '');
   const rated = (role: BeatRole, lines: readonly Line[], extra = 0): Option[] => {
-    const [best, step] = (free || role === 'cta' ? WORTH[role] : null) ?? PLANNED;
+    const [best, step] = (free || role === 'cta' ? WORTH[role] : silent && role === 'offer' ? PRICED : null) ?? PLANNED;
     const says = (vo: string, i: number) => (!free || !named || role !== 'turn' ? best - i * step : vo === named ? ONLY_NAMED : lower(vo).includes(lower(facts.product)) ? best - i * step : UNNAMED);
     // Every opening of the test stands before these lines. One that says the argument itself would have the ad say it twice.
-    const first = lines.findIndex(({ vo }) => !repeats(vo, others, []));
-    return lines.map(({ vo, overlay }, i) => ({
-      vo, overlay, seconds: secondsFor(vo, pace),
-      worth: says(vo, i) + (i === first ? extra : 0) - (hasBlank(vo) ? OPEN : 0) - (figures.some((f) => names(vo, f) && names(opening, f)) ? NAMED : 0) - (repeats(vo, others, []) ? HEARD : 0),
+    const text = (line: Line) => line.vo || line.overlay;
+    const first = lines.findIndex((line) => !repeats(text(line), others, []));
+    return lines.map((line, i) => ({
+      ...line, seconds: timeFor(silent ? { vo: '', overlay: toRead(line, role) } : line, pace),
+      worth: says(line.vo, i) + (i === first ? extra : 0) - (hasBlank(text(line)) ? OPEN : 0) - (figures.some((f) => names(text(line), f) && names(opening, f)) ? NAMED : 0) - (repeats(text(line), others, []) ? HEARD : 0),
     }));
   };
   const places = structure.beats.map(({ role }, i): Place => {
@@ -345,7 +384,7 @@ function chooseLines(structure: AdStructure, facts: Facts, asks: readonly Ending
     return { options: options.sort((a, b) => b.worth - a.worth), needed: options.length > 0 && (role === 'cta' || (!free && !structure.from)) };
   });
   for (const more of LONGER) {
-    const found = bestSet(places, seconds * more - secondsFor(opening, pace), sentences(opening), figures);
+    const found = bestSet(places, seconds * more - (hook ? timeFor(openingWords(hook, silent), pace) : 0), sentences(opening), figures);
     if (found) return found.lines;
   }
   return places.map(({ options }) => options[0] ?? NOTHING);
@@ -353,8 +392,10 @@ function chooseLines(structure: AdStructure, facts: Facts, asks: readonly Ending
 
 export function writeScript(structure: AdStructure, facts: Facts, options: ScriptOptions): BeatDraft[] {
   const { awareness, seconds, pace, hook, ending = 0 } = options;
-  const silent = structure.id === 'text-over-broll' || structure.beats.every((b) => b.counted?.words === 0);
-  const known = endings(facts, awareness).filter((e) => e.fits && e.sure);
+  const silent = nobodySpeaks(structure);
+  // A plan that is made for people who know more asks the way it does for them.
+  const stage = structure.awareness.includes(awareness) ? awareness : (structure.awareness[0] ?? awareness);
+  const known = endings(facts, stage, silent).filter((e) => e.fits && e.sure);
   const asks = [...known.slice(ending % known.length), ...known.slice(0, ending % known.length)];
   const lines = chooseLines(structure, facts, asks, options);
   const free = structure.id === SAYS_WHAT_IT_CAN;
@@ -366,12 +407,12 @@ export function writeScript(structure: AdStructure, facts: Facts, options: Scrip
     const draft = blank(beat);
     const { shotId } = draft;
     const base = { ...draft, visual: shotId ? visualFor(shotId, beat.role, facts) : '' };
-    if (beat.role === 'hook') return [{ ...base, vo: silent ? '' : (hook?.verbal ?? ''), overlay: silent ? (hook?.verbal ?? '') : (hook?.onScreen ?? ''), visual: hook?.visual || base.visual, shotId: hook?.shotId ?? shotId, source: hook ? sourceForShot(hook.shotId) : base.source }];
+    if (beat.role === 'hook') return [{ ...base, ...(hook && openingWords(hook, silent)), visual: hook?.visual || base.visual, shotId: hook?.shotId ?? shotId, source: hook ? sourceForShot(hook.shotId) : base.source }];
     // Where the other ad lets the picture speak, this one does too, and what would be said is read.
     const quiet = silent || beat.counted?.words === 0;
-    const detail = line.overlay === DETAIL ? (quiet ? '' : detailFor(facts, told.join(' '))) : line.overlay;
-    told.push(detail);
-    const words = { vo: quiet ? '' : line.vo, overlay: detail || (quiet ? (asLabel(line.vo) ?? line.vo) : '') };
+    const overlay = quiet ? toRead(line, beat.role) : line.overlay === DETAIL ? detailFor(facts, told.join(' ')) : line.overlay;
+    told.push(overlay);
+    const words = { vo: quiet ? '' : line.vo, overlay };
     if (beat.role === 'cta') return [{ ...base, ...words, source: 'product' }];
     // A customer is shown where one is quoted. Behind the shop's own terms and numbers stands the product.
     const nobody = shotId === 'customer-testimonial' && !structure.from && !NEEDS_REAL[structure.id] && !facts.quotes.some(({ text }) => line.vo.includes(text));
@@ -381,14 +422,16 @@ export function writeScript(structure: AdStructure, facts: Facts, options: Scrip
   return timeBeats(beats, free ? Math.min(seconds, enough) : seconds, pace);
 }
 
-/** New words for one beat, from every version the facts allow, without repeating what is there. */
-export function otherLines(beat: Pick<ScriptBeat, 'role' | 'name' | 'vo'>, index: number, structureId: string, facts: Facts, patternId: string | null = null): Line[] {
+/** New words for one beat, from every version the facts allow, without repeating what is there. `silent`: nobody speaks in the script, so they are there to be read. */
+export function otherLines(beat: Pick<ScriptBeat, 'role' | 'name' | 'vo' | 'overlay'>, index: number, structureId: string, facts: Facts, patternId: string | null = null, silent = false): Line[] {
   // Beats are moved, added and left out, so its name says better than its number which one it is.
   const at = getStructure(structureId)?.beats.findIndex((b) => b.role === beat.role && b.name === beat.name) ?? -1;
   const versions = [...(beat.role === 'benefit' ? (BY_ANGLE[patternId ?? ''] ?? []) : []), ...(BY_STRUCTURE[structureId]?.[at < 0 ? index : at] ?? []), ...BY_ROLE[beat.role]];
-  const seen = new Set([beat.vo.trim()]);
+  const text = ({ vo, overlay }: Line) => (silent ? overlay : vo).trim();
+  const seen = new Set([text(beat)]);
   return filled(versions, valuesOf(facts), facts)
-    .filter(({ vo }) => vo && !/^\[[^\]]*\]$/.test(vo) && !seen.has(vo) && seen.add(vo))
+    .map((line): Line => (silent ? { vo: '', overlay: toRead(line, beat.role) } : line))
+    .filter((line) => text(line) && !/^\[[^\]]*\]$/.test(text(line)) && !seen.has(text(line)) && seen.add(text(line)))
     .map(({ vo, overlay }) => ({ vo, overlay: overlay === DETAIL ? detailFor(facts, vo) : overlay }));
 }
 

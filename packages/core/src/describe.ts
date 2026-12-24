@@ -13,6 +13,7 @@ import { windowsOver } from './inside';
 import { halfShown, sideFilled } from './pieces';
 import { bleepedOnce } from './sameSound';
 import { isEmptyPlace } from './shelf';
+import { isSilent } from './silent';
 import { sharingWords } from './splitScreen';
 import { exactFps } from './time';
 import { allClips, clipEnd, sequenceDuration, sourceSpan } from './timeline';
@@ -384,7 +385,7 @@ export function describeProduct(project: Project): string {
   }
   for (const s of scripts) {
     const times = beatTimes(project.ad, project.assets, s, null);
-    lines.push(`Script ${s.id} ${quote(s.title)} ${num(totalSeconds(times), 1)}s`);
+    lines.push(`Script ${s.id} ${quote(s.title)} ${num(totalSeconds(times), 1)}s${isSilent(s) ? ', nobody speaks: its texts are read, and so is the line of a hook in front of it' : ''}`);
     for (const [i, b] of s.beats.entries()) lines.push(`  ${b.id} ${b.role} ${num(times[i]!.seconds, 1)}s${times[i]!.recorded ? ' as recorded' : ''} vo ${quote(b.vo, 200)}${b.overlay ? ` text ${quote(b.overlay)}` : ''}${b.role === 'cta' ? ` ${buttonOn(b, s)}` : ''} picture (${b.source}) ${quote(b.visual, 120)}${b.assetId ? ` media ${b.assetId}` : ' NO MEDIA'}${b.voAssetId ? ' voiced' : b.vo ? ' not voiced' : ''}`);
   }
   return lines.length ? lines.join('\n') : 'No product details yet.';

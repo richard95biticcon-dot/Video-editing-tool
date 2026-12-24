@@ -161,6 +161,7 @@ export const BY_STRUCTURE: Record<string, readonly (readonly Version[])[]> = {
     [],
   ],
   'text-over-broll': [[], [['', '{painsaid}'], ['', '{opening}'], ['', '{title}']], [['', '{senses}'], ['', '{benefit}'], ['', '{contrast}'], ['', '{title}, {price}'], ['', '{title}']], []],
+  'product-and-price': [[], [['', '{title}, {price}'], ['', '{title}']], []],
   'stress-test': [[], [['Round one. [What you do to it]', 'round 1']], [['Round two. [Something worse]', 'round 2']], [['[What broke, and what did not]', 'the damage']], []],
 };
 
@@ -197,12 +198,12 @@ export const NEEDS_FILM: ReadonlySet<string> = new Set(['testimonial', 'street-i
 const ANYBODY: readonly Awareness[] = ['unaware', 'problem', 'solution', 'product', 'most'];
 const WARM: readonly Awareness[] = ['solution', 'product', 'most'];
 
-/** Endings made of the shop's own terms. They come before the library's, because they are known to be true. */
-export const OWN_ENDINGS: { id: string; name: string; stages: readonly Awareness[]; versions: Version[]; why: string }[] = [
-  { id: 'in-time', name: 'The last day to order', stages: ANYBODY, versions: [['Order by {orderby} and it\'s there for {occasion}.', 'order by {orderby}'], ['Order by {orderby}.', NAME_AND_PRICE]], why: 'A date that is true moves more people than a discount. Take the ad down on that day.' },
-  { id: 'the-offer', name: 'The offer', stages: WARM, versions: [['{offer}. It\'s on the page.', NAME_AND_PRICE]], why: 'A reason to do it today. It has to be live on the page.' },
-  { id: 'terms', name: 'The terms', stages: WARM, versions: [['{tryit} {terms}', '{guarantee}'], ['{terms} Have a look.', '{guarantee}']], why: 'Says exactly what happens if it goes wrong, which removes the last reason to wait.' },
-  { id: 'price-plain', name: 'The price, plainly', stages: WARM, versions: [['It\'s {price}. Have a look.', NAME_AND_PRICE]], why: 'Saying the price out loud sorts out who should tap.' },
-  { id: 'reviews-first', name: 'Read the reviews first', stages: ['problem', 'solution', 'product'], versions: [['Read the reviews first. There are {reviews} of them.', NAME_AND_PRICE]], why: 'Sending people to read what others say shows that there is nothing to hide.' },
-  { id: 'have-a-look', name: 'Have a look', stages: ANYBODY, versions: [['Have a look. It\'s all on the page.', NAME_AND_PRICE]], why: 'Asks for nothing but a look, which is all somebody will give who has just met it.' },
+/** Endings made of the shop's own terms. They come before the library's, because they are known to be true. `read` stands on the closing card when nobody says it. */
+export const OWN_ENDINGS: { id: string; name: string; stages: readonly Awareness[]; versions: Version[]; read: string; why: string }[] = [
+  { id: 'in-time', name: 'The last day to order', stages: ANYBODY, versions: [['Order by {orderby} and it\'s there for {occasion}.', 'order by {orderby}'], ['Order by {orderby}.', NAME_AND_PRICE]], read: 'order by {orderby}', why: 'A date that is true moves more people than a discount. Take the ad down on that day.' },
+  { id: 'the-offer', name: 'The offer', stages: WARM, versions: [['{offer}. It\'s on the page.', NAME_AND_PRICE]], read: '{offer}', why: 'A reason to do it today. It has to be live on the page.' },
+  { id: 'terms', name: 'The terms', stages: WARM, versions: [['{tryit} {terms}', '{guarantee}'], ['{terms} Have a look.', '{guarantee}']], read: '{guarantee}', why: 'Says exactly what happens if it goes wrong, which removes the last reason to wait.' },
+  { id: 'price-plain', name: 'The price, plainly', stages: WARM, versions: [['It\'s {price}. Have a look.', NAME_AND_PRICE]], read: NAME_AND_PRICE, why: 'Saying the price out loud sorts out who should tap.' },
+  { id: 'reviews-first', name: 'Read the reviews first', stages: ['problem', 'solution', 'product'], versions: [['Read the reviews first. There are {reviews} of them.', NAME_AND_PRICE]], read: 'read the reviews first', why: 'Sending people to read what others say shows that there is nothing to hide.' },
+  { id: 'have-a-look', name: 'Have a look', stages: ANYBODY, versions: [['Have a look. It\'s all on the page.', NAME_AND_PRICE]], read: 'take a look', why: 'Asks for nothing but a look, which is all somebody will give who has just met it.' },
 ];

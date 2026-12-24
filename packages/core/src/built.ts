@@ -4,16 +4,18 @@
  */
 import { produce } from 'immer';
 import { unstarred } from './accents';
-import { closingWords } from './ask';
+import { closingWords, overlayWords } from './ask';
 import { cardTexts } from './cards/table';
 import { workOn } from './clipWork';
 import { ASPECTS, aspectOf } from './defaults';
 import { endCardClips, endCardOf, type EndCard } from './endCard';
+import { isSamePicture, standingFree } from './fill';
 import { voicePart } from './filmed';
 import { GIVE, musicRun } from './musicFit';
 import { clipEnd } from './timeline';
 import { apartFromLayout, byTheApp, captionLayouts, captionsByTheApp, layoutsChanged } from './putByHand';
 import { reviewCard, reviewOf } from './reviews';
+import { isSilent, wordsOfHook } from './silent';
 import type { AdHook, AdScript, Asset, Built, BuiltFrom, BuiltPart, Clip, Edition, Layout, Product, Project, ProofPoint, Put, ScriptBeat, Sequence, Track, VariantTag } from './types';
 import { clone, digest } from './util';
 import { hasVersions, openingEnd, originalShape, sameShape } from './versions';
@@ -233,13 +235,22 @@ export function packshotOf({ ad, assets }: Pick<Project, 'ad' | 'assets'>): Asse
   return pictures.find((a) => a.hasAlpha || a.role === 'cutout') ?? pictures[0];
 }
 
+/**
+ * What of it an ad shows. For a photo on a plain ground that is what was cut out of it, if the library has that: the card can have the colour of the brand
+ * then, whatever the ground of the photo is. Not for one that somebody chose for a beat.
+ */
+export function shownPackshot(project: Pick<Project, 'ad' | 'assets'>): Asset | undefined {
+  const photo = packshotOf(project);
+  return (photo?.tones?.subject && standingFree(project.assets, photo)) || photo;
+}
+
 const SHOWS_PRODUCT: ReadonlySet<string> = new Set(['offer', 'cta', 'mechanism', 'demo']);
 export const takesPackshot = ({ source, role }: Pick<ScriptBeat, 'source' | 'role'>): boolean => source !== 'text' && (source === 'product' || SHOWS_PRODUCT.has(role));
 
-/** The first beat with a hook in its place. A hook without a shot of its own borrows the one of the script. */
-export function withHook(beat: ScriptBeat, hook: AdHook): ScriptBeat {
+/** The first beat with a hook in its place. A hook without a shot of its own borrows the one of the script. `silent`: nobody speaks in that script. */
+export function withHook(beat: ScriptBeat, hook: AdHook, silent: boolean): ScriptBeat {
   const { assetId, sourceIn, sourceOut = null, sourceNext = null } = hook.assetId ? hook : beat;
-  return { ...beat, vo: hook.verbal, overlay: hook.onScreen, visual: hook.visual || beat.visual, assetId, sourceIn, sourceOut, sourceNext, voAssetId: hook.voAssetId, voPart: hook.voPart ?? null, review: null };
+  return { ...beat, ...wordsOfHook(hook, silent), visual: hook.visual || beat.visual, assetId, sourceIn, sourceOut, sourceNext, review: null };
 }
 
 /** The review that a beat shows on a card. The opening and the closing card have words of their own. */
@@ -250,14 +261,14 @@ export const shownReview = ({ review, role }: Pick<ScriptBeat, 'review' | 'role'
 export function plannedFor({ ad }: Pick<Project, 'ad'>, { scriptId, hookId }: Pick<VariantTag, 'scriptId' | 'hookId'>): { script: AdScript; beats: ScriptBeat[] } | null {
   const script = ad.scripts.find((s) => s.id === scriptId);
   const hook = hookId ? ad.hooks.find((h) => h.id === hookId) : null;
-  return script && hook !== undefined ? { script, beats: script.beats.map((beat, i) => (hook && !i ? withHook(beat, hook) : beat)) } : null;
+  return script && hook !== undefined ? { script, beats: script.beats.map((beat, i) => (hook && !i ? withHook(beat, hook, isSilent(script)) : beat)) } : null;
 }
 
 /** What is written in the picture while a beat is shown. */
 function writtenIn(beat: ScriptBeat, script: AdScript, { ad: { product }, brand }: Pick<Project, 'ad' | 'brand'>) {
   if (beat.role === 'cta') return closingWords(beat, script, { product, brand });
   const review = shownReview(beat, product);
-  if (!review) return beat.overlay.trim();
+  if (!review) return overlayWords(beat, product);
   const { text, name, about } = reviewCard(review, beat.overlay);
   return { text, name, about };
 }
@@ -320,10 +331,12 @@ function holdsAlready(project: Project, { tracks }: Pick<Sequence, 'tracks'>, sc
   }
   return beats.every((beat) => {
     const own = assets[(what === 'voices' ? beat.voAssetId : beat.assetId) ?? ''];
-    const asset = usable(own) ? own : what === 'pictures' && takesPackshot(beat) ? packshotOf(project) : undefined;
+    const packshot = !usable(own) && what === 'pictures' && takesPackshot(beat) ? packshotOf(project) : undefined;
+    const asset = usable(own) ? own : packshot;
     if (!asset) return !lane.some((c) => c.assetId && c.beat === beat.role);
     const { start, end } = what === 'voices' ? voicePart(beat, asset) : { start: beat.sourceIn - 0.5, end: beat.sourceIn + 0.5 };
-    return clips.some((c) => c.assetId === asset.id && (asset.kind === 'image' || (c.sourceIn >= start - 0.05 && c.sourceIn < end)));
+    const shows = ({ assetId }: Clip): boolean => assetId === asset.id || Boolean(packshot && assets[assetId ?? ''] && isSamePicture(assets, assets[assetId!]!, packshot));
+    return clips.some((c) => shows(c) && (asset.kind === 'image' || (c.sourceIn >= start - 0.05 && c.sourceIn < end)));
   });
 }
 

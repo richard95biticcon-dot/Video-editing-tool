@@ -1,5 +1,5 @@
 /** Writes the texts beside the ads and hands them on from one ad to the others. */
-import { fieldKey, readRow, sentences, timelineWords } from '@cutroom/core';
+import { fieldKey, isSilent, readRow, sentences, timelineWords, unstarred } from '@cutroom/core';
 import { plural } from '../../lib/format';
 import { toast } from '../../state/app';
 import { getProject, run, runTogether, useProjectStore } from '../../state/project';
@@ -27,7 +27,7 @@ function fromFacts(batch: Batch): Record<string, Post> {
 function saidIn({ scriptId, ads }: Batch): string {
   const project = getProject();
   const script = project.ad.scripts.find((s) => s.id === scriptId);
-  if (script) return script.beats.slice(1).map((b) => b.vo.trim()).filter(Boolean).join('\n');
+  if (script) return script.beats.slice(1).map((b) => b.vo.trim() || (isSilent(script) ? unstarred(b.overlay).trim() : '')).filter(Boolean).join('\n');
   return sentences(timelineWords(project, ads[0]!, useProjectStore.getState().transcripts)).map((s) => s.text).join(' ');
 }
 

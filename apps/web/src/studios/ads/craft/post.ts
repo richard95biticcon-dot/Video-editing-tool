@@ -1,5 +1,5 @@
 /** The text beside an ad, for each place it runs, put together from what is known about the product. */
-import { fieldKey, fieldsOf, isColor, pictureNamed, readRow, writeLines, type Project, type Sequence } from '@cutroom/core';
+import { fieldKey, fieldsOf, isColor, pictureNamed, readRow, unstarred, writeLines, type Project, type ScriptBeat, type Sequence } from '@cutroom/core';
 import { checkCompliance } from '@cutroom/core/marketing';
 import type { PostPlace } from '../../../kit';
 import type { Facts } from './facts';
@@ -111,6 +111,9 @@ export interface Batch {
   ads: Sequence[];
 }
 
+/** What an ad without hooks opens with: said, or read where nobody speaks. */
+const firstLine = (beat: Pick<ScriptBeat, 'vo' | 'overlay'> | undefined): string => beat?.vo.trim() || unstarred(beat?.overlay ?? '').trim();
+
 /** One text for all hooks and shapes of a script, because a test of hooks says nothing when the text beside them differs too. */
 export function batchesOf({ ad, assets, sequences }: Pick<Project, 'ad' | 'assets' | 'sequences'>, sequenceIds: readonly string[]): Batch[] {
   const batches = new Map<string, Batch>();
@@ -121,7 +124,7 @@ export function batchesOf({ ad, assets, sequences }: Pick<Project, 'ad' | 'asset
     const key = `${scriptId} ${columns.length > 0}`;
     const batch = batches.get(key) ?? { scriptId, hooks: [], columns: [], ads: [] };
     batches.set(key, batch);
-    const hook = ad.hooks.find((h) => h.id === hookId)?.verbal ?? ad.scripts.find((s) => s.id === scriptId)?.beats[0]?.vo;
+    const hook = ad.hooks.find((h) => h.id === hookId)?.verbal ?? firstLine(ad.scripts.find((s) => s.id === scriptId)?.beats[0]);
     if (hook && !batch.hooks.includes(hook)) batch.hooks.push(hook);
     batch.columns.push(...columns.filter((name) => !batch.columns.some((other) => fieldKey(other) === fieldKey(name))));
     batch.ads.push(seq);

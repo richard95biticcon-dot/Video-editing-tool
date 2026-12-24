@@ -51,9 +51,21 @@ describe('concernsIn', () => {
       });
     }
   });
+
+  it('misses a first line where no hook stands in front', () => {
+    const beats = (fields: Partial<ScriptBeat>) => ({ beats: [beat({ role: 'hook', ...fields }), beat({ id: 'b2', overlay: 'Halden pan, $79' })] });
+    expect(concernsIn(beats({}), product, [], 2.7)).toMatchObject([{ beatId: 'b1', field: 'overlay', tone: 'open', title: 'The ad begins without a word' }]);
+    expect(concernsIn({ beats: [beat({}), beat({ id: 'b2', vo: 'Not all of it.' })] }, product, [], 2.7)).toMatchObject([{ field: 'vo' }]);
+    for (const fields of [{ overlay: 'Eggs slide off' }, { vo: 'Look at this.' }, { voAssetId: 'ast' }]) expect(concernsIn(beats(fields), product, [], 2.7)).toEqual([]);
+    expect(concernsIn(beats({}), product, [], 2.7, true)).toEqual([]);
+  });
+
   it('notices words that do not fit, but not once they are recorded', () => {
     const vo = 'This is a very long line that nobody on earth could ever say in only two short seconds of time.';
     expect(concernsIn({ beats: [beat({ vo, seconds: 2 })] }, product, [], 2.7)).toHaveLength(1);
     expect(concernsIn({ beats: [beat({ vo, seconds: 2, voAssetId: 'ast' })] }, product, [], 2.7)).toHaveLength(0);
+    // Without a voice the text has to be read.
+    expect(concernsIn({ beats: [beat({ overlay: vo, seconds: 2 })] }, product, [], 2.7)).toMatchObject([{ field: 'overlay', title: 'Demo: 7.8 s of words in 2.0 s' }]);
+    expect(concernsIn({ beats: [beat({ overlay: 'Two drops', seconds: 2 })] }, product, [], 2.7)).toEqual([]);
   });
 });

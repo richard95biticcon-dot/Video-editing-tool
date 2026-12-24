@@ -10,6 +10,7 @@ export type Library = Pick<Project, 'assets'> & { ad: { product: Pick<Product, '
 export interface Wanted {
   role: BeatRole;
   visual: string;
+  /** What is said meanwhile, or read where nobody speaks. */
   vo: string;
   shotId: string | null;
   seconds: number;

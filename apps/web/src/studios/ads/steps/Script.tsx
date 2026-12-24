@@ -1,4 +1,4 @@
-import { totalSeconds, type AdScript, type AdWorkspace } from '@cutroom/core';
+import { isSilent, totalSeconds, type AdScript, type AdWorkspace } from '@cutroom/core';
 import { Clock, Copy, MoreHorizontal, Plus, RefreshCw, Sparkles, Trash2, Wand2 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ClaudeButton, useClaudePrice } from '../../../kit';
@@ -8,7 +8,7 @@ import { run, useProject } from '../../../state/project';
 import { Button, IconButton, Menu, Tip } from '../../../ui';
 import { concernsIn } from '../craft/check';
 import { lengthsOf, paceOf, planOf, structureOf } from '../craft/script';
-import { fitTo, wordFit } from '../craft/timing';
+import { fitTo, readFit, wordFit } from '../craft/timing';
 import { useReady } from '../ready';
 import { fitTimes, scriptAngle, scriptPrice, structuresFor, versionsPrice, writeNewScript } from '../flow';
 import { BeatBar } from '../parts/BeatBar';
@@ -88,12 +88,13 @@ function Editor({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
   const price = useClaudePrice(() => (claude ? versionsPrice(script, beat) : 0));
   const pace = paceOf(ad.voice.speed);
   const hooks = pickedHooks(ad).length;
-  const concerns = useMemo(() => concernsIn(script, ad.product, ad.platforms, pace), [script, ad.product, ad.platforms, pace]);
+  const concerns = useMemo(() => concernsIn(script, ad.product, ad.platforms, pace, hooks > 0), [script, ad.product, ad.platforms, pace, hooks > 0]);
   const times = useTimes(script);
   const [playing, setPlaying] = useState<string | null>(null);
   const onTime = useCallback((seconds: number) => setPlaying(times.find((t) => seconds >= t.start && seconds < t.start + t.seconds)?.id ?? null), [times]);
   useEffect(() => void document.querySelector(`[data-beat="${cardId}"]`)?.scrollIntoView({ block: 'nearest' }), [cardId]);
-  const { words, room, over } = wordFit(times, pace);
+  const silent = isSilent(script);
+  const { words, room, over } = silent ? readFit(times) : wordFit(times, pace);
   const total = totalSeconds(times);
   const structure = structureOf(script.structureId, ad.structures);
   const target = lengthsOf(structure).reduce((best, l) => (Math.abs(l - total) < Math.abs(best - total) ? l : best), 30);
@@ -116,6 +117,7 @@ function Editor({ ad, script }: { ad: AdWorkspace; script: AdScript }) {
             <b>{total.toFixed(1)} s</b>
             {room === null
               ? <Tip label="Every line is recorded, and takes as long as its recording"><span>{plural(words, 'word')}</span></Tip>
+              : silent ? <Tip label="Nobody speaks, so these are the words on the screen. People can read about that many in this time"><span data-over={over || undefined}>{words} of {room} words to read</span></Tip>
               : <Tip label={`At ${pace.toFixed(1)} words a second, with some of the time left to the picture${times.some((t) => t.recorded) ? '. Lines that are recorded fit as they are' : ''}`}><span data-over={over || undefined}>{words} of {room} words</span></Tip>}
             {structure && <Tip label={structure.summary}><span>{structure.name}</span></Tip>}
             {fitted.length > 0 && <button type="button" onClick={() => fitTimes(script, fitted)}><Clock size={11} />Fit to {target} s</button>}

@@ -1,4 +1,4 @@
-import { beatTimes, totalSeconds, type AdHook, type AdScript, type BeatTime, type ScriptBeat } from '@cutroom/core';
+import { beatTimes, isSilent, totalSeconds, type AdHook, type AdScript, type BeatTime, type ScriptBeat } from '@cutroom/core';
 import { Check, Frame, OctagonAlert, TriangleAlert } from 'lucide-react';
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { create } from 'zustand';
@@ -8,7 +8,7 @@ import { useProject, useProjectStore } from '../../../state/project';
 import { Button, IconButton, Segmented, Select, Spinner, Tag } from '../../../ui';
 import { nameOf, type Concern } from '../craft/check';
 import { leadingShape } from '../craft/plan';
-import { endings, paceOf, secondsFor } from '../craft/script';
+import { endings, paceOf, timeFor } from '../craft/script';
 import { rewriteBeat, takeVersion, useVersions, versionsPrice } from '../flow';
 import { adDraft, type Draft } from '../media/draft';
 import { speak } from '../media/speech';
@@ -116,11 +116,12 @@ function BeatHelp({ script, beat }: { script: AdScript; beat: ScriptBeat }) {
   const pace = paceOf(ad.voice.speed);
   const wanted = useDirection(script, beat);
   const there = measured(wanted);
-  const asks = useMemo(() => (beat.role === 'cta' ? endings(facts, awareness).filter((e) => e.vo !== beat.vo).slice(0, 8) : []), [beat.role, beat.vo, facts, awareness]);
+  const silent = isSilent(script);
+  const asks = useMemo(() => (beat.role === 'cta' ? endings(facts, awareness, silent).filter((e) => (silent ? e.overlay !== beat.overlay : e.vo !== beat.vo)).slice(0, 8) : []), [beat.role, beat.vo, beat.overlay, facts, awareness, silent]);
   const rewrite = (title: string, ask: string) => void rewriteBeat(script, beat, title, ask);
   return (
     <div className={css.help}>
-      <div className={css.goal}><p><b>Its job</b>{wanted.goal}</p><p><b>Say</b>{wanted.vo}</p><p><b>Show</b>{wanted.overlay}</p></div>
+      <div className={css.goal}><p><b>Its job</b>{wanted.goal}</p>{!silent && <p><b>Say</b>{wanted.vo}</p>}<p><b>{silent ? 'Write' : 'Show'}</b>{wanted.overlay}</p></div>
       {there && <p className={css.quiet}>{there}</p>}
       {beat.role === 'hook' && <p className={css.quiet}>{pickedHooks(ad).length ? 'In the ads, the hooks of your test stand here one after the other.' : 'Pick hooks for the test, and each of them gets this place once.'} <button type="button" onClick={() => goTo('hooks')}>Go to the hooks</button></p>}
       <div className={css.ways}>
@@ -137,20 +138,20 @@ function BeatHelp({ script, beat }: { script: AdScript; beat: ScriptBeat }) {
       ) : <p className={css.quiet}>With a Claude key you can also ask for changes in your own words. <button type="button" onClick={() => openSettings('keys')}>Add a key</button></p>}
       {working?.about === beat.id && <p className={css.working}><Spinner size={12} /><span>{working.label}</span><button type="button" onClick={working.stop}>Stop</button></p>}
       {found && <h3>{found.title}</h3>}
-      {found?.list.map((v) => <VersionCard key={`${v.vo} ${v.overlay}`} vo={v.vo} overlay={v.overlay} note={v.visual} seconds={secondsFor(v.vo, pace)} now={v.vo === beat.vo && v.overlay === beat.overlay} onUse={() => takeVersion(script, beat, v)} />)}
+      {found?.list.map((v) => <VersionCard key={`${v.vo} ${v.overlay}`} vo={v.vo} overlay={v.overlay} silent={silent} note={v.visual} seconds={timeFor(v, pace)} now={v.vo === beat.vo && v.overlay === beat.overlay} onUse={() => takeVersion(script, beat, v)} />)}
       {found && !found.list.length && !working && <p className={css.quiet}>The library has no other version that your facts can carry. Add more about the product, or write it yourself.</p>}
       {asks.length > 0 && <h3>Other ways to ask</h3>}
-      {asks.map((e) => <VersionCard key={e.id} title={e.name} vo={e.vo} overlay={e.overlay} note={e.why} sure={e.sure} seconds={secondsFor(e.vo, pace)} onUse={() => takeVersion(script, beat, { vo: e.vo, overlay: e.overlay, visual: '', shotId: null })} />)}
+      {asks.map((e) => <VersionCard key={e.id} title={e.name} vo={e.vo} overlay={e.overlay} silent={silent} note={e.why} sure={e.sure} seconds={timeFor(e, pace)} onUse={() => takeVersion(script, beat, { vo: e.vo, overlay: e.overlay, visual: '', shotId: null })} />)}
     </div>
   );
 }
 
-function VersionCard({ title, vo, overlay, note, sure = true, seconds, now = false, onUse }: { title?: string; vo: string; overlay: string; note: string; sure?: boolean; seconds: number; now?: boolean; onUse: () => void }) {
+function VersionCard({ title, vo, overlay, silent, note, sure = true, seconds, now = false, onUse }: { title?: string; vo: string; overlay: string; silent: boolean; note: string; sure?: boolean; seconds: number; now?: boolean; onUse: () => void }) {
   return (
     <article className={css.version}>
       {title && <header><b>{title}</b>{!sure && <Tag tone="warn" title="It describes an offer, a page or terms you may not have">Only if true</Tag>}</header>}
-      <p>{vo || 'No voice, only the text on screen.'}</p>
-      <small>{[overlay && `"${overlay}"`, `${seconds.toFixed(1)} s`].filter(Boolean).join(' · ')}</small>
+      <p>{silent ? overlay : vo || 'No voice, only the text on screen.'}</p>
+      <small>{[!silent && overlay && `"${overlay}"`, `${seconds.toFixed(1)} s${vo ? '' : ' to read'}`].filter(Boolean).join(' · ')}</small>
       {note && <small>{note}</small>}
       <Button size="sm" disabled={now} icon={now ? <Check size={13} /> : undefined} onClick={onUse}>{now ? 'In use' : 'Use it'}</Button>
     </article>

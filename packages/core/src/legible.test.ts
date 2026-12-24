@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Editor } from './commands/testing';
 import { contrast } from './contrast';
 import { emptyBrand, makeAsset, makeProject } from './defaults';
-import { behindWords, groundFor, inkFor, logoOn, mostOf } from './legible';
+import { behindWords, groundFor, inkFor, logoOn, mostOf, showsOn, standsOutOn } from './legible';
 import { DEFAULT_TEXT_STYLE } from './textStyles';
 import { tonesOf } from './tones';
 import type { Asset, TextStyle, Tones } from './types';
@@ -76,6 +76,21 @@ describe('the version of a logo for a card', () => {
       file('partner', '#ffffff', { width: 600, height: 600 }), file('photo', '#ffffff', { role: 'product' }), file('gone', '#ffffff', { status: 'offline' }),
       file('boxed', '#ffffff', { tones: seen('#ffffff', { ground: '#ffffff' }) }),
     ]) expect(on('#1f3a34', green, other), other.id).toBe('green');
+  });
+});
+
+describe('a product on a card', () => {
+  const rim = (color: string): Pick<Tones, 'rim'> => ({ rim: [{ color, share: 1 }] });
+
+  it('is told from it by another colour as well, where a logo needs another lightness', () => {
+    for (const [thing, card] of [['#ac4521', '#1f3a34'], ['#2255aa', '#8a1c2b'], ['#3366cc', '#33aa66']] as const) {
+      expect(showsOn(rim(thing), card), thing).toBe(0);
+      expect(standsOutOn(rim(thing), card), thing).toBe(1);
+    }
+  });
+
+  it('is lost on its own colour, a little lighter or darker', () => {
+    for (const [thing, card] of [['#192f2a', '#1f3a34'], ['#ac4521', '#d8562a'], ['#101010', '#1f2a44'], ['#e8d9b5', '#f3ead9'], ['#7a7a7a', '#5a5a5a']] as const) expect(standsOutOn(rim(thing), card), thing).toBe(0);
   });
 });
 

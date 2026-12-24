@@ -35,6 +35,9 @@ export const SLOTS: Record<string, Slot> = {
   mood: { fill: 'One or two adjectives, for picture prompts.', sample: 'quiet, early-morning' },
 };
 
+/** Whether the words of an ad that is built like this are read instead of heard: on purpose, or because nobody speaks in the ad it was read from. */
+export const nobodySpeaks = ({ silent, beats }: AdStructure): boolean => silent ?? beats.every((b) => b.counted?.words === 0);
+
 export interface HookQuery {
   mode: StudioMode;
   awareness?: Awareness;

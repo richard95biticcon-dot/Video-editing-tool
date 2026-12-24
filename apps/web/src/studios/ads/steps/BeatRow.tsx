@@ -1,4 +1,4 @@
-import { authorIn, closingWords, reviewOf, type AdScript, type BeatTime, type ScriptBeat } from '@cutroom/core';
+import { authorIn, closingWords, isSilent, reviewOf, type AdScript, type BeatTime, type ScriptBeat } from '@cutroom/core';
 import { getShot, ROLE_CRAFT, SHOTS, type Beat, type BeatRole } from '@cutroom/core/marketing';
 import { ArrowDown, ArrowUp, AudioLines, Clock, Copy, MoreHorizontal, OctagonAlert, Plus, Sparkles, Trash2, TriangleAlert } from 'lucide-react';
 import { memo } from 'react';
@@ -6,7 +6,7 @@ import { plural } from '../../../lib/format';
 import { endLive, liveEdit, run, useProject } from '../../../state/project';
 import { IconButton, Menu, NumberField, Select, Tip, type MenuEntry } from '../../../ui';
 import { nameOf, type Concern } from '../craft/check';
-import { planOf, ROLE_NAMES, secondsFor, structureOf } from '../craft/script';
+import { planOf, ROLE_NAMES, structureOf, timeFor } from '../craft/script';
 import { countWords } from '../craft/wording';
 import { rewriteBeat } from '../flow';
 import { TONES } from '../parts/BeatBar';
@@ -82,8 +82,11 @@ interface BeatRowProps {
 
 export const BeatRow = memo(function BeatRow({ script, beat, time, index, concerns, pace, open, playing, hooks, price }: BeatRowProps) {
   const words = countWords(beat.vo);
-  const needs = secondsFor(beat.vo, pace);
-  const over = !time.recorded && time.vo === beat.vo && needs > time.seconds + 0.3;
+  // Without a voice, the text on the screen is what takes time.
+  const toRead = words ? 0 : countWords(beat.overlay);
+  const needs = timeFor(beat, pace);
+  const over = !time.recorded && time.vo === beat.vo && (words > 0 || time.overlay === beat.overlay) && needs > time.seconds + 0.3;
+  const enough = over && <button type="button" onClick={() => run('set_beat', { scriptId: script.id, beatId: beat.id, seconds: needs })}><Clock size={11} />Give it the time</button>;
   const wanted = useDirection(script, beat);
   const there = !beat.vo && measured(wanted);
   const [worst] = concerns.filter((c) => c.tone !== 'open' || c.title.startsWith('Fill in'));
@@ -111,17 +114,18 @@ export const BeatRow = memo(function BeatRow({ script, beat, time, index, concer
           : <span><NumberField label={`Seconds of ${nameOf(beat)}`} value={time.seconds} min={0.5} max={120} step={0.1} digits={1} unit="s" onChange={(seconds) => liveEdit(`seconds ${beat.id}`, [{ name: 'set_beat', input: { scriptId: script.id, beatId: beat.id, seconds } }])} onDone={endLive} /></span>}
       </div>
       <div className={css.said}>
-        <EditText bare label={`${nameOf(beat)}, spoken`} value={beat.vo} placeholder={wanted.vo} {...beatText(script, beat, 'vo')} />
-        <p className={css.fit} data-over={over || undefined}>
+        <EditText bare label={`${nameOf(beat)}, spoken`} value={beat.vo} placeholder={isSilent(script) ? 'Nobody speaks. Write a line here if somebody should.' : wanted.vo} {...beatText(script, beat, 'vo')} />
+        <p className={css.fit} data-over={(words > 0 && over) || undefined}>
           {words > 0 && <span>{plural(words, 'word')}{!time.recorded ? `, ${needs.toFixed(1)} s to say` : time.vo === beat.vo && ', recorded'}</span>}
           {there && <span>{there}</span>}
-          {over && <button type="button" onClick={() => run('set_beat', { scriptId: script.id, beatId: beat.id, seconds: needs })}><Clock size={11} />Give it the time</button>}
+          {words > 0 && enough}
           {hooks > 0 && <span>{hooks === 1 ? 'The hook of your test takes' : `The ${hooks} hooks of your test take`} this place</span>}
         </p>
         {worst && <p className={css.concern} data-tone={worst.tone}>{worst.tone === 'block' ? <OctagonAlert size={12} /> : <TriangleAlert size={12} />}<span><b>{worst.title}</b> {worst.why}{concerns.length > 1 && ` And ${concerns.length - 1} more.`}</span></p>}
       </div>
       <div className={css.shown}>
         <EditText bare single label={`${nameOf(beat)}, text on screen`} value={beat.overlay} placeholder={wanted.overlay} {...beatText(script, beat, 'overlay')} />
+        {toRead > 0 && <p className={css.fit} data-over={over || undefined}><span>{plural(toRead, 'word')}, {needs.toFixed(1)} s to read</span>{enough}</p>}
         {beat.role === 'cta' ? <ClosingButton script={script} beat={beat} /> : beat.role !== 'hook' && <ReviewChoice script={script} beat={beat} />}
       </div>
       <div className={css.seen}>

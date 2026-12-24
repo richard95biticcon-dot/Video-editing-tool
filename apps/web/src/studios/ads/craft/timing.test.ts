@@ -1,6 +1,6 @@
 import type { BeatTime, ScriptBeat } from '@cutroom/core';
 import { expect, it } from 'vitest';
-import { fitTo, wordFit } from './timing';
+import { fitTo, readFit, wordFit } from './timing';
 
 const beat = (id: string, words: number, seconds: number, recorded = false) => ({ beat: { id, vo: Array(words).fill('word').join(' '), seconds } as ScriptBeat, time: { id, start: 0, seconds, recorded, vo: Array(words).fill('word').join(' '), voAssetId: null } as BeatTime });
 const both = (list: ReturnType<typeof beat>[]) => [list.map((b) => b.beat), list.map((b) => b.time)] as const;
@@ -26,4 +26,13 @@ it('offers nothing when recordings decide everything, or when the length is righ
   expect(fitTo(beats, times, 20, 2.7)).toEqual([]);
   const [right, now] = both([beat('a', 3, 10), beat('b', 3, 10)]);
   expect(fitTo(right, now, 20, 2.7)).toEqual([]);
+});
+
+it('counts what has to be read where nobody speaks, beat by beat', () => {
+  const read = (...beats: [words: number, seconds: number][]) => beats.map(([words, seconds], i): BeatTime => ({ id: String(i), start: 0, seconds, recorded: false, vo: '', overlay: Array(words).fill('word').join(' '), voAssetId: null }));
+  expect(readFit(read([9, 4], [3, 3]))).toEqual({ words: 12, room: 15, over: false });
+  // Time that is left in another beat does not help.
+  expect(readFit(read([9, 2.5], [3, 10])).over).toBe(true);
+  const [beats, times] = [[{ id: 'a', vo: '', overlay: Array(9).fill('word').join(' '), seconds: 2 }, { id: 'b', vo: '', overlay: 'Two words', seconds: 8 }] as ScriptBeat[], read([9, 2], [2, 8])];
+  expect(fitTo(beats, times, 6, 2.7)).toEqual([{ id: 'a', seconds: 4 }, { id: 'b', seconds: 2 }]);
 });

@@ -1,5 +1,5 @@
 /** A place in an ad that needs a picture and a voice: a beat of the script, or a hook that goes in front of it. */
-import { bringsVoice, lineTime, type AdHook, type AdScript, type AdWorkspace, type BeatSource, type Job, type Project, type ScriptBeat, type VoicePart } from '@cutroom/core';
+import { bringsVoice, isSilent, isSpokenInShot, lineTime, wordsOfHook, type AdHook, type AdScript, type AdWorkspace, type BeatSource, type Job, type Project, type ScriptBeat, type VoicePart } from '@cutroom/core';
 import type { BeatRole } from '@cutroom/core/marketing';
 import { create } from 'zustand';
 import type { Made } from '../../../ai/generate';
@@ -19,6 +19,8 @@ export interface Card {
   overlay: string;
   visual: string;
   shotId: string | null;
+  /** Nobody speaks in this ad: what stands in the picture is read. */
+  quiet: boolean;
   /** How long it is in the ad: as long as its recording, or else as planned. */
   seconds: number;
   source: BeatSource | null;
@@ -33,20 +35,24 @@ export interface Card {
 }
 
 /** What a hook is planned to last, before anybody says it. */
-const OPENING = { role: 'hook', seconds: 3, vo: '', voAssetId: null, assetId: null, sourceIn: 0 } as const;
+const OPENING = { role: 'hook', seconds: 3, vo: '', overlay: '', voAssetId: null, assetId: null, sourceIn: 0 } as const;
 
-export const cardOfHook = (ad: AdWorkspace, h: AdHook): Card => ({
-  id: h.id, scriptId: null, role: 'hook', name: hookNumber(ad, h.id), vo: h.verbal, overlay: h.onScreen, visual: h.visual, shotId: h.shotId, seconds: lineTime(ad, getProject().assets, OPENING, h).seconds, source: null, assetId: h.assetId, sourceIn: h.sourceIn, sourceOut: h.sourceOut ?? null, voAssetId: h.voAssetId, voPart: h.voPart ?? null, jobId: h.jobId,
+/** `silent`: nobody speaks in the ad behind it, so its line is there to be read. */
+export const cardOfHook = (ad: AdWorkspace, h: AdHook, silent = false): Card => ({
+  id: h.id, scriptId: null, role: 'hook', name: hookNumber(ad, h.id), ...wordsOfHook(h, silent), quiet: silent && !isSpokenInShot(h), visual: h.visual, shotId: h.shotId, seconds: lineTime(ad, getProject().assets, OPENING, h, { silent }).seconds, source: null, assetId: h.assetId, sourceIn: h.sourceIn, sourceOut: h.sourceOut ?? null, jobId: h.jobId,
 });
 export const cardOfBeat = (script: AdScript, b: ScriptBeat): Card => ({
-  id: b.id, scriptId: script.id, role: b.role, name: b.name || ROLE_NAMES[b.role], vo: b.vo, overlay: b.overlay, visual: b.visual, shotId: b.shotId, seconds: lineTime(getAd(), getProject().assets, b, null, b === script.beats.at(-1)).seconds, source: b.source, assetId: b.assetId, sourceIn: b.sourceIn, sourceOut: b.sourceOut ?? null, voAssetId: b.voAssetId, voPart: b.voPart ?? null, jobId: b.jobId,
+  id: b.id, scriptId: script.id, role: b.role, name: b.name || ROLE_NAMES[b.role], vo: b.vo, overlay: b.overlay, quiet: isSilent(script), visual: b.visual, shotId: b.shotId, seconds: lineTime(getAd(), getProject().assets, b, null, { last: b === script.beats.at(-1) }).seconds, source: b.source, assetId: b.assetId, sourceIn: b.sourceIn, sourceOut: b.sourceOut ?? null, voAssetId: b.voAssetId, voPart: b.voPart ?? null, jobId: b.jobId,
 });
 
-/** The card as it is now. Null once it has been deleted. */
-export function findCard(id: string): Card | null {
+/** Whether no script of this ad lets a hook be heard. */
+export const onlyRead = ({ scripts }: Pick<AdWorkspace, 'scripts'>): boolean => scripts.length > 0 && scripts.every(isSilent);
+
+/** The card as it is now. Null once it has been deleted. `silent`: a hook that stands in front of a script in which nobody speaks. */
+export function findCard(id: string, silent = false): Card | null {
   const ad = getAd();
   const hook = ad.hooks.find((h) => h.id === id);
-  if (hook) return cardOfHook(ad, hook);
+  if (hook) return cardOfHook(ad, hook, silent);
   for (const script of ad.scripts) {
     const beat = script.beats.find((b) => b.id === id);
     if (beat) return cardOfBeat(script, beat);
@@ -78,8 +84,8 @@ export const isBeingSpoken = (card: Pick<Card, 'id' | 'jobId'>): boolean => isMa
  * that has something keeps it until then, and undo brings it back. `ordered` is the card as it was when this was asked for: its words are the ones
  * that will be heard.
  */
-export function follow({ id: cardId, vo }: Pick<Card, 'id' | 'vo'>, made: Made, source: BeatSource | 'voice', how: RunOptions = { actor: 'ai' }): void {
-  const card = findCard(cardId);
+export function follow({ id: cardId, vo, quiet }: Pick<Card, 'id' | 'vo' | 'quiet'>, made: Made, source: BeatSource | 'voice', how: RunOptions = { actor: 'ai' }): void {
+  const card = findCard(cardId, quiet);
   if (!card) return;
   const isVoice = source === 'voice';
   const stored = !(isVoice ? card.voAssetId : card.assetId) && !isMaking(card) && card.vo === vo;
@@ -88,7 +94,7 @@ export function follow({ id: cardId, vo }: Pick<Card, 'id' | 'vo'>, made: Made, 
   const { id } = getProject();
   made.done.then((asset) => {
     if (useMaking.getState()[cardId] === made.jobId) useMaking.setState({ [cardId]: null });
-    const now = getProject().id === id ? findCard(cardId) : null;
+    const now = getProject().id === id ? findCard(cardId, quiet) : null;
     if (!now) return;
     const speaks = bringsVoice(asset);
     if ((isVoice || speaks) && now.vo !== vo) {

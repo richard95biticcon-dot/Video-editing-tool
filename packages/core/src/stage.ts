@@ -58,14 +58,16 @@ const SMALLER = [1, 0.86, 0.74, 0.62];
 const LEAST = 0.05;
 /** More lines than this beside a product are a column of text and no offer. */
 const MOST_BESIDE = 3;
-/** Beside its words a product takes up to half of the width, and more of a wide frame when that costs the words nothing. */
-const [HALF, ...MORE] = [0.5, 0.6, 0.7];
+/** Beside its words a product takes up to half of the width. Less when the words need it, and more of a wide frame when that costs them nothing. */
+const [HALF, LESS, MORE]: [number, number[], number[]] = [0.5, [0.42, 0.34], [0.6, 0.7]];
 
 /** A label with round ends and large letters. */
 export const isButton = ({ text }: Clip): boolean => !!text && text.style.box.mode === 'block' && text.style.box.radius >= 100 && text.style.size >= SMALLEST;
 const canMove = ({ text }: Clip): boolean => !text?.pin;
 /** Somebody gave its letters another size than they got when it was arranged. The others make room for them. */
 export const sizeChosen = ({ text, seat }: Clip): boolean => !!text && seat?.size !== undefined && seat.size !== text.style.size;
+/** The size its letters are meant to have: as somebody chose it, or as it was before they had to make room. */
+export const sizeMeant = (clip: Clip): number => (sizeChosen(clip) ? clip.text!.style.size : Math.max(clip.text!.style.size, clip.seat?.full ?? 0));
 /** Where something comes to rest and the largest it gets, when somebody lets it move or grow. */
 function restOf({ keyframes, transform }: Clip): Pick<Clip['transform'], 'x' | 'y' | 'scale'> {
   const [x, y, scale] = [keyframes['transform.x'], keyframes['transform.y'], keyframes['transform.scale']];
@@ -134,6 +136,8 @@ interface Placed {
   seats: Seat[];
   /** How large the product comes out. */
   area: number;
+  /** What is left of the size of the words: 1 when they are as large as they were meant to be. */
+  words?: number;
 }
 
 export function seatsFor(project: Media, seq: Sequence, shot: Shot): Seat[] {
@@ -162,7 +166,7 @@ export function seatsFor(project: Media, seq: Sequence, shot: Shot): Seat[] {
     const template = cardTemplate(card.template);
     const share = round(Math.min(template ? cardWidth(template, seq) : card.width, width / scale / frame.width));
     const size = cardSize({ ...card, width: share }, seq);
-    return { clip, width: (size.width / ref) * scale, height: (size.height / ref) * scale, fits: share * frame.width >= NARROWEST, shrunk: false, more: { width: share } };
+    return { clip, width: (size.width / ref) * scale, height: (size.height / ref) * scale, fits: share * frame.width >= NARROWEST, left: 1, more: { width: share } };
   };
 
   /** Words below each other in a column of this width: what they need, and where they stand once the column has its place. */
@@ -180,15 +184,15 @@ export function seatsFor(project: Media, seq: Sequence, shot: Shot): Seat[] {
       const lines = clip === shot.button ? 1 : most;
       const holds = (size: number) => wordsFit(at(size), seq) && titleSize({ text: at(size) }, seq).height / ref < size * style.lineHeight * (lines + 0.5) + padY * 2;
       const chosen = sizeChosen(clip);
-      const wished = clip === shot.button || chosen ? style.size : Math.max(Math.min(SMALLEST, style.size), Math.round(style.size * smaller));
+      const full = sizeMeant(clip);
+      const wished = clip === shot.button || chosen ? full : Math.max(Math.min(SMALLEST, full), Math.round(full * smaller));
       let size = wished;
       while (size > SMALLEST && !holds(size)) size -= 2;
       const whole = titleSize({ text: at(size) }, seq);
-      const shrunk = size < wished;
-      return { clip, width: (whole.width / ref) * scale, height: (whole.height / ref) * scale, fits: holds(size) && !(chosen && shrunk), shrunk, more: { width: share, ...(size === style.size ? {} : { size }) } };
+      return { clip, width: (whole.width / ref) * scale, height: (whole.height / ref) * scale, fits: holds(size) && !(chosen && size < wished), left: size / wished, more: { width: share, ...(size === style.size ? {} : { size }) } };
     });
     const height = set.reduce((sum, s, i) => sum + s.height + (i ? GAP : 0), 0);
-    const [fits, shrunk] = [set.every((s) => s.fits), set.some((s) => s.shrunk)];
+    const [fits, left] = [set.every((s) => s.fits), Math.min(1, ...set.map((s) => s.left))];
     const at = (x: number, top: number): Seat[] => {
       let y = top;
       return set.map(({ clip, height: tall, more }) => {
@@ -196,7 +200,7 @@ export function seatsFor(project: Media, seq: Sequence, shot: Shot): Seat[] {
         return seat(clip, x, y - GAP - tall / 2, more);
       });
     };
-    return { width: Math.max(0, ...set.map((s) => s.width)), height, fits, shrunk, at };
+    return { width: Math.max(0, ...set.map((s) => s.width)), height, fits, left, at };
   };
 
   /** How tall the product can be from `top` on when it is the last thing. */
@@ -255,7 +259,7 @@ export function seatsFor(project: Media, seq: Sequence, shot: Shot): Seat[] {
     const across = tall * product.shape;
     const words = column(wide - across - between, texts, smaller, MOST_BESIDE);
     const all = words.height + (inside ? logoHeight + GAP : 0);
-    if (!words.fits || (words.shrunk && most > HALF) || all > room.bottom - top) return null;
+    if (!words.fits || (words.left < 1 && most > HALF) || all > room.bottom - top) return null;
     const beside = Math.max(words.width, inside ? logoHeight * logo.shape : 0);
     const left = (room.left + room.right - across - between - beside) / 2;
     const x = left + across + between + beside / 2;
@@ -267,13 +271,17 @@ export function seatsFor(project: Media, seq: Sequence, shot: Shot): Seat[] {
         ...words.at(x, inside ? start + logoHeight + GAP : start),
       ],
       area: tall * across,
+      words: words.left,
     };
   };
 
+  // A larger product is no gain when the offer has to be small print for it.
+  const worth = ({ area, words = 1 }: Placed): number => area * words ** 3;
   // The button belongs at the end, but not at the price of a product that is hard to make out. A frame that is wide has its room at the sides.
   const best = (smaller: number): Placed => {
-    const others = [...(shot.button ? [stacked(clear, smaller, true)] : []), ...(shot.button || flat ? [beside(clear, smaller)] : []), ...(flat ? MORE.map((most) => beside(clear, smaller, most)) : [])];
-    return others.reduce<Placed>((so, other) => (other && other.area > so.area * CLEARLY ? other : so), stacked(clear, smaller));
+    const sides = (shot.button || flat ? [HALF, ...LESS] : []).flatMap((most) => beside(clear, smaller, most) ?? []).sort((a, b) => worth(b) - worth(a)).slice(0, 1);
+    const others = [...(shot.button ? [stacked(clear, smaller, true)] : []), ...sides, ...(flat ? MORE.flatMap((most) => beside(clear, smaller, most) ?? []) : [])];
+    return others.reduce((so, other) => (worth(other) > worth(so) * CLEARLY ? other : so), stacked(clear, smaller));
   };
   let found = best(1);
   if (!product || !shot.lines.length) return found.seats;

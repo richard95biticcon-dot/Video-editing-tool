@@ -272,7 +272,7 @@ export const ANGLES: Angle[] = [
     ],
     proof: ['One close picture with good light', 'The sound it makes', 'What a customer said about the smell, the taste or the feel'],
     hookFamilies: ['visual', 'curiosity', 'demo'],
-    structures: ['photo-story', 'text-over-broll', 'one-shot-demo'],
+    structures: ['photo-story', 'text-over-broll', 'one-shot-demo', 'product-and-price'],
     example: 'A bar of soap on a wet stone. "Cold sea, then a bit of pine." The price, small, in the corner. Nothing else.',
   },
   {
@@ -344,7 +344,7 @@ export const ANGLES: Angle[] = [
     ],
     proof: ['The remaining stock on camera', 'A date that does not move', 'The reason for the limit, filmed'],
     hookFamilies: ['offer', 'story', 'trend'],
-    structures: ['offer-retargeting', 'text-over-broll', 'founder-story'],
+    structures: ['offer-retargeting', 'text-over-broll', 'founder-story', 'product-and-price'],
     example: 'The strawberries are picked for nine weeks, so the jam is made for nine weeks. This is week eight, and that is the last crate.',
   },
   {

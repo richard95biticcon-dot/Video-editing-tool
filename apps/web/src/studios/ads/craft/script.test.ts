@@ -1,4 +1,4 @@
-import { emptyProduct, type Product } from '@cutroom/core';
+import { emptyProduct, readingSeconds, type Product } from '@cutroom/core';
 import { ROLE_CRAFT, STRUCTURES, getStructure, type AdStructure, type BeatRole } from '@cutroom/core/marketing';
 import { describe, expect, it } from 'vitest';
 import { factsOf } from './facts';
@@ -217,5 +217,66 @@ describe('the structure of another ad', () => {
     expect(beats[0]).toMatchObject({ vo: 'Hook.', overlay: 'text', visual: 'frame', shotId: ROLE_CRAFT.hook.shots[0] });
     expect(beats.slice(1).every((b) => !b.vo && !b.overlay && !b.visual && b.shotId)).toBe(true);
     expect(emptyScript(theirs, { ...options, hook: null })[0]).toMatchObject({ vo: '', visual: '' });
+  });
+});
+
+describe('a script in which nobody speaks', () => {
+  const PRICED = getStructure('product-and-price')!;
+  const QUIET = [PRICED, getStructure('text-over-broll')!];
+  const wish = { awareness: 'solution' as const, pace: 2.7 };
+
+  it.each(SHOPS)('can be read without hearing anything, in time, and says what it is and what it costs: %s', (_, product) => {
+    const facts = factsOf(product);
+    const [opening] = writeHooks({ facts, awareness: 'solution', platforms: [] }, null, { count: 4, free: true });
+    for (const structure of QUIET) {
+      const beats = writeScript(structure, facts, { ...wish, seconds: lengthFor(structure, 'solution'), hook: opening! });
+      expect(beats.map((b) => b.vo).join('')).toBe('');
+      expect(beats[0]!.overlay).toBe(opening!.verbal);
+      for (const { overlay, name, seconds } of beats) {
+        expect(overlay, name).not.toMatch(BROKEN);
+        expect(countWords(overlay), overlay).toBeLessThanOrEqual(14);
+        expect(seconds, overlay).toBeGreaterThanOrEqual(readingSeconds(overlay) - 0.05);
+      }
+      expect(total(beats)).toBeCloseTo(lengthFor(structure, 'solution'), 0);
+    }
+    const [, name] = writeScript(PRICED, facts, { ...wish, seconds: 10, hook });
+    const [price] = facts.slots.price;
+    expect(name!.overlay).toBe([facts.product.replace(/^the /, ''), ...(price ? [price] : [])].join(', '));
+  });
+
+  it('shows the sentence that makes the point, and a blank where only the owner knows', () => {
+    const lines = (role: BeatRole, product: Product) => otherLines({ role, name: '', vo: '', overlay: '' }, 9, '', factsOf(product), null, true).map((l) => l.overlay);
+    expect(lines('demo', MUCH.candle)[0]).toBe('Fig leaf first. Then cedar. Then a little smoke.');
+    expect(lines('mechanism', MUCH.app)).toEqual(['It sorts every purchase by itself']);
+    expect(lines('proof', MUCH.app)[0]).toBe('"I stopped being scared of the 20th."');
+    expect(lines('objection', MUCH.app)[0]).toBe('Tidyfox sorts every purchase by itself');
+    expect(otherLines({ role: 'problem', name: '', vo: '', overlay: lines('problem', MUCH.pan)[0]! }, 9, '', factsOf(MUCH.pan), null, true).map((l) => l.overlay)).toEqual(lines('problem', MUCH.pan).slice(1));
+    const open = write('problem-demo-proof-cta', unknown);
+    expect(hasBlank(open[1]!.vo)).toBe(true);
+    // One word for another structure: the same beat, read.
+    expect(hasBlank(writeScript({ ...getStructure('problem-demo-proof-cta')!, silent: true }, factsOf(unknown), { ...wish, seconds: 30, hook })[1]!.overlay)).toBe(true);
+  });
+
+  it('has endings that stand on the closing card, each of them once', () => {
+    const all = endings(factsOf(MUCH.candle), 'solution', true);
+    expect(all.slice(0, 5).map((e) => e.overlay)).toEqual(['Order by 18 December', 'Three for £72 until Christmas', 'Returns within 30 days', 'Fig & Cedar candle, £28', 'Read the reviews first']);
+    expect(all.every((e) => !e.vo && e.overlay)).toBe(true);
+    expect(OWN_ENDINGS.every((e) => e.read)).toBe(true);
+    expect(endings(factsOf(LITTLE.app), 'solution', true)[0]!.overlay).toBe('Take a look');
+  });
+
+  it('may be as short as such an ad is', () => {
+    expect(lengthsOf(PRICED)).toEqual([6, 10, 15, 20, 30, 45, 60]);
+    expect(lengthFor(PRICED, 'solution')).toBe(10);
+    expect(lengthsOf(QUIET[1])).toEqual([10, 15, 20, 30, 45, 60]);
+  });
+
+  it('is what somebody with photos can make right after the one with a voice', () => {
+    for (const [, product] of SHOPS) expect(fitStructures(factsOf(product), null, { stills: true }).slice(0, 2).map((f) => f.structure.id)).toEqual([SAYS_WHAT_IT_CAN, PRICED.id]);
+  });
+
+  it('has the line of the hook in its first beat, to be read, also without any other word', () => {
+    expect(emptyScript(PRICED, { seconds: 10, pace: 2.7, hook })[0]).toMatchObject({ vo: '', overlay: 'Hook.', visual: 'frame' });
+    expect(emptyScript(PRICED, { seconds: 10, pace: 2.7, hook: { ...hook, verbal: '' } })[0]!.overlay).toBe('text');
   });
 });

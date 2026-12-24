@@ -3,7 +3,7 @@ import { rolesOfLines } from '@cutroom/core';
 import { ROLE_CRAFT, type BeatRole } from '@cutroom/core/marketing';
 import type { Block } from '../../../lib/docs';
 import type { Facts } from './facts';
-import { secondsFor, sourceForShot, visualFor, type BeatDraft } from './script';
+import { sourceForShot, timeFor, visualFor, type BeatDraft } from './script';
 import { countWords, sameLine, upper } from './wording';
 
 export interface ReadyBeat {
@@ -457,8 +457,6 @@ export function readScripts(blocks: readonly Block[]): ReadyScript[] {
 // ---------------------------------------------------------------------------------------------------------------------
 // Into the studio
 
-/** Seconds that a beat needs in which nobody speaks. */
-const toRead = (overlay: string): number => Math.max(2, 0.8 + countWords(overlay) * 0.35);
 const PRODUCT = /\b(?:logo|pack ?shot|end ?(?:card|frame)|product (?:shot|picture|photo|image|hero))\b/i;
 
 /** What the studio gets: a length for every beat, and an idea for the picture where the script names none. */
@@ -468,6 +466,6 @@ export const draftsOf = ({ beats }: ReadyScript, facts: Facts, pace: number): Be
     ...beat, shotId,
     vo: vo.slice(0, 2000), overlay: overlay.slice(0, 300), visual: (shotId ? visualFor(shotId, beat.role, facts) : visual).slice(0, 1500),
     source: shotId ? sourceForShot(shotId) : PRODUCT.test(visual) ? 'product' : 'footage',
-    seconds: Math.min(120, Math.max(0.5, seconds ?? (vo ? Math.max(1, secondsFor(vo, pace)) : toRead(overlay)))),
+    seconds: Math.min(120, Math.max(0.5, seconds ?? (Math.max(vo ? 1 : 2, timeFor({ vo, overlay }, pace))))),
   };
 });

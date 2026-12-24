@@ -4,6 +4,7 @@ import { shadeOn } from './captionLook';
 import { givenBy, type Given } from './cards';
 import { contrast, sameTone, whiteOf } from './contrast';
 import { clipAtFrame } from './evaluate';
+import { labOf, rgbOf } from './kept';
 import type { Box } from './layout';
 import { STILL } from './motion';
 import { applyMap, invertMap, pictureOnCanvas } from './picture';
@@ -218,27 +219,42 @@ const CLEAR = 2.5;
 /** How much of the outline has to be clear. A small part in another colour does not hide a logo. */
 const ENOUGH = 0.8;
 
-/** How much of the outline of a see-through picture can be told from a colour, 0 to 1. */
-export const showsOn = ({ rim = [] }: Pick<Tones, 'rim'>, ground: string): number => {
+const partOfRim = ({ rim = [] }: Pick<Tones, 'rim'>, clear: (color: string) => boolean): number => {
   const all = rim.reduce((sum, { share }) => sum + share, 0);
-  return all ? rim.reduce((sum, { color, share }) => sum + (contrast(color, ground) >= CLEAR ? share : 0), 0) / all : 1;
+  return all ? rim.reduce((sum, { color, share }) => sum + (clear(color) ? share : 0), 0) / all : 1;
 };
+
+/** How much of the outline of a see-through picture can be told from a colour, 0 to 1. */
+export const showsOn = (tones: Pick<Tones, 'rim'>, ground: string): number => partOfRim(tones, (color) => contrast(color, ground) >= CLEAR);
+
+/** So far apart are two colours in OKLab when one sees a large thing in one of them on the other, although both are as light. */
+const ANOTHER = 0.2;
+
+/** The same for a product. It is large and has a shadow, so another colour will do as well as another lightness: orange on a dark green. */
+export function standsOutOn(tones: Pick<Tones, 'rim'>, ground: string): number {
+  const card = labOf(rgbOf(ground));
+  return partOfRim(tones, (color) => contrast(color, ground) >= CLEAR || Math.hypot(...labOf(rgbOf(color)).map((v, i) => v - card[i]!)) >= ANOTHER);
+}
 
 /** How long the sign itself is for its height, whatever margin its file has. */
 const proportion = ({ width, height, tones }: Asset): number => (width * (tones?.subject?.width ?? 1)) / (height * (tones?.subject?.height ?? 1));
 /** Two versions of one logo are exported at the same proportions, give or take a pixel. */
 const SAME = 0.03;
 
-/**
- * The brand's logo for a card of this colour. Most brands have a light and a dark version of it, and only one of them is in the brand kit: when that one
- * cannot be told from the card, the other is taken from the library. When none can, it is the brand's own, and the card needs another colour.
- */
-export function logoOn({ assets, brand }: Pick<Project, 'assets' | 'brand'>, ground: string): Asset | undefined {
+/** The brand's logo and what the library has of it in other colours. Most brands have a light and a dark version, and only one of them is in the brand kit. */
+export function logoVersions({ assets, brand }: Pick<Project, 'assets' | 'brand'>): Asset[] {
   const own = assets[brand.logoAssetId ?? ''];
+  if (!own) return [];
+  if (!own.tones || own.tones.ground) return [own];
+  const version = (a: Asset): boolean => a !== own && a.kind === 'image' && a.role === 'logo' && a.status === 'ready' && Math.abs(proportion(a) / proportion(own) - 1) < SAME;
+  return [own, ...Object.values(assets).filter(version)];
+}
+
+/** The brand's logo for a card of this colour. When no version can be told from the card, it is the brand's own, and the card needs another colour. */
+export function logoOn(project: Pick<Project, 'assets' | 'brand'>, ground: string): Asset | undefined {
+  const [own, ...others] = logoVersions(project);
   const shows = ({ tones }: Asset): boolean => !!tones && !tones.ground && showsOn(tones, ground) >= ENOUGH;
-  if (!own?.tones || own.tones.ground || shows(own)) return own;
-  const version = (a: Asset): boolean => a.kind === 'image' && a.role === 'logo' && a.status === 'ready' && Math.abs(proportion(a) / proportion(own) - 1) < SAME;
-  return Object.values(assets).find((a) => version(a) && shows(a)) ?? own;
+  return own && !shows(own) ? (others.find(shows) ?? own) : own;
 }
 
 /** The wanted colour if the logo shows on it, else the first of the brand's own that does, else black or white. */

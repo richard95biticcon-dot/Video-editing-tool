@@ -808,6 +808,7 @@ export const STRUCTURES: AdStructure[] = [
     summary: 'A few lines of plain text over calm footage, with no voice needed. Quick to make, so use it to test an angle before filming one.',
     seconds: [8, 18],
     awareness: ['unaware', 'problem', 'solution', 'product', 'most'],
+    silent: true,
     beats: [
       {
         role: 'hook', name: 'First line', share: 0.2,
@@ -836,6 +837,37 @@ export const STRUCTURES: AdStructure[] = [
         vo: 'None.',
         overlay: 'The action, same type as the rest. No button graphic.',
         shots: ['product-hero', 'offer-end-card'],
+      },
+    ],
+  },
+  {
+    id: 'product-and-price',
+    name: 'Product and price',
+    summary: 'Your line over the product, then its name and price, then the offer and a button. No voice and nothing to film: one good photo carries it.',
+    seconds: [6, 12],
+    awareness: ['solution', 'product', 'most'],
+    silent: true,
+    beats: [
+      {
+        role: 'hook', name: 'Your line', share: 0.36,
+        goal: 'Make them look at the product with one thought in mind.',
+        vo: 'No voice.',
+        overlay: 'One line, nine words at most.',
+        shots: ['product-hero', 'macro-texture', 'flat-lay'],
+      },
+      {
+        role: 'offer', name: 'Name and price', share: 0.32,
+        goal: 'Say what it is and what it costs, so that only people who want it tap.',
+        vo: 'No voice.',
+        overlay: 'The name, the price and nothing else.',
+        shots: ['product-hero', 'packaging-spin', 'flat-lay'],
+      },
+      {
+        role: 'cta', name: 'The ask', share: 0.32,
+        goal: 'Give the reason to do it now, and one button.',
+        vo: 'No voice.',
+        overlay: 'The offer, or what happens if it does not suit them.',
+        shots: ['offer-end-card', 'product-hero'],
       },
     ],
   },

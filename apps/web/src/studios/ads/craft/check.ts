@@ -1,7 +1,7 @@
 /** What somebody has to look at before a script may run: rules of the platforms, claims without a source, words that do not fit. */
-import type { AdScript, Product, ScriptBeat } from '@cutroom/core';
+import { isSilent, type AdScript, type Product, type ScriptBeat } from '@cutroom/core';
 import { checkCompliance } from '@cutroom/core/marketing';
-import { ROLE_NAMES, secondsFor } from './script';
+import { ROLE_NAMES, timeFor } from './script';
 import { keywords, sameLine } from './wording';
 
 export interface Concern {
@@ -38,7 +38,8 @@ export function unknownQuotes(text: string, product: Product): string[] {
 const REVIEWED = /\breviews?\b|\bcustomers?\b|\bwrote\b|\bword for word\b|\btestimonial\b/i;
 const ORDER = { block: 0, warn: 1, open: 2 } as const;
 
-export function concernsIn(script: Pick<AdScript, 'beats'>, product: Product, platforms: readonly string[], pace: number): Concern[] {
+/** `led`: hooks take the place of its first beat, so nobody sees that. */
+export function concernsIn(script: Pick<AdScript, 'beats'>, product: Product, platforms: readonly string[], pace: number, led = false): Concern[] {
   const rules = checkCompliance(script.beats.flatMap((b) => [{ text: b.vo, where: `${b.id} vo` }, { text: b.overlay, where: `${b.id} overlay` }]), platforms).map((f): Concern => {
     const [beatId, field] = f.where.split(' ') as [string, Concern['field']];
     return { beatId, field, tone: f.severity, title: `"${f.match}"`, why: f.why, fix: f.fix };
@@ -53,11 +54,14 @@ export function concernsIn(script: Pick<AdScript, 'beats'>, product: Product, pl
     ];
   }));
   const long = script.beats.flatMap((beat): Concern[] => {
-    const needs = secondsFor(beat.vo, pace);
-    return !beat.voAssetId && needs > beat.seconds + 0.3 ? [{ beatId: beat.id, field: 'vo', tone: 'open', title: `${nameOf(beat)}: ${needs.toFixed(1)} s of words in ${beat.seconds.toFixed(1)} s`, why: 'The voice would run into the next beat.', fix: 'Cut words, or give the beat more time.' }] : [];
+    const [needs, said] = [timeFor(beat, pace), !!beat.vo.trim()];
+    return !beat.voAssetId && needs > beat.seconds + 0.3 ? [{ beatId: beat.id, field: said ? 'vo' : 'overlay', tone: 'open', title: `${nameOf(beat)}: ${needs.toFixed(1)} s of words in ${beat.seconds.toFixed(1)} s`, why: said ? 'The voice would run into the next beat.' : 'Nobody says it, so it has to be read, and it is gone before that.', fix: 'Cut words, or give the beat more time.' }] : [];
   });
+  const [first] = script.beats;
+  const mute = !led && first && ![first.vo, first.overlay, first.voAssetId ?? ''].some((v) => v.trim());
+  const opening: Concern[] = mute ? [{ beatId: first.id, field: isSilent(script) ? 'overlay' : 'vo', tone: 'open', title: 'The ad begins without a word', why: 'In the first seconds people decide whether they stay, and there is nothing to hear or to read.', fix: 'Write the first line here, or pick hooks for the test.' }] : [];
   const place = new Map(script.beats.map((b, i) => [b.id, i]));
-  return [...rules, ...own, ...long].sort((a, b) => ORDER[a.tone] - ORDER[b.tone] || place.get(a.beatId)! - place.get(b.beatId)!);
+  return [...rules, ...own, ...long, ...opening].sort((a, b) => ORDER[a.tone] - ORDER[b.tone] || place.get(a.beatId)! - place.get(b.beatId)!);
 }
 
 export const nameOf = (beat: Pick<ScriptBeat, 'name' | 'role'>): string => beat.name || ROLE_NAMES[beat.role];

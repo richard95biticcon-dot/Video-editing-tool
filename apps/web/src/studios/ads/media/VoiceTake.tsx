@@ -37,6 +37,8 @@ export function VoiceTake({ card }: { card: Card }) {
     // Captions and the timing of the picture come from the words in the recording.
     void ensureTranscripts([asset.id]).catch(showError);
   };
+  // A voice for this line alone would never be heard: whether the script has one is decided by its own lines.
+  if (card.quiet && !card.scriptId) return <p className={css.quiet}>Nobody speaks in this script, so this line is read on the screen. It is said as soon as one line of the script is spoken.</p>;
   return (
     <div className={css.voice}>
       {asset ? (
@@ -45,7 +47,7 @@ export function VoiceTake({ card }: { card: Card }) {
           <span><b title={asset.name}>{asset.name}</b><small>{isFilmed(card) ? 'Spoken in the shot' : part ? [`${(part.end - part.start).toFixed(1)} s${part.start > 0 ? ` from ${clock(part.start)}` : ''}`, free ? `${earlier && model.free ? 'another' : 'this computer\'s'} voice, only for trying out` : earlier ? 'an earlier voice' : ''].filter(Boolean).join(', ') : 'Still being prepared'}</small></span>
           <IconButton size="sm" label={isFilmed(card) ? 'Use only the picture of the shot' : 'Take the voice off'} icon={<X size={13} />} onClick={() => (isFilmed(card) ? setSpoken(card, asset, false) : setCard(card, { voAssetId: null }))} />
         </div>
-      ) : <p className={css.quiet}>{words ? 'No voice yet. With one, the picture and the captions follow its timing.' : 'Write the spoken line first.'}</p>}
+      ) : <p className={css.quiet}>{words ? 'No voice yet. With one, the picture and the captions follow its timing.' : card.quiet ? 'Nobody speaks in this script. Write a spoken line on the Script step, or bring a recording, and somebody does.' : 'Write the spoken line first.'}</p>}
       <TakeList card={card} as="voice" />
       {!model ? <NeedsKey capability="voiceover">A made voice needs a key.</NeedsKey> : (
         <div className={css.actions}>

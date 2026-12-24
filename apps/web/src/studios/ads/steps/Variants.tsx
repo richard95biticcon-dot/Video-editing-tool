@@ -26,7 +26,7 @@ import { usePoster } from '../media/posters';
 import { Pick, Places, toggled } from '../parts/Places';
 import { Screen } from '../parts/Screen';
 import { takeReport } from '../report';
-import { getAd, goTo, hookNumber, pickedHooks, scoreIn, showAd, useAd, useDoing, useOpen } from '../state';
+import { getAd, goTo, hookNumber, openScript, pickedHooks, scoreIn, showAd, useAd, useDoing, useOpen } from '../state';
 import { AdPosts } from './AdPosts';
 import { Results } from './Results';
 import css from './variants.module.css';
@@ -85,7 +85,8 @@ function Planner({ ad }: { ad: AdWorkspace }) {
   const project = useProject((p) => p);
   const hooks = pickedHooks(ad);
   const [without, setWithout] = useState<string[]>([]);
-  const [scriptIds, setScriptIds] = useState<string[]>(() => ad.scripts.slice(0, 1).map((s) => s.id));
+  // The one somebody has just been working on.
+  const [scriptIds, setScriptIds] = useState<string[]>(() => ad.scripts.filter((s) => s === openScript(ad, useOpen.getState().scriptId)).map((s) => s.id));
   const aspects = shapesOf(project);
   const front = hooks.filter((h) => !without.includes(h.id));
   const scripts = ad.scripts.filter((s) => scriptIds.includes(s.id));

@@ -184,7 +184,7 @@ export async function haveThemSay(orders: readonly Order[], options: MakeOptions
   }
   const ready = orders.flatMap(({ card, voice, film: { later: _, ...film } }) => {
     // Rewritten while the voice was being made: nobody would want to pay for a film with the old words.
-    if (findCard(card.id)?.vo !== card.vo) return [];
+    if (findCard(card.id, card.quiet)?.vo !== card.vo) return [];
     if (!voice) return [{ card, film }];
     return spoken.has(card.id) ? [{ card, film: { ...film, inputs: { ...film.inputs, audio: spoken.get(card.id)! } } }] : [];
   });

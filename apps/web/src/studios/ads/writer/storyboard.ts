@@ -60,13 +60,15 @@ export function footageList(project: Pick<Project, 'assets'>, transcripts: Trans
 export interface WantedShot {
   id: string;
   line: string;
+  /** Nobody says it: it stands in the picture. */
+  read: boolean;
   visual: string;
   seconds: number;
 }
 
 const promptFor = (project: Project, transcripts: Transcripts, wanted: readonly WantedShot[]): string => [
   factSheet(project), material('footage', footageList(project, transcripts) || 'There is no footage yet.'),
-  material('lines of the ad', wanted.map((w) => `${w.id} (${w.seconds.toFixed(1)} s)\n  said: ${w.line || 'nothing'}\n  picture: ${w.visual || 'not decided'}`).join('\n')),
+  material('lines of the ad', wanted.map((w) => `${w.id} (${w.seconds.toFixed(1)} s)\n  ${w.read ? 'read on the screen' : 'said'}: ${w.line || 'nothing'}\n  picture: ${w.visual || 'not decided'}`).join('\n')),
   `Choose a picture for each of the ${wanted.length} lines. Use their ids.`,
 ].join('\n\n');
 

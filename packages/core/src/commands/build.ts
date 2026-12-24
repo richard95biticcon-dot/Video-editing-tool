@@ -3,9 +3,10 @@
  * The result is an ordinary timeline made with the same commands a person uses, so everything in it can be edited.
  */
 import { z } from 'zod';
-import { closingWords } from '../ask';
+import { closingWords, overlayWords } from '../ask';
 import { levelVoices } from '../balance';
-import { ingredients, packshotOf, shownReview, takesPackshot, usable, withHook } from '../built';
+import { ingredients, shownPackshot, shownReview, takesPackshot, usable, withHook } from '../built';
+import { overlap, roughBox } from '../boxes';
 import { captionsFor } from '../captionLook';
 import { clearSpot } from '../clearPlace';
 import { momentMark } from '../clipWork';
@@ -14,7 +15,7 @@ import { apart, cardSize, givenBy, readable } from '../cards';
 import { contrast, readableOn } from '../contrast';
 import { ASPECTS, makeSequence } from '../defaults';
 import { clipSource, facesKnown, momentRanges, momentsToMake, MOST_CLIPS } from '../faces';
-import { spokenSeconds, spokenShot, voicePart } from '../filmed';
+import { isSpokenInShot, spokenSeconds, spokenShot, voicePart } from '../filmed';
 import { cutInUse, heardOn, momentOn } from '../fromCut';
 import { jumpsOn } from '../jumps';
 import { refScale } from '../layout';
@@ -23,6 +24,7 @@ import { lookedAt, photoFit, wordsOver } from '../photos';
 import { cutsHard, shareInSight } from '../reframe';
 import { reviewCard, reviewIn } from '../reviews';
 import { areaFor, captionHeight, keepSafe } from '../safe';
+import { isSilent, openingSeconds } from '../silent';
 import { clearHeight, seatCaptions } from '../captionSeat';
 import { shotAt, shotParts } from '../stage';
 import { exactFps } from '../time';
@@ -82,6 +84,9 @@ const paperOf = (ctx: CommandContext): string => (ctx.project.brand.colors[1] ??
 
 /** Of the line about the offer on the closing card. The button is what people should press. */
 const OFFER_SIZE = 68;
+/** Letters that a label holds in one or two lines. A name with its price below is a headline. */
+const ON_A_LABEL = 24;
+const onLabel = (text: string): boolean => text.trim().length <= ON_A_LABEL && !text.includes('\n');
 /** A few words may be large. The more there are, the smaller they get, so that a sentence still leaves room for the picture. */
 const sizeFor = (text: string, most: number): number => Math.max(56, Math.round(most - text.trim().length * 0.6));
 
@@ -89,10 +94,11 @@ const sizeFor = (text: string, most: number): number => Math.max(56, Math.round(
  * How the words on the screen are set. One ad has one hand: every title is in the type of the headings, the opening a little larger than the others.
  * Only what is a thing of its own stands on a label: the price, what a customer says, and the button.
  */
-function overlayLook({ role, overlay }: ScriptBeat): { preset: string; y: number; seconds?: number; size?: number } {
+function overlayLook({ role, vo, overlay, voAssetId }: ScriptBeat): { preset: string; y: number; seconds?: number; size?: number } {
   switch (role) {
-    case 'hook': return { preset: 'headline', y: -0.25, seconds: 3.2, size: sizeFor(overlay, 112) };
-    case 'offer': return { preset: 'price', y: -0.24 };
+    // Beside a voice it soon makes room for the captions. Where nobody speaks there is nothing else to read.
+    case 'hook': return { preset: 'headline', y: -0.25, ...(vo.trim() || voAssetId ? { seconds: 3.2 } : {}), size: sizeFor(overlay, 112) };
+    case 'offer': return onLabel(overlay) ? { preset: 'price', y: -0.24 } : { preset: 'headline', y: -0.24, size: sizeFor(overlay, 104) };
     case 'cta': return { preset: 'headline', y: -0.05, size: OFFER_SIZE };
     case 'proof': return /^["“']/.test(overlay.trim()) ? { preset: 'quote', y: -0.2 } : { preset: 'headline', y: -0.24, size: sizeFor(overlay, 104) };
     default: return { preset: 'headline', y: -0.3, size: sizeFor(overlay, 96) };
@@ -189,6 +195,18 @@ function fitsOver(ctx: CommandContext, clip: Clip, photo: Clip): boolean {
   return fitting !== undefined;
 }
 
+/** Whether the logo, the line or the button of a closing shot comes to lie on the thing one looks at in its photo. */
+function liesOver(ctx: CommandContext, photo: Clip): boolean {
+  const { project, seq } = ctx;
+  const { looks } = lookedAt(photo, ctx.asset(photo.assetId!), seq);
+  const shot = shotAt(project, seq, photo.start)!;
+  arrange(ctx, shot);
+  return shotParts(shot).some((clip) => {
+    const box = roughBox(project, seq, clip);
+    return box !== null && looks.some((look) => overlap(box, look) > MAY_HIDE);
+  });
+}
+
 /** A review in the colours of the brand that can be told from the card behind it. */
 function setOff({ project }: CommandContext, clip: Clip, ground: string): void {
   const given = givenBy(project);
@@ -234,10 +252,11 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, asp
   const angleId = hook?.angleId ?? script.angleId;
   seq.variant = { scriptId: script.id, aspect, version, ...(hook ? { hookId: hook.id } : {}), ...(angleId ? { angleId } : {}) };
   const area = areaFor(ctx.project, seq);
-  const packshot = packshotOf(ctx.project);
-  // Text on screen stays above the place where the captions will be.
+  const packshot = shownPackshot(ctx.project);
+  // Text on screen stays above the place where the captions will be. Where nobody speaks there are none.
   const look = captionsFor(ad, brand);
-  const floor = opts.captions ? clearHeight(ctx.project, seq, look) - captionHeight(look, seq) / 2 - 0.015 : 0.5;
+  const silent = isSilent(script);
+  const floor = opts.captions && (!silent || (hook && isSpokenInShot(hook))) ? clearHeight(ctx.project, seq, look) - captionHeight(look, seq) / 2 - 0.015 : 0.5;
   let at = 0;
   let shotsNeeded = 0;
   const shots: { start: number; role: ScriptBeat['role'] }[] = [];
@@ -253,7 +272,7 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, asp
 
   script.beats.forEach((original, index) => {
     const swap = hook && index === 0;
-    const beat = swap ? withHook(original, hook) : original;
+    const beat = swap ? withHook(original, hook, silent) : original;
     const voice = beat.voAssetId ? assets[beat.voAssetId] : undefined;
     const hasVoice = usable(voice) && voice.kind !== 'image';
     const heard = hasVoice ? voicePart(beat, voice) : null;
@@ -262,8 +281,7 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, asp
     const otherLine = Boolean(swap && !hook.assetId && spokenShot(original, assets));
     const last = index === script.beats.length - 1;
     const review = shownReview(beat, ad.product);
-    // The script gave its first beat the time its own opening needs. Another hook may take longer to say.
-    const planned = swap ? Math.max(beat.seconds, speakingSeconds(beat.vo, ctx.project.ad.voice.speed) + 0.3) : beat.seconds;
+    const planned = swap ? openingSeconds(beat.seconds, beat, ad.voice.speed) : beat.seconds;
     const [tail, least] = [last ? 0.6 : 0.1, beat.role === 'cta' ? 1.8 : 0.5];
     const seconds = shot ? spokenSeconds(beat, shot, tail, least) : Math.max(heard ? heard.end - heard.start + tail : planned, least);
     // Work from whole frames so beats meet exactly and rounding never adds up.
@@ -300,7 +318,7 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, asp
       text.beat = beat.role;
       text.transform.y = Math.min(text.transform.y, floor - textHeight(text, seq) / 2);
       if (photo) {
-        const { x, y: height, width } = wordsOver(photo, assets[photo.assetId!]!, text.text!, seq, { left: area?.left ?? 0, right: 1 - (area?.right ?? 0), top: area?.top ?? 0, bottom: 0.5 + floor, wish: text.transform.y });
+        const { x, y: height, width } = wordsOver(photo, assets[photo.assetId!]!, text.text!, seq, { left: area?.left ?? 0, right: 1 - (area?.right ?? 0), top: area?.top ?? 0, bottom: Math.min(0.5 + floor, 1 - (area?.bottom ?? 0)), wish: text.transform.y });
         Object.assign(text.transform, { x, y: height });
         text.text!.width = width;
       }
@@ -313,7 +331,8 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, asp
       if (reviewIn({ proof: [review] }, beat.vo)) readOut.push(card);
       if (picture?.kind === 'image' && shotAt(ctx.project, seq, card.start)?.ground.kind !== 'solid' && !(photo && fitsOver(ctx, card, photo))) standOnCard(ctx, picture, beat, start, length);
     } else if (beat.role !== 'cta') {
-      if (beat.overlay.trim()) say(beat.overlay, overlayLook(beat));
+      const overlay = overlayWords(beat, ad.product);
+      if (overlay) say(overlay, overlayLook({ ...beat, overlay }));
     } else {
       const { line, button } = closingWords(beat, script, { product: ad.product, brand });
       if (line) say(line, overlayLook(beat));
@@ -323,6 +342,7 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, asp
         Object.assign(logo.transform, { scale: 0.26, y: -0.33 });
         run(ctx, 'set_motion', { clipIds: [logo.id], in: { id: 'fade' } });
       }
+      if (photo && liesOver(ctx, photo)) standOnCard(ctx, picture!, beat, start, length);
     }
     shots.push({ start, role: beat.role });
     at = start + length;
