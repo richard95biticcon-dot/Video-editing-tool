@@ -26,6 +26,16 @@ describe('what the copilot writes', () => {
     ]);
   });
 
+  it('reads tables, also while they are still arriving', () => {
+    const whole = 'The hooks:\n| Hook | Seconds |\n| :-- | --: |\n| Only at night | 2.1 |\n| A \\| B |\nTest both.';
+    expect(blocks(whole)).toEqual([
+      { type: 'text', lines: ['The hooks:'] },
+      { type: 'table', head: ['Hook', 'Seconds'], rows: [['Only at night', '2.1'], ['A | B']] },
+      { type: 'text', lines: ['Test both.'] },
+    ]);
+    expect(blocks('| Hook | Sec')).toEqual([{ type: 'table', head: [], rows: [['Hook', 'Sec']] }]);
+  });
+
   it('survives text that stops in the middle, as it does while it arrives', () => {
     expect(blocks('Look:\n```\nhalf')).toEqual([{ type: 'text', lines: ['Look:'] }, { type: 'code', lines: ['half'] }]);
   });

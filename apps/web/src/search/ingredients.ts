@@ -97,9 +97,9 @@ export function ingredients(): Entry[] {
     }))),
     ...under('Effects', WandSparkles, also(EFFECTS.map((e) => ({ id: `effect.${e.id}`, label: e.name, detail: state(hasEffect(wearing(e.id, clips, layers, chosen), e.id), e.about), words: `effect filter ${e.group}`, blocked: !AIRY.has(e.id) && nobody, run: () => toggleEffect(e.id, subjects()) })))),
     ...under('Looks', Palette, also(LOOKS.map((l) => ({ id: `look.${l.id}`, label: l.name, detail: state(hasLook(clips, l.id), l.use), words: 'look lut colour color grade filter', blocked: nobody, run: () => applyLook(subjects(), l.id) })))),
-    ...under('Motion', Move, SLOTS.flatMap(({ value, title }) => findMoves('', value).map((m) => ({
+    ...under('Motion', Move, also(SLOTS.flatMap(({ value, title }) => findMoves('', value).map((m) => ({
       id: `motion.${value}.${m.id}`, label: `${m.name}: ${title.toLowerCase()}`, detail: state(hasMotion(clips, value, m.id), m.about), words: 'motion animation animate move entrance exit', blocked: nobody || missing(m, clips), run: () => applyMotion(subjects(), value, m.id),
-    })))),
+    }))))),
     ...under('Titles', Type, also(TITLE_PRESETS.map((t) => ({ id: `title.${t.id}`, label: `Title: ${t.name}`, detail: `"${t.sample.replace(/\*/g, '').replace(/\n/g, ' ')}"`, words: `add text title headline ${t.group}`, run: () => addTitle(t.sample, t.id) })))),
     ...under('Captions', Captions, CAPTION_PRESETS.map((c) => ({ id: `captions.${c.id}`, label: `Captions: ${c.name}`, detail: c.use, words: 'caption style subtitles look karaoke word by word', blocked: !captionTrack(seq)?.clips.length && SILENT, run: () => void run('set_caption_style', { preset: c.id }) }))),
     ...under('Sounds', AudioLines, [

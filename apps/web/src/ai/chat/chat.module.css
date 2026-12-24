@@ -181,6 +181,35 @@
   padding: 8px 10px;
   white-space: pre-wrap;
 }
+.words > div {
+  overflow-x: auto;
+}
+.words table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.words th,
+.words td {
+  padding: 5px 12px 5px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: normal;
+}
+.words th {
+  font-weight: 600;
+  color: var(--text-3);
+}
+.words[data-large] {
+  gap: 12px;
+  max-width: 72ch;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.words[data-large] code {
+  font-size: 12px;
+}
 .place {
   white-space: nowrap;
 }

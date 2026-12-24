@@ -1,13 +1,13 @@
 import { TRANSITIONS, clipEnd, findClip, isReplaceable, soundWithin, touching, type Asset, type Clip, type CommandInput, type Track, type Transition } from '@cutroom/core';
 import { canMake } from '../../ai/generate';
 import { findMissing } from '../../foreign/store';
+import { KEYS, openHelp } from '../../help/store';
 import { speedText } from '../../lib/format';
 import { againEntries } from '../../macros';
 import { noteEntries } from '../../notes/entries';
 import { showNotes, startNote } from '../../notes/store';
 import { writerOf } from '../../notes/words';
 import { saveEntry } from '../../shelf';
-import { useApp } from '../../state/app';
 import { getProject, getSequence, run, select, setFocus, useProjectStore } from '../../state/project';
 import { currentFrame, seek } from '../../state/transport';
 import { askCopilot, openGenerate, openLeft, setView, showInLibrary } from '../../state/view';
@@ -248,7 +248,7 @@ const rulerMenu = (frame: number): MenuEntry[] => {
       startNote();
     } },
     { label: 'Find anything', shortcut: 'app.search', run: openSearch },
-    { label: 'Keyboard shortcuts', shortcut: 'app.keys', run: () => useApp.setState({ shortcutsOpen: true }) },
+    { label: 'Keyboard shortcuts', shortcut: 'app.keys', run: () => openHelp(KEYS) },
   ];
 };
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ranked, score, type Findable } from './rank';
+import { nearest, ranked, score, type Findable } from './rank';
 
 const item = (label: string, group = 'Actions', words = '', more: Partial<Findable> = {}): Findable => ({ id: label, label, group, words, ...more });
 const LIST = [
@@ -67,6 +67,22 @@ describe('finding', () => {
     // The noun counts when it is all there is.
     expect(ranked('add a video', list).map((i) => i.label)).toEqual(['Show it whole']);
     expect(ranked('juggle the video', list)).toEqual([]);
+  });
+
+  it('does not let the word clip decide what a sentence is about', () => {
+    const list = [item('Split screen: Side by side', 'Clip', '', { detail: 'On "a clip"' }), item('Put another one in here: Split', 'Clip'), item('Split at the playhead', 'Cut', 'razor', { shortcut: 'edit.split', alias: 'Cut here' }), item('Cut out the background', 'Inspector')];
+    expect(ranked('split a clip', list)[0]!.label).toBe('Split at the playhead');
+    expect(ranked('split this video here', list)[0]!.label).toBe('Split at the playhead');
+    expect(ranked('split', list.map((i) => (i.shortcut ? { ...i, blocked: 'Nothing here.' } : i)))[0]!.label).toBe('Split at the playhead');
+    expect(ranked('cut', list).map((i) => i.label)).toEqual(['Split at the playhead', 'Cut out the background']);
+  });
+
+  it('offers what comes closest when nothing fits all of it, but not after one word of two', () => {
+    const list = [item('Split screen: Side by side', 'Frame', 'two'), item('Two columns', 'Elements'), item('Layout for colour', 'Layouts', 'mode')];
+    expect(ranked('two people side by side', list)).toEqual([]);
+    expect(nearest('two people side by side', list).map((i) => i.label)).toEqual(['Split screen: Side by side']);
+    expect(nearest('dark mode', list)).toEqual([]);
+    expect(ranked('5 columns', list)).toHaveLength(1);
   });
 
   it('takes words that belong together for more than their parts', () => {

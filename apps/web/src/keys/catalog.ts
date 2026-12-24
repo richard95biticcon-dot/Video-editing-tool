@@ -16,13 +16,15 @@ export interface KeyAction {
   places: readonly Place[];
   /** What people call it elsewhere, for finding it. */
   words: string;
+  /** The name that comes to mind first, when it is not the label. */
+  alias?: string;
   /** Works while typing in a field too. */
   always?: true;
   /** Lists and text fields work the same everywhere, so these cannot be changed. */
   fixed?: true;
 }
 
-type Row = [name: string, keys: string, label: string, words?: string, more?: Partial<Pick<KeyAction, 'always' | 'fixed' | 'places'>>];
+type Row = [name: string, keys: string, label: string, words?: string, more?: Partial<Pick<KeyAction, 'always' | 'fixed' | 'places' | 'alias'>>];
 
 const table = (scope: string, group: string, places: readonly Place[], rows: Row[]): KeyAction[] =>
   rows.map(([name, keys, label, words = '', more]) => ({ id: `${scope}.${name}`, group, label, keys: keys.split(' ').filter(Boolean), places, words, ...more }));
@@ -49,7 +51,7 @@ export const ACTIONS: readonly KeyAction[] = [
     ['loop', 'shift+l', 'Loop on or off', 'repeat', { places: ['timeline'] }],
   ]),
   ...table('edit', 'Cut', ['timeline'], [
-    ['split', 's c', 'Split at the playhead', 'cut razor blade add edit slice'],
+    ['split', 's c', 'Split at the playhead', 'cut razor blade add edit slice clip video shot', { alias: 'Cut here' }],
     ['split-all', 'mod+shift+k', 'Split every track', 'cut razor blade all tracks add edit'],
     ['trim-start', '[', 'Cut away everything before the playhead', 'trim top head start ripple previous edit'],
     ['trim-end', ']', 'Cut away everything after the playhead', 'trim tail end ripple next edit'],
@@ -76,7 +78,7 @@ export const ACTIONS: readonly KeyAction[] = [
   ]),
   ...table('edit', 'Clips', ['timeline'], [
     ['copy', 'mod+c', 'Copy', 'clipboard'],
-    ['cut', 'mod+x', 'Cut', 'clipboard'],
+    ['cut', 'mod+x', 'Cut to the clipboard', 'move elsewhere'],
     ['paste', 'mod+v', 'Paste at the playhead', 'clipboard insert'],
     ['paste-insert', 'mod+alt+v', 'Paste and push later clips along', 'paste insert ripple'],
     ['paste-look', 'mod+shift+v', 'Paste the look onto the selection', 'attributes effects colour grade copy only'],
@@ -229,7 +231,7 @@ export const ACTIONS: readonly KeyAction[] = [
     ['save', 'mod+s', 'Save now (it also saves by itself)', 'store autosave', { always: true }],
     ['export', 'mod+e', 'Export', 'render share deliver download publish save as finish mp4 mov gif prores hevc h264 h265 4k 1080p bitrate video file'],
     ['settings', 'mod+,', 'Settings', 'preferences options api keys'],
-    ['keys', '?', 'Show these keys', 'keyboard shortcuts help hotkeys'],
+    ['keys', '?', 'All keys', 'keyboard shortcuts help hotkeys'],
     ['change-keys', 'mod+alt+k', 'Change the keys', 'keyboard shortcuts customise hotkeys premiere resolve final cut capcut'],
   ]),
 ];

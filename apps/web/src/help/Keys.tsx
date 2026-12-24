@@ -8,29 +8,19 @@ import { currentKeys, useKeyChoice } from '../keys/store';
 import { plural } from '../lib/format';
 import { useRoute, type Mode } from '../lib/router';
 import { printKeys } from '../lib/shortcuts';
-import { openSettings, useApp } from '../state/app';
-import { Button, Dialog, Input, Kbd } from '../ui';
-import css from './shell.module.css';
+import { openSettings } from '../state/app';
+import { Button, Input, Kbd } from '../ui';
+import css from './help.module.css';
+import { closeHelp } from './store';
 
 const STUDIO: Partial<Record<Mode, string>> = { ads: 'Ads studio', clips: 'Clips studio' };
 
-const close = () => useApp.setState({ shortcutsOpen: false });
-
-export function ShortcutsDialog() {
-  const open = useApp((s) => s.shortcutsOpen);
-  const { set, own } = useKeyChoice();
-  const changed = Object.keys(own).length;
-  const name = KEY_SETS.find((s) => s.id === set)?.name;
-  return (
-    <Dialog open={open} onClose={close} title="Keyboard shortcuts" width={860} about={`${name ? `The keys of ${name}` : 'The standard keys'}${changed ? `, ${plural(changed, 'change')} of your own` : ''}`}>
-      <Keys />
-    </Dialog>
-  );
-}
-
-function Keys() {
+export function Keys() {
   const [query, setQuery] = useState('');
-  const map = currentKeys(useKeyChoice());
+  const choice = useKeyChoice();
+  const map = currentKeys(choice);
+  const changed = Object.keys(choice.own).length;
+  const name = KEY_SETS.find((s) => s.id === choice.set)?.name;
   const route = useRoute();
   const studio = route.page === 'project' ? STUDIO[route.mode] : undefined;
   const found = ACTIONS.filter((a) => (query.trim() || map.get(a.id)!.length > 0) && foundBy(query, a, map));
@@ -41,10 +31,11 @@ function Keys() {
       <div className={css.find}>
         <Input large autoFocus placeholder="Find a function or a key" aria-label="Find a function or a key" value={query} onChange={(e) => setQuery(e.target.value)} />
         <Button icon={<Keyboard size={14} />} onClick={() => {
-          close();
+          closeHelp();
           openSettings('shortcuts');
         }}>Change the keys</Button>
       </div>
+      <p className={css.which}>{name ? `The keys of ${name}` : 'The standard keys'}{changed > 0 && `, ${plural(changed, 'change')} of your own`}</p>
       <div className={css.shortcuts} data-found={(found.length > 0 && found.length <= 20) || undefined}>
         {groups.map((group) => (
           <section key={group}>

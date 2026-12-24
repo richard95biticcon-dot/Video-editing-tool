@@ -15,7 +15,7 @@ The start page has three doors. All three lead to the same kind of project, and 
 | A long recording: a podcast, a talk, a stream | **Make clips** |
 | Footage, and an idea of your own | **Edit a video** |
 
-Drop files or a whole folder anywhere in the window. Large files can stay where they are: **Import**, **From a link or a path…**.
+Drop files or a whole folder anywhere in the window. Large files can stay where they are: **Import**, then **From a link or a path**.
 
 ## Ads: from a product to a test
 
@@ -24,7 +24,7 @@ Drop files or a whole folder anywhere in the window. Large files can stay where 
 2. **Angles.** Who is it for, and why should they care? Those at the top fit what you typed best. Two or three are enough.
 3. **Hooks.** What is said, shown and written in the first three seconds. Hooks decide more than anything else, so test several of them with one script. **In the
    test** marks the ones that go out. **Vary** makes more of one that works.
-4. **Script.** Line by line, with its length beside it. If you already have a script, press **A script you have…** and paste it or choose the file.
+4. **Script.** Line by line, with its length beside it. If you already have a script, press **A script you have** and paste it or choose the file.
 5. **Storyboard.** A picture or a shot for every line: **Yours**, **Stock**, or made by AI. Then the voice, the music and the captions. The free voice is there to
    try things out. Record your own, or use ElevenLabs, before you pay for ads.
 6. **Ads.** Every hook with every script and every shape becomes its own video. **Export all** writes them with names that say what is in them.
@@ -88,6 +88,6 @@ What it finds can be opened and put right from the list. Then look at the file o
 ## When something is stuck
 
 - **Tasks** at the top says what is running and what went wrong, with a button to try again.
-- A file that is "missing" was moved: **Find missing files…** in the menu of the library.
+- A file that is "missing" was moved: **Find missing files** in the menu of the library.
 - To take a project to another computer: the menu beside its name, **Save as one file**.
-- Still stuck: open Claude Code in this folder and say what you did and what you saw. It reads `CLAUDE.md` and `docs/STATUS.md` by itself.
+- Still stuck: open Claude Code in the folder of this app and say what you did and what you saw. It reads `CLAUDE.md` and `docs/STATUS.md` by itself.

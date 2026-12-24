@@ -30,11 +30,10 @@ interface AppState {
   /** The last messages of this project, the newest first, for whoever looked elsewhere. */
   said: Said[];
   settingsOpen: false | SettingsPage;
-  shortcutsOpen: boolean;
 }
 
 export const useApp = create<AppState>(() => ({
-  connected: false, settings: null, models: null, spend: null, jobs: {}, toasts: [], said: [], settingsOpen: false, shortcutsOpen: false,
+  connected: false, settings: null, models: null, spend: null, jobs: {}, toasts: [], said: [], settingsOpen: false,
 }));
 
 const set = useApp.setState;

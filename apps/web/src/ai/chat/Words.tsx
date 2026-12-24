@@ -26,15 +26,23 @@ function inline(text: string): ReactNode[] {
 
 const under = (lines: string[]): ReactNode[] => lines.map((line, i) => <span key={i}>{i > 0 && <br />}{inline(line)}</span>);
 
-/** What the copilot writes: paragraphs, quotes, lists, bold and code, and places on the timeline that can be clicked. */
-export const Words = memo(function Words({ text }: { text: string }) {
+/** What the copilot writes: paragraphs, quotes, lists, tables, bold and code, and places on the timeline that can be clicked. `large`: for a page of text. */
+export const Words = memo(function Words({ text, large }: { text: string; large?: boolean }) {
   return (
-    <div className={css.words}>
+    <div className={css.words} data-large={large}>
       {blocks(text).map((block, i) => {
         if (block.type === 'code') return <pre key={i}>{block.lines.join('\n')}</pre>;
         if (block.type === 'title') return <h4 key={i}>{inline(block.lines[0]!)}</h4>;
         if (block.type === 'quote') return <blockquote key={i}>{under(block.lines)}</blockquote>;
         if (block.type === 'text') return <p key={i}>{under(block.lines)}</p>;
+        if (block.type === 'table') return (
+          <div key={i}>
+            <table>
+              {block.head.length > 0 && <thead><tr>{block.head.map((cell, j) => <th key={j}>{inline(cell)}</th>)}</tr></thead>}
+              <tbody>{block.rows.map((row, j) => <tr key={j}>{row.map((cell, k) => <td key={k}>{inline(cell)}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        );
         const items = block.items.map((item, j) => <li key={j} data-deep={item.deep || undefined}>{inline(item.text)}</li>);
         return block.ordered ? <ol key={i} start={block.from}>{items}</ol> : <ul key={i}>{items}</ul>;
       })}

@@ -8,6 +8,10 @@ export interface Findable {
   group: string;
   /** Other names for it. They are not shown. */
   words?: string;
+  /** What many people call it, as good as the label. Not shown either. */
+  alias?: string | undefined;
+  /** What has a key of its own is needed most. */
+  shortcut?: string;
   detail?: string | undefined;
   /** Why it cannot be done right now. It is still found, below what can be. */
   blocked?: string | undefined;
@@ -20,10 +24,11 @@ const formed = (list: readonly string[]): string[] => [...new Set([...list, ...l
 
 /** They only say that somebody wants something: "how do I split a clip", "make it louder". Nothing else typed, they count like any other word. */
 const EMPTY: ReadonlySet<string> = new Set([
-  'a', 'add', 'an', 'and', 'can', 'change', 'do', 'does', 'fix', 'get', 'give', 'how', 'i', 'is', 'it', 'make', 'me', 'much', 'my', 'our', 'please', 'put', 'some', 'something', 'that', 'the', 'these', 'this', 'to', 'very', 'want', 'what',
+  'a', 'add', 'an', 'and', 'are', 'be', 'can', 'change', 'do', 'does', 'fix', 'get', 'give', 'here', 'how', 'i', 'is', 'it', 'make', 'me', 'much', 'my', 'need', 'our', 'please', 'put', 'some', 'something', 'that', 'the', 'there', 'these', 'this', 'to', 'use', 'very', 'want', 'what',
 ]);
 /** They count where they are, and may be missing: "fade in", "too loud". */
-const SMALL: ReadonlySet<string> = new Set(['as', 'at', 'for', 'from', 'in', 'into', 'little', 'more', 'of', 'on', 'onto', 'too', 'where', 'with']);
+const SMALL: ReadonlySet<string> = new Set(['as', 'at', 'by', 'for', 'from', 'in', 'into', 'little', 'more', 'of', 'on', 'onto', 'own', 'too', 'where', 'with']);
+const small = (word: string): boolean => SMALL.has(word) || /^\d+$/.test(word);
 /** What nearly everything here is about. It may be missing beside a word that says more: "rotate the video". */
 const GENERAL: ReadonlySet<string> = new Set(['clip', 'clips', 'film', 'films', 'footage', 'image', 'images', 'movie', 'photo', 'photos', 'picture', 'pictures', 'shot', 'shots', 'video', 'videos']);
 
@@ -77,21 +82,38 @@ function points(word: string, { label, names, initials, words, around }: Reading
   return word.length > 2 && names.some((n) => inOrder(word, n)) ? 2 : 0;
 }
 
+const pointsOf = (word: string, reading: Reading): number => Math.max(points(word, reading), points(form(word), reading));
+
 /** Null when one of the typed words is nowhere to be found. */
 export function score(query: string, item: Findable): number | null {
+  const [first, second] = [item, ...(item.alias ? [aliasOf(item)] : [])].map((one) => fit(query, one!));
+  return second === undefined || second === null ? first! : Math.max(first ?? second, second);
+}
+
+const aliases = new WeakMap<Findable, Findable>();
+/** The same thing under its other name. */
+function aliasOf(item: Findable): Findable {
+  let other = aliases.get(item);
+  if (!other) aliases.set(item, (other = { ...item, label: item.alias!, words: `${item.label} ${item.words ?? ''}` }));
+  return other;
+}
+
+function fit(query: string, item: Findable): number | null {
   const typed = split(query);
   if (!typed.length) return 0;
   const reading = read(item);
   const telling = typed.filter((word) => !EMPTY.has(word));
   const wanted = telling.length ? telling : typed;
-  const about = telling.filter((word) => !SMALL.has(word));
+  const about = telling.filter((word) => !small(word));
   const certain = about.filter((word) => !GENERAL.has(word));
   const needed = certain.length ? certain : about;
-  let sum = 0;
+  let [sum, count, beside] = [0, 0, 0];
   for (const word of wanted) {
-    const got = Math.max(points(word, reading), points(form(word), reading));
+    const got = pointsOf(word, reading);
     if (!got && needed.includes(word)) return null;
-    sum += certain.length && GENERAL.has(word) ? Math.min(got, 3) : got;
+    // "Split a clip" is about splitting. That something also speaks of clips decides only where the rest is equal.
+    if (certain.length && GENERAL.has(word)) beside += got / 20;
+    else [sum, count] = [sum + got, count + 1];
   }
   if (!sum) return null;
   // "Add my logo" is about the logo, and "crop the video" about cropping.
@@ -101,7 +123,22 @@ export function score(query: string, item: Findable): number | null {
   // "Picture in picture" and "split screen" say more than their words do one by one.
   const together = typed.length > 1 && reading.said.includes(` ${typed.join(' ')} `) ? 6 : 0;
   // An average, so that a second word narrows the list down instead of lifting whatever has many words.
-  return sum / wanted.length + together + Math.max(...named) - (item.blocked ? 3 : 0);
+  // "Split" means splitting, also while the playhead is where nothing can be split. The list says what is missing.
+  const blocked = item.shortcut ? 0.5 : 3;
+  return sum / count + beside + together + Math.max(...named) + (item.shortcut ? 0.6 : 0) - (item.blocked ? blocked : 0);
+}
+
+/** For when nothing has all that was typed: what has most of it, at least half, the best first. */
+export function nearest<T extends Findable>(query: string, items: readonly T[], most = 6): T[] {
+  const typed = [...new Set(split(query))].filter((word) => !EMPTY.has(word) && !small(word) && !GENERAL.has(word));
+  const hits = items.map((item, i) => {
+    const got = typed.map((word) => pointsOf(word, read(item))).filter((n) => n >= 7);
+    return { item, i, words: got.length, fits: got.reduce((a, b) => a + b, item.blocked ? -3 : 0) };
+  });
+  const best = Math.max(0, ...hits.map((hit) => hit.words));
+  // One word of two says too little: "dark mode" is not about the mode of anything.
+  if (best < Math.max(2, typed.length / 2)) return [];
+  return hits.filter((hit) => hit.words === best).sort((a, b) => b.fits - a.fits || a.i - b.i).slice(0, most).map((hit) => hit.item);
 }
 
 /** The best first, and in the order of the list where they fit equally well. What was used lately counts for more. `recent` holds ids, the last one used first. */

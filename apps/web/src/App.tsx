@@ -7,6 +7,7 @@ import { CastingHost } from './casting/open';
 import { ClientWindows } from './clients';
 import { CompareHost } from './compare/WhatChanged';
 import { DocumentHost } from './documents/DocumentWindow';
+import { useHelp } from './help/store';
 import { Home } from './home/Home';
 import { go, useRoute, type Mode } from './lib/router';
 import { Editor } from './editor/Editor';
@@ -28,7 +29,6 @@ import { NotesHost } from './notes/Arrivals';
 import { RecordHost } from './record';
 import { ShelfWindows } from './shelf';
 import { ErrorBoundary } from './shell/ErrorBoundary';
-import { ShortcutsDialog } from './shell/ShortcutsDialog';
 import { TopBar } from './shell/TopBar';
 import { showError, useApp } from './state/app';
 import { closeProject, openProject, resolveConflict, useProjectStore } from './state/project';
@@ -39,11 +39,13 @@ import css from './shell/shell.module.css';
 
 const AdsStudio = lazy(() => import('./studios/ads/AdsStudio').then((m) => ({ default: m.AdsStudio })));
 const ClipsStudio = lazy(() => import('./studios/clips/ClipsStudio').then((m) => ({ default: m.ClipsStudio })));
+const HelpDialog = lazy(() => import('./help/HelpDialog').then((m) => ({ default: m.HelpDialog })));
 const SettingsDialog = lazy(() => import('./settings/SettingsDialog').then((m) => ({ default: m.SettingsDialog })));
 
 export function App() {
   const route = useRoute();
   const settings = useApp((s) => s.settingsOpen);
+  const help = useHelp((s) => s.page !== null);
   return (
     <OverlayProvider>
       <ErrorBoundary key={route.page === 'project' ? route.id : 'home'}>
@@ -54,7 +56,11 @@ export function App() {
             <SettingsDialog />
           </Suspense>
         )}
-        <ShortcutsDialog />
+        {help && (
+          <Suspense>
+            <HelpDialog />
+          </Suspense>
+        )}
         <PriceDialog />
         <ShelfWindows />
         <ClientWindows />

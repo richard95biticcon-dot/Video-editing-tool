@@ -1,10 +1,11 @@
 import { onlyProduct, type ProjectKind, type ProjectSummary, type ShelfItemOf } from '@cutroom/core';
-import { Settings } from 'lucide-react';
+import { CircleHelp, Settings } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState, type DragEvent } from 'react';
 import { APP_NAME } from '../brand';
 import { useClientList } from '../clients';
 import { loadClients } from '../clients/store';
 import { timelineIn } from '../foreign/store';
+import { openHelp } from '../help/store';
 import { api } from '../lib/api';
 import { onServerEvent } from '../lib/events';
 import { hasFiles } from '../lib/drag';
@@ -101,6 +102,7 @@ export function Home() {
     }}>
       <header>
         <span className={css.brand}><Logo size={26} /> {APP_NAME}</span>
+        <Button variant="ghost" icon={<CircleHelp size={15} />} onClick={() => openHelp()}>How to use it</Button>
         <Button variant="ghost" icon={<Settings size={15} />} onClick={() => openSettings('keys')}>Settings and keys</Button>
       </header>
       <main>

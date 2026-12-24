@@ -12,7 +12,7 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     // It would hand out every file of the repository, and by default the keys and projects lie in there. No other page needs to read from it either.
-    fs: { allow: [here('.'), here('../../packages'), here('../../node_modules')] },
+    fs: { allow: [here('.'), here('../../packages'), here('../../node_modules'), here('../../docs/GUIDE.md')] },
     cors: false,
     proxy: { '/api': { target: server, ws: true }, '/media': { target: server } },
   },

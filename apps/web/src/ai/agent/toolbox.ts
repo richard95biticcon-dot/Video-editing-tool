@@ -19,6 +19,7 @@ import { fileTools } from './files';
 import { finishingTools } from './finishing';
 import { foreignTools } from './foreign';
 import { graphicTools } from './graphics';
+import { helpingTools } from './helping';
 import { layerTools } from './layers';
 import { learningTools } from './learning';
 import { likeTools } from './like';
@@ -38,7 +39,7 @@ import { stillTools } from './stills';
 import { tidyingTools } from './tidying';
 import { planFirst, short, type Answer, type CopilotTool, type Hands } from './tool';
 
-const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...documentTools, ...lookingTools, ...checkingTools, ...makingTools, ...castingTools, ...soundTools, ...shelfTools, ...fileTools, ...resultTools, ...recordingTools, ...repairTools, ...cleaningTools, ...onwardTools, ...ambienceTools, ...likeTools, ...dubTools, ...aroundTools, ...seeingTools, ...tidyingTools, ...layerTools, ...showingTools, ...comparingTools, ...finishingTools, ...learningTools, ...macroTools, ...graphicTools, ...stillTools, ...foreignTools, ...everywhereTools].map((t) => [t.name, t]));
+const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...helpingTools, ...documentTools, ...lookingTools, ...checkingTools, ...makingTools, ...castingTools, ...soundTools, ...shelfTools, ...fileTools, ...resultTools, ...recordingTools, ...repairTools, ...cleaningTools, ...onwardTools, ...ambienceTools, ...likeTools, ...dubTools, ...aroundTools, ...seeingTools, ...tidyingTools, ...layerTools, ...showingTools, ...comparingTools, ...finishingTools, ...learningTools, ...macroTools, ...graphicTools, ...stillTools, ...foreignTools, ...everywhereTools].map((t) => [t.name, t]));
 const EDITS = commandTools();
 
 interface Fields {

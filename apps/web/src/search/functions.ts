@@ -1,6 +1,6 @@
 /** What the app can do: keys, tools, menus, the AI, settings and the pages of the studios. What lies in the panels is in panels.ts. */
 import { audibleClips, chaptersOf, clipEnd, clipsThatDiffer, cutOffShots, findClip, finishedClips, mainTrack, momentOf, openRemarks, sequenceDuration, tempoOf } from '@cutroom/core';
-import { AppWindow, ArrowRight, BadgeDollarSign, BookmarkPlus, Bot, CalendarClock, Captions, ChartColumn, Clapperboard, Columns2, Command, Copy, FileInput, FileOutput, FileSearch, FileText, Flag, FolderInput, Gauge, GraduationCap, History, Home, ImageUp, Import, Inbox, KeyRound, Keyboard, Layers, LayoutTemplate, Link, ListChecks, ListRestart, ListVideo, Maximize, Megaphone, MessageSquareShare, MessageSquareText, MousePointerClick, Music, Paintbrush, Palette, PanelLeft, PanelsTopLeft, PenLine, Podcast, RefreshCw, Scissors, Settings2, Sparkles, Tags, Type, Users, Video, type LucideIcon } from 'lucide-react';
+import { AppWindow, ArrowRight, BadgeDollarSign, BookmarkPlus, Bot, CalendarClock, Captions, ChartColumn, CircleHelp, Clapperboard, Columns2, Command, Copy, FileInput, FileOutput, FileSearch, FileText, Flag, FolderInput, Gauge, GraduationCap, History, Home, ImageUp, Import, Inbox, KeyRound, Keyboard, Layers, LayoutTemplate, Link, ListChecks, ListRestart, ListVideo, Maximize, Megaphone, MessageSquareShare, MessageSquareText, MousePointerClick, Music, Paintbrush, Palette, PanelLeft, PanelsTopLeft, PenLine, Podcast, RefreshCw, Scissors, Settings2, Sparkles, Tags, Type, Users, Video, type LucideIcon } from 'lucide-react';
 import { speakToCopilot } from '../ai/chat/voice';
 import { severalSpeak } from '../ai/who';
 import { openBrandKit } from '../brandkit';
@@ -37,6 +37,8 @@ import { copyChaptersOf } from '../export/posts';
 import { openAccountSheet } from '../export/filling';
 import { openPage } from '../export/showing';
 import { findMissing, missingFiles } from '../foreign/store';
+import { GUIDE } from '../help/guide';
+import { openHelp } from '../help/store';
 import { show } from '../home/shown';
 import { ACTIONS } from '../keys/catalog';
 import { go, type Mode } from '../lib/router';
@@ -80,8 +82,8 @@ function stateOf(id: string): string | undefined {
 
 function actions(mode: Mode): Entry[] {
   // Own layouts and macros are found by their names, see layouts() and yours(). What works on an open cut has its buttons beside it.
-  const rows = ACTIONS.filter((a) => a.id !== 'app.search' && !/^edit\.(layout-own|macro)-|^trim\./.test(a.id) && (DOES.has(a.id) || a.id.startsWith('viewer.'))).flatMap(({ id, group, label, words }) =>
-    under(group, ICONS[group] ?? Command, [{ id, label, words, detail: stateOf(id), shortcut: id, blocked: whyNot(id), run: DOES.get(id) ?? (() => controls.act(id)) }]));
+  const rows = ACTIONS.filter((a) => a.id !== 'app.search' && !/^edit\.(layout-own|macro)-|^trim\./.test(a.id) && (DOES.has(a.id) || a.id.startsWith('viewer.'))).flatMap(({ id, group, label, words, alias }) =>
+    under(group, ICONS[group] ?? Command, [{ id, label, words, alias, detail: stateOf(id), shortcut: id, blocked: whyNot(id), run: DOES.get(id) ?? (() => controls.act(id)) }]));
   const app = rows.filter((e) => e.id.startsWith('app.'));
   return [...inEditor(mode, rows.filter((e) => !app.includes(e))), ...app];
 }
@@ -153,7 +155,7 @@ function trackEntries(): Entry[] {
 }
 
 const TIMELINE_WORDS: [RegExp, string][] = [
-  [/^New sequence/, 'create timeline vertical square wide landscape portrait'], [/^Copy into another shape/, 'duplicate resize aspect ratio reformat version'], [/^Duplicate/, 'copy sequence version'],
+  [/^New sequence/, 'create timeline vertical square wide landscape portrait'], [/^Copy into another shape: 16/, 'duplicate resize aspect ratio reformat version youtube landscape tv'], [/^Copy into another shape: 9/, 'duplicate resize aspect ratio reformat version tiktok reels shorts stories'], [/^Copy into another shape/, 'duplicate resize aspect ratio reformat version instagram feed'], [/^Duplicate/, 'copy sequence version'],
   [/^Shorter/, 'cutdown cut down 30 15 6 second seconds make it shorter shorten trim length'], [/^Put another/, 'nest nested compound combine join merge timelines intro outro end card insert sequence'], [/^(Another language|Lines in)/, 'translate dub dubbing localise localize foreign say again correct'], [/^Fill from a table/, 'excel csv spreadsheet price list catalogue products batch data template variables fields'], [/^Update/, 'versions variants bring changes'], [/^What changed/, 'compare difference diff before after earlier version versions side by side wipe take back revert what did i change'], [/^Delete/, 'remove sequence'],
 ];
 
@@ -291,6 +293,10 @@ function places(mode: Mode): Entry[] {
     ...under('Settings', Settings2, PAGES.map(([page, label, words, icon]) => ({ id: `settings.${page}`, label: `Settings: ${label}`, words: `preferences options ${words}`, icon, run: () => openSettings(page) })).concat({
       id: 'settings.compare', label: 'Check the paid models before you pay', words: 'compare models services publish today still work retired deprecated changed price settings schema up to date free test keys', icon: ListChecks, run: () => openSettings('models'),
     })),
+    ...under('Guide', CircleHelp, [
+      { id: 'help', label: 'How to use it', alias: 'Help', words: 'help guide manual learn explain tutorial beginner instructions', run: () => openHelp() },
+      ...GUIDE.map(({ title }) => ({ id: `help.${title}`, label: `Guide: ${title}`, words: 'help manual how', run: () => openHelp(title) })),
+    ]),
     ...under('Go to', AppWindow, [
       ...(mode === 'edit' ? [] : [{ id: 'go.edit', label: 'Editor', words: 'timeline full manual edit', run: () => on('edit', () => {}) }]),
       ...ADS.map(([step, label, words]): Row => ({ id: `ads.${step}`, label: `Ads studio: ${label}`, words: `step advert campaign ${words}`, icon: Megaphone, run: () => on('ads', () => void (getProject().ad.step !== step && run('set_ad_settings', { step }))) })),

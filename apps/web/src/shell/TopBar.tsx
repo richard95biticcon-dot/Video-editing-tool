@@ -1,9 +1,10 @@
 import { asLine } from '@cutroom/core';
-import { ChevronDown, History, Keyboard, ListRestart, Redo2, Repeat2, Search, Settings, Sparkles, Undo2, Upload } from 'lucide-react';
+import { ChevronDown, CircleHelp, History, ListRestart, Redo2, Repeat2, Search, Settings, Sparkles, Undo2, Upload } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BrandKitDialog, closeBrandKit, useBrandKit } from '../brandkit';
 import { ClientTag } from '../clients';
 import { ExportDialog } from '../export/ExportDialog';
+import { openHelp } from '../help/store';
 import { money } from '../lib/format';
 import { go, projectPath, type Mode } from '../lib/router';
 import { listen } from '../lib/shortcuts';
@@ -54,7 +55,7 @@ export function TopBar({ mode }: { mode: Mode }) {
         <Spend />
         {mode === 'edit' && <LayoutMenu />}
         <IconButton label="Find anything the app can do" shortcut="app.search" icon={<Search size={16} />} onClick={openSearch} />
-        <IconButton label="Keyboard shortcuts" shortcut="app.keys" icon={<Keyboard size={16} />} onClick={() => useApp.setState({ shortcutsOpen: true })} />
+        <IconButton label="How to use it, and all keys" icon={<CircleHelp size={16} />} onClick={() => openHelp()} />
         <IconButton label="Settings" icon={<Settings size={16} />} onClick={() => openSettings('keys')} />
         <CopilotButton mode={mode} />
         <Button variant="primary" icon={<Upload size={14} />} onClick={() => openExport()}>Export</Button>

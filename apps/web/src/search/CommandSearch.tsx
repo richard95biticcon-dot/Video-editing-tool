@@ -12,14 +12,13 @@ import { getSequence } from '../state/project';
 import { currentFrame, seekSeconds } from '../state/transport';
 import { askCopilot } from '../state/view';
 import { Dialog } from '../ui';
-import { apart, inEditor, on, type Entry } from './entries';
-import { functions } from './functions';
-import { ingredients, yours } from './ingredients';
-import { ranked } from './rank';
+import { on, type Entry } from './entries';
+import { everything } from './everything';
+import { nearest, ranked } from './rank';
 import { remember, useRecent } from './recent';
 import css from './search.module.css';
 import { closeSearch, giveBack, useCommandSearch } from './store';
-import { clips, things } from './things';
+import { clips } from './things';
 import { readTime } from './time';
 
 /** More than anybody looks through. Another letter finds the rest. */
@@ -65,10 +64,10 @@ function Finder({ mode, onPick }: { mode: Mode; onPick: (entry: Entry) => void }
     if (!saved) loadShelf();
   }, []);
   // How things stand is read once: the list must not change under the pointer while the AI works behind it.
-  const all = useMemo(() => apart([...functions(mode), ...yours(saved ?? [], mode), ...inEditor(mode, ingredients()), ...things(mode)]), [mode, saved]);
+  const all = useMemo(() => everything(mode, saved ?? []), [mode, saved]);
   const typed = query.trim();
   const onLine = useMemo(() => (typed.length > 1 ? clips() : []), [typed.length > 1]);
-  const { hits, cut } = useMemo(() => {
+  const { hits, cut, loose } = useMemo((): ReturnType<typeof find> => {
     if (typed) return find(typed, all, onLine, recent);
     const known = new Map(all.map((entry) => [entry.id, entry]));
     const lately = recent.flatMap((one) => known.get(one) ?? []).slice(0, 8);
@@ -116,6 +115,7 @@ function Finder({ mode, onPick }: { mode: Mode; onPick: (entry: Entry) => void }
         {hits.map((entry, i) => (
           <div key={entry.id}>
             {!typed && i === cut && <h3>Good to begin with</h3>}
+            {typed && i === 0 && loose && <p>Nothing fits all of "{typed}". These come closest:</p>}
             {typed && i === 0 && entry.id === ASK && <p>Nothing in the app or the project is called "{typed}". Try another word for it.</p>}
             <Line id={`${id}-${i}`} entry={entry} on={i === at} onPoint={() => i !== at && setAt(i)} onPick={() => pick(entry)} />
           </div>
@@ -142,14 +142,15 @@ function Line({ id, entry, on: active, onPoint, onPick }: { id: string; entry: E
 
 const ASK = 'ask';
 
-/** `cut` counts what fits too but is not shown. */
-function find(typed: string, all: Entry[], onLine: Entry[], recent: readonly string[]): { hits: Entry[]; cut: number } {
+/** `cut` counts what fits too but is not shown. `loose`: nothing fits all that was typed, these only come close. */
+function find(typed: string, all: Entry[], onLine: Entry[], recent: readonly string[]): { hits: Entry[]; cut: number; loose?: boolean } {
   const found = ranked(typed, [...all, ...onLine], recent);
   let left = MOST_CLIPS;
   const mixed = found.filter((entry) => !onLine.includes(entry) || left-- > 0);
   const time = jump(typed);
   const ask: Entry = { id: ASK, label: `Ask the AI: "${typed}"`, group: 'Copilot', icon: Sparkles, ai: true, run: () => askCopilot(typed) };
-  return { hits: [...(time?.first ? [time.entry] : []), ...mixed.slice(0, MOST), ...(time && !time.first ? [time.entry] : []), ask], cut: found.length - Math.min(mixed.length, MOST) };
+  const close = found.length || time ? [] : nearest(typed, all);
+  return { hits: [...(time?.first ? [time.entry] : []), ...mixed.slice(0, MOST), ...(time && !time.first ? [time.entry] : []), ...close, ask], cut: found.length - Math.min(mixed.length, MOST), loose: close.length > 0 };
 }
 
 /** `first` is false for what may well mean something else: a bare number, or "9:16" on a timeline of a minute. */

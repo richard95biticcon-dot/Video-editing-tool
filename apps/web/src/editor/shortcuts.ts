@@ -1,11 +1,12 @@
 /** What each key action does. Which keys those are, and what they are called, is in keys/catalog.ts. */
 import { sequenceDuration } from '@cutroom/core';
 import { speakToCopilot } from '../ai/chat/voice';
+import { KEYS, openHelp } from '../help/store';
 import type { Shortcut } from '../lib/shortcuts';
 import { doAgain, runNumber } from '../macros';
 import { startNote } from '../notes/store';
 import { toggleSearch } from '../search/store';
-import { openSettings, showError, useApp } from '../state/app';
+import { openSettings, showError } from '../state/app';
 import { getSequence, redoHere, saveNow, select, undoHere } from '../state/project';
 import { currentFrame, jumpToEdit, pause, seek, setLoop, shuttle, step, togglePlay, useTransport } from '../state/transport';
 import { openExport, setView, useView } from '../state/view';
@@ -175,6 +176,6 @@ export const APP_SHORTCUTS: Shortcut[] = [
   { id: 'app.save', run: () => void saveNow() },
   { id: 'app.export', run: () => openExport() },
   { id: 'app.settings', run: () => openSettings('general') },
-  { id: 'app.keys', run: () => useApp.setState({ shortcutsOpen: true }) },
+  { id: 'app.keys', run: () => openHelp(KEYS) },
   { id: 'app.change-keys', run: () => openSettings('shortcuts') },
 ];

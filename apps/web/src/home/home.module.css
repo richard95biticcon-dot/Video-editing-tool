@@ -5,11 +5,12 @@
 }
 .home > header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: 4px;
   padding: 16px 24px;
 }
 .brand {
+  margin-right: auto;
   display: flex;
   align-items: center;
   gap: 9px;
