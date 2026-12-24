@@ -1,6 +1,6 @@
 /** What the menus and the Inspector offer for recordings of the same event. */
 import {
-  alongside, clipEnd, entrances, findClip, jumpsToHide, knownMatch, MOST_AT_ONCE, ranWith, splitOf, type Asset, type Clip, type CommandInput, type Jump,
+  alongside, clipEnd, entrances, exactFps, findClip, jumpsToHide, knownMatch, MOST_AT_ONCE, ranWith, splitOf, type Asset, type Clip, type CommandInput, type Jump,
 } from '@cutroom/core';
 import { useMemo } from 'react';
 import { lineUp, recordingsIn, sureness } from '../../ai/together';
@@ -97,6 +97,17 @@ export function coverJumps(how: Omit<CommandInput<'cover_jumps'>, 'missing'> = {
     tone: 'ok', action: { label: 'Undo', run: undo }, ...(left ? { detail: `${plural(left, 'jump')} stayed: no other camera shows whoever speaks there, or the shot is too short.` } : {}),
   });
   if (middle) frameLater(middle, step);
+}
+
+/** After something was cut out at this second: where the picture jumps now and another camera ran, offers to show that one for a moment. */
+export function offerCamera(second: number): void {
+  const seq = getSequence();
+  const frame = Math.round(second * exactFps(seq.fps));
+  const tracks = seq.tracks.filter((t) => !t.locked).map((t) => ({ ...t, clips: t.clips.filter((c) => c.start <= frame + 1 && clipEnd(c) >= frame - 1) }));
+  const jumps = jumpsToHide(getProject(), { ...seq, tracks }, useProjectStore.getState().transcripts).filter(({ hidden }) => !hidden);
+  if (!jumps.length) return;
+  const clipIds = jumps.flatMap(({ from, to }) => [from.id, to.id]);
+  toast('The picture jumps where the words were.', { tone: 'info', life: 12_000, detail: 'Another camera ran at that moment.', action: { label: 'Show the other camera', run: () => coverJumps({ clipIds }) } });
 }
 
 /** At how many cuts of the open sequence somebody else begins to speak, and at how many of these the voice comes before the picture. */

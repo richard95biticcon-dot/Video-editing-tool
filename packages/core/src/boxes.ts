@@ -12,18 +12,19 @@ const LETTERS: [which: RegExp, width: number][] = [[/[\sijl.,:;'’|!I]/, 0.3], 
 /** About how wide a line of text is. */
 export const lineWidth = (line: string, size: number): number => [...line].reduce((sum, letter) => sum + (LETTERS.find(([which]) => which.test(letter))?.[1] ?? 0.63), 0) * size;
 
-/** How wide the letters of the built-in fonts are compared with those, as measured in a browser in the heavy weights that titles have. */
-const FONTS: Record<string, number> = {
-  Inter: 0.94, Montserrat: 1.03, Poppins: 0.98, Roboto: 0.86, 'Space Grotesk': 0.91, Anton: 0.76, 'Bebas Neue': 0.63, 'Archivo Black': 1.04, Oswald: 0.77, Bangers: 0.68, 'Luckiest Guy': 0.94, 'Permanent Marker': 0.94,
-  Caveat: 0.66, 'Playfair Display': 0.88, 'DM Serif Display': 0.84, 'JetBrains Mono': 1.06,
+/** How wide the small letters and the capitals of the built-in fonts are compared with those, measured in the heavy weights that titles have. */
+const FONTS: Record<string, [small: number, capitals: number]> = {
+  Inter: [0.94, 0.91], Montserrat: [1.03, 0.97], Poppins: [0.98, 0.87], Roboto: [0.86, 0.85], 'Space Grotesk': [0.91, 0.81], Anton: [0.76, 0.61], 'Bebas Neue': [0.63, 0.51], 'Archivo Black': [1.04, 1.02],
+  Oswald: [0.77, 0.71], Bangers: [0.68, 0.54], 'Luckiest Guy': [0.94, 0.75], 'Permanent Marker': [0.94, 0.91], Caveat: [0.66, 0.7], 'Playfair Display': [0.88, 0.92], 'DM Serif Display': [0.84, 0.8], 'JetBrains Mono': [1.06, 0.88],
 };
-
-/** Fonts whose capitals are no wider than their small letters. */
-const NARROW_CAPITALS: ReadonlySet<string> = new Set(['Anton', 'Bebas Neue', 'Bangers', 'Luckiest Guy']);
+/** Any other font. */
+const OTHER: [small: number, capitals: number] = [1, 0.97];
 
 /** About how much of its size a letter takes in running text, spaces counted. A little more than was measured, so that a full line hardly ever has to be set smaller. */
-export const letterWidth = ({ font, uppercase, tracking }: Pick<TextStyle, 'font' | 'uppercase' | 'tracking'>): number =>
-  (uppercase && !NARROW_CAPITALS.has(font) ? 0.68 : 0.56) * (FONTS[font] ?? 1) + tracking / 1000;
+export function letterWidth({ font, uppercase, tracking }: Pick<TextStyle, 'font' | 'uppercase' | 'tracking'>): number {
+  const [small, capitals] = FONTS[font] ?? OTHER;
+  return (uppercase ? 0.7 * capitals : 0.56 * small) + tracking / 1000;
+}
 
 /** Widths are a guess here. Lines are counted as if letters were a little wider, because a line too few is worse than a little air. */
 const WIDER = 1.03;
@@ -31,7 +32,11 @@ const WIDER = 1.03;
 /** About how wide the lines of a title come out once its words are broken, and its widest word. In reference pixels, at this size of its letters. */
 function broken({ text, style, width }: TextContent, canvas: Size, size: number): { lines: number[]; word: number; wrap: number } {
   const wrap = (width * canvas.width) / refScale(canvas);
-  const wide = (part: string) => lineWidth(part, size) * (FONTS[style.font] ?? 1) + ([...part].length * style.tracking * size) / 1000;
+  const [small, capitals] = FONTS[style.font] ?? OTHER;
+  const wide = (part: string) => {
+    const large = [...part].filter((letter) => /\p{Lu}/u.test(letter)).join('');
+    return lineWidth(part, size) * small + lineWidth(large, size) * (capitals - small) + ([...part].length * style.tracking * size) / 1000;
+  };
   const lines: number[] = [];
   let word = 0;
   for (const line of (style.uppercase ? text.toUpperCase() : text).replace(/\*/g, '').split('\n')) {

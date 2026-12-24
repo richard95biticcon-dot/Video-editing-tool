@@ -83,7 +83,8 @@ describe('an ad with one line recorded at home and one made by a service', () =>
     const captions = e.track('captions').clips;
     expect(captions.map((c) => wordsText(c.caption!.words)).join(' ')).toBe('I pour every candle by hand. Soy wax.');
     const said = captions.filter((c) => c.start < 90);
-    expect([said[0]!.start, clipEnd(said.at(-1)!)]).toEqual([0, 90]);
+    // The line takes three seconds, and the last caption goes with its picture a moment later.
+    expect([said[0]!.start, clipEnd(said.at(-1)!)]).toEqual([0, 93]);
     expect(e.lastNotes.join(' ')).toContain('Nobody has listened to one of the recordings yet');
   });
 

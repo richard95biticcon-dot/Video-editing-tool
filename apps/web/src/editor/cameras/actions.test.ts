@@ -13,9 +13,10 @@ vi.mock('../inspector/section', () => ({ openSection() {} }));
 const framed = vi.hoisted(() => [] as string[][]);
 vi.mock('./later', () => ({ frameLater: (ids: string[]) => framed.push(ids) }));
 
-const { getProject, getSequence, select, undo, useProjectStore } = await import('../../state/project');
+const { useApp } = await import('../../state/app');
+const { getProject, getSequence, run, select, undo, useProjectStore } = await import('../../state/project');
 const { seek } = await import('../../state/transport');
-const { frameWith, hideCamera, recordingEntries, showBeside, showCamera } = await import('./actions');
+const { frameWith, hideCamera, offerCamera, recordingEntries, showBeside, showCamera } = await import('./actions');
 const { areCameras, recorderBeside, showFiles, splitEntry, splitWith } = await import('../splitScreen');
 
 const clip = (id: string): Clip => findClip(getSequence(), id)!.clip;
@@ -91,6 +92,47 @@ it('one recorder is heard for all cameras of a frame', () => {
   showBeside('right', [main()[0]!.id]);
   const split = splitWith([main()[0]!.id])!;
   expect([areCameras(split), recorderBeside(split).map((c) => c.assetId)]).toEqual([true, ['anna']]);
+});
+
+describe('after something was cut out', () => {
+  const told = () => useApp.getState().toasts;
+  /** One long shot of one camera, and what is said about it once this much is gone. */
+  const without = (start: number, end: number) => {
+    open(three([{ assetId: 'left', start: 20, end: 60 }]).project);
+    run('delete_ranges', { ranges: [{ start, end }] });
+    useApp.setState({ toasts: [] });
+    offerCamera(start);
+  };
+
+  it('offers another camera where the picture jumps, and shows it there for a moment', () => {
+    without(10, 14);
+    expect(told().map((t) => t.title)).toEqual(['The picture jumps where the words were.']);
+    told()[0]!.action!.run();
+    expect(main().map((c) => c.assetId)).toEqual(['left', 'right', 'left']);
+    expect([main()[1]!.start, told().at(-1)!.title]).toEqual([300, '1 jump hidden with another camera.']);
+    undo();
+    expect(main().map((c) => c.assetId)).toEqual(['left', 'left']);
+  });
+
+  it('says nothing of a breath, of the beginning, or where the picture changes anyway', () => {
+    without(10, 10.6);
+    expect(told()).toEqual([]);
+    without(0, 4);
+    expect(told()).toEqual([]);
+    open();
+    run('delete_ranges', { ranges: [{ start: 3, end: 5 }] });
+    useApp.setState({ toasts: [] });
+    offerCamera(3);
+    expect(told()).toEqual([]);
+  });
+
+  it('says nothing of a jump that somebody hid before', () => {
+    without(10, 14);
+    run('smooth_jumps', {});
+    useApp.setState({ toasts: [] });
+    offerCamera(10);
+    expect(told()).toEqual([]);
+  });
 });
 
 describe('files of one event', () => {

@@ -8,6 +8,7 @@ import { levelVoices } from '../balance';
 import { ingredients, shownPackshot, shownReview, takesPackshot, usable, withHook } from '../built';
 import { overlap, roughBox } from '../boxes';
 import { captionsFor } from '../captionLook';
+import { wordTimes } from '../captions';
 import { clearSpot } from '../clearPlace';
 import { momentMark } from '../clipWork';
 import { startClosed } from '../closed';
@@ -38,7 +39,7 @@ import { cardCommands } from './cards';
 import { command, CommandError, invoke, type CommandContext } from './define';
 import { editCommands } from './edit';
 import { framingCommands } from './framing';
-import { captionTrack, graphicsCommands, styleCaptions, textHeight } from './graphics';
+import { captionTrack, cutsIn, graphicsCommands, layCaptions, styleCaptions, textHeight, type SpokenWord } from './graphics';
 import { addHeadline, placeHeadline } from './headline';
 import { lookCommands } from './look';
 import { takeOut } from './passage';
@@ -228,11 +229,18 @@ function placeCard(ctx: CommandContext, beat: ScriptBeat, at: number, seconds: n
   run(ctx, 'add_marker', { at, name: `Shot needed: ${beat.visual.slice(0, 200)}`, kind: 'todo', duration: seconds });
 }
 
-/** Splits a line into captions of a few words each, timed evenly. */
-function captionPages({ text, start, end }: { text: string; start: number; end: number }, most: number): { text: string; start: number; end: number }[] {
-  const words = text.split(/\s+/).filter(Boolean);
-  const each = (end - start) / words.length;
-  return Array.from({ length: Math.ceil(words.length / most) }, (_, i) => ({ text: words.slice(i * most, (i + 1) * most).join(' '), start: start + i * most * each, end: start + Math.min(words.length, (i + 1) * most) * each }));
+/** A line that nobody has listened to, from second to second, and how long its picture stays. */
+interface Unheard {
+  text: string;
+  start: number;
+  end: number;
+  until: number;
+}
+
+/** The words of such a line at the times at which they are about said. */
+function aboutWhen({ text, ...span }: Unheard): SpokenWord[] {
+  const texts = text.split(/\s+/).filter(Boolean);
+  return wordTimes(texts, span).map((time, i) => ({ text: texts[i]!, ...time }));
 }
 
 function adName({ project: { ad, name } }: CommandContext, script: AdScript, hook: AdHook | null, aspect: string, several: boolean): string {
@@ -264,7 +272,7 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, asp
   const voices: Clip[] = [];
   const listened = (id: string): boolean => Boolean(ctx.transcripts[id]?.words.length);
   /** Lines whose words are only known from the script, and how many of them are recorded all the same. */
-  const unlistened: { text: string; start: number; end: number }[] = [];
+  const unlistened: Unheard[] = [];
   let guessed = 0;
   const reviews: Clip[] = [];
   /** Cards that show the words while the voice reads them out. Captions would say them a third time. */
@@ -310,7 +318,7 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, asp
     if (recording && !listened(recording.id)) guessed++;
     if (beat.vo.trim() && !(recording && listened(recording.id)) && !(review && reviewIn({ proof: [review] }, beat.vo))) {
       const taken = shot ? (beat.sourceOut ?? shot.duration) - beat.sourceIn : heard ? heard.end - heard.start : speakingSeconds(beat.vo, ad.voice.speed);
-      unlistened.push({ text: beat.vo, start, end: start + Math.min(length, taken) });
+      unlistened.push({ text: beat.vo, start, end: start + Math.min(length, taken), until: start + length });
     }
     const say = (line: string, { preset, y, seconds: hold, size }: ReturnType<typeof overlayLook>) => {
       const style = { ...brandStyle(preset, brand, true), ...(size ? { size } : {}) };
@@ -357,8 +365,8 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, asp
   if (opts.captions && [...spoken].some(listened)) run(ctx, 'add_captions', { trackIds: seq.tracks.filter((t) => t.role === 'voice' || t.clips.some((c) => c.audio.compress && spoken.has(c.assetId ?? ''))).map((t) => t.id) });
   if (opts.captions && guessed) ctx.note(`Nobody has listened to ${guessed > 1 ? `${guessed} of the recordings` : 'one of the recordings'} yet, so the captions there are the words of the script, spread over the voice. For their exact times ${ctx.actor === 'ai' ? 'transcribe it and run add_captions' : 'have it written down in the Captions panel, then add them again'}.`);
   // What nobody has spoken yet is shown at speaking pace, so that an ad can be read and timed before a cent was spent on voices.
-  const written = opts.captions ? unlistened.flatMap((line) => captionPages(line, look.maxWords)) : [];
-  if (written.length) run(ctx, 'write_captions', { lines: written, replace: false });
+  const cuts = cutsIn(ctx);
+  if (opts.captions) for (const line of unlistened) layCaptions(ctx, captionTrack(ctx), aboutWhen(line), look.maxWords, ctx.frames(line.until), cuts);
   const captions = captionsTrack(seq);
   if (captions) captions.clips = captions.clips.filter((c) => !readOut.some((card) => c.start < clipEnd(card) && clipEnd(c) > card.start));
   // On a colour card a review is one of the lines, and is put in order with the product.

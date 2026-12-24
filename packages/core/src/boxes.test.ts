@@ -33,11 +33,22 @@ it('knows how much room a letter of running text takes in every font', () => {
     widths.forEach((width, i) => {
       const off = letterWidth({ font, uppercase: i === 1, tracking: 0 }) / width;
       expect(off, `${font} ${i ? 'capitals' : 'small'}`).toBeGreaterThan(0.98);
-      expect(off, `${font} ${i ? 'capitals' : 'small'}`).toBeLessThan(1.21);
+      expect(off, `${font} ${i ? 'capitals' : 'small'}`).toBeLessThan(1.1);
     });
   }
   expect(letterWidth({ font: 'Anton', uppercase: true, tracking: 20 })).toBeCloseTo(letterWidth({ font: 'Anton', uppercase: true, tracking: 0 }) + 0.02);
-  expect(letterWidth({ font: 'A font of their own', uppercase: true, tracking: 0 })).toBe(0.68);
+  expect(letterWidth({ font: 'A font of their own', uppercase: true, tracking: 0 })).toBeCloseTo(0.68);
+});
+
+it('takes capitals for as wide as they are, also in fonts where they are no wider than small letters', () => {
+  const measured = { Anton: [8.49, 5.05], 'Bebas Neue': [7.08, 4.2], Bangers: [7.41, 4.43], 'Luckiest Guy': [10.44, 6.11], Poppins: [11.87, 7.31], 'JetBrains Mono': [12.6, 7.2], 'Archivo Black': [14.01, 8.19] };
+  const canvas = { width: 1080, height: 1920 };
+  for (const [font, widths] of Object.entries(measured)) {
+    ['Nine people, one oven', 'Black Friday'].forEach((text, i) => {
+      const style = { ...DEFAULT_TEXT_STYLE, font, size: 50, tracking: 0, uppercase: true, box: { ...DEFAULT_TEXT_STYLE.box, mode: 'none' as const } };
+      expect(Math.abs(titleSize({ text: { text, width: 1, style } }, canvas).width / (widths[i]! * 50) - 1), `${text} in ${font}`).toBeLessThan(0.08);
+    });
+  }
 });
 
 it('knows about where a title, a graphic, a shape and a picture stand', () => {

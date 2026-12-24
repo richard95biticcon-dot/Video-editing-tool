@@ -153,7 +153,7 @@ describe('one body for many openings', () => {
     const line = on(tall1, 'captions').find((c) => c.name.startsWith('Stop'))!;
     expect(line.start).toBe(48);
     e.run('update_versions', { to: [tall2], part: 'body' });
-    expect(lines().slice(0, 3)).toEqual(['0 I threw out four creams the week', '81 I found out.', '112 Stop scrolling now.']);
+    expect(lines().slice(0, 3)).toEqual(['0 I threw out four creams the week', '82 I found out.', '112 Stop scrolling now.']);
 
     // The opening of the second ad says its last word over the first picture of the body, which now stays silent for a moment.
     e.run('move_clips', { clipIds: [on(tall1, 'voice')[0]!.id], to: 3 });

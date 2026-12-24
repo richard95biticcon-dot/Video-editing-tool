@@ -28,13 +28,13 @@ export function cutEverywhere(said: readonly Said[]): boolean {
   return true;
 }
 
-/** After a sentence was cut out: where else it is still said, with a way to cut it out there too. */
-export function tellStillSaid(said: readonly Said[]): void {
-  if (wordsOf(said) < TELLING) return;
-  const names = videosSaying(said);
-  if (!names.length) return;
+/** After a sentence was cut out: where else it is still said, with a way to cut it out there too. False when there is nothing to tell. */
+export function tellStillSaid(said: readonly Said[]): boolean {
+  const names = wordsOf(said) < TELLING ? [] : videosSaying(said);
+  if (!names.length) return false;
   const [only] = names;
   toast(names.length > 1 ? `Cut out here. It is still said in ${plural(names.length, 'other video')}.` : only === 'this one' ? 'Cut out, but it is said once more in this video.' : `Cut out here. It is still said in "${only!}".`, {
     ...(names.length > 1 ? { detail: `${some(names)}.` } : {}), life: 14_000, action: { label: names.length === 1 && only !== 'this one' ? 'Cut it out there too' : 'Cut it out everywhere', run: () => cutEverywhere(said) },
   });
+  return true;
 }
