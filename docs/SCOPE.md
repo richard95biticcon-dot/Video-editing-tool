@@ -1,9 +1,9 @@
 # The full scope
 
-What gets built, how it fits together, in which phases, and when a phase counts as done. Written 22 December 2026, with the numbers of 23 December.
+What gets built, how it fits together, in which phases, and when a phase counts as done. Written 22 December 2026, with the numbers of 24 December.
 
 - Where every part stands today: [`STATUS.md`](STATUS.md)
-- All 358 features one by one, by hand and with AI: [`FEATURES.md`](FEATURES.md)
+- All 360 features one by one, by hand and with AI: [`FEATURES.md`](FEATURES.md)
 - Facts with sources: [`research/`](research)
 
 ## 1. What it is
@@ -18,7 +18,7 @@ works on that same timeline with the same edits. It never hands over a finished 
 
 Five rules decide every question of design:
 
-1. **Whatever a person can do, the AI can do**, with the same edit and the same undo. There is one list of about 200 edits; buttons and AI both use it.
+1. **Whatever a person can do, the AI can do**, with the same edit and the same undo. There is one list of about 220 edits; buttons and AI both use it.
 2. **A person can take over at any moment.** What the AI makes is ordinary clips, texts and sounds.
 3. **No surprise costs.** You bring your own keys. The price is shown before anything paid starts, and a monthly limit holds.
 4. **It works without keys.** Cutting, captions, templates, a rough voice, simple music and free models in the browser. Keys make it better.
@@ -44,7 +44,7 @@ Done when a one-hour recording gives ten clips that need no more than small corr
 | Pictures | Picks and orders them | Removes the background, puts the product in a new scene |
 | Angles | Chooses who the ad speaks to and why they would care | Suggests angles from a library of 25, filled in for this product |
 | Hooks | Picks, writes, scores | Writes variations on 79 proven patterns: what is said, shown and written in the first three seconds |
-| Script | Edits line by line, sees the length in seconds | Writes in one of 19 structures, keeps to claims that were confirmed |
+| Script | Edits line by line, sees the length in seconds | Writes in one of 20 structures, keeps to claims that were confirmed |
 | Storyboard | Puts real footage, stock or AI shots on each line | Suggests footage for each line, makes the missing shots |
 | Voice | Records, or picks a voice | Speaks every hook and script; an AI presenter if wanted |
 | Variations | Chooses hooks × scripts × voices × shapes | Builds every combination as its own editable timeline |
@@ -55,7 +55,7 @@ Done when a product address and a folder of footage give twelve different ads th
 
 ## 4. The editor
 
-Seventeen groups of features, measured against Premiere Pro, DaVinci Resolve and CapCut. Today: **327 built, 10 partly built, 8 not yet, 13 left out on
+Seventeen groups of features, measured against Premiere Pro, DaVinci Resolve and CapCut. Today: **329 built, 10 partly built, 8 not yet, 13 left out on
 purpose.** All 132 features that clips and ads cannot do without are built.
 
 | Group | What it has to do |
@@ -72,7 +72,7 @@ purpose.** All 132 features that clips and ads cannot do without are built.
 | Text | 15 styles, shapes, badges, buttons, name labels, your own fonts, brand kit |
 | Captions | Word by word, 13 styles, picked-out words, spellings, translation, files in and out |
 | Sound | Levels drawn on the clip, equaliser, evening out, cleaning, music that ducks under speech, −14 LUFS |
-| Export | Ten platforms, H.264, HEVC, ProRes, WebM, GIF, stills, sound, caption files, XML for Premiere and Resolve |
+| Export | Ten platforms, a podcast episode, H.264, HEVC, ProRes, WebM, GIF, stills, sound, caption files, XML for Premiere and Resolve |
 
 ## 5. The AI
 
@@ -126,7 +126,7 @@ around it. Failures that the vendor does not charge are not counted.
 ```
 Browser (React)                                Local server (Node, 127.0.0.1)              Outside
   Studios, timeline, copilot                     Files, folders, smooth copies                Claude
-  Project document + 200 edits + undo  <----->   Projects, earlier versions          <---->   fal.ai, ElevenLabs, OpenAI,
+  Project document + 220 edits + undo  <----->   Projects, earlier versions          <---->   fal.ai, ElevenLabs, OpenAI,
   Picture and sound engine (WebGL2)              ffmpeg: read, convert, export                Google, HeyGen, Hedra
   Free AI models                                 Keys, prices, limits, AI requests            Pexels, Pixabay
 ```

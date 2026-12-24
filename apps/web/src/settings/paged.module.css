@@ -26,13 +26,16 @@
 .list button {
   width: 100%;
   min-height: 28px;
-  padding: 0 10px;
+  padding: 4px 10px;
   border-radius: var(--radius);
   display: flex;
   align-items: center;
   gap: 8px;
   text-align: left;
   color: var(--text-2);
+}
+.list button svg {
+  flex: none;
 }
 .list button:hover {
   background: var(--bg-2);

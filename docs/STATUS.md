@@ -13,8 +13,8 @@ All of these are written, tested, and looked at in the page. "Not tried" is what
 
 | Part | Where | Not tried, or known to be missing |
 | - | - | - |
-| Project document, 208 edits, undo, captions, looks, transitions, building ads and clips | `packages/core` | |
-| Marketing library: 79 hooks, 25 angles, 19 structures, 49 shots, 25 calls to action, 17 placements, 65 rules | `packages/core/src/marketing` | Rules and placements are of December 2026 and age |
+| Project document, 219 edits, undo, captions, looks, transitions, building ads and clips | `packages/core` | |
+| Marketing library: 79 hooks, 25 angles, 20 structures, 49 shots, 25 calls to action, 17 placements, 65 rules | `packages/core/src/marketing` | Rules and placements are of December 2026 and age |
 | Picture engine, decoding, sound, playback, export | `packages/engine` | Only tried with software graphics, where an export runs at 3 to 11 frames a second. A real graphics card should be far quicker, but nobody has measured it |
 | Media server: files, folders, smooth copies, projects, tasks, exports | `apps/server/src` | macOS and Windows, see "The seventh round" for what was done for a Mac without one |
 | Keys, prices, limits, 90 models (79 of six services, 11 free ones on this computer), the Claude proxy, built-in sounds, music and scratch voice | `apps/server/src/ai` | Every real service. Requests follow the documentation and pass against strict stand-ins |
@@ -134,6 +134,26 @@ What else is different there was gone through by reading and imitating: which br
 itself, folders that belong to iCloud or Photos, the right to read a folder or a drive, and the two builds of ffmpeg that npm brings (4.4 for Apple chips, one of 2018 for
 Intel). All tests of the server pass with an ffmpeg as old as that. None of it was seen on a real Mac.
 
+## The eighth round: an agency and a podcast
+
+Two more people who had never seen the app: an editor in an agency, with a brief, a brand guide, films from creators, a price list and a client who writes notes; and
+somebody who makes a podcast with three cameras and a recorder. Everything was made up for it: drawn people, computer voices, one brand and one show. They found about
+90 things. What stopped them became these parts.
+
+| Part | Where | State |
+| - | - | - |
+| Words of a transcript are corrected without surprises elsewhere; words that nobody wrote down; a passage as a video of its own; a sentence cut out of every video at once; clips out of the finished cut of an episode | `core/src/{transcripts,elsewhere,fromCut}.ts`, `core/src/commands/{passage,smart,studio}.ts`, `web/src/editor/panels/transcript` | Finished |
+| One moment from several cameras: another one for a shot or from here on, several side by side and apart again, a jump hidden by another camera. The voice is heard a moment before the face is seen. Two parts become one again | `core/src/{together,besides,voiceFirst,splitScreen}.ts`, `core/src/commands/{cameras,atOnce,shareFrame,voiceFirst,join}.ts`, `web/src/editor/cameras` | Finished. No real cameras or faces |
+| Versions in other shapes: what stands together stays together, what was put in its place by hand survives an update, one that is behind says so. Opening, story and closing card are compared apart | `core/src/{versions,putByHand,edges}.ts`, `core/src/commands/{versions,reshape}.ts`, `web/src/editor/versions` | Finished |
+| One closing card for all videos, with music that plays on to its end | `core/src/{endCard,credits}.ts`, `core/src/commands/endCard.ts`, `web/src/editor/endCard` | Finished. Nobody has listened to the place where the music is cut |
+| A podcast: the sound file with title, show, number, cover and chapters, its cover at the end of clips, a list of the pauses with those that are meant | `core/src/episode.ts`, `core/src/commands/signoffs.ts`, `server/src/{exporter,recipes}.ts`, `web/src/export/Episode.tsx`, `web/src/editor/panels/transcript/CleanUp.tsx` | Finished. One file was exported and measured; none was uploaded to a host |
+| Texts for the post beside every video, show notes too | `web/src/posting` | Finished for the drafts that need no key. Claude has not written any yet |
+| Ads without a voice: scripts that are read, the time it takes to read them, a ready product ad with blanks, tables that find their columns and arrange every copy for its own words | `core/src/{silent,ask,fill}.ts`, `web/src/studios/ads/craft`, `web/src/editor/{table,panels/elements}` | Finished, on made-up shops. What Claude is told for them was only tried without Claude |
+| The brand: weight of headings, an own look for captions, letters that can be read on its own colours. Closing cards take the cut-out, the right version of the logo and a colour of the brand by themselves | `core/src/{legible,captionLook,stage}.ts`, `core/src/commands/{brandStyle,stage}.ts`, `web/src/brandkit` | Finished |
+| Find and replace in the whole project; after a new price or name the app says where the old one still stands | `core/src/{written,accents}.ts`, `core/src/commands/replaceWords.ts`, `web/src/wording` | Finished |
+| Levels that stay right: a voice that joins a finished mix, a file that takes the place of another. The server hears whether anybody speaks in a film, so that wind is not turned up like a voice | `server/src/voiced.ts`, `core/src/{sounds,balance}.ts`, `web/src/ai/{sound,levels}.ts` | Finished. Tuned with computer voices, computed sounds and some 35 noises. Nobody has listened to a balanced mix |
+| The check goes by the platform a video is exported for | `web/src/review/check.ts`, `web/src/export` | Finished |
+
 ## Next, in this order
 
 1. **First run on the MacBook.** `npm install`, `npm start`, import a real folder, cut, export. Not in a folder that iCloud keeps in step (Documents and Desktop can be).
@@ -186,6 +206,9 @@ Earlier in December, on the same kind of computer:
 - Playing backwards and faster than four times is silent.
 - With an hour on the timeline and all of it in sight, a zoom step takes up to half a second.
 - In a split screen the dividing line of "Compare with a still" and the part of a shot that is seen can shift a little when they are dragged there and back.
+- A cut between cameras stays on whoever answers when somebody throws in less than two seconds.
+- Find and replace does not find a phrase that goes over two spoken sentences. Names of timelines and rules kept with a client are not in its list.
+- A closing card that is put into other videos replaces theirs, also where somebody had changed it by hand. The pictures in the window show it before.
 
 **Browsers**
 - Built and tried in Chromium. Chrome and Edge are what to use; Safari and Firefox were never tried.
@@ -216,6 +239,9 @@ Earlier in December, on the same kind of computer:
 - Files on Google Drive above about 100 MB have to be downloaded in the browser first.
 - 5.1 sound is mixed to stereo with a quieter centre.
 - Noise and room that a sound group takes out are facts of a recording, so a group skips timelines that lie in it.
+- Whether somebody speaks is heard by syllables whose pitch moves. Whispering has none, so a whispered film counts as one without a voice until its words are known or
+  somebody says what it is; "Balance everything" then says that it was not turned up. A voice no louder than the noise around it can be missed too. Files that came in
+  before 24 December 2026 are listened to the first time their timeline is balanced.
 - `.cube` files that hold both a curve and a cube are refused.
 
 **Export**
