@@ -6,7 +6,7 @@ import { undo } from '../history';
 import { areaFor, captionHeight } from '../safe';
 import { clipEnd } from '../timeline';
 import type { Clip } from '../types';
-import { SIGN_OFFS } from './signoffs';
+import { SIGN_OFFS, wordsUnder } from './signoffs';
 import { Editor } from './testing';
 
 const FPS = 30;
@@ -108,6 +108,25 @@ describe('what is on it', () => {
     }
   });
 
+  it('puts a long line on two instead of making it too small to read, and stays readable when it is changed', () => {
+    for (const size of [[1080, 1920], [1920, 1080], [1080, 1080]] as const) {
+      for (const { id } of SIGN_OFFS) {
+        if (id === 'strip') continue;
+        const e = film([...size]);
+        const line = 'Listen to the whole episode wherever you get your podcasts';
+        const made = e.run<Made>('add_sign_off', { way: id, line: 'Every Tuesday' });
+        const words = made.clipIds.map((clipId) => e.clip(clipId)).find((c) => c.text?.text === 'Every Tuesday')!;
+        e.run('set_text', { clipIds: [words.id], text: line, style: { size: wordsUnder(line, e.seq) } });
+        const fresh = e.run<Made>('add_sign_off', { way: id, at: 20, line });
+        for (const { clipIds } of [made, fresh]) {
+          const said = clipIds.map((clipId) => e.clip(clipId)).filter((c) => c.text || c.name === 'Logo' || c.name === 'Line');
+          expect(Math.min(...said.flatMap((c) => c.text?.style.size ?? []))).toBeGreaterThanOrEqual(46);
+          said.forEach((c, i) => { for (const other of said.slice(i + 1)) expect(overlap(box(e, c), box(e, other)), `${id} ${size.join('x')} ${c.name}, ${other.name}`).toBe(0); });
+        }
+      }
+    }
+  });
+
   it('shows a wide logo about as large as a round one', () => {
     const area = (logo: [number, number]) => {
       const e = film([1080, 1920], logo);
@@ -160,6 +179,51 @@ describe('what is on it', () => {
       expect(words.cy > mark.cy + mark.height / 2, logo.join('x')).toBe(below);
       for (const part of [mark, words]) expect(overlap(part, card), logo.join('x')).toBeCloseTo(1);
       expect(made.clipIds.map((id) => e.clip(id)).find((c) => c.text)!.text!.style.size, logo.join('x')).toBeGreaterThanOrEqual(40);
+    }
+  });
+});
+
+describe('the cover of a podcast', () => {
+  /** A brand that has a logo and a podcast. */
+  const show = (size?: [number, number]): Editor => {
+    const e = film(size);
+    e.run('set_brand', { show: { name: 'Night Shift', artAssetId: 'ast_still' } });
+    return e;
+  };
+  const texts = (e: Editor, made: Made) => made.clipIds.flatMap((id) => e.clip(id).text?.text ?? []);
+
+  it('arrives instead of the logo, with round corners and the name of the show', () => {
+    const e = show();
+    const made = e.run<Made>('add_sign_off', { way: 'calm' });
+    expect(named(e, made, 'Cover')).toMatchObject({ assetId: 'ast_still', radius: 32 });
+    expect(named(e, made, 'Logo')).toBeUndefined();
+    expect(texts(e, made)).toEqual(['Night Shift', 'halden.co']);
+    expect(texts(e, e.run<Made>('add_sign_off', { way: 'calm', at: 20, line: 'Listen to the whole episode' }))).toEqual(['Listen to the whole episode', 'halden.co']);
+  });
+
+  it('leaves ads and whoever asks for it the logo', () => {
+    const e = show();
+    expect(named(e, e.run<Made>('add_sign_off', { way: 'stamp', arrives: 'logo' }), 'Logo')).toMatchObject({ assetId: 'ast_logo', radius: 0 });
+    e.run('set_sequence', { runsAs: 'ad' });
+    expect(named(e, e.run<Made>('add_sign_off', { way: 'stamp', at: 20 }), 'Logo').assetId).toBe('ast_logo');
+    expect(named(e, e.run<Made>('add_sign_off', { way: 'stamp', at: 30, arrives: 'cover' }), 'Cover').assetId).toBe('ast_still');
+  });
+
+  it('is written as the name of the show while it has no picture', () => {
+    const e = film();
+    e.run('set_brand', { show: { name: 'Night Shift' } });
+    expect(texts(e, e.run<Made>('add_sign_off', { way: 'circle', at: 20 }))).toEqual(['halden.co']);
+    expect(texts(e, e.run<Made>('add_sign_off', { way: 'circle', at: 30, arrives: 'cover' }))).toEqual(['Night Shift', 'halden.co']);
+  });
+
+  it('stands clear of its words in every way and shape', () => {
+    for (const size of [[1080, 1920], [1920, 1080], [1080, 1080]] as const) {
+      for (const { id } of SIGN_OFFS) {
+        const e = show([...size]);
+        const made = e.run<Made>('add_sign_off', { way: id, line: 'Listen to the whole episode' });
+        const cover = box(e, named(e, made, 'Cover'));
+        for (const clipId of made.clipIds) if (e.clip(clipId).text) expect(overlap(cover, box(e, e.clip(clipId))), `${id} ${size.join('x')}`).toBe(0);
+      }
     }
   });
 });

@@ -1,5 +1,5 @@
 /** Elements as cards. Each is drawn by the engine, in the brand of the project and in the shape of its video. */
-import { logoOn, type Asset } from '@cutroom/core';
+import { logoOn, showArt, type Asset } from '@cutroom/core';
 import { loadFonts } from '@cutroom/engine';
 import { useEffect, useMemo, useState } from 'react';
 import { mediaUrl } from '../../../lib/api';
@@ -64,11 +64,12 @@ export function useLook(): Look {
   const onCard = useProject((p) => logoOn(p, cardColor(p.brand)));
   const logo = useLogo(own);
   const other = useLogo(onCard === own ? undefined : onCard);
+  const cover = useLogo(useProject((p) => showArt(p) ?? undefined));
   const assets = useProject((p) => p.assets);
   // Media comes and goes all the time; only a change of the fonts is a reason to draw everything again.
   const key = Object.values(assets).filter((a) => a.kind === 'font').map((a) => a.id).join();
   const fonts = useMemo(() => Object.fromEntries(key.split(',').filter(Boolean).map((id) => [id, assets[id]!])), [key]);
-  return useMemo(() => ({ brand, product, width, height, logo, other, fonts }), [brand, product, width, height, logo, other, fonts]);
+  return useMemo(() => ({ brand, product, width, height, logo, other, cover, fonts }), [brand, product, width, height, logo, other, cover, fonts]);
 }
 
 /** Null until its picture is there. */

@@ -42,6 +42,16 @@ it('closes with a logo that can be told from its card', () => {
   expect(closing(logo('green', '#1f3a34'))).toEqual({ card: '#e8d9b5', logo: 'green', ink: expect.stringMatching(/^#1|^#0/) });
 });
 
+it('closes an episode with the cover of the show, and an ad with the logo', () => {
+  const plain = project(1080, 1920);
+  const show = { ...plain, brand: { ...plain.brand, show: { name: 'Night Shift', by: '', artAssetId: 'one' } } };
+  const ad = { ...show, sequences: { seq: { ...show.sequences.seq!, runsAs: 'ad' as const } } };
+  const { clips, texts } = made('end-card', 'Two for one', 1080, 1920, show);
+  expect([clips[1]!.assetId, texts]).toEqual(['one', ['Night Shift', 'Listen now']]);
+  const other = made('end-card', 'Two for one', 1080, 1920, ad);
+  expect([other.clips[1]!.assetId, other.texts]).toEqual(['two', ['Two for one', 'Shop now']]);
+});
+
 it('promises nothing that the offer does not say', () => {
   expect(made('offer', 'Free shipping on the first pack until 31 January', 1080, 1920).texts).toEqual(['Free shipping on the first pack', 'Until 31 January']);
   expect(made('offer', 'Two for one', 1080, 1920).texts).toEqual(['Two for one']);
@@ -61,7 +71,7 @@ it('keeps an offer of any length on its card', () => {
 
 for (const [width, height] of [[1080, 1920], [1920, 1080], [1080, 1080]] as const) {
   it(`puts every element together at ${width} by ${height}, in order from the lowest`, () => {
-    for (const element of [...SHAPES, ...GRAPHICS, ...MARKS, ...stickerGroups({ style: 'inked', colors: 'brand' }).flatMap((group) => group.all), ...COMBINATIONS, ...SCENES, ...signOffs({ line: 'Made to last', sound: false }), LOGO]) {
+    for (const element of [...SHAPES, ...GRAPHICS, ...MARKS, ...stickerGroups({ style: 'inked', colors: 'brand' }).flatMap((group) => group.all), ...COMBINATIONS, ...SCENES, ...signOffs({ arrives: null, line: 'Made to last', sound: false }), LOGO]) {
       let now = project(width, height);
       const act: Act = <N extends CommandName>(name: N, input: CommandInput<N>) => {
         const result = runCommand(now, name, input);

@@ -40,6 +40,15 @@ describe('sound', () => {
     expect(film.found('quiet')).toMatchObject([{ at: 5, title: 'The ending is silent for long', detail: 'There is no sound for the last 8 seconds. Make the ending shorter, or let music run under it.' }]);
   });
 
+  it('lets the sound of a closing card ring out', () => {
+    const film = new Film('clip');
+    film.run('add_clip', { assetId: 'still', at: 0, duration: 8, role: 'main' });
+    film.run('add_clip', { assetId: 'music', at: 0, duration: 4 });
+    film.run('add_text', { text: 'Hear the whole episode', at: 4, duration: 4 });
+    film.run('add_clip', { assetId: 'music', at: 4, from: 0, to: 1.4, role: 'sfx' });
+    expect(film.found('quiet')).toEqual([]);
+  });
+
   it('knows how loud feeds play', () => {
     const film = Film.finished();
     film.run('set_sequence', { loudness: -24 });

@@ -1,5 +1,5 @@
 /** Tools that build a whole graphic out of several clips in one go, and show it, so that the copilot can correct itself. */
-import { allClips, clearOf, clipEnd, exactFps, findClip, positionOfSourceTime, refScale, sceneElement, secondsToFrames, sequenceDuration, SIGN_OFFS, type SignOff } from '@cutroom/core';
+import { allClips, arrivalFor, clearOf, clipEnd, exactFps, findClip, positionOfSourceTime, refScale, sceneElement, secondsToFrames, sequenceDuration, showArt, SIGN_OFFS, type Arrival, type SignOff } from '@cutroom/core';
 import { contactSheet } from '@cutroom/engine';
 import { z } from 'zod';
 import { chartMade, saidNow } from '../../editor/panels/elements/said';
@@ -16,6 +16,15 @@ function seen(times: number[], signal: AbortSignal): Promise<Blob> {
   const seq = getSequence();
   const frames = [...new Set(times.map((t) => Math.min(sequenceDuration(seq) - 1, secondsToFrames(t, seq.fps))))];
   return contactSheet({ project: getProject(), sequenceId: seq.id, mediaUrl, frames, ...grid(frames.length, seq.width / seq.height), signal });
+}
+
+/** What to say when the brand kit has no picture for the end of a video. */
+function nothingToShow(arrives: Arrival): string {
+  const project = getProject();
+  const { name, logoAssetId, show } = project.brand;
+  if (arrives === 'cover' ? showArt(project) : logoAssetId) return '';
+  const known = (arrives === 'cover' && show?.name.trim()) || name.trim();
+  return known ? `The brand kit has no ${arrives === 'cover' ? 'cover of a podcast' : 'logo'}, so "${known}" is written instead.` : 'The brand has neither a logo nor a name, so it says "Your brand". Ask for them, and set them with set_brand before you call this again.';
 }
 
 /** Six pictures side by side are still large enough to read what is on them. */
@@ -105,10 +114,11 @@ It looks designed when what belongs together shares an edge (pin "left" or "top-
   tool({
     name: 'sign_off',
     description:
-      "Ends the video with the brand's logo: it arrives with a few words, the address of the website and a built-in sound that suits it, in the brand's colours and fonts. Free. Use it whenever a video needs an end card, an outro or a logo at the end, instead of placing the logo yourself. It chooses a background the logo can be read on, comes in over the last picture, makes the video longer, and lets the music run on. What it makes are ordinary clips in one group: change them with set_text, set_clip and set_motion, or delete the group to try another way. You get a picture of it.",
+      "Ends the video with the brand's logo, or with the cover of its podcast: it arrives with a few words, the address of the website and a built-in sound that suits it, in the brand's colours and fonts. Free. Use it whenever a video needs an end card, an outro or a logo at the end, instead of placing the logo yourself. It chooses a background the logo can be read on, comes in over the last picture, makes the video longer, and lets the music run on. What it makes are ordinary clips in one group: change them with set_text, set_clip and set_motion, or delete the group to try another way. You get a picture of it.",
     input: z.object({
       way: z.enum(SIGN_OFFS.map((s) => s.id) as [SignOff['id'], ...SignOff['id'][]]).describe(SIGN_OFFS.map((s) => `${s.id}: ${s.about}`).join(' ')),
-      line: z.string().max(70).default('').describe('A few words under the logo, such as the slogan or what to do now. Only what the brand says or the person asked for.'),
+      arrives: z.enum(['logo', 'cover']).optional().describe('Left out: the cover when the brand kit has one and the video is no ad, else the logo.'),
+      line: z.string().max(70).default('').describe('A few words under it, such as the slogan or what to do now ("Listen to the whole episode"). Only what the brand says or the person asked for. Under a cover, the name of the show when left out.'),
       website: z.string().max(80).optional().describe("Left out: the brand's own. Empty: none."),
       sound: z.boolean().default(true),
       ground: z.string().regex(/^#[0-9a-f]{6}$/i).optional().describe('The colour behind the logo, as #rrggbb. Left out, it is chosen so that the logo can be read.'),
@@ -116,13 +126,12 @@ It looks designed when what belongs together shares an edge (pin "left" or "top-
       duration: z.number().min(1.5).max(15).default(3).describe('Seconds. It stays longer when a voice goes on over it.'),
     }),
     changes: true,
-    title: ({ way }) => `Ending with the logo: ${SIGN_OFFS.find((s) => s.id === way)!.name}`,
-    async run({ sound, ground, ...rest }, { how, signal }) {
-      const parts = await partsFor(rest.way, { sound, ground });
-      const { output, notes } = edit('add_sign_off', { ...rest, ...parts }, { ...how, strict: true });
+    title: ({ way, arrives }) => `Ending with the ${arrives ?? 'logo'}: ${SIGN_OFFS.find((s) => s.id === way)!.name}`,
+    async run({ arrives = arrivalFor(getProject(), getSequence()), sound, ground, ...rest }, { how, signal }) {
+      const parts = await partsFor(rest.way, { arrives, sound, ground });
+      const { output, notes } = edit('add_sign_off', { ...rest, arrives, ...parts }, { ...how, strict: true });
       const { clipIds, start, end } = output;
-      const { name, logoAssetId } = getProject().brand;
-      const missing = !logoAssetId && (name.trim() ? 'The brand has no logo, so its name is written instead.' : 'The brand has neither a logo nor a name, so it says "Your brand". Ask for them, and set them with set_brand before you call this again.');
+      const missing = nothingToShow(arrives);
       const text = [`From ${start.toFixed(2)} s to ${end.toFixed(2)} s: ${clipIds.join(', ')}.`, missing, ...notes, 'The picture shows it coming in and at rest.'].filter(Boolean).join(' ');
       return { text, clipIds, at: start, pictures: [await seen([start + 0.35, start + 0.7, end - 0.3], signal)] };
     },

@@ -1,6 +1,6 @@
 /** Everything about one finished clip that does not need the timeline. */
 import {
-  allClips, ASPECTS, aspectOf, captionPreset, clipsThatDiffer, clipSource, facesKnown, finishedClips, headlineOf, inSpeakerColor, wordsText, wornCaptions, wornHeadline, type CaptionStyle, type Clip, type Sequence, type Track,
+  allClips, ASPECTS, aspectOf, captionPreset, clipsThatDiffer, clipSource, facesKnown, finishedClips, headlineOf, inSpeakerColor, showArt, wordsText, wordsUnder, wornCaptions, wornHeadline, type CaptionStyle, type Clip, type Sequence, type Track,
 } from '@cutroom/core';
 import { CLIP_CTAS, getCta } from '@cutroom/core/marketing';
 import { Captions, Copy, MoreHorizontal, Paintbrush, RefreshCw, ScanFace, SlidersHorizontal, SquarePen, TextSearch, Trash2, Upload, X } from 'lucide-react';
@@ -18,12 +18,13 @@ import { PostTexts } from '../../posting/PostTexts';
 import { ReviewList, useReview } from '../../review';
 import { applyCaptionStyle, setHeadline } from '../../shelf';
 import { showError, toast } from '../../state/app';
-import { endLive, getProject, liveEdit, run, runTogether, useProject } from '../../state/project';
+import { endLive, getProject, liveEdit, run, runTogether, useProject, type Edit } from '../../state/project';
 import { openExport } from '../../state/view';
 import { Button, IconButton, Input, Menu, Popover, Segmented, TextArea, type MenuEntry } from '../../ui';
 import { openTimeline } from '../visit';
 import { askAgain } from './Again';
 import { ClipWords } from './ClipWords';
+import { addClosing, closingOf } from './closing';
 import { CaptionLooks, handOn, HeadlineLooks, type HeadlineEdit } from './looks';
 import { isBare, madeClips, type Made } from './made';
 import css from './review.module.css';
@@ -99,6 +100,8 @@ function Look({ seq, made }: { seq: Sequence; made: Made }) {
   const project = useProject((p) => p);
   const headline = headlineOf(seq);
   const ending = allClips(seq).find(({ clip }) => clip.text && clip.beat === 'cta')?.clip;
+  const closing = closingOf(project, seq);
+  const under = closing?.find((c) => c.text);
   const track = seq.tracks.find((t) => t.role === 'captions' && t.clips.length);
   const source = project.assets[moment.assetId];
   const onlySound = isBare(project, made);
@@ -124,9 +127,12 @@ function Look({ seq, made }: { seq: Sequence; made: Made }) {
           <Button size="sm" icon={<ScanFace size={13} />} onClick={() => openWho(filmOfMany(filmsOn(seq)) ?? moment.assetId)}>Who is who</Button>
         </Part>
       )}
-      <Part title="Ending" side={ending && <IconButton size="sm" label="Take the ending off" icon={<X size={13} />} onClick={() => run('set_ending', { text: null })} />}>
-        {ending ? <Words clip={ending} edit="set_ending" /> : (
+      <Part title="Ending" side={(ending || closing) && <IconButton size="sm" label="Take the ending off" icon={<X size={13} />} onClick={() => (closing ? run('delete_clips', { clipIds: closing.map((c) => c.id) }) : run('set_ending', { text: null }))} />}>
+        {under ? <Words clip={under} label="Line under the cover" most={70} edit={(text) => ({ name: 'set_text', input: { clipIds: [under.id], text, style: { size: wordsUnder(text, seq) } } })} />
+          : closing ? <p className={css.hint}>The cover of your podcast.</p>
+          : ending ? <Words clip={ending} label="Ending" edit={(text) => ({ name: 'set_ending', input: { text } })} /> : (
           <ul className={css.endings}>
+            {showArt(project) && <li><button type="button" title="The last picture fades to your colour, and the cover comes in" onClick={() => void addClosing()}><b>The cover of the show</b><small>Listen to the whole episode</small></button></li>}
             {CLIP_CTAS.map((id) => getCta(id)!).map((c) => <li key={c.id}><button type="button" title={c.why} onClick={() => run('set_ending', { text: c.onScreen[0]! })}><b>{c.name}</b><small>{c.onScreen[0]}</small></button></li>)}
           </ul>
         )}
@@ -165,11 +171,11 @@ function Part({ title, side, children }: { title: string; side?: ReactNode; chil
 }
 
 /** Text on the picture, changed while typing. An empty field changes nothing, because an empty text cannot be shown. */
-function Words({ clip, edit }: { clip: Clip; edit: 'set_headline' | 'set_ending' }) {
+function Words({ clip, label, edit, lines, most = 200 }: { clip: Clip; label: string; edit: (text: string) => Edit; lines?: number; most?: number }) {
   const [draft, setDraft] = useState<string | null>(null);
   const text = draft ?? clip.text!.text;
   const props = {
-    value: text, maxLength: 200,
+    value: text, maxLength: most,
     onFocus: () => setDraft(clip.text!.text),
     onBlur: () => {
       setDraft(null);
@@ -178,9 +184,9 @@ function Words({ clip, edit }: { clip: Clip; edit: 'set_headline' | 'set_ending'
   };
   const change = (value: string) => {
     setDraft(value);
-    if (value.trim()) liveEdit(`text ${clip.id}`, [{ name: edit, input: { text: value } }]);
+    if (value.trim()) liveEdit(`text ${clip.id}`, [edit(value)]);
   };
-  return edit === 'set_ending' ? <Input {...props} aria-label="Ending" onChange={(e) => change(e.target.value)} /> : <TextArea {...props} aria-label="Headline" rows={2} onChange={(e) => change(e.target.value)} />;
+  return lines ? <TextArea {...props} aria-label={label} rows={lines} onChange={(e) => change(e.target.value)} /> : <Input {...props} aria-label={label} onChange={(e) => change(e.target.value)} />;
 }
 
 /** What it looks like now. A click opens everything there is to choose, over this panel, so that the clip beside it stays in view. */
@@ -198,7 +204,7 @@ function Headline({ seq, clip, onlySound }: { seq: Sequence; clip: Clip; onlySou
   const change = (input: HeadlineEdit, live?: string) => (live ? liveEdit(`headline ${live}`, [{ name: 'set_headline', input }]) : run('set_headline', input));
   return (
     <>
-      <Words clip={clip} edit="set_headline" />
+      <Words clip={clip} label="Headline" lines={2} edit={(text) => ({ name: 'set_headline', input: { text } })} />
       <Sample label="Change how the headline looks" sample={<TextSample style={clip.text!.style} text={beginning(clip.text!.text)} scale={0.22} />}>
         <HeadlineLooks look={look} words={clip.text!.text} y={clip.transform.y} onlySound={onlySound} onChange={change} onSaved={(item) => void setHeadline(item, 'clip')} />
       </Sample>

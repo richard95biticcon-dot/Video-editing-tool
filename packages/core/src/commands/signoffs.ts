@@ -1,12 +1,14 @@
-/** Sign-offs: the last seconds, in which the logo arrives. Made of ordinary clips, so that every piece can be changed afterwards. */
+/** Sign-offs: the last seconds, in which the logo arrives, or the cover of a podcast. Made of ordinary clips, so that every piece can be changed afterwards. */
 import { z } from 'zod';
 import { lineWidth } from '../boxes';
 import { apart, givenBy, readable, type Given } from '../cards';
+import { showArt } from '../episode';
 import { fitSize, refScale, type Size } from '../layout';
 import { clearOf } from '../readyScenes';
+import { runsAsAd } from '../safe';
 import { exactFps } from '../time';
 import { clipEnd, handles } from '../timeline';
-import type { Asset, BrandKit, Project, Track } from '../types';
+import type { Asset, BrandKit, Project, Sequence, Track } from '../types';
 import { command, invoke, type CommandContext } from './define';
 import { markCommands } from './marks';
 import { addClip, addShape, addSolid, addText, linkClips, pile, setClip, setKeyframes, setMotion } from './pile';
@@ -40,6 +42,12 @@ export const signOffGround = (way: SignOff['id'], project: Pick<Project, 'brand'
   return way === 'stamp' ? accent : dark;
 };
 
+/** What comes in: the logo of the brand, or the cover of its podcast. */
+export type Arrival = 'logo' | 'cover';
+
+/** People know a show by its cover. An ad is for the brand, also when that has a podcast. */
+export const arrivalFor = (project: Pick<Project, 'assets' | 'brand' | 'kind' | 'clip'>, seq: Sequence): Arrival => (showArt(project) && !runsAsAd(project, seq) ? 'cover' : 'logo');
+
 /** The address without what nobody types. */
 const siteOf = ({ website }: BrandKit): string => website.trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/$/, '');
 
@@ -49,6 +57,8 @@ const siteOf = ({ website }: BrandKit): string => website.trim().replace(/^https
 interface Words {
   text: string;
   size: number;
+  /** How much room they take from top to bottom, which is more than their size when they go on two lines. */
+  tall: number;
   weight: number;
   font: string;
 }
@@ -76,6 +86,15 @@ const CARD = { tall: 0.86, wide: 0.6, pad: 48, gap: 44, small: 40 };
 /** The size at which a text stays on one line. */
 const oneLine = (text: string, size: number, width: number): number => Math.round(Math.min(size, (width * size) / Math.max(1, lineWidth(text, size))));
 
+/** Smaller than this, words that are there for two seconds are not read on a phone. They go on two lines instead, which stay together. */
+const [SMALL, TOGETHER] = [46, 1.2];
+const WIDE = 0.84;
+/** How large the words under a logo or a cover are, so that they keep to their place there. */
+export const wordsUnder = (text: string, { width, height }: Size): number => Math.max(SMALL, oneLine(text, (height > width ? SIZES.tall : SIZES.wide).line, (width / refScale({ width, height })) * WIDE));
+
+/** Covers have round corners in every podcast app. As a share of their width. */
+const ROUND = 0.06;
+
 /** A little above the middle, where the eye takes something for the middle. */
 const HIGH = -0.015;
 const GAPS = { logo: 84, lines: 38 };
@@ -94,31 +113,35 @@ type Free = ReturnType<typeof clearOf>;
 /** As close to y as something this tall can stand there. The address at the bottom is what people should read. */
 const keepIn = (y: number, height: number, { top, bottom }: Free): number => (bottom - top < height ? (top + bottom) / 2 : Math.min(bottom - height / 2, Math.max(top + height / 2, y)));
 
-function layout(ctx: CommandContext, given: Given, logo: Asset | undefined, texts: { line: string; site: string }, way: SignOff['id'], clear: Free): Layout {
+function layout(ctx: CommandContext, given: Given, logo: Asset | undefined, texts: { name: string; line: string; site: string }, way: SignOff['id'], clear: Free): Layout {
   const { seq } = ctx;
   const card = way === 'strip';
   const ref = refScale(seq);
   const frame = { width: seq.width / ref, height: seq.height / ref };
   const tall = frame.height > frame.width;
   const sizes = card ? SIZES.card : tall ? SIZES.tall : SIZES.wide;
-  const text = given.brand || 'Your brand';
+  const text = texts.name;
   const size = oneLine(text, sizes.name, frame.width * (card ? sizes.most.width : 0.8));
   const picture = logo ? logoSize(logo, sizes.logo ** 2, { width: frame.width * sizes.most.width, height: frame.height * sizes.most.height }) : { width: lineWidth(text, size), height: size * 1.1 };
   const inside = frame.width * (tall ? CARD.tall : CARD.wide) - CARD.pad * 2;
-  const fitted = (room: number): Words[] => [
-    { text: texts.line, size: oneLine(texts.line, sizes.line, room), weight: 700, font: given.heading },
-    { text: texts.site, size: oneLine(texts.site, sizes.site, room), weight: 600, font: given.body },
-  ].filter((w) => w.text);
+  const fitted = (room: number): Words[] => ([
+    [texts.line, sizes.line, 700, given.heading], [texts.site, sizes.site, 600, given.body],
+  ] as const).flatMap(([text, most, weight, font], i) => {
+    if (!text) return [];
+    const single = oneLine(text, most, room);
+    const size = card || i ? single : wordsUnder(text, seq);
+    return [{ text, size, tall: size > single ? size * (1 + TOGETHER) : size, weight, font }];
+  });
   const next = fitted(inside - picture.width - CARD.gap);
   const beside = card && next.every((w) => w.size >= CARD.small);
-  const words = beside ? next : fitted(card ? inside : frame.width * 0.84);
-  const height = words.reduce((sum, w, i) => sum + (i ? GAPS.lines : GAPS.logo) + w.size, picture.height);
+  const words = beside ? next : fitted(card ? inside : frame.width * WIDE);
+  const height = words.reduce((sum, w, i) => sum + (i ? GAPS.lines : GAPS.logo) + w.tall, picture.height);
   const under = way === 'stamp' ? LABEL.down + LABEL.padY + 10 : 10;
   const middle = keepIn(frame.height * HIGH + under / 2, height + under, clear) - under / 2;
   let bottom = middle - height / 2 + picture.height;
   const lines = words.map((w, i) => {
-    bottom += (i ? GAPS.lines : GAPS.logo) + w.size;
-    return { ...w, y: bottom - w.size / 2 };
+    bottom += (i ? GAPS.lines : GAPS.logo) + w.tall;
+    return { ...w, y: bottom - w.tall / 2 };
   });
   return { beside, frame, name: { text, size }, logo: { ...picture, y: middle - height / 2 + picture.height / 2 }, lines };
 }
@@ -144,7 +167,7 @@ class Stage {
   readonly made: string[] = [];
   private readonly lane: ReturnType<typeof pile>;
 
-  constructor(readonly ctx: CommandContext, readonly at: { start: number; seconds: number }, readonly given: Given, readonly colours: Colours, readonly plan: Layout, readonly clear: Free, private readonly picture: Asset | undefined) {
+  constructor(readonly ctx: CommandContext, readonly at: { start: number; seconds: number }, readonly given: Given, readonly colours: Colours, readonly plan: Layout, readonly clear: Free, private readonly picture: Asset | undefined, private readonly arrives: Arrival) {
     this.lane = pile(ctx, at.start, at.start + at.seconds);
   }
 
@@ -184,8 +207,9 @@ class Stage {
     const { clipId } = invoke(this.ctx, addClip, { assetId: this.picture.id, ...this.time(from, Infinity), fit: 'contain' });
     const { seq } = this.ctx;
     invoke(this.ctx, setClip, { clipIds: [clipId], ...this.place(x, y), scale: (logo.width * refScale(seq)) / fitSize('contain', this.picture, seq).width });
+    if (this.arrives === 'cover') invoke(this.ctx, setClip, { clipIds: [clipId], radius: Math.round(logo.width * ROUND) });
     invoke(this.ctx, setMotion, { clipIds: [clipId], in: enter });
-    this.keep(clipId, 'Logo');
+    this.keep(clipId, this.arrives === 'cover' ? 'Cover' : 'Logo');
   }
 
   /** Short lines on every side of the logo, there for a moment. */
@@ -195,8 +219,8 @@ class Stage {
     this.keep(invoke(this.ctx, addMark, { mark: 'burst', around, color: this.colours.ink, ...this.time(from, 0.55), in: { id: 'draw', seconds: 0.2 }, out: { id: 'fade', seconds: 0.2 } }).clipId);
   }
 
-  text({ text, size, weight, font }: Words, from: number, y: number, { style, ...more }: Partial<z.input<typeof addText.input>>): void {
-    this.keep(invoke(this.ctx, addText, { text, ...this.time(from, Infinity), preset: 'headline', ...this.place(0, y), width: 0.96, loop: null, ...more, style: { ...PLAIN, size, weight, font, fill: this.colours.ink, ...style } }).clipId);
+  text({ text, size, tall, weight, font }: Words, from: number, y: number, { style, ...more }: Partial<z.input<typeof addText.input>>): void {
+    this.keep(invoke(this.ctx, addText, { text, ...this.time(from, Infinity), preset: 'headline', ...this.place(0, y), width: tall > size ? WIDE : 0.96, loop: null, ...more, style: { ...PLAIN, size, weight, font, fill: this.colours.ink, ...style } }).clipId);
   }
 
   keys(clipId: string, path: string, keys: Key[]): void {
@@ -212,7 +236,7 @@ const WAYS: Record<SignOff['id'], (stage: Stage) => void> = {
     stage.logo(0.42, { id: 'blur', seconds: 0.7 });
     const [first] = lines;
     if (first) {
-      const y = (logo.y + logo.height / 2 + first.y - first.size / 2) / 2;
+      const y = (logo.y + logo.height / 2 + first.y - first.tall / 2) / 2;
       stage.keys(stage.shape('Line', 0.85, Infinity, { width: 120, height: 5, y, fill: stage.colours.spice }), 'transform.scaleX', [{ t: 0, v: 0, ease: 'out' }, { t: 0.5, v: 1 }]);
     }
     lines.forEach((line, i) => stage.text(line, 1.05 + i * 0.2, line.y, { in: { id: 'fade', seconds: 0.5 } }));
@@ -302,13 +326,14 @@ export const signOffCommands = [
     name: 'add_sign_off', title: 'Add sign-off', group: 'text',
     // The copilot has sign_off, which picks a background the logo can be read on and makes the sound first.
     ai: false,
-    description: 'Lets the logo arrive at the end of the video, with the address of the website and one of the built-in sounds, as a group of ordinary clips.',
+    description: 'Lets the logo or the cover of the podcast arrive at the end of the video, with the address of the website and one of the built-in sounds, as a group of ordinary clips.',
     input: z.object({
       way: z.enum(SIGN_OFFS.map((s) => s.id) as [SignOff['id'], ...SignOff['id'][]]),
       at: z.number().min(0).optional().describe('Left out, it comes in over the last picture and makes the video longer.'),
       duration: z.number().min(1.5).max(15).default(3).describe('It stays longer when a voice goes on over it.'),
       ground: hex.optional().describe('The colour behind the logo.'),
-      line: z.string().max(70).default('').describe('A few words under the logo, such as the slogan.'),
+      arrives: z.enum(['logo', 'cover']).optional().describe('What comes in: the logo of the brand, or the cover of its podcast. Left out, the cover when there is one and the video is no ad.'),
+      line: z.string().max(70).default('').describe('A few words under it, such as the slogan. Under a cover, the name of the show when left out.'),
       website: z.string().max(80).optional().describe("The brand's own when left out. Empty for none."),
       sound: z.object({ assetId: z.string(), loudest: z.number().min(0).describe('Seconds into the sound.') }).optional(),
     }),
@@ -326,13 +351,17 @@ export const signOffCommands = [
       const ground = (input.ground ?? signOffGround(way.id, project)).slice(0, 7);
       const ink = readable(ground, given);
       const colours = { ground, ink, spice: apart(given.accent, ground) > 0.18 ? given.accent : ink, other: apart(given.light, ground) > apart(given.dark, ground) ? given.light : given.dark };
+      const arrives = input.arrives ?? arrivalFor(project, seq);
+      const cover = arrives === 'cover';
       const logo = project.assets[project.brand.logoAssetId ?? ''];
-      const picture = logo && logo.status !== 'error' && logo.status !== 'offline' ? logo : undefined;
+      const picture = cover ? showArt(project) ?? undefined : logo && logo.status !== 'error' && logo.status !== 'offline' ? logo : undefined;
+      const name = (cover && project.brand.show?.name.trim()) || given.brand;
       // The last caption of the film may still be there while the colour comes in. The words only come later.
       const clear = clearOf(project, seq, { start: ctx.frames(start + (way.covers === null ? 0 : 1)), duration: ctx.frames(seconds) });
       // Asterisks mark words in titles, and nobody means that here.
-      const plan = layout(ctx, given, picture, { line: input.line.replaceAll('*', '').trim(), site: input.website?.trim() ?? siteOf(project.brand) }, way.id, clear);
-      const stage = new Stage(ctx, { start, seconds }, given, colours, plan, clear, picture);
+      const line = input.line.replaceAll('*', '').trim() || (cover && picture ? name : '');
+      const plan = layout(ctx, given, picture, { name: name || 'Your brand', line, site: input.website?.trim() ?? siteOf(project.brand) }, way.id, clear);
+      const stage = new Stage(ctx, { start, seconds }, given, colours, plan, clear, picture, arrives);
       WAYS[way.id](stage);
       const made = [...stage.made];
       if (input.sound) {

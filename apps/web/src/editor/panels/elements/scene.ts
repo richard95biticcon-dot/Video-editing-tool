@@ -15,14 +15,16 @@ export interface Look {
   logo: Logo | null;
   /** Its other version, for cards on which the first cannot be seen. */
   other: Logo | null;
+  /** That of the brand's podcast. */
+  cover: Logo | null;
   /** The project's own fonts, which the brand may use. */
   fonts: Record<string, Asset>;
 }
 
 const PAGE = '#efece4';
 
-export function elementScene(element: Element, { brand, product, width, height, logo, other, fonts }: Look, over: 'picture' | 'nothing'): Shown {
-  const logos = [logo, other].filter((one) => one !== null);
+export function elementScene(element: Element, { brand, product, width, height, logo, other, cover, fonts }: Look, over: 'picture' | 'nothing'): Shown {
+  const logos = [logo, other, cover].filter((one) => one !== null);
   const stills: Record<string, Still> = { before: place(), after: person(), product: bottle(), ...Object.fromEntries(logos.map(({ asset, still }) => [asset.id, still])) };
   const made = sceneOf([], stills, { sequence: { width, height, background: element.page ? PAGE : (element.ground ?? '#1b1c20') } });
   const voice = makeAsset({ id: 'voice', kind: 'audio', name: 'voice', duration: element.seconds, hasAudio: true });

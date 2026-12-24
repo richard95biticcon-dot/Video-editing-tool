@@ -132,7 +132,7 @@ export { chooseCovers, coverClip, coverMoments, COVERS, coverScene, glanceAt, gr
 export { closingWords } from './ask';
 export { brandedTitle, brandStyle, CLEAR_LINES } from './commands/brandStyle';
 export { coverWith, type CoverChange } from './commands/cover';
-export { SIGN_OFFS, signOffGround, type SignOff } from './commands/signoffs';
+export { arrivalFor, SIGN_OFFS, signOffGround, wordsUnder, type Arrival, type SignOff } from './commands/signoffs';
 export { basisOf, clearOf, picturesOn, READY_SCENES, readyScene, sceneParts, sceneSeconds, textsOn, usualSeconds, type Blank, type ReadyScene, type SceneLook } from './readyScenes';
 export { sceneElement, type SceneElement } from './commands/scenes';
 export { lateness, matchRecordings, type Match, type Recording } from './align';

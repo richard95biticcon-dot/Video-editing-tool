@@ -1,4 +1,4 @@
-import { emptyBrand, tonesOf } from '@cutroom/core';
+import { arrivalFor, emptyBrand, tonesOf, type Arrival } from '@cutroom/core';
 import { Film, Layers, Plus, Stamp } from 'lucide-react';
 import { useDeferredValue, useMemo, useState, type ReactNode } from 'react';
 import { BrandButton } from '../../brandkit';
@@ -104,8 +104,13 @@ function Said({ all, missing, look, query }: { all: Element[]; missing: boolean;
   );
 }
 
-/** Ways for the logo to arrive at the end. */
+const ARRIVALS: { value: Arrival; label: string }[] = [{ value: 'logo', label: 'Logo' }, { value: 'cover', label: 'Podcast cover' }];
+
+/** Ways for the logo to arrive at the end, or the cover of a podcast. */
 function Closings({ look, query }: Pick<ShownProps, 'look' | 'query'>) {
+  const usual = useProject((p) => arrivalFor(p, p.sequences[p.activeSequenceId]!));
+  const arrives = useElements((s) => s.arrives) ?? usual;
+  const cover = arrives === 'cover' && !!look.cover;
   const line = useElements((s) => s.line);
   const sound = useElements((s) => s.sound);
   const shown = useDeferredValue(line);
@@ -114,12 +119,13 @@ function Closings({ look, query }: Pick<ShownProps, 'look' | 'query'>) {
     const { width, height } = look.logo.still;
     return tonesOf({ data: look.logo.still.getContext('2d')!.getImageData(0, 0, width, height).data, width, height });
   }, [look.logo]);
-  const all = useMemo(() => find(query, signOffs({ line: shown, sound }, logo)), [query, shown, sound, logo]);
+  const all = useMemo(() => find(query, signOffs({ arrives: cover ? 'cover' : 'logo', line: shown, sound }, cover ? null : logo)), [query, cover, shown, sound, logo]);
   return all.length > 0 && (
-    <Section title="Sign-offs" fold="elements sign-offs" about="Your logo arrives, with your website. A click puts it at the end of the video." action={<BrandButton />}>
+    <Section title="Sign-offs" fold="elements sign-offs" about={`${cover ? 'The cover of your podcast' : 'Your logo'} arrives, with your website. A click puts it at the end of the video.`} action={<BrandButton />}>
       {!query && (
         <div className={css.closing}>
-          <Input value={line} maxLength={70} aria-label="Line under the logo" placeholder="A line under the logo, if you like" onChange={(e) => setElements({ line: e.target.value })} />
+          {look.cover && <Segmented label="What arrives" value={cover ? 'cover' : 'logo'} options={ARRIVALS} onChange={(value) => setElements({ arrives: value })} />}
+          <Input value={line} maxLength={70} aria-label={`Line under the ${cover ? 'cover' : 'logo'}`} placeholder={cover ? 'Such as: Listen to the whole episode' : 'A line under the logo, if you like'} onChange={(e) => setElements({ line: e.target.value })} />
           <Toggle checked={sound} onChange={(on) => setElements({ sound: on })} label="With a sound that suits it" />
         </div>
       )}

@@ -18,9 +18,13 @@ const louder = ({ clip }: Heard, by: number): Edit => ({ name: 'set_audio', inpu
 
 /** Seconds that the card at the end may be without a sound. */
 const QUIET_ENDING = 6;
-/** Whether words come up together with a silence and stay until the video is over: that is how it ends, and no hole in it. */
-const isEnding = ({ shown, end, seconds }: Context, quiet: { start: number; end: number }): boolean =>
-  quiet.end >= end && shown.some(({ clip }) => clip.text && Math.abs(seconds(clip.start - quiet.start)) < 0.5 && seconds(end - clipEnd(clip)) < 0.5);
+/** Seconds in which the sound that brought the last words rings out. */
+const RINGS = 2;
+/** Whether words come up with a silence, or just before it with a sound of their own, and stay until the video is over: that is how it ends, and no hole in it. */
+const isEnding = ({ shown, end, seconds }: Context, quiet: { start: number; end: number }): boolean => quiet.end >= end && shown.some(({ clip }) => {
+  const before = seconds(quiet.start - clip.start);
+  return clip.text && before > -0.5 && before < RINGS && seconds(end - clipEnd(clip)) < 0.5;
+});
 
 const silent: Rule = (c) => {
   if (!c.heard.length && !c.uses.some((use) => use.heard)) {

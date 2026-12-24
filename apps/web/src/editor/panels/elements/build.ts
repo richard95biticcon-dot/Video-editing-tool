@@ -2,7 +2,7 @@
  * Shapes, and ready combinations of several clips. Each one is a function that only uses commands, so the same function
  * draws the card on a made-up project and puts the thing on the real timeline.
  */
-import { areaFor, brandStyle, DEFAULT_TEXT_STYLE, emptyBrand, groundFor, logoOn, mergeStyle, readableOn, refScale, titlePreset, titleSize, type BrandKit,type CommandInput, type CommandName, type CommandOutput, type Project, type Sequence, type SplitLayout, type StyleChanges } from '@cutroom/core';
+import { areaFor, arrivalFor, brandStyle, DEFAULT_TEXT_STYLE, emptyBrand, groundFor, logoOn, mergeStyle, readableOn, refScale, showArt, titlePreset, titleSize, type BrandKit,type CommandInput, type CommandName, type CommandOutput, type Project, type Sequence, type SplitLayout, type StyleChanges } from '@cutroom/core';
 import { dealOf } from '../../../studios/ads/craft/known';
 
 export type Act = <N extends CommandName>(name: N, input: CommandInput<N>) => CommandOutput<N>;
@@ -138,22 +138,23 @@ const together = (layout?: SplitLayout): Element['build'] => (act, { at, seconds
 
 export const COMBINATIONS: Element[] = [
   {
-    id: 'end-card', name: 'End card', about: 'Your logo, one line and a button. For the last seconds.', seconds: 3, fills: true,
+    id: 'end-card', name: 'End card', about: 'Your logo or the cover of your podcast, one line and a button. For the last seconds.', seconds: 3, fills: true,
     build(act, spot, project) {
-      const { brand, product, dark, top, bottom } = given(project);
-      const logo = logoOn(project, dark);
-      const color = logo?.tones ? groundFor(logo.tones, dark, project) : dark;
+      const { brand, product, dark, top, bottom, seq } = given(project);
+      const cover = arrivalFor(project, seq) === 'cover' ? showArt(project) : null;
+      const logo = cover ?? logoOn(project, dark);
+      const color = logo?.tones && !cover ? groundFor(logo.tones, dark, project) : dark;
       const ink = readableOn(color);
       // In the middle of what the apps leave free, and closer together where that is little.
       const y = (place: number) => (top + bottom) / 2 + place * Math.min(1, (bottom - top) / 0.7);
       const ids = [act('add_solid', { color, at: spot.at, duration: spot.seconds, role: 'overlay' }).clipId];
       if (logo) {
         const { clipId } = act('add_clip', { assetId: logo.id, at: spot.at, duration: spot.seconds, role: 'overlay', fit: 'contain' });
-        act('set_clip', { clipIds: [clipId], scale: 0.4, y: y(-0.2) });
+        act('set_clip', { clipIds: [clipId], scale: 0.4, y: y(-0.2), ...(cover ? { radius: 36 } : {}) });
         ids.push(clipId);
       } else ids.push(write(act, brand, spot, 'headline', brand.name || product.name || 'Your brand', { y: y(-0.2), style: { size: 96, fill: ink, ...FLAT } }));
-      ids.push(write(act, brand, spot, 'headline', product.offer || 'The one thing to *remember*', { y: y(0.02), style: { size: 58, weight: 700, fill: ink, ...FLAT } }));
-      ids.push(write(act, brand, spot, 'button', 'Shop now', { y: y(0.2) }));
+      ids.push(write(act, brand, spot, 'headline', (cover ? brand.show!.name : product.offer) || 'The one thing to *remember*', { y: y(0.02), style: { size: 58, weight: 700, fill: ink, ...FLAT } }));
+      ids.push(write(act, brand, spot, 'button', cover ? 'Listen now' : 'Shop now', { y: y(0.2) }));
       const site = brand.website.trim().replace(/^https?:\/\/(www\.)?|\/$/g, '');
       if (site) ids.push(write(act, brand, spot, 'disclaimer', site, { y: y(0.31), style: { size: 34, fill: ink, ...FLAT } }));
       return ids;

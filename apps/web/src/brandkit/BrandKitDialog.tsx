@@ -82,7 +82,7 @@ function Kit() {
         <Part id="learned" title="What it has learned" about="What you corrected or decided once. The AI keeps to it in everything it writes, cuts and designs.">
           <Learned />
         </Part>
-        <Part title="Podcast" about="When you have one. It goes into the sound file of every episode, for the apps that play it.">
+        <Part title="Podcast" about="When you have one. It goes into the sound file of every episode, for the apps that play it, and the cover can close your clips.">
           <div className={css.pair}>
             <Field label="Name of the show">{(id) => <Input id={id} value={brand.show?.name ?? ''} maxLength={200} onChange={(e) => saveShow({ name: e.target.value })} onBlur={endLive} />}</Field>
             <Field label="Who makes it">{(id) => <Input id={id} value={brand.show?.by ?? ''} maxLength={200} onChange={(e) => saveShow({ by: e.target.value })} onBlur={endLive} />}</Field>

@@ -1,13 +1,15 @@
 /** What a sign-off needs before it can be built: a colour that the logo can be read on, and its sound. */
-import { groundFor, SIGN_OFFS, signOffGround, tonesOf, type CommandInput, type SignOff } from '@cutroom/core';
+import { arrivalFor, groundFor, SIGN_OFFS, signOffGround, tonesOf, type Arrival, type CommandInput, type SignOff } from '@cutroom/core';
 import { logoPixels } from '../brandkit/colors';
-import { getProject } from '../state/project';
+import { getProject, getSequence } from '../state/project';
 import { builtInSound, loudestIn } from './sound';
 
 export type SignOffParts = Pick<CommandInput<'add_sign_off'>, 'ground' | 'sound'>;
 
-async function ground(way: SignOff['id']): Promise<Pick<SignOffParts, 'ground'>> {
+async function ground(way: SignOff['id'], arrives: Arrival | null): Promise<Pick<SignOffParts, 'ground'>> {
   const project = getProject();
+  // A cover brings its own ground.
+  if ((arrives ?? arrivalFor(project, getSequence())) === 'cover') return {};
   const logo = project.assets[project.brand.logoAssetId ?? ''];
   if (!logo) return {};
   try {
@@ -25,7 +27,7 @@ async function sound(way: SignOff['id']): Promise<Pick<SignOffParts, 'sound'>> {
 }
 
 /** Both at once. The sound is made the first time, which takes a moment and costs nothing. */
-export async function partsFor(way: SignOff['id'], { sound: heard = true, ground: chosen }: { sound?: boolean; ground?: string | undefined } = {}): Promise<SignOffParts> {
-  const [colour, noise] = await Promise.all([chosen ? { ground: chosen } : ground(way), heard ? sound(way) : {}]);
+export async function partsFor(way: SignOff['id'], { arrives = null, sound: heard = true, ground: chosen }: { arrives?: Arrival | null | undefined; sound?: boolean; ground?: string | undefined } = {}): Promise<SignOffParts> {
+  const [colour, noise] = await Promise.all([chosen ? { ground: chosen } : ground(way, arrives), heard ? sound(way) : {}]);
   return { ...colour, ...noise };
 }
