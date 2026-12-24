@@ -2,9 +2,14 @@
 import { z } from 'zod';
 import { beatFrames, offBeat } from '../beats';
 import { clipEnd, handles, insertClip, isFree, removeClip, trimHead, trimTail, withPartners, type ClipLocation } from '../timeline';
+import { changeParts, seenWith, splitOf } from '../splitScreen';
 import type { Clip, Track } from '../types';
-import { command, CommandError, type CommandContext } from './define';
+import { command, CommandError, invoke, type CommandContext } from './define';
 import { putClip } from './edit';
+import { named } from './pile';
+import { splitScreenCommands } from './splitScreen';
+
+const splitScreen = named(splitScreenCommands, 'split_screen');
 
 /** Frames by which a cut may miss a beat and still lie on it. */
 const ON_BEAT = 2;
@@ -26,13 +31,21 @@ export const swapCommands = [
   command({
     name: 'swap_clips', title: 'Swap two clips', group: 'edit',
     description:
-      'Two clips change places, for example two shots of a montage. keep "cuts": each takes over the length of the other\'s place, so that every cut stays where it is, on its beat. keep "lengths": both keep their length, and what lies between them moves over. Left out, the cuts stay when they lie on the beat of the music and there is enough footage. Transitions stay at their cuts.',
+      'Two clips change places, for example two shots of a montage. keep "cuts": each takes over the length of the other\'s place, so that every cut stays where it is, on its beat. keep "lengths": both keep their length, and what lies between them moves over. Left out, the cuts stay when they lie on the beat of the music and there is enough footage. Transitions stay at their cuts. Two shots that share the frame change their parts of it.',
     input: z.object({ clipId: z.string(), withId: z.string(), keep: z.enum(['cuts', 'lengths']).optional() }),
     run(ctx, { clipId, withId, keep }) {
       if (clipId === withId) throw new CommandError('A clip cannot change places with itself.', 'Take two different ones.');
       const [one, two] = [ctx.clip(clipId), ctx.clip(withId)].sort((x, y) => x.clip.start - y.clip.start) as [ClipLocation, ClipLocation];
       const [first, second, apart] = [one.clip, two.clip, one.track !== two.track];
       if (one.track.kind !== two.track.kind) throw new CommandError('A picture and a sound cannot change places.', 'Take two of the same kind.');
+      if (seenWith(ctx.seq, first).some((at) => at.clip.id === second.id)) {
+        inOneFrame(ctx, first, second);
+        return { kept: 'cuts', clips: [ctx.describe(clipId), ctx.describe(withId)] };
+      }
+      for (const at of [one, two]) {
+        const [lowest, ...others] = seenWith(ctx.seq, at.clip);
+        if (others.length && (apart || lowest!.clip.id !== at.clip.id)) throw new CommandError(`"${at.clip.name}" shares the frame with ${others.length > 1 ? 'others' : `"${[lowest!, ...others].find((o) => o.clip.id !== at.clip.id)!.clip.name}"`}.`, 'Swap the lowest one of them, and the others come along. Or take the split screen apart first.');
+      }
       ctx.following([one.track, two.track], 'all');
 
       const [fits, suits] = [more(ctx, first, second.duration), more(ctx, second, first.duration)];
@@ -57,6 +70,9 @@ export const swapCommands = [
         trimHead(clip, -head, ctx.fps);
         trimTail(clip, tail, ctx.fps);
         clip.start += by;
+        // A sound can be heard long before its picture, but not before the video begins.
+        trimHead(clip, Math.min(clip.duration - 1, Math.max(0, -clip.start)), ctx.fps);
+        clip.start = Math.max(0, clip.start);
       }
       for (const [clip, place] of [[first, places[1]!], [second, places[0]!]] as const) {
         for (const key of ['transitionIn', 'transitionOut'] as const) {
@@ -72,6 +88,18 @@ export const swapCommands = [
     },
   }),
 ];
+
+/** Two shots that are there at the same time change their parts of the frame. */
+function inOneFrame(ctx: CommandContext, one: Clip, two: Clip): void {
+  const { project, seq } = ctx;
+  const split = splitOf(project, seq, one.id);
+  if (!split?.look) {
+    ctx.exchanged.add(one.id).add(two.id);
+    return changeParts(project, seq, one, two);
+  }
+  const ids = split.parts.map((p) => p.clip.id);
+  invoke(ctx, splitScreen, { clipIds: ids.map((id) => (id === one.id ? two.id : id === two.id ? one.id : id)) });
+}
 
 /** What has to be shown more of a clip for it to last so long: what comes after it, then what comes before. Null when its file does not hold that much. */
 function more(ctx: CommandContext, clip: Clip, frames: number): More | null {

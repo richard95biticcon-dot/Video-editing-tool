@@ -6,6 +6,7 @@ import type { Size } from '../layout';
 import { refitPieces } from '../pieces';
 import { areaFor, keepSafe } from '../safe';
 import { captionsOf, lineAt, near, seams, under } from '../seams';
+import { refitSplits } from '../splitScreen';
 import { exactFps } from '../time';
 import { clipEnd } from '../timeline';
 import type { Clip, Project, Sequence } from '../types';
@@ -131,6 +132,7 @@ export function holdWords(project: Project, seq: Sequence, canvas: Size = seq): 
 /** Fits the parts of a frame that had another shape into this one. What comes back puts the words between them in place. */
 export function refitParts(ctx: CommandContext, seq: Sequence, clips: readonly Clip[], was: Size): () => void {
   const settle = holdWords(ctx.project, seq, { width: was.width, height: was.height });
-  refitPieces(seq, clips, ctx.project.assets, was);
+  const done = refitSplits(ctx.project, seq, clips, was);
+  refitPieces(seq, clips.filter((c) => !done.has(c.id)), ctx.project.assets, was);
   return settle;
 }

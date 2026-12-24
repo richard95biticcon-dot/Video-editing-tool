@@ -1,14 +1,9 @@
 /** Another file in the place of clips. Their timing, position, effects and animation stay. */
-import { canReplace, findClip, type Clip, type ClipLocation } from '@cutroom/core';
+import { canReplace, findClip, isReplaceable, type ClipLocation } from '@cutroom/core';
 import { pickAsset } from '../kit';
 import { showError, toast } from '../state/app';
 import { getSequence, run, select } from '../state/project';
 import { whenUsable } from '../state/uploads';
-
-const HOLDS: ReadonlySet<Clip['kind']> = new Set(['video', 'image', 'audio', 'sequence', 'solid']);
-
-/** Whether a clip shows or plays something that a file can stand in for. */
-export const isReplaceable = (clip: Pick<Clip, 'kind'>): boolean => HOLDS.has(clip.kind);
 
 const placesOf = (ids: readonly string[]): ClipLocation[] => ids.flatMap((id) => findClip(getSequence(), id) ?? []).filter(({ clip }) => isReplaceable(clip));
 

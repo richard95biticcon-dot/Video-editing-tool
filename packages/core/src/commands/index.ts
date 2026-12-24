@@ -20,6 +20,7 @@ import { libraryCommands } from './library';
 import { lookCommands } from './look';
 import { recordCommands } from './record';
 import { repairCommands } from './repair';
+import { watchLinked } from './keepSplit';
 import { keepOnWords } from './onWords';
 import { onwardCommands } from './onward';
 import { outlineCommands } from './outline';
@@ -70,6 +71,7 @@ import { recordedCommands } from './recorded';
 import { renewCommands } from './renew';
 import { renewClipCommands } from './renewClips';
 import { speedCommands } from './speed';
+import { splitScreenCommands } from './splitScreen';
 import { keepSeated, stageCommands } from './stage';
 import { timelineCommands } from './timelines';
 import { whoCommands } from './who';
@@ -77,7 +79,7 @@ import { wholeCommands } from './whole';
 
 enablePatches();
 
-const ALL = [...editCommands, ...speedCommands, ...lookCommands, ...graphicsCommands, ...stageCommands, ...structureCommands, ...nestingCommands, ...smartCommands, ...framingCommands, ...libraryCommands, ...findingCommands, ...studioCommands, ...buildCommands, ...renewCommands, ...shelfCommands, ...cardCommands, ...fillCommands, ...resultCommands, ...versionCommands, ...toolCommands, ...seeingCommands, ...recordCommands, ...wordCommands, ...paperCommands, ...soundCommands, ...busCommands, ...cameraCommands, ...pieceCommands, ...noteCommands, ...compareCommands, ...alternateCommands, ...partCommands, ...styleCommands, ...behindCommands, ...layerCommands, ...maskCommands, ...surfaceCommands, ...musicCommands, ...studioVoiceCommands, ...coverCommands, ...markCommands, ...routeCommands, ...stickerCommands, ...signOffCommands, ...repairCommands, ...onwardCommands, ...ambienceCommands, ...paceCommands, ...montageCommands, ...swapCommands, ...wholeCommands, ...outlineCommands,...borrowedCommands, ...dubCommands, ...recordedCommands, ...lessonCommands, ...sceneCommands, ...readySceneCommands, ...timelineCommands, ...whoCommands, ...headlineCommands, ...clipLookCommands, ...renewClipCommands] as const;
+const ALL = [...editCommands, ...speedCommands, ...lookCommands, ...graphicsCommands, ...stageCommands, ...structureCommands, ...nestingCommands, ...smartCommands, ...framingCommands, ...libraryCommands, ...findingCommands, ...studioCommands, ...buildCommands, ...renewCommands, ...shelfCommands, ...cardCommands, ...fillCommands, ...resultCommands, ...versionCommands, ...toolCommands, ...seeingCommands, ...recordCommands, ...wordCommands, ...paperCommands, ...soundCommands, ...busCommands, ...cameraCommands, ...pieceCommands, ...splitScreenCommands, ...noteCommands, ...compareCommands, ...alternateCommands, ...partCommands, ...styleCommands, ...behindCommands, ...layerCommands, ...maskCommands, ...surfaceCommands, ...musicCommands, ...studioVoiceCommands, ...coverCommands, ...markCommands, ...routeCommands, ...stickerCommands, ...signOffCommands, ...repairCommands, ...onwardCommands, ...ambienceCommands, ...paceCommands, ...montageCommands, ...swapCommands, ...wholeCommands, ...outlineCommands,...borrowedCommands, ...dubCommands, ...recordedCommands, ...lessonCommands, ...sceneCommands, ...readySceneCommands, ...timelineCommands, ...whoCommands, ...headlineCommands, ...clipLookCommands, ...renewClipCommands] as const;
 
 type Def = (typeof ALL)[number];
 export type CommandName = Def['name'];
@@ -167,8 +169,12 @@ function carryOut(project: Project, def: CommandDef, input: unknown, options: Ru
   const [edited, patches, inverse] = produceWithPatches(project, (draft) => {
     const ctx = new CommandContext(draft as Project, actor, newId, now, transcripts);
     output = def.run(ctx, wanted);
-    for (const seq of Object.values(ctx.project.sequences)) takeFirstShot(ctx, seq, project.sequences[seq.id]);
-    for (const seq of Object.values(ctx.project.sequences)) settleMain(ctx, seq, project.sequences[seq.id]);
+    const all = Object.values(ctx.project.sequences);
+    for (const seq of all) takeFirstShot(ctx, seq, project.sequences[seq.id]);
+    const alone = (wanted as { alone?: boolean } | undefined)?.alone === true;
+    const together = all.map((seq) => watchLinked(ctx, seq, project, alone));
+    for (const seq of all) settleMain(ctx, seq, project.sequences[seq.id]);
+    for (const keep of together) keep();
     // Closing up can move the clip that was just described.
     if (ctx.seq.closedUp && isPlace(output) && findClip(ctx.seq, output.clipId)) Object.assign(output, ctx.describe(output.clipId));
     notes = [...new Set(ctx.notes)];

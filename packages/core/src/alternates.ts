@@ -1,6 +1,7 @@
 /** Other takes of a shot: which files they are, which clips show one of them, where a clip goes on when another one takes its place, and which ones stay with it. */
 import type { Capability } from './api';
 import { UNSPACED } from './captions';
+import { shiftOf } from './closed';
 import type { Transcripts } from './commands/define';
 import { takesOfLines } from './recorded';
 import { allClips, clipEnd, sourceSpan, type ClipLocation } from './timeline';
@@ -14,6 +15,10 @@ export const isPictured = ({ kind }: Pick<Asset, 'kind'>): boolean => kind === '
 export const isFootage = <T extends Pick<Asset, 'kind'>>(file: T): file is T & { kind: 'video' | 'audio' | 'image' } => isPictured(file) || file.kind === 'audio';
 /** "pdf": what a file was when it came, whatever somebody calls it now. */
 export const endingOf = ({ files }: Pick<Asset, 'files'>): string => /\.(\w+)$/.exec(files.original ?? '')?.[1] ?? '';
+
+const HOLDS_FILE: ReadonlySet<Clip['kind']> = new Set(['video', 'image', 'audio', 'sequence', 'solid']);
+/** Whether a clip shows or plays something that a file can stand in for. Words and drawn forms are not. */
+export const isReplaceable = ({ kind }: Pick<Clip, 'kind'>): boolean => HOLDS_FILE.has(kind);
 
 /** Whether a file can take the place of a sound, or else of a picture. What is heard in a video is a sound as well. */
 export const canReplace = (file: Pick<Asset, 'kind' | 'hasAudio'>, sound: boolean): boolean => (sound ? file.kind === 'audio' || file.hasAudio : isPictured(file));
@@ -171,17 +176,28 @@ export function lineUp(clip: Clip, take: Asset, assets: Files, fps: number, tran
 /** The second of another take at which a clip begins that shows it instead of what it shows now. */
 export const goesOnAt = (clip: Clip, take: Asset, assets: Files, fps: number, transcripts?: Transcripts): number => Math.max(0, lineUp(clip, take, assets, fps, transcripts));
 
+const recordingOf = (assets: Files, { assetId }: Clip): string | undefined => (assets[assetId ?? ''] ? originOf(assets, assets[assetId!]!).id : undefined);
+
+/** Frames by which a sound is out of step with a picture of the same recording. */
+const apartBy = (seq: Sequence, shot: Clip, sound: Clip): number => Math.abs(shiftOf(shot, { ...sound, assetId: shot.assetId! }, seq.fps) ?? Infinity);
+
 /** What is heard of a recording beside its picture: the sound that was taken off it, a version of that, or its parts. They are linked to it. */
 export function soundsOf(seq: Sequence, assets: Files, clip: Clip): ClipLocation[] {
-  const recording = assets[clip.assetId ?? ''];
-  if (!recording || !clip.linkId) return [];
-  const origin = originOf(assets, recording).id;
-  return allClips(seq).filter(({ clip: c }) => c.id !== clip.id && c.kind === 'audio' && c.linkId === clip.linkId && assets[c.assetId ?? ''] && originOf(assets, assets[c.assetId!]!).id === origin);
+  const origin = clip.linkId ? recordingOf(assets, clip) : undefined;
+  if (!origin) return [];
+  const linked = allClips(seq).filter(({ clip: c }) => c.linkId === clip.linkId && recordingOf(assets, c) === origin);
+  // Where two moments of one recording share the frame, a sound belongs to the one it is in step with.
+  const others = linked.flatMap(({ clip: c }) => (c.kind === 'video' && c.id !== clip.id ? [c] : []));
+  return linked.filter(({ clip: c }) => c.kind === 'audio' && c.id !== clip.id && others.every((other) => apartBy(seq, clip, c) <= apartBy(seq, other, c)));
 }
 
-/** The shot of which a sound was taken off. */
-export function shotOfSound(seq: Sequence, sound: Clip): Clip | undefined {
-  return sound.linkId === undefined ? undefined : seq.tracks.flatMap((t) => (t.kind === 'video' ? t.clips : [])).find((c) => c.linkId === sound.linkId && c.kind === 'video');
+/** The shot of which a sound was taken off. Of several that share the frame it is the one of the same recording, and of those the one it is in step with. */
+export function shotOfSound(seq: Sequence, assets: Files, sound: Clip): Clip | undefined {
+  if (sound.linkId === undefined) return undefined;
+  const shots = seq.tracks.flatMap((t) => (t.kind === 'video' ? t.clips.filter((c) => c.linkId === sound.linkId && c.kind === 'video') : []));
+  if (shots.length < 2) return shots[0];
+  const own = shots.filter((c) => recordingOf(assets, c) === recordingOf(assets, sound));
+  return own.length ? own.reduce((best, c) => (apartBy(seq, c, sound) < apartBy(seq, best, sound) ? c : best)) : shots[0];
 }
 
 /** Whether a shot is heard itself, and not through a clip of its sound beside it. */

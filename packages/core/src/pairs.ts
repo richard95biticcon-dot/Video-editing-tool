@@ -3,10 +3,11 @@
  * with its own half. Picture and sound may change at different moments (J and L cuts), so either half can be heard a little longer than it is seen.
  */
 import { mainTrack, sameClip, sameTiming, shiftOf } from './closed';
-import { allClips, clipEnd, consumed, handles, sourceSpan, splitClip, trimHead, trimTail } from './timeline';
+import { exactFps } from './time';
+import { allClips, clipEnd, consumed, handles, linkBefore, sourceSpan, splitClip, trimHead, trimTail } from './timeline';
 import type { Asset, Clip, Sequence, Track } from './types';
 
-interface Piece {
+export interface Piece {
   clip: Clip;
   /** Its first frame on the timeline as it was. */
   from: number;
@@ -16,8 +17,8 @@ interface Piece {
 
 const end = (piece: Piece): number => piece.from + piece.clip.duration;
 
-/** What an edit made of a shot. Copies of it show the same again and are none of its pieces. */
-function piecesOf(shot: Clip, now: readonly Clip[], known: ReadonlySet<string>, fps: number): Piece[] {
+/** What an edit made of a shot: itself, and what was cut off it. Copies of it and new shots of the same recording have other links. */
+export function piecesOf(shot: Clip, now: readonly Clip[], known: ReadonlySet<string>, fps: number, newId: () => string): Piece[] {
   const pieces: Piece[] = [];
   const add = (clip: Clip | undefined) => {
     const by = clip && shiftOf(shot, clip, fps);
@@ -26,16 +27,19 @@ function piecesOf(shot: Clip, now: readonly Clip[], known: ReadonlySet<string>, 
     if (end(piece) > shot.start && piece.from < clipEnd(shot) && !pieces.some((p) => p.from < end(piece) - 1 && end(p) > piece.from + 1)) pieces.push(piece);
   };
   add(now.find((c) => c.id === shot.id));
-  if (pieces.length) for (const clip of now) if (!known.has(clip.id) && clip.kind === shot.kind) add(clip);
+  if (pieces.length) for (const clip of now) if (!known.has(clip.id) && clip.kind === shot.kind && linkBefore(clip, newId) === shot.linkId) add(clip);
   return pieces.sort((a, b) => a.from - b.from);
 }
 
 /** By how many frames the sound of a shot is heard later than it was recorded with its picture, for those where it is. Below 0 it is heard sooner. */
 export function outOfStep(seq: Sequence): Map<string, number> {
-  const shots = new Map(allClips(seq).flatMap(({ clip }) => (clip.kind === 'video' && clip.linkId ? [[clip.linkId, clip] as const] : [])));
+  const shots = new Map<string, Clip[]>();
+  for (const { clip } of allClips(seq)) if (clip.kind === 'video' && clip.linkId) shots.set(clip.linkId, [...(shots.get(clip.linkId) ?? []), clip]);
   return new Map(allClips(seq).flatMap(({ clip }) => {
-    const shot = clip.kind === 'audio' ? shots.get(clip.linkId ?? '') : undefined;
-    const by = shot && shiftOf(shot, clip, seq.fps);
+    const linked = clip.kind === 'audio' ? (shots.get(clip.linkId ?? '') ?? []) : [];
+    // Among shots that share the frame, a sound belongs to that of its own recording, or to the one it fits.
+    const own = linked.filter((shot) => shot.assetId === clip.assetId);
+    const by = (own.length ? own : linked).flatMap((shot) => shiftOf(shot, clip, seq.fps) ?? []).sort((a, b) => Math.abs(a) - Math.abs(b))[0];
     return by ? [[clip.id, by] as const] : [];
   }));
 }
@@ -47,16 +51,22 @@ const soundsBeside = (seq: Sequence): Clip[] => seq.tracks.flatMap((t) => (t.kin
  * Where the sound of two shots changed earlier or later than their picture, and an edit parted them, each one is seen again for as long as it is heard:
  * nobody moves their lips in silence, and nobody is spoken over. Returns whether anything changed.
  */
-export function straighten(seq: Sequence, before: Sequence, assets: Readonly<Record<string, Asset>>): boolean {
+export function straighten(seq: Sequence, before: Sequence, assets: Readonly<Record<string, Asset>>, newId: () => string): boolean {
   const [now, was] = [mainTrack(seq)?.clips ?? [], mainTrack(before)?.clips ?? []];
   const sounds = soundsBeside(before);
   if (!sounds.length || sameTiming(now, was)) return false;
   const { fps } = before;
   const known = new Set(was.map((c) => c.id));
+  const soundsNow = new Map(soundsBeside(seq).map((s) => [s.id, s]));
+  /** Where a sound began, without what the edit itself has cut off its beginning. */
+  const beginsAt = (s: Clip): number => {
+    const cut = (soundsNow.get(s.id)?.sourceIn ?? s.sourceIn) - s.sourceIn;
+    return s.start + (cut > 0 ? Math.round((cut / (s.speed || 1)) * exactFps(fps)) : 0);
+  };
   /** Where a shot begins and ends to be heard. Null when it is silent or heard itself. */
   const heard = (shot: Clip): { from: number; to: number } | null => {
     const own = shot.linkId ? sounds.filter((s) => s.linkId === shot.linkId) : [];
-    return own.length ? { from: Math.min(...own.map((s) => s.start)), to: Math.max(...own.map(clipEnd)) } : null;
+    return own.length ? { from: Math.min(...own.map(beginsAt)), to: Math.max(...own.map(clipEnd)) } : null;
   };
   let changed = false;
   /** Moves one end of a shot. What there is no room for beside it, everything behind it makes room for. */
@@ -81,7 +91,7 @@ export function straighten(seq: Sequence, before: Sequence, assets: Readonly<Rec
     const meet = !!first && !!next && Math.abs(first.to - next.from) <= 1;
     const [tail, head] = [first ? first.to - cut : 0, next ? cut - next.from : 0].map((frames) => (meet ? frames : Math.max(0, frames))) as [number, number];
     if (!tail && !head) return;
-    const [ends, begins] = [piecesOf(left, now, known, fps).at(-1), piecesOf(right, now, known, fps)[0]];
+    const [ends, begins] = [piecesOf(left, now, known, fps, newId).at(-1), piecesOf(right, now, known, fps, newId)[0]];
     const place = (piece: Piece | undefined, shot: Clip) => now.findIndex((c) => c.id === (piece?.clip ?? shot).id);
     const at = place(ends, left);
     if (at >= 0 && place(begins, right) === at + 1) return;
@@ -102,7 +112,7 @@ export function pairUp(seq: Sequence, before: Sequence, canEdit: (track: Track) 
   for (const shot of was) {
     const sounds = shot.linkId ? allClips(before).filter(({ clip }) => clip.kind === 'audio' && clip.linkId === shot.linkId && !clip.reversed && !clip.ramp?.length) : [];
     if (!sounds.length) continue;
-    const pieces = piecesOf(shot, mainTrack(seq)?.clips ?? [], known, fps);
+    const pieces = piecesOf(shot, mainTrack(seq)?.clips ?? [], known, fps, newId);
     if (!pieces.length) continue;
     for (const { clip: own } of sounds) {
       const last = own.sourceIn + sourceSpan(own, fps) + 1e-3;

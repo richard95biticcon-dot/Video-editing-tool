@@ -1,4 +1,4 @@
-import { TRANSITIONS, clipEnd, findClip, soundWithin, touching, type Asset, type Clip, type CommandInput, type Track, type Transition } from '@cutroom/core';
+import { TRANSITIONS, clipEnd, findClip, isReplaceable, soundWithin, touching, type Asset, type Clip, type CommandInput, type Track, type Transition } from '@cutroom/core';
 import { canMake } from '../../ai/generate';
 import { findMissing } from '../../foreign/store';
 import { speedText } from '../../lib/format';
@@ -30,7 +30,7 @@ import { musicEntries } from '../musicFit';
 import { studioEntries } from '../studioVoice';
 import { addChapter, addMarker, canPaste, copiedLook, copy, cut, duplicate, extendToPlayhead, freeze, group, markRange, nest, paste, pasteAttributes, remove, selectForward, split, swap, toggleEnabled, toggleMuted, ungroup } from '../actions';
 import { meant, pickedWith } from '../pairs';
-import { askReplacement, isReplaceable } from '../replace';
+import { askReplacement } from '../replace';
 import { fitInto, matchFrame, partFor } from '../sourceLink';
 import { tidyEntries } from '../tidy';
 import { titleEntry } from '../titleStyles';

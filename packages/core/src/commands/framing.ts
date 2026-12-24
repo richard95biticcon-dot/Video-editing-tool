@@ -3,10 +3,11 @@ import { z } from 'zod';
 import { defaultTransform } from '../defaults';
 import { clipSource, facesKnown } from '../faces';
 import { scenesOf, type Scene } from '../floor';
-import { bothParts, cameraScreenOf, eachTheirHalf, sideFilled } from '../pieces';
+import { bothParts, cameraScreenOf, eachTheirHalf, partOf, showPiece, sideFilled } from '../pieces';
 import { goWithIt, wayOfWhatMoves } from '../moving';
 import { coverOverflow, reframe } from '../reframe';
 import { freeCaptions, seatCaptions } from '../captionSeat';
+import { pieceFor, sharers, whatMatters } from '../splitScreen';
 import { clipEnd, splitClip, withPartners, type ClipLocation } from '../timeline';
 import { timelineWords, type TimelineWord } from '../transcripts';
 import type { Asset, Clip, Sequence, Track } from '../types';
@@ -133,12 +134,13 @@ export const framingCommands = [
       const unseen: string[] = [];
       const rows = new Map<string, Row>();
       const apart: { base: ClipLocation; over: ClipLocation | null }[] = [];
-      let stayed = 0;
+      let [stayed, inPart] = [0, 0];
       for (const { base, over } of pairs.values()) {
         const { clip, track } = base;
         const asset = clip.kind === 'video' && clip.assetId ? ctx.project.assets[clip.assetId] : undefined;
         if (!asset) continue;
-        const parts = over !== null || sideFilled(clip, asset, seq) !== null;
+        const sharing = sharers(ctx.project, seq, clip).length > 0;
+        const parts = over !== null || sharing || sideFilled(clip, asset, seq) !== null;
         // A screen with its camera was laid out on purpose, and so were two people, unless it is said what becomes of them.
         if (!clipIds && parts && (both === undefined || cameraScreenOf(seq, base, asset))) {
           stayed++;
@@ -150,11 +152,17 @@ export const framingCommands = [
           unseen.push(`${ctx.actor === 'ai' ? `${clip.id}, ` : ''}${shown.start.toFixed(1)}-${shown.end.toFixed(1)} s of "${asset.name}"`);
           continue;
         }
+        if (sharing) {
+          const [part, size] = [partOf(clip, asset, seq), { width: asset.width!, height: asset.height! }];
+          showPiece(clip, size, seq, { piece: pieceFor(size, seq, part, whatMatters(ctx.project, seq, clip, size, part, zoom)), part });
+          inPart++;
+          continue;
+        }
         if (parts) apart.push({ base, over });
         const key = `${track.id} ${asset.id}`;
         rows.set(key, rows.get(key) ?? { track, asset, clips: [] }).get(key)!.clips.push(clip);
       }
-      if (!rows.size) {
+      if (!rows.size && !inPart) {
         if (missing.size) throw new CommandError(`No face data for ${[...missing].join(', ')}.`, ctx.actor === 'ai' ? 'Run the analyze_media tool on it first, or frame it by hand with set_clip x and y.' : 'Let it be looked through for faces first, or drag the picture where you want it.');
         throw new CommandError(stayed ? 'Every video here shows two pictures at once, which was left as it is.' : 'There are no video clips to reframe.', stayed ? 'Pass clipIds, or both: true or false, to decide it again.' : '');
       }
@@ -166,7 +174,7 @@ export const framingCommands = [
       for (const { base, over } of apart) inOnePart(ctx, base, over);
       const words = timelineWords(ctx.project, seq, ctx.transcripts);
       const [rests, heard, alone] = [restsBetween(ctx, words), voicesAt(ctx, words), titlesAt(ctx)];
-      let [reframed, together] = [0, 0];
+      let [reframed, together] = [inPart, 0];
       const middle: Clip[] = [];
       for (const { track, asset, clips } of rows.values()) {
         clips.sort((a, b) => a.start - b.start);

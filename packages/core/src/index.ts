@@ -131,7 +131,7 @@ export * from './cameras';
 export * from './mark';
 export * from './notes';
 export { atRate, compare, type Comparison, type Difference, type DifferenceKind, type Moment } from './compare';
-export { alternatesOf, canReplace, clipsShowing, endingOf, goesOnAt, heardOnce, isFootage, isMadeByAi, isPictured, KEEPS_SOUND, originOf, shotOfSound, soundLead, soundsOf, soundWithin, takesOf } from './alternates';
+export { alternatesOf, canReplace, clipsShowing, endingOf, goesOnAt, heardOnce, isFootage, isMadeByAi, isPictured, isReplaceable, KEEPS_SOUND, originOf, shotOfSound, soundLead, soundsOf, soundWithin, takesOf } from './alternates';
 export { clicksIn, clicksText, goingIn, offLength, picturesClicked, suitedFor, withoutOrder, type Click, type ClickedPicture } from './asking';
 export { beyond, hasPlaces, lieFull, shapeAround, type Beyond } from './wider';
 export { bleepedOnce } from './sameSound';

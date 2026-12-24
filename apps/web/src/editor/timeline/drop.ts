@@ -1,5 +1,5 @@
 /** What happens when something is let go over the timeline. */
-import { clipEnd, exactFps, findClip, isEmptyPlace, isFootage, isFree, isKeptClosed, motionPreset, nearestCut, soundRole, transitionDef, type Clip, type Track } from '@cutroom/core';
+import { clipEnd, exactFps, findClip, isEmptyPlace, isFootage, isFree, isKeptClosed, isReplaceable, motionPreset, nearestCut, soundRole, transitionDef, type Clip, type Track } from '@cutroom/core';
 import type { DragEvent } from 'react';
 import { dragged, type DragPayload } from '../../lib/drag';
 import { plural } from '../../lib/format';
@@ -12,7 +12,7 @@ import { useView } from '../../state/view';
 import { addToTimeline } from '../actions';
 import { add, canPlace } from '../panels/media/actions';
 import { fillPlaces, placeAt, shotsFrom } from '../places';
-import { isReplaceable, replaceWith } from '../replace';
+import { replaceWith } from '../replace';
 import { fitInto, type Part } from '../sourceLink';
 import { fitWords, receiving, slotOn, type Slot } from '../where';
 import { snap, snapPoints } from './geometry';

@@ -292,14 +292,30 @@ export function trimTail(clip: Clip, delta: number, fps: number): void {
   fitExtras(clip);
 }
 
+/** What an edit has cut: the links of the right-hand parts, with those that they had. An edit makes all of its ids with one function. */
+const cuts = new WeakMap<() => string, { edit: string; was: Map<string, string> }>();
+
 /**
  * When picture and sound are cut at the same frame, the two right halves must stay paired with each other and not with
  * the left ones. Deriving the new link from the cut gives both the same id without the tracks knowing about each other.
+ * Cut there once more after the first cut has moved, they get another one.
  */
-function linkAfterCut(linkId: string, frame: number): string {
+function linkAfterCut(linkId: string, frame: number, newId: () => string): string {
+  const { edit, was } = cuts.get(newId) ?? { edit: newId(), was: new Map<string, string>() };
+  cuts.set(newId, { edit, was });
   let hash = 2166136261;
-  for (const ch of `${linkId}@${frame}`) hash = Math.imul(hash ^ ch.charCodeAt(0), 16777619);
-  return `lnk_${(hash >>> 0).toString(36).padStart(7, '0')}`;
+  for (const ch of `${linkId}@${frame}${edit}`) hash = Math.imul(hash ^ ch.charCodeAt(0), 16777619);
+  const link = `lnk_${(hash >>> 0).toString(36).padStart(7, '0')}`;
+  was.set(link, linkId);
+  return link;
+}
+
+/** The link that a clip had before an edit cut it off another one. */
+export function linkBefore({ linkId }: Pick<Clip, 'linkId'>, newId: () => string): string | undefined {
+  const was = cuts.get(newId)?.was;
+  let link = linkId;
+  while (link && was?.has(link)) link = was.get(link);
+  return link;
 }
 
 /** Cuts a clip at an absolute frame and returns the new right-hand part, or null when the frame is not inside it. */
@@ -310,7 +326,7 @@ export function splitClip(track: Track, clip: Clip, frame: number, fps: number, 
   if (travels(clip.motionLoop) && !clip.front) clip.motionLoop.part ??= { from: 0, to: 1, seconds: clip.duration / fps };
   const right = clone(clip);
   right.id = newId();
-  if (right.linkId) right.linkId = linkAfterCut(right.linkId, frame);
+  if (right.linkId) right.linkId = linkAfterCut(right.linkId, frame, newId);
   for (const effect of right.effects) {
     // Effect ids are keyframe paths; a fresh id per copy keeps the two halves independent.
     const old = effect.id;

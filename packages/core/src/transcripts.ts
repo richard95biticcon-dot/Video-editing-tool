@@ -184,6 +184,9 @@ export function speechInSource(asset: Asset, transcripts: Transcripts): Range[] 
   return null;
 }
 
+/** Whether a file was listened to, and nobody says a word in it, however loud it is. */
+export const isWordless = (asset: Pick<Asset, 'id'>, transcripts: Transcripts): boolean => transcripts[asset.id]?.words.length === 0;
+
 /** The parts of these stretches of a file that a clip plays, in timeline seconds. */
 function onTimeline(clip: Clip, stretches: readonly Range[], fps: number): Range[] {
   const [from, to, rate] = [clip.sourceIn, clip.sourceIn + sourceSpan(clip, fps), exactFps(fps)];

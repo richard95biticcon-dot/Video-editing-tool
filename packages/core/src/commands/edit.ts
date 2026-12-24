@@ -1,7 +1,7 @@
 /** Cutting: placing, splitting, trimming, moving, removing and retiming clips. */
 import { original } from 'immer';
 import { z } from 'zod';
-import { canReplace, isFootage, soundsOf, soundWithin, spareTake } from '../alternates';
+import { canReplace, isFootage, isReplaceable, soundsOf, soundWithin, spareTake } from '../alternates';
 import { backgroundLevel, UNMEASURED } from '../ambience';
 import { follow, goAlong, isKeptClosed, mainTrack, nearestCut, reorder } from '../closed';
 import { makeClip, makeSequence, makeTrack } from '../defaults';
@@ -17,6 +17,7 @@ import { RAMPS } from '../properties';
 import { rampMoment, rampOnto } from '../ramps';
 import { settleTimed } from '../repair';
 import { carryWords, wordsOver } from '../sameSound';
+import { exchange, ownShot, seenWith, showInstead } from '../splitScreen';
 import {
   allClips, clampSpeed, clearRange, clipEnd, closeGap, consumed, extractRanges, filledPart, findClip, framesTo, freeTrack, handles, insertClip, isFree,
   momentIn, openGap, removeClip, roundOf, secondsIn, sortTrack, sourceSpan, sourceTimeAt, splitClip, trackAccepts, trimHead, trimTail, untie, withPartners, type ClipLocation,
@@ -226,9 +227,20 @@ function tellVoice(ctx: CommandContext, seq: Sequence, clip: Clip, asset: Asset,
   ctx.note([...wrong, way].filter(Boolean).join(' '));
 }
 
+/** A shot that shares the frame can go from a row without gaps by itself: one of the others comes down to its place. Gives the clip that is removed. */
+function inItsPlace(ctx: CommandContext, id: string, gone: readonly string[]): string {
+  const { clip, track } = ctx.clip(id);
+  const other = isKeptClosed(ctx.seq, track) ? seenWith(ctx.seq, clip).find((at) => !gone.includes(at.clip.id) && ctx.canEdit(at.track)) : undefined;
+  if (!other) return id;
+  exchange(clip, other.clip);
+  ctx.exchanged.add(clip.id);
+  return other.clip.id;
+}
+
 /** Another file in a clip. Its timing, position, effects and animation stay. */
 function replaceIn(ctx: CommandContext, seq: Sequence, { clip, track }: ClipLocation, asset: Asset, from: number): void {
   const before = ctx.project.assets[clip.assetId ?? ''];
+  const seat = showInstead(ctx.project, seq, clip);
   const whole = track.role === 'voice' && !unheardAfter(ctx, seq, clip);
   const sound = track.kind === 'audio';
   if (!canReplace(asset, sound)) throw new CommandError(sound ? `"${asset.name}" has no sound.` : `"${asset.name}" cannot be seen, and "${track.name}" is a track for pictures.`);
@@ -255,6 +267,7 @@ function replaceIn(ctx: CommandContext, seq: Sequence, { clip, track }: ClipLoca
       ctx.note(`"${asset.name}" is only ${asset.duration.toFixed(2)}s, so the clip got shorter.`);
     }
   }
+  seat();
   // Of the versions that stay with the clip, it takes the place of the one that was there.
   if (shown) Object.assign(shown, { assetId: asset.id, at: clip.sourceIn - late });
   const inOther = before && carryWords(ctx.project, ctx.transcripts, before, asset);
@@ -343,7 +356,9 @@ function holdHeadline(ctx: CommandContext, cuts: readonly (readonly [start: numb
 
 /** Cuts stretches of time out of every track. Shared by the plain command and the transcript-based ones. */
 export function cutTime(ctx: CommandContext, ranges: { start: number; end: number }[], opts: { includeMusic?: boolean; close?: boolean } = {}): { cuts: number; removedSeconds: number } {
-  const { includeMusic = false, close = true } = opts;
+  const { includeMusic = false } = opts;
+  // A main track that is kept without gaps closes up in any case, and everything else has to stay with it.
+  const close = opts.close !== false || !!ctx.seq.closedUp;
   const merged: [number, number][] = [];
   const frames = ranges.map((r) => [ctx.frames(r.start), ctx.frames(r.end)] as [number, number]).filter(([a, b]) => b > a).sort((a, b) => a[0] - b[0]);
   for (const r of frames) {
@@ -668,7 +683,7 @@ export const editCommands = [
     description: 'Shows a different part of the source without moving the clip or changing its length.',
     input: z.object({ clipId: z.string(), by: z.number().describe('Seconds of source; positive shows later material.') }),
     run(ctx, input) {
-      for (const id of withPartners(ctx.seq, [input.clipId], false)) {
+      for (const id of ownShot(ctx.project, ctx.seq, ctx.clip(input.clipId).clip)) {
         const { clip } = ctx.clip(id);
         const asset = clip.assetId ? ctx.project.assets[clip.assetId] : undefined;
         if (!asset || asset.kind === 'image') throw new CommandError('Only video and audio clips can be slipped.');
@@ -757,7 +772,7 @@ export const editCommands = [
     description: 'Removes clips and what is linked to them. ripple "track" or "all" also closes the hole they leave.',
     input: z.object({ clipIds, ripple: ripple.default('none'), alone: alone.optional() }),
     run(ctx, input) {
-      const ids = input.alone ? new Set(input.clipIds) : withPartners(ctx.seq, input.clipIds);
+      const ids = input.alone ? new Set(input.clipIds.map((id) => inItsPlace(ctx, id, input.clipIds))) : withPartners(ctx.seq, input.clipIds);
       const doomed = [...ids].map((id) => ctx.clip(id)).map(({ clip, track }) => ({ id: clip.id, ties: [clip.linkId, clip.groupId], start: clip.start, end: clipEnd(clip), track }));
       const kept = [...withPartners(ctx.seq, [...ids], false)].filter((id) => !ids.has(id)).map((id) => ctx.clip(id).clip);
       const row = input.alone && doomed.find((d) => isKeptClosed(ctx.seq, d.track) && kept.some((c) => c.linkId === d.ties[0]) && d.track.clips.some((c) => c.start >= d.end && !ids.has(c.id)))?.track;
@@ -803,7 +818,7 @@ export const editCommands = [
     input: z.object({
       ranges: z.array(z.object({ start: z.number().min(0), end: z.number().min(0) })).min(1).max(2000),
       includeMusic: z.boolean().default(false),
-      close: z.boolean().default(true).describe('false leaves gaps instead of closing up.'),
+      close: z.boolean().default(true).describe('false leaves gaps instead of closing up, unless the main track is kept without gaps.'),
     }),
     // A person marks the very frame. The AI reads times in a list, and between two of them a few frames of the next picture would be left to flash up.
     run: (ctx, input) => cutTime(ctx, ctx.actor === 'ai' ? withoutGlimpses(ctx.project, ctx.seq, ctx.transcripts, input.ranges, false, 0.2) : input.ranges, input),
@@ -872,6 +887,8 @@ export const editCommands = [
       if (asset.kind !== 'image') refuseUnread(asset);
       if (insteadOf) return { replaced: replaceFile(ctx, ctx.asset(insteadOf), asset, sequenceIds, from) };
       if (!clipIds.length) throw new CommandError('Nothing was named in whose place it goes.', 'Give clipIds, or in insteadOf the file whose place it takes.');
+      const drawn = clipIds.map((id) => ctx.clip(id).clip).find((c) => !isReplaceable(c));
+      if (drawn) throw new CommandError(`"${drawn.name}" shows no file that another one could stand in for.`, 'add_clip puts a picture or a film there, delete_clips takes this away.');
       for (const id of clipIds) replaceIn(ctx, ctx.seq, ctx.clip(id), asset, from ?? 0);
       tellLost(ctx, clipIds.map((id) => ({ seq: ctx.seq, clip: ctx.clip(id).clip })));
       return { replaced: clipIds };
@@ -886,30 +903,39 @@ export const editCommands = [
       const { clip, track } = ctx.clip(input.clipId);
       const frame = ctx.frames(input.at);
       if (clip.kind !== 'video') throw new CommandError('Only video clips can be frozen.');
+      // Shots that share the frame are held together.
+      const beside = seenWith(ctx.seq, clip).filter((at) => at.clip.id !== clip.id);
+      const inner = beside.find((at) => at.clip.kind === 'sequence')?.clip;
+      if (inner) throw new CommandError(`"${inner.name}" shares the frame with it, and is a timeline of its own.`, 'Hold a picture in there, or take the split screen apart first.');
       if (frame < clip.start || frame >= clipEnd(clip)) throw new CommandError(`${ctx.at(frame)} is not inside that clip.`, `It runs from ${ctx.at(clip.start)} to ${ctx.at(clipEnd(clip))}.`);
       // A frame or two left over beside it would flash by, so close to an end it holds the very first or the very last picture.
       const end = frame - clip.start <= SCRAP ? 'In' : clipEnd(clip) - frame <= SCRAP ? 'Out' : null;
       const shown = end ? (end === 'In' ? 0 : clip.duration - 1) : frame - clip.start;
       const from = end ? (end === 'In' ? clip.start : clipEnd(clip)) : frame;
-      const time = sourceTimeAt(clip, shown, ctx.fps);
       const length = Math.max(1, ctx.frames(input.seconds));
-      // Everything that was moving stops where it is.
-      const still = clone(clipAtFrame(clip, shown));
-      if (travels(still.motionLoop) && !clip.front) {
-        const [along, seconds] = [alongMove(clip, shown), still.motionLoop.part?.seconds ?? clip.duration / ctx.fps];
-        still.motionLoop.part = { from: along, to: along, seconds };
-      }
-      makeRoom(ctx, [track], from, length);
-      Object.assign(still, { id: ctx.clipId(), name: `${clip.name} (freeze)`, start: from, duration: length, sourceIn: time, speed: 0, reversed: false, keyframes: {}, origin: ctx.actor });
-      for (const key of ['ramp', 'linkId', 'transitionIn', 'transitionOut', 'motionIn', 'motionOut'] as const) delete still[key];
-      // The way the clip came or went is the way the held picture comes or goes now.
-      if (end) for (const key of [`transition${end}`, `motion${end}`] as const) {
-        if (clip[key]) Object.assign(still, { [key]: clip[key] });
-        delete clip[key];
-      }
-      still.audio.muted = true;
-      insertClip(track, still);
-      return ctx.describe(still.id);
+      const link = beside.length ? ctx.newId('lnk') : undefined;
+      const stills = [{ clip, track }, ...beside].map(({ clip: shot, track: home }) => {
+        const time = shot.kind === 'image' ? shot.sourceIn : sourceTimeAt(shot, shown, ctx.fps);
+        // Everything that was moving stops where it is.
+        const still = clone(clipAtFrame(shot, shown));
+        if (travels(still.motionLoop) && !shot.front) {
+          const [along, seconds] = [alongMove(shot, shown), still.motionLoop.part?.seconds ?? shot.duration / ctx.fps];
+          still.motionLoop.part = { from: along, to: along, seconds };
+        }
+        Object.assign(still, { id: ctx.clipId(), name: `${shot.name} (freeze)`, start: from, duration: length, sourceIn: time, speed: shot.kind === 'image' ? shot.speed : 0, reversed: false, keyframes: {}, origin: ctx.actor });
+        for (const key of ['ramp', 'linkId', 'transitionIn', 'transitionOut', 'motionIn', 'motionOut'] as const) delete still[key];
+        // The way the clip came or went is the way the held picture comes or goes now.
+        if (end) for (const key of [`transition${end}`, `motion${end}`] as const) {
+          if (shot[key]) Object.assign(still, { [key]: shot[key] });
+          delete shot[key];
+        }
+        still.audio.muted = true;
+        if (link) still.linkId = link;
+        return { still, home };
+      });
+      makeRoom(ctx, stills.map((s) => s.home), from, length);
+      for (const { still, home } of stills) insertClip(home, still);
+      return ctx.describe(stills[0]!.still.id);
     },
   }),
 
@@ -958,7 +984,10 @@ export const editCommands = [
       }
       const hasPicture = nested.tracks.some((t) => t.kind === 'video');
       if (!hasPicture) throw new CommandError('Nesting needs at least one picture clip.');
-      const home = chosen.find((c) => c.track.kind === 'video')!.track;
+      // In a row of shots the nest takes the place of the ones that are folded into it, as long as it does not need more room than they had.
+      const row = chosen.filter((c) => c.track.id === mainTrack(seq)?.id).map((c) => c.clip).sort((a, b) => a.start - b.start);
+      const inRow = row[0]?.start === start && clipEnd(row.at(-1)!) === end;
+      const home = inRow ? mainTrack(seq)! : chosen.find((c) => c.track.kind === 'video')!.track;
       for (const { track, clip } of chosen) removeClip(track, clip.id);
       ctx.project.sequences[nested.id] = nested;
       const clip = makeClip('sequence', { id: ctx.clipId(), name: input.name, sequenceId: nested.id, start, duration: end - start, origin: ctx.actor });

@@ -13,6 +13,7 @@ import { windowsOver } from './inside';
 import { halfShown, sideFilled } from './pieces';
 import { bleepedOnce } from './sameSound';
 import { isEmptyPlace } from './shelf';
+import { sharingWords } from './splitScreen';
 import { exactFps } from './time';
 import { allClips, clipEnd, sequenceDuration, sourceSpan } from './timeline';
 import { differsIn, followedBy, followersOf, settingNames, titleStyles } from './titleStyles';
@@ -97,7 +98,7 @@ function wornBy(s: CaptionStyle): string {
   return `style ${s.preset}, ${s.font} ${num(s.size)}px, ${s.fill}${s.fillTo ? ` to ${s.fillTo}` : ''}, highlighted ${s.accent}${said}${box}, up to ${s.maxWords} words, y ${num(s.y)}${s.speakerColors ? ', in speaker colours' : ''}`;
 }
 
-/** `named` holds the files whose names were given in this listing already: a cut has hundreds of clips of one file. */
+/** `windows` says what clips do together, and `named` holds the files whose names were given in this listing already: a cut has hundreds of clips of one file. */
 function clipLine(clip: Clip, seq: Sequence, project: Project, windows: ReadonlyMap<string, string>, named: Set<string>): string {
   const s = (frame: number) => num(frame / exactFps(seq.fps));
   const parts = [`  ${clip.id} [${s(clip.start)}-${s(clipEnd(clip))}] ${clip.kind}`];
@@ -114,7 +115,7 @@ function clipLine(clip: Clip, seq: Sequence, project: Project, windows: Readonly
   const footage = project.assets[clip.assetId ?? ''];
   const half = halfShown(clip, footage?.inset);
   if (half) parts.push(`the ${half} part`);
-  const side = clip.kind === 'video' && footage?.width && footage.height ? sideFilled(clip, footage, seq) : null;
+  const side = clip.kind === 'video' && footage?.width && footage.height && !windows.has(clip.id) ? sideFilled(clip, footage, seq) : null;
   if (side) parts.push(`fills only the ${side} of the frame`);
   if (clip.pendingJobId) parts.push('GENERATING');
   else if (isEmptyPlace(clip)) parts.push('EMPTY: fill it with replace_media');
@@ -191,7 +192,7 @@ export function describeSequence(project: Project, seq: Sequence, opts: { captio
   const { from = 0, to = Infinity } = opts;
   const inside = (clip: Clip) => clipEnd(clip) > from * exactFps(seq.fps) && clip.start < to * exactFps(seq.fps);
   const lines = [`${seq.id} ${quote(seq.name)} ${aspectOf(seq.width, seq.height)} ${seq.width}x${seq.height} ${seq.fps}fps length ${num(sequenceDuration(seq) / exactFps(seq.fps))}s${seq.closedUp ? ', main track kept without gaps' : ''}`];
-  const windows = windowsOf(seq);
+  const windows = new Map([...sharingWords(project, seq), ...windowsOf(seq)]);
   const named = new Set<string>();
   const audio = seq.tracks.filter((t) => t.kind === 'audio');
   const video = seq.tracks.filter((t) => t.kind === 'video').reverse();

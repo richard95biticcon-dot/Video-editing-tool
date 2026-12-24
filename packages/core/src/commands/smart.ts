@@ -4,7 +4,7 @@ import { beatFrames } from '../beats';
 import { GLIMPSE, shotStarts, withoutGlimpses } from '../glimpses';
 import { jumpsOn, NEAR, smoothable } from '../jumps';
 import { cutOf } from '../paper';
-import { bothParts } from '../pieces';
+import { seenWith } from '../splitScreen';
 import { clipEnd, handles, splitClip, trimHead, trimTail } from '../timeline';
 import { makeTransition } from '../transitions';
 import { audibleClips, fillerRanges, mergeRanges, pauseRanges, sentences, timelineWords } from '../transcripts';
@@ -76,8 +76,8 @@ export const smartCommands = [
     run(ctx, input) {
       const speaking = audibleClips(ctx.project, ctx.seq).filter(({ clip, track }) => clip.kind === 'video' && ctx.canEdit(track) && (!input.clipIds || input.clipIds.includes(clip.id)));
       // A picture that shares the frame with another one would grow over it.
-      const targets = speaking.filter(({ clip, track }) => !bothParts(ctx.seq, { clip, track, index: 0 }).over);
-      if (!targets.length) throw new CommandError(speaking.length ? 'Every talking clip here shows two pictures at once.' : 'No talking video clips found.', speaking.length ? 'Punch-ins are for clips that fill the frame by themselves.' : 'Punch-ins need video clips with audible sound.');
+      const targets = speaking.filter(({ clip }) => seenWith(ctx.seq, clip).length < 2);
+      if (!targets.length) throw new CommandError(speaking.length ? 'Every talking clip here is one of two pictures at once, or of more.' : 'No talking video clips found.', speaking.length ? 'Punch-ins are for clips that fill the frame by themselves.' : 'Punch-ins need video clips with audible sound.');
       if (input.splitSentences) {
         const wanted = new Set(targets.map((t) => t.clip.id));
         const starts = sentences(timelineWords(ctx.project, ctx.seq, ctx.transcripts).filter((w) => wanted.has(w.clipId))).map((s) => s.start);

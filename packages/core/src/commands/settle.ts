@@ -1,9 +1,9 @@
 /** What follows an edit of the main track: it closes up or waits for the voice, everything over it goes along, and the music ends with it. */
 import { closeUp, goAlong, mainTrack, sameTiming } from '../closed';
 import { pairUp, straighten } from '../pairs';
-import { audibleClips, speechInSource } from '../transcripts';
+import { audibleClips, isWordless, speechInSource } from '../transcripts';
 import { clipEnd, trimTail } from '../timeline';
-import type { Clip, Sequence, Track } from '../types';
+import type { Asset, Clip, Sequence, Track } from '../types';
 import { waitForVoice, type Waited } from '../waiting';
 import type { CommandContext } from './define';
 import { wentWith } from './onWords';
@@ -22,10 +22,11 @@ function takeAlong(ctx: CommandContext, seq: Sequence, before: Sequence, main: T
   // The sound of a shot can lie on a track of its own.
   const beside = new Set(seq.tracks.flatMap((t) => (t.kind === 'audio' && t.role !== 'music' ? t.clips.flatMap((c) => c.linkId ?? []) : [])));
   const speaks = (shot: Clip) => heard.has(shot.id) || (shot.kind === 'video' && beside.has(shot.linkId ?? ''));
-  const talks = (shot: Clip) => shot.kind === 'sequence' || (speaks(shot) && speechInSource(assets[shot.assetId!]!, ctx.transcripts)?.length !== 0);
+  const hasWords = (asset: Asset) => !isWordless(asset, ctx.transcripts) && speechInSource(asset, ctx.transcripts)?.length !== 0;
+  const talks = (shot: Clip) => shot.kind === 'sequence' || (speaks(shot) && hasWords(assets[shot.assetId!]!));
   const placed = seq.tracks.some((t) => t.role === 'voice' && t.clips.some((c) => ctx.places.has(c.id) || cut.has(c.id)));
-  const waited = placed ? null : waitForVoice(seq, before, { assets, canEdit, talks });
-  const gone = goAlong(seq, before, canEdit, { assets, places: new Map([...(waited?.places ?? []), ...cut, ...ctx.places]), gaps: !seq.closedUp });
+  const waited = placed ? null : waitForVoice(seq, before, { assets, canEdit, talks, exchanged: ctx.exchanged });
+  const gone = goAlong(seq, before, canEdit, { assets, places: new Map([...(waited?.places ?? []), ...cut, ...ctx.places]), gaps: !seq.closedUp, exchanged: ctx.exchanged });
   if (gone.length) ctx.note(wentWith(gone.map((c) => c.name)));
   if (waited) tell(ctx, waited);
 }
@@ -47,7 +48,7 @@ export function settleMain(ctx: CommandContext, seq: Sequence, before: Sequence 
   const cut = before && !ctx.copied.has(seq.id) ? pairUp(seq, before, (track) => ctx.canEdit(track), ctx.clipId) : new Map<string, number>();
   if (!main || !before || ctx.copied.has(seq.id) || sameTiming(main.clips, mainTrack(before)?.clips ?? [])) return;
   if (seq.closedUp || ctx.along.has(seq.id)) {
-    if (ctx.canEdit(main)) straighten(seq, before, ctx.project.assets);
+    if (ctx.canEdit(main)) straighten(seq, before, ctx.project.assets, ctx.clipId);
     takeAlong(ctx, seq, before, main, cut);
   }
 

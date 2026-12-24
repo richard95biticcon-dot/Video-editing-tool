@@ -35,7 +35,7 @@ export function canPart(project: Project, { track, before, after }: Cut): boolea
   // The first shot of a track without gaps would leave a hole.
   if (!before && isKeptClosed(seq, track)) return false;
   const clips = [before, after].filter((clip) => clip !== null);
-  return clips.some((clip) => (track.kind === 'audio' ? shotOfSound(seq, clip) : soundWithin(clip, project.assets) || soundsOf(seq, project.assets, clip).length > 0));
+  return clips.some((clip) => (track.kind === 'audio' ? shotOfSound(seq, project.assets, clip) : soundWithin(clip, project.assets) || soundsOf(seq, project.assets, clip).length > 0));
 }
 
 export function sidesOf(project: Project, cut: Cut): Side[] {
@@ -47,7 +47,7 @@ export function sidesOf(project: Project, cut: Cut): Side[] {
 export function leadAt(project: Project, { track, before, after }: Cut): number {
   if (!before || !after) return 0;
   const seq = open(project);
-  const [first, next] = track.kind === 'audio' ? [shotOfSound(seq, before), shotOfSound(seq, after)] : [before, after];
+  const [first, next] = track.kind === 'audio' ? [shotOfSound(seq, project.assets, before), shotOfSound(seq, project.assets, after)] : [before, after];
   return first && next && clipEnd(first) === next.start ? soundLead(seq, project.assets, first, next) : 0;
 }
 

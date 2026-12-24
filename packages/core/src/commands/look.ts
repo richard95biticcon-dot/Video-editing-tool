@@ -8,6 +8,7 @@ import { spokenLevels, unevenIn } from '../levels';
 import { LOOKS } from '../looks';
 import { misfit, motionPreset } from '../motion';
 import { ANIMATABLE, animatable, readProperty, writeProperty } from '../properties';
+import { alignFor, besideCut, seenWith } from '../splitScreen';
 import { clipEnd, findClip, handles, type ClipLocation } from '../timeline';
 import { makeTransition, TRANSITIONS, transitionDef } from '../transitions';
 import { SILENCE_DB, type Clip, type Ease, type Keyframe, type MotionRef } from '../types';
@@ -307,13 +308,18 @@ export const lookCommands = [
           : [];
       if (!targets.length) throw new CommandError('No cuts to work on.', 'Give clipIds, or a trackId whose clips touch each other.');
       const key = input.where === 'end' ? 'transitionOut' : 'transitionIn';
+      // Shots that share the frame come and go together.
+      for (const { clip } of [...targets]) for (const at of seenWith(ctx.seq, clip)) if (!targets.some((t) => t.clip.id === at.clip.id) && ctx.canEdit(at.track)) targets.push(at);
       let held = 0;
-      for (const { clip, track, index } of targets) {
+      for (const at of targets) {
+        const { clip, track, index } = at;
         const sound = clip.kind === 'audio';
         const touching = index > 0 && clipEnd(track.clips[index - 1]!) === clip.start;
+        const beside = key === 'transitionIn' && !sound && touching ? besideCut(ctx.seq, at) : { come: [], go: [] };
         if (sound && input.type !== null && (input.type !== 'dissolve' || input.where === 'end' || !touching)) throw new CommandError('A sound can only blend into the sound it touches.', 'Use "dissolve" where two clips meet, and fades (set_audio) everywhere else.');
         if (input.type === null) {
           delete clip[key];
+          for (const { clip: other } of beside.go) delete other.transitionOut;
           continue;
         }
         const def = transitionDef(input.type)!;
@@ -321,12 +327,14 @@ export const lookCommands = [
         const before = clip[key];
         const same = before?.type === input.type ? before : undefined;
         const length = input.seconds !== undefined ? ctx.frames(input.seconds) : (same?.duration ?? ctx.frames(def.seconds));
-        clip[key] = makeTransition(input.type, Math.max(2, length), { align: input.align ?? before?.align ?? 'center', ...(input.ease ?? before?.ease ? { ease: (input.ease ?? before?.ease) as Ease } : {}), ...(same?.same && { same: same.same }), params: { ...same?.params, ...clean } });
+        clip[key] = makeTransition(input.type, Math.max(2, length), { align: input.align ?? before?.align ?? alignFor(beside), ...(input.ease ?? before?.ease ? { ease: (input.ease ?? before?.ease) as Ease } : {}), ...(same?.same && { same: same.same }), params: { ...same?.params, ...clean } });
+        for (const { clip: other } of beside.go) other.transitionOut = clone(clip[key]!);
         const previous = track.clips[index - 1];
         if (key === 'transitionIn' && !sound && previous && touching) {
-          const half = Math.ceil(clip[key]!.duration / 2);
+          const { align, duration } = clip[key]!;
+          const half = Math.ceil(duration / 2);
           const room = (c: Clip) => handles(c, c.assetId ? ctx.project.assets[c.assetId] : undefined, ctx.fps);
-          if (room(previous).tail < half || room(clip).head < half) held++;
+          if (room(previous).tail < (align === 'start' ? duration : align === 'end' ? 0 : half) || room(clip).head < (align === 'end' ? duration : align === 'start' ? 0 : half)) held++;
         }
       }
       if (held) ctx.note(`${held} of them have too little spare media around the cut, so a frame is held during the blend. Trim a few frames off those clips for a moving transition.`);

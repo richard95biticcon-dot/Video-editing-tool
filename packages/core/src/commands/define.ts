@@ -85,6 +85,8 @@ export class CommandContext {
   readonly along = new Set<string>();
   /** Sequences that were given what another one has, exactly as it is there. */
   readonly copied = new Set<string>();
+  /** Clips that show now what another one beside them did. Whatever else lies there stays, as if nothing had happened to them. */
+  readonly exchanged = new Set<string>();
 
   constructor(
     readonly project: Project,

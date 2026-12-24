@@ -2,6 +2,7 @@
 import { z } from 'zod';
 import type { Size } from '../layout';
 import { BESIDE, bothParts, CAMERA_SCREEN, layOut, markInset, showPiece, type Shown } from '../pieces';
+import { sharers } from '../splitScreen';
 import { clipEnd, insertClip, isFree, removeClip, type ClipLocation } from '../timeline';
 import type { Area, Asset, CameraScreen, Clip, Track } from '../types';
 import { clone } from '../util';
@@ -76,6 +77,11 @@ export const pieceCommands = [
         const { clip } = base;
         const asset = assetOf(clip);
         if (!asset?.width || !asset.height) throw new CommandError(`"${clip.name}" is not a video.`, 'Choose clips of a recording that shows a screen and a person.');
+        const [other] = sharers(ctx.project, seq, clip);
+        if (other) {
+          if (!clipIds) continue;
+          throw new CommandError(`"${clip.name}" shares the frame with "${other.clip.name}".`, 'Take the split screen apart first.');
+        }
         if (camera) markInset(seq, ctx.editableTracks(), asset, camera);
         if (!asset.inset) throw new CommandError(`It is not known where the camera picture is in "${asset.name}".`, 'Look at a frame of it, then pass "camera".');
         // The sound belongs to the clip below, whichever of the two was heard.

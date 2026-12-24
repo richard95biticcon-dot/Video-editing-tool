@@ -31,6 +31,7 @@ export interface Wait {
   canEdit: (track: Track) => boolean;
   /** Whether somebody can be heard talking in a shot, so that more of it would say something nobody asked for. */
   talks: (shot: Clip) => boolean;
+  exchanged?: ReadonlySet<string>;
 }
 
 export interface Waited {
@@ -99,11 +100,11 @@ function cutOff(id: string, { was, now, fps }: Footage): Record<Side, boolean> {
  * Lets the main track wait for the voice after an edit. `before` is the sequence as it was. Null when there is no voice of its own, or when the edit
  * itself has changed or placed lines.
  */
-export function waitForVoice(seq: Sequence, before: Sequence, { assets, canEdit, talks }: Wait): Waited | null {
+export function waitForVoice(seq: Sequence, before: Sequence, { assets, canEdit, talks, exchanged }: Wait): Waited | null {
   const [main, old] = [mainTrack(seq), mainTrack(before)];
   const voices = seq.tracks.filter((t) => t.role === 'voice' && !t.muted && t.clips.length && canEdit(t));
   if (!main?.clips.length || !old?.clips.length || !voices.length || !canEdit(main)) return null;
-  const film = footageOf(before, main.clips.map((c) => ({ ...c })), !seq.closedUp);
+  const film = footageOf(before, main.clips.map((c) => ({ ...c })), !seq.closedUp, exchanged);
   const { was, now, fps } = film;
   if (sameTiming(now, was)) return null;
   const cutsAlone = onlyCuts(film);

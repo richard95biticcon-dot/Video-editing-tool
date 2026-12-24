@@ -47,6 +47,17 @@ describe('two shots change places', () => {
     expect(row(f).slice(0, 2)).toEqual(['b 0-30 @2', 'd 30-90 @18']);
   });
 
+  it('never let a sound begin before the video does', () => {
+    const { e, ids } = shots();
+    e.run('detach_audio', { clipId: ids[3] });
+    const sound = e.track('voice').clips[0]!.id;
+    // It is heard two seconds before its picture.
+    e.run('trim_clip', { clipId: sound, startBy: -2, alone: true });
+    e.run('swap_clips', { clipId: ids[0], withId: ids[3], keep: 'lengths' });
+    expect([e.clip(ids[3]!).start, e.clip(sound).start, e.clip(sound).sourceIn]).toEqual([0, 0, 2]);
+    expect(checkSequence(e.seq)).toEqual([]);
+  });
+
   it('leave the transition at its cut and take their titles along', () => {
     const { e, ids } = shots();
     e.run('set_transition', { clipIds: [ids[1]], type: 'dissolve', seconds: 0.4 });

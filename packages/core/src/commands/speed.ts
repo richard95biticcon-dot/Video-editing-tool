@@ -4,16 +4,21 @@ import { follow, mainTrack, type Following } from '../closed';
 import { keepOnFilm } from '../follow';
 import { RAMPS } from '../properties';
 import { rampMoment, rampOnto } from '../ramps';
+import { ownShot, sharers } from '../splitScreen';
 import { tempoOf } from '../tempo';
 import { exactFps } from '../time';
 import {
   clampSpeed, clipEnd, consumed, fitExtras, framesFor, framesTo, handles, paceAt, secondAt, secondsIn, sequenceDuration, sliceRamp, sortTrack, sourceSpan, sourceTimeAt, trimHead, trimTail, withPartners,
   type ClipLocation,
 } from '../timeline';
-import type { Clip, SpeedPoint, Track } from '../types';
+import type { Asset, Clip, SpeedPoint, Track } from '../types';
 import { clone } from '../util';
-import { command, CommandError, type CommandContext } from './define';
+import { command, CommandError, invoke, type CommandContext } from './define';
+import { editCommands } from './edit';
+import { named } from './pile';
 import { at, ripple } from './schemas';
+
+const trimClip = named(editCommands, 'trim_clip');
 
 const MIN_SPEED = 0.05;
 const MAX_SPEED = 20;
@@ -203,6 +208,8 @@ function layMoment(ctx: CommandContext, clip: Clip, before: Clip, second: number
   return Math.abs(seen(clip.ramp) - picture);
 }
 
+const isHeard = (clip: Clip, assets: Readonly<Record<string, Asset>>): boolean => !clip.audio.muted && (clip.kind !== 'video' || !!assets[clip.assetId ?? '']?.hasAudio);
+
 /** The clip itself and what is linked to it. */
 const linked = (ctx: CommandContext, id: string): ClipLocation[] => [...withPartners(ctx.seq, [id], false)].map((one) => ctx.clip(one));
 
@@ -229,9 +236,14 @@ export const speedCommands = [
       ripple: ripple.default('all'),
     }),
     run(ctx, input) {
-      const clips = linked(ctx, input.clipId);
+      const { project, seq } = ctx;
+      const { clip: one } = ctx.clip(input.clipId);
+      const [clips, others] = [[...ownShot(project, seq, one)].map((id) => ctx.clip(id)), sharers(project, seq, one)];
       const asked = clips.find((c) => c.clip.id === input.clipId)!;
       if (!isTimed(asked.clip)) throw new CommandError(`A ${asked.clip.kind} clip has no speed.`, 'Change its length with trim_clip.');
+      // Shots that share the frame are there for as long as the one that is heard, or the lowest. That one says how long it is, and any other keeps the length.
+      const leads = !others.length || clips.some((c) => c.track.id === mainTrack(seq)?.id || isHeard(c.clip, project.assets));
+      const keep = leads ? input.keep : 'duration';
       // Sound can begin before its picture. The picture keeps its place among the others, whichever of the two was asked.
       const { clip, track, index } = clips.find((c) => c.track.id === mainTrack(ctx.seq)?.id && isTimed(c.clip)) ?? asked;
       const oldSpan = sourceSpan(clip, ctx.fps);
@@ -252,17 +264,19 @@ export const speedCommands = [
         const room = mode === 'none' && next ? next.start - clip.start : Infinity;
         const lengthOf = (c: Clip): number => {
           const perFrame = consumed(c, c.duration, ctx.fps) / c.duration;
-          const wanted = input.keep === 'content' ? Math.max(1, Math.round(oldSpan / perFrame)) : c.duration;
+          const wanted = keep === 'content' ? Math.max(1, Math.round(oldSpan / perFrame)) : c.duration;
           return asset?.duration ? Math.min(wanted, Math.max(1, Math.floor((secondsIn(asset, c) - c.sourceIn) / perFrame + 1e-3))) : wanted;
         };
         const missed = input.moment === undefined ? 0 : layMoment(ctx, clip, was, input.moment, (c) => Math.min(room, lengthOf(c)));
-        if (missed > 0.1) ctx.note(`The moment of the ramp lies ${missed.toFixed(1)} s of footage away from that picture. ${input.keep === 'duration' ? 'Keep the footage instead of the length to get there.' : 'Nearer is not possible here.'}`);
+        if (missed > 0.1) ctx.note(`The moment of the ramp lies ${missed.toFixed(1)} s of footage away from that picture. ${keep === 'duration' ? 'Keep the footage instead of the length to get there.' : 'Nearer is not possible here.'}`);
         const duration = lengthOf(clip);
         if (duration > room) ctx.note('Cut short by the next clip. Use ripple "all" to push it along.');
         clip.duration = Math.min(duration, room);
       }
       keepOnFilm(ctx, clip, was);
-      finish(ctx, clips, mode, { was, now: clip, slot: input.keep === 'duration', keys: false });
+      finish(ctx, clips, mode, { was, now: clip, slot: keep === 'duration', keys: false });
+      const lowest = others.length && !clips.some((c) => c.track.id === mainTrack(seq)?.id) ? others.find((o) => o.track.id === mainTrack(seq)?.id) : undefined;
+      if (lowest && clip.duration !== was.duration) invoke(ctx, trimClip, { clipId: lowest.clip.id, endBy: ctx.seconds(clip.duration - was.duration), ripple: input.ripple, alone: true });
       return ctx.describe(input.clipId);
     },
   }),

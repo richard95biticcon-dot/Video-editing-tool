@@ -2,11 +2,12 @@
 import type { Size } from './layout';
 import { seamOf } from './pieces';
 import { captionHeight } from './safe';
+import { lineAcross, linkedPictures } from './splitScreen';
 import { exactFps } from './time';
 import { clipEnd } from './timeline';
 import type { CaptionStyle, Clip, Project, Sequence, Track } from './types';
 
-type Media = Pick<Project, 'assets'>;
+type Media = Pick<Project, 'assets' | 'sequences'>;
 
 export interface Seam {
   /** Frames from and to which two pictures meet there. */
@@ -17,11 +18,12 @@ export interface Seam {
 }
 
 /** The lines on which two pictures meet, one above the other. */
-export function seams({ assets }: Media, seq: Sequence, canvas: Size): Seam[] {
+export function seams(project: Media, seq: Sequence, canvas: Size): Seam[] {
   const main = seq.tracks.find((t) => t.role === 'main' && t.clips.length) ?? seq.tracks.find((t) => t.kind === 'video');
+  const shared = new Map(linkedPictures(seq).filter((places) => places.some((at) => at.clip.assetId !== places[0]!.clip.assetId)).flatMap((places) => places.map((at) => [at.clip.id, places] as const)));
   return (main?.clips ?? []).flatMap((clip) => {
-    const asset = assets[clip.assetId ?? ''];
-    const line = asset?.width && asset.height ? seamOf(clip, asset, canvas) : null;
+    const [asset, places] = [project.assets[clip.assetId ?? ''], shared.get(clip.id)];
+    const line = places ? lineAcross(project, places, canvas) : asset?.width && asset.height ? seamOf(clip, asset, canvas) : null;
     return line === null ? [] : [{ start: clip.start, end: clip.start + clip.duration, line }];
   });
 }

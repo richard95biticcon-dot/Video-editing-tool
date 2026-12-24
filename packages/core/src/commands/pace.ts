@@ -2,6 +2,7 @@
 import { z } from 'zod';
 import { beatFrames } from '../beats';
 import { paceOf, sameShot, seenAt, shotCuts, type Seen } from '../pace';
+import { seenWith } from '../splitScreen';
 import { exactFps } from '../time';
 import { clipEnd, sequenceDuration, splitClip, withPartners } from '../timeline';
 import { sentences, timelineWords } from '../transcripts';
@@ -70,7 +71,7 @@ export const paceCommands = [
       const edges = [0, ...cuts, total];
       const shots = edges.slice(1).map((end, i): Shot => ({ start: edges[i]!, end, seen: seenAt(project, seq, edges[i]!), pieces: 1 }));
       const free = (shot: Piece & { seen: Seen | null }): shot is Shot & { seen: Seen } =>
-        !!shot.seen && shot.seen.clip.kind !== 'solid' && ctx.canEdit(shot.seen.track) && clipsIn(shot, shot.seen).every((c) => !zooms(c) && !c.surface);
+        !!shot.seen && shot.seen.clip.kind !== 'solid' && ctx.canEdit(shot.seen.track) && clipsIn(shot, shot.seen).every((c) => !zooms(c) && !c.surface && seenWith(seq, c).length < 2);
       const least = Math.round(Math.max(SHORTEST, 24 / input.perMinute) * rate);
       const lengthOf = ({ start, end, pieces }: Shot, more = 0): number => (end - start) / (pieces + more);
       for (let count = shots.length; count < wanted; count++) {

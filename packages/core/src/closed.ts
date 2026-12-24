@@ -119,9 +119,14 @@ export interface Footage {
   gaps: boolean;
 }
 
-export const footageOf = (before: Sequence, now: readonly Clip[], gaps: boolean): Footage => {
+/** `exchanged` are clips that show something else now. What lies over them stays there, so they count as what they were. */
+export const footageOf = (before: Sequence, main: readonly Clip[], gaps: boolean, exchanged?: ReadonlySet<string>): Footage => {
   const was = mainTrack(before)?.clips ?? [];
-  return { was, now, known: new Set(was.map((c) => c.id)), fps: before.fps, gaps };
+  const asBefore = (clip: Clip): Clip => {
+    const old = exchanged?.has(clip.id) ? was.find((c) => c.id === clip.id) : undefined;
+    return old ? { ...old, start: clip.start, duration: clip.duration } : clip;
+  };
+  return { was, now: exchanged?.size ? main.map(asBefore) : main, known: new Set(was.map((c) => c.id)), fps: before.fps, gaps };
 };
 
 /** What belongs to a shot may reach over its edges by this much: a fraction of itself, and seconds at most. */
@@ -312,6 +317,7 @@ export interface Along {
   gaps?: boolean;
   /** Captions as well, for whoever does not look after them on his own: they belong to their words, see onWords.ts. */
   captions?: boolean;
+  exchanged?: ReadonlySet<string>;
 }
 
 export const sameClip = (a: Clip, b: Clip): boolean => a.start === b.start && a.duration === b.duration && a.sourceIn === b.sourceIn;
@@ -344,11 +350,11 @@ function lengthen(track: Track, clip: Clip, { start, end }: Pick<Span, 'start' |
 }
 
 /** What lies over footage that moved goes along with it, and gets longer or shorter with its shots. Returns what went with footage that was taken out. */
-export function goAlong(seq: Sequence, before: Sequence, canEdit: (track: Track) => boolean, { assets, places = new Map(), gaps = false, captions = false }: Along): Clip[] {
+export function goAlong(seq: Sequence, before: Sequence, canEdit: (track: Track) => boolean, { assets, places = new Map(), gaps = false, captions = false, exchanged }: Along): Clip[] {
   const [main, was] = [mainTrack(seq), mainTrack(before)];
   if (!main || !was) return [];
   // Read from the draft once: this runs on every step of a drag, for every caption of the video.
-  const film = footageOf(before, main.clips.map((c) => ({ ...c })), gaps);
+  const film = footageOf(before, main.clips.map((c) => ({ ...c })), gaps, exchanged);
   if (sameTiming(film.now, film.was)) return [];
   const went: Clip[] = [];
   for (const track of seq.tracks) {
