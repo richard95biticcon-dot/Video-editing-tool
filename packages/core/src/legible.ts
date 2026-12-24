@@ -2,7 +2,7 @@
 import { opaque, roughBox, upright } from './boxes';
 import { shadeOn } from './captionLook';
 import { givenBy, type Given } from './cards';
-import { contrast, whiteOf } from './contrast';
+import { contrast, sameTone, whiteOf } from './contrast';
 import { clipAtFrame } from './evaluate';
 import type { Box } from './layout';
 import { STILL } from './motion';
@@ -154,9 +154,11 @@ const AS_BLACK = 7;
 /** Below this size an outline eats the letters, and a label reads better. */
 const TOO_SMALL_FOR_OUTLINE = 40;
 
+const labelled = ({ box }: Pick<TextStyle, 'box'>): boolean => box.mode !== 'none' && opaque(box.color);
+
 /** What stands between the letters and the picture, when that is what they are read against. */
 export function ownGround({ box, stroke, fill, size }: TextStyle): string | null {
-  if (box.mode !== 'none' && opaque(box.color)) return box.color.slice(0, 7);
+  if (labelled({ box })) return box.color.slice(0, 7);
   return stroke.width >= size * OUTLINE && contrast(fill, stroke.color) >= 4.5 ? stroke.color.slice(0, 7) : null;
 }
 
@@ -166,7 +168,9 @@ export type Ink = Partial<Pick<TextStyle, 'fill' | 'accent' | 'stroke'>> & { box
 export function inkFor(style: TextStyle, behind: Pick<Behind, 'colors' | 'calm'> & Partial<Pick<Behind, 'shares'>>, { light, dark }: Pick<Given, 'light' | 'dark'>): Ink | null {
   if (style.fillTo) return null;
   const least = enoughFor(style.size);
-  const own = ownGround(style);
+  // Letters in the very colour of the card they stand on are no more than their outline.
+  const hollow = (color: string) => !labelled(style) && behind.calm && behind.colors.length === 1 && sameTone(color, behind.colors[0]);
+  const own = hollow(style.fill) ? null : ownGround(style);
   const colors = own ? [own] : behind.colors;
   const inks = [style.fill, light, dark, '#ffffff', '#101010'];
   const clear = (color: string, enough = least) => colors.every((c) => contrast(color, c) >= enough);
@@ -174,7 +178,10 @@ export function inkFor(style: TextStyle, behind: Pick<Behind, 'colors' | 'calm'>
   if (own || (behind.calm && colors.length)) {
     const fill = inks.find((color) => clear(color));
     // A dark shadow makes dark letters look smudged.
-    if (fill) return changed({ fill, accent: colors.length === 1 ? accentOn(style.accent, colors[0]!, fill) : clear(style.accent, ACCENT) ? style.accent : fill, ...(own || contrast(fill, '#000000') > 4.5 ? {} : { shadow: { enabled: false } }) });
+    if (fill) return changed({
+      fill, accent: own && hollow(style.accent) ? fill : colors.length === 1 ? accentOn(style.accent, colors[0]!, fill) : clear(style.accent, ACCENT) ? style.accent : fill,
+      ...(hollow(style.fill) && style.stroke.width ? { stroke: { ...style.stroke, width: 0 } } : {}), ...(own || contrast(fill, '#000000') > 4.5 ? {} : { shadow: { enabled: false } }),
+    });
   }
   const label = { mode: 'line', padX: 14, padY: 7, radius: 8 } as const;
   const outline = Math.max(style.stroke.width, Math.round(style.size * 0.09));

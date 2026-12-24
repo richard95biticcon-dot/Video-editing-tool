@@ -1,5 +1,5 @@
 /** Putting elements on the timeline. Each is one undo step. */
-import { clipEnd, drawsItself, exactFps, findClip, stickerOf, type Clip, type CommandInput, type CommandName } from '@cutroom/core';
+import { clipEnd, drawsItself, exactFps, findClip, freeName, stickerOf, type Clip, type CommandInput, type CommandName } from '@cutroom/core';
 import { pickAssets } from '../../../kit';
 import type { DragPayload } from '../../../lib/drag';
 import { showError, toast } from '../../../state/app';
@@ -9,6 +9,7 @@ import { restingBox } from '../../inspector/clips';
 import { showGraphic } from '../../inspector/Graphic';
 import { meant } from '../../pairs';
 import { askTogether } from '../../splitScreen';
+import { openTable } from '../../table/TableDialog';
 import { staysFrom } from '../stay';
 import { spot } from '../subject';
 import type { Act, Element, Spot } from './build';
@@ -20,14 +21,14 @@ type Place = Parameters<Extract<DragPayload, { type: 'build' }>['build']>[0];
 
 const visible = (id: string | undefined): boolean => !!id && ['image', 'video'].includes(getProject().assets[id]?.kind ?? '');
 
-/** The pictures an element needs: the selected clips when there are enough, else the person chooses files. */
-async function choosePictures(wanted: string[]): Promise<string[] | null> {
+/** The pictures an element needs: the selected clips when there are enough, else the person chooses files. What becomes a video of its own takes only files, and only pictures. */
+async function choosePictures(wanted: string[], own: boolean): Promise<string[] | null> {
   const { selection } = useProjectStore.getState();
   const clips = getSequence().tracks.flatMap((t) => t.clips).filter((c) => selection.includes(c.id) && visible(c.assetId)).sort((a, b) => a.start - b.start);
-  if (clips.length === wanted.length) return clips.map((c) => c.id);
+  if (own ? clips.length === 1 && clips[0]!.kind === 'image' : clips.length === wanted.length) return clips.map((c) => (own ? c.assetId! : c.id));
   const chosen: string[] = [];
   for (const title of wanted) {
-    const [id] = await pickAssets({ title, kinds: ['image', 'video'] });
+    const [id] = await pickAssets({ title, kinds: own ? ['image'] : ['image', 'video'] });
     if (!id) return null;
     chosen.push(id);
   }
@@ -37,8 +38,9 @@ async function choosePictures(wanted: string[]): Promise<string[] | null> {
 function whereFor(element: Element, place: Place | undefined): Spot {
   if (element.last && !place) return { at: 0, seconds: element.seconds, last: true };
   if (element.at !== undefined && !place) return { at: element.at, seconds: element.seconds };
+  if (element.own && !place) return { at: 0, seconds: element.seconds };
   if (element.whole) return { at: 0, seconds: lengthOf(getSequence()) || element.seconds, ...(place?.trackId ? { trackId: place.trackId } : {}) };
-  const usual = (at: number) => (element.fills ? element.seconds : staysFrom(getSequence(), at, element.seconds));
+  const usual = (at: number) => (element.fills || element.own ? element.seconds : staysFrom(getSequence(), at, element.seconds));
   if (place) return { at: place.at, seconds: usual(place.at), ...(place.trackId ? { trackId: place.trackId } : {}) };
   const { at, duration: wanted } = spot(element.seconds);
   // A part of the timeline that somebody has marked is what they want.
@@ -87,6 +89,23 @@ function showEnd(ids: string[]): void {
   seek(Math.round(from + (Math.max(...clips.map(clipEnd)) - from) * 0.8));
 }
 
+/** A whole video in the shape of the one that is open. One without any picture yet will do. */
+function openOwn(act: Act, name: string): void {
+  const { width, height, tracks } = getSequence();
+  if (tracks.some((t) => t.kind === 'video' && t.clips.length)) act('create_sequence', { name: freeName(getProject(), name), width, height });
+  act('set_sequence', { runsAs: 'ad' });
+}
+
+/** Says where it went, shows it once all of its first shot is there, and offers the words on it for writing. */
+function showOwn({ name, rest = 0.5, seconds }: Element, ids: string[], before: string): void {
+  const { id, name: called, fps } = getSequence();
+  select(ids.filter((one) => findClip(getSequence(), one)?.clip.text).slice(0, 1));
+  seek(Math.round(rest * seconds * exactFps(fps)));
+  toast(id === before ? `${name} added.` : `"${called}" is a video of its own.`, {
+    tone: 'ok', life: 14000, detail: 'Double-click its words to change them. With a price list it becomes one for every product.', action: { label: 'Fill from a table', run: () => openTable(id) },
+  });
+}
+
 export async function add(element: Element, place?: Place): Promise<void> {
   if (element.made && !place) {
     select([element.made]);
@@ -103,17 +122,22 @@ export async function add(element: Element, place?: Place): Promise<void> {
   // Choosing takes a while, and the playhead can move meanwhile.
   const where = whereFor(element, place);
   const projectId = getProject().id;
-  const pictures = element.pictures ? await choosePictures(element.pictures) : [];
+  const wanted = typeof element.pictures === 'function' ? element.pictures(getProject()) : (element.pictures ?? []);
+  const pictures = wanted.length ? await choosePictures(wanted, !!element.own) : [];
   if (!pictures) return;
   const build = await prepared(element, where.at);
   if (!build || getProject().id !== projectId) return;
   let ids: string[] = [];
+  const open = getSequence().id;
+  const own = place ? undefined : element.own;
   const done = runTogether(element.name, (options) => {
     const act: Act = <N extends CommandName>(name: N, input: CommandInput<N>) => run(name, input, options).output;
+    if (own) openOwn(act, own(getProject()));
     ids = build(act, where, getProject(), pictures);
-    if (ids.length > 1) act('link_clips', { clipIds: ids, action: 'group' });
+    if (ids.length > 1 && !element.own) act('link_clips', { clipIds: ids, action: 'group' });
   });
   if (!done) return;
+  if (own) return showOwn(element, ids, open);
   select(ids);
   if (where.last || (element.at !== undefined && !place)) return showEnd(ids);
   // Most of what there is to fill in now cannot be seen on the first frame of an entrance.

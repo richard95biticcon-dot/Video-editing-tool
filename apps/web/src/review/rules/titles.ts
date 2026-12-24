@@ -1,6 +1,7 @@
 /** Can the text on screen be read, everywhere it will run? */
 import {
-  TITLE_PRESETS, behindWords, captionBand, cardFields, cardGround, cardSeconds, cardTexts, clipEnd, contrast, fieldsInUse, groundUnder, keepSafe, mostOf, overlap, readableOn, sourceSpan, standing,
+  TITLE_PRESETS, behindWords, captionBand, cardFields, cardGround, cardSeconds, cardTexts, clipEnd, contrast, fieldsInUse, groundUnder, keepSafe, mostOf, overlap, ownGround, readableOn, sameTone, sourceSpan,
+  standing,
   type Box, type CardField, type Clip, type Track,
 } from '@cutroom/core';
 import type { Edit } from '../../state/project';
@@ -230,8 +231,11 @@ const contrasts: Rule = (c) => titles(c).flatMap(({ clip, track, text }): Findin
     }];
   }
   const readable = readableOn(background);
-  const weakFill = contrast(style.fill, background) < LEGIBLE && !style.fillTo;
-  const weakAccent = /\*(?=\S)[^*]*[^*\s]\*/.test(raw) && contrast(style.accent, background) < LEGIBLE;
+  // An outline holds letters together on any card, unless there is nothing but the card inside of it.
+  const outline = boxed ? null : ownGround(style);
+  const weak = (color: string) => contrast(color, outline ?? background) < LEGIBLE || (!!outline && sameTone(color, background));
+  const weakFill = weak(style.fill) && !style.fillTo;
+  const weakAccent = /\*(?=\S)[^*]*[^*\s]\*/.test(raw) && weak(style.accent);
   if (!weakFill && !weakAccent) return [];
   return [{
     ...TOO_CLOSE, ...base, id: `contrast:${clip.id}`,

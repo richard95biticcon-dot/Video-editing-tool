@@ -120,12 +120,15 @@ export function pictureNamed(assets: Project['assets'], value: string): Asset | 
 /** Whether two files show the same picture, one of them perhaps cut out or sharpened. */
 export const isSamePicture = (assets: Project['assets'], a: Asset, b: Asset): boolean => originOf(assets, a).id === originOf(assets, b).id;
 
-/**
- * What goes in the place of a picture. Where that one stands free, without a ground of its own, the new one has to as well: a table names the photo
- * from the shoot, and what was cut out of it lies beside it. Of several the newest counts. Without one it is the photo as it is.
- */
-export function pictureLike(assets: Project['assets'], shown: Asset | undefined, wanted: Asset): Asset {
-  if (!shown?.hasAlpha || wanted.hasAlpha) return wanted;
-  const free = Object.values(assets).filter((a) => a.hasAlpha && a.kind === wanted.kind && a.status === 'ready' && isSamePicture(assets, a, wanted));
-  return free.sort((a, b) => b.createdAt - a.createdAt)[0] ?? wanted;
+/** The same picture without a ground of its own, when the library has it: the newest of what was cut out of a photo. */
+export function standingFree(assets: Project['assets'], photo: Asset): Asset | undefined {
+  if (photo.hasAlpha) return photo;
+  const free = Object.values(assets).filter((a) => a.hasAlpha && a.kind === photo.kind && a.status === 'ready' && isSamePicture(assets, a, photo));
+  return free.sort((a, b) => b.createdAt - a.createdAt)[0];
 }
+
+/**
+ * What goes in the place of a picture. Where that one stands free, the new one has to as well: a table names the photo from the shoot, and what was cut
+ * out of it lies beside it. Without a cut-out it is the photo as it is.
+ */
+export const pictureLike = (assets: Project['assets'], shown: Asset | undefined, wanted: Asset): Asset => (shown?.hasAlpha && standingFree(assets, wanted)) || wanted;

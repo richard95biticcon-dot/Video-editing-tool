@@ -17,3 +17,7 @@ export const whiteOf = (light: string): string => (contrast(light, '#000000') >=
 
 /** Black or white, whichever reads better on this colour. */
 export const readableOn = (background: string): string => (contrast('#101010', background) >= contrast('#ffffff', background) ? '#101010' : '#ffffff');
+
+/** Two names for what everybody would call the same colour. */
+export const sameTone = (a: string | undefined, b: string | undefined): boolean =>
+  !!a && !!b && [1, 3, 5].reduce((sum, i) => sum + Math.abs(parseInt(a.slice(i, i + 2), 16) - parseInt(b.slice(i, i + 2), 16)), 0) <= 12;

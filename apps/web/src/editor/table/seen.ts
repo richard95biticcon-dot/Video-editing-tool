@@ -19,6 +19,9 @@ const capitals = (text: string): boolean => /\p{L}/u.test(text) && text === text
 /** What the columns for names and prices are called in the tables of shops. The last word of a longer name says it: "Variant Price". */
 const NAMES = /(^|\s)(product|item|article|name|title|produkt|artikel|bezeichnung|titel|produktname|artikelname|produit|nom|titre|producto|artículo|nombre|título|prodotto|articolo|nome|titolo|produto|artigo)$/iu;
 const PRICES = /(^|\s)(price|preis|verkaufspreis|prix|precio|prezzo|preço|prijs|pris|cena)$/iu;
+const PICTURES = /(^|[\s_-])(photo|picture|image|img|bild|foto|abbildung|imagen|immagine|imagem|afbeelding|zdjęcie)(s|er)?([\s_-](src|url|link|file|name))?$/iu;
+/** Words that somebody still has to write, such as "[Price]". */
+const BLANK = /\[([^\][{}\n]{2,40})\]/g;
 const PRICE = /\p{Sc}\s?\d[\d.,]*\d|\p{Sc}\s?\d|\d[\d.,]*\s?\p{Sc}/gu;
 
 const literally = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
@@ -44,12 +47,15 @@ type Value = { column: string; value: string };
 const filledIn = (text: string, values: readonly Value[]): string => [...values].sort((a, b) => b.value.length - a.value.length).reduce((now, { column, value }) => withColumn(now, value, column), text);
 
 /**
- * What a pattern shows of the rows of a table. Where no row is about the same thing, the names of the columns say where its product and its price
- * belong. Null when neither finds anything.
+ * What a pattern shows of the rows of a table. Where no row is about the same thing, the names of the columns say where its product, its price and its
+ * picture belong. Null when neither finds anything.
  */
-export function columnsSeen(lines: readonly { id: string; text: string }[], pictureIds: readonly string[], { columns, rows }: Table, assets: Project['assets'], product = ''): Seen | null {
+export function columnsSeen(
+  lines: readonly { id: string; text: string }[], pictureIds: readonly string[], { columns, rows }: Table, assets: Project['assets'], { product = '', logo = null }: { product?: string; logo?: string | null } = {},
+): Seen | null {
+  const usable = columns.filter((c) => /^[^{}\n]{1,60}$/.test(c));
   // What is the same in every row stays as it is anyway.
-  const telling = columns.filter((c) => /^[^{}\n]{1,60}$/.test(c) && rows.some((r) => r[c] !== rows[0]![c]));
+  const telling = usable.filter((c) => rows.some((r) => r[c] !== rows[0]![c]));
   let best: Seen = { row: null, texts: new Map(), pictures: new Map() };
   let most: string[] = [];
   rows.slice(0, MOST).forEach((cells, row) => {
@@ -68,7 +74,7 @@ export function columnsSeen(lines: readonly { id: string; text: string }[], pict
   });
 
   const [price = '', ...others] = new Set(lines.flatMap(({ text }) => text.match(PRICE) ?? []));
-  const called = (what: RegExp): string | undefined => telling.filter((c) => what.test(c.trim())).sort((a, b) => a.length - b.length)[0];
+  const called = (what: RegExp, among = telling): string | undefined => among.filter((c) => what.test(c.trim())).sort((a, b) => a.length - b.length)[0];
   const priced = called(PRICES);
   // Beside bare numbers, as a shop exports them, the pattern keeps its currency.
   const bare = priced !== undefined && rows.every((r) => /^[\d.,\s]*$/.test(r[priced] ?? ''));
@@ -83,5 +89,19 @@ export function columnsSeen(lines: readonly { id: string; text: string }[], pict
     // A row that says something else there is not what the pattern shows.
     if (filled !== now) best = { ...best, row: null, texts: new Map([...best.texts, [id, filled]]) };
   }
+
+  /** A blank asks for the column that is called the same, or that is what the blank is about. */
+  const askedFor = (words: string) => usable.find((c) => c.trim().toLowerCase() === words.toLowerCase()) ?? [NAMES, PRICES].filter((what) => what.test(words)).map((what) => called(what, usable))[0];
+  for (const { id, text } of lines) {
+    const now = best.texts.get(id) ?? text;
+    const filled = now.replace(BLANK, (blank, words: string) => { const column = askedFor(words.trim()); return column ? `{${column}}` : blank; });
+    if (filled !== now) best = { ...best, row: null, texts: new Map([...best.texts, [id, filled]]) };
+  }
+
+  // The only picture beside the logo is that of the product. Many shops name their photos after what is on them.
+  const [shown, ...more] = pictureIds.filter((id) => id !== logo && assets[id]!.kind === 'image' && assets[id]!.role !== 'logo');
+  const names = (c: string) => rows.slice(0, MOST).filter((r) => pictureNamed(assets, r[c] ?? '')).length;
+  const pictured = shown && !more.length && !best.pictures.size ? (called(PICTURES) ?? telling.find((c) => names(c) > Math.min(rows.length, MOST) / 2)) : undefined;
+  if (pictured) best = { ...best, row: null, pictures: new Map([[shown!, pictured]]) };
   return best.texts.size || best.pictures.size ? best : null;
 }

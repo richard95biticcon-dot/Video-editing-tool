@@ -3,9 +3,9 @@ import { produce } from 'immer';
 import { z } from 'zod';
 import { givenBy } from '../cards';
 import { coveredBy, COVERS_MORE } from '../clearPlace';
-import { contrast } from '../contrast';
+import { contrast, sameTone } from '../contrast';
 import { behindWords, groundFor, inkFor, ownGround, showsOn, type Ink } from '../legible';
-import { arrangedShots, logoBy, needs, shotParts, sameTone, seatedShots, seatsFor, shotAt, sizeChosen, type Seat, type Shot } from '../stage';
+import { arrangedShots, logoBy, needs, shotParts, seatedShots, seatsFor, shotAt, sizeChosen, type Seat, type Shot } from '../stage';
 import { SEEN } from '../standing';
 import { mergeStyle } from '../textStyles';
 import { clipEnd, findClip } from '../timeline';
@@ -154,6 +154,23 @@ export function holdSeats(project: Project, seq: Sequence, was: Pick<Sequence, '
   };
 }
 
+const picturesOf = ({ product, logo }: Shot): string => `${product?.assetId} ${logo?.assetId}`;
+
+/** For a copy that gets other words and pictures than its original: call it before, and what comes back after. Shots that were arranged are arranged for those. */
+export function watchSeats(ctx: CommandContext, seq: Sequence): () => void {
+  const { project } = ctx;
+  const before = new Map(seatedShots(project, seq).map((shot) => [shot.ground.id, { needs: needs(project, seq, shot), pictures: picturesOf(shot) }]));
+  return () => {
+    for (const shot of before.size ? seatedShots(project, seq) : []) {
+      const then = before.get(shot.ground.id);
+      if (!then || then.needs === needs(project, seq, shot)) continue;
+      // A table that gives the card its colour has the last word about it.
+      if (then.pictures === picturesOf(shot) || shot.ground.column) seat(project, seq, shot);
+      else arrange(ctx, shot, seq);
+    }
+  };
+}
+
 /** Arranges shots again whose words, pictures, frame or captions an edit has changed. What somebody has placed by hand stays there. */
 export function keepSeated(before: Project, after: Project, means: Pick<CommandContext, 'actor' | 'newId' | 'now'>): Project {
   const due = Object.values(after.sequences).flatMap((seq) => {
@@ -163,8 +180,7 @@ export function keepSeated(before: Project, after: Project, means: Pick<CommandC
       const ground = findClip(old, shot.ground.id)?.clip;
       const then = ground && shotAt(before, old, ground.start);
       if (!then || needs(before, old, then) === needs(after, seq, shot)) return [];
-      const pictures = (s: Shot) => `${s.product?.assetId} ${s.logo?.assetId}`;
-      return [{ id: seq.id, at: shot.ground.start, repaint: pictures(then) !== pictures(shot) }];
+      return [{ id: seq.id, at: shot.ground.start, repaint: picturesOf(then) !== picturesOf(shot) }];
     });
   });
   if (!due.length) return after;

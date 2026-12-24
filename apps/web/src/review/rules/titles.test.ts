@@ -118,6 +118,18 @@ describe('titles', () => {
     expect(card.fix('contrast')).toEqual([]);
   });
 
+  it('lets an outline hold letters together on a card, but not when there is nothing except the card inside of it', () => {
+    const f = new Film();
+    f.run('set_brand', { colors: ['#e8d9b5', '#1f3a34', '#d8562a'] });
+    f.run('add_solid', { color: '#e8d9b5', at: 0, duration: 4, role: 'main' });
+    const { clipId } = f.run('add_text', { text: 'Cold *brew*', at: 0, duration: 4, style: { size: 90, fill: '#ffffff', accent: '#ffffff', stroke: { color: '#000000', width: 9 } } });
+    expect(f.found('contrast')).toEqual([]);
+    f.run('set_text', { clipIds: [clipId as string], style: { fill: '#e8d9b5' } });
+    expect(f.found('contrast')).toMatchObject([{ fix: { label: 'Make it readable' } }]);
+    expect(f.fix('contrast')).toEqual([]);
+    expect(f.track('overlay').clips[0]!.text!.style).toMatchObject({ fill: '#1f3a34', stroke: { width: 0 } });
+  });
+
   it('writes in the dark colour of the brand when a card turns light, without the shadow that light letters needed', () => {
     const f = new Film();
     f.run('set_brand', { colors: ['#e8d9b5', '#1f3a34', '#d8562a'] });

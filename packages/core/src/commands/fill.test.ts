@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { roughBox } from '../boxes';
 import { colorNamed, fieldsOf, isAddress, isColor, paintOf, patternAfter, pictureLike, pictureNamed, spokenValues } from '../fill';
 import { undo } from '../history';
 import { checkSequence } from '../timeline';
@@ -132,6 +133,48 @@ describe('one timeline per row', () => {
     expect(texts(seq(sequences[1]!.sequenceId))).toEqual(['Say hello to Lumen 40', 'Only 120 until Sunday']);
     expect(pictures(seq(sequences[1]!.sequenceId))).toEqual(['ast_b']);
     expect(seq(sequences[0]!.sequenceId)).toMatchObject({ name: 'Halden, final', row: { price: '$79' }, posts: { instagram: { text: 'The Halden 28 is here.\nOnly $79.' } } });
+  });
+});
+
+describe('a shot that was put in order', () => {
+  const rows = [{ Name: 'Tea', Price: '$3', Photo: 'long.png' }, { Name: 'Cold brew with a slice of orange, steeped for a whole day', Price: '$13.79', Photo: 'wide.png' }];
+  function shop(byHand = false) {
+    const e = new Editor();
+    const free = { ...e.project.assets.ast_still!, hasAlpha: true };
+    e.run('add_assets', { assets: [{ ...free, id: 'long', name: 'long.png', width: 500, height: 1100 }, { ...free, id: 'wide', name: 'wide.png', width: 1200, height: 700 }] });
+    e.run('add_solid', { color: '#e8d9b5', at: 0, duration: 4, role: 'main' });
+    const { clipId: product } = e.run('add_clip', { assetId: 'long', at: 0, duration: 4, role: 'broll', fit: 'contain' });
+    const [name, price] = [['Tea', '{Name}', 'headline'], ['$3', '{Price}', 'price']].map(([text, pattern, preset]) => {
+      const { clipId } = e.run('add_text', { text: text!, at: 0, duration: 4, preset });
+      e.run('set_text', { clipIds: [clipId], pattern: pattern! });
+      return clipId;
+    });
+    e.run('set_column', { clipIds: [product], column: 'Photo' });
+    e.run('arrange_shot', { at: 0 });
+    if (byHand) e.run('set_clip', { clipIds: [name!], y: -0.4 });
+    const { sequences } = e.run<Made>('fill_table', { rows });
+    const edges = (seq: Sequence) => ['long.png', 'wide.png', 'Tea', '$3', '$13.79', rows[1]!.Name].flatMap((called) => {
+      const clip = seq.tracks.flatMap((t) => t.clips).find((c) => (c.text?.text ?? c.name) === called);
+      if (!clip) return [];
+      const { cy, height } = roughBox(e.project, seq, clip)!;
+      return [{ called, top: (cy - height / 2) / seq.height, bottom: (cy + height / 2) / seq.height }];
+    }).toSorted((a, b) => a.top - b.top);
+    return { e, price, made: sequences.map((s) => e.project.sequences[s.sequenceId]!), edges };
+  }
+
+  it('is put in order again for the words and the picture of every row', () => {
+    const { e, made, edges } = shop();
+    // The original shows the first row, so that one is the same.
+    expect(edges(made[0]!)).toEqual(edges(e.seq));
+    const parts = edges(made[1]!);
+    expect(parts.map((p) => p.called)).toEqual([rows[1]!.Name, '$13.79', 'wide.png']);
+    for (const [i, part] of parts.entries()) if (i) expect(part.top).toBeGreaterThan(parts[i - 1]!.bottom);
+  });
+
+  it('stays as somebody has changed it by hand', () => {
+    const { e, made } = shop(true);
+    const places = (seq: Sequence) => seq.tracks.flatMap((t) => t.clips).filter((c) => c.text).map((c) => c.transform.y);
+    expect(places(made[1]!)).toEqual(places(e.seq));
   });
 });
 

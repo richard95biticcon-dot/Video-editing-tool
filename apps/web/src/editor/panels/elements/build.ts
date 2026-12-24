@@ -2,7 +2,10 @@
  * Shapes, and ready combinations of several clips. Each one is a function that only uses commands, so the same function
  * draws the card on a made-up project and puts the thing on the real timeline.
  */
-import { areaFor, arrivalFor, brandStyle, DEFAULT_TEXT_STYLE, emptyBrand, groundFor, logoOn, mergeStyle, readableOn, refScale, showArt, titlePreset, titleSize, type BrandKit,type CommandInput, type CommandName, type CommandOutput, type Project, type Sequence, type SplitLayout, type StyleChanges } from '@cutroom/core';
+import {
+  areaFor, arrivalFor, brandStyle, closingWords, DEFAULT_TEXT_STYLE, emptyBrand, groundFor, logoOn, mergeStyle, packshotOf, readableOn, refScale, showArt, standingFree, titlePreset, titleSize,
+  type Asset, type BrandKit, type CommandInput, type CommandName, type CommandOutput, type Project, type Sequence, type SplitLayout, type StyleChanges,
+} from '@cutroom/core';
 import { dealOf } from '../../../studios/ads/craft/known';
 
 export type Act = <N extends CommandName>(name: N, input: CommandInput<N>) => CommandOutput<N>;
@@ -41,8 +44,10 @@ export interface Element {
   sound?: boolean;
   /** Goes on or around what is selected on the picture, and goes when that goes. */
   on?: true;
+  /** What it is called when a click makes it a video of its own. It is several shots that go one after the other, and the clips of anything else are held together. */
+  own?: (project: Project) => string;
   /** Pictures or videos to choose first. */
-  pictures?: string[];
+  pictures?: string[] | ((project: Project) => string[]);
   /** Shots that share the frame: those that are selected, or files the person chooses. `build` only draws its card. */
   split?: { layout?: SplitLayout };
   /** How far along it looks most like itself, 0 to 1. */
@@ -121,8 +126,8 @@ const panel = (act: Act, { at, seconds }: Spot, more: Partial<ShapeInput>): stri
 const FLAT = { shadow: { enabled: false } } as const;
 const BOXLESS = { ...FLAT, box: { mode: 'none' } } as const;
 
-/** Nobody makes up an offer or its end: on an ad it would be a promise. The check goes on asking until the brackets are gone. */
-const TO_FILL_IN = { deal: '[20% off]', until: '[Until Sunday]' };
+/** Nobody makes up an offer, its end or a price: on an ad it would be a promise. The check goes on asking until the brackets are gone. */
+const TO_FILL_IN = { brand: '[Your brand]', product: '[Product]', price: '[Price]', deal: '[20% off]', until: '[Until Sunday]' };
 
 /** A short fact from the product, or a word that asks to be replaced. Long ones would break the layout. */
 const short = (texts: string[], count: number, instead: string[]): string[] => {
@@ -136,28 +141,80 @@ const together = (layout?: SplitLayout): Element['build'] => (act, { at, seconds
   return 'splits' in made ? made.splits![0]!.parts.map((p) => p.clipId) : clipIds;
 };
 
+/** What a closing card can say of what is known about the product. The words of a button are those that everybody knows, in English, or the address of the shop. */
+function asking({ ad: { product }, brand }: Project): { line: string; button: string } {
+  const known = { vo: [product.description, ...product.benefits].join(' '), overlay: `${product.name} ${product.offer}` };
+  const { line, button } = closingWords({ overlay: product.offer }, { beats: [known] }, { product, brand });
+  return { line, button: button || 'Shop now' };
+}
+
+interface Closing {
+  /** Whether it is a shot of its own or lies over the last one. */
+  role: 'main' | 'overlay';
+  /** In place of the logo. */
+  cover: Asset | null;
+  line: string;
+  button: string;
+}
+
+function closingCard(act: Act, spot: Spot, project: Project, { role, cover, line, button }: Closing): string[] {
+  const { brand, product, dark, top, bottom } = given(project);
+  const logo = cover ?? logoOn(project, dark);
+  const color = logo?.tones && !cover ? groundFor(logo.tones, dark, project) : dark;
+  const ink = readableOn(color);
+  const sender = brand.name || product.name || TO_FILL_IN.brand;
+  // In the middle of what the apps leave free, and closer together where that is little.
+  const y = (place: number) => (top + bottom) / 2 + place * Math.min(1, (bottom - top) / 0.7);
+  const ids = [act('add_solid', { color, at: spot.at, duration: spot.seconds, role, ...(role === 'main' ? { mode: 'insert' } : {}) }).clipId];
+  if (logo) {
+    const { clipId } = act('add_clip', { assetId: logo.id, at: spot.at, duration: spot.seconds, role: 'overlay', fit: 'contain' });
+    act('set_clip', { clipIds: [clipId], scale: 0.4, y: y(-0.2), ...(cover ? { radius: 36 } : {}) });
+    ids.push(clipId);
+  } else ids.push(write(act, brand, spot, 'headline', sender, { y: y(-0.2), style: { size: 96, fill: ink, ...FLAT } }));
+  // Whatever stands there already is not said again below it.
+  const words = !logo && line.split('\n')[0] === sender ? line.split('\n').slice(1).join('\n') : line;
+  if (words) ids.push(write(act, brand, spot, 'headline', words, { y: y(0.02), style: { size: 58, weight: 700, fill: ink, ...FLAT } }));
+  ids.push(write(act, brand, spot, 'button', button, { y: y(0.2) }));
+  const site = brand.website.trim().replace(/^https?:\/\/(www\.)?|\/$/g, '');
+  if (site && site !== button) ids.push(write(act, brand, spot, 'disclaimer', site, { y: y(0.31), style: { size: 34, fill: ink, ...FLAT } }));
+  return ids;
+}
+
+/** How much of a ready ad shows the product. The rest is its last card. */
+const SHOWN = 0.6;
+/** Seconds until the price joins what is there from the first frame. */
+const LATER = 0.8;
+
 export const COMBINATIONS: Element[] = [
+  {
+    id: 'product-ad', name: 'Product ad', about: 'A whole ad without a voice: the product with its name and price, then your offer and a button.', words: 'silent no voice static picture image catalogue catalog price list sale product card',
+    seconds: 8, rest: 0.45, own: ({ ad: { product } }) => `${product.name.trim() || 'Product'} ad`, pictures: (project) => (packshotOf(project) ? [] : ['A picture of your product']),
+    build(act, { at, seconds }, project, [chosen]) {
+      const { brand, product, light } = given(project);
+      const photo = packshotOf(project) ?? project.assets[chosen!]!;
+      const picture = standingFree(project.assets, photo) ?? photo;
+      const shown = Math.round(seconds * SHOWN * 10) / 10;
+      // The first frame is the one people see before anything plays, so nothing is on its way there.
+      const still = at ? {} : { in: null };
+      const ground = act('add_solid', { color: light, at, duration: shown, role: 'main', mode: 'insert' }).clipId;
+      const { clipId } = act('add_clip', { assetId: picture.id, at, duration: shown, role: 'broll', fit: 'contain' });
+      if (picture.hasAlpha) act('set_clip', { clipIds: [clipId], shadow: { enabled: true, color: '#00000066', blur: 60, x: 0, y: 30 } });
+      act('set_motion', { clipIds: [clipId], loop: picture.hasAlpha ? { id: 'float' } : { id: 'push-in', strength: 0.5 } });
+      const name = write(act, brand, { at, seconds: shown }, 'headline', product.name || TO_FILL_IN.product, still);
+      const price = write(act, brand, { at: at + LATER, seconds: shown - LATER }, 'price', product.price ? `*${product.price}*` : TO_FILL_IN.price, {});
+      act('arrange_shot', { at });
+      const { line, button } = asking(project);
+      const last = closingCard(act, { at: at + shown, seconds: seconds - shown }, project, { role: 'main', cover: null, line: line || TO_FILL_IN.product, button });
+      act('link_clips', { clipIds: last, action: 'group' });
+      return [ground, clipId, name, price, ...last];
+    },
+  },
   {
     id: 'end-card', name: 'End card', about: 'Your logo or the cover of your podcast, one line and a button. For the last seconds.', seconds: 3, fills: true,
     build(act, spot, project) {
-      const { brand, product, dark, top, bottom, seq } = given(project);
-      const cover = arrivalFor(project, seq) === 'cover' ? showArt(project) : null;
-      const logo = cover ?? logoOn(project, dark);
-      const color = logo?.tones && !cover ? groundFor(logo.tones, dark, project) : dark;
-      const ink = readableOn(color);
-      // In the middle of what the apps leave free, and closer together where that is little.
-      const y = (place: number) => (top + bottom) / 2 + place * Math.min(1, (bottom - top) / 0.7);
-      const ids = [act('add_solid', { color, at: spot.at, duration: spot.seconds, role: 'overlay' }).clipId];
-      if (logo) {
-        const { clipId } = act('add_clip', { assetId: logo.id, at: spot.at, duration: spot.seconds, role: 'overlay', fit: 'contain' });
-        act('set_clip', { clipIds: [clipId], scale: 0.4, y: y(-0.2), ...(cover ? { radius: 36 } : {}) });
-        ids.push(clipId);
-      } else ids.push(write(act, brand, spot, 'headline', brand.name || product.name || 'Your brand', { y: y(-0.2), style: { size: 96, fill: ink, ...FLAT } }));
-      ids.push(write(act, brand, spot, 'headline', (cover ? brand.show!.name : product.offer) || 'The one thing to *remember*', { y: y(0.02), style: { size: 58, weight: 700, fill: ink, ...FLAT } }));
-      ids.push(write(act, brand, spot, 'button', cover ? 'Listen now' : 'Shop now', { y: y(0.2) }));
-      const site = brand.website.trim().replace(/^https?:\/\/(www\.)?|\/$/g, '');
-      if (site) ids.push(write(act, brand, spot, 'disclaimer', site, { y: y(0.31), style: { size: 34, fill: ink, ...FLAT } }));
-      return ids;
+      const cover = arrivalFor(project, given(project).seq) === 'cover' ? showArt(project) : null;
+      const { line, button } = cover ? { line: project.brand.show!.name, button: 'Listen now' } : asking(project);
+      return closingCard(act, spot, project, { role: 'overlay', cover, line: line || 'The one thing to *remember*', button });
     },
   },
   {

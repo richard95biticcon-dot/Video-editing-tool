@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { Table } from '../../lib/table';
 import { columnsSeen } from './seen';
 
-const assets = Object.fromEntries(['front.jpg', 'kids.jpg', 'logo.png'].map((name) => [name, makeAsset({ id: name, kind: 'image', name, width: 800, height: 800 })]));
+const assets = Object.fromEntries(['front.jpg', 'kids.jpg', 'logo.png', 'shelf.jpg', 'desk.jpg'].map((name) => [name, makeAsset({ id: name, kind: 'image', name, width: 800, height: 800 })]));
 const table = {
   columns: ['Product', 'Size', 'Price', 'Line', 'Photo', 'Shop'],
   rows: [
@@ -13,7 +13,7 @@ const table = {
 };
 const lines = (...texts: string[]) => texts.map((text, i) => ({ id: String(i), text }));
 const seen = (texts: string[], pictures: string[] = [], given: Table = table, product = '') => {
-  const found = columnsSeen(lines(...texts), pictures, given, assets, product);
+  const found = columnsSeen(lines(...texts), pictures, given, assets, { product, logo: 'logo.png' });
   return found && { row: found.row, texts: Object.fromEntries(found.texts), pictures: Object.fromEntries(found.pictures) };
 };
 
@@ -63,6 +63,24 @@ describe('columns that a pattern shows already', () => {
 
   it('are the price too when the row of this product has another one, and that row is not made yet', () => {
     expect(seen(['Halden 24', 'Only €45'], [], table, 'Halden 24')).toEqual({ row: null, texts: { 0: '{Product}', 1: 'Only {Price}' }, pictures: {} });
+  });
+
+  it('take the blanks that are left in a ready ad, by their own name or by what they are about', () => {
+    const ready = ['[Product]', '[Price]', '[Product]', '[Line]!', '[Until Sunday]'];
+    expect(seen(ready, ['front.jpg', 'logo.png'])).toEqual({ row: null, texts: { 0: '{Product}', 1: '{Price}', 2: '{Product}', 3: '{Line}!' }, pictures: { 'front.jpg': 'Photo' } });
+    // Also where all of them cost the same: a blank has to be filled in any case.
+    const same = { columns: ['Artikel', 'Preis'], rows: [{ Artikel: 'Rose', Preis: '9 €' }, { Artikel: 'Salbei', Preis: '9 €' }] };
+    expect(seen(ready, [], same)?.texts).toEqual({ 0: '{Artikel}', 1: '{Preis}', 2: '{Artikel}' });
+  });
+
+  it('are the picture as well when there is only one, and when the photos are called like the products', () => {
+    expect(seen(['Something else'], ['shelf.jpg', 'logo.png'])).toEqual({ row: null, texts: {}, pictures: { 'shelf.jpg': 'Photo' } });
+    // Which of the two is the product?
+    expect(seen(['Something else'], ['shelf.jpg', 'desk.jpg'])).toBeNull();
+    const byName = { columns: ['Product', 'Note'], rows: [{ Product: 'front', Note: 'new' }, { Product: 'Kids', Note: 'sold out' }, { Product: 'Third', Note: '' }] };
+    expect(seen(['[Product]'], ['front.jpg'], byName)).toEqual({ row: null, texts: { 0: '{Product}' }, pictures: { 'front.jpg': 'Product' } });
+    expect(seen(['[Product]'], ['front.jpg'], { ...byName, rows: byName.rows.slice(1) })?.pictures).toEqual({});
+    for (const name of ['Image Src', 'image_link', 'Produktbilder', 'Main photo']) expect(seen(['x'], ['front.jpg'], { columns: [name], rows: [{ [name]: 'a' }, { [name]: 'b' }] })?.pictures ?? {}, name).toEqual(name === 'Produktbilder' ? {} : { 'front.jpg': name });
   });
 
   it('are every place where a value stands', () => {

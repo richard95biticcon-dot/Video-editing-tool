@@ -1,5 +1,5 @@
 import { makeAsset, makeProject, makeSequence, overlap, roughBox, runCommand, type CommandInput, type CommandName, type CommandOutput, type Project } from '@cutroom/core';
-import { expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { reviewSequence } from '../../../review/check';
 import { COMBINATIONS, LOGO, SHAPES, type Act } from './build';
 import { GRAPHICS } from './graphics';
@@ -17,17 +17,18 @@ const project = (width: number, height: number): Project => {
 };
 
 /** What an element for the offer is made of, on a timeline of this shape. */
-function made(id: string, offer: string, width: number, height: number, from = project(width, height)) {
-  let now: Project = { ...from, ad: { ...from.ad, product: { ...from.ad.product, offer, price: '$3.49' } } };
+function made(id: string, offer: string, width: number, height: number, from = project(width, height), price = '$3.49') {
+  let now: Project = { ...from, ad: { ...from.ad, product: { ...from.ad.product, offer, price } } };
   const act: Act = <N extends CommandName>(name: N, input: CommandInput<N>) => {
     const result = runCommand(now, name, input);
     now = result.project;
     return result.output as CommandOutput<N>;
   };
-  const ids = COMBINATIONS.find((e) => e.id === id)!.build(act, { at: 0, seconds: 3 }, now, []);
+  const element = COMBINATIONS.find((e) => e.id === id)!;
+  const ids = element.build(act, { at: 0, seconds: element.own ? element.seconds : 3 }, now, []);
   const seq = now.sequences.seq!;
   const clips = ids.map((one) => seq.tracks.flatMap((t) => t.clips).find((c) => c.id === one)!);
-  return { clips, texts: clips.flatMap((c) => c.text?.text ?? []), boxes: clips.map((c) => roughBox(now, seq, c)!) };
+  return { now, clips, texts: clips.flatMap((c) => c.text?.text ?? []), boxes: clips.map((c) => roughBox(now, seq, c)!) };
 }
 
 it('closes with a logo that can be told from its card', () => {
@@ -50,6 +51,50 @@ it('closes an episode with the cover of the show, and an ad with the logo', () =
   expect([clips[1]!.assetId, texts]).toEqual(['one', ['Night Shift', 'Listen now']]);
   const other = made('end-card', 'Two for one', 1080, 1920, ad);
   expect([other.clips[1]!.assetId, other.texts]).toEqual(['two', ['Two for one', 'Shop now']]);
+});
+
+describe('a whole ad without a voice', () => {
+  const brisk = (width: number, height: number, hasAlpha = true): Project => {
+    const plain = project(width, height);
+    const [can, logo] = [makeAsset({ id: 'can', kind: 'image', name: 'can', width: 520, height: 1100, hasAlpha }), makeAsset({ id: 'logo', kind: 'image', name: 'logo', width: 900, height: 300, hasAlpha: true, role: 'logo' })];
+    return {
+      ...plain, assets: { can, logo }, brand: { ...plain.brand, colors: ['#e8d9b5', '#1f3a34', '#d8562a'], logoAssetId: 'logo', website: 'https://www.brisk.example/' },
+      ad: { ...plain.ad, product: { ...plain.ad.product, name: 'Orange cold brew', description: 'It is brewed cold for 18 hours.', imageAssetIds: ['can'] } },
+    };
+  };
+
+  it('shows the product with its name and price, then who sells it, in the two colours of the brand', () => {
+    const { clips, texts } = made('product-ad', 'Free delivery', 1080, 1920, brisk(1080, 1920));
+    expect(clips.map((c) => c.fill ?? c.assetId ?? c.text?.text)).toEqual(['#e8d9b5', 'can', 'Orange cold brew', '*$3.49*', '#1f3a34', 'logo', 'Free delivery', 'Shop now', 'brisk.example']);
+    expect(texts).toHaveLength(5);
+    // The first picture is what people see before anything plays.
+    expect(clips.slice(0, 3).map((c) => [c.start, c.motionIn ?? null])).toEqual([[0, null], [0, null], [0, null]]);
+    // One shot after the other, and the last one stays together when it is moved.
+    expect([clips[0]!.start + clips[0]!.duration, clips[4]!.start + clips[4]!.duration]).toEqual([clips[4]!.start, 240]);
+    expect(new Set(clips.slice(4).map((c) => c.groupId)).size).toBe(1);
+    expect(clips.slice(0, 4).every((c) => !c.groupId)).toBe(true);
+  });
+
+  it('makes nothing up, says nothing twice and speaks no English in a shop of another language', () => {
+    const unknown = brisk(1080, 1080);
+    unknown.ad = { ...unknown.ad, product: { ...unknown.ad.product, name: '', description: '' } };
+    unknown.brand = { ...unknown.brand, logoAssetId: null };
+    expect(made('product-ad', '', 1080, 1080, unknown, '').texts).toEqual(['[Product]', '[Price]', '[Your brand]', '[Product]', 'Shop now', 'brisk.example']);
+    const known = { ...brisk(1080, 1080), brand: unknown.brand };
+    expect(made('product-ad', '', 1080, 1080, known).texts).toEqual(['Orange cold brew', '*$3.49*', 'Orange cold brew', '*$3.49*', 'Shop now', 'brisk.example']);
+    known.ad = { ...known.ad, product: { ...known.ad.product, name: 'Kaltgebrühter Kaffee', description: 'Schmeckt nach Orange und macht wach.' } };
+    expect(made('product-ad', 'Versand gratis', 1080, 1080, known).texts.slice(-2)).toEqual(['Versand gratis', 'brisk.example']);
+  });
+
+  for (const [width, height] of [[1080, 1920], [1080, 1350], [1080, 1080], [1920, 1080]] as const) {
+    it(`can go out as it is at ${width} by ${height}`, () => {
+      for (const hasAlpha of [true, false]) {
+        const { now } = made('product-ad', 'Free delivery on the first box', width, height, brisk(width, height, hasAlpha));
+        // Only its sound is missing, and what a platform would have it in another shape for.
+        expect(reviewSequence(now, 'seq', {}).filter((f) => !/^(silent|no-slot)/.test(f.id)).map((f) => `${f.title}: ${f.detail}`)).toEqual([]);
+      }
+    });
+  }
 });
 
 it('promises nothing that the offer does not say', () => {

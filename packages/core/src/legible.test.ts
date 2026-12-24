@@ -91,6 +91,14 @@ describe('letters that can be read', () => {
     expect(inkFor(style({ stroke: { color: '#000000', width: 10 } }), { colors: [CREAM], calm: true }, brand)).toBeNull();
   });
 
+  it('does not leave an outline with nothing but the card inside of it', () => {
+    // As they come from a photo on which they needed it.
+    const outlined = style({ fill: CREAM, accent: CREAM, stroke: { color: '#1d3b2a', width: 10 } });
+    expect(inkFor(outlined, { colors: [CREAM], calm: true }, brand)).toMatchObject({ fill: '#1d3b2a', accent: '#1d3b2a', stroke: { width: 0 } });
+    expect(inkFor(outlined, { colors: ['#f7c948'], calm: true }, brand)).toBeNull();
+    expect(inkFor(style({ fill: '#ffffff', accent: CREAM, stroke: { color: '#1d3b2a', width: 10 } }), { colors: [CREAM], calm: true }, brand)).toEqual({ fill: '#ffffff', accent: '#ffffff' });
+  });
+
   it('writes in the dark colour of the brand on something bright, without a shadow', () => {
     expect(inkFor(style(), { colors: [CREAM], calm: true }, brand)).toEqual({ fill: '#1d3b2a', accent: '#1d3b2a', shadow: { enabled: false } });
   });

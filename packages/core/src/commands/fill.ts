@@ -12,7 +12,7 @@ import { editCommands } from './edit';
 import { rewriteScene, swapOnScene } from './readyScenes';
 import { insideOf } from './scenes';
 import { clipIds } from './schemas';
-import { inkTitles, paintCard, readableTitles } from './stage';
+import { inkTitles, paintCard, readableTitles, watchSeats } from './stage';
 import { addCopy, copySequence } from './structure';
 
 /** More than this at once is a mistake more often than a wish. */
@@ -63,6 +63,7 @@ export function fillSequence(ctx: CommandContext, seq: Sequence, values: Readonl
   const locks = seq.tracks.map(({ locked, aiLocked }) => ({ locked, aiLocked }));
   const open = ctx.project.activeSequenceId;
   ctx.project.activeSequenceId = seq.id;
+  const settle = watchSeats(ctx, seq);
   for (const track of seq.tracks) {
     Object.assign(track, { locked: false, aiLocked: false });
     track.clips = track.clips.filter((clip) => {
@@ -103,6 +104,7 @@ export function fillSequence(ctx: CommandContext, seq: Sequence, values: Readonl
     else if (clip.shape) clip.shape.fill = color;
     else paintCard(clip, color);
   }
+  settle();
   // A row may bring the very colour that the words on the card are written in.
   if (clear.size) for (const id of readableTitles(ctx)) clear.delete(id);
   if (clear.size) inkTitles(ctx, clear);

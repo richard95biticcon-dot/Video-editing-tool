@@ -4,6 +4,7 @@
  */
 import { opaque, titleSize, wordsFit } from './boxes';
 import { cardSize, cardTemplate, cardTexts, cardWidth } from './cards';
+import { sameTone } from './contrast';
 import { fitSize, refScale, type Size } from './layout';
 import { clearOf } from './readyScenes';
 import { isLogo } from './standing';
@@ -73,10 +74,6 @@ function restOf({ keyframes, transform }: Clip): Pick<Clip['transform'], 'x' | '
 
 /** How much larger than it came out somebody made the logo since. It stays that much larger, and the others make room for it as well. */
 export const logoBy = (clip: Clip): number => (clip.seat?.scale ? restOf(clip).scale / clip.seat.scale : 1);
-
-/** Two names for what everybody would call the same colour. */
-export const sameTone = (a: string | undefined, b: string | undefined): boolean =>
-  !!a && !!b && [1, 3, 5].reduce((sum, i) => sum + Math.abs(parseInt(a.slice(i, i + 2), 16) - parseInt(b.slice(i, i + 2), 16)), 0) <= 12;
 
 /** From where to where the same thing is shown without a gap. */
 export function stretch(clips: readonly Clip[], clip: Clip): [from: number, to: number] {

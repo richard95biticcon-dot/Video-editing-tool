@@ -1,5 +1,5 @@
 /** What the closing card of an ad says: a line about the offer, and a button that says what to do. */
-import type { AdScript, BrandKit, Product, ScriptBeat } from './types';
+import type { BrandKit, Product, ScriptBeat } from './types';
 
 /** Words that ask for something when they come first. */
 const ASKS = /^(?:shop|get|try|order|buy|start|learn|see|find|take|book|join|download|watch|claim|grab|tap|discover|explore|sign|send|comment|pick|go|check|read|use|add|save|subscribe|reserve|request|compare|meet|visit|call|text|message|choose|build|make)\b/i;
@@ -24,7 +24,7 @@ const nameAndPrice = ({ name, price }: Product): string => [name.trim(), price.t
  * The line and the button of a closing card. What the script puts on the screen becomes the button when it asks for something in a few words, and the
  * line says what there is to buy. Otherwise it stays a line, and the button says what people know from everywhere, in English, or names the shop's own address.
  */
-export function closingWords(beat: Pick<ScriptBeat, 'overlay' | 'button'>, script: Pick<AdScript, 'beats'>, { product, brand }: { product: Product; brand: BrandKit }): { line: string; button: string } {
+export function closingWords(beat: Pick<ScriptBeat, 'overlay' | 'button'>, script: { beats: readonly Pick<ScriptBeat, 'vo' | 'overlay'>[] }, { product, brand }: { product: Product; brand: BrandKit }): { line: string; button: string } {
   const said = beat.overlay.trim();
   const own = beat.button?.trim();
   // Neither words nor a button is what somebody wanted to have there.

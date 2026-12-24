@@ -56,7 +56,7 @@ function putColumns(seq: Sequence | undefined, table: Table): number | null {
   const clips = picturesIn(project, seq);
   const ids = [...new Set(clips.map((c) => c.assetId!))];
   const { callIt, name } = project.ad.product;
-  const seen = columnsSeen(lines, ids, table, project.assets, lines.some((l) => l.text.includes(name)) ? name : callIt);
+  const seen = columnsSeen(lines, ids, table, project.assets, { product: lines.some((l) => l.text.includes(name)) ? name : callIt, logo: project.brand.logoAssetId });
   if (!seen) return null;
   const edits: Edit[] = [
     ...lines.flatMap((line) => (seen.texts.has(line.id) ? [line.edit(seen.texts.get(line.id)!, line.own)] : [])),
