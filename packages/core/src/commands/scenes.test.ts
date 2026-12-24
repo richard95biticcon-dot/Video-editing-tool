@@ -275,6 +275,28 @@ describe('ready scenes', () => {
     expect(names(e, clipId)).toEqual(['Background', 'Quotation mark', 'Quote', 'Line', 'Who said it']);
   });
 
+  it('cover the picture from the first frame on when the video begins with them', () => {
+    const e = film();
+    const covers = (clipId: string) => {
+      const { start, motionIn, keyframes } = part(e, clipId, 'Background');
+      return start === 0 && !motionIn && !Object.keys(keyframes).length;
+    };
+    for (const id of ['chapter', 'quote', 'features']) {
+      expect(covers(add(e, id, { at: 0 }).clipId), id).toBe(true);
+      expect(covers(add(e, id, { at: 1 }).clipId), id).toBe(false);
+    }
+    const { clipId } = add(e, 'chapter', { at: 0, words: { Title: 'The first night' } });
+    expect(names(e, clipId)).toEqual(['Background', 'Number', 'Title']);
+    // Cut in two it is one scene, and still the one the video begins with.
+    const { newClipIds: [rest] } = e.run<{ newClipIds: string[] }>('split_clip', { at: 1, clipIds: [clipId] });
+    e.run('fill_scene', { clipId: rest!, words: { Title: 'Another one' } });
+    expect(covers(clipId)).toBe(true);
+    e.run('move_clips', { clipIds: [clipId, rest!], by: 3 });
+    e.run('fill_scene', { clipId, words: { Title: 'Somewhere else' } });
+    expect(names(e, clipId)).toEqual(['Panel', 'Background', 'Number', 'Title']);
+    expect(covers(clipId)).toBe(false);
+  });
+
   it('move clear of captions that came later when they are filled in', () => {
     const e = film();
     const { clipId } = add(e, 'name');

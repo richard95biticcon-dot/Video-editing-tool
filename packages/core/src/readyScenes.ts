@@ -20,6 +20,8 @@ export interface Basis {
   /** By the names of the blanks. An empty one is left out. */
   words: Record<string, string>;
   pictures: Record<string, Asset>;
+  /** The video begins with it. Else the picture would be seen for a few frames, until it is covered. */
+  first?: boolean;
 }
 
 export interface Blank {
@@ -91,6 +93,10 @@ class Desk {
     return { left, right, top, bottom, centre: (left + right) / 2, middle: (top + bottom) / 2, width: right - left, height: bottom - top };
   }
 
+  get first(): boolean {
+    return this.basis.first === true;
+  }
+
   say = (name: string): string => (this.basis.words[name] ?? '').trim();
   picture = (name: string): Asset | undefined => this.basis.pictures[name];
 
@@ -117,7 +123,7 @@ class Desk {
   line = (name: string, from: Spot, to: Spot, more: More = {}): SceneInput => ({ name, shape: 'line', from: this.place(from), to: this.place(to), ...more });
 
   /** All of the frame and a little more, so that no edge shows. */
-  ground = (name: string, fill: string, more: More = {}): SceneInput => this.shape(name, 'rect', { x: 0, y: 0, width: this.frame.width * 1.02, height: this.frame.height * 1.02 }, { fill, in: { id: 'fade', seconds: 0.3 }, ...more });
+  ground = (name: string, fill: string, more: More = {}): SceneInput => this.shape(name, 'rect', { x: 0, y: 0, width: this.frame.width * 1.02, height: this.frame.height * 1.02 }, { fill, in: this.first ? null : { id: 'fade', seconds: 0.3 }, ...more });
 }
 
 const wordCount = (text: string): number => text.split(/\s+/).filter(Boolean).length;
@@ -402,13 +408,13 @@ const CHAPTER: ReadyScene = {
       ...d.shape(name, 'rect', { x: 0, y: 0, width: d.frame.width * 1.3, height: d.frame.height * 1.3 }, { fill, rotation: d.tall ? -9 : -6, at, in: null }),
       moves: [{ of: d.tall ? 'y' : 'x', keys: [{ t: at, v: 1.35, ease: 'expo' }, { t: at + 0.5, v: 0 }] }],
     });
+    const covered = d.first ? 0.1 : 0.42;
     return {
-      seconds: tenth(1.3 + reading(title)),
+      seconds: tenth(covered + 0.9 + reading(title)),
       elements: [
-        { ...sweep('Panel', d.spice, 0), until: 0.7 },
-        sweep('Background', d.look.dark, 0.12),
-        ...d.words('Number', number, { x: x - 6, y, width: right - x, height: 400 }, { size: large, weight: 900, font: d.look.heading, fill: d.spice, lineHeight: 0.94, tracking: -30 }, { pin: 'bottom-left', at: 0.42, in: { id: 'slide-up', seconds: 0.4 } }),
-        ...d.words('Title', title, { x, y, ...room }, letters, { pin: 'top-left', at: 0.56, in: { id: 'words', seconds: Math.min(1.2, 0.14 * wordCount(title) + 0.1) } }),
+        ...(d.first ? [d.ground('Background', d.look.dark)] : [{ ...sweep('Panel', d.spice, 0), until: 0.7 }, sweep('Background', d.look.dark, 0.12)]),
+        ...d.words('Number', number, { x: x - 6, y, width: right - x, height: 400 }, { size: large, weight: 900, font: d.look.heading, fill: d.spice, lineHeight: 0.94, tracking: -30 }, { pin: 'bottom-left', at: covered, in: { id: 'slide-up', seconds: 0.4 } }),
+        ...d.words('Title', title, { x, y, ...room }, letters, { pin: 'top-left', at: covered + 0.14, in: { id: 'words', seconds: Math.min(1.2, 0.14 * wordCount(title) + 0.1) } }),
       ],
     };
   },
@@ -468,8 +474,8 @@ export function basisOf(project: Project, seq: Sequence, clip: Clip, ready: Read
     const asset = project.assets[pieces.get(name)?.clip.assetId ?? ''];
     return asset ? [[name, asset]] : [];
   });
-  const { look = lookOf(givenBy(project)), clear = clearOf(project, seq, clip, scene) } = scene.scene ?? {};
-  return { look, clear, words: Object.fromEntries(words), pictures: Object.fromEntries(pictures) };
+  const { look = lookOf(givenBy(project)), clear = clearOf(project, seq, clip, scene), first = false } = scene.scene ?? {};
+  return { look, clear, first, words: Object.fromEntries(words), pictures: Object.fromEntries(pictures) };
 }
 
 /** A text on a scene. */

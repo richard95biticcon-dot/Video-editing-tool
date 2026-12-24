@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { changeCard, givenBy } from '../cards';
 import type { Size } from '../layout';
 import { basisOf, clearOf, lookOf, sceneParts, planScene, readyScene, READY_SCENES, samplesOf, sceneSeconds, textsInside, textsOn, type Basis, type ReadyScene, type SceneLook } from '../readyScenes';
-import { findClip, removeClip } from '../timeline';
+import { allClips, findClip, removeClip } from '../timeline';
 import type { Asset, Clip, Sequence } from '../types';
 import { sameShape } from '../versions';
 import { command, CommandError, type CommandContext } from './define';
@@ -15,8 +15,8 @@ import { copySequence } from './structure';
 function lay(ctx: CommandContext, ready: ReadyScene, frame: Pick<Sequence, 'width' | 'height' | 'fps'>, basis: Basis): { scene: Sequence; seconds: number } {
   if (!Object.values(basis.words).some((words) => words.trim())) throw new CommandError(`Nothing would be left to read on "${ready.name}".`, 'Fill in at least one of its texts.');
   const { seconds, runs = seconds, elements } = planScene(ready, frame, basis);
-  const { look, clear } = basis;
-  return { seconds, scene: layScene(ctx, { name: ready.name, scene: { id: ready.id, look, clear }, frame, seconds: runs }, elements.map((e) => sceneElement.parse(e))) };
+  const { look, clear, first } = basis;
+  return { seconds, scene: layScene(ctx, { name: ready.name, scene: { id: ready.id, look, clear, ...(first ? { first } : {}) }, frame, seconds: runs }, elements.map((e) => sceneElement.parse(e))) };
 }
 
 const plainData = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -34,7 +34,11 @@ type Change = Partial<Pick<Basis, 'words' | 'pictures'>> & { look?: Partial<Scen
 /** Lays a ready scene out again: for other words, another picture, other colours, or another shape of the frame. */
 function again(ctx: CommandContext, ready: ReadyScene, seq: Sequence, clip: Clip, scene: Sequence, frame: Size, change: Change): void {
   const old = basisOf(ctx.project, seq, clip, ready, scene);
-  const basis = { look: { ...old.look, ...change.look }, clear: clearOf(ctx.project, seq, clip, frame), words: { ...old.words, ...change.words }, pictures: { ...old.pictures, ...change.pictures } };
+  const basis: Basis = {
+    look: { ...old.look, ...change.look }, clear: clearOf(ctx.project, seq, clip, frame), words: { ...old.words, ...change.words }, pictures: { ...old.pictures, ...change.pictures },
+    // Its halves show one scene when it was cut.
+    first: [clip, ...allClips(seq).map((c) => c.clip)].some((c) => c.sequenceId === scene.id && c.start === 0),
+  };
   const [was, fresh] = [lay(ctx, ready, scene, old).scene, lay(ctx, ready, { ...frame, fps: scene.fps }, basis).scene];
   const [mine, before, after] = [sceneParts(scene), sceneParts(was), sceneParts(fresh)];
   const tracks = fresh.tracks.flatMap((track) => {
@@ -150,7 +154,7 @@ export const readySceneCommands = [
       const start = ctx.frames(input.at);
       const given = givenBy(project);
       const { scene, seconds } = lay(ctx, ready, seq, {
-        look: lookOf(given), clear: clearOf(project, seq, { start, duration: ctx.frames(input.duration ?? 4) }), words: { ...samplesOf(ready, given), ...input.words },
+        look: lookOf(given), clear: clearOf(project, seq, { start, duration: ctx.frames(input.duration ?? 4) }), first: start === 0, words: { ...samplesOf(ready, given), ...input.words },
         pictures: Object.fromEntries(Object.entries(input.pictures).map(([name, id]) => [name, ctx.asset(id)])),
       });
       const clip = layOver(ctx, scene, { start, duration: Math.max(1, ctx.frames(input.duration ?? seconds)), trackId: input.trackId });

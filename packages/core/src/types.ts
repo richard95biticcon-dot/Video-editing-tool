@@ -1152,6 +1152,8 @@ export interface SceneOrigin {
   look?: { light: string; dark: string; accent: string; heading: string; body: string };
   /** Where words could stand, clear of the captions and of the buttons of the apps: pixels from the middle of a frame whose short side is 1080. */
   clear?: { left: number; right: number; top: number; bottom: number };
+  /** The video begins with it: what covers the picture is there from the first frame, and does not come in over it. */
+  first?: boolean;
 }
 
 export interface Sequence {

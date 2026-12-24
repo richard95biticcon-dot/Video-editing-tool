@@ -39,7 +39,8 @@ export function elementScene(element: Element, { brand, product, width, height, 
   if (over === 'picture') act('add_clip', { assetId: 'after', at: 0, duration: element.seconds * 3, role: 'main', fit: 'cover' });
   if (element.page) act('add_text', { text: 'this part', y: 0, at: 0, duration: element.seconds, in: null, loop: null, style: { size: 150, weight: 800, fill: '#17181b', shadow: { enabled: false } } });
   if (element.sound) act('add_clip', { assetId: 'voice', at: 0, role: 'voice' });
-  const ids = element.build(act, { at: 0, seconds: element.seconds }, project, ['before', 'after']);
+  // One frame later than the picture, because what a video begins with does not come in over it.
+  const ids = element.build(act, { at: over === 'picture' ? 1 / RATE : 0, seconds: element.seconds }, project, ['before', 'after']);
   if (element.zoom) act('set_clip', { clipIds: ids, scale: element.zoom, x: 0, y: 0 });
   // What the brand and the product say can take longer to read than the samples do.
   const length = Math.max(...allClips(project.sequences.card!).filter(({ clip }) => ids.includes(clip.id)).map(({ clip }) => clipEnd(clip))) / RATE;
