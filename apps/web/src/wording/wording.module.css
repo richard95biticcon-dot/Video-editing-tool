@@ -1,0 +1,143 @@
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 12px;
+}
+.fields label {
+  font-size: 11px;
+  color: var(--text-3);
+}
+.ways {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 34px;
+  margin: 12px 0;
+}
+
+/* Of one height, so that the window does not jump while somebody types. */
+.list {
+  height: min(420px, 46vh);
+  margin: 0 -8px;
+  padding: 0 8px;
+  overflow: hidden auto;
+  scrollbar-gutter: stable;
+}
+.list section {
+  margin-bottom: 14px;
+}
+.list header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  background: var(--bg-1);
+}
+.list h3 {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.list header small {
+  color: var(--text-3);
+}
+.list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.list li {
+  display: grid;
+  grid-template-columns: 13px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--radius-s);
+}
+.list li:hover {
+  background: var(--bg-2);
+}
+.list input {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.list i {
+  display: grid;
+  color: var(--text-3);
+}
+.list li button {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto 12px;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 6px 5px 0;
+  text-align: left;
+}
+.list li small,
+.list li span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.list li small,
+.list li time {
+  font-size: 11px;
+  color: var(--text-3);
+}
+.list li time {
+  grid-column: 3;
+  font-variant-numeric: tabular-nums;
+}
+.list li svg {
+  grid-column: 4;
+}
+.list li button svg {
+  opacity: 0;
+  color: var(--text-3);
+}
+.list li:hover button svg,
+.list li button:focus-visible svg {
+  opacity: 1;
+}
+.list [data-off] span {
+  color: var(--text-3);
+}
+.list mark {
+  padding: 1px 2px;
+  border-radius: 3px;
+  background: var(--bg-4);
+  color: var(--text);
+}
+.list del {
+  color: var(--text-3);
+}
+.list ins {
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+.list > p {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 6px;
+  line-height: 1.45;
+  color: var(--text-3);
+}
+.list > p svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.sum {
+  margin-right: auto;
+  color: var(--text-3);
+}

@@ -1,4 +1,5 @@
 import { adNamed, clipEnd, footprintOf, sequenceDuration, timelineFormat, writeTimeline } from '@cutroom/core';
+import { PLATFORMS } from '@cutroom/core/marketing';
 import { describe, expect, it } from 'vitest';
 import { Film } from '../review/testing';
 import { PRESETS, presetOf, printLimits, shapeFor } from './presets';
@@ -387,6 +388,15 @@ describe('presets', () => {
     }
     expect(new Set(PRESETS.map((p) => p.id)).size).toBe(PRESETS.length);
     expect(presetOf('gone').id).toBe('post');
+  });
+
+  it('say which platform the check goes by', () => {
+    const known = PLATFORMS.map((p) => p.id);
+    expect(PRESETS.filter((p) => p.runsOn && !known.includes(p.runsOn)).map((p) => p.id)).toEqual([]);
+    expect(Object.fromEntries(PRESETS.filter((p) => p.group === 'platform').map((p) => [p.id, p.runsOn ?? null]))).toEqual({
+      tiktok: 'tiktok', reels: 'instagram', shorts: 'youtube', meta: 'meta', youtube: 'youtube', linkedin: 'linkedin', x: null, snapchat: 'snapchat', pinterest: 'pinterest',
+    });
+    expect(presetOf('post').runsOn).toBeUndefined();
   });
 
   it('know the limits of the platforms', () => {

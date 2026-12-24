@@ -18,7 +18,7 @@ import { wholeSequences, type Form, type OutFile } from './form';
 import { Moment } from './Moment';
 import { Notice } from './Notice';
 import { Options } from './Options';
-import { printLimits, printShapes, shapeFor, type Limits } from './presets';
+import { printLimits, printShapes, shapeFor, type Limits, type Preset } from './presets';
 import { lostIn } from './run';
 
 export function NewExport({ form, onClose }: { form: Form; onClose: () => void }) {
@@ -39,7 +39,7 @@ export function NewExport({ form, onClose }: { form: Form; onClose: () => void }
       {part === 'still' && files.length > 0 && <Moment form={form} />}
       {part === 'edit' && <Lost form={form} />}
       <Chapters form={form} />
-      {part === 'video' ? <Check files={files} onClose={onClose} /> : <Stops files={files} />}
+      {part === 'video' ? <Check files={files} preset={preset} onClose={onClose} /> : <Stops files={files} />}
       {part === 'captions' && <CaptionsFile form={form} />}
     </>
   );
@@ -195,23 +195,24 @@ const Stops = ({ files }: { files: OutFile[] }) => files.filter((f) => f.stop).m
 const CHECK = 'export-check';
 
 /** Beside the button that exports, because the list itself may lie below the edge of the window. */
-export function ToLookAt({ files }: { files: OutFile[] }) {
-  const reviews = useReviews(files.map((f) => f.seq.id));
+export function ToLookAt({ files, runsOn }: { files: OutFile[]; runsOn: string | undefined }) {
+  const reviews = useReviews(files.map((f) => f.seq.id), runsOn);
   const found = files.flatMap((f) => reviews.get(f.seq.id)?.open ?? []).filter((f) => f.severity !== 'tip').length;
   if (!found) return null;
   return <Button variant="ghost" icon={<TriangleAlert size={14} className={css.warn} />} onClick={() => document.getElementById(CHECK)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>{plural(found, 'thing')} to look at first</Button>;
 }
 
-function Check({ files, onClose }: { files: OutFile[]; onClose: () => void }) {
+function Check({ files, preset: { name, runsOn }, onClose }: { files: OutFile[]; preset: Preset; onClose: () => void }) {
   if (!files.length) return null;
   const [only] = files.length === 1 ? files : [];
   return (
     <section id={CHECK}>
       <div className={css.title}>
         <h4>Before it goes out</h4>
-        {only && <ReviewSummary sequenceId={only.seq.id} />}
+        {runsOn && <small>checked for {name}</small>}
+        {only && <ReviewSummary sequenceId={only.seq.id} runsOn={runsOn} />}
       </div>
-      {only ? <ReviewList sequenceId={only.seq.id} onJump={onClose} /> : <Several files={files} onClose={onClose} />}
+      {only ? <ReviewList sequenceId={only.seq.id} runsOn={runsOn} onJump={onClose} /> : <Several files={files} runsOn={runsOn} onClose={onClose} />}
     </section>
   );
 }
@@ -219,24 +220,24 @@ function Check({ files, onClose }: { files: OutFile[]; onClose: () => void }) {
 const RANK = ['blocker', 'problem', 'tip'];
 
 /** What needs a look comes first, and the first of it is open. A video keeps the place that it had when it came in, so that nothing jumps while somebody works through the list. */
-function Several({ files, onClose }: { files: OutFile[]; onClose: () => void }) {
-  const reviews = useReviews(files.map((f) => f.seq.id));
+function Several({ files, runsOn, onClose }: { files: OutFile[]; runsOn: string | undefined; onClose: () => void }) {
+  const reviews = useReviews(files.map((f) => f.seq.id), runsOn);
   const [places] = useState(() => new Map<string, number>());
   for (const { seq, stop } of files) if (!places.has(seq.id)) places.set(seq.id, stop ? 0 : (reviews.get(seq.id)?.open ?? []).reduce((worst, f) => Math.min(worst, RANK.indexOf(f.severity)), RANK.length));
   const sorted = files.toSorted((a, b) => places.get(a.seq.id)! - places.get(b.seq.id)!);
-  return sorted.map((f, i) => <Checked key={f.seq.id} file={f} first={!i && places.get(f.seq.id)! < 2} onClose={onClose} />);
+  return sorted.map((f, i) => <Checked key={f.seq.id} file={f} runsOn={runsOn} first={!i && places.get(f.seq.id)! < 2} onClose={onClose} />);
 }
 
-function Checked({ file: { seq, stop }, first, onClose }: { file: OutFile; first: boolean; onClose: () => void }) {
+function Checked({ file: { seq, stop }, runsOn, first, onClose }: { file: OutFile; runsOn: string | undefined; first: boolean; onClose: () => void }) {
   const [open, setOpen] = useState(!!stop || first);
   return (
     <div className={css.checked}>
       <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
         <b title={seq.name}>{seq.name}</b>
-        <ReviewSummary sequenceId={seq.id} />
+        <ReviewSummary sequenceId={seq.id} runsOn={runsOn} />
         <ChevronDown size={13} />
       </button>
-      {open && <ReviewList sequenceId={seq.id} onJump={onClose} />}
+      {open && <ReviewList sequenceId={seq.id} runsOn={runsOn} onJump={onClose} />}
     </div>
   );
 }

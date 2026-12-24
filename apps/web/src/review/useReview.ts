@@ -8,18 +8,19 @@ import { useProject, useProjectStore } from '../state/project';
 import { reviewSequence } from './check';
 import type { Finding } from './finding';
 
-const known = new WeakMap<Sequence, { reads: unknown[]; found: Finding[] }>();
+const known = new WeakMap<Sequence, Map<string, { reads: unknown[]; found: Finding[] }>>();
 
-/** Checks again only when something the rules read has changed, so a page with forty ads on it stays quick. */
-export function review(project: Project, sequenceId: string, transcripts: Transcripts, client: Client | null): Finding[] {
+/** Checks again only when something the rules read has changed, so a page with forty ads on it stays quick. `runsOn` is the one platform to go by. */
+export function review(project: Project, sequenceId: string, transcripts: Transcripts, client: Client | null, runsOn?: string): Finding[] {
   const seq = project.sequences[sequenceId];
   if (!seq) return [];
   const nested = seq.tracks.some((t) => t.clips.some((c) => c.sequenceId));
   const reads = [project.kind, project.assets, project.brand, client?.learned, project.fixes, project.bleep, project.ad, project.clip, project.activeSequenceId === sequenceId, nested && project.sequences, transcripts];
-  const last = known.get(seq);
+  const mine = known.get(seq) ?? new Map<string, { reads: unknown[]; found: Finding[] }>();
+  const last = mine.get(runsOn ?? '');
   if (last?.reads.every((value, i) => value === reads[i])) return last.found;
-  const found = reviewSequence(project, sequenceId, transcripts, undefined, lessonsOf(project.brand, client));
-  known.set(seq, { reads, found });
+  const found = reviewSequence(project, sequenceId, transcripts, undefined, lessonsOf(project.brand, client), runsOn);
+  known.set(seq, mine.set(runsOn ?? '', { reads, found }));
   return found;
 }
 
@@ -41,7 +42,7 @@ export interface Review {
   left: number;
 }
 
-export function useReviews(sequenceIds: string[]): Map<string, Review> {
+export function useReviews(sequenceIds: string[], runsOn?: string): Map<string, Review> {
   const project = useDeferredValue(useProject((p) => p));
   const transcripts = useDeferredValue(useProjectStore((s) => s.transcripts));
   const client = useProjectStore((s) => s.client);
@@ -51,12 +52,12 @@ export function useReviews(sequenceIds: string[]): Map<string, Review> {
   return useMemo(() => {
     const leave = new Set(ids);
     return new Map(wanted.split(' ').map((sequenceId) => {
-      const found = review(project, sequenceId, transcripts, client);
+      const found = review(project, sequenceId, transcripts, client, runsOn);
       // What stops an export cannot be waved through.
       const open = found.filter((f) => f.severity === 'blocker' || !leave.has(`${sequenceId}/${f.id}`));
       return [sequenceId, { open, left: found.length - open.length }];
     }));
-  }, [project, transcripts, client, ids, wanted]);
+  }, [project, transcripts, client, ids, wanted, runsOn]);
 }
 
-export const useReview = (sequenceId: string): Review => useReviews([sequenceId]).get(sequenceId)!;
+export const useReview = (sequenceId: string, runsOn?: string): Review => useReviews([sequenceId], runsOn).get(sequenceId)!;

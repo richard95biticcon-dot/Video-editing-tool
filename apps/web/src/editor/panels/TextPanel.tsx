@@ -1,6 +1,9 @@
+import { Replace } from 'lucide-react';
 import { BrandButton } from '../../brandkit';
-import { Panel, PanelTabs } from './parts';
 import { useProject } from '../../state/project';
+import { IconButton } from '../../ui';
+import { openWording } from '../../wording/store';
+import { Panel, PanelTabs } from './parts';
 import { IdeaList } from './text/IdeaList';
 import { StyleEditor } from './text/StyleEditor';
 import { StyleGrid } from './text/StyleGrid';
@@ -14,7 +17,10 @@ export function TextPanel() {
   const style = useProject((p) => p.textStyles?.[styling ?? '']);
   return (
     <Panel>
-      <PanelTabs label="Text" value={tab} options={TABS} onChange={(value) => setText({ tab: value, styling: null })}><BrandButton /></PanelTabs>
+      <PanelTabs label="Text" value={tab} options={TABS} onChange={(value) => setText({ tab: value, styling: null })}>
+        <IconButton size="sm" label="Find and replace words" shortcut="app.wording" icon={<Replace size={14} />} onClick={() => openWording()} />
+        <BrandButton />
+      </PanelTabs>
       {tab === 'ideas' ? <IdeaList /> : style ? <StyleEditor style={style} /> : <StyleGrid />}
     </Panel>
   );

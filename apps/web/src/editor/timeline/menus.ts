@@ -15,6 +15,7 @@ import { openSearch } from '../../search/store';
 import { switchTake } from '../../takes/clip';
 import { clipTakes } from '../../takes/entries';
 import type { MenuEntry } from '../../ui';
+import { openWording } from '../../wording/store';
 import { behindEntries } from '../behind';
 import { insideEntries } from '../inside';
 import { recordingEntries } from '../cameras/actions';
@@ -134,6 +135,7 @@ export function clipEntries(clip: Clip, track: Track, ids: string[]): MenuEntry[
     partEntries(own),
     splitEntry(own),
     titleEntry(clips),
+    !!clip.text && !many && { label: 'Find and replace its words…', shortcut: 'app.wording', run: () => openWording(clip.text!.text) },
     ...behindEntries(clips),
     ...insideEntries(clips),
     ...tidyEntries(clips),

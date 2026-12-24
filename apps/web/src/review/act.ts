@@ -10,21 +10,21 @@ import { ruleOf, type Finding } from './finding';
 import { NO_CAPTIONS } from './rules/captions';
 import { review } from './useReview';
 
-function findings(sequenceId: string): Finding[] {
+function findings(sequenceId: string, runsOn?: string): Finding[] {
   const { transcripts, client } = useProjectStore.getState();
-  return review(getProject(), sequenceId, transcripts, client);
+  return review(getProject(), sequenceId, transcripts, client, runsOn);
 }
 
 export const alike = (a: Finding, b: Finding): boolean => ruleOf(a) === ruleOf(b) && a.title === b.title && a.severity === b.severity;
 
-const canFix = (sequenceId: string, finding: Finding): boolean => findings(sequenceId).some((f) => f.fix && alike(f, finding));
+const canFix = (sequenceId: string, finding: Finding, runsOn?: string): boolean => findings(sequenceId, runsOn).some((f) => f.fix && alike(f, finding));
 
 /** Runs the fixes that are wanted on each of these sequences as one undo step. The sequence that was open stays open. */
-function fixOn(sequenceIds: readonly string[], finding: Finding, wanted: (found: Finding) => boolean): boolean {
+function fixOn(sequenceIds: readonly string[], finding: Finding, wanted: (found: Finding) => boolean, runsOn?: string): boolean {
   const open = getProject().activeSequenceId;
   const done = new Set<string>();
   // Looked up again each time: after a fix that cured two at once, the edits that were worked out before would hit something else.
-  const next = (id: string) => findings(id).find((f) => f.fix && !done.has(`${id}/${f.id}`) && wanted(f));
+  const next = (id: string) => findings(id, runsOn).find((f) => f.fix && !done.has(`${id}/${f.id}`) && wanted(f));
   if (!sequenceIds.some(next)) return false;
   const later: (() => void)[] = [];
   const worked = runTogether(finding.fix?.label ?? finding.title, (options) => {
@@ -43,18 +43,18 @@ function fixOn(sequenceIds: readonly string[], finding: Finding, wanted: (found:
   return worked;
 }
 
-/** Runs the fix of a finding, or of everything like it on this sequence. */
-export const applyFix = (sequenceId: string, finding: Finding, everywhere = false): boolean =>
-  fixOn([sequenceId], finding, (f) => f.id === finding.id || (everywhere && alike(f, finding)));
+/** Runs the fix of a finding, or of everything like it on this sequence. `runsOn` is the platform that was checked for, if it was only one. */
+export const applyFix = (sequenceId: string, finding: Finding, everywhere = false, runsOn?: string): boolean =>
+  fixOn([sequenceId], finding, (f) => f.id === finding.id || (everywhere && alike(f, finding)), runsOn);
 
 /** The other versions of a video that have the same fault, with a way to fix it. */
-export function othersWith(sequenceId: string, finding: Finding): string[] {
+export function othersWith(sequenceId: string, finding: Finding, runsOn?: string): string[] {
   const project = getProject();
   const seq = project.sequences[sequenceId];
-  return seq ? versionsOf(project, seq).filter(({ related, seq: { id } }) => related && canFix(id, finding)).map((v) => v.seq.id) : [];
+  return seq ? versionsOf(project, seq).filter(({ related, seq: { id } }) => related && canFix(id, finding, runsOn)).map((v) => v.seq.id) : [];
 }
 
-export const applyToOthers = (sequenceIds: readonly string[], finding: Finding): boolean => fixOn(sequenceIds, finding, (f) => alike(f, finding));
+export const applyToOthers = (sequenceIds: readonly string[], finding: Finding, runsOn?: string): boolean => fixOn(sequenceIds, finding, (f) => alike(f, finding), runsOn);
 
 /** Captions can only be written once the words are known. False when the person did not want to pay for that. */
 export async function writeCaptions(sequenceId: string): Promise<boolean> {

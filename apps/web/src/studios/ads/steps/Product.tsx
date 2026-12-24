@@ -9,6 +9,7 @@ import { YourProducts } from '../../../shelf';
 import { endLive, liveEdit, run } from '../../../state/project';
 import { MEDIA_TYPES, pickAndImport, reportImport } from '../../../state/uploads';
 import { Button, Dialog, IconButton, Menu, Select, TextArea, Tip } from '../../../ui';
+import { useTelling } from '../../../wording/telling';
 import { examplesOf } from '../craft/examples';
 import { gapsIn, isProof, shareKnown, textsIn, type ListField, type ProductField, type TextField } from '../craft/fields';
 import { asPeople, lower, spokenName } from '../craft/wording';
@@ -176,10 +177,14 @@ function Slot({ label, about, worth = 0, children }: { label: string; about?: Re
 
 const found = () => setOpen({ field: null });
 
+/** The videos say these too. Once they are others, the old words are looked for there. */
+const TOLD: ReadonlySet<ProductField> = new Set(['name', 'callIt', 'price', 'offer', 'occasion']);
+
 /** One line of text. `focus`: somebody was sent here. */
-function Line({ focus = false, className, ...rest }: ComponentProps<'input'> & { focus?: boolean }) {
+function Line({ focus = false, told = false, className, ...rest }: ComponentProps<'input'> & { focus?: boolean; told?: boolean }) {
   const cursor = useCursor<HTMLInputElement>(focus, found);
-  return <input ref={cursor} className={cx(css.input, className)} onBlur={endLive} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); e.stopPropagation(); }} {...rest} />;
+  const telling = useTelling(told ? String(rest.value) : '');
+  return <input ref={cursor} className={cx(css.input, className)} {...telling} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); e.stopPropagation(); }} {...rest} />;
 }
 
 function Section({ title, about, children }: { title: string; about: string; children: ReactNode }) {
@@ -201,7 +206,7 @@ function Facts({ product }: { product: Product }) {
   const like = examplesOf(product);
   const text = (field: TextField, label: string, placeholder: string, about?: ReactNode) => (
     <Slot label={label} about={about} worth={worth(field)}>
-      <Line focus={wanted === field} autoFocus={blank && field === 'name'} value={product[field] ?? ''} placeholder={placeholder} aria-label={label} onChange={(e) => edit(field, { [field]: e.target.value })} />
+      <Line focus={wanted === field} autoFocus={blank && field === 'name'} value={product[field] ?? ''} placeholder={placeholder} aria-label={label} onChange={(e) => edit(field, { [field]: e.target.value })} told={TOLD.has(field)} />
     </Slot>
   );
   const lines = (field: ListField, label: string, about: string) => (

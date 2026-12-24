@@ -1,6 +1,6 @@
 /** Everything the rules ask about a sequence, worked out once. */
 import {
-  DEFAULT_CAPTION_PRESET, SILENCE_DB, areaFor, captionPreset, cardPictures, clipEnd, exactFps, frameOfSourceTime, fromMoment, gainOf, heardTracks, lessonsOf, platformsFor, playedLoudness, positionOfSourceTime, runsAsAd, sequenceDuration, timelineWords,
+  DEFAULT_CAPTION_PRESET, SILENCE_DB, areaFor, captionPreset, cardPictures, clipEnd, exactFps, frameOfSourceTime, fromMoment, gainOf, heardTracks, lessonsOf, platformsFor, playedLoudness, positionOfSourceTime, runsAsAd, safeArea, sequenceDuration, timelineWords,
   visibleTracks,
   type Asset, type CaptionStyle, type Clip, type Lesson, type Project, type SafeArea, type Sequence, type TimelineWord, type Track, type Transcripts,
 } from '@cutroom/core';
@@ -89,11 +89,14 @@ export function usesOf(project: Project, seq: Sequence, depth = 0): Use[] {
   }));
 }
 
-export function readContext(project: Project, seq: Sequence, transcripts: Transcripts, now: number, lessons: readonly Lesson[] = lessonsOf(project.brand, null)): Context {
+export function readContext(whole: Project, seq: Sequence, transcripts: Transcripts, now: number, lessons: readonly Lesson[] = lessonsOf(whole.brand, null), runsOn?: string): Context {
+  const project = runsOn ? { ...whole, ad: { ...whole.ad, platforms: [runsOn] } } : whole;
   const rate = exactFps(seq.fps);
   const uses = usesOf(project, seq);
   const own = uses.filter((use) => use.outer === use.clip && use.assetId === use.clip.assetId);
-  const [platforms, area, ad] = [platformsFor(project, seq), areaFor(project, seq), runsAsAd(project, seq)];
+  const ad = runsAsAd(project, seq);
+  const platforms = runsOn ? [runsOn] : platformsFor(project, seq);
+  const area = runsOn ? safeArea(seq, platforms, !ad) : areaFor(project, seq);
   return {
     project, seq, transcripts, now, lessons, rate, uses, platforms, ad,
     end: sequenceDuration(seq),

@@ -11,6 +11,7 @@ import { getSequence, redoHere, saveNow, select, undoHere } from '../state/proje
 import { currentFrame, jumpToEdit, pause, seek, setLoop, shuttle, step, togglePlay, useTransport } from '../state/transport';
 import { openExport, setView, useView } from '../state/view';
 import { switchTake } from '../takes/clip';
+import { openWording } from '../wording/store';
 import {
   addMarker, addTransition, copy, cut, detachAudio, duplicate, extendToPlayhead, freeze, goToMark, markRange, nudge, paste, pasteAttributes, remove, selectAll, selectFromPlayhead,
   group, join, louder, nest, slip, split, swap, toggleClosedUp, toggleEnabled, toggleLink, toggleMuted, trimToPlayhead, ungroup, zoomToFit,
@@ -168,6 +169,7 @@ export const EDITOR_SHORTCUTS: Shortcut[] = [
 
 export const APP_SHORTCUTS: Shortcut[] = [
   { id: 'app.search', run: toggleSearch },
+  { id: 'app.wording', run: () => openWording() },
   { id: 'app.ask', run: () => {
     setView({ rightTab: 'copilot', copilotOpen: true });
     requestAnimationFrame(() => document.querySelector<HTMLElement>('[data-copilot-input]')?.focus());

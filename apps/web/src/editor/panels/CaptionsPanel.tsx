@@ -8,6 +8,7 @@ import { applyCaptionStyle, captionsIn, useShelf, wearsCaptions, YourCaptions } 
 import { toast } from '../../state/app';
 import { activeSequence, endLive, getProject, getSequence, liveEdit, run, runTogether, undo, useProject, useProjectStore, useSequence, type RunOptions } from '../../state/project';
 import { Button, ColorField, IconButton, Menu, Row, SliderNumber } from '../../ui';
+import { openWording } from '../../wording/store';
 import { openDub } from '../dub/work';
 import { addCaption, useNewCaption } from './captions/add';
 import css from './captions/captions.module.css';
@@ -90,6 +91,7 @@ export function CaptionsPanel() {
           align="end"
           trigger={<IconButton size="sm" label="More for captions" icon={<Ellipsis size={15} />} />}
           entries={[
+            { label: 'Find and replace words…', shortcut: 'app.wording', run: () => openWording() },
             { label: 'Write them again from the sound', run: again },
             { label: 'Import .srt or .vtt…', run: files.open },
             { label: 'Make this the look of new captions', run: usual },

@@ -1,5 +1,7 @@
 /** What a video says and shows, for whoever writes the text beside it. */
-import { asksForIt, cardTexts, headlineOf, saidLines, sentences, timelineWords, visibleTracks, type Clip, type Project, type Sequence, type Transcripts } from '@cutroom/core';
+import {
+  asksForIt, cardTexts, headlineOf, lessonsOf, requiredLines, saidLines, sentences, timelineWords, visibleTracks, type Clip, type Lesson, type Project, type Sequence, type Transcripts,
+} from '@cutroom/core';
 import { headlinesFrom } from '../studios/clips/finder';
 import { madeClips } from '../studios/clips/made';
 
@@ -10,13 +12,25 @@ export interface Subject {
   headline: string;
   /** What is said, sentence by sentence. */
   lines: string[];
-  /** The other words in the picture, in the order in which they come. Without captions, buttons and web addresses. */
+  /** The other words in the picture, in the order in which they come. Without captions, buttons, web addresses and small print. */
   shown: string[];
+  /** What has to stand in the picture and sells nothing, such as "Contains 180 mg caffeine per can". */
+  small: string[];
 }
 
-const plain = (text: string): string => text.replaceAll('*', '').replace(/\s+/g, ' ').trim();
+const PRICE = /[$€£¥]\s?\d|\d[.,]\d\d(?!\d)/;
+/** After one of these the sentence goes on in the next line: "Now only", "3 cans for". */
+const GOES_ON = /[,;:.!?–—-]$|\b(?:for|at|from|only|now|just|to|is|was|or|and|plus|than|of|with|save)$/i;
+/** On one line. Two prices below each other would run into one another: "$3.49 a can $13.50 for four". */
+const plain = (text: string): string => text.replaceAll('*', '').split('\n').map((line) => line.replace(/\s+/g, ' ').trim()).filter(Boolean)
+  .reduce((all, line) => `${all}${PRICE.test(all) && /^(?:[$€£¥]\s?)?\d/.test(line) && !GOES_ON.test(all) ? ',' : ''} ${line}`, '').trim();
 const same = (a: string, b: string): boolean => a.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '') === b.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
 const ADDRESS = /^(?:https?:\/\/)?[\w-]+(?:\.[\w-]+)+(?:\/\S*)?$/;
+const SMALL_PRINT = new RegExp([
+  /\bresults? (?:may |can |will )?(?:vary|differ)/, /\bterms\b.*\bapply/, /\bt&cs?\b/, /\bwhile (?:stocks?|supplies) lasts?/, /\bmay contain\b/, /\bnot (?:been )?evaluated\b/, /\bserving suggestion\b/,
+  /^contains?\b.*(?:\d|\b(?:caffeine|alcohol|nicotine|nuts|milk|gluten|soya?|allergens?|sul(?:f|ph)ites|sweeteners?)\b)/, /\b(?:drink|gamble|bet|play) responsibly\b/, /^(?:for |ages |adults )*(?:18|21)\s?\+(?: only)?$/,
+  /^based on an?\b.*\b(?:study|survey|test|trial)\b/, /\bn ?= ?\d/, /\b(?:dramati[sz]ation|simulated)\b/, /\bexclu(?:des|sions)\b/, /\bsee\b.*\bfor (?:details|terms)/, /\bconsult (?:a|your)\b/, /\bpaid partnership\b/,
+].map((one) => one.source).join('|'), 'i');
 
 /** A teaser is a line from further on, so it is not repeated. */
 function heardOn(project: Project, seq: Sequence, transcripts: Transcripts) {
@@ -34,18 +48,23 @@ function shownOn({ sequences }: Pick<Project, 'sequences'>, seq: Sequence, insid
   }).filter((text) => text.length > 1 && /\p{L}|\d/u.test(text));
 }
 
-export function subjectOf(project: Project, seq: Sequence, transcripts: Transcripts): Subject {
+/** The rules of the brand say which words every video has to show. The rest is known by how small print is written. */
+export function subjectOf(project: Project, seq: Sequence, transcripts: Transcripts, lessons: readonly Lesson[] = lessonsOf(project.brand, null)): Subject {
   const moment = madeClips(project).find((m) => m.sequence.id === seq.id || m.versions.some((v) => v.id === seq.id))?.moment;
   const said = heardOn(project, seq, transcripts);
   const over = headlineOf(seq)?.text?.text;
   const strongest = said.length ? headlinesFrom(saidLines(said), { from: 0, to: said.length - 1 }, 1)[0] : undefined;
-  const words = shownOn(project, seq);
+  const needed = requiredLines(lessons);
+  const isSmall = (text: string) => SMALL_PRINT.test(text) || needed.some((line) => same(line.text, text));
+  const all = shownOn(project, seq);
+  const words = all.filter((text) => !isSmall(text));
   const headline = plain(over ?? moment?.headline ?? '') || strongest || words.find((t) => !ADDRESS.test(t)) || '';
   return {
     recording: moment?.assetId ?? null,
     headline,
     lines: said.map((s) => s.text),
     shown: words.filter((text, i) => !same(text, headline) && !ADDRESS.test(text) && !(asksForIt(text) && text.split(' ').length < 5) && words.findIndex((t) => same(t, text)) === i),
+    small: all.filter((text, i) => isSmall(text) && all.findIndex((t) => same(t, text)) === i),
   };
 }
 

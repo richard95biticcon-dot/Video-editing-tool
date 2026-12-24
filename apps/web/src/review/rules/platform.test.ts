@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { reviewSequence } from '../check';
 import { Film, speech } from '../testing';
 
 const plain = (seconds: number, kind: 'clip' | 'ad' = 'clip'): Film => {
@@ -25,6 +26,27 @@ describe('length', () => {
     expect(plain(170).found('length')).toMatchObject([{ severity: 'tip', title: 'Longer than what usually works' }]);
     expect(plain(4).found('length')).toMatchObject([{ title: 'Very short' }]);
     expect(plain(30).found('length')).toEqual([]);
+  });
+});
+
+describe('one platform', () => {
+  const titlesFor = (film: Film, runsOn?: string) => reviewSequence(film.project, film.seq.id, film.transcripts, undefined, undefined, runsOn);
+
+  it('is all that counts when the file is made for it', () => {
+    const film = plain(30, 'ad');
+    film.run('set_sequence', { aspect: '4:5' });
+    film.run('set_ad_settings', { platforms: ['meta', 'tiktok'] });
+    expect(titlesFor(film).find((f) => f.id === 'no-slot')!.title).toBe('TikTok does not take this shape');
+    expect(titlesFor(film, 'meta').some((f) => f.id === 'no-slot')).toBe(false);
+    // The project itself is for as many platforms as before.
+    expect(film.project.ad.platforms).toEqual(['meta', 'tiktok']);
+  });
+
+  it('counts for a normal post as well', () => {
+    const film = plain(200);
+    expect(titlesFor(film).find((f) => f.id === 'too-long')!.detail).toContain('Instagram and YouTube Shorts');
+    expect(titlesFor(film, 'instagram').find((f) => f.id === 'too-long')!.detail).toMatch(/^Instagram takes/);
+    expect(titlesFor(film, 'tiktok').some((f) => f.id === 'too-long')).toBe(false);
   });
 });
 

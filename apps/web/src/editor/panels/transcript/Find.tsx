@@ -1,6 +1,7 @@
-import { ChevronDown, ChevronUp, Search, X } from 'lucide-react';
+import { ChevronDown, ChevronUp, Replace, Search, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { IconButton, Input } from '../../../ui';
+import { openWording } from '../../../wording/store';
 import { search, type Span, type SpokenWord } from './text';
 import css from './words.module.css';
 
@@ -48,6 +49,7 @@ export function FindBar({ query, setQuery, found, at, step, placeholder }: Findi
           <small role="status">{found.length ? `${at + 1} of ${found.length}` : 'Not said'}</small>
           <IconButton size="sm" label="Previous" icon={<ChevronUp size={13} />} disabled={!found.length} onClick={() => step(-1)} />
           <IconButton size="sm" label="Next" icon={<ChevronDown size={13} />} disabled={!found.length} onClick={() => step(1)} />
+          <IconButton size="sm" label="Find it in the whole project, and replace it" shortcut="app.wording" icon={<Replace size={13} />} onClick={() => openWording(query)} />
           <IconButton size="sm" label="Clear" icon={<X size={13} />} onClick={() => setQuery('')} />
         </span>
       )}

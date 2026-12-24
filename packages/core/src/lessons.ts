@@ -44,7 +44,7 @@ export interface RequiredLine {
   seconds: number;
 }
 
-const EVERYWHERE = /\b(?:in|on) (?:every|all|each) (?:the )?(?:videos?|ads?|films?|clips?|spots?)\b|\balways (?:show|include|add|put)\b|\b(?:must|has to|have to|needs? to) be (?:readable|legible|visible|seen|shown)\b/i;
+const EVERYWHERE = /\b(?:in|on) (?:every|all|each) (?:the )?(?:videos?|ads?|films?|clips?|spots?)\b|\b(?:every|all|each) (?:the )?(?:videos?|ads?|films?|clips?|spots?) (?:must|has to|have to|needs? to|should|shows?|carr(?:y|ies))\b|\balways (?:show|include|add|put)\b|\b(?:must|has to|have to|needs? to) be (?:readable|legible|visible|seen|shown)\b/i;
 const FORBIDDEN = /\b(?:never|not|no|don'?t)\b/i;
 const QUOTED = /["“„]([^"“”„]+)["“”]/g;
 const COUNTED = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];

@@ -18,12 +18,13 @@ const RULES: Rule[] = [...mediaRules, ...pictureRules, ...placeRules, ...titleRu
 
 /**
  * What a careful editor would point out before a video goes out, worst first. Reads only the document, so it is quick,
- * free and works offline. It cannot see the pictures themselves. `lessons` are those that hold, when some are kept with the client.
+ * free and works offline. It cannot see the pictures themselves. `lessons` are those that hold, when some are kept with the client. With `runsOn`
+ * it goes by one platform, whatever others the project is for.
  */
-export function reviewSequence(project: Project, sequenceId: string, transcripts: Transcripts, now = Date.now(), lessons?: readonly Lesson[]): Finding[] {
+export function reviewSequence(project: Project, sequenceId: string, transcripts: Transcripts, now = Date.now(), lessons?: readonly Lesson[], runsOn?: string): Finding[] {
   const seq = project.sequences[sequenceId];
   if (!seq) return [];
-  const context = readContext(project, seq, transcripts, now, lessons);
+  const context = readContext(project, seq, transcripts, now, lessons, runsOn);
   if (!context.end) return [{ id: 'empty', severity: 'blocker', area: 'media', title: 'This sequence is empty', detail: 'Put a clip on the timeline first.' }];
   // The timeline inside a scene is no film: it has no sound, no captions and no opening of its own.
   return worstFirst((seq.scene ? [...titleRules, ...insideRules] : RULES).flatMap((rule) => rule(context)));

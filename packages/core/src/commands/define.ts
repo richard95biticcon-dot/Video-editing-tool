@@ -46,6 +46,7 @@ export interface CommandDef<S extends z.ZodType = z.ZodType, R = unknown> {
 export interface Steps {
   /** As the edits so far have left it. */
   readonly project: Project;
+  readonly actor: Actor;
   readonly transcripts: Transcripts;
   /** What they have to say. Take out what means nothing to somebody who asked for the whole. */
   readonly notes: string[];
@@ -62,7 +63,7 @@ export function command<const N extends string, S extends z.ZodType, R>(def: Omi
  * along with every one of them: on a timeline that was only just made, nothing could tell what has moved. Inside of another edit they are all one.
  */
 export function inSteps<const N extends string, S extends z.ZodType, R>(def: Omit<CommandDef<S, R>, 'ai' | 'undoable' | 'name' | 'run'> & { name: N; ai?: boolean; undoable?: boolean; steps(step: Steps, input: z.output<S>): R }): CommandDef<S, R> & { name: N } {
-  return { ai: true, undoable: true, ...def, run: (ctx, input) => def.steps({ project: ctx.project, transcripts: ctx.transcripts, notes: ctx.notes, edit: (by) => by(ctx) }, input) };
+  return { ai: true, undoable: true, ...def, run: (ctx, input) => def.steps({ project: ctx.project, actor: ctx.actor, transcripts: ctx.transcripts, notes: ctx.notes, edit: (by) => by(ctx) }, input) };
 }
 
 /** Runs one command inside another, for the builders that assemble whole sequences. */

@@ -107,7 +107,7 @@ export function useForm(wanted: string[] | undefined): Form {
   const [made, setMade] = useState<string[]>([]);
   const preset = presetOf(presetId);
   const settings = useMemo((): ExportSettings => ({ ...preset.settings, ...changes, ...now }), [preset, changes, now]);
-  const reviews = useReviews(chosen);
+  const reviews = useReviews(chosen, preset.runsOn);
   const format = formatOf(settings.format);
   const encoders = ffmpeg?.encoders ?? NO_ENCODERS;
   const name = typed ?? patternFor(names, project.id);

@@ -53,7 +53,7 @@ interface Around {
 }
 
 /** The first line is the headline: it was chosen because it stops people. The rest is what is said, and what it is about. */
-export function draftPosts({ headline, lines, shown }: Omit<Subject, 'recording'>, { recording = lines.join(' '), topic = '', chapters = '' }: Around = {}): Posts {
+export function draftPosts({ headline, lines, shown }: Pick<Subject, 'headline' | 'lines' | 'shown'>, { recording = lines.join(' '), topic = '', chapters = '' }: Around = {}): Posts {
   const opening = end(headline.trim() || lines[0] || '');
   const said = (lines.length ? lines : shown.map(end)).filter((l) => l.split(' ').length > 3 && !opening.includes(l.replace(/[.!?]$/, '')));
   const tags = tagsFor(lines, recording, topic);
@@ -74,19 +74,20 @@ export function draftPosts({ headline, lines, shown }: Omit<Subject, 'recording'
 const OFFER = /[$€£¥]\s?\d|\d\s?(?:€|£|%)|\d[.,]\d\d\b|\b(?:free|save|off|sale|deal|until|ends|today|guaranteed?|refund|shipping|delivery|trial)\b/i;
 
 /** The text beside an ad that was put together by hand. Nothing is known but what it says and shows, so nothing else is claimed. */
-export function draftAd(place: PostPlace, { headline, lines, shown }: Omit<Subject, 'recording'>, brand = ''): PostText | null {
+export function draftAd(place: PostPlace, { headline, lines, shown }: Pick<Subject, 'headline' | 'lines' | 'shown'>, brand = ''): PostText | null {
   const offers = shown.filter((t) => OFFER.test(t));
   // The first line has just been heard, and the last one asks for a tap.
   const said = lines.slice(1).filter((l) => l.split(' ').length > 3 && !asksForIt(l));
   const points = shown.filter((t) => !offers.includes(t) && t.includes(' ') && !said.some((l) => overlap(t, l) > 0.5));
-  const reasons = [...said, ...points.map(end)];
+  // Where nobody speaks, its headline is the reason to look.
+  const reasons = [...(lines.length || !headline ? [] : [end(headline)]), ...said, ...points.map(end)];
   const bare = [...offers, ...points, headline].map((t) => t.replace(/[.]$/, '')).filter(Boolean);
   const fits = (most: number) => bare.find((t) => t.length <= most) ?? '';
   const { title = 0, most, shows = most } = place;
   if (place.id === 'snapchat') return fits(most) ? { title: brand.length <= title ? brand : '', text: fits(most) } : null;
   const closing = offers.map(end).join(' ');
   const text = most <= 100
-    ? upTo([...reasons, ...offers.map(end), end(headline)], most)
+    ? upTo([...new Set([...reasons, ...offers.map(end), end(headline)])], most)
     : [upTo(reasons, Math.min(shows, 200)) || cut(reasons[0] ?? end(headline), shows), closing].filter((part, i, all) => part.length > 1 && all.indexOf(part) === i).join('\n\n').slice(0, most);
   return text.length > 1 ? { title: title ? fits(title) : '', text } : null;
 }

@@ -2,6 +2,7 @@
 import { chapterList, chaptersOf, exactFps, runsAsAd, sequenceDuration, type Sequence } from '@cutroom/core';
 import { create } from 'zustand';
 import { ask, askCost, material } from '../ai/claude';
+import { lessonsNow } from '../brandkit/lessons';
 import type { PostPlace } from '../kit';
 import { clock, money, plural } from '../lib/format';
 import { hasKey, showError, toast } from '../state/app';
@@ -12,12 +13,13 @@ import { askForPosts, postsCost, type PostWish } from '../studios/ads/writer/pos
 import { about, POST_SYSTEM, postSchema } from '../studios/clips/prompts';
 import { chaptersIn, draftAd, draftPosts, LISTS_CHAPTERS, readPosts, withChapters, type Posts } from './drafts';
 import { placesFor } from './store';
-import { subjectOf } from './subject';
+import { subjectOf, type Subject } from './subject';
 
 /** The timelines that are being written about. */
 export const useWriting = create<{ ids: string[] }>(() => ({ ids: [] }));
 
 const wordsKnown = () => useProjectStore.getState().transcripts;
+const subjectNow = (seq: Sequence): Subject => subjectOf(getProject(), seq, wordsKnown(), lessonsNow());
 const secondsOf = (seq: Sequence): number => sequenceDuration(seq) / exactFps(seq.fps);
 /** Longer than this it is no clip but a whole episode, a talk or a lesson. */
 const LONG = 180;
@@ -30,7 +32,7 @@ export const chaptersFor = (seq: Sequence): string => chapterList(chaptersOf(seq
 
 function promptFor(seq: Sequence, places: readonly PostPlace[]): string {
   const { assets, name, clip, brand } = getProject();
-  const { recording, headline, lines, shown } = subjectOf(getProject(), seq, wordsKnown());
+  const { recording, headline, lines, shown } = subjectNow(seq);
   const old = places.flatMap((p) => (seq.posts?.[p.id]?.text ? `${p.id}: ${seq.posts[p.id]!.text}` : []));
   const [seconds, chapters] = [secondsOf(seq), chaptersFor(seq)];
   return [
@@ -48,7 +50,7 @@ async function postByClaude(seq: Sequence, places: readonly PostPlace[]): Promis
 }
 
 function postFromItself(seq: Sequence): Posts {
-  const subject = subjectOf(getProject(), seq, wordsKnown());
+  const subject = subjectNow(seq);
   const recording = subject.recording ? wordsKnown()[subject.recording]?.words.map((w) => w.text).join(' ') : undefined;
   return draftPosts(subject, { recording, topic: getProject().clip.topic, chapters: chaptersFor(seq) });
 }
@@ -57,15 +59,15 @@ function postFromItself(seq: Sequence): Posts {
 // Ads that were put together by hand. Those from the Ads studio are written there, see studios/ads/posts.ts.
 
 function wishFor(seq: Sequence): PostWish {
-  const { headline, lines, shown } = subjectOf(getProject(), seq, wordsKnown());
-  const said = [...lines.slice(1), ...(shown.length ? [`In the picture it also says: ${shown.join(' / ')}`] : [])];
+  const { headline, lines, shown, small } = subjectNow(seq);
+  const said = [...lines.slice(1), ...(shown.length ? [`In the picture it also says: ${shown.join(' / ')}`] : []), ...(small.length ? [`The small print in the picture: ${small.join(' / ')}`] : [])];
   return { project: getProject(), places: placesFor(seq), hooks: [lines[0] ?? headline], said: said.join('\n'), fields: [], before: seq.posts ?? {} };
 }
 
 /** The facts about the product where there are any, or else what the ad itself says. */
 function adFromItself(seq: Sequence, places: readonly PostPlace[]): Posts {
   const { ad, brand } = getProject();
-  const subject = subjectOf(getProject(), seq, wordsKnown());
+  const subject = subjectNow(seq);
   const facts = factsFor(ad);
   return Object.fromEntries(places.flatMap((place) => {
     const known = facts.benefits.length || facts.offer ? draftsFor(place, facts, { hooks: subject.lines.slice(0, 1), brand: brand.name, platforms: ad.platforms }) : [];

@@ -226,6 +226,7 @@ export const ACTIONS: readonly KeyAction[] = [
   ]),
   ...table('app', 'App', ['app'], [
     ['search', 'mod+k', 'Find anything the app can do', 'command palette search menu', { always: true }],
+    ['wording', 'mod+shift+f', 'Find and replace in the whole project', 'search change text words title caption price name brand typo spelling wrong everywhere all videos ads versions rename rewrite at once', { always: true }],
     ['ask', 'mod+j', 'Ask the AI', 'copilot chat claude', { always: true }],
     ['speak', 'mod+shift+space', 'Speak to the AI, and again to send it', 'copilot voice microphone dictate talk command', { always: true }],
     ['undo', 'mod+z', 'Undo', 'back revert'],

@@ -19,6 +19,8 @@ export interface Preset {
   group: 'video' | 'platform' | 'part';
   settings: ExportSettings;
   limits?: Limits;
+  /** The platform whose rules the check goes by. Left out, those that the project is for. */
+  runsOn?: string;
 }
 
 /** The limits of a few placements together: what any of them takes, and the size all of them take. */
@@ -30,7 +32,7 @@ function limitsOf(...ids: string[]): Limits {
 }
 
 const POST: ExportSettings = DEFAULTS;
-const platform = (id: string, name: string, about: string, limits: Limits): Preset => ({ id, name, about, group: 'platform', settings: POST, limits });
+const platform = (id: string, name: string, about: string, limits: Limits, runsOn: string | null = id): Preset => ({ id, name, about, group: 'platform', settings: POST, limits, ...(runsOn && { runsOn }) });
 
 export const PRESETS: readonly Preset[] = [
   { id: 'post', name: 'Ready to post', about: 'One file for every platform: MP4 with H.264, the best sound and picture they accept.', group: 'video', settings: POST },
@@ -40,12 +42,12 @@ export const PRESETS: readonly Preset[] = [
   { id: 'gif', name: 'GIF', about: 'For emails and chats. Keep it to a few seconds, as it gets large quickly.', group: 'video', settings: { ...DEFAULTS, format: 'gif', quality: 'standard', side: 480, every: 2 } },
 
   platform('tiktok', 'TikTok', 'Posts and In-Feed ads.', limitsOf('tiktok-infeed')),
-  platform('reels', 'Instagram Reels', 'Longer Reels are only shown to people who follow the account.', { ...limitsOf('ig-reels'), seconds: 180 }),
-  platform('shorts', 'YouTube Shorts', 'Upright and square videos up to 3 minutes count as Shorts.', { ...limitsOf('yt-shorts'), shapes: ['9:16', '4:5', '2:3', '1:1'] }),
+  platform('reels', 'Instagram Reels', 'Longer Reels are only shown to people who follow the account.', { ...limitsOf('ig-reels'), seconds: 180 }, 'instagram'),
+  platform('shorts', 'YouTube Shorts', 'Upright and square videos up to 3 minutes count as Shorts.', { ...limitsOf('yt-shorts'), shapes: ['9:16', '4:5', '2:3', '1:1'] }, 'youtube'),
   platform('meta', 'Meta ads', 'Facebook and Instagram, in feeds, Stories and Reels.', limitsOf('meta-reels', 'meta-stories', 'meta-ig-feed', 'meta-fb-feed', 'meta-square')),
   platform('youtube', 'YouTube', 'Normal videos and in-stream ads.', { shapes: ['16:9'], seconds: 43_200, megabytes: 262_144 }),
   platform('linkedin', 'LinkedIn', 'Posts and ads. Most people watch without sound, so keep the captions.', limitsOf('li-vertical', 'li-square', 'li-wide')),
-  platform('x', 'X', 'Accounts without Premium can post up to 2:20.', { shapes: null, seconds: 140, megabytes: 512 }),
+  platform('x', 'X', 'Accounts without Premium can post up to 2:20.', { shapes: null, seconds: 140, megabytes: 512 }, null),
   platform('snapchat', 'Snapchat', 'Single video ads and Spotlight.', limitsOf('snap-ad')),
   platform('pinterest', 'Pinterest', 'Video pins. Most people watch without sound.', limitsOf('pin-standard', 'pin-vertical')),
 

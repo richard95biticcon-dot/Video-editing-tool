@@ -17,6 +17,7 @@ import { clipLookCommands } from './clipLook';
 import { closest, CommandContext, CommandError, InputError, type Actor, type CommandDef, type CommandGroup, type Transcripts } from './define';
 import { editCommands } from './edit';
 import { graphicsCommands } from './graphics';
+import { replaceCommands } from './replaceWords';
 import { findingCommands } from './finding';
 import { takeFirstShot } from './firstShot';
 import { headlineCommands } from './headline';
@@ -85,7 +86,7 @@ import { voiceFirstCommands } from './voiceFirst';
 import { joinCommands } from './join';
 import { wholeCommands } from './whole';
 
-const ALL = [...editCommands, ...speedCommands, ...lookCommands, ...graphicsCommands, ...stageCommands, ...structureCommands, ...nestingCommands, ...smartCommands, ...framingCommands, ...libraryCommands, ...findingCommands, ...studioCommands, ...buildCommands, ...renewCommands, ...shelfCommands, ...cardCommands, ...fillCommands, ...resultCommands, ...versionCommands, ...toolCommands, ...joinCommands, ...seeingCommands, ...recordCommands, ...wordCommands, ...paperCommands, ...passageCommands, ...soundCommands, ...busCommands, ...cameraCommands, ...voiceFirstCommands, ...pieceCommands, ...splitScreenCommands, ...noteCommands, ...compareCommands, ...alternateCommands, ...partCommands, ...styleCommands, ...behindCommands, ...layerCommands, ...maskCommands, ...surfaceCommands, ...musicCommands, ...studioVoiceCommands, ...coverCommands, ...markCommands, ...routeCommands, ...stickerCommands, ...signOffCommands, ...repairCommands, ...onwardCommands, ...ambienceCommands, ...paceCommands, ...montageCommands, ...swapCommands, ...swapLineCommands, ...wholeCommands, ...outlineCommands, ...borrowedCommands, ...dubCommands, ...recordedCommands, ...lessonCommands, ...sceneCommands, ...readySceneCommands, ...timelineCommands, ...whoCommands, ...headlineCommands, ...clipLookCommands, ...renewClipCommands, ...captionByHandCommands, ...lateWordCommands] as const;
+const ALL = [...editCommands, ...speedCommands, ...lookCommands, ...graphicsCommands, ...replaceCommands, ...stageCommands, ...structureCommands, ...nestingCommands, ...smartCommands, ...framingCommands, ...libraryCommands, ...findingCommands, ...studioCommands, ...buildCommands, ...renewCommands, ...shelfCommands, ...cardCommands, ...fillCommands, ...resultCommands, ...versionCommands, ...toolCommands, ...joinCommands, ...seeingCommands, ...recordCommands, ...wordCommands, ...paperCommands, ...passageCommands, ...soundCommands, ...busCommands, ...cameraCommands, ...voiceFirstCommands, ...pieceCommands, ...splitScreenCommands, ...noteCommands, ...compareCommands, ...alternateCommands, ...partCommands, ...styleCommands, ...behindCommands, ...layerCommands, ...maskCommands, ...surfaceCommands, ...musicCommands, ...studioVoiceCommands, ...coverCommands, ...markCommands, ...routeCommands, ...stickerCommands, ...signOffCommands, ...repairCommands, ...onwardCommands, ...ambienceCommands, ...paceCommands, ...montageCommands, ...swapCommands, ...swapLineCommands, ...wholeCommands, ...outlineCommands, ...borrowedCommands, ...dubCommands, ...recordedCommands, ...lessonCommands, ...sceneCommands, ...readySceneCommands, ...timelineCommands, ...whoCommands, ...headlineCommands, ...clipLookCommands, ...renewClipCommands, ...captionByHandCommands, ...lateWordCommands] as const;
 
 type Def = (typeof ALL)[number];
 export type CommandName = Def['name'];
@@ -179,7 +180,7 @@ function carryOut(project: Project, def: CommandDef, input: unknown, options: Ru
     done.copied = new Set([...done.copied, ...next.copied]);
     return output;
   };
-  const output = def.steps ? def.steps({ get project() { return done.project; }, transcripts: options.transcripts ?? {}, notes: done.notes, edit }, wanted) : edit((ctx) => def.run(ctx, wanted));
+  const output = def.steps ? def.steps({ get project() { return done.project; }, actor: options.actor ?? 'human', transcripts: options.transcripts ?? {}, notes: done.notes, edit }, wanted) : edit((ctx) => def.run(ctx, wanted));
   done.project = markWork(project, done.project, { now: how.now, copied: done.copied, work: def.undoable && !EVERYWHERE.has(def.name) });
   const behind = behindNews(project, done.project);
   const [patches, inverse] = patchesBetween(project, done.project);

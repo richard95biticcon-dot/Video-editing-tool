@@ -37,6 +37,7 @@ import { closeProject, openProject, resolveConflict, useProjectStore } from './s
 import { setView, useView } from './state/view';
 import { TakesHost } from './takes/Takes';
 import { Button, Dialog, Empty, OverlayProvider, Spinner, Splitter, Toasts } from './ui';
+import { useWording } from './wording/store';
 import css from './shell/shell.module.css';
 
 const AdsStudio = lazy(() => import('./studios/ads/AdsStudio').then((m) => ({ default: m.AdsStudio })));
@@ -44,6 +45,7 @@ const ClipsStudio = lazy(() => import('./studios/clips/ClipsStudio').then((m) =>
 const HelpDialog = lazy(() => import('./help/HelpDialog').then((m) => ({ default: m.HelpDialog })));
 const PostingHost = lazy(() => import('./posting/PostingDialog').then((m) => ({ default: m.PostingHost })));
 const SettingsDialog = lazy(() => import('./settings/SettingsDialog').then((m) => ({ default: m.SettingsDialog })));
+const WordingDialog = lazy(() => import('./wording/WordingDialog').then((m) => ({ default: m.WordingDialog })));
 
 export function App() {
   const route = useRoute();
@@ -86,6 +88,7 @@ function ProjectPage({ id, mode }: { id: string; mode: Mode }) {
   const name = useProjectStore((s) => s.project?.name);
   const open = useProjectStore((s) => s.project?.id === id);
   const posting = usePosting((s) => s.sequenceId !== null);
+  const wording = useWording((s) => s.open);
 
   useLayoutEffect(() => useProjectStore.setState({ inEditor: mode === 'edit' }), [mode]);
   useEffect(() => {
@@ -129,6 +132,7 @@ function ProjectPage({ id, mode }: { id: string; mode: Mode }) {
       <CoverHost />
       <VersionsHost />
       {posting && <Suspense><PostingHost /></Suspense>}
+      {wording && <Suspense><WordingDialog /></Suspense>}
       <TableHost />
       <CutOutHost />
       <CastingHost />

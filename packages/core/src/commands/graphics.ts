@@ -1,14 +1,12 @@
 /** Titles, shapes, colour cards, adjustment layers and captions. */
 import { z } from 'zod';
-import { swapper, unstarred } from '../accents';
 import { letterWidth, sizeInRoom, widthForWords } from '../boxes';
 import { clearPlace, takenBy } from '../clearPlace';
 import { brandedCaptions, captionChoice, captionsFor, chooseCaptions, followBrand, pickedOut } from '../captionLook';
 import { CAPTION_PRESETS, captionFixes, captionPreset, correctCaption, goWithPicture, inkOn, pageWords, readingTime, retimeWords, rewordCaption, wordsText } from '../captions';
-import { changeCard, rewriteCard } from '../cards';
 import { contrast } from '../contrast';
 import { makeClip } from '../defaults';
-import { changeMark, DRAWN, drawnMark, SHAPE_NAMES } from '../drawn';
+import { changeMark, DRAWN, SHAPE_NAMES } from '../drawn';
 import { dresser, keepWords } from '../dress';
 import { hasField, patternAfter } from '../fill';
 import { shotStarts } from '../glimpses';
@@ -25,7 +23,7 @@ import { DEFAULT_TEXT_STYLE, LOWER_THIRD, SMALL_PRINT, TITLE_PRESETS, mergeStyle
 import { framesToSeconds } from '../time';
 import { clearRange, clipEnd, insertClip, removeClip } from '../timeline';
 import { titleStyles } from '../titleStyles';
-import { correctedWords, needsFix, timelineWords, withSpelling, type TimelineWord } from '../transcripts';
+import { correctedWords, needsFix, timelineWords, type TimelineWord } from '../transcripts';
 import type { CaptionChoice, CaptionContent, CaptionStyle, CaptionWord, Clip, ShapeContent, TextStyle, TitleStyle, Track, TranscriptWord } from '../types';
 import { clone } from '../util';
 import { fileOf, voicedCaptions } from '../voiced';
@@ -301,7 +299,7 @@ export function captionRoom({ seq }: CommandContext, track: Track, start: number
 }
 
 /** Gives a title other words. It is called by them, and stays in the room it was given. */
-function retitle({ seq }: CommandContext, clip: Clip, text: string): void {
+export function retitle({ seq }: CommandContext, clip: Clip, text: string): void {
   const { pattern, text: before } = clip.text!;
   if (pattern) clip.text!.pattern = patternAfter(pattern, before, text);
   clip.text!.text = text;
@@ -725,51 +723,6 @@ export const graphicsCommands = [
         }
       }
       return { words: next.size };
-    },
-  }),
-
-  command({
-    name: 'replace_words', title: 'Find and replace', group: 'text',
-    description: 'Finds and replaces wording across captions, titles and graphics, for example to fix how a brand name was transcribed.',
-    input: z.object({ find: z.string().min(1).max(200), replace: z.string().max(200), captions: z.boolean().default(true), titles: z.boolean().default(true), remember: z.boolean().default(false).describe('Also write it this way in every future transcript and caption of this project. Use it for names.') }),
-    run(ctx, input) {
-      let count = 0;
-      const swap = swapper(input.find, input.replace, () => count++);
-      // The words of captions are coloured one by one, without stars.
-      const [find, write] = [unstarred(input.find), unstarred(input.replace)];
-      const swapSaid = swapper(find, write, () => count++);
-      // Both halves of a scene that was cut show the same one.
-      const scenes = new Set<string>();
-      for (const track of ctx.editableTracks()) {
-        for (const clip of track.clips) {
-          if (input.titles && clip.text) {
-            const next = swap(clip.text.text);
-            if (next !== clip.text.text) retitle(ctx, clip, next);
-          }
-          if (input.titles && clip.card) changeCard(clip, (card) => rewriteCard(card, swap));
-          if (input.titles && clip.sequenceId && !scenes.has(clip.sequenceId)) {
-            onScenes.rewrite?.(ctx, clip, swap);
-            scenes.add(clip.sequenceId);
-          }
-          if (input.captions && clip.caption) {
-            const old = wordsText(clip.caption.words);
-            const next = swapSaid(old);
-            if (next !== old) {
-              clip.caption.words = retimeWords(clip.caption.words, next);
-              clip.name = next;
-            }
-          }
-        }
-      }
-      if (input.remember && write.trim()) ctx.project.brand.spellings = withSpelling(ctx.project.brand.spellings, find, write);
-      if (!count && !input.remember) {
-        const titles = input.titles && ctx.actor === 'ai' ? ctx.seq.tracks.flatMap((t) => t.clips.flatMap((c) => c.text?.text ?? [])) : [];
-        throw new CommandError(
-          `"${input.find}" does not appear in ${[input.captions && 'captions', input.titles && 'titles'].filter(Boolean).join(' or ')}.`,
-          titles.length ? `The titles say: ${titles.slice(0, 12).map((text) => `"${text.replace(/\s+/g, ' ').slice(0, 80)}"`).join(', ')}.` : '',
-        );
-      }
-      return { replaced: count };
     },
   }),
 ];

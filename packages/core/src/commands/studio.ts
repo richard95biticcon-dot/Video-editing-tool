@@ -134,6 +134,14 @@ const keepRecording = (ctx: CommandContext, idea: AdHook | ScriptBeat, v: { asse
   else if (newWords && idea.jobId) idea.rewritten = true;
 };
 
+/** Lines of the plan that have other words now. Returns how many of them lost the voice that says the old ones. */
+export function reworded(ctx: CommandContext, ideas: readonly (AdHook | ScriptBeat)[]): number {
+  const voiced = ideas.filter((idea) => idea.voAssetId && !isSpokenInShot(idea)).length;
+  for (const idea of ideas) keepRecording(ctx, idea, {}, true);
+  for (const s of ctx.project.ad.scripts) if (s.beats.some((b) => ideas.some((idea) => idea.id === b.id))) s.seconds = total(ctx, s);
+  return voiced;
+}
+
 const FILMED = 'When the line is spoken in the shot itself, give the same file as assetId and voAssetId: the shot then keeps its sound, gets captions, and is shown from sourceIn until sourceOut.';
 const recorded = {
   sourceOut: z.number().min(0).nullable().optional().describe('Where the line ends in a shot in which it is spoken, in seconds of the file.'),

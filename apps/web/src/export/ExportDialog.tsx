@@ -94,7 +94,7 @@ function FilesEntry({ on, onClick }: { on: boolean; onClick: () => void }) {
 }
 
 /** What to expect, and the button that starts it. */
-function Start({ form: { files, impossible, settings, format } }: { form: Form }) {
+function Start({ form: { preset, files, impossible, settings, format } }: { form: Form }) {
   const known = useKept((s) => !!s.experience[kindOf(settings)]);
   const ready = files.filter((f) => !f.stop);
   const size = ready.reduce((sum, f) => sum + (f.expected?.bytes ?? 0), 0);
@@ -109,7 +109,7 @@ function Start({ form: { files, impossible, settings, format } }: { form: Form }
           </Tip>
         ))}
       </span>
-      {format.part === 'video' && !reason && <ToLookAt files={ready} />}
+      {format.part === 'video' && !reason && <ToLookAt files={ready} runsOn={preset.runsOn} />}
       {impossible && <Button size="lg" variant="ghost" onClick={() => openSettings('general')}>How to get it</Button>}
       <Button type="submit" form={FORM} variant="primary" size="lg" disabled={!!reason}>{ready.length > 1 ? `Export ${ready.length} files` : 'Export'}</Button>
     </>

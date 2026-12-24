@@ -28,6 +28,17 @@ describe('what a video says and shows', () => {
     expect(subjectOf(project, open(project), transcripts).shown).toEqual(['Fresh every morning', 'Free delivery until 31 January']);
   });
 
+  it('tells small print from what is said for it, and keeps two prices below each other apart', () => {
+    let project = edit(makeProject('Cans', 'ad'), 'set_brand', { name: 'Brisk' });
+    project = edit(project, 'set_learned', { learned: [{ id: 'les_1', text: 'Every ad must show "Steeped in small batches here" for two seconds.', at: 1 }] });
+    const lines = ['Coffee that *waits*\nfor you', '$3.49 a can\n$13.50 for a pack of four', 'Pack of 4 for\n$13.50', 'Contains 180 mg caffeine per can', 'Contains real vanilla', 'Results may vary.', 'Steeped in small batches here'];
+    for (const [i, text] of lines.entries()) project = edit(project, 'add_text', { text, at: i * 2, duration: 2 });
+    expect(subjectOf(project, open(project), {})).toMatchObject({
+      headline: 'Coffee that waits for you', shown: ['$3.49 a can, $13.50 for a pack of four', 'Pack of 4 for $13.50', 'Contains real vanilla'],
+      small: ['Contains 180 mg caffeine per can', 'Results may vary.', 'Steeped in small batches here'],
+    });
+  });
+
   it('finds the other shapes of the same video, and not what was cut out of it', () => {
     let project = talk();
     const first = open(project).id;
@@ -91,7 +102,8 @@ describe('drafts for an ad made by hand', () => {
   });
 
   it('need no voice, and nothing is made up for an empty one', () => {
-    expect(draftAd(place('facebook'), { headline: 'Cold brew, ready', lines: [], shown: ['Steeped for 18 hours'] })).toEqual({ title: 'Steeped for 18 hours', text: 'Steeped for 18 hours.' });
+    expect(draftAd(place('facebook'), { headline: 'Cold brew, ready', lines: [], shown: ['Steeped for 18 hours'] })).toEqual({ title: 'Steeped for 18 hours', text: 'Cold brew, ready. Steeped for 18 hours.' });
+    expect(draftAd(place('tiktok'), { headline: 'Cold brew, ready', lines: [], shown: ['$3.49 a can'] })!.text).toBe('Cold brew, ready. $3.49 a can.');
     expect(draftAd(place('facebook'), { headline: 'Cold brew, ready', lines: [], shown: [] })).toEqual({ title: 'Cold brew, ready', text: 'Cold brew, ready.' });
     expect(draftAd(place('facebook'), { headline: '', lines: [], shown: [] })).toBeNull();
   });

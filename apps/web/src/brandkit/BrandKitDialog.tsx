@@ -9,6 +9,7 @@ import { YourBrands } from '../shelf';
 import { showError, toast } from '../state/app';
 import { endLive, getProject, liveEdit, run, useProject } from '../state/project';
 import { Button, Chips, ColorField, Dialog, Field, IconButton, Input, Select, TextArea } from '../ui';
+import { useTelling } from '../wording/telling';
 import { useBrandKit } from './BrandButton';
 import css from './brandkit.module.css';
 import { brandPalette, readLogoColors } from './colors';
@@ -42,14 +43,15 @@ export function BrandKitDialog({ open, onClose }: { open: boolean; onClose: () =
 
 function Kit() {
   const brand = useProject((p) => p.brand);
+  const [ofName, ofSite] = [useTelling(brand.name), useTelling(brand.website)];
   return (
     <div className={css.kit}>
       <div className={css.form}>
         <YourBrands />
         <Part title="Name and logo">
           <div className={css.pair}>
-            <Field label="Brand name">{(id) => <Input id={id} value={brand.name} maxLength={200} placeholder="What it says above your shop" onChange={(e) => saveLive({ name: e.target.value })} onBlur={endLive} />}</Field>
-            <Field label="Website">{(id) => <Input id={id} value={brand.website} maxLength={500} placeholder="yourshop.com" onChange={(e) => saveLive({ website: e.target.value })} onBlur={endLive} />}</Field>
+            <Field label="Brand name">{(id) => <Input id={id} value={brand.name} maxLength={200} placeholder="What it says above your shop" onChange={(e) => saveLive({ name: e.target.value })} {...ofName} />}</Field>
+            <Field label="Website">{(id) => <Input id={id} value={brand.website} maxLength={500} placeholder="yourshop.com" onChange={(e) => saveLive({ website: e.target.value })} {...ofSite} />}</Field>
           </div>
           <AssetSlot label="Logo" kinds={['image']} role="logo" hint="A PNG or SVG with a see-through background works best" value={brand.logoAssetId} onChange={(logoAssetId) => save({ logoAssetId })} />
         </Part>

@@ -122,6 +122,8 @@ export { spokenCards, spokenNumbers, type SpokenCard, type SpokenNumber } from '
 export * from './versions';
 export { changesIn, derivedFrom, hasResults, holdsWork, whyNotBuilt, type Change } from './built';
 export * from './fill';
+export { piecesAround, unstarred } from './accents';
+export { writtenPlaces, type WrittenIn, type WrittenOn, type WrittenPlace } from './written';
 export * from './results';
 export * from './fft';
 export * from './cutsound';

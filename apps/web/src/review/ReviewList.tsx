@@ -33,14 +33,14 @@ function grouped(findings: Finding[]): Finding[][] {
 
 const SHOWN = 3;
 
-/** `onJump` is called when the person goes to a spot on the timeline, so a window around the list can close. */
-export function ReviewList({ sequenceId, onJump }: { sequenceId: string; onJump?: () => void }) {
-  const { open, left } = useReview(sequenceId);
+/** `onJump` is called when the person goes to a spot on the timeline, so a window around the list can close. `runsOn` is the one platform to go by. */
+export function ReviewList({ sequenceId, runsOn, onJump }: { sequenceId: string; runsOn?: string | undefined; onJump?: () => void }) {
+  const { open, left } = useReview(sequenceId, runsOn);
   const [fixed, setFixed] = useState<{ finding: Finding; entry: number | undefined; others: string[] } | null>(null);
   const newest = useProjectStore((s) => s.history.past.at(-1)?.id);
   const done = (finding: Finding, others: string[]) => setFixed({ finding, others, entry: useProjectStore.getState().history.past.at(-1)?.id });
   const fix = (finding: Finding, everywhere: boolean) => {
-    if (applyFix(sequenceId, finding, everywhere)) done(finding, othersWith(sequenceId, finding));
+    if (applyFix(sequenceId, finding, everywhere, runsOn)) done(finding, othersWith(sequenceId, finding, runsOn));
   };
   return (
     <div className={css.list}>
@@ -49,7 +49,7 @@ export function ReviewList({ sequenceId, onJump }: { sequenceId: string; onJump?
           <CircleCheck size={14} />
           <span>Done: {fixed.finding.fix!.label}</span>
           {fixed.others.length > 0 && (
-            <Button size="sm" onClick={() => { if (applyToOthers(fixed.others, fixed.finding)) done(fixed.finding, []); }}>Also in {plural(fixed.others.length, 'other version')}</Button>
+            <Button size="sm" onClick={() => { if (applyToOthers(fixed.others, fixed.finding, runsOn)) done(fixed.finding, []); }}>Also in {plural(fixed.others.length, 'other version')}</Button>
           )}
           <Button size="sm" variant="ghost" icon={<Undo2 size={13} />} onClick={undo}>Undo</Button>
         </div>
@@ -115,8 +115,8 @@ function WriteCaptions({ onWrite }: { onWrite: () => Promise<unknown> }) {
 const count = (findings: Finding[], severity: Severity): number => findings.filter((f) => f.severity === severity).length;
 
 /** "2 problems, 1 tip" with the icon of the worst. */
-export function ReviewSummary({ sequenceId }: { sequenceId: string }) {
-  const { open } = useReview(sequenceId);
+export function ReviewSummary({ sequenceId, runsOn }: { sequenceId: string; runsOn?: string | undefined }) {
+  const { open } = useReview(sequenceId, runsOn);
   const [blockers, problems, tips] = [count(open, 'blocker'), count(open, 'problem'), count(open, 'tip')];
   const parts = [blockers && `${blockers} to fix first`, problems && plural(problems, 'problem'), tips && plural(tips, 'tip')].filter(Boolean);
   return (
