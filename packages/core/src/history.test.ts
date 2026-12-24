@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Editor } from './commands/testing';
-import { emptyHistory, nextOn, record, redo, undo, withoutLeftovers, withOpen, type History } from './history';
+import { emptyHistory, lasting, nextOn, record, redo, STEPS_LAST_MS, undo, withoutLeftovers, withOpen, type History } from './history';
 import { runCommand } from './commands';
 import { logOf } from './log';
 import { timelinesOf } from './timeline';
@@ -249,5 +249,48 @@ describe('undo on the timeline that is open', () => {
     expect(logOf(p.history).map(({ title, where }) => [title, where])).toEqual([
       ['Add text', undefined], ['Sequence settings', undefined], ['New sequence', '"Second"'], ['Add text', '"Second"'], ['Add text', '"First"'],
     ]);
+  });
+});
+
+describe('what is kept of the steps for the next time', () => {
+  const now = 1_800_000_000_000;
+  const step = (id: number, days: number, changes = 1): History['past'][number] => {
+    const patches = Array.from({ length: changes }, () => ({ op: 'set' as const, path: ['name'], value: 'x' }));
+    return { id, title: `Step ${id}`, actor: 'human', at: now - days * 86_400_000, count: 1, patches, inverse: patches, parts: ['name'], whole: [], on: [] };
+  };
+  const ids = (steps: History['past']) => steps.map(({ id }) => id);
+
+  it('is all of it, and the lines of what came before', () => {
+    const before = [{ at: now - 9e8, title: 'Long ago', actor: 'human' as const }];
+    expect(lasting({ past: [step(1, 2), step(2, 1)], future: [step(3, 0)], nextId: 4, before }, now)).toEqual({ past: [step(1, 2), step(2, 1)], future: [step(3, 0)], nextId: 4, before, forgot: true });
+  });
+
+  it('leaves out what is too old: the files that such a step removed are gone for good soon', () => {
+    const kept = lasting({ past: [step(1, 8), step(2, 6), step(3, 5), step(4, 0)], future: [], nextId: 5 }, now);
+    expect([ids(kept.past), kept.before?.map(({ title }) => title)]).toEqual([[3, 4], ['Step 1', 'Step 2']]);
+    expect(STEPS_LAST_MS).toBe(6 * 86_400_000);
+  });
+
+  it('leaves out the oldest when it is too much, and never one in between', () => {
+    const kept = lasting({ past: [step(1, 0), step(2, 0, 60_000), step(3, 0), step(4, 0, 50_000)], future: [step(5, 0)], nextId: 6 }, now);
+    expect([ids(kept.past), ids(kept.future), kept.before?.length]).toEqual([[3, 4], [5], 2]);
+  });
+
+  it('is only undone from then on: nothing new is folded into it', () => {
+    const e = new Editor();
+    const move = (options: Partial<Parameters<typeof record>[2]>) => {
+      const result = runCommand(e.project, 'add_text', { text: 'Hi', at: 0 });
+      Object.assign(e, { project: result.project, history: record(e.history, result, { actor: 'human', now, ...options }) });
+    };
+    move({ group: 'h1' });
+    move({ group: 'h1' });
+    expect(e.history.past.map(({ count }) => count)).toEqual([2]);
+    e.history = { ...e.history, past: e.history.past.map((one) => ({ ...one, kept: true })) };
+    move({ group: 'h1' });
+    move({ group: 'h1' });
+    expect(e.history.past.map(({ count }) => count)).toEqual([2, 2]);
+    back(e);
+    back(e);
+    expect(e.seq.tracks.flatMap((t) => t.clips)).toEqual([]);
   });
 });

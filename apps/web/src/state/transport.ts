@@ -4,6 +4,7 @@ import type { DrawnLayer, Player, PlayerState } from '@cutroom/engine';
 import { create } from 'zustand';
 import { filmsOf, loseFilm, useFilms } from '../films/state';
 import { toast } from './app';
+import { leave, leftAt, whenLeaving } from './left';
 import { getSequence, useProjectStore } from './project';
 
 interface TransportState extends PlayerState {
@@ -16,8 +17,6 @@ export const useTransport = create<TransportState>(() => ({ frame: 0, playing: f
 
 const set = useTransport.setState;
 let player: Player | null = null;
-/** Where each sequence was left, so switching back returns to the same spot. */
-const places = new Map<string, number>();
 
 export const getPlayer = (): Player | null => player;
 
@@ -30,6 +29,9 @@ function withWhole(project: Project, clipId: string): Project {
   const tracks = seq.tracks.map((t) => (t.clips.some((c) => c.id === clipId) ? { ...t, clips: t.clips.map((c) => (c.id === clipId ? { ...c, mask: { ...c.mask, shape: 'none' as const } } : c)) } : t));
   return { ...project, sequences: { ...project.sequences, [seq.id]: { ...seq, tracks } } };
 }
+
+let notePlace = (): void => {};
+whenLeaving(() => player && notePlace());
 
 /** Called by the preview once its canvas exists. Returns the clean-up. */
 export function attachPlayer(next: Player): () => void {
@@ -49,15 +51,19 @@ export function attachPlayer(next: Player): () => void {
   ];
   next.setFilms(filmsOf);
   let sequenceId = '';
+  // Playing moves the playhead without a word to anybody.
+  notePlace = () => {
+    if (sequenceId) leave(sequenceId, { frame: useTransport.getState().frame });
+  };
   const sync = () => {
     const { project } = useProjectStore.getState();
     if (!project) return;
-    if (sequenceId && sequenceId !== project.activeSequenceId) places.set(sequenceId, useTransport.getState().frame);
+    if (sequenceId !== project.activeSequenceId) notePlace();
     const changed = sequenceId !== project.activeSequenceId;
     sequenceId = project.activeSequenceId;
     const { clipId } = useWhole.getState();
     next.load(clipId ? withWhole(project, clipId) : project, sequenceId);
-    if (changed) seek(Math.min(places.get(sequenceId) ?? 0, Math.max(0, sequenceDuration(getSequence()) - 1)));
+    if (changed) seek(Math.min(leftAt(sequenceId)?.frame ?? 0, Math.max(0, sequenceDuration(getSequence()) - 1)));
   };
   let last = useProjectStore.getState().project;
   sync();
@@ -72,7 +78,10 @@ export function attachPlayer(next: Player): () => void {
   );
   return () => {
     for (const stop of stops) stop();
-    if (player === next) player = null;
+    if (player === next) {
+      notePlace();
+      player = null;
+    }
     next.dispose();
   };
 }
@@ -85,7 +94,7 @@ export function seek(frame: number): void {
   const at = Math.max(0, Math.round(frame));
   set({ frame: at });
   // A jump from a studio page happens before there is a picture. The player picks it up from here.
-  places.set(getSequence().id, at);
+  leave(getSequence().id, { frame: at });
   player?.seek(at);
 }
 

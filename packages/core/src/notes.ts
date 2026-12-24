@@ -2,7 +2,7 @@
  * Remarks about a video: where a moment that somebody watched is on the timeline of today, and what people send back from a page that was made
  * for them. Their words come from outside. They are read with a schema and with limits, and `describeSequence` never passes them on.
  */
-import { produceWithPatches, type Patch } from 'immer';
+import { produce } from 'immer';
 import { z } from 'zod';
 import { isId } from './ids';
 import { exactFps } from './time';
@@ -183,9 +183,9 @@ export function forgetRemarks(seq: Sequence): void {
 
 /**
  * Remarks stay with what they are about: after an edit that moved, cut or removed clips, they stand where that moment is now. What an edit did to
- * a remark itself is left as it is. Returns the project with the patches for undo.
+ * a remark itself is left as it is.
  */
-export function carryRemarks(before: Project, after: Project): readonly [project: Project, patches: Patch[], inverse: Patch[]] {
+export function carryRemarks(before: Project, after: Project): Project {
   const changed = Object.values(after.sequences).filter((seq) => {
     const old = before.sequences[seq.id];
     return old && old.tracks !== seq.tracks && remarksOf(seq).length > 0;
@@ -202,8 +202,8 @@ export function carryRemarks(before: Project, after: Project): readonly [project
       return now.at === m.at && now.duration === m.duration && gone === Boolean(m.feedback!.gone) ? [] : [{ seqId: seq.id, id: m.id, now, gone }];
     });
   });
-  if (!moves.length) return [after, [], []];
-  return produceWithPatches(after, (draft) => {
+  if (!moves.length) return after;
+  return produce(after, (draft) => {
     for (const { seqId, id, now, gone } of moves) {
       const marker = draft.sequences[seqId]!.markers.find((m) => m.id === id)!;
       Object.assign(marker, { at: now.at, duration: now.duration });

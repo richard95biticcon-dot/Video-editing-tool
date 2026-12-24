@@ -1,6 +1,7 @@
 /** Where things are on screen. There is one timeline, so its element and drag feedback live here rather than in React context. */
-import { exactFps, type Track } from '@cutroom/core';
+import { exactFps, sequenceDuration, type Track } from '@cutroom/core';
 import { create } from 'zustand';
+import { leave, leftAt } from '../../state/left';
 import { getSequence } from '../../state/project';
 import { useView } from '../../state/view';
 import { HEADER, MAX_ZOOM, MIN_ZOOM, RULER, pxPerFrame } from './geometry';
@@ -23,6 +24,8 @@ export const clearDragUi = (): void => useDragUi.setState({ guide: null, hint: n
 
 let scroller: HTMLElement | null = null;
 let held = false;
+/** The timeline that `showSight` has shown. Until then, what is in sight belongs to the one before, or to nobody. */
+let shown = '';
 /** Takes the element of the timeline, until the returned function is called. */
 export function attachScroller(element: HTMLElement): () => void {
   scroller = element;
@@ -40,6 +43,7 @@ export function attachScroller(element: HTMLElement): () => void {
     window.removeEventListener('pointerup', release);
     window.removeEventListener('pointercancel', release);
     scroller = null;
+    shown = '';
     held = false;
   };
 }
@@ -108,6 +112,30 @@ export function scrollToFrame(frame: number, place: 'nearest' | 'start' = 'neare
   if (place === 'start') scroller.scrollLeft = x - 40;
   else if (x < scroller.scrollLeft + 10) scroller.scrollLeft = x - width * 0.2;
   else if (x > scroller.scrollLeft + width - 10) scroller.scrollLeft = x - width * 0.8;
+}
+
+/** Writes down what is in sight, for the next time this timeline is opened. */
+export function noteSight(): void {
+  const [seq, { zoom }] = [getSequence(), useView.getState()];
+  const length = sequenceDuration(seq);
+  if (scroller && length && shown === seq.id) leave(seq.id, { sight: { zoom, from: scroller.scrollLeft / ppf(), top: scroller.scrollTop, length } });
+}
+
+/** A timeline that is opened again looks the way it was left. A new one, or one that has become another since, is shown whole. */
+export function showSight(): void {
+  if (!scroller) return;
+  const seq = getSequence();
+  const [length, room] = [sequenceDuration(seq), scroller.clientWidth - HEADER - 80];
+  const sight = leftAt(seq.id)?.sight;
+  const same = sight && Math.abs(length - sight.length) <= sight.length / 4 ? sight : null;
+  shown = seq.id;
+  scroller.scrollTop = same?.top ?? 0;
+  anchor = { frame: same?.from ?? 0, clientX: scroller.getBoundingClientRect().left + HEADER };
+  const zoom = same?.zoom ?? (length && room > 0 ? Math.min(140, Math.max(1, (room / length) * seq.fps)) : useView.getState().zoom);
+  if (zoom === useView.getState().zoom) settleZoom();
+  else useView.setState({ zoom });
+  // Somebody may have come here for a certain moment. The player, which knows where the playhead is, can still be on its way.
+  if (same) requestAnimationFrame(() => shown === seq.id && scrollToFrame(leftAt(seq.id)!.frame));
 }
 
 /** Scrolls up or down until a track can be seen. */

@@ -33,8 +33,8 @@ const pairs = (clips: Clip[]): Map<string, Clip> => {
 const filesOf = (made: readonly Made[]) => made.at(-1)?.before.assets ?? {};
 export const detailOf = (steps: readonly SavedStep[], made: readonly Made[]): string => [...new Set(steps.map((step) => stepWords(step, filesOf(made)).detail).filter(Boolean))].join('; ');
 
-function rowOf(key: string, title: string, made: Made[], ai: boolean): Row {
-  const { steps, why } = macroOf([{ made }]);
+function rowOf(key: string, title: string, made: Made[], ai: boolean, kept?: true): Row {
+  const { steps, why } = macroOf([{ made, ...(kept ? { kept } : {}) }]);
   const on = pairs(made.flatMap(clipsOf));
   const [first] = on.values();
   return { key, title, ai, made, why: why[0]!, units: [...on.keys()], on: on.size > 1 ? plural(on.size, 'clip') : (first?.name ?? ''), detail: steps.length > 3 ? plural(steps.length, 'step') : detailOf(steps, made) };
@@ -42,7 +42,7 @@ function rowOf(key: string, title: string, made: Made[], ai: boolean): Row {
 
 /** Oldest first. An entry of several edits that does not work as a whole is taken apart, because some of them may. */
 export const rowsOf = (past: readonly HistoryEntry[]): Row[] => past.flatMap((entry) => {
-  const whole = rowOf(String(entry.id), entry.title, entry.made ?? [], entry.actor === 'ai');
+  const whole = rowOf(String(entry.id), entry.title, entry.made ?? [], entry.actor === 'ai', entry.kept);
   if (!whole.why || whole.made.length < 2) return [whole];
   return whole.made.map((one, i) => ({ ...rowOf(`${entry.id}.${i}`, stepWords({ name: one.name, input: {} }).title, [one], whole.ai), within: entry.title }));
 });

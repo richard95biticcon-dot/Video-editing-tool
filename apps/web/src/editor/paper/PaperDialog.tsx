@@ -1,4 +1,4 @@
-import { ASPECTS, heardLines, heardOnce, piecesOf, type CommandInput, type PaperLine } from '@cutroom/core';
+import { ASPECTS, heardLines, heardOnce, piecesOf, type CommandInput, type HistoryEntry, type PaperLine } from '@cutroom/core';
 import { KeyRound, ListChecks, Sparkles, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { create } from 'zustand';
@@ -55,7 +55,7 @@ function atHand(): string[] {
 }
 
 /** Whether the last edit was about the list. Undo must not reach past it, to things that this window covers. */
-const aboutPaper = (patches: { path: (string | number)[] }[] | undefined): boolean => Boolean(patches?.length) && patches!.every(({ path }) => path[0] === 'paper' || path[0] === 'updatedAt');
+const aboutPaper = (patches: HistoryEntry['patches'] | undefined): boolean => Boolean(patches?.length) && patches!.every(({ path }) => path[0] === 'paper' || path[0] === 'updatedAt');
 
 function PaperDialog({ ids }: { ids: string[] }) {
   const project = useProject((p) => p);

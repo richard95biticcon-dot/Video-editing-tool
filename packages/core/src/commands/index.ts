@@ -1,10 +1,11 @@
-import { enablePatches, produceWithPatches, type Patch } from 'immer';
+import { produce } from 'immer';
 import { z } from 'zod';
 import { behindNews, keepBehind } from '../behind';
 import { markWork } from '../built';
 import { carryCovers } from '../covers';
 import { makeId, type IdPrefix } from '../ids';
 import { carryRemarks } from '../notes';
+import { patchesBetween, type Patch } from '../patch';
 import { checkSequence, findClip } from '../timeline';
 import type { Project, Track } from '../types';
 import { buildCommands } from './build';
@@ -77,9 +78,7 @@ import { timelineCommands } from './timelines';
 import { whoCommands } from './who';
 import { wholeCommands } from './whole';
 
-enablePatches();
-
-const ALL = [...editCommands, ...speedCommands, ...lookCommands, ...graphicsCommands, ...stageCommands, ...structureCommands, ...nestingCommands, ...smartCommands, ...framingCommands, ...libraryCommands, ...findingCommands, ...studioCommands, ...buildCommands, ...renewCommands, ...shelfCommands, ...cardCommands, ...fillCommands, ...resultCommands, ...versionCommands, ...toolCommands, ...seeingCommands, ...recordCommands, ...wordCommands, ...paperCommands, ...soundCommands, ...busCommands, ...cameraCommands, ...pieceCommands, ...splitScreenCommands, ...noteCommands, ...compareCommands, ...alternateCommands, ...partCommands, ...styleCommands, ...behindCommands, ...layerCommands, ...maskCommands, ...surfaceCommands, ...musicCommands, ...studioVoiceCommands, ...coverCommands, ...markCommands, ...routeCommands, ...stickerCommands, ...signOffCommands, ...repairCommands, ...onwardCommands, ...ambienceCommands, ...paceCommands, ...montageCommands, ...swapCommands, ...wholeCommands, ...outlineCommands,...borrowedCommands, ...dubCommands, ...recordedCommands, ...lessonCommands, ...sceneCommands, ...readySceneCommands, ...timelineCommands, ...whoCommands, ...headlineCommands, ...clipLookCommands, ...renewClipCommands] as const;
+const ALL = [...editCommands, ...speedCommands, ...lookCommands, ...graphicsCommands, ...stageCommands, ...structureCommands, ...nestingCommands, ...smartCommands, ...framingCommands, ...libraryCommands, ...findingCommands, ...studioCommands, ...buildCommands, ...renewCommands, ...shelfCommands, ...cardCommands, ...fillCommands, ...resultCommands, ...versionCommands, ...toolCommands, ...seeingCommands, ...recordCommands, ...wordCommands, ...paperCommands, ...soundCommands, ...busCommands, ...cameraCommands, ...pieceCommands, ...splitScreenCommands, ...noteCommands, ...compareCommands, ...alternateCommands, ...partCommands, ...styleCommands, ...behindCommands, ...layerCommands, ...maskCommands, ...surfaceCommands, ...musicCommands, ...studioVoiceCommands, ...coverCommands, ...markCommands, ...routeCommands, ...stickerCommands, ...signOffCommands, ...repairCommands, ...onwardCommands, ...ambienceCommands, ...paceCommands, ...montageCommands, ...swapCommands, ...wholeCommands, ...outlineCommands, ...borrowedCommands, ...dubCommands, ...recordedCommands, ...lessonCommands, ...sceneCommands, ...readySceneCommands, ...timelineCommands, ...whoCommands, ...headlineCommands, ...clipLookCommands, ...renewClipCommands] as const;
 
 type Def = (typeof ALL)[number];
 export type CommandName = Def['name'];
@@ -168,7 +167,7 @@ function carryOut(project: Project, def: CommandDef, input: unknown, options: Ru
   let notes: string[] = [];
   let asides: string[] = [];
   let went: Pick<CommandContext, 'along' | 'places' | 'copied'> = { along: new Set(), places: new Map(), copied: new Set() };
-  const [edited, patches, inverse] = produceWithPatches(project, (draft) => {
+  const edited = produce(project, (draft) => {
     const ctx = new CommandContext(draft as Project, actor, newId, now, transcripts);
     output = def.run(ctx, wanted);
     const all = Object.values(ctx.project.sequences);
@@ -185,20 +184,20 @@ function carryOut(project: Project, def: CommandDef, input: unknown, options: Ru
     draft.updatedAt = now;
   });
   const canEdit = (track: Track) => !track.locked && !(actor === 'ai' && track.aiLocked);
-  const [stepped, steps, unstep] = keepBehind(project, edited, { newId, canEdit });
+  const stepped = keepBehind(project, edited, { newId, canEdit });
   const spoken = keepOnWords(project, stepped, { actor, newId, now, transcripts, canEdit, ...went });
   notes.push(...spoken.notes);
-  const [seated, seats, unseat] = keepSeated(project, spoken.project, { actor, newId, now });
-  const [carried, more, back] = carryRemarks(project, seated);
-  const [covered, covers, uncover] = carryCovers(project, carried);
-  const [next, marks, unmark] = def.undoable && !EVERYWHERE.has(def.name) ? markWork(project, covered) : ([covered, [], []] as const);
+  const seated = keepSeated(project, spoken.project, { actor, newId, now });
+  const covered = carryCovers(project, carryRemarks(project, seated));
+  const next = def.undoable && !EVERYWHERE.has(def.name) ? markWork(project, covered) : covered;
   for (const [id, seq] of Object.entries(next.sequences)) {
     if (seq === project.sequences[id]) continue;
     const problems = checkSequence(seq, next);
     if (problems.length) throw new CommandError(`${def.name} would have damaged the timeline (${problems[0]}), so nothing was changed.`, 'This is a bug in the editor. Try a different way of making the same edit.');
   }
   const behind = behindNews(project, next);
-  return { project: next, patches: [...patches, ...steps, ...spoken.patches, ...seats, ...more, ...covers, ...marks], inverse: [...unmark, ...uncover, ...back, ...unseat, ...spoken.inverse, ...unstep, ...inverse], output, notes: [...notes, ...behind], aside: [...asides, ...behind], title: def.title, undoable: def.undoable };
+  const [patches, inverse] = patchesBetween(project, next);
+  return { project: next, patches, inverse, output, notes: [...notes, ...behind], aside: [...asides, ...behind], title: def.title, undoable: def.undoable };
 }
 
 export interface ToolDefinition {

@@ -9,6 +9,7 @@ import { FIRST_MODE, go, projectPath } from '../lib/router';
 import { OpenButton } from '../pack/OpenButton';
 import { versionEntries } from '../shelf';
 import { showError, toast } from '../state/app';
+import { forgetSteps } from '../state/steps';
 import { Button, Dialog, IconButton, Input, Menu, Spinner, type MenuEntry } from '../ui';
 import css from './home.module.css';
 import { byClient, hits, sorted, type Group, type Hit, type Shown } from './lists';
@@ -173,7 +174,10 @@ function Away({ projects, clients, counts, draw }: { projects: ProjectSummary[];
 function Delete({ project, onClose, onDone }: { project: ProjectSummary | null; onClose: () => void; onDone: () => void }) {
   const remove = ({ id, name }: ProjectSummary) => {
     onClose();
-    api.deleteProject(id).then(() => toast(`"${name}" was deleted.`), showError).finally(onDone);
+    api.deleteProject(id).then(() => {
+      void forgetSteps(id).catch(() => {});
+      toast(`"${name}" was deleted.`);
+    }, showError).finally(onDone);
   };
   return (
     <Dialog open={project !== null} onClose={onClose} title={`Delete "${project?.name}"?`} footer={<><Button onClick={onClose}>Keep it</Button><Button variant="danger" onClick={() => remove(project!)}>Delete project</Button></>}>

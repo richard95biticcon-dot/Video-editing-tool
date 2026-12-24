@@ -3,6 +3,7 @@
  * memory, and when the page closes or an upload fails, everything up to the last second is still there.
  */
 import { api } from '../lib/api';
+import { answer, databaseOf, written } from '../lib/database';
 import type { Part } from './store';
 
 const NAME = 'cutroom-recordings';
@@ -33,30 +34,10 @@ export interface Tape {
   erase: () => Promise<void>;
 }
 
-const answer = <T>(request: IDBRequest<T>): Promise<T> => new Promise((resolve, reject) => {
-  request.onsuccess = () => resolve(request.result);
-  request.onerror = () => reject(request.error ?? new DOMException('', 'UnknownError'));
+const database = databaseOf(NAME, (db) => {
+  db.createObjectStore('reels', { keyPath: 'id' });
+  db.createObjectStore('pieces');
 });
-const written = (transaction: IDBTransaction): Promise<void> => new Promise((resolve, reject) => {
-  transaction.oncomplete = () => resolve();
-  transaction.onabort = transaction.onerror = () => reject(transaction.error ?? new DOMException('', 'AbortError'));
-});
-
-let opened: Promise<IDBDatabase> | null = null;
-function database(): Promise<IDBDatabase> {
-  opened ??= new Promise<IDBDatabase>((resolve, reject) => {
-    const request = indexedDB.open(NAME, 1);
-    request.onupgradeneeded = () => {
-      request.result.createObjectStore('reels', { keyPath: 'id' });
-      request.result.createObjectStore('pieces');
-    };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error ?? new DOMException('', 'UnknownError'));
-  });
-  // The next recording tries again.
-  opened.catch(() => { opened = null; });
-  return opened;
-}
 
 function grow(reel: Reel, { size }: Blob, seconds: number, type: string): void {
   Object.assign(reel, { type, seconds: Math.max(reel.seconds, seconds), bytes: reel.bytes + size });

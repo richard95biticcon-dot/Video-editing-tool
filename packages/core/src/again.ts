@@ -3,13 +3,13 @@
  * the clips it was made on, so that it can be done once more, or kept as a step of a macro. It is tried on a copy first, so that whatever does
  * not suit the new clips is known before anything changes.
  */
-import type { Patch } from 'immer';
 import { mainTrack } from './closed';
 import { commandDef, CommandError, runCommand, type CommandGroup, type RunOptions } from './commands';
 import { effectDef } from './effects';
 import type { HistoryEntry, Made } from './history';
 import { look } from './looks';
 import { motionPreset } from './motion';
+import type { Patch } from './patch';
 import { ANIMATABLE } from './properties';
 import { framesToSeconds, secondsToFrames } from './time';
 import { allClips, clipAt, clipEnd, findClip } from './timeline';
@@ -63,6 +63,9 @@ const WHY_NOT: Record<CommandGroup, string> = {
   edit: 'It was made for this one place in the video.', clip: 'It was made for what happens in this one shot.', text: 'It is about these words.', track: 'It is about a whole track, not about clips.',
   sequence: 'It is about the timeline, not about clips.', library: 'It is about the library or the brand, not about clips.', ads: 'It is a step of the Ads studio, not an edit of clips.', clips: 'It is a step of the Clips studio, not an edit of clips.',
 };
+
+/** Without its edits a step can only be undone. */
+const whyUnknown = (kept: HistoryEntry['kept']): string => (kept ? 'It was made before the project was opened this time, so it can only be undone.' : WHY_NOT.edit);
 
 const ID = /\b(?:clp|trk|mrk|fx|lnk|grp|ast|sty)_[0-9a-z]+\b/g;
 /** Every id in an answer, in order. The same edit answers in the same shape, so the n-th id here is the n-th id there. */
@@ -193,17 +196,17 @@ function addSteps(all: readonly Made[], steps: SavedStep[], known: Map<string, s
 }
 
 /** The steps of an entry of the history, for other clips of this project, or why they only belong where they were made. */
-export function repeatable({ made = [] }: Pick<HistoryEntry, 'made'>): { steps: SavedStep[] } | { why: string } {
+export function repeatable({ made, kept }: Pick<HistoryEntry, 'made' | 'kept'>): { steps: SavedStep[] } | { why: string } {
   const steps: SavedStep[] = [];
-  const why = made.length ? addSteps(made, steps, new Map(), false) : WHY_NOT.edit;
+  const why = made?.length ? addSteps(made, steps, new Map(), false) : whyUnknown(kept);
   return why ? { why } : { steps };
 }
 
 /** Several entries as one macro, in the order in which they were made, for any project. `why` says of each entry what keeps it out. */
-export function macroOf(entries: readonly Pick<HistoryEntry, 'made'>[]): { steps: SavedStep[]; why: (string | null)[] } {
+export function macroOf(entries: readonly Pick<HistoryEntry, 'made' | 'kept'>[]): { steps: SavedStep[]; why: (string | null)[] } {
   const steps: SavedStep[] = [];
   const known = new Map<string, string>();
-  const why = entries.map(({ made = [] }) => (made.length ? addSteps(made, steps, known, true) : WHY_NOT.edit));
+  const why = entries.map(({ made, kept }) => (made?.length ? addSteps(made, steps, known, true) : whyUnknown(kept)));
   return { steps, why };
 }
 

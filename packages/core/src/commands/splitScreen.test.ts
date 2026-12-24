@@ -1,5 +1,5 @@
-import { applyPatches } from 'immer';
 import { describe, expect, it } from 'vitest';
+import { withPatches } from '../patch';
 import { partOf } from '../pieces';
 import { pictureSize, splitOf, splitsIn } from '../splitScreen';
 import { checkSequence, clipEnd } from '../timeline';
@@ -232,7 +232,7 @@ describe('what lay over the shots', () => {
     const { e, talk, phone, still } = row(true);
     const was = JSON.parse(JSON.stringify(e.project)) as Project;
     e.run('split_screen', { clipIds: [talk, phone, still], layout: 'grid', line: 8 });
-    const back = applyPatches(e.project, e.history.past.at(-1)!.inverse as never) as Project;
+    const back = withPatches(e.project, e.history.past.at(-1)!.inverse);
     expect({ ...JSON.parse(JSON.stringify(back)), updatedAt: 0 }).toEqual({ ...was, updatedAt: 0 });
   });
 });

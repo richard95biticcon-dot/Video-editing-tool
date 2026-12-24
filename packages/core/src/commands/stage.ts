@@ -1,5 +1,5 @@
 /** Puts product shots and closing cards in order: each thing where it can be seen, on a colour it can be read on. */
-import { produceWithPatches, type Patch } from 'immer';
+import { produce } from 'immer';
 import { z } from 'zod';
 import { givenBy } from '../cards';
 import { coveredBy, COVERS_MORE } from '../clearPlace';
@@ -137,7 +137,7 @@ export function holdSeats(project: Project, seq: Sequence, was: Pick<Sequence, '
 }
 
 /** Arranges shots again whose words, pictures, frame or captions an edit has changed. What somebody has placed by hand stays there. */
-export function keepSeated(before: Project, after: Project, means: Pick<CommandContext, 'actor' | 'newId' | 'now'>): readonly [project: Project, patches: Patch[], inverse: Patch[]] {
+export function keepSeated(before: Project, after: Project, means: Pick<CommandContext, 'actor' | 'newId' | 'now'>): Project {
   const due = Object.values(after.sequences).flatMap((seq) => {
     const old = before.sequences[seq.id];
     if (!old || old === seq || !seq.tracks.some((t) => t.clips.some((c) => c.seat))) return [];
@@ -149,8 +149,8 @@ export function keepSeated(before: Project, after: Project, means: Pick<CommandC
       return [{ id: seq.id, at: shot.ground.start, repaint: pictures(then) !== pictures(shot) }];
     });
   });
-  if (!due.length) return [after, [], []];
-  return produceWithPatches(after, (draft) => {
+  if (!due.length) return after;
+  return produce(after, (draft) => {
     const project = draft as Project;
     const ctx = new CommandContext(project, means.actor, means.newId, means.now, {});
     for (const { id, at, repaint } of due) {

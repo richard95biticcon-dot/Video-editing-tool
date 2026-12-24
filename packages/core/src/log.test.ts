@@ -1,15 +1,12 @@
-import { enablePatches } from 'immer';
 import { describe, expect, it } from 'vitest';
 import { makeProject } from './defaults';
 import { emptyHistory, record, redo, undo, type History, type RecordOptions } from './history';
 import { LOG_LIMIT, logOf, printLog, readLog, whoDid } from './log';
 import type { LogLine } from './types';
 
-enablePatches();
-
 const MINUTE = 60_000;
 const project = makeProject('Spring', 'edit');
-const change = { patches: [{ op: 'replace' as const, path: ['name'], value: 'Spring' }], inverse: [{ op: 'replace' as const, path: ['name'], value: 'Spring' }], undoable: true };
+const change = { patches: [{ op: 'set' as const, path: ['name'], value: 'Spring' }], inverse: [{ op: 'set' as const, path: ['name'], value: 'Spring' }], undoable: true };
 const did = (history: History, title: string, options: Partial<RecordOptions> = {}): History => record(history, { ...change, title }, { actor: 'human', now: MINUTE, ...options });
 
 describe('who did what', () => {

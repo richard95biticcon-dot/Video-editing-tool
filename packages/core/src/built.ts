@@ -2,7 +2,7 @@
  * Timelines that the app has put together by itself: whether somebody has worked on one since, and what it was made from that is different by now.
  * Building one again keeps it up to date, and must never cost a person their own work without a word.
  */
-import { produceWithPatches, type Patch } from 'immer';
+import { produce } from 'immer';
 import { unstarred } from './accents';
 import { closingWords } from './ask';
 import { cardTexts } from './cards/table';
@@ -40,7 +40,7 @@ function contentOf({ tracks: all, ...seq }: Sequence, part: Part): string {
 }
 
 /** After an edit: notes where it was work on something the app had put together. What an edit has just put together says so itself. */
-export function markWork(before: Project, after: Project): readonly [project: Project, patches: Patch[], inverse: Patch[]] {
+export function markWork(before: Project, after: Project): Project {
   const marks = Object.values(after.sequences).flatMap((seq) => {
     const { built } = seq;
     const old = before.sequences[seq.id];
@@ -49,8 +49,8 @@ export function markWork(before: Project, after: Project): readonly [project: Pr
     const work = built.clip ? workOn(before, after, seq.id).filter((kind) => !built.clip!.work.includes(kind)) : [];
     return parts.length || work.length ? [{ id: seq.id, parts, work }] : [];
   });
-  if (!marks.length) return [after, [], []];
-  return produceWithPatches(after, (draft) => {
+  if (!marks.length) return after;
+  return produce(after, (draft) => {
     for (const { id, parts, work } of marks) {
       const built = draft.sequences[id]!.built!;
       if (parts.length) built.worked = { ...built.worked, ...Object.fromEntries(parts.map((part) => [part, true as const])) };

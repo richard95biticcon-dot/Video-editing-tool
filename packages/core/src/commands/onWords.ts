@@ -3,7 +3,7 @@
  * another pace, and they go when nobody says them any more. Words an edit brings back get captions like those beside them. What somebody wrote
  * without a recording goes along with whoever speaks below it, or else with the picture.
  */
-import { produceWithPatches, type Patch } from 'immer';
+import { produce } from 'immer';
 import { originOf } from '../alternates';
 import { ENDS_SENTENCE, wordsText } from '../captions';
 import { footageOf, freePlace, mainTrack, pull, type Footage } from '../closed';
@@ -333,8 +333,7 @@ const counted = (n: number, what: string): string => `${n} ${what}${n === 1 ? ''
 export const wentWith = (names: readonly string[]): string =>
   `Went with the footage it was over: ${names.slice(0, 3).map((name) => `"${name}"`).join(', ')}${names.length > 3 ? ` and ${names.length - 3} more` : ''}.`;
 
-export function keepOnWords(before: Project, after: Project, means: Keeping): { project: Project; patches: Patch[]; inverse: Patch[]; notes: string[] } {
-  const same = { project: after, patches: [], inverse: [], notes: [] };
+export function keepOnWords(before: Project, after: Project, means: Keeping): { project: Project; notes: string[] } {
   const jobs = Object.values(after.sequences).flatMap((seq) => {
     const old = before.sequences[seq.id];
     if (!old || old.tracks === seq.tracks || old.fps !== seq.fps || ![old, seq].some(({ tracks }) => tracks.some((t) => t.role === 'captions' && t.clips.length))) return [];
@@ -358,10 +357,10 @@ export function keepOnWords(before: Project, after: Project, means: Keeping): { 
     const brought = seq.id === after.activeSequenceId ? keeper.brought(means.transcripts, !means.copied.has(seq.id)) : new Map<string, TimelineWord[]>();
     return plans.size || brought.size ? [{ id: seq.id, plans, brought }] : [];
   });
-  if (!jobs.length) return same;
+  if (!jobs.length) return { project: after, notes: [] };
 
   const [said, written]: [string[], string[]] = [[], []];
-  const [project, patches, inverse] = produceWithPatches(after, (draft) => {
+  const project = produce(after, (draft) => {
     for (const { id, plans, brought } of jobs) {
       const seq = draft.sequences[id]!;
       for (const track of seq.tracks) {
@@ -415,5 +414,5 @@ export function keepOnWords(before: Project, after: Project, means: Keeping): { 
     ...(said.length && means.actor === 'ai' ? [`${counted(said.length, 'caption')} went with the words ${said.length === 1 ? 'it' : 'they'} showed.`] : []),
     ...(written.length ? [wentWith(written)] : []),
   ];
-  return { project, patches, inverse, notes };
+  return { project, notes };
 }

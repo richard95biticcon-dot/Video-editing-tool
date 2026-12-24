@@ -3,7 +3,7 @@ import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSPr
 import { dragged, endDrag, hasFiles } from '../../lib/drag';
 import { cx } from '../../lib/format';
 import { bringsCloser, closerBy } from '../../lib/wheel';
-import { getSequence, useProject, useProjectStore, useSequence } from '../../state/project';
+import { useProject, useProjectStore, useSequence } from '../../state/project';
 import { currentFrame, useTransport } from '../../state/transport';
 import { filesFromDrop } from '../../state/uploads';
 import { useView } from '../../state/view';
@@ -19,7 +19,7 @@ import { Ruler } from './Ruler';
 import css from './timeline.module.css';
 import { Toolbar } from './Toolbar';
 import { TrackHeader, trackMenu } from './TrackHeader';
-import { attachScroller, clearDragUi, edgeScroll, isHeld, scrollToFrame, settleZoom, useDragUi, zoomTo } from './view';
+import { attachScroller, clearDragUi, edgeScroll, isHeld, noteSight, scrollToFrame, settleZoom, showSight, useDragUi, zoomTo } from './view';
 
 /** Redraw in steps, so scrolling by a few pixels does not touch every clip. */
 const STEP = 256;
@@ -51,6 +51,7 @@ export function Timeline() {
       const from = Math.floor(element.scrollLeft / STEP) * STEP;
       const w = Math.ceil((element.clientWidth - HEADER) / STEP + 1) * STEP;
       setViewport((v) => (v.from === from && v.width === w ? v : { from, width: w }));
+      noteSight();
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -75,14 +76,11 @@ export function Timeline() {
     };
   }, []);
 
-  useLayoutEffect(settleZoom, [zoom]);
-  // Opening another sequence starts it from a readable zoom instead of wherever the last one was.
-  useEffect(() => {
-    scroller.current!.scrollTo({ left: 0 });
-    const length = sequenceDuration(getSequence()) / getSequence().fps;
-    const room = scroller.current!.clientWidth - HEADER - 80;
-    if (length > 0 && room > 0) useView.setState({ zoom: Math.min(140, Math.max(1, room / length)) });
-  }, [seqId]);
+  useLayoutEffect(() => {
+    settleZoom();
+    noteSight();
+  }, [zoom]);
+  useEffect(showSight, [seqId]);
 
   const over = (e: DragEvent) => {
     if (!dragged() && !hasFiles(e)) return;
@@ -109,6 +107,7 @@ export function Timeline() {
         <div
           ref={scroller}
           className={css.scroller}
+          data-dense={HEADER}
           onContextMenuCapture={(e) => {
             menuAt.current = { target: e.target as HTMLElement, x: e.clientX };
           }}

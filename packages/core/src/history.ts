@@ -1,12 +1,13 @@
 /**
- * Undo and redo. Entries are immer patches, so an hour of editing costs kilobytes, and an AI turn that made forty
+ * Undo and redo. Entries are patches, so an hour of editing costs kilobytes, and an AI turn that made forty
  * edits is one entry: one keystroke takes all of it back.
  */
-import { applyPatches, type Patch } from 'immer';
 import type { Actor, CommandResult } from './commands';
 import { logOf } from './log';
+import { withPatches, type Patch } from './patch';
 import { allClips, timelinesOf } from './timeline';
 import type { LogLine, Project, Sequence } from './types';
+import { once } from './util';
 
 /** One edit as it was made: with what it was given, what it answered, and the project it was made on. */
 export interface Made {
@@ -44,6 +45,8 @@ export interface HistoryEntry extends Reach {
   coalesce?: string;
   /** The edits themselves, so that they can be done again elsewhere: see again.ts. */
   made?: Made[];
+  /** It was made before the project was opened this time. It can be undone, but nothing is folded into it any more, and its edits are not known. */
+  kept?: true;
 }
 
 export interface History {
@@ -132,7 +135,7 @@ export function nextOn(way: 'undo' | 'redo', project: Project, { past, future }:
   const here = withInner(project, [project.activeSequenceId]);
   const stays = new Set<string>();
   const free = ({ parts, inverse, patches }: HistoryEntry): boolean =>
-    !stays.size || (!sharesPart(parts, stays) && orphans(applyPatches(project, way === 'undo' ? inverse : patches)) <= orphans(project));
+    !stays.size || (!sharesPart(parts, stays) && orphans(withPatches(project, way === 'undo' ? inverse : patches)) <= orphans(project));
   for (const step of way === 'undo' ? [...past].reverse() : future) {
     const changed = timelinesIn(step);
     // What a studio has made as a whole is not taken away again by somebody who has just opened it.
@@ -151,7 +154,9 @@ const COALESCE_MS = 900;
 
 export function record(history: History, result: Pick<CommandResult, 'patches' | 'inverse' | 'title' | 'undoable'>, options: RecordOptions): History {
   if (!result.undoable || !result.patches.some(isEdit)) return history;
-  const last = history.past[history.past.length - 1];
+  const newest = history.past.at(-1);
+  // What was done before is over, even when something new happens to have the same name.
+  const last = newest?.kept ? undefined : newest;
   const sameGroup = options.group !== undefined && last?.group === options.group;
   const sameGesture = options.coalesce !== undefined && last?.coalesce === options.coalesce && options.now - last.at < COALESCE_MS;
   const reach = reachOf(result.patches, options);
@@ -173,6 +178,23 @@ export function record(history: History, result: Pick<CommandResult, 'patches' |
   const past = [...history.past, entry];
   const gone = past.slice(0, -LIMIT);
   return { ...history, past: past.slice(-LIMIT), future: [], nextId: history.nextId + 1, ...(gone.length ? { before: logOf({ ...history, past: gone }), forgot: true } : {}) };
+}
+
+/** How long steps are kept for the next time: a day less than the server keeps the files that were removed, so that a step can still bring one back. */
+export const STEPS_LAST_MS = 6 * 24 * 60 * 60_000;
+/** Captions for an hour of talk are a quarter of a million values. More than these take too long to read again. */
+const MOST_VALUES = 1_000_000;
+const valuesIn = (value: unknown): number => (typeof value === 'object' && value !== null ? Object.values(value).reduce<number>((sum, one) => sum + valuesIn(one), 1) : 1);
+const weightOf = once(({ patches, inverse }: HistoryEntry): number => valuesIn(patches) + valuesIn(inverse));
+
+/** What stays of the steps when the project is closed: the newest of them, without the edits they were made of. The others are lines in the log from then on. */
+export function lasting({ past, future, nextId, before = [] }: History, now: number): History {
+  let room = MOST_VALUES;
+  const goes = (step: HistoryEntry): boolean => now - step.at >= STEPS_LAST_MS || (room -= weightOf(step)) < 0;
+  // Whoever has just taken something back is nearer to it than to what they did hours ago.
+  const [to, from] = [future.findIndex(goes), past.findLastIndex(goes) + 1];
+  const lines = logOf({ before, past: past.slice(0, from) });
+  return { past: past.slice(from), future: to < 0 ? future : future.slice(0, to), nextId, ...(lines.length ? { before: lines } : {}), forgot: true };
 }
 
 /** Ends the current gesture, so the next edit starts a new entry even if it follows at once. */
@@ -208,7 +230,7 @@ function withInner({ sequences }: Project, ids: readonly string[]): Set<string> 
   return found;
 }
 
-/** A scene stays when its clip is deleted, for undo and for pasting. Neither is there any more when the project is opened the next time. */
+/** A scene stays when its clip is deleted, for undo and for pasting. When the project is opened without any steps, nobody can get back to it. */
 export function withoutLeftovers(project: Project): Project {
   const { sequences, activeSequenceId } = project;
   const used = withInner(project, timelinesOf(project, activeSequenceId).map((s) => s.id));
@@ -226,10 +248,10 @@ function arrived(after: Project, before: Project): Project {
 /** Takes back the newest step, or the one that `nextOn` found. */
 export function undo(project: Project, history: History, entry = history.past.at(-1)): { project: Project; history: History; entry: HistoryEntry } | null {
   if (!entry) return null;
-  return { project: arrived(applyPatches(project, entry.inverse), project), history: { ...history, past: history.past.filter((step) => step !== entry), future: [entry, ...history.future] }, entry };
+  return { project: arrived(withPatches(project, entry.inverse), project), history: { ...history, past: history.past.filter((step) => step !== entry), future: [entry, ...history.future] }, entry };
 }
 
 export function redo(project: Project, history: History, entry = history.future[0]): { project: Project; history: History; entry: HistoryEntry } | null {
   if (!entry) return null;
-  return { project: arrived(applyPatches(project, entry.patches), project), history: { ...history, past: [...history.past, entry], future: history.future.filter((step) => step !== entry) }, entry };
+  return { project: arrived(withPatches(project, entry.patches), project), history: { ...history, past: [...history.past, entry], future: history.future.filter((step) => step !== entry) }, entry };
 }

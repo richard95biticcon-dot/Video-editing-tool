@@ -40,6 +40,7 @@ import { api, ApiFailure } from '../lib/api';
 import { onServerEvent } from '../lib/events';
 import { loadPeaks } from '../lib/media';
 import { setJobs, showError, toast, useApp } from './app';
+import { keepSteps, takeSteps } from './steps';
 
 export type SaveState = 'saved' | 'dirty' | 'saving' | 'retrying' | 'conflict';
 
@@ -116,7 +117,12 @@ export interface RunOptions {
 
 export type RunResult<N extends CommandName> = { output: CommandOutput<N>; notes: string[] };
 
+/** The newest step at the moment of an edit that has changed nothing. Until there is another one, a message has nothing to take back. */
+let idle: HistoryEntry | null | undefined;
+const newestStep = (): HistoryEntry | null => get().history.past.at(-1) ?? null;
+
 function apply(result: Pick<CommandResult, 'project' | 'patches' | 'inverse' | 'title' | 'undoable'>, options: RunOptions, made: Made[]): void {
+  const before = newestStep();
   set((s) => ({
     project: result.project,
     history: record(s.history, result, {
@@ -124,6 +130,7 @@ function apply(result: Pick<CommandResult, 'project' | 'patches' | 'inverse' | '
       ...(options.coalesce ? { coalesce: options.coalesce } : {}), ...(options.group ? { group: options.group } : {}), ...(options.groupTitle ? { groupTitle: options.groupTitle } : {}),
     }),
   }));
+  if (result.undoable && newestStep() === before && !(options.group && before?.group === options.group)) idle = before;
   tidySelection();
   scheduleSave();
 }
@@ -395,6 +402,10 @@ useProjectStore.subscribe((now, before) => {
   if (now.history.past.at(-1)?.id === before.history.past.at(-1)?.id) return;
   if (useApp.getState().toasts.some((t) => t.action?.run === undo)) useApp.setState((s) => ({ toasts: s.toasts.filter((t) => t.action?.run !== undo) }));
 });
+// After an edit that has changed nothing, the newest step is an earlier one, and the message is not about that.
+useApp.subscribe(({ toasts }) => {
+  if (idle === newestStep() && toasts.some((t) => t.action?.run === undo)) useApp.setState({ toasts: toasts.map(({ action, ...rest }) => (action && action.run !== undo ? { ...rest, action } : rest)) });
+});
 
 /** Undoes steps, on whatever timeline they were made, until this entry is the newest one left. Without one, all of them. */
 export function undoTo(entryId: number): void {
@@ -468,11 +479,12 @@ export async function openProject(id: string): Promise<void> {
   set({ status: 'loading', error: null, project: null });
   try {
     const opened = await api.openProject(id);
-    const project = withOpen(withoutLeftovers(opened.project));
+    const steps = await takeSteps(opened.project, opened.rev);
+    const project = withOpen(steps ? opened.project : withoutLeftovers(opened.project));
     rev = newest = opened.rev;
     saved = project;
     setJobs(opened.jobs);
-    set({ status: 'ready', project, client: opened.client ?? null, history: emptyHistory(readLog(opened.project.log)), save: 'saved', transcripts: {}, selection: [], focus: null });
+    set({ status: 'ready', project, client: opened.client ?? null, history: steps ?? emptyHistory(readLog(opened.project.log)), save: 'saved', transcripts: {}, selection: [], focus: null });
     for (const job of opened.jobs) settleJob(job);
     void loadTranscripts(opened.project);
   } catch (error) {
@@ -511,6 +523,8 @@ async function saveOnce(): Promise<'again' | 'done'> {
     try {
       ({ rev } = await api.saveProject({ ...project, log: logOf(history) }, rev));
       saved = project;
+      // Without it, undo ends with the page, which is no reason to disturb anybody.
+      void keepSteps(project, rev, history).catch(() => {});
       set({ save: get().project === project ? 'saved' : 'dirty' });
       if (get().project !== project) scheduleSave();
     } catch (error) {

@@ -101,6 +101,22 @@ describe('a way back in a message', () => {
     undoHere();
     expect(useApp.getState().toasts.map((t) => t.title)).toEqual(['Saved.']);
   });
+
+  it('is not there after an edit that has changed nothing: the newest step is another one', () => {
+    add('five', second);
+    const offer = (title: string) => toast(title, { action: { label: 'Undo', run: undo } });
+    const { id } = getProject().sequences[second]!.tracks.flatMap((t) => t.clips)[0]!;
+    run('set_clip', { clipIds: [id], opacity: 1 });
+    offer('As before.');
+    expect(message()?.action).toBeUndefined();
+    // Going somewhere is no edit, and one that changed something counts for its whole group.
+    run('set_clip', { clipIds: [id], opacity: 0.5 }, { group: 'h1' });
+    run('set_clip', { clipIds: [id], opacity: 0.5 }, { group: 'h1' });
+    run('activate_sequence', { sequenceId: first });
+    offer('Half.');
+    message()!.action!.run();
+    expect(getProject().sequences[second]!.tracks.flatMap((t) => t.clips)[0]!.opacity).toBe(1);
+  });
 });
 
 describe('going back to a line of the list', () => {

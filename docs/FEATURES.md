@@ -99,7 +99,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Paper edit | Build a cut from chosen transcript lines | Script, Cut on paper: choose lines from all recordings and put them in order, or have a first cut of a chosen length proposed. The timeline gets the shape of the recording, or another one | `first_cut`, `set_paper_cut`, `build_paper_cut` | should | Built |
 | Sequence index | Searchable list of every edit | Ctrl+F: every clip in a list that can be searched, sorted out by kind and selected | `get_timeline` | could | Built |
 | Storyboard or beat view | The ad as cards: hook, problem, demo, proof, offer | Ads studio, script and storyboard | Claude writes it | should | Built |
-| Undo, redo, history panel | Step back through everything | A list of steps, each with the timeline it was made on. In the editor the keys take back what was done on the open timeline | One step per request | must | Built |
+| Undo, redo, history panel | Step back through everything | A list of steps, each with the timeline it was made on. In the editor the keys take back what was done on the open timeline. The steps of the last six days are still there after a reload or a look at the start page, in the same browser, and every timeline opens where it was left | One step per request | must | Built |
 | Multicam sync | Groups angles by sound or timecode | Select the recordings, right-click, Cut between these cameras: whoever speaks is shown. By sound, not by timecode | `cut_between_cameras` | should | Built |
 | Angle viewer, live switching | Cut between cameras while playing | Inspector, Cameras: what every camera filmed at this moment. Press one, also while it plays | `show_camera` | could | Built |
 | AI speaker switching | Cuts to whoever is talking | Select the recordings, right-click, Cut between these cameras | `cut_between_cameras` | should | Built |
@@ -349,7 +349,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | - | - | - | - | - | - |
 | Chat agent on the timeline | Ask for an edit in words |  | The copilot, on every page. It edits many timelines in one go, waits for what is being made, and goes on after a reload | must | Built |
 | Native, editable results | Agent output is ordinary clips |  | Same clips and commands as by hand | must | Built |
-| Undo per agent turn | One step back for a whole request | One undo | One undo per reply | must | Built |
+| Undo per agent turn | One step back for a whole request | One undo | One undo per reply, also after a reload | must | Built |
 | Plan first, permission levels | See what will change before it does | Plan first switch; ask before edits | Shows the steps and waits | must | Built |
 | Cost estimate and spending cap | Know the price before the click | Price before every paid step, also on each button behind which Claude writes; a monthly limit | Asks with the exact price | must | Built |
 | Protect tracks from AI | Hands-off zones | Track menu | Protected tracks are refused | must | Built |

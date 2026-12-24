@@ -3,7 +3,7 @@
  * with that picture: the same moment in the same place with the same look. The title knows which cut-outs there are, and after every edit the
  * clips in front are brought in step again. What somebody gave such a clip of its own, for example a shadow, it keeps.
  */
-import { produceWithPatches, type Patch } from 'immer';
+import { produce } from 'immer';
 import { makeClip, makeTrack, numbered } from './defaults';
 import { clipAtFrame } from './evaluate';
 import type { IdPrefix } from './ids';
@@ -470,14 +470,14 @@ function settle(project: Project, seq: Sequence, held: ReadonlyMap<string, Stand
 
 const idsOf = (seq: Sequence): ReadonlySet<string> => new Set(seq.tracks.flatMap((t) => t.clips.map((c) => c.id)));
 
-/** After an edit: brings what stands in front of titles in step with the picture below them. Returns the project with the patches for undo. */
-export function keepBehind(before: Project, after: Project, means: Means): readonly [project: Project, patches: Patch[], inverse: Patch[]] {
+/** After an edit: brings what stands in front of titles in step with the picture below them. */
+export function keepBehind(before: Project, after: Project, means: Means): Project {
   const changed = Object.values(after.sequences).filter((seq) => {
     const old = before.sequences[seq.id];
     return old && old !== seq && (hasBehind(seq) || hasBehind(old));
   });
-  if (!changed.length) return [after, [], []];
-  return produceWithPatches(after, (draft) => {
+  if (!changed.length) return after;
+  return produce(after, (draft) => {
     for (const { id } of changed) settle(draft as Project, draft.sequences[id] as Sequence, survey(before, before.sequences[id]!), idsOf(before.sequences[id]!), means);
   });
 }

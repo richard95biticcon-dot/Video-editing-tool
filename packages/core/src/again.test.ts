@@ -262,6 +262,7 @@ describe('several edits as a macro', () => {
     expect(steps.map((s) => s.name)).toEqual(['set_clip']);
     expect(why).toEqual([null, expect.stringMatching(/another clip/), expect.stringMatching(/whole track/)]);
     // In the same project the other clip is still there.
+    e.make('set_clip', { clipIds: [b], scale: 1 });
     e.make('paste_attributes', { fromClipId: a, clipIds: [b] });
     e.again([c]);
     expect(scale(e.clip(c))).toBe(1.2);
@@ -324,4 +325,10 @@ describe('what the history keeps of an edit', () => {
     expect(e.last.made).toHaveLength(2);
     expect(e.clip(b).start).toBe(120);
   });
+});
+
+it('says of a step from before that its edits are not known any more', () => {
+  const { steps, why } = macroOf([{ kept: true }]);
+  expect([steps, why]).toEqual([[], [expect.stringContaining('before the project was opened')]]);
+  expect(repeatable({ kept: true })).toEqual({ why: why[0] });
 });

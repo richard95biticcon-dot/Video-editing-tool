@@ -1,6 +1,6 @@
 /**
- * Who did what in a project, and when. It is a short list that is saved with the project. The undo, which holds the changes themselves, ends when the
- * project is closed. A step that was taken back is not on it: the list says how the project became what it is.
+ * Who did what in a project, and when. It is a short list that is saved with the project. The undo, which holds the changes themselves, stays in the
+ * browser and only for some days. A step that was taken back is not on it: the list says how the project became what it is.
  */
 import type { History, HistoryEntry } from './history';
 import type { LogLine } from './types';

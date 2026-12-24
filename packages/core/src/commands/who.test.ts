@@ -1,7 +1,7 @@
-import { applyPatches } from 'immer';
 import { describe, expect, it } from 'vitest';
 import { makeAsset } from '../defaults';
 import { clipAtFrame } from '../evaluate';
+import { withPatches } from '../patch';
 import type { FaceBox, TranscriptWord } from '../types';
 import { runCommand } from './index';
 import { Editor } from './testing';
@@ -70,7 +70,7 @@ describe('saying whose face it is', () => {
     // The voice has become a person, and one step takes all of it back.
     expect(e.project.knownFaces!.ast_talk).toEqual([{ person: Object.values(e.project.people!)[0]!.id, t: 5, x: 0.3, y: 0.45 }]);
     const { project, inverse } = runCommand(before, 'set_face', { assetId: 'ast_talk', speaker: 'Speaker 2', at: 5, x: 0.3, y: 0.45 }, { transcripts: e.options.transcripts! });
-    expect(applyPatches(project, inverse)).toEqual(before);
+    expect(withPatches(project, inverse)).toEqual(before);
   });
 
   it('leaves what somebody framed by hand, also beside a clip that is followed', () => {

@@ -2,7 +2,7 @@
  * Covers: the picture that stands for a video before somebody plays it. Here is which frames are worth a look, how well each of them would do,
  * and what a chosen one looks like with words of its own. What is measured are plain pixels, so it runs in a worker as well as in a test.
  */
-import { produceWithPatches, type Patch } from 'immer';
+import { produce } from 'immer';
 import { roughBox } from './boxes';
 import { makeClip, makeTrack } from './defaults';
 import { evaluateScene, visibleTracks } from './evaluate';
@@ -401,8 +401,8 @@ const filling = (project: Project, seq: Sequence, frame: number): Clip | undefin
     return !!box && sizeOf(seenOf(box, seq)) > 0.5;
   });
 
-/** Covers stay with what they show: after an edit that moved, cut or removed clips they stand where that moment is now. Returns the project with the patches for undo. */
-export function carryCovers(before: Project, after: Project): readonly [project: Project, patches: Patch[], inverse: Patch[]] {
+/** Covers stay with what they show: after an edit that moved, cut or removed clips they stand where that moment is now. */
+export function carryCovers(before: Project, after: Project): Project {
   const moves = Object.values(after.sequences).flatMap((seq) => {
     const { cover } = seq;
     const old = before.sequences[seq.id];
@@ -414,8 +414,8 @@ export function carryCovers(before: Project, after: Project): readonly [project:
     if (gone) return [{ id: seq.id, at: placesIn(then, now)(cover.at).at, gone }];
     return at === cover.at ? [] : [{ id: seq.id, at }];
   });
-  if (!moves.length) return [after, [], []];
-  return produceWithPatches(after, (draft) => {
+  if (!moves.length) return after;
+  return produce(after, (draft) => {
     for (const { id, ...place } of moves) Object.assign(draft.sequences[id]!.cover!, place);
   });
 }
