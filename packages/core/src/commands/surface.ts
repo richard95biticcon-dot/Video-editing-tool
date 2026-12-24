@@ -64,9 +64,10 @@ export const surfaceCommands = [
     description: 'Puts the corners of what a clip lies on somewhere else at one moment. Where they follow something, that is put right for every other moment as well.',
     input: z.object({
       clipId: z.string(), at: z.number().describe('Seconds on the timeline.'), corners: four,
-      onwards: z.boolean().default(false).describe('Leaves what was found before that moment as it is, and forgets what was found after it.'),
+      onwards: z.boolean().default(false).describe('Leaves what was found before that moment as it is.'),
+      forget: z.boolean().default(false).describe('With onwards: what was found from that moment on was wrong, and is not kept.'),
     }),
-    run(ctx, { clipId, at, corners, onwards }) {
+    run(ctx, { clipId, at, corners, onwards, forget }) {
       const { clip } = ctx.clip(clipId);
       const { surface } = clip;
       if (!surface) throw new CommandError(`"${clip.name}" does not lie on anything yet.`, 'Lay it on the thing first.');
@@ -77,20 +78,20 @@ export const surfaceCommands = [
       const frame = Math.min(clip.duration - 1, Math.max(0, ctx.frames(at) - clip.start));
       if (CORNERS.some((path) => isFollowed(clip.keyframes[path]))) {
         const moments = foundMoments(clip, CORNERS);
-        const here = moments[frame];
-        if (here && !onwards) {
+        const here = forget ? null : moments[frame];
+        if (here) {
           // What is off by some part of the thing is off by the same part of it wherever that goes, near or far.
           const across = (values: readonly number[]) => fromSquare(quadOf([0, 2, 4, 6].map((i) => ({ x: values[i]!, y: values[i + 1]! })), ctx.seq));
           const back = inverted(across(here));
           const places = quad.map(([x, y]) => project(back, x, y));
-          putKeys(clip, CORNERS, keysFor(moments.map((now) => now && places.flatMap(([u, v]) => {
+          putKeys(clip, CORNERS, keysFor(moments.map((now, i) => (onwards && i < frame ? now : now && places.flatMap(([u, v]) => {
             const [x, y] = project(across(now), u, v);
             return [x / ctx.seq.width - 0.5, y / ctx.seq.height - 0.5];
-          })), CLOSELY));
+          }))), CLOSELY));
         } else {
           // Nothing was seen there, so it only stays where it is put now until something is.
           const from = onwards ? frame : moments.findLastIndex((m, i) => m !== null && i < frame) + 1;
-          const next = onwards ? -1 : moments.findIndex((m, i) => m !== null && i > frame);
+          const next = forget ? -1 : moments.findIndex((m, i) => m !== null && i > frame);
           const to = next < 0 ? clip.duration : next;
           putKeys(clip, CORNERS, keysFor(moments.map((m, i) => (i >= from && i < to ? values : m)), CLOSELY));
           for (const path of CORNERS) {

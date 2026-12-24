@@ -51,6 +51,24 @@ describe('finding', () => {
     expect(found('the')).toHaveLength(3);
   });
 
+  it('understands a whole sentence about a video', () => {
+    const list = [
+      item('Show it whole', 'Timeline', 'crop cut off video films'), item('Crop', 'Inspector', 'trim edges'), item('Position and size', 'Inspector', 'rotate flip bigger logo'), item('Colour', 'Inspector', 'color grade'),
+      item('Play backwards; again for faster', 'Play', 'reverse'), item('Speed', 'Inspector', 'faster slower reverse'), item('Sticker: Gift', 'Elements', 'present'), item('Export', 'App', 'mp4 gif'), item('Before and after', 'Elements'), item('Lay a still over it', 'View', 'before after'),
+    ];
+    const first = (query: string) => ranked(query, list)[0]?.label;
+    expect(first('crop the video')).toBe('Crop');
+    expect(first('rotate this clip')).toBe('Position and size');
+    expect(first('make my logo bigger please')).toBe('Position and size');
+    expect(first('fix the colors')).toBe('Colour');
+    expect(first('make it faster')).toBe('Speed');
+    expect(first('make a gif')).toBe('Export');
+    expect(first('before after')).toBe('Before and after');
+    // The noun counts when it is all there is.
+    expect(ranked('add a video', list).map((i) => i.label)).toEqual(['Show it whole']);
+    expect(ranked('juggle the video', list)).toEqual([]);
+  });
+
   it('takes words that belong together for more than their parts', () => {
     const list = [item('Alt picks only the picture', 'Tools', 'select in'), item('Position and size', 'Inspector', 'scale frame pip picture in picture')];
     expect(ranked('picture in picture', list)[0]!.label).toBe('Position and size');

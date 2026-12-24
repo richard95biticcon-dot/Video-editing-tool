@@ -295,7 +295,7 @@ function places(mode: Mode): Entry[] {
       ...(mode === 'edit' ? [] : [{ id: 'go.edit', label: 'Editor', words: 'timeline full manual edit', run: () => on('edit', () => {}) }]),
       ...ADS.map(([step, label, words]): Row => ({ id: `ads.${step}`, label: `Ads studio: ${label}`, words: `step advert campaign ${words}`, icon: Megaphone, run: () => on('ads', () => void (getProject().ad.step !== step && run('set_ad_settings', { step }))) })),
       ...CLIPS.map(([step, label, words]): Row => ({ id: `clips.${step}`, label: `Clips studio: ${label}`, words: `step shorts podcast long video ${words}`, icon: Scissors, run: () => on('clips', () => void (getProject().clip.step !== step && run('set_clip_settings', { step }))) })),
-      { id: 'go.home', label: 'All projects', words: 'home start open another project close new create duplicate delete template', icon: Home, run: () => go('/') },
+      { id: 'go.home', label: 'All projects', words: 'home start open another project close create a new project duplicate delete template', icon: Home, run: () => go('/') },
     ]),
     ...under('Project', FolderInput, [
       { id: 'project.import', label: 'Import files', words: 'upload add media footage open gif photo video picture song pdf word document brief script logo font', icon: Import, run: bring(false) },
@@ -338,7 +338,7 @@ function places(mode: Mode): Entry[] {
       { id: 'project.name', label: 'Rename this project', words: 'name title', icon: PenLine, run: () => document.querySelector<HTMLElement>('input[aria-label="Project name"]')?.focus() },
       { id: 'project.steps', label: 'Who did what', detail: 'Every step with who did it and when, also from earlier days. It can be saved as a text.', words: 'history log record list steps changes undo person copilot assistant when audit protocol trail', icon: History, blocked: !stepsSoFar().length && 'Nothing was done in this project yet.', run: () => showSteps() },
       { id: 'project.version', label: 'Save a version', words: 'snapshot backup history', icon: Copy, run: () => openWindow({ type: 'version', project }) },
-      ...flat(versionEntries(project)).map((e): Row => ({ id: `project.${e.label}`, label: e.label === 'Versions' ? 'Versions of this project' : e.label, words: 'project backup snapshot restore history template package archive', icon: Copy, run: e.run })),
+      ...flat(versionEntries(project)).map((e): Row => ({ id: `project.${e.label}`, label: e.label === 'Versions' ? 'Versions of this project' : e.label, words: 'project backup snapshot restore history go back to an old version earlier older previous template package archive', icon: Copy, run: e.run })),
     ]),
   ];
 }

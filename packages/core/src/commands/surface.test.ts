@@ -164,7 +164,13 @@ describe('clips on something in the picture', () => {
     e.run('follow_surface', { clipId: film, onto: app, runs: [path(66, 75)], goOn: true });
     for (const frame of [45, 68, 80]) expect(xs(frame)).toBeCloseTo(right(frame), 3);
 
+    // From there on only: what comes later goes along with the thing as before, or is not kept.
+    const before = e.project;
     e.run('move_corners', { clipId: app, at: 80 / 30, corners: there, onwards: true });
+    for (const frame of [45, 79]) expect(xs(frame)).toBeCloseTo(right(frame), 3);
+    for (const frame of [80, 89]) expect(xs(frame)).toBeCloseTo(-0.3 + (frame - 80) / 600, 3);
+    e.project = before;
+    e.run('move_corners', { clipId: app, at: 80 / 30, corners: there, onwards: true, forget: true });
     for (const frame of [45, 79]) expect(xs(frame)).toBeCloseTo(right(frame), 3);
     for (const frame of [80, 89]) expect(xs(frame)).toBeCloseTo(-0.3, 4);
   });

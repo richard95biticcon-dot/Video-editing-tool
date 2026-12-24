@@ -11,11 +11,11 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 
 | Group | Built | Partly | Not yet | Left out |
 | - | -: | -: | -: | -: |
-| [Media and ingest](#media-and-ingest) | 26 | 1 | 2 | 3 |
+| [Media and ingest](#media-and-ingest) | 26 | 2 | 1 | 3 |
 | [Timeline editing](#timeline-editing) | 40 | 0 | 0 | 0 |
 | [Trimming](#trimming) | 17 | 0 | 0 | 0 |
 | [Speed and time](#speed-and-time) | 10 | 0 | 0 | 0 |
-| [Transform and layout](#transform-and-layout) | 19 | 0 | 0 | 0 |
+| [Transform and layout](#transform-and-layout) | 20 | 0 | 0 | 0 |
 | [Compositing, masks and keying](#compositing-masks-and-keying) | 15 | 0 | 0 | 3 |
 | [Color](#color) | 16 | 0 | 0 | 2 |
 | [Effects](#effects) | 14 | 2 | 0 | 1 |
@@ -28,7 +28,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | [Export and delivery](#export-and-delivery) | 17 | 2 | 2 | 1 |
 | [Project and workflow](#project-and-workflow) | 15 | 1 | 4 | 0 |
 | [Shortcuts](#shortcuts) | 9 | 0 | 0 | 0 |
-| **All 357** | **326** | **9** | **9** | **13** |
+| **All 358** | **327** | **10** | **8** | **13** |
 
 ## Media and ingest
 
@@ -37,10 +37,10 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | File import | Bring in video, audio, images and documents by picker or drag and drop | Drop files anywhere, or Import | Attach files to a message, or name a path on this computer | must | Built |
 | Folder import | Whole folders arrive with their structure kept as bins | Drop or choose a folder; its folders are kept, and it opens by itself. A film that broke off while it was copied is named, with what to do |  | must | Built |
 | Wide codec support, including variable-frame-rate phone video | Accepts what phones, screen recorders and cameras produce | Automatic: awkward files get a smooth copy on arrival |  | must | Built |
-| Camera RAW and log | Decodes BRAW, ProRes RAW, ARRI and similar | iPhone and other HDR video is handled; camera RAW is not |  | could | Not yet |
-| Stills with transparency, SVG, layered files | Logos, cut-outs, packaging art | PNG, WebP, SVG, photos from an iPhone (HEIC). A Photoshop file gives its layers and groups as pictures that lie where they lay: right-click it, "Take the layers apart". Its effects and smart filters are named, not drawn | `get_layers`, `take_layers`, `place_layers` | must | Built |
+| Camera RAW and log | Decodes BRAW, ProRes RAW, ARRI and similar | iPhone and other HDR video is handled. A RAW photo (CR3, NEF, ARW, DNG and others) comes in as the finished picture that the camera keeps inside it, and its JPEG twin stays out. RAW video is not read. Tried only with files made for it |  | could | Partly |
+| Stills with transparency, SVG, layered files | Logos, cut-outs, packaging art | PNG, WebP, photos from an iPhone (HEIC), and SVG, which the browser draws where the ffmpeg on this computer cannot. A Photoshop file gives its layers and groups as pictures that lie where they lay: right-click it, "Take the layers apart". Its effects and smart filters are named, not drawn | `get_layers`, `take_layers`, `place_layers` | must | Built |
 | Import from a link | Paste a YouTube, Drive or podcast link | A file, a shared file on Drive, Dropbox or OneDrive, the episodes of a podcast, or a path on this computer. YouTube and the like say what to do instead. No real sharing link was tried | `import_from_web` | should | Partly |
-| Product page import | Reads name, price, images, claims and reviews from a store page | Ads studio: paste the address of the page | Claude fills in name, price, claims, reviews and pictures; you say yes to each | must | Built |
+| Product page import | Reads name, price, images, claims and reviews from a store page | Ads studio: paste the address of the page, or notes as you would write them. Without a key it finds name, price, offers, the last day to order, reviews with their names, pictures, and the look of the shop for the brand kit: colours, typefaces, fitting captions. A yes to each | Claude fills in what is only said in the text | must | Built |
 | Documents to work from | Briefs, scripts, brand guides, reviews and tables: Word, PowerPoint, Excel, OpenDocument, PDF, RTF and text | Drop them into the library and open them in a window. On the product step of an ad a brief is read without a key: product, people, tone and words to avoid, with a yes to each, and its pictures. Tried with files made here, never with a real client's brief | `read_document`; the pages of a PDF can be looked at for a price that is asked about | should | Built |
 | Brand and product library across projects | Reuse logos, packshots, music | Brand kits, products, logos, titles, caption styles and other pieces are kept for every project ("Yours") | `use_from_shelf`, `save_to_shelf` | should | Built |
 | Proxy media | Light copies for smooth scrubbing | Automatic |  | must | Built |
@@ -159,11 +159,12 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Auto reframe | Follows the subject into a new shape | Follow people; where no face is seen it goes with what moves, and it says which shots it could not help. Tried on drawn films only where nothing but movement leads it | `auto_reframe`, free in the browser | must | Built |
 | Show it whole on a blurred copy | Upright films in a wide video lose nothing | "Show them whole" for all of them, or "On blur" for one clip | `show_whole` | should | Built |
 | Active-speaker framing | Crops to whoever is talking; stacks when two talk | Cuts to whoever speaks, in the rest before a word; both share the frame while they talk at once or trade short lines, and captions stand on the line between them. Goes by who is who, by the mouths, and by the voices where the transcript tells them apart. Tried on drawn faces, not on a real conversation | Follow people, Clips studio; `auto_reframe`, `set_face` | must | Built |
-| Split, stack, picture-in-picture | Two or more pictures at once | Place clips by the nine-point grid. Split layouts in the Clips studio, where whoever the camera shows alone fills the frame. For a screen recording with a small camera picture in it: Inspector, Camera and screen shows the two apart, each large | `set_clip`, `camera_and_screen`, `find_camera_picture` | must | Built |
+| Split, stack, picture-in-picture | Two or more pictures at once | Two to four shots in one frame: one above the other, side by side, a grid, small in a corner or on top. From the menu of clips or files, Elements, or Inspector, Split screen. The line between them can be dragged, and one shot can be moved, replaced or taken out while the others make room. In the Clips studio whoever the camera shows alone fills the frame | `split_screen`, `camera_and_screen`, `find_camera_picture` | must | Built |
 | Screen plus face | Demo on top, presenter below | Inspector, Camera and screen; "Add as screen with camera" in the library; the framing "Screen" in Clips | `camera_and_screen`, `find_camera_picture` | should | Built |
 | Blurred or colored fill | Fills the space around wide footage | Background: blur or colour | `set_clip` | must | Built |
 | Platform safe-zone overlay | Shows where app buttons cover the picture | Eye menu above the timeline, and by itself while something is dragged onto a covered place | Titles and captions keep clear by themselves | must | Built |
 | Guides, alignment, canvas snapping | Line things up | Guides; edges snap in the picture |  | should | Built |
+| Look closer at the picture | See an edge, place something exactly | Z, a pinch, the wheel with Ctrl or Command, or the percentage at the picture. The middle button moves it. Everything that is done in the picture works there too |  | should | Built |
 | Keyframed motion | Animate any transform | The diamond next to a value | `set_keyframes` | must | Built |
 | Automatic punch-ins | Small zoom on emphasis | Punch in | `punch_ins` | must | Built |
 | Slow zoom on stills | Keeps product photos moving | Zooms, pans and tilts, which cross what lies outside the frame. The pieces of a cut clip go on with one move | `set_motion` | should | Built |
@@ -178,7 +179,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Feature | What it does | By hand | With AI | Need | State |
 | - | - | - | - | - | - |
 | Opacity, blend modes | Mix layers | 18 blend modes | `set_clip` | must | Built |
-| Shape masks with feather | Show part of a picture | Inspector, Mask | `set_clip` | should | Built |
+| Shape masks with feather | Show part of a picture | Inspector, Mask: box, oval or a straight edge, with corners to pull and a knob to turn it, in the picture | `set_clip` | should | Built |
 | Pen mask | Hand-drawn mask | Inspector, Mask: corners and curves on the picture. It can move over time and follow something | `draw_mask` | could | Built |
 | Mask tracking | The mask follows the subject | Inspector, Follow something, then Show only this | `follow_thing` | should | Built |
 | AI object mask | Click a subject to cut it out | Click on it in any picture of a clip; more clicks correct it later. Free, in the browser | `remove_background` with clicks | should | Built |
@@ -186,7 +187,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Product image background removal | Clean cut-out from a photo | Same; plain backdrops need no model | `remove_background` | must | Built |
 | Chroma key | Green screen | Inspector, Green screen | `set_clip` | should | Built |
 | Track matte, luma matte | One layer masks another | Inspector, "Inside the layer above": a clip is only seen inside a title, a shape, a cut-out, or where something is bright or dark. Video inside of letters | `show_inside`, `fill_letters` | could | Built |
-| Motion tracking | Pins a label or sticker to a moving thing | Draw a box, and a title, sticker or picture stays with it, grows and turns with it. It finds the thing again after it was covered, and leaves a note where it is not sure | `follow_thing` | should | Built |
+| Motion tracking | Pins a label or sticker to a moving thing | Draw a box, and a title, sticker or picture stays with it, grows and turns with it. It finds the thing again after it was covered, and leaves a note where it is not sure. Where it slipped, drag it back: for that moment, from there on, or everywhere | `follow_thing`, `follow_rest` | should | Built |
 | Object removal | Erases a thing from a shot | "Take something out": name it or click on it. In pictures by describing the change | `remake_clip` | could | Built |
 | Text behind the subject | Headline between person and background | Menu of a title, Put behind the person. Stickers under the title are covered by the person too | `put_text_behind` | should | Built |
 | Extend the frame | Paints beyond the edges to fit a new shape | "Paint beyond the edges". Blur or a plain colour around the shot are free | `remake_clip` | should | Built |
@@ -194,7 +195,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Relighting | Adds light after the shoot | Narrow use and heavy compute |  | - | Left out |
 | Node compositing, 3D scenes | Full visual-effects workspace | A different product; import finished shots with alpha |  | - | Left out |
 | Cut-out shadow, outline, glow | Makes a cut-out sit in the scene | Border, corners, shadow, and "Line around a person or thing" in one step | `set_clip`, `line_around` | should | Built |
-| Screen or product replacement | Swaps what is on a phone screen or label | The same: what you choose lies on the screen, poster or label and goes with it, with its light and its edges. Fingers in front of it are covered. No filmed phone was tried yet | `lay_on_thing` | could | Built |
+| Screen or product replacement | Swaps what is on a phone screen or label | The same: what you choose lies on the screen, poster or label and goes with it, with its light and its edges. Where it slipped, pull a corner: for that moment, from there on, or everywhere. Fingers in front of it are covered. No filmed phone was tried yet | `lay_on_thing` | could | Built |
 
 ## Color
 
@@ -258,7 +259,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 
 | Feature | What it does | By hand | With AI | Need | State |
 | - | - | - | - | - | - |
-| Text layers | Titles anywhere | 15 styles | `add_text` | must | Built |
+| Text layers | Titles anywhere | 15 styles. Words are never cut in two | `add_text` | must | Built |
 | Own fonts | Upload brand fonts | Add a .ttf, .otf or .woff2 file | Uses them by name | must | Built |
 | Shapes and lines | Boxes, arrows, bars | Rectangle, circle, triangle, arrow, star, line, progress bar, and 15 drawn marks. Any one can become any other | `add_shape`, `set_shape`, `add_mark` | must | Built |
 | Route on a map | A line that travels from place to place | Elements, Drawn, Route: click the places on a map or a photo. A plane, car, train, boat, pin or dot goes ahead of a full, dashed or dotted line; places can be pulled, added and taken away | `add_route`, `set_route` | could | Built |
@@ -277,7 +278,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Before and after | Split screen with a moving divider | Elements, Before and after: two clips or pictures with a line that moves between them | `before_after` | should | Built |
 | Callouts, arrows, highlights | Point at a feature | Elements, Drawn: 15 marks by hand (arrows, circles, underlines, brackets, highlighter) that draw themselves | `add_mark` | should | Built |
 | Layouts that adapt to shape | Titles stay pinned when 9:16 becomes 1:1 | A version in another shape moves text and people to fit, and keeps titles off faces and products | `duplicate_sequence` with a shape | must | Built |
-| Fill from a spreadsheet | One template, many rows | Fill from a table: a CSV or Excel file or pasted cells, with a preview, up to 60 at once. {fields} in texts, and pictures by file name, both also inside scenes | `fill_table`, `set_column` | should | Built |
+| Fill from a spreadsheet | One template, many rows | Fill from a table: a CSV or Excel file or pasted cells. Columns are found by their headings or by what stands in them, and prices keep their currency. With a preview, up to 60 at once. {fields} in texts, and pictures by file name, both also inside scenes | `fill_table`, `set_column` | should | Built |
 | Logo reveal | Animated brand sign-off | Elements, Graphics, Sign-offs: five ways for your logo to arrive, as pieces you can change | `sign_off` | could | Built |
 | Legal and disclosure text | Readable small print | Notice styles; checked for size and time before export | Adds the notice a rule asks for | must | Built |
 | Charts from speech | Spoken numbers become graphics | Elements, "Numbers somebody says": bars, line, ring or a counting number at the moment they are said, as they were said. Numbers written as words are read in English only | `find_numbers`, `add_card` | could | Built |
@@ -323,12 +324,12 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Fix sound in one ear | Plays a one-sided voice in both ears, or splits two mics apart | Left, right or both | `set_audio` | must | Built |
 | Music library | Licensed tracks | Free built-in beds, music from the web that its makers let everybody use (Openverse, with licence and credit kept), or your own files. No paid catalogue. The search was never tried against the real service | Makes music; `search_stock` | should | Built |
 | Retime music to fit | The track ends when the video ends | Menu of the music, Cut it to fit: whole bars, to the last frame or to a marker | `fit_music` | should | Built |
-| Sound-effect library | Whoosh, click, pop | 23 built-in sounds, sorted by what they are for, and free sounds from the web. The built-in ones are computed; nobody has judged them by ear | `add_clip`, `search_stock` | should | Built |
+| Sound-effect library | Whoosh, click, pop | 31 built-in sounds, sorted by what they are for, and free sounds from the web. The built-in ones are computed; nobody has judged them by ear | `add_clip`, `search_stock` | should | Built |
 | AI sound effects | Made from a description | Generate, Sound | sound-effect | should | Built |
 | AI music | Made from a description | Generate, Music | music | should | Built |
 | Ambience from the picture | Background sound for a shot | Inspector, Background sound, or the Sounds panel: eight places are free, from a quiet room to rain, the sea or a fire; your own files; or from words. As long as the shot, without a seam | `background_sound` looks at a frame and proposes three, `loop_sound` | could | Built |
-| Record voiceover | Speak over the timeline | Audio panel, over the picture |  | must | Built |
-| Text to speech | Generated voice | Generate, Voice; a rough free voice for timing | voiceover | must | Built |
+| Record voiceover | Speak over the timeline | Audio panel, over the picture. The click at the start and the end is cut off, and all voices of an ad get one loudness |  | must | Built |
+| Text to speech | Generated voice | Generate, Voice. Without a key a voice of this computer reads, for trying out: listen to those that are installed and choose one, or let it take one that knows the language of the words | voiceover, `get_voices` | must | Built |
 | Voice cloning with consent | The brand's own voice | With a consent step and a record of it | clone-voice | should | Built |
 | Voice conversion | Perform in one voice, hear another | "Say it in another voice" at a clip, or Generate, Voice. All clips of a recording in one request, so that it sounds the same at every cut | `remake_clip` | could | Built |
 | Dubbing with lip sync | Other languages | Timeline menu, "Another language": translation, a voice for everybody, captions, and mouths if wanted, with one price. When its original changes, only what is new is translated and spoken again | `translate_timeline`, `correct_translation` | should | Built |
@@ -363,7 +364,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | B-roll from the user's own footage | Covers talking with relevant shots | Suggested per line from names, tags and descriptions; a dropped folder is sorted into product, logo, films and music | Same | must | Built |
 | AI-made B-roll | Fills in missing shots | Per line of the storyboard | text-to-video, image-to-video | should | Built |
 | Variant matrix | Hooks x bodies x calls to action x shapes | Hooks, scripts, voices and shapes, then all at once. What is out of date is named and renewed in its place; what somebody has changed by hand is asked about first | `build_ads`, `renew_ads` | must | Built |
-| Angle, brief and script writer | From product facts to scripts | Ads studio | Same | must | Built |
+| Angle, brief and script writer | From product facts to scripts | Ads studio. Without a key: angles, hooks and scripts for this kind of shop, made of its own facts, reviews and dates, in British or American words | Same, written by Claude | must | Built |
 | Bring a finished script | Agencies and clients write in Word, Google Docs or a sheet | Script, "A script you have…": pasted with its table, or a Word, PDF, Excel or text file. Read into beats with voice, text on screen, picture and times, looked through first; several scripts and other openings at once | `add_script`, `add_hooks` after `read_document` | should | Built |
 | Borrow a reference ad's structure | Its timing and beats, not its content | Script, "Built like an ad you have…": its beats with length, shots and words, to fill in or to write on. Without a key the roles are guessed, and it says so | `borrow_structure`, `keep_structure`; 18 ready structures | should | Built |
 | Pattern interrupts | Something changes every few seconds | Rhythm check marks stretches where nothing changes | Same | should | Built |
@@ -391,7 +392,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | First and last frame control | Sets start and end | First and last frame | Same | should | Built |
 | Extend a clip's end | A little extra footage | Menu of a clip, "Film on from its last picture". Offers footage that is there but not used first | `film_on` | could | Built |
 | Image generation and editing | Stills and backgrounds | Generate, Picture; describe a change | text-to-image, edit-image | must | Built |
-| Product scenes | The real product in a new setting | Ads studio, Pictures | edit-image | must | Built |
+| Product scenes | The real product in a new setting | Ads studio, Pictures. Without a key "From my photos" gives each line the photo that fits it, a review as a card, and photos whose ground goes on to the edge of the frame | edit-image | must | Built |
 | AI presenter | An avatar reads the script | Generate, Presenter. On the storyboard one person says one line or all of them; or somebody a service has ready | `say_on_camera`, avatar | should | Built |
 | Own avatar with consent | Digital twin | A photo of you as the presenter, or as somebody who holds the product. Whoever is in a photo is asked about first, and the answer is noted with it. No trained twin | `make_person`, avatar | could | Partly |
 | Lip sync to new audio | Mouth matches new words | On a clip with a new voice | lipsync | should | Built |
@@ -466,7 +467,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Switchable presets | Premiere, Resolve, Final Cut, CapCut | Settings, Keyboard: standard, Premiere, Resolve, Final Cut, CapCut. Taken from published lists; a few keys could not be confirmed. The search knows the names those programs use |  | should | Built |
 | Custom keys | Remap anything | Settings, Keyboard: any key for any function, with export and import |  | should | Built |
 | J, K, L playback | Shuttle in steps of speed | J, K, L |  | must | Built |
-| Command palette | Type to run any command | Ctrl+K in the editor and the studios: functions, files, clips, times, and the AI for the rest |  | should | Built |
+| Command palette | Type to run any command | Ctrl+K in the editor and the studios: functions, files, clips, times, everyday words for them ("blur the background"), and the AI for the rest |  | should | Built |
 | Modifier drag | Alt to copy, Ctrl to ripple | Alt copies, Ctrl or Cmd ripples |  | should | Built |
 | On-screen key guide | Press ? to see the keys | Press ? |  | should | Built |
 | Macros | Several commands on one key | Shift+D does the last thing again on other clips. "Make a macro" in the history keeps several steps, Alt+1 to 9 | `repeat_edits`, `save_macro` | could | Built |

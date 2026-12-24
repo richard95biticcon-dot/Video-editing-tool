@@ -33,7 +33,7 @@ export const CLIP_MENU: Known = {
   'Camera and screen: Only the camera': ['facecam webcam stream person', SCREEN],
   'Camera and screen: Only the screen': ['hide facecam webcam', SCREEN],
   'Split screen: Above each other': ['stack stacked top bottom two three videos at once collage duet reaction layout', SHARED],
-  'Split screen: Side by side': ['columns left right two three videos at once collage compare comparison versus vs layout', SHARED],
+  'Split screen: Side by side': ['columns left right next to each other beside two three videos at once collage compare comparison versus vs layout', SHARED],
   'Split screen: In a grid': ['collage tiles four videos at once 2x2 quad layout', 'Select three or four shots first.'],
   'Split screen: Small in the corner': ['picture in picture pip inset facecam webcam reaction react two videos at once overlay', SHARED],
   'Split screen: One after the other': ['take apart undo split separate again unstack sequence', APART],

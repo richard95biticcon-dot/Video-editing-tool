@@ -115,7 +115,7 @@ export const seeingTools = [
       if (frame < clip.start || frame >= clipEnd(clip)) throw new ApiFailure('invalid', `That clip is on screen from ${inSeconds(from)} to ${inSeconds(to)}, not at ${inSeconds(at)}.`, 'Give a moment in between.', 422);
       const corners = { topLeft, topRight, bottomRight, bottomLeft };
       const again = goOn && !!clip.surface;
-      const placed = again ? run('move_corners', { clipId, at, corners, onwards: direction === 'after' }, how) : run('put_on_surface', { clipId, corners, ...(aspect ? { aspect } : {}) }, how);
+      const placed = again ? run('move_corners', { clipId, at, corners, onwards: direction === 'after', forget: direction === 'after' }, how) : run('put_on_surface', { clipId, corners, ...(aspect ? { aspect } : {}) }, how);
       if (!placed) throw refused();
       if (again && aspect) run('put_on_surface', { clipId, aspect }, how);
       if (radius !== undefined || keep) run('set_clip', { clipIds: [clipId], ...(radius !== undefined ? { radius } : {}), ...(keep ? { blend: KEEP[keep] } : {}) }, how);

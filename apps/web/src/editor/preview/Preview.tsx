@@ -248,14 +248,18 @@ function asFilmed(project: Project, clipIds: readonly string[]): Project {
 function Picker({ canvas }: { canvas: React.RefObject<HTMLCanvasElement | null> }) {
   const [at, setAt] = useState<{ x: number; y: number; hex: string } | null>(null);
   const pixels = useRef<ImageData | null>(null);
+  /** A click that came before the picture was there. */
+  const early = useRef<{ x: number; y: number } | null>(null);
   const shown = useRef<HTMLCanvasElement>(null);
   const filmed = pickedAsFilmed();
+  const around = filmed.length ? 2 : 0;
   useEffect(() => {
     let live = true;
     const project = getProject();
     void renderPixels({ project: filmed.length ? asFilmed(project, filmed) : project, sequenceId: project.activeSequenceId, mediaUrl, frames: [currentFrame()], width: canvas.current!.width }).then(([image]) => {
       if (!live || !image) return;
       pixels.current = image;
+      if (early.current) return finishPick(colorAt(image, early.current.x, early.current.y, around));
       if (!shown.current) return;
       Object.assign(shown.current, { width: image.width, height: image.height });
       shown.current.getContext('2d')!.putImageData(image, 0, 0);
@@ -271,11 +275,13 @@ function Picker({ canvas }: { canvas: React.RefObject<HTMLCanvasElement | null> 
       window.removeEventListener('keydown', cancel, true);
     };
   }, [canvas]);
-  const read = (e: ReactPointerEvent<HTMLElement>): string | null => {
-    const p = pixels.current;
-    if (!p) return null;
+  const place = (e: ReactPointerEvent<HTMLElement>) => {
     const box = e.currentTarget.getBoundingClientRect();
-    return colorAt(p, (e.clientX - box.left) / box.width, (e.clientY - box.top) / box.height, filmed.length ? 2 : 0);
+    return { x: (e.clientX - box.left) / box.width, y: (e.clientY - box.top) / box.height };
+  };
+  const read = (e: ReactPointerEvent<HTMLElement>): string | null => {
+    const { x, y } = place(e);
+    return pixels.current && colorAt(pixels.current, x, y, around);
   };
   return (
     <>
@@ -286,7 +292,11 @@ function Picker({ canvas }: { canvas: React.RefObject<HTMLCanvasElement | null> 
           setAt(hex ? { x: e.clientX, y: e.clientY, hex } : null);
         }}
         onPointerLeave={() => setAt(null)}
-        onPointerDown={(e) => finishPick(read(e))}
+        onPointerDown={(e) => {
+          const hex = read(e);
+          if (hex) finishPick(hex);
+          else early.current = place(e);
+        }}
       >
         {filmed.length > 0 && <canvas ref={shown} />}
         {!at && <p className={css.hint}>Click the colour in the picture. Esc leaves it as it is</p>}

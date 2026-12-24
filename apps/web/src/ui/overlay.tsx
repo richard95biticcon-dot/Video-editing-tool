@@ -5,7 +5,7 @@ import { useShownKey } from '../keys/store';
 import { printCombo } from '../lib/shortcuts';
 import { closeToast, holdToasts, useApp } from '../state/app';
 import css from './overlay.module.css';
-import { quietPlace } from './quiet';
+import { quietPlace, type Pressed } from './quiet';
 
 function Key({ of }: { of: string }) {
   const key = useShownKey(of);
@@ -204,10 +204,16 @@ const TOAST_ICONS = { info: Info, ok: CircleCheck, error: CircleAlert, ai: Spark
 export function Toasts() {
   const toasts = useApp((s) => s.toasts);
   const stack = useRef<HTMLDivElement>(null);
+  const pressed = useRef<Pressed | null>(null);
   const [left, setLeft] = useState<number | null>(null);
+  useEffect(() => {
+    const note = ({ clientX: x, clientY: y }: PointerEvent) => (pressed.current = { x, y });
+    window.addEventListener('pointerup', note, true);
+    return () => window.removeEventListener('pointerup', note, true);
+  }, []);
   useLayoutEffect(() => {
     if (!toasts.length) return setLeft(null);
-    const settle = () => stack.current && !stack.current.matches(':hover') && setLeft((now) => quietPlace(stack.current!, now));
+    const settle = () => stack.current && !stack.current.matches(':hover') && setLeft((now) => quietPlace(stack.current!, now, pressed.current));
     settle();
     // A window or a list that opens meanwhile may have its buttons right there.
     const again = setInterval(settle, 600);

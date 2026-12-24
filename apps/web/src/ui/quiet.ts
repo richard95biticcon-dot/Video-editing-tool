@@ -7,6 +7,13 @@ const PRESSED = 'button, a[href], input, textarea, select, label, summary, [role
 const LARGE = 12_000;
 /** Less than this is no reason to move a message that is there already. */
 const WORTH_IT = 20;
+/** What somebody does next is mostly within this many pixels of where they pressed last. */
+const NEAR = 90;
+
+export interface Pressed {
+  x: number;
+  y: number;
+}
 
 /** The start of the `width` neighbours that cost the least together. Of equal ones the last, which is the one furthest to the right. */
 export function cheapest(costs: readonly number[], width: number): { at: number; cost: number } {
@@ -27,13 +34,17 @@ function costAt(x: number, y: number, own: Element, known: Map<Element, number>)
   if (before !== undefined) return before;
   const pressed = under.closest(PRESSED);
   const { width, height } = (pressed ?? under).getBoundingClientRect();
-  const cost = pressed ? (width * height > LARGE ? 2 : 10) : under.closest('[data-clip]') || under instanceof HTMLCanvasElement || under instanceof HTMLVideoElement ? 1 : 0;
+  const clip = under.closest('[data-clip]');
+  const cost = pressed ? (width * height > LARGE ? 2 : 10) : clip?.matches('[data-selected]') ? 6 : clip || under instanceof HTMLCanvasElement || under instanceof HTMLVideoElement ? 1 : 0;
   known.set(under, cost);
   return cost;
 }
 
-/** The left edge for a stack of messages at the bottom of the window: as far to the right as there is room. `now` is kept unless another place is clearly better. */
-export function quietPlace(stack: HTMLElement, now: number | null): number {
+/**
+ * The left edge for a stack of messages at the bottom of the window: as far to the right as there is room, and at first away from where somebody pressed last. `now` is
+ * kept unless another place is clearly better.
+ */
+export function quietPlace(stack: HTMLElement, now: number | null, last: Pressed | null = null): number {
   const { width, height } = stack.getBoundingClientRect();
   const known = new Map<Element, number>();
   const furthest = Math.max(EDGE, window.innerWidth - EDGE - width);
@@ -41,7 +52,12 @@ export function quietPlace(stack: HTMLElement, now: number | null): number {
   const start = furthest % STEP;
   const costs = Array.from({ length: Math.floor((furthest - start) / STEP) + Math.ceil(width / STEP) + 1 }, (_, i) => {
     let sum = 0;
-    for (let y = window.innerHeight - EDGE - 6; y > window.innerHeight - EDGE - height; y -= 14) sum += costAt(Math.min(start + i * STEP, window.innerWidth - 2), y, stack, known);
+    const x = Math.min(start + i * STEP, window.innerWidth - 2);
+    for (let y = window.innerHeight - EDGE - 6; y > window.innerHeight - EDGE - height; y -= 14) {
+      // Later on, whoever moves towards a message wants to press something in it.
+      const working = now === null && last && Math.hypot(x - last.x, y - last.y) < NEAR;
+      sum += costAt(x, y, stack, known) + (working ? 6 : 0);
+    }
     return sum;
   });
   const wide = Math.ceil(width / STEP) + 1;
