@@ -1,17 +1,20 @@
 import { aspectOf, findClip, neutralGrade, parseTimecode, placeName, placementsFor, platformsFor, runsAsAd, sequenceDuration, timecode, wordsText, type Project } from '@cutroom/core';
 import { renderPixels, type Player } from '@cutroom/engine';
 import {
-  Camera, ChevronFirst, ChevronLast, Eye, Maximize, Pause, Play, Repeat, SkipBack, SkipForward, SquareSplitHorizontal, StepBack, StepForward, Volume2, VolumeX,
+  Camera, ChevronFirst, ChevronLast, Eye, Maximize, Pause, Play, Repeat, SkipBack, SkipForward, SquareSplitHorizontal, StepBack, StepForward, Volume2, VolumeX, X,
 } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { drawNow, isDrawingNow } from '../../films/maker';
 import { mediaUrl } from '../../lib/api';
 import { colorAt } from '../../lib/pixels';
+import { mac } from '../../lib/platform';
+import { dragPointer } from '../../lib/pointer';
 import { dragged, endDrag, hasFiles } from '../../lib/drag';
+import { bringsCloser, closerBy } from '../../lib/wheel';
 import { NotesColumn } from '../../notes/Column';
 import { NotesButton } from '../../notes/NotesButton';
 import { Pins } from '../../notes/Pins';
-import { Button, IconButton, Menu, Slider, Spinner } from '../../ui';
+import { Button, IconButton, Menu, Slider, Spinner, Tip } from '../../ui';
 import { showError, toast } from '../../state/app';
 import { endLive, getProject, liveEdit, run, select, useProject, useProjectStore, useSequence } from '../../state/project';
 import { attachPlayer, currentFrame, currentSeconds, getPlayer, jumpToEdit, seek, setLoop, setVolume, step, togglePlay, useTransport } from '../../state/transport';
@@ -24,11 +27,14 @@ import { StillBar } from '../stills/StillBar';
 import { closeStills, openStills, useStills } from '../stills/store';
 import { StillView } from '../stills/StillView';
 import { dropFiles } from '../timeline/drop';
+import { useTrim } from '../trim/store';
 import { TrimBar } from '../trim/TrimBar';
 import { TrimView } from '../trim/TrimView';
+import { chosenPlace } from './chosen';
 import { Handles } from './handles';
 import { lookAt, seenAs, useLookAt } from './lookAt';
 import { Marker } from './Marker';
+import { dotsNow, lookCloser, moveLook, setPointer, setStage, showDots, showWhole, useNear } from './near';
 import { OutlinePen } from './Outline';
 import { makePlayer } from './player';
 import { SCOPES, SCOPE_KINDS } from './plots';
@@ -40,12 +46,67 @@ import { soundToCome } from './soundToCome';
 import { saveStill } from './still';
 import { typeWords, useTyping } from './typing';
 
+/** Milliseconds without another step until the picture is drawn as sharp as it is seen. */
+const CALM_MS = 140;
+/** Width of the field for the words on the picture. Pixels. */
+const FIELD = 260;
+/** Around the picture, when all of it is there. Pixels. */
+const MARGIN = 16;
+
+/** The part of the picture that lies in the preview, in pixels from its upper left corner. */
+interface Part {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+const seenPart = (shown: { width: number; height: number }, off: { left: number; top: number }, room: { width: number; height: number }): Part => {
+  const [x, y] = [shown.width / 2 - off.left, shown.height / 2 - off.top];
+  return { left: x - room.width / 2 - MARGIN, right: x + room.width / 2 + MARGIN, top: Math.max(0, y - room.height / 2), bottom: Math.min(shown.height, y + room.height / 2 + MARGIN) };
+};
+
+const fromMiddle = (area: HTMLElement, { clientX, clientY }: { clientX: number; clientY: number }) => {
+  const { left, top, width, height } = area.getBoundingClientRect();
+  return { x: clientX - left - width / 2, y: clientY - top - height / 2 };
+};
+
+/** A pinch or the wheel with Control brings the picture closer, and the wheel alone moves one that is larger than the preview. */
+function comesCloser(area: HTMLElement): () => void {
+  const wheel = (event: WheelEvent) => {
+    if (useTrim.getState().open) return;
+    if (bringsCloser(event)) lookCloser(closerBy(event), fromMiddle(area, event));
+    else if (useNear.getState().by > 1) {
+      const sideways = event.shiftKey && !event.deltaX;
+      moveLook(-(sideways ? event.deltaY : event.deltaX), sideways ? 0 : -event.deltaY);
+    } else return;
+    event.preventDefault();
+  };
+  // React listens for the wheel passively, which could not stop the page from coming closer.
+  area.addEventListener('wheel', wheel, { passive: false });
+  return () => area.removeEventListener('wheel', wheel);
+}
+
+const percent = (dots: number): string => `${Math.round(dots * 100)}%`;
+
+/** How close it is, and the way back. */
+function Nearness() {
+  const near = useNear();
+  const trimming = useTrim((s) => Boolean(s.passing ?? s.open));
+  if (near.by === 1 || trimming) return null;
+  return (
+    <Tip label="Show all of the picture" shortcut="edit.near" side="right">
+      <button type="button" className={css.near} onClick={showWhole} aria-label={`The picture is shown at ${percent(dotsNow(near))}. Show all of it`}>{percent(dotsNow(near))} <X size={12} /></button>
+    </Tip>
+  );
+}
+
 export function Preview() {
   const area = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [room, setRoom] = useState({ width: 0, height: 0 });
   const [player, setPlayer] = useState<Player | null>(null);
   const typing = useTyping((s) => s.clipId);
+  const id = useSequence((s) => s.id);
   const width = useSequence((s) => s.width);
   const height = useSequence((s) => s.height);
   const quality = useView((s) => s.quality);
@@ -64,10 +125,25 @@ export function Preview() {
   }, []);
 
   const scale = Math.max(0, Math.min(room.width / width, room.height / height));
-  const shown = { width: Math.round(width * scale), height: Math.round(height * scale) };
+  const near = useNear();
+  const shown = { width: Math.round(width * scale * near.by), height: Math.round(height * scale * near.by) };
+  const off = { left: Math.round((0.5 - near.x) * shown.width), top: Math.round((0.5 - near.y) * shown.height) };
   const dpr = Math.min(2, window.devicePixelRatio || 1);
+  // While it comes closer the picture is only stretched. Drawn anew at every step, it would not keep up.
+  const [drawn, setDrawn] = useState(near.by);
+  useEffect(() => {
+    const timer = setTimeout(() => setDrawn(near.by), CALM_MS);
+    return () => clearTimeout(timer);
+  }, [near.by]);
+  const detail = scale * drawn * dpr * quality;
   // Never more pixels than the video itself has, and an even count, which the GPU readback needs.
-  const pixels = { width: Math.max(2, Math.round(Math.min(width, shown.width * dpr * quality) / 2) * 2), height: Math.max(2, Math.round(Math.min(height, shown.height * dpr * quality) / 2) * 2) };
+  const pixels = { width: Math.max(2, Math.round((width * Math.min(1, detail)) / 2) * 2), height: Math.max(2, Math.round((height * Math.min(1, detail)) / 2) * 2) };
+  useLayoutEffect(() => {
+    if (scale > 0) setStage({ fit: { width: width * scale, height: height * scale }, dots: scale * (window.devicePixelRatio || 1) });
+  }, [width, height, scale]);
+  // Another timeline is another picture.
+  useEffect(showWhole, [id]);
+  useEffect(() => comesCloser(area.current!), []);
 
   useEffect(() => {
     let made: Player;
@@ -90,6 +166,18 @@ export function Preview() {
       <div
         ref={area}
         className={css.stageArea}
+        onPointerMove={(e) => setPointer(fromMiddle(e.currentTarget, e))}
+        onPointerLeave={() => setPointer(null)}
+        onPointerDown={(e) => {
+          if (e.button !== 1) return;
+          let last = { x: e.clientX, y: e.clientY };
+          dragPointer(e, { move: ({ x, y }) => {
+            moveLook(x - last.x, y - last.y);
+            last = { x, y };
+          } });
+        }}
+        // Or the browser starts to scroll by itself.
+        onMouseDown={(e) => e.button === 1 && e.preventDefault()}
         onDragOver={(e) => {
           const kind = dragged()?.type;
           if (kind !== 'assets' && kind !== 'build' && !hasFiles(e)) return;
@@ -106,7 +194,7 @@ export function Preview() {
           else if (hasFiles(e)) void filesFromDrop(e.dataTransfer).then((files) => dropFiles(files, { frame, mode: 'place' }));
         }}
       >
-        <div className={css.stage} style={shown} data-stage>
+        <div className={css.stage} style={{ ...shown, ...off }} data-stage>
           <canvas ref={canvas} aria-label="Video preview" />
           <StillView />
           {guides && <div className={css.guides} />}
@@ -117,10 +205,11 @@ export function Preview() {
           {shown.width > 0 && overlay === 'route' && <RoutePen width={shown.width} height={shown.height} />}
           {shown.width > 0 && overlay === 'draw' && <OutlinePen width={shown.width} height={shown.height} k={shown.width / pixels.width} />}
           {notes && overlay === 'transform' && <Pins />}
-          {typing && <TextEditor clipId={typing} onClose={() => typeWords(null)} />}
+          {typing && <TextEditor clipId={typing} inSight={seenPart(shown, off, room)} onClose={() => typeWords(null)} />}
           {empty && <div className={css.empty}>Your video appears here</div>}
         </div>
         <TrimView room={room} stage={canvas} />
+        <Nearness />
         {waiting ? (
           <div className={css.waiting}>
             <Spinner size={12} /> Loading media
@@ -208,7 +297,7 @@ function Picker({ canvas }: { canvas: React.RefObject<HTMLCanvasElement | null> 
 }
 
 /** The words that were double-clicked, below the place where they stand in the picture. */
-function TextEditor({ clipId, onClose }: { clipId: string; onClose: () => void }) {
+function TextEditor({ clipId, inSight, onClose }: { clipId: string; inSight: Part; onClose: () => void }) {
   const clip = useSequence((s) => findClip(s, clipId)?.clip);
   const layer = useTransport((s) => s.layers.find((l) => l.clipId === clipId));
   const field = useRef<HTMLTextAreaElement>(null);
@@ -224,12 +313,12 @@ function TextEditor({ clipId, onClose }: { clipId: string; onClose: () => void }
     if (clip.caption) liveEdit(`caption words ${clipId}`, [{ name: 'edit_caption', input: { clipId, text: text.replace(/\s+/g, ' ').trim() } }]);
     else run('set_text', { clipIds: [clipId], text }, { coalesce: `text ${clipId}` });
   };
-  const stage = field.current?.closest('[data-stage]')?.getBoundingClientRect();
   const canvas = document.querySelector<HTMLCanvasElement>('[data-stage] canvas')!;
   const k = canvas.clientWidth / canvas.width;
-  const top = layer ? Math.min((stage?.height ?? canvas.clientHeight) - 110, (layer.box.cy + Math.abs(layer.box.height) / 2) * k + 10) : 20;
+  const top = Math.min(inSight.bottom - 110, Math.max(inSight.top, layer ? (layer.box.cy + Math.abs(layer.box.height) / 2) * k + 10 : 20));
+  const left = Math.min(inSight.right - FIELD / 2, Math.max(inSight.left + FIELD / 2, canvas.clientWidth / 2));
   return (
-    <div className={css.textEdit} style={{ top, left: '50%', transform: 'translateX(-50%)', width: 260 }} onPointerDown={(e) => e.stopPropagation()}>
+    <div className={css.textEdit} style={{ top, left, transform: 'translateX(-50%)', width: FIELD }} onPointerDown={(e) => e.stopPropagation()}>
       <textarea
         ref={field}
         aria-label="Text on screen"
@@ -328,6 +417,11 @@ function TransportBar({ player }: { player: Player | null }) {
               } },
             ] },
             { label: 'Guides', shortcut: 'edit.guides', checked: guides, run: () => setView({ guides: !guides }) },
+            { label: 'Look closer', items: [
+              { label: 'All of the picture', shortcut: 'edit.near', checked: useNear.getState().by === 1, run: showWhole },
+              ...[0.5, 1, 2, 4].map((dots) => ({ label: dots === 1 ? '100%, dot for dot' : percent(dots), checked: percent(dotsNow(useNear.getState())) === percent(dots), run: () => showDots(dots, chosenPlace()) })),
+              { heading: `Or pinch, or turn the wheel with ${mac ? 'Command' : 'Ctrl'}` },
+            ] },
             { label: 'Without colour and effects', checked: bypass, run: () => setView({ bypass: !bypass }) },
             { label: 'Compare with a still', shortcut: 'edit.compare', checked: stills, run: () => (stills ? closeStills() : openStills()) },
             { label: 'Scopes', items: SCOPE_KINDS.map((kind) => ({ label: SCOPES[kind].name, checked: scopes.includes(kind), run: () => toggleScope(kind) })) },

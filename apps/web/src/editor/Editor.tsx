@@ -5,6 +5,7 @@ import { watchLevels } from '../ai/levels';
 import { watchSongs } from '../ai/rhythm';
 import { startFilms } from '../films/maker';
 import { listen } from '../lib/shortcuts';
+import { isPinch } from '../lib/wheel';
 import { ErrorBoundary } from '../shell/ErrorBoundary';
 import { setView, useView } from '../state/view';
 import { IconButton, Splitter, Tip } from '../ui';
@@ -32,6 +33,13 @@ export function Editor() {
   const [size, setSize] = useState({ width: 1440, height: 850 });
   const { leftTab, leftOpen, leftWidth, rightTab, rightOpen, rightWidth, timelineHeight, clipList, clipListWidth, notes } = useView();
   useEffect(() => listen(EDITOR_SHORTCUTS, EDITOR_HANDS), []);
+  // A pinch brings the timeline or the picture closer. Beside those it would enlarge the whole page, with half of the editor out of sight.
+  useEffect(() => {
+    const element = root.current!;
+    const hold = (event: WheelEvent) => isPinch(event) && event.preventDefault();
+    element.addEventListener('wheel', hold, { passive: false });
+    return () => element.removeEventListener('wheel', hold);
+  }, []);
   useEffect(startFilms, []);
   useEffect(watchFirstShot, []);
   useEffect(watchLevels, []);

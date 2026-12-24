@@ -2,6 +2,7 @@ import { heardTracks, sequenceDuration, transitionDef, transitionWindows, type T
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { dragged, endDrag, hasFiles } from '../../lib/drag';
 import { cx } from '../../lib/format';
+import { bringsCloser, closerBy } from '../../lib/wheel';
 import { getSequence, useProject, useProjectStore, useSequence } from '../../state/project';
 import { currentFrame, useTransport } from '../../state/transport';
 import { filesFromDrop } from '../../state/uploads';
@@ -57,9 +58,9 @@ export function Timeline() {
     element.addEventListener('scroll', measure, { passive: true });
     // React listens for wheel passively, which could not stop the page from zooming.
     const wheel = (event: WheelEvent) => {
-      if (event.ctrlKey || event.metaKey || event.altKey) {
+      if (bringsCloser(event)) {
         event.preventDefault();
-        zoomTo(useView.getState().zoom * Math.exp(-(event.deltaY || event.deltaX) * (event.ctrlKey && Math.abs(event.deltaY) < 30 ? 0.012 : 0.0022)), event.clientX);
+        zoomTo(useView.getState().zoom * closerBy(event), event.clientX);
       } else if (event.shiftKey && !event.deltaX) {
         event.preventDefault();
         element.scrollLeft += event.deltaY;

@@ -19,6 +19,8 @@ import { fromViewer } from './hands';
 import { typeSpeed, typeVolume } from './inspector/typeInto';
 import { chooseLayout, chooseOwn } from './layouts/store';
 import { matchBack, matchFrame } from './sourceLink';
+import { chosenPlace } from './preview/chosen';
+import { flipNear, lookCloser } from './preview/near';
 import { saveStill } from './preview/still';
 import { flipStill } from './stills/store';
 import { zoomTo } from './timeline/view';
@@ -136,6 +138,9 @@ export const EDITOR_SHORTCUTS: Shortcut[] = [
   { id: 'edit.zoom-fit', run: zoomToFit },
   { id: 'edit.safe-zones', run: flip('safeZones') },
   { id: 'edit.guides', run: flip('guides') },
+  { id: 'edit.near', run: () => flipNear(chosenPlace()) },
+  { id: 'edit.nearer', run: () => lookCloser(1.4) },
+  { id: 'edit.farther', run: () => lookCloser(1 / 1.4) },
   { id: 'edit.still', run: () => void saveStill().catch(showError) },
   { id: 'edit.compare', run: flipStill },
 
