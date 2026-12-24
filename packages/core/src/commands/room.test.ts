@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { checkSequence } from '../timeline';
 import type { Track } from '../types';
 import { Editor } from './testing';
 
@@ -45,6 +46,95 @@ describe('Something new in the middle of a timeline cut by hand', () => {
     e.run('add_clip', { assetId: 'ast_still', mode: 'insert', role: 'main', at: 3, duration: 1 });
     expect(e.clip(handle).keyframes.opacity!.map((k) => k.t)).toEqual([0, 30, 180, 195]);
     expect([e.clip(sound).start, e.clip(sound).duration]).toEqual([84, 18]);
+  });
+});
+
+describe('What only just reaches over the place', () => {
+  const still = (e: Editor, at: number, seconds = 10) => e.run('add_clip', { assetId: 'ast_still', mode: 'insert', role: 'main', at, duration: seconds });
+
+  it('stays in one piece with the shots it lies over', () => {
+    const { e } = film();
+    // Cut to the words, both end and begin a moment beside the cut of the picture.
+    const [front, behind] = [['Four', 2.4, 1.7], ['Six', 3.9, 1.5]].map(([text, at, duration]) => e.run('add_text', { text, at, duration }).clipId as string) as [string, string];
+    const [over, under] = [[2, 2.1], [3.9, 2]].map(([at, seconds]) => e.run('add_clip', { assetId: 'ast_tall', role: 'broll', at, from: 1, to: 1 + seconds! }).clipId as string) as [string, string];
+    e.run('add_clip', { assetId: 'ast_wide', mode: 'append', role: 'main', from: 20, to: 22 });
+    const was = [front, over, behind, under].map((id) => e.clip(id));
+    still(e, 4);
+    const now = [front, over, behind, under].map((id) => e.clip(id));
+    expect(now.map((c) => c.duration)).toEqual(was.map((c) => c.duration));
+    expect(now.map((c, i) => c.start - was[i]!.start)).toEqual([0, 0, 300, 300]);
+    expect(e.seq.tracks.filter((t) => t.role === 'broll').flatMap((t) => t.clips)).toHaveLength(2);
+  });
+
+  it('goes on when it is there for all of a short shot, or for the whole video', () => {
+    const { e, handle } = film();
+    // Half a second as an opening, with a title over it and what follows.
+    e.run('add_clip', { assetId: 'ast_tall', mode: 'insert', role: 'main', at: 0, from: 0, to: 0.5 });
+    const title = e.run('add_text', { text: 'Over the opening', at: 0.1, duration: 4 }).clipId as string;
+    e.run('trim_clip', { clipId: handle, start: 0 });
+    still(e, 0.5, 1);
+    expect([e.clip(title).start, e.clip(title).duration, e.clip(handle).start, e.clip(handle).duration]).toEqual([3, 150, 0, 225]);
+    // Behind the last shot as well, where it was a little too long.
+    e.run('trim_clip', { clipId: handle, endBy: 2 / 30 });
+    still(e, 7.5, 1);
+    expect(e.clip(handle).duration).toBe(257);
+  });
+
+  it('goes to the cut that is right beside it, and leaves no scrap of a shot', () => {
+    for (const [name, input] of [['add_clip', { assetId: 'ast_still', role: 'main', duration: 1 }], ['duplicate_clips', {}]] as const) {
+      const { e, shots } = film();
+      e.run(name, { ...input, ...(name === 'duplicate_clips' && { clipIds: [shots[2]] }), mode: 'insert', at: 2 + 2 / 30 });
+      expect(e.layout('main').map(([, end]) => end), name).toEqual(name === 'add_clip' ? [60, 90, 150, 210] : [60, 120, 180, 240]);
+    }
+  });
+
+  it('leaves a sound with its picture, however much earlier or later it is heard', () => {
+    const e = new Editor();
+    const shots = [0, 5, 10].map((from) => e.run('add_clip', { assetId: 'ast_wide', mode: 'append', role: 'main', from, to: from + 2 }).clipId as string);
+    const sounds = shots.map((clipId) => e.run<{ clipId: string }>('detach_audio', { clipId }).clipId);
+    // The second voice comes in a whole second before its picture.
+    e.run('trim_clip', { clipId: sounds[0], endBy: -1, alone: true });
+    e.run('trim_clip', { clipId: sounds[1], startBy: -1, alone: true });
+    const apart = () => [e.clip(shots[1]!).start - e.clip(sounds[1]!).start, e.clip(sounds[1]!).duration];
+    expect(apart()).toEqual([30, 90]);
+    still(e, 2, 1);
+    expect([e.clip(shots[1]!).start, ...apart()]).toEqual([90, 30, 90]);
+    expect(e.track('voice').clips).toHaveLength(3);
+  });
+});
+
+describe('A copy between two shots', () => {
+  /** Three shots whose sounds run on beside them: the second voice is heard first, and goes on under the third shot. */
+  function talk() {
+    const e = new Editor();
+    const shots = [0, 5, 10].map((from) => e.run('add_clip', { assetId: 'ast_wide', mode: 'append', role: 'main', from: from + 1, to: from + 3 }).clipId as string);
+    const [, voice] = shots.map((clipId) => e.run<{ clipId: string }>('detach_audio', { clipId }).clipId) as [string, string, string];
+    e.run('roll_edit', { clipId: voice, by: -0.5, alone: true });
+    e.run('trim_clip', { clipId: e.track('voice').clips[2]!.id, startBy: 0.5, alone: true });
+    e.run('trim_clip', { clipId: voice, endBy: 0.5, alone: true });
+    return { e, shots, voice };
+  }
+
+  it('leaves no hole in the picture, and every voice whole', () => {
+    const { e, shots, voice } = talk();
+    expect(e.layout('voice')).toEqual([[0, 45], [45, 135], [135, 180]]);
+    const { newClipIds } = e.run<{ newClipIds: string[] }>('duplicate_clips', { clipIds: [shots[1]], mode: 'insert' });
+    expect(e.layout('main')).toEqual([[0, 60], [60, 120], [120, 180], [180, 240]]);
+    const [picture, sound] = newClipIds.map((id) => e.clip(id));
+    expect([picture!.start, sound!.start, sound!.duration, sound!.linkId === picture!.linkId]).toEqual([120, 105, 90, true]);
+    expect([e.clip(voice).start, e.clip(voice).duration]).toEqual([45, 90]);
+    expect(e.seq.tracks.filter((t) => t.role === 'voice').flatMap((t) => t.clips)).toHaveLength(4);
+    expect(checkSequence(e.seq, e.project)).toEqual([]);
+  });
+
+  it('does the same when it is pasted, and drops what would be heard before the video', () => {
+    const { e, shots, voice } = talk();
+    const from = { ...e.seq, tracks: e.seq.tracks.map((t) => ({ ...t, clips: t.clips.filter((c) => c.id === shots[1] || c.id === voice) })) };
+    const { newClipIds } = e.run<{ newClipIds: string[] }>('paste_clips', { from, at: 0, mode: 'insert' });
+    const [picture, sound] = newClipIds.map((id) => e.clip(id));
+    expect(e.layout('main')).toEqual([[0, 60], [60, 120], [120, 180], [180, 240]]);
+    expect([picture!.start, sound!.start, sound!.duration, sound!.sourceIn]).toEqual([0, 0, 75, picture!.sourceIn]);
+    expect(checkSequence(e.seq, e.project)).toEqual([]);
   });
 });
 

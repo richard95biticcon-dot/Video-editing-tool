@@ -8,18 +8,18 @@ import { forgetRemarks, remarksOf } from '../notes';
 import { areaFor, captionsCovered, placementsFor } from '../safe';
 import { captionsOf } from '../seams';
 import { exactFps } from '../time';
-import { allClips, clipEnd, holdsSequence, sequenceDuration, untie } from '../timeline';
+import { allClips, clipEnd, findClip, holdsSequence, sequenceDuration, untie } from '../timeline';
 import type { Marker, Put, Sequence } from '../types';
 import { clone } from '../util';
 import { freeName, inShape, sameShape } from '../versions';
 import { playInto } from './buses';
 import { command, CommandError, type CommandContext } from './define';
-import { goesInRow, putClip, putInRow } from './edit';
+import { goesInRow, putCopy, putInRow } from './edit';
 import { receiveCaptions } from './graphics';
 import { NOTE_COLOR } from './notes';
 import { bringScenes } from './readyScenes';
 import { refit } from './reshape';
-import { makeRoom } from './room';
+import { cutBeside, leadersOf, makeRoom } from './room';
 import { at, hex, trackRole } from './schemas';
 
 export const aspect = z.enum(Object.keys(ASPECTS) as [string, ...string[]]).describe('9:16 Reels/TikTok/Shorts, 4:5 and 1:1 feed, 16:9 YouTube, 2:3 Pinterest.');
@@ -409,11 +409,12 @@ export const structureCommands = [
         if (inner && (inner.id === ctx.seq.id || holdsSequence(ctx.project, inner, ctx.seq.id))) throw new CommandError(`"${clip.name}" shows this timeline, so it cannot lie in it as well.`, 'Paste it on another one.');
         if ((clip.assetId && !ctx.project.assets[clip.assetId]) || (clip.sequenceId && !ctx.project.sequences[clip.sequenceId])) throw new CommandError(`"${clip.name}" uses media that is not in this project.`, 'Import that file here first, then paste again.');
       }
-      const start = Math.min(...found.map(({ clip }) => clip.start));
-      const length = Math.max(...found.map(({ clip }) => clipEnd(clip))) - start;
-      const target = ctx.frames(input.at);
-      const receiving = ctx.seq.tracks.filter((t) => found.some((f) => f.originalTrackId === t.id || (f.track.role && f.track.role === t.role)));
-      if (input.mode === 'insert') makeRoom(ctx, receiving, target, length);
+      const lead = input.mode === 'insert' ? leadersOf(found) : found;
+      const start = Math.min(...lead.map(({ clip }) => clip.start));
+      const length = Math.max(...lead.map(({ clip }) => clipEnd(clip))) - start;
+      const like = (coming: readonly (typeof found)[number][]) => ctx.seq.tracks.filter((t) => coming.some((f) => f.originalTrackId === t.id || (f.track.role && f.track.role === t.role)));
+      const target = input.mode === 'insert' ? cutBeside(like(lead), ctx.frames(input.at)) : ctx.frames(input.at);
+      if (input.mode === 'insert') makeRoom(ctx, like(found), target, length, like(lead));
       const main = ctx.editableTracks().find((t) => t.role === 'main');
       const look = found.find(({ track }) => track.captionStyle)?.track.captionStyle;
       const captions = look && receiveCaptions(ctx, look);
@@ -426,12 +427,12 @@ export const structureCommands = [
         clip.start += target - start;
         clip.origin = ctx.actor;
         if (!joined) delete clip.transitionIn;
-        if (!inRow) putClip(ctx, clip, { ...(home ? { track: home } : {}), ...(track.role ? { role: track.role } : {}), mode: input.mode === 'insert' ? 'overwrite' : input.mode, together });
+        if (!inRow) putCopy(ctx, clip, { ...(home ? { track: home } : {}), ...(track.role ? { role: track.role } : {}), mode: input.mode, together });
       });
       if (inRow) putInRow(ctx, found.map(({ clip, track }, i) => ({ clip, track: homes[i], role: track.role })), target);
       bringScenes(ctx, ctx.seq, found.map(({ clip }) => clip), input.from);
       refit(ctx, ctx.seq, found.map(({ clip }) => clip), input.from, true);
-      return { newClipIds: found.map(({ clip }) => clip.id) };
+      return { newClipIds: found.map(({ clip }) => clip.id).filter((id) => findClip(ctx.seq, id)) };
     },
   }),
 ];

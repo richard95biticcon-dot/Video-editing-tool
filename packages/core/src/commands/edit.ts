@@ -33,7 +33,7 @@ import { keepSound } from './cameraClips';
 import { command, CommandError, inSteps, type CommandContext } from './define';
 import { endMusic, storyEnd } from './ending';
 import { cutFirst, cutThere, moveIn, type Move } from './moveIn';
-import { makeRoom } from './room';
+import { cutBeside, leadersOf, makeRoom } from './room';
 import { alone, at, beat, clipIds, fit, motionLoop, ripple, toEnd, trackRole } from './schemas';
 
 /** A clip of no more frames than this is a leftover of cutting, and would flash by. */
@@ -57,7 +57,10 @@ export function putClip(ctx: CommandContext, clip: Clip, opts: { track?: Track; 
   // A new graphic or b-roll goes in front of the others there. A free place behind a full scene would hide it.
   const covered = (t: Track) => (t.role === 'overlay' || t.role === 'broll') && seq.tracks.slice(seq.tracks.indexOf(t) + 1).some((o) => o.role === t.role && !o.hidden && !isFree(o, clip.start, clipEnd(clip)));
   if (track && opts.mode === 'append') clip.start = track.clips.length ? clipEnd(track.clips[track.clips.length - 1]!) : 0;
-  else if (track && opts.mode === 'insert') makeRoom(ctx, [track], clip.start, clip.duration);
+  else if (track && opts.mode === 'insert') {
+    clip.start = cutBeside([track], clip.start);
+    makeRoom(ctx, [track], clip.start, clip.duration);
+  }
   else if (track && opts.mode === 'overwrite') clearRange(track, clip.start, clipEnd(clip), ctx.fps, ctx.clipId);
   else if (!track || !isFree(track, clip.start, clipEnd(clip)) || (!opts.track && covered(track))) {
     const lane = opts.track ? opts.track.role : opts.role;
@@ -80,6 +83,14 @@ export function putClip(ctx: CommandContext, clip: Clip, opts: { track?: Track; 
     if (preferred && !isFree(preferred, clip.start, clipEnd(clip), opts.together)) ctx.note(`"${preferred.name}" was occupied there, so it went on ${track.name === preferred.name ? 'another track like it' : `"${track.name}"`}.`);
   }
   insertClip(track!, clip);
+}
+
+/** A copy among others. Room was made for the picture, and what is seen or heard over a neighbour of it goes beside that. */
+export function putCopy(ctx: CommandContext, clip: Clip, { mode, ...where }: Parameters<typeof putClip>[2]): void {
+  // What would be heard or seen before the video begins.
+  if (clipEnd(clip) <= 0) return;
+  if (clip.start < 0) trimHead(clip, -clip.start, ctx.fps);
+  putClip(ctx, clip, { ...where, mode: mode !== 'insert' ? mode : where.track?.role === 'captions' ? 'overwrite' : 'place' });
 }
 
 /** Whether copies go into the row of a main track without gaps. Otherwise they lie over it, where there is room. */
@@ -951,12 +962,14 @@ export const editCommands = [
     run(ctx, input) {
       const sources = [...(input.alone ? new Set(input.clipIds) : withPartners(ctx.seq, input.clipIds))].map((id) => ctx.clip(id));
       const destination = destinations(ctx, sources, ctx.clip(input.clipIds[0]!), input.trackId);
-      const start = Math.min(...sources.map((s) => s.clip.start));
-      const end = Math.max(...sources.map((s) => clipEnd(s.clip)));
-      const target = input.at !== undefined ? ctx.frames(input.at) : end;
       const taken = new Set(sources.map((s) => s.clip.id));
       const copies = sources.map(({ clip, track }) => ({ track: destination(track), clip: copyOf(ctx.project, ctx.seq, clip, taken) }));
-      if (input.mode === 'insert') makeRoom(ctx, copies.map((c) => c.track), target, end - start);
+      const lead = input.mode === 'insert' ? leadersOf(copies) : copies;
+      const start = Math.min(...lead.map((c) => c.clip.start));
+      const end = Math.max(...lead.map((c) => clipEnd(c.clip)));
+      const wanted = input.at !== undefined ? ctx.frames(input.at) : end;
+      const target = input.mode === 'insert' ? cutBeside(lead.map((c) => c.track), wanted) : wanted;
+      if (input.mode === 'insert') makeRoom(ctx, copies.map((c) => c.track), target, end - start, lead.map((c) => c.track));
       const links = new Map<string, string>();
       const inRow = goesInRow(ctx, copies.map((c) => c.track), input.mode);
       untie(copies.map((c) => c.clip));
@@ -971,10 +984,10 @@ export const editCommands = [
           if (!links.has(old)) links.set(old, ctx.newId(key === 'linkId' ? 'lnk' : 'grp'));
           clip[key] = links.get(old)!;
         }
-        if (!inRow) putClip(ctx, clip, { track, mode: input.mode === 'insert' ? 'overwrite' : input.mode, ...(track.role ? { role: track.role } : {}) });
+        if (!inRow) putCopy(ctx, clip, { track, mode: input.mode, ...(track.role ? { role: track.role } : {}) });
       }
       if (inRow) putInRow(ctx, copies.map(({ clip, track }) => ({ clip, track, role: track.role })), target);
-      return { newClipIds: copies.map((c) => c.clip.id) };
+      return { newClipIds: copies.map((c) => c.clip.id).filter((id) => findClip(ctx.seq, id)) };
     },
   }),
 

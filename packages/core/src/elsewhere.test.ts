@@ -76,6 +76,13 @@ describe('a sentence that must not be said any more', () => {
     expect(e.project.sequences[teaser]).toEqual(before);
   });
 
+  it('says which video had nothing else in it', () => {
+    timeline('Episode', 'recorder', 0, 20);
+    const only = timeline('Only that', 'recorder', 5.6, 7);
+    e.run('cut_words', { words: [MOTHER], everywhere: true });
+    expect([lines(only), e.lastNotes]).toEqual([[], ['There is no film left in "Only that".']]);
+  });
+
   it('is refused for a voice that is locked, and only told for a title that stays where it was', () => {
     timeline('Ad', 'recorder', 0, 20);
     const voice = e.run<{ clipId: string }>('detach_audio', { clipId: e.track('main').clips[0]!.id }).clipId;
