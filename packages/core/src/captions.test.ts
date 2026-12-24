@@ -85,6 +85,12 @@ describe('captions with many words at once', () => {
     expect(divided(line, 3, 15)).toEqual(['That is', 'the worst', 'advice I ever', 'took.']);
   });
 
+  it('leave none that is gone before anybody can read it', () => {
+    const quick = (text: string, each: number) => pageWords(text.split(' ').map((word, i) => ({ text: word, start: i * each, end: i * each + each * 0.9 })), { maxWords: 4, maxChars: 19 }).map((p) => p.words.map((w) => w.text).join(' '));
+    expect(quick('That is the whole book.', 0.2)).toEqual(['That is', 'the whole book.']);
+    expect(quick('That is the whole book.', 0.5)).toEqual(['That is the whole', 'book.']);
+  });
+
   it('go by the punctuation in other languages, and find an end without any', () => {
     expect(divided('Das war der Moment, in dem ich gemerkt habe, dass ich die Zahlen vor den einzigen Menschen versteckt hatte.', 6)).toEqual([
       'Das war der Moment,', 'in dem ich gemerkt habe,', 'dass ich die Zahlen', 'vor den einzigen Menschen versteckt hatte.',

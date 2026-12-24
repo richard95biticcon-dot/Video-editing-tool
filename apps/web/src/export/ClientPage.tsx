@@ -3,11 +3,12 @@ import { aspectOf, PAGE_VIDEOS, type PageChoice } from '@cutroom/core';
 import { CircleAlert } from 'lucide-react';
 import { useState } from 'react';
 import { ago, bytes, clock } from '../lib/format';
+import { useProject } from '../state/project';
 import { Button, Empty, Field, Input, Select, Spinner, TextArea } from '../ui';
 import css from './export.module.css';
 import { Look } from './Look';
 import { Notice } from './Notice';
-import { pick, type Picked } from './page';
+import { newestOf, pick, type Picked } from './page';
 import type { PageForm } from './showing';
 import { MoreToCome, NoVideoYet } from './UnderWay';
 
@@ -17,6 +18,7 @@ const allSmall = (picks: Picked[]) => ({ picks: picks.map((p) => ({ ...p, small:
 export function ClientPage({ form, onExport }: { form: PageForm; onExport: () => void }) {
   const { found, error, reload, draft: { title, words, picks }, change, weight } = form;
   const [shown, setShown] = useState(AT_ONCE);
+  const timelines = useProject((p) => p.sequences);
   if (!found) {
     return error
       ? <Empty icon={<CircleAlert size={22} />} title="The list of your exports did not load" actions={<Button onClick={reload}>Try again</Button>}>{error.message}</Empty>
@@ -24,6 +26,7 @@ export function ClientPage({ form, onExport }: { form: PageForm; onExport: () =>
   }
   const { videos } = found;
   if (!videos.length) return <NoVideoYet order="Export a video" onExport={onExport}>A page to show to someone holds finished videos. Export one, then come back here.</NoVideoYet>;
+  const newest = newestOf(videos.filter((v) => timelines[v.sequenceId]), Object.keys(timelines)).slice(0, PAGE_VIDEOS);
   const toggle = (choice: PageChoice) => change({ picks: picks.some((p) => p.jobId === choice.jobId) ? picks.filter((p) => p.jobId !== choice.jobId) : [...picks, pick(choice)] });
   const shrink = weight.light !== null && <Button size="sm" onClick={() => change(allSmall(picks))}>Take small copies, up to {bytes(weight.light)}</Button>;
   return (
@@ -36,6 +39,7 @@ export function ClientPage({ form, onExport }: { form: PageForm; onExport: () =>
         <div className={css.title}>
           <h4>Videos</h4>
           <small>{picks.length > 1 ? `${picks.length} of ${videos.length}, in the order you tick them` : `${picks.length} of ${videos.length}`}</small>
+          {newest.length < videos.length && <Button size="sm" variant="ghost" disabled={picks.map((p) => p.jobId).join() === newest.map((v) => v.jobId).join()} onClick={() => change({ picks: newest.map((v) => picks.find((p) => p.jobId === v.jobId) ?? pick(v)) })}>Newest of each</Button>}
           <Button size="sm" variant="ghost" disabled={picks.length >= Math.min(videos.length, PAGE_VIDEOS)} onClick={() => change({ picks: [...picks, ...videos.filter((v) => !picks.some((p) => p.jobId === v.jobId)).map(pick)].slice(0, PAGE_VIDEOS) })}>All</Button>
           <Button size="sm" variant="ghost" disabled={!picks.length} onClick={() => change({ picks: [] })}>None</Button>
         </div>

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { change, openDub } from '../../../editor/dub/work';
 import { openShorter } from '../../../editor/shorter/ShorterDialog';
 import { openTable } from '../../../editor/table/TableDialog';
-import { expected, updateLabel } from '../../../editor/versions/update';
+import { ahead, expected, updateLabel } from '../../../editor/versions/update';
 import { openVersions } from '../../../editor/versions/VersionsDialog';
 import { useTableDrop, Working } from '../../../kit';
 import { plural } from '../../../lib/format';
@@ -215,7 +215,7 @@ function AdCard({ variant, seq, name, open, marked, wrong, onMark, onAgain }: { 
   const poster = usePoster(variant.sequenceId, seq.tracks);
   const hook = project.ad.hooks.find((h) => h.id === variant.hookId);
   const missing = seq.markers.filter((m) => m.kind === 'todo').length;
-  const [changes, renewal] = [changesIn(project, seq), renewalOf(project, seq, onAgain)];
+  const [changes, renewal, newer] = [changesIn(project, seq), renewalOf(project, seq, onAgain), ahead(project, seq)];
   const here = (work: () => void) => () => {
     showAd(variant.sequenceId);
     work();
@@ -231,6 +231,7 @@ function AdCard({ variant, seq, name, open, marked, wrong, onMark, onAgain }: { 
         {hook && <p title={hook.verbal}>{hook.verbal}</p>}
         <div className={css.tags}>
           {changes.length > 0 && <Tag tone="warn" title={`${derivedFrom(project, seq) ? 'New in its original since then' : 'Different since this ad was built'}: ${inWords(changes)}`}>{CHANGED[changes[0]!]}{changes.length > 1 && `, +${changes.length - 1}`}</Tag>}
+          {newer && <button type="button" onClick={() => openVersions(newer.id)}><Tag tone="warn" title={`"${newer.name}" has changes that this one does not have yet`}>Not up to date</Tag></button>}
           {holdsWork(seq, 'plan') && <Tag title="There is work of your own in it. Building the others leaves it alone.">Edited</Tag>}
           {missing > 0 && <Tag tone="warn" title="The ad says what to film in these places">{plural(missing, 'shot')} missing</Tag>}
           {wrong > 0 && !missing && <ReviewButton sequenceId={variant.sequenceId} button={<button type="button" onClick={() => showAd(variant.sequenceId)}><Tag tone="warn"><TriangleAlert size={10} /> {wrong} to check</Tag></button>} />}
@@ -279,7 +280,7 @@ function BuildAgain({ variant, onClose }: { variant: AdVariant; onClose: () => v
     >
       <p className={css.ask}>
         {ran ? 'There are results for it, so it stays the film that people saw. A new version goes beside it, and the numbers of the two stay apart.'
-          : seq.built ? 'There is work of your own in it, which is lost when it is replaced. A new version beside it leaves it as it is.'
+          : seq.built ? 'There is work of your own in it. What you have moved, resized or hidden stays, other changes are lost when it is replaced. A new version beside it leaves it as it is.'
             : 'It is from before the app noted when somebody works on an ad. If you have changed something in it, that is lost when it is replaced. A new version beside it leaves it as it is.'}
         {spoken && ' The new recordings can also go into it on their own: scenes last as long as their line, and everything else stays.'}
       </p>

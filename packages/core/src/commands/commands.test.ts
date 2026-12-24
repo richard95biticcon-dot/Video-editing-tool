@@ -719,6 +719,25 @@ describe('speech', () => {
     expect(e.track('captions').clips.map((c) => c.name).join(' ')).toBe('So um this works.');
   });
 
+  it('finds the dead air in the sound of a recorder that was cut wherever another camera came', () => {
+    const tidied = (cuts: number[]) => {
+      const e = new Editor({ transcripts: { ast_voice: { ...talk, assetId: 'ast_voice' } } });
+      e.run('add_clip', { assetId: 'ast_voice', to: 6 });
+      for (const at of cuts) e.run('split_clip', { at });
+      return [e.track('voice').clips.length, e.run<{ pauses: number }>('tighten_speech', { fillers: false, maxPause: 0.5, keep: 0.1 }).pauses, sequenceDuration(e.seq)];
+    };
+    expect(tidied([])).toEqual([1, 3, 87]);
+    // One cut before the first word, one in the pause, and two in the silence after the last word.
+    expect(tidied([0.5, 3, 5.6, 5.8])).toEqual([5, 3, 87]);
+  });
+
+  it('leaves a shot alone in which nobody speaks, also one of the same recording', () => {
+    const e = make();
+    e.run('split_clip', { at: 5.5 });
+    expect(e.run<{ pauses: number }>('tighten_speech', { fillers: false, maxPause: 0.4, keep: 0 }).pauses).toBe(2);
+    expect(e.track('main').clips.at(-1)).toMatchObject({ duration: 15 });
+  });
+
   it('takes the silence at the end of a clip along with its last words, and says what it cut', () => {
     const e = make();
     e.run('split_clip', { at: 4.4 });

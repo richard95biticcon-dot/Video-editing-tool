@@ -14,13 +14,20 @@ const WORTH_IT = 0.9;
 
 /** The longest pause in milliseconds between two files of one export. */
 const ONE_EXPORT = 15 * 60_000;
-/** The last export first, and in it the videos as their timelines lie in the project. By the clock a campaign would begin with its last ad. */
-export function inTurn(choices: readonly PageChoice[], sequenceIds: readonly string[]): PageChoice[] {
+const newestFirst = (choices: readonly PageChoice[]): PageChoice[] => choices.toSorted((a, b) => b.at - a.at);
+/** As their timelines lie in the project. By the clock a campaign would begin with its last ad. The newest of several files of one timeline stays in front. */
+function asInProject(choices: readonly PageChoice[], sequenceIds: readonly string[]): PageChoice[] {
   const place = ({ sequenceId }: PageChoice) => sequenceIds.indexOf(sequenceId) + 1 || Infinity;
-  const runs = inRuns(choices.toSorted((a, b) => b.at - a.at), (a, b) => a.at - b.at <= ONE_EXPORT);
-  // The newest of several files of one timeline stays in front of the others.
-  return runs.flatMap((run) => run.toSorted((a, b) => (place(a) === place(b) ? 0 : place(a) - place(b))));
+  return choices.toSorted((a, b) => (place(a) === place(b) ? 0 : place(a) - place(b)));
 }
+
+/** The last export first. */
+export const inTurn = (choices: readonly PageChoice[], sequenceIds: readonly string[]): PageChoice[] =>
+  inRuns(newestFirst(choices), (a, b) => a.at - b.at <= ONE_EXPORT).flatMap((run) => asInProject(run, sequenceIds));
+
+/** The last file of every timeline: what a second round is about, also when only some of them were exported again. */
+export const newestOf = (choices: readonly PageChoice[], sequenceIds: readonly string[]): PageChoice[] =>
+  asInProject(newestFirst(choices).filter((c, i, all) => all.findIndex((other) => other.sequenceId === c.sequenceId) === i), sequenceIds);
 
 export const pick = ({ jobId, fileName, sizeBytes, plays }: PageChoice): Picked => ({ jobId, name: fileName.replace(/\.\w+$/, ''), small: !plays || sizeBytes > LIGHT });
 

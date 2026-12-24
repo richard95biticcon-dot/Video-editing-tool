@@ -3,6 +3,8 @@ import { aspectOf, exactFps, sequenceDuration, type Project, type Sequence, type
 import { ChevronDown, TriangleAlert } from 'lucide-react';
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Thumb } from '../kit';
+import { ahead } from '../editor/versions/update';
+import { openVersions } from '../editor/versions/VersionsDialog';
 import { bytes, clock, plural } from '../lib/format';
 import { go, projectPath } from '../lib/router';
 import { ReviewList, ReviewSummary, useReviews } from '../review';
@@ -28,6 +30,7 @@ export function NewExport({ form, onClose }: { form: Form; onClose: () => void }
         {putBack && <p>You changed some of its settings. <Button size="sm" variant="ghost" onClick={putBack}>Put them back</Button></p>}
       </div>
       <Which form={form} />
+      <Late form={form} />
       <Options form={form} />
       <Versions form={form} onClose={onClose} />
       {preset.limits && <Misfits form={form} limits={preset.limits} />}
@@ -114,6 +117,25 @@ function Versions({ form: { versions }, onClose }: { form: Form; onClose: () => 
       Made {named(versions.map((v) => v.name))}. Look at {them} before {sit} out: text and people sit differently in another shape.
     </Notice>
   );
+}
+
+/** Videos that do not have what was changed in another version last. They would go out with the old price in them. */
+function Late({ form: { chosen } }: { form: Form }) {
+  const project = useProject((p) => p);
+  const groups = useMemo(() => {
+    const by = new Map<Sequence, Sequence[]>();
+    for (const id of chosen) {
+      const seq = project.sequences[id];
+      const from = seq && ahead(project, seq);
+      if (from) by.set(from, [...(by.get(from) ?? []), seq]);
+    }
+    return [...by];
+  }, [project, chosen]);
+  return groups.map(([from, seqs]) => (
+    <Notice key={from.id} action={<Button size="sm" onClick={() => openVersions(from.id)}>Update {seqs.length > 1 ? 'them' : 'it'}</Button>}>
+      {named(seqs.map((s) => s.name))} {seqs.length > 1 ? 'do' : 'does'} not have the last changes of "{from.name}" yet.
+    </Notice>
+  ));
 }
 
 /** Where the videos do not suit the platform. */

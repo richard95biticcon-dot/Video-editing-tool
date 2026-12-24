@@ -6,6 +6,10 @@
   display: grid;
   gap: 8px;
 }
+/* The long text of an ad must not make the page wider than the window. */
+:where(.form, .form section) > * {
+  min-width: 0;
+}
 .head h3 {
   font-size: 14px;
   font-weight: 650;
@@ -239,6 +243,17 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.taken {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0 96px;
+}
+.taken > p {
+  flex-basis: 100%;
+  color: var(--warn);
 }
 
 .sheet {

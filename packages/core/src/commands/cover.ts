@@ -26,7 +26,7 @@ const input = z.object({
 /** The same with the moment in frames, which is what the window for covers works with. */
 export type CoverChange = Omit<z.output<typeof input>, 'sequenceId' | 'at'> & { at?: number };
 
-type Styled = Pick<Project, 'textStyles'>;
+type Styled = Pick<Project, 'textStyles' | 'sequences'>;
 
 /** A cover is looked at as small as a stamp, so its words are larger than the same title in the video. */
 const larger = (style: TextStyle): TextStyle => ({ ...style, size: Math.round(style.size * 1.25) });
@@ -57,7 +57,7 @@ function titleWith(project: Styled, seq: Pick<Sequence, 'width' | 'height'>, bef
 /** A cover after a change. What the change does not name stays. */
 export function coverWith(project: Styled, seq: Sequence, before: Cover | undefined, change: CoverChange): Cover {
   const title = titleWith(project, seq, before?.title, change);
-  const shows = change.words ?? (before ? before.words : !hasFootage(seq));
+  const shows = change.words ?? (before ? before.words : !hasFootage(project, seq));
   const chosen = change.at !== undefined;
   return { at: Math.max(0, Math.min(change.at ?? before!.at, sequenceDuration(seq) - 1)), ...(before?.gone && !chosen ? { gone: true } : {}), ...(title ? { title } : {}), ...(shows ? { words: true } : {}) };
 }

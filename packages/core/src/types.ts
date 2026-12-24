@@ -1109,12 +1109,28 @@ export interface BuiltFrom {
   captions: string | null;
 }
 
+/** What has to do with the shape of the frame: where something stands, how large it is, which part of a picture is seen, and whether it is seen at all. */
+export type Layout = 'place' | 'size' | 'view' | 'shown';
+/** When somebody has last put a thing somewhere else, made it larger, and so on. */
+export interface Put extends Partial<Record<Layout, number>> {
+  /** It came along with what was copied from another timeline of the same shape, so it is no work that was done here. */
+  taken?: true;
+}
+
+/** When the opening of a timeline and what comes after it were changed last. What another one of this shape has taken over has the same number there. */
+export interface Edition {
+  opening?: number;
+  body?: number;
+}
+
 /** On a timeline that the app put together by itself, see built.ts. */
 export interface Built {
   /** Where somebody has changed it since. */
   worked?: { opening?: true; body?: true };
   /** It holds work that was done in another timeline. Taking that over again loses nothing, making it from the plan does. */
   handed?: true;
+  /** The edition of what it was made from that is in it. */
+  took?: Edition;
   from?: BuiltFrom;
   /** Only on a clip that was cut from a recording: the part of it that it shows, and what somebody has changed since. See clipWork.ts. */
   clip?: { moment: string; work: ClipWork[]; /** The finished cut it was taken from. */ cut?: string };
@@ -1172,6 +1188,10 @@ export interface Sequence {
   madeFrom?: string;
   /** Left out when somebody made it by hand, and on what was built before this was noted. */
   built?: Built;
+  /** Noted from when there are other versions of it, so that the app can say which of them do not have the last changes. */
+  edition?: Edition;
+  /** What somebody has put where, by the ids of clips and of the track of the captions. When it is made anew they are put there again, see putByHand.ts. */
+  put?: Record<string, Put>;
   /** The file that the app has laid under all of a clip as its music, see bed.ts. */
   bed?: string;
   /** The kind of file it was opened from, when it was made in another program. */

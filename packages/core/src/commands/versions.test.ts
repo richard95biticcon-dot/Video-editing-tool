@@ -7,7 +7,7 @@ import { areaFor, captionHeight } from '../safe';
 import { checkSequence, clipEnd, sequenceDuration } from '../timeline';
 import type { Clip, Sequence } from '../types';
 import { clone } from '../util';
-import { openingEnd, versionsOf } from '../versions';
+import { newsFor, openingEnd, originalShape, versionsOf } from '../versions';
 import { CommandError } from './define';
 import { textHeight } from './graphics';
 import { Editor, seeded } from './testing';
@@ -320,6 +320,45 @@ describe('which ones belong together', () => {
     const shortWide = e.run<{ sequenceId: string }>('duplicate_sequence', { sequenceId: short, aspect: '16:9' }).sequenceId;
     expect(versionsOf(e.project, seq(short)).find((v) => v.seq.id === shortWide)).toMatchObject({ part: 'all', expected: true });
     expect(list()[shortWide]).not.toBe('all');
+  });
+
+  it('takes the first of the shapes that were built together for the original', () => {
+    const { e, tall1, square1, tall2, square2, seq, on, open } = ads();
+    const expected = (id: string) => versionsOf(e.project, seq(id)).filter((v) => v.expected).map((v) => [v.seq.id, v.step]);
+    expect([originalShape(e.project, seq(tall1)), originalShape(e.project, seq(square1))?.id]).toEqual([undefined, tall1]);
+    expect(expected(tall1)).toEqual([[square1, 'same'], [tall2, 'same'], [square2, 'same']]);
+    expect(expected(square1)).toEqual([[square2, 'same']]);
+    open(square1);
+    e.run('set_text', { clipIds: [on(square1, 'overlay')[1]!.id], text: 'Three drops' });
+    expect(expected(square1)).toEqual([[square2, 'behind']]);
+    expect(expected(tall1)).toEqual([[square1, 'same'], [tall2, 'same'], [square2, 'same']]);
+    expect(newsFor(e.project, seq(square2)).map(({ from, version }) => [from.id, version.part])).toEqual([[square1, 'body']]);
+    expect(newsFor(e.project, seq(tall1))).toEqual([]);
+  });
+
+  it('knows that ads have the same plan in them when they were built again one after the other', () => {
+    const { e, tall1, square1, tall2, square2, seq } = ads();
+    const steps = (id: string) => versionsOf(e.project, seq(id)).filter((v) => v.expected).map((v) => v.step);
+    e.run('set_product', { name: 'Balm' });
+    e.run('renew_ads', { sequenceIds: [tall1] });
+    expect(steps(tall1)).toEqual(['behind', 'behind', 'behind']);
+    for (const id of [square1, tall2, square2]) e.run('renew_ads', { sequenceIds: [id] });
+    expect([tall1, square1, tall2].map(steps)).toEqual([['same', 'same', 'same'], ['same'], ['same', 'same', 'same']]);
+  });
+
+  it('says nothing about timelines from before it was noted', () => {
+    const { e, tall1, square1, on, open, seq } = ads();
+    const project = clone(e.project);
+    for (const s of Object.values(project.sequences)) {
+      delete s.edition;
+      delete s.built?.took;
+    }
+    e.project = project;
+    const step = () => versionsOf(e.project, seq(tall1)).find((v) => v.seq.id === square1)!.step;
+    expect(step()).toBeNull();
+    open(tall1);
+    e.run('set_text', { clipIds: [on(tall1, 'overlay')[1]!.id], text: 'Three drops' });
+    expect(step()).toBe('behind');
   });
 
   it('counts a copy whose opening was changed by hand as another opening', () => {

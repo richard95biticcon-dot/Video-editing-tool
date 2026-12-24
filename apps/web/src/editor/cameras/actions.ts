@@ -5,7 +5,7 @@ import { ensureSubjects } from '../../ai/framing';
 import { lineUp, recordingsIn, sureness } from '../../ai/together';
 import { plural } from '../../lib/format';
 import { showError, toast } from '../../state/app';
-import { getProject, getSequence, run, select, undo, useProject, useProjectStore, useSequence } from '../../state/project';
+import { getProject, getSequence, run, select, undo, useProject, useProjectStore, useSequence, type RunOptions } from '../../state/project';
 import { currentFrame } from '../../state/transport';
 import type { MenuEntry } from '../../ui';
 import { startWork } from '../inspector/work';
@@ -50,11 +50,10 @@ export function camerasOf(clip: Clip): Camera[] {
   return cameras.length > 1 ? cameras : [];
 }
 
-interface Step { group: string; groupTitle: string }
+type Step = Pick<RunOptions, 'group' | 'groupTitle'>;
 
 /** Where nobody has looked for faces yet, a new picture shows its middle. This looks for them, and moves it to whoever speaks. */
-function frameLater(clipIds: string[], how: Step): void {
-  const seq = getSequence();
+export function frameLater(clipIds: string[], how: Step, seq = getSequence()): void {
   const shows = new Map(clipIds.map((id) => [id, findClip(seq, id)!.clip.assetId!]));
   toast(`Looking for whoever is in ${[...new Set(shows.values())].map((id) => `"${getProject().assets[id]!.name}"`).join(' and ')}`, { detail: 'The shot shows the middle of its picture until then. After that it goes with whoever speaks.' });
   startWork(`camera ${clipIds[0]!}`, async (signal) => {

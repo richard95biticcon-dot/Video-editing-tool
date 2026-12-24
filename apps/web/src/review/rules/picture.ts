@@ -82,7 +82,7 @@ const cameraJumps: Rule = (c) => {
   const seen = jumpsToHide(c.project, c.seq, c.transcripts).filter(({ from, to, hidden }) => !hidden && visible(c, to.start - 1, to.start).some((p) => p.clip.id === from.id) && visible(c, to.start, to.start + 1).some((p) => p.clip.id === to.id));
   const [first] = seen;
   if (!first) return [];
-  const where = seen.length > 1 ? `At ${seen.length} places a part of the talk is missing` : `${lasts(first.missing)} of the talk are missing here`;
+  const where = seen.length > 1 ? `At ${seen.length} places a part of the talk is missing` : `A part of the talk is missing here (${lasts(first.missing)})`;
   return [{
     id: 'camera-jumps', severity: 'tip', area: 'picture', title: 'The picture jumps where something was cut out', at: c.seconds(first.to.start), clipIds: seen.map(({ to }) => to.id),
     detail: `${where} and the same camera goes on, so people see the cut. Another camera hides ${seen.length > 1 ? 'them' : 'it'}.`,
@@ -125,6 +125,9 @@ function isTalking(c: Context, { id, linkId }: Clip): boolean {
   return c.words.some((w) => voices.has(w.clipId));
 }
 
+/** Words on a colour. At the end of a video that is a card with logo and offer: people read it, so it may stand longer than a picture they look at. */
+const isCard = (layers: readonly Placed[]): boolean => layers.some(({ clip }) => clip.kind === 'solid') && layers.some(({ clip }) => clip.text);
+
 const standstill: Rule = (c) => {
   if (!c.short) return [];
   const edges = changes(c);
@@ -146,7 +149,7 @@ const standstill: Rule = (c) => {
         ...c.fix(talks ? 'Zoom in between sentences' : 'Add a slow zoom', [talks ? { name: 'punch_ins', input: { clipIds: [clip.id], splitSentences: true } } : { name: 'set_motion', input: { clipIds: [clip.id], loop: { id: 'push-in' } } }], [track]),
       }];
     }
-    if (length <= STILL.tip) return [];
+    if (length <= (start && end === c.end && isCard(layers) ? STILL.problem : STILL.tip)) return [];
     const subject = layers.findLast(({ clip }) => clip.kind === 'image') ?? layers.findLast(({ clip }) => clip.kind === 'text' || clip.kind === 'card');
     return [{
       ...base, id: `static:${subject?.clip.id ?? 'card'}:${start}`, severity: length > STILL.problem ? 'problem' : 'tip', title: 'The picture stands still',

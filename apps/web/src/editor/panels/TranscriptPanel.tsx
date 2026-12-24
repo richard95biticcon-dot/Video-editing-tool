@@ -301,7 +301,7 @@ function CleanUp({ project, words, repeats, maxPause, setMaxPause, onShow }: { p
     <Popover open={open} onOpenChange={setOpen} align="end" width={290} trigger={<Button icon={<Eraser size={13} />} className={css.clean}>Clean up{found.some(Boolean) && <small>{found.reduce((a, b) => a + b, 0)}</small>}</Button>}>
       <div className={css.form}>
         <section>
-          <div><b>{fillers.length ? plural(fillers.length, 'filler word') : 'No filler words'}</b><small>{fillers.length ? `Um, uh and the like: ${seconds(secondsOf(fillers))}` : 'No um or uh was heard.'}</small></div>
+          <div><b>{fillers.length ? plural(fillers.length, 'filler word') : 'No filler words'}</b><small>{fillers.length ? `Um, uh and the like: ${seconds(secondsOf(fillers))}` : 'The transcript has no um or uh. Some services leave them out.'}</small></div>
           <Button size="sm" disabled={!fillers.length} onClick={() => tidy({ fillers: true, maxPause: null })}>Cut out</Button>
         </section>
         <section>

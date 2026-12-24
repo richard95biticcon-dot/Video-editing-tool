@@ -40,6 +40,9 @@ function buildAgain(ctx: CommandContext, old: Sequence): number {
   }).sequences;
   const { sequences, ad } = ctx.project;
   makeAgain(ctx, sequences[made!.sequenceId]!, old);
+  const now = { opening: ctx.now, body: ctx.now };
+  sequences[old.id]!.built!.took = now;
+  sequences[old.id]!.edition = { ...now };
   delete sequences[made!.sequenceId];
   ad.variants = ad.variants.filter((v) => v.sequenceId !== made!.sequenceId);
   dropScenes(ctx, nested);
@@ -96,7 +99,7 @@ export const renewCommands = [
     description: 'Builds ads again from their script and hook as these are now, each in its place: after new voices, pictures, words, music, another caption style or a change of the brand. They keep their name, the texts for the post, their cover and the notes on them. get_studio says which ads are out of date. Leaves out ads that somebody has worked on, unless "anyway" is set, and says why. After another voice has spoken the lines, only "voices" keeps that work. To take edits from one timeline into the others use update_versions.',
     input: z.object({
       sequenceIds: z.array(z.string()).min(1).max(60),
-      anyway: z.boolean().default(false).describe('Also ads that somebody has worked on. Their changes are lost, so ask the person first.'),
+      anyway: z.boolean().default(false).describe('Also ads that somebody has worked on. What was moved, resized or hidden there stays, every other change is lost, so ask the person first.'),
       only: z.enum(['voices']).optional().describe('Takes over just the new recordings of the lines, also in ads that somebody has worked on. Scenes last as long as their line, titles, captions and music follow, and everything else stays.'),
     }),
     run(ctx, { sequenceIds, anyway, only }) {

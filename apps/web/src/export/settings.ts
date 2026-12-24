@@ -338,20 +338,32 @@ export function fileNames(pattern: string, sequences: readonly Sequence[], facts
   });
 }
 
-const VERSION = /(?<=(?:^|[\s_.-])v)\d+(?![\p{L}\d])/giu;
+/** Every file that comes out of these videos, with its ending. */
+export const filesFrom = (pattern: string, sequences: readonly Sequence[], facts: Pick<NameFacts, 'project' | 'settings' | 'now'>): string[] =>
+  fileNames(pattern, sequences, facts).flatMap((name, i) => partsOf(facts.project, sequences[i]!, name, facts.settings).map((part) => `${part.name}.${formatOf(facts.settings.format).ext}`));
+
+/** Words of its own, such as "BRSK_JAN", are those of one client. Without any a pattern suits every project. */
+export const hasOwnWords = (pattern: string): boolean => /[\p{L}\d]/u.test(pattern.replace(/\{\w+\}/g, ''));
+
+const VERSION = /(?<=(?:^|[\s_.-])v)\d+(?![\p{L}\d])/iu;
+export const hasVersion = (name: string): boolean => VERSION.test(name);
+/** More than anybody has, and an end for names in which the version gets lost. */
+const MOST_VERSIONS = 200;
 /**
- * The pattern with its version counted up, when files with these names are there already: after "_v1" comes "_v2", where the folder would only
- * put a 2 behind the name. Null when nothing is in the way, or when the pattern has no version.
+ * The pattern with its version counted up until no file is in the way: after "_v1" comes "_v2", where the folder would only put a 2 behind the
+ * name. Null when nothing is in the way, and when the videos have versions in their own names.
  */
-export function nextVersion(pattern: string, named: (pattern: string) => readonly string[], there: ReadonlySet<string>): string | null {
+export function nextVersion(pattern: string, named: (pattern: string) => readonly string[], there: Pick<ReadonlyMap<string, unknown>, 'has'>): { pattern: string; version: string } | null {
   const taken = (wish: string): boolean => named(wish).some((name) => there.has(name.toLowerCase()));
-  const found = [...pattern.matchAll(VERSION)].at(-1);
-  if (!found || !taken(pattern)) return null;
-  const [number] = found;
-  const counted = (n: number): string => `${pattern.slice(0, found.index)}${String(n).padStart(number.length, '0')}${pattern.slice(found.index + number.length)}`;
-  let next = Number(number) + 1;
-  while (taken(counted(next))) next += 1;
-  return counted(next);
+  if (!taken(pattern)) return null;
+  const found = [...pattern.matchAll(new RegExp(VERSION, 'giu'))].at(-1);
+  if (!found && named(pattern).some(hasVersion)) return null;
+  const [before, number, after] = found ? [pattern.slice(0, found.index), found[0], pattern.slice(found.index + found[0].length)] : [`${pattern}${jointOf(pattern)}v`, '1', ''];
+  for (let n = Number(number) + 1; n < Number(number) + MOST_VERSIONS; n++) {
+    const count = String(n).padStart(number.length, '0');
+    if (!taken(`${before}${count}${after}`)) return { pattern: `${before}${count}${after}`, version: `${before.slice(-1)}${count}` };
+  }
+  return null;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

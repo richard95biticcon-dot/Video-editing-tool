@@ -39,7 +39,7 @@ export function olderThan(project: Project, { id }: Sequence, language: string |
   const work = holdsWork(seq, 'all');
   return {
     seq, stays: hasResults(project, seq.id) ? 'There are results for it, so it stays the film that people saw.' : shut ? `Its track "${shut.name}" is locked.` : null,
-    lost: work === false ? null : work ? 'There is work of your own in it, which is lost when it is replaced.' : 'It is from before the app noted when somebody works on a video. If you have changed something in it, that is lost when it is replaced.',
+    lost: work === false ? null : work ? 'There is work of your own in it. What you have moved, resized or hidden stays, other changes are lost when it is replaced.' : 'It is from before the app noted when somebody works on a video. If you have changed something in it, that is lost when it is replaced.',
   };
 }
 /** Whether a new translation goes beside the older one. Until somebody says so: only when something would be lost. */

@@ -9,10 +9,10 @@ import { useApp } from '../state/app';
 import { run, runTogether, useProject, useProjectStore } from '../state/project';
 import { currentSeconds } from '../state/transport';
 import { whyNot } from './facts';
-import { useTakenNames } from './made';
+import { useHolders } from './made';
 import { presetOf, type Preset } from './presets';
 import { useKept } from './queue';
-import { aiIn, estimate, fileNames, formatOf, isPattern, kindOf, nextVersion, partsOf, planOf, unavailable, type Estimate, type ExportSettings, type Format, type Plan } from './settings';
+import { aiIn, estimate, fileNames, filesFrom, formatOf, hasOwnWords, isPattern, kindOf, nextVersion, partsOf, planOf, unavailable, type Estimate, type ExportSettings, type Format, type Plan } from './settings';
 
 interface Choice {
   preset: string;
@@ -22,10 +22,22 @@ interface Choice {
   left?: Record<string, Partial<ExportSettings>>;
   /** How files are named, with parts such as "{sequence}". Null: after the sequence. */
   pattern: string | null;
+  /** The same by project, when one was chosen there. */
+  patterns?: Record<string, string | null>;
 }
 
 /** Remembered, because most people export the same way every time. */
 export const useChoice = create<Choice>()(persist((): Choice => ({ preset: 'post', changes: {}, pattern: null }), { name: 'cutroom.export', version: 1 }));
+
+/** What was used last serves other projects as well, unless it has the name of a client in it. */
+export function patternFor({ pattern, patterns }: Pick<Choice, 'pattern' | 'patterns'>, projectId: string): string | null {
+  const own = patterns?.[projectId];
+  return own !== undefined ? own : pattern && !hasOwnWords(pattern) ? pattern : null;
+}
+
+export function keepPattern(projectId: string, pattern: string | null): void {
+  useChoice.setState((s) => ({ patterns: { ...s.patterns, [projectId]: pattern }, ...(pattern && hasOwnWords(pattern) ? {} : { pattern }) }));
+}
 
 /** The one that is in use already stays as it is: the way back from another page of the window leads over it. */
 export function pickPreset(preset: string): void {
@@ -64,8 +76,8 @@ export interface Form {
   /** Null: every file is called like its sequence. */
   name: string | null;
   rename: (name: string | null) => void;
-  /** Whether there are files with one of these names already, and the pattern that counts their version up, if it has one. */
-  taken: { next: string | null } | null;
+  /** When there are files with these names already: how many, which of them are finished, and the names with their version counted up. */
+  taken: { count: number; older: string[]; next: ReturnType<typeof nextVersion> } | null;
   /** Makes versions of these sequences in another shape, and exports those instead. */
   reshape: (sequences: Sequence[], shape: string) => void;
   /** Versions made while this window was open. */
@@ -87,7 +99,7 @@ export function useForm(wanted: string[] | undefined): Form {
   const transcripts = useProjectStore((s) => s.transcripts);
   const ffmpeg = useApp((s) => s.settings?.ffmpeg);
   const experience = useKept((s) => s.experience);
-  const { preset: presetId, changes, pattern } = useChoice();
+  const { preset: presetId, changes, ...names } = useChoice();
   // Where the playhead is and what is marked differ from one time to the next, so these start afresh.
   const [now, setNow] = useState<Pick<ExportSettings, 'range' | 'at'>>(() => ({ range: 'all', at: currentSeconds() }));
   const [typed, setTyped] = useState<string | null>(null);
@@ -98,7 +110,7 @@ export function useForm(wanted: string[] | undefined): Form {
   const reviews = useReviews(chosen);
   const format = formatOf(settings.format);
   const encoders = ffmpeg?.encoders ?? NO_ENCODERS;
-  const name = typed ?? pattern;
+  const name = typed ?? patternFor(names, project.id);
 
   const files = useMemo(() => {
     const sequences = chosen.flatMap((id) => project.sequences[id] ?? []);
@@ -113,12 +125,13 @@ export function useForm(wanted: string[] | undefined): Form {
     });
   }, [project, transcripts, chosen, settings, name, encoders, experience, format, reviews]);
 
-  const there = useTakenNames(project.id);
-  const taken = useMemo(() => {
-    if (!files.some((f) => there.has(`${f.name}.${format.ext}`.toLowerCase()))) return null;
+  const there = useHolders(project.id);
+  const taken = useMemo((): Form['taken'] => {
+    const held = files.flatMap((f) => there.get(`${f.name}.${format.ext}`.toLowerCase()) ?? []);
+    if (!held.length) return null;
     const sequences = chosen.flatMap((id) => project.sequences[id] ?? []);
-    const named = (pattern: string) => fileNames(pattern, sequences, { project, settings, now: new Date() }).flatMap((own, i) => partsOf(project, sequences[i]!, own, settings).map((part) => `${part.name}.${format.ext}`));
-    return { next: nextVersion(name ?? '{sequence}', named, there) };
+    const next = nextVersion(name ?? (sequences.length === 1 ? sequences[0]!.name : '{sequence}'), (pattern) => filesFrom(pattern, sequences, { project, settings, now: new Date() }), there);
+    return { count: held.length, older: held.filter((job) => job.status === 'done').map((job) => job.id), next };
   }, [project, chosen, settings, name, format, files, there]);
 
   return {
@@ -129,10 +142,10 @@ export function useForm(wanted: string[] | undefined): Form {
       if (Object.keys(rest).length) useChoice.setState((s) => ({ changes: { ...s.changes, ...rest } }));
     },
     putBack: changedFrom(preset, changes) ? () => useChoice.setState({ changes: {} }) : null,
-    // A name typed out is about these files. Only one that follows the video suits the next ones too.
+    // A name typed out is about these files. Only one that follows the video suits the next ones too, which otherwise are named as before.
     rename: (next) => {
       setTyped(next);
-      useChoice.setState({ pattern: next && isPattern(next) ? next : null });
+      if (next === null || isPattern(next)) keepPattern(project.id, next);
     },
     reshape: (sequences, shape) => {
       const swapped = new Map<string, string>();

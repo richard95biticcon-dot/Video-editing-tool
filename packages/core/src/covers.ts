@@ -21,13 +21,24 @@ const FILMED: ReadonlySet<ClipKind> = new Set(['video', 'image', 'sequence']);
 /** What is written or drawn over the picture. A cover has words of its own. */
 const WRITTEN: ReadonlySet<ClipKind> = new Set(['text', 'caption', 'card', 'shape']);
 
+type Nested = Pick<Project, 'sequences'>;
+
 /** A video of nothing but words and graphics has no picture without them. */
-export const hasFootage = (seq: Sequence): boolean => visibleTracks(seq).some((t) => t.clips.some((c) => c.enabled && FILMED.has(c.kind)));
+export const hasFootage = (project: Nested, seq: Sequence): boolean => visibleTracks(seq).some((t) => t.clips.some((c) => c.enabled && isFilmed(project, c)));
+
+/** A timeline inside of another one is a picture when there is one in it. A title card or a label that moves is a graphic like any other. */
+function isFilmed(project: Nested, { kind, sequenceId }: Clip): boolean {
+  const inner = kind === 'sequence' ? project.sequences[sequenceId ?? ''] : undefined;
+  return FILMED.has(kind) && (!inner || hasFootage(project, inner));
+}
+
+/** Whether a clip only writes or draws something over the picture. */
+export const isGraphic = (project: Nested, clip: Clip): boolean => WRITTEN.has(clip.kind) || (clip.kind === 'sequence' && !isFilmed(project, clip));
 
 /** The timeline without the words and graphics on it. Letters that a picture is seen through stay, because they are its shape. */
-function withoutWords(seq: Sequence): Sequence {
+function withoutWords(project: Nested, seq: Sequence): Sequence {
   const windows = new Set(seq.tracks.flatMap((t) => t.clips.flatMap((c) => windowsOver(seq, c, t))));
-  return { ...seq, tracks: seq.tracks.map((t) => ({ ...t, clips: t.clips.filter((c) => !WRITTEN.has(c.kind) || windows.has(c)) })) };
+  return { ...seq, tracks: seq.tracks.map((t) => ({ ...t, clips: t.clips.filter((c) => !isGraphic(project, c) || windows.has(c)) })) };
 }
 
 /** The title of a cover as a clip. It rests: a picture has no entrance. */
@@ -40,7 +51,7 @@ export const coverClip = ({ text, x, y }: CoverTitle, at = 0): Clip => {
 export function coverScene(project: Project, sequenceId: string, { at, title, words }: Cover): { project: Project; sequenceId: string; frame: number } {
   const seq = project.sequences[sequenceId]!;
   const frame = Math.max(0, Math.min(at, sequenceDuration(seq) - 1));
-  const { tracks } = words ? seq : withoutWords(seq);
+  const { tracks } = words ? seq : withoutWords(project, seq);
   const seen = new Set(visibleTracks(seq).map((t) => t.id));
   const picture = tracks.filter((t) => t.kind === 'video').map((t) => ({ ...t, solo: false, hidden: !seen.has(t.id) }));
   const own = title ? [makeTrack('video', { id: 'cover', clips: [coverClip(title, frame)] })] : [];
@@ -55,12 +66,12 @@ export function coverScene(project: Project, sequenceId: string, { at, title, wo
 const BESIDE = 0.15;
 
 /** The stretches, in frames, in which one shot is on screen and nothing fades, slides in or changes into something else. */
-export function quietStretches(project: Pick<Project, 'assets'>, seq: Sequence): Range[] {
+export function quietStretches(project: Pick<Project, 'assets' | 'sequences'>, seq: Sequence): Range[] {
   const { fps } = seq;
   const tracks = visibleTracks(seq);
   const all = tracks.flatMap((t) => t.clips.filter((c) => c.enabled));
-  const footage = hasFootage(seq);
-  const shown = all.filter((c) => (footage ? FILMED.has(c.kind) : c.kind !== 'adjustment'));
+  const footage = hasFootage(project, seq);
+  const shown = all.filter((c) => (footage ? isFilmed(project, c) : c.kind !== 'adjustment'));
   const cuts = new Set(shown.flatMap((c) => [c.start, clipEnd(c), ...(project.assets[c.assetId ?? '']?.scenes ?? []).flatMap((s) => (s > c.sourceIn && s < c.sourceIn + sourceSpan(c, fps) ? [Math.round(positionOfSourceTime(c, s, fps))] : []))]));
   const busy = [
     ...tracks.flatMap((t) => transitionWindows(t).filter((w) => shown.some((c) => c === w.from || c === w.to)).map(({ start, end }) => ({ start, end }))),
@@ -388,16 +399,19 @@ export function chooseCovers(looks: readonly CoverLook[], size: Size, stretches:
 // ---------------------------------------------------------------------------------------------------------------------
 // The cover of a timeline
 
+/** Whether a clip is what a cover shows, and not only over it. A title card is, on a cover that shows the texts of the video. */
+const carries = (project: Nested, clip: Clip, words = false): boolean => (words ? FILMED.has(clip.kind) : isFilmed(project, clip));
+
 /** What the picture is made of. Words, graphics and music run over one moment as well as over the next. */
-function pictured(seq: Sequence): Pick<Sequence, 'fps' | 'tracks'> {
-  const footage = hasFootage(seq);
-  return { fps: seq.fps, tracks: seq.tracks.filter((t) => t.kind === 'video').map((t) => ({ ...t, clips: footage ? t.clips.filter((c) => FILMED.has(c.kind)) : t.clips })) };
+function pictured(project: Nested, seq: Sequence, words?: boolean): Pick<Sequence, 'fps' | 'tracks'> {
+  const footage = hasFootage(project, seq);
+  return { fps: seq.fps, tracks: seq.tracks.filter((t) => t.kind === 'video').map((t) => ({ ...t, clips: footage ? t.clips.filter((c) => carries(project, c, words)) : t.clips })) };
 }
 
 /** The footage that fills a frame, and of several the one on top. There is none in a blend, or where small pictures lie side by side. */
-const filling = (project: Project, seq: Sequence, frame: number): Clip | undefined =>
-  evaluateScene(seq, frame).items.flatMap((item) => (item.type === 'layer' ? [item.layer.clip] : [])).findLast((clip) => {
-    const box = FILMED.has(clip.kind) && !project.assets[clip.assetId ?? '']?.hasAlpha ? roughBox(project, seq, clip) : null;
+const filling = (project: Project, seq: Sequence, { at, words }: Cover): Clip | undefined =>
+  evaluateScene(seq, at).items.flatMap((item) => (item.type === 'layer' ? [item.layer.clip] : [])).findLast((clip) => {
+    const box = carries(project, clip, words) && !project.assets[clip.assetId ?? '']?.hasAlpha ? roughBox(project, seq, clip) : null;
     return !!box && sizeOf(seenOf(box, seq)) > 0.5;
   });
 
@@ -408,8 +422,8 @@ export function carryCovers(before: Project, after: Project): Project {
     const old = before.sequences[seq.id];
     // One that this edit has chosen itself stays where it is.
     if (!cover || cover.gone || !old || old.tracks === seq.tracks || old.cover?.at !== cover.at) return [];
-    const [then, now] = [footprintOf(pictured(old)), pictured(seq)];
-    const shown = filling(before, old, cover.at);
+    const [then, now] = [footprintOf(pictured(before, old, cover.words)), pictured(after, seq, cover.words)];
+    const shown = filling(before, old, cover);
     const { at, gone } = placesIn(shown ? { ...then, clips: then.clips.filter((c) => c.id === shown.id) } : then, now)(cover.at);
     if (gone) return [{ id: seq.id, at: placesIn(then, now)(cover.at).at, gone }];
     return at === cover.at ? [] : [{ id: seq.id, at }];

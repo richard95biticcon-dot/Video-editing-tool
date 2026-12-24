@@ -194,8 +194,9 @@ function inBeats(run: TranscriptWord[], { maxWords, maxChars }: Room): Transcrip
 
 /** From so many words at once on, a caption is a phrase that is read and not a beat that is felt, so it has to end where a phrase does. */
 const PHRASE = 4;
-/** Seconds. A caption that is shown for less than this is a flicker, such as the last word of a sentence on its own. */
+/** Seconds. A caption that is shown for less than this is hurried, such as the last word of a sentence on its own, and one below the second number only flickers. */
 const READABLE = 1;
+const FLICKER = 0.35;
 
 /** Whole phrases, as few of them torn apart as possible, and about as long as each other. */
 function inPhrases(run: TranscriptWord[], { maxWords, maxChars }: Room): TranscriptWord[][] {
@@ -205,9 +206,9 @@ function inPhrases(run: TranscriptWord[], { maxWords, maxChars }: Room): Transcr
     if (words.length > 1 && (words.length > maxWords || letters > maxChars)) return null;
     const [last, next] = [words.at(-1)!, run[to]];
     const empty = Math.max(0, 1 - Math.max(letters / maxChars, words.length / maxWords));
-    const hurried = Math.max(0, READABLE - ((next?.start ?? last.end) - words[0]!.start));
-    // One caption more is better than a phrase torn apart, unless there is next to nothing in it.
-    return 0.3 + 0.7 * empty ** 2 + hurried * 3 + (next ? breakCost(last, next) : 0);
+    const shown = (next?.start ?? last.end) - words[0]!.start;
+    // One caption more is better than a phrase torn apart, unless there is next to nothing in it. One that nobody can read is worse than both.
+    return 0.3 + 0.7 * empty ** 2 + Math.max(0, READABLE - shown) * 3 + (shown < FLICKER ? 4 : 0) + (next ? breakCost(last, next) : 0);
   };
   return partWell(run.length, priceOf).map(([first, to]) => run.slice(first, to));
 }

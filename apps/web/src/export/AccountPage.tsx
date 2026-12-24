@@ -64,7 +64,7 @@ const LABELS: Record<Part, string> = { name: 'Name', video: 'Video', title: 'Hea
 const NONE = 'none';
 
 function Fill({ form }: { form: AccountForm }) {
-  const { brought, change, naming, place, chosen, like } = form;
+  const { brought, change, naming, place, chosen, like, link, usualLink, astray, kept } = form;
   const { sheet, pattern } = brought!;
   const { columns, parts, own, ads } = pattern;
   const emptied = own.filter((i) => like !== null && sheet.rows[like]![i] && !Object.values(parts).includes(i)).map((i) => columns[i]);
@@ -80,6 +80,7 @@ function Fill({ form }: { form: AccountForm }) {
           <h4>The new ads</h4>
           {like !== null && <Setup form={form} />}
           <Row label="Texts for"><Select label="Texts for" value={place?.id ?? null} onChange={(id) => change({ place: id })} options={AD_PLACES.map((p) => ({ value: p.id, label: p.name }))} /></Row>
+          {parts.link !== null && <Row label="Leads to"><Input aria-label="Where the new ads lead" value={link ?? usualLink} maxLength={2000} placeholder={usualLink || 'https://'} onChange={(e) => change({ link: e.target.value })} /></Row>}
         </div>
         <div>
           <h4>Columns of the sheet they go into</h4>
@@ -88,6 +89,8 @@ function Fill({ form }: { form: AccountForm }) {
       </section>
       {like === null && <Notice>There is no ad in this sheet to copy, so only names, texts, addresses and videos are filled in. Campaign, audience, budget and button are left to you. Export an ad from the account instead, and they come along.</Notice>}
       {like !== null && parts.video !== null && !sheet.rows[like]![parts.video] && <Notice>The ad that is copied has no video in its row. Take one with a video: ads with a picture are set up differently.</Notice>}
+      {astray && <Notice action={<Button size="sm" onClick={() => change({ link: astray.link })}>Lead to {astray.to}</Button>}>The ad that is copied leads to {astray.from}, and so would the new ones. Your product is at {astray.to}.</Notice>}
+      {kept.length > 0 && <Notice quiet>{list(kept.map((k) => k.column))} {kept.length > 1 ? 'keep' : 'keeps'} the words of the old ad: {list(kept.map((k) => `"${k.words}"`))}. Change that in the sheet if it is not true of the new ones.</Notice>}
       {naming.changed.length > 0 && <Notice quiet>{list(naming.changed)} {naming.changed.length > 1 ? 'name' : 'names'} the old ad. In each new row stands the name of the new one, so that its visits are counted on their own.</Notice>}
       {naming.left.length > 0 && <Notice>{list(naming.left)} still {naming.left.length > 1 ? 'hold' : 'holds'} the name of the old ad. Look whether that is right for the new ones, and change it in the sheet or in the account if not.</Notice>}
       <NoText chosen={chosen} place={AD_PLACES.find((p) => p.id === place?.id)} copied={like !== null} />

@@ -54,6 +54,21 @@ describe('cutting away up to the playhead', () => {
     expect(getSequence().tracks.flatMap((t) => t.clips).map(clipEnd)).toContain(300);
   });
 
+  it('takes out what is marked with the same key, and one undo brings it back with its marks', () => {
+    run('set_range', { in: 1, out: 3 });
+    const { past } = useProjectStore.getState().history;
+    remove(true);
+    expect(main()).toEqual([[0, 30], [30, 60], [60, 180]]);
+    expect([getSequence().inPoint, getSequence().outPoint]).toEqual([null, null]);
+    expect(useProjectStore.getState().history.past).toHaveLength(past.length + 1);
+    undo();
+    expect(main()).toEqual([[0, 120], [120, 240]]);
+    expect([getSequence().inPoint, getSequence().outPoint]).toEqual([30, 90]);
+    run('set_range', { in: null, out: null });
+    remove(true);
+    expect(messages()).toEqual(['Select something to delete.']);
+  });
+
   it('says so in numbers that can be read when there is nothing', () => {
     seek(400);
     split();

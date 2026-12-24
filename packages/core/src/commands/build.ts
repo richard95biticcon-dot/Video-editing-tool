@@ -357,7 +357,8 @@ function buildAd(ctx: CommandContext, script: AdScript, hook: AdHook | null, asp
   inkTitles(ctx);
   inkCaptions(ctx, captionsTrack(seq));
   startClosed(seq);
-  seq.built = { from: ingredients(ctx.project, seq.variant, opts)! };
+  const now = { opening: ctx.now, body: ctx.now };
+  Object.assign(seq, { built: { from: ingredients(ctx.project, seq.variant, opts)!, took: now }, edition: { ...now } });
   ad.variants.push({ id: ctx.newId('var'), name: seq.name, scriptId: script.id, hookId: hook?.id ?? null, aspect, sequenceId: seq.id });
   return { sequenceId: seq.id, name: seq.name, seconds: Math.round(at * 100) / 100, shotsNeeded };
 }

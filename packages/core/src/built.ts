@@ -9,11 +9,12 @@ import { cardTexts } from './cards/table';
 import { workOn } from './clipWork';
 import { ASPECTS, aspectOf } from './defaults';
 import { voicePart } from './filmed';
-import { reviewCard, reviewOf } from './reviews';
 import { clipEnd } from './timeline';
-import type { AdHook, AdScript, Asset, Built, BuiltFrom, BuiltPart, Clip, Product, Project, ProofPoint, ScriptBeat, Sequence, VariantTag } from './types';
+import { apartFromLayout, byTheApp, captionLayouts, captionsByTheApp, layoutsChanged } from './putByHand';
+import { reviewCard, reviewOf } from './reviews';
+import type { AdHook, AdScript, Asset, Built, BuiltFrom, BuiltPart, Clip, Layout, Product, Project, ProofPoint, Put, ScriptBeat, Sequence, Track, VariantTag } from './types';
 import { clone, digest } from './util';
-import { openingEnd, sameShape } from './versions';
+import { openingEnd, originalShape, sameShape } from './versions';
 
 const PARTS = ['opening', 'body'] as const;
 type Part = (typeof PARTS)[number];
@@ -21,60 +22,159 @@ type Part = (typeof PARTS)[number];
 // ---------------------------------------------------------------------------------------------------------------------
 // Somebody's work
 
-/** Without what only copies that are filled from a table get. */
-const asShown = ({ column: _, ...clip }: Clip): Omit<Clip, 'column'> => (clip.text?.pattern === undefined ? clip : { ...clip, text: { ...clip.text, pattern: undefined } });
+/** Runs across the end of the opening, or begins after it. */
+const reachesInto = (part: Part, clip: Clip, cut: number): boolean => (part === 'opening' ? clip.start < cut : clipEnd(clip) > cut);
 
-/** What is seen and heard of one part. Places in the body count from where the opening ends, so that a longer opening changes nothing after it. */
-function contentOf({ tracks: all, ...seq }: Sequence, part: Part): string {
-  const cut = openingEnd({ tracks: all });
-  const shown = all.map((t) => ({ ...t, clips: t.clips.map(asShown) }));
-  if (part === 'opening') {
-    const told = ({ duration, ...clip }: Omit<Clip, 'column'>) => (clip.start + duration > cut ? clip : { ...clip, duration });
-    return JSON.stringify([shown.map((t) => t.clips.filter((c) => c.start < cut).map(told)), seq.markers.filter((m) => m.at < cut && !m.feedback)]);
-  }
-  const told = ({ start, duration, sourceIn, ...clip }: Omit<Clip, 'column'>) => ({ ...clip, ...(start < cut ? {} : { start: start - cut, sourceIn }), end: start + duration - cut });
-  const { width, height, fps, background, loudness, masterVolume, buses, markers } = seq;
-  // How tall a track is drawn, or that it is locked, is no work on the video.
-  const tracks = shown.map(({ id, kind, role, muted, hidden, volume, pan, duck, bus, captionStyle, clips }) => [id, kind, role, muted, hidden, volume, pan, duck, bus, captionStyle, clips.filter((c) => clipEnd(c) > cut).map(told)]);
-  return JSON.stringify([tracks, width, height, fps, background, loudness, masterVolume, buses, markers.filter((m) => m.at >= cut && !m.feedback).map((m) => ({ ...m, at: m.at - cut }))]);
+/** When a clip is on in one part, as a text to compare. Places in the body count from where the opening ends, so that a longer opening changes nothing after it. */
+function timesIn(part: Part, clip: Clip, cut: number): string {
+  if (part === 'opening') return `${clip.start} ${clip.sourceIn} ${clipEnd(clip) > cut ? 'on' : clip.duration}`;
+  return `${clip.start < cut ? 'on' : `${clip.start - cut} ${clip.sourceIn}`} ${clipEnd(clip) - cut}`;
 }
 
-/** After an edit: notes where it was work on something the app had put together. What an edit has just put together says so itself. */
-export function markWork(before: Project, after: Project): Project {
-  const marks = Object.values(after.sequences).flatMap((seq) => {
-    const { built } = seq;
+const TIMES: ReadonlySet<string> = new Set(['start', 'duration', 'sourceIn']);
+const heard = ({ background, loudness, masterVolume, buses, width, height, fps }: Sequence): string => JSON.stringify([background, loudness, masterVolume, buses, width, height, fps]);
+/** How tall a track is drawn, or that it is locked, is no work on the video. */
+const played = ({ id, kind, role, muted, hidden, volume, pan, duck, bus, captionStyle }: Track): unknown => [
+  id, kind, role, muted, hidden, volume, pan, duck, bus, captionStyle && { ...captionStyle, y: 0, size: 0, width: 0 },
+];
+
+interface Changed {
+  /** The parts in which something is seen or heard that was not there before, or is somewhere else. */
+  parts: Set<Part>;
+  /** Those of them in which more has changed than where things stand and how large they are. */
+  beyond: Set<Part>;
+  /** What was put somewhere else, but for what the app has found a place for by itself. */
+  put: Record<string, Layout[]>;
+}
+
+/** What an edit has changed in a timeline. `scenes` are the small moving graphics that have changed inside. */
+function whatChanged(project: Project, old: Sequence, seq: Sequence, scenes: ReadonlySet<string>): Changed {
+  const [was, cut] = [openingEnd(old), openingEnd(seq)];
+  const changed: Changed = { parts: new Set(), beyond: new Set(), put: {} };
+  const note = (part: Part, beyond: boolean) => {
+    changed.parts.add(part);
+    if (beyond) changed.beyond.add(part);
+  };
+  const clipsOf = ({ tracks }: Sequence) => new Map(tracks.flatMap((t) => t.clips.map((clip) => [clip.id, { clip, on: t.id }] as const)));
+  const [before, now] = [clipsOf(old), clipsOf(seq)];
+  for (const id of new Set([...before.keys(), ...now.keys()])) {
+    const [a, b] = [before.get(id), now.get(id)];
+    if (!a || !b) {
+      for (const part of PARTS) if (reachesInto(part, (a ?? b)!.clip, a ? was : cut)) note(part, true);
+      continue;
+    }
+    const inside = scenes.has(b.clip.sequenceId ?? '');
+    if (a.clip === b.clip && was === cut && a.on === b.on && !inside) continue;
+    const names = Object.keys({ ...a.clip, ...b.clip }) as (keyof Clip)[];
+    const same = names.every((name) => TIMES.has(name) || a.clip[name] === b.clip[name]);
+    const layouts = same ? [] : layoutsChanged(a.clip, b.clip);
+    const beyond = inside || a.on !== b.on || (!same && apartFromLayout(a.clip) !== apartFromLayout(b.clip));
+    if (layouts.length && !byTheApp(b.clip)) changed.put[id] = layouts;
+    for (const part of PARTS) {
+      if (!reachesInto(part, a.clip, was) && !reachesInto(part, b.clip, cut)) continue;
+      const moved = timesIn(part, a.clip, was) !== timesIn(part, b.clip, cut);
+      if (moved || beyond || layouts.length) note(part, moved || beyond);
+    }
+  }
+  const used = ({ tracks }: Sequence) => tracks.filter((t) => t.clips.length);
+  if (heard(old) !== heard(seq) || JSON.stringify(used(old).map(played)) !== JSON.stringify(used(seq).map(played))) note('body', true);
+  for (const track of seq.tracks) {
+    const layouts = captionLayouts(old.tracks.find((t) => t.id === track.id) ?? track, track);
+    if (!layouts.length) continue;
+    const chosen = layouts.filter((layout) => layout !== 'place' || !captionsByTheApp(project, seq, track));
+    if (chosen.length) changed.put[track.id] = chosen;
+    note('body', false);
+  }
+  return changed;
+}
+
+/** The notes of each part of a timeline. What people have said about it belongs to them. */
+const notesIn = ({ tracks, markers }: Sequence, part: Part): string => {
+  const cut = openingEnd({ tracks });
+  return JSON.stringify(markers.filter((m) => !m.feedback && m.at < cut === (part === 'opening')).map((m) => (part === 'opening' ? m : { ...m, at: m.at - cut })));
+};
+
+/** Whether there are others that were made from this one, or from the same as it. */
+const hasVersions = (all: readonly Sequence[], seq: Sequence): boolean =>
+  all.some((s) => s !== seq && !s.scene && (s.madeFrom === seq.id || seq.madeFrom === s.id || (seq.variant?.scriptId !== undefined && s.variant?.scriptId === seq.variant.scriptId)));
+
+/** What is known of where somebody has put things, with what they have put somewhere now. */
+function putSince({ put = {}, tracks }: Sequence, more: Record<string, Layout[]>, now: number): Record<string, Put> {
+  const there = new Set(tracks.flatMap((t) => [t.id, ...t.clips.map((c) => c.id)]));
+  return Object.fromEntries(Object.keys({ ...put, ...more }).filter((id) => there.has(id)).map((id) => {
+    if (!more[id]) return [id, put[id]!];
+    const { taken: _elsewhere, ...known } = put[id] ?? {};
+    return [id, { ...known, ...Object.fromEntries(more[id].map((layout) => [layout, now])) }];
+  }));
+}
+
+/**
+ * After an edit: notes where it was work on something the app had put together, and which versions of a video have something new. What an edit has just
+ * put together, those in `copied` too, says so itself. `work` is false for what goes into all timelines at once.
+ */
+export function markWork(before: Project, after: Project, { now, copied, work }: { now: number; copied: ReadonlySet<string>; work: boolean }): Project {
+  const all = Object.values(after.sequences);
+  const scenes = new Set(all.flatMap((s) => (s.scene && before.sequences[s.id] && before.sequences[s.id] !== s ? [s.id] : [])));
+  const holdsOne = (seq: Sequence) => scenes.size > 0 && seq.tracks.some((t) => t.clips.some((c) => scenes.has(c.sequenceId ?? '')));
+  const marks = all.flatMap((seq) => {
     const old = before.sequences[seq.id];
-    if (!built || !old || old === seq || old.built !== built) return [];
-    const parts = PARTS.filter((part) => !built.worked?.[part] && contentOf(old, part) !== contentOf(seq, part));
-    const work = built.clip ? workOn(before, after, seq.id).filter((kind) => !built.clip!.work.includes(kind)) : [];
-    return parts.length || work.length ? [{ id: seq.id, parts, work }] : [];
+    if (!old || seq.scene || (old === seq && !holdsOne(seq))) return [];
+    const [own, watched] = [work && seq.built && old.built === seq.built ? seq.built : null, !copied.has(seq.id) && hasVersions(all, seq)];
+    if (!own && !watched) return [];
+    const { parts, beyond, put } = whatChanged(after, old, seq, scenes);
+    const news = watched ? [...parts] : [];
+    const worked = own ? PARTS.filter((part) => !own.worked?.[part] && (beyond.has(part) || (old.markers !== seq.markers && notesIn(old, part) !== notesIn(seq, part)))) : [];
+    const kinds = own?.clip ? workOn(before, after, seq.id).filter((kind) => !own.clip!.work.includes(kind)) : [];
+    const moved = work && Object.keys(put).length > 0 ? put : null;
+    return news.length || worked.length || kinds.length || moved ? [{ seq, old, news, worked, kinds, moved }] : [];
   });
   if (!marks.length) return after;
+  // One edit can change a video and another shape of it alike. Then that one has the change already.
+  const gotToo = (seq: Sequence, part: Part): boolean => {
+    if (!seq.built?.took) return false;
+    const original = marks.find((m) => m.seq.id === (seq.madeFrom ?? originalShape(after, seq)?.id));
+    return Boolean(original?.news.includes(part)) && original!.old.edition?.[part] === seq.built.took[part];
+  };
   return produce(after, (draft) => {
-    for (const { id, parts, work } of marks) {
-      const built = draft.sequences[id]!.built!;
-      if (parts.length) built.worked = { ...built.worked, ...Object.fromEntries(parts.map((part) => [part, true as const])) };
-      built.clip?.work.push(...work);
+    for (const { seq, news, worked, kinds, moved } of marks) {
+      const target = draft.sequences[seq.id]!;
+      const { built } = target;
+      for (const part of news) {
+        if (gotToo(seq, part)) built!.took![part] = now;
+        target.edition = { ...target.edition, [part]: now };
+      }
+      if (worked.length) built!.worked = { ...built!.worked, ...Object.fromEntries(worked.map((part) => [part, true as const])) };
+      if (moved) target.put = putSince(seq, moved, now);
+      built?.clip?.work.push(...kinds);
     }
   });
 }
 
 /**
  * Whether somebody's work would be lost when another timeline replaces the body or all of this one, or when it is built from the plan again. Null when
- * nobody knows, because it was built before this was noted or was made by hand.
+ * nobody knows, because it was built before this was noted or was made by hand. Where somebody has put things is `kept` as a rule, see putByHand.ts.
  */
-export function holdsWork({ built }: Pick<Sequence, 'built'>, against: 'body' | 'all' | 'plan'): boolean | null {
-  if (!built) return null;
-  const { worked, handed } = built;
-  return Boolean(worked?.body || (against !== 'body' && worked?.opening) || (against === 'plan' && handed));
+export function holdsWork(seq: Pick<Sequence, 'built' | 'tracks' | 'put'>, against: 'body' | 'all' | 'plan', places: 'kept' | 'lost' = 'kept'): boolean | null {
+  if (!seq.built) return null;
+  const { built: { worked, handed }, put = {} } = seq;
+  const cut = against === 'body' ? openingEnd(seq) : 0;
+  const own = (id: string): boolean => put[id] !== undefined && !put[id].taken;
+  const placed = places === 'lost' && seq.tracks.some((t) => own(t.id) || t.clips.some((c) => own(c.id) && reachesInto('body', c, cut)));
+  return Boolean(worked?.body || (against !== 'body' && worked?.opening) || (against === 'plan' && handed) || placed);
 }
 
-/** What to note on a copy of `source`, or on `own` when it has taken over the body of `source` and kept its opening. */
-export function handedOn({ built: source }: Pick<Sequence, 'built'>, own?: Pick<Sequence, 'built'>): Built {
-  const handed = !source || source.handed || (own ? source.worked?.body : source.worked) || own?.built?.handed;
+type Holder = Pick<Sequence, 'built' | 'put' | 'width' | 'height'>;
+
+/** What to note on `to` when it is a copy of `source`, or when it has taken over the body of `source` and `kept` its opening. */
+export function handedOn(source: Holder, to: Holder, kept = false): Built {
+  const { built } = source;
+  const own = kept ? to.built : undefined;
+  // In the same shape it is known in the copy as well where somebody has put things, so it is not lost when that is built again.
+  const placed = source.put !== undefined && !sameShape(source, to);
+  const handed = !built || built.handed || placed || (kept ? built.worked?.body : built.worked) || own?.handed;
   // Whether anybody has worked on an opening that nothing is known about cannot be told, so it counts as work.
-  const opening = own && (!own.built || own.built.worked?.opening);
-  const from = source?.from && (!own || own.built?.from) ? { ...source.from, ...(own ? { opening: own.built!.from!.opening } : {}) } : null;
+  const opening = kept && (!own || own.worked?.opening);
+  const from = built?.from && (!kept || own?.from) ? { ...built.from, ...(own?.from ? { opening: own.from.opening } : {}) } : null;
   return clone({ ...(opening ? { worked: { opening: true as const } } : {}), ...(handed ? { handed: true as const } : {}), ...(from ? { from } : {}) });
 }
 

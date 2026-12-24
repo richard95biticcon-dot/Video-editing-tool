@@ -1,6 +1,6 @@
 import { PAGE_LIMIT, type PageChoice } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
-import { inTurn, orderOf, pick, stopOf, weigh } from './page';
+import { inTurn, newestOf, orderOf, pick, stopOf, weigh } from './page';
 
 const MB = 1e6;
 const choice = (jobId: string, sizeBytes: number, more: Partial<PageChoice> = {}): PageChoice => ({
@@ -23,6 +23,12 @@ describe('the videos to choose from', () => {
 
   it('have the newer of two files of one timeline in front', () => {
     expect(inTurn([at('A2', 'a', 14), at('B', 'b', 12), at('A1', 'a', 10)], ['a', 'b']).map((c) => c.jobId)).toEqual(['A2', 'A1', 'B']);
+  });
+
+  it('give a second round the newest of each, as the timelines lie, also when only some were exported again', () => {
+    const round = (...choices: PageChoice[]) => newestOf(choices, ['a', 'b', 'c']).map((c) => c.jobId);
+    expect(round(at('A1', 'a', 10), at('B1', 'b', 12), at('C1', 'c', 15), at('C2', 'c', 100), at('B2', 'b', 103))).toEqual(['A1', 'B2', 'C2']);
+    expect(round()).toEqual([]);
   });
 });
 

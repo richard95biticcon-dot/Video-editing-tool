@@ -345,6 +345,10 @@
   gap: 6px;
   padding-bottom: 8px;
 }
+.words .each {
+  min-height: 0;
+  padding-block: 5px;
+}
 .follow {
   display: flex;
   align-items: center;

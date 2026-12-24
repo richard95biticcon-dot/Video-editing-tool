@@ -1,13 +1,14 @@
 import { readCells } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
 import { pastedSheet, readSheet } from '../lib/table';
-import { likeFirst, naming, newRows, patternOf, pausedFor, retagged, tooLong, type How, type NewAd } from './pattern';
+import { asAddress, elsewhere } from './leads';
+import { keptWords, likeFirst, naming, newRows, patternOf, pausedFor, retagged, tooLong, type How, type NewAd } from './pattern';
 
 const META = [
   ['Campaign ID', 'Campaign Name', 'Campaign Status', 'Ad Set ID', 'Ad Set Run Status', 'Ad Set Name', 'Ad Set Daily Budget', 'Ad ID', 'Ad Status', 'Preview Link', 'Ad Name', 'Title', 'Body', 'Link', 'URL Tags', 'Video Thumbnail URL', 'Video ID', 'Video File Name', 'Call to Action'],
   ['cg:1', 'Bottles', 'ACTIVE', 'c:2', 'ACTIVE', 'Women 25-44', '25', 'a:3', 'ACTIVE', 'https://fb.me/x', 'Halden H1', 'Cold for 24 hours', 'Is your water warm by lunch?', 'https://halden.example', 'utm_content=halden+h1', 'https://cdn/x.jpg', 'v:4', 'halden h1.mp4', 'SHOP_NOW'],
 ];
-const HOW: How = { into: 'same', campaign: 'New campaign', group: 'New set', paused: true, link: 'https://shop.example' };
+const HOW: How = { into: 'same', campaign: 'New campaign', group: 'New set', paused: true, link: '' };
 const AD: NewAd = { name: 'Halden H2 · 9:16', video: 'Halden H2 9x16.mp4', title: 'Fits every bag', text: 'Carry it anywhere.' };
 /** A new row as the account reads it, by the names of the columns. */
 const filled = (rows: string[][], how: Partial<How> = {}, ad: Partial<NewAd> = {}) => {
@@ -34,7 +35,7 @@ describe('the sheet of an account', () => {
     expect(patternOf(rows)).toMatchObject({ keep: 2, ads: [2], place: 'tiktok', group: { word: 'ad group' } });
     expect(patternOf(rows.slice(0, 2))).toMatchObject({ keep: 2, ads: [] });
     // Its videos are listed without their endings, and it says nothing about where people land.
-    expect(filled(rows)).toMatchObject({ 'Video name': 'Halden H2 9x16', URL: 'https://shop.example' });
+    expect(filled(rows, { link: 'https://shop.example' })).toMatchObject({ 'Video name': 'Halden H2 9x16', URL: 'https://shop.example' });
     expect(filled(rows.slice(0, 2))).toMatchObject({ 'Campaign name': '', 'Ad name': 'Halden H2 · 9:16', 'Video name': 'Halden H2 9x16.mp4', Text: 'Carry it anywhere.' });
   });
 
@@ -73,6 +74,15 @@ describe('a new row', () => {
     expect(likeFirst(patternOf([META[0]!]), [META[0]!])).toBe(null);
   });
 
+  it('leads where it should, with the name of that website below the picture and its visits counted', () => {
+    const shown = [[...META[0]!, 'Display Link', 'Link Description'], [...META[1]!, 'www.halden.example', 'Free returns']];
+    expect(filled(shown)).toMatchObject({ Link: 'https://halden.example', 'Display Link': 'www.halden.example' });
+    expect(filled(shown, { link: 'https://brisk.example/can?utm_content=halden-h1' })).toMatchObject({ Link: 'https://brisk.example/can?utm_content=halden-h2-%C2%B7-9%3A16', 'Display Link': 'brisk.example' });
+    // Words of the old ad for which the new one has none.
+    expect(keptWords(patternOf(shown), shown[1]!)).toEqual([{ column: 'Link Description', words: 'Free returns' }]);
+    expect(keptWords(patternOf(META), META[1]!)).toEqual([]);
+  });
+
   it('names what else holds the name of the old ad, and what is too long', () => {
     const tagged = (tags: string) => naming(patternOf(META), META[1]!.map((cell, i) => (META[0]![i] === 'URL Tags' ? tags : cell)));
     expect(['utm_content=halden+h1', 'c=Halden%20H1%209%3A16', 'x=halden_h1&y=100%'].map(tagged)).toEqual([1, 2, 3].map(() => ({ changed: ['URL Tags'], left: [] })));
@@ -98,6 +108,28 @@ describe('a new row', () => {
 
   it('pauses in the letters of the account, and leaves words alone that it does not know', () => {
     expect(['ACTIVE', 'Active', 'enabled', 'Learning', '', undefined].map(pausedFor)).toEqual(['PAUSED', 'Paused', 'paused', null, null, null]);
+  });
+});
+
+describe('where the copied ad leads', () => {
+  const brisk = { product: '', website: 'brisk.example' };
+
+  it('is said when it is another shop, or another page than the one of the product', () => {
+    expect(elsewhere('https://halden.example/bottle?a=1', brisk)).toEqual({ from: 'halden.example/bottle', to: 'brisk.example', link: 'https://brisk.example/' });
+    expect(elsewhere('https://brisk.example/bottle/', { ...brisk, product: 'https://www.brisk.example/can' })).toEqual({ from: 'brisk.example/bottle', to: 'brisk.example/can', link: 'https://www.brisk.example/can' });
+    // Of a name that only ends alike nothing is right.
+    expect(elsewhere('https://notbrisk.example', brisk)?.to).toBe('brisk.example');
+  });
+
+  it('is fine on any page when only the website is known, and when nothing is', () => {
+    for (const right of ['https://brisk.example/bottle?x=1', 'http://shop.brisk.example', 'www.brisk.example/']) expect(elsewhere(right, brisk)).toBeNull();
+    expect(elsewhere('https://www.brisk.example/can/?utm_source=fb', { product: 'brisk.example/can', website: '' })).toBeNull();
+    expect([elsewhere('https://halden.example', { product: '', website: '' }), elsewhere('', brisk), elsewhere('{{link}} x', brisk)]).toEqual([null, null, null]);
+  });
+
+  it('keeps the tags that count visits, and gives an account whole addresses', () => {
+    expect(elsewhere('https://halden.example/b?a=1&utm_source=fb&utm_content=H1', brisk)?.link).toBe('https://brisk.example/?utm_source=fb&utm_content=H1');
+    expect(['brisk.example', 'https://brisk.example/can?x=1', ' ', ''].map(asAddress)).toEqual(['https://brisk.example/', 'https://brisk.example/can?x=1', '', '']);
   });
 });
 

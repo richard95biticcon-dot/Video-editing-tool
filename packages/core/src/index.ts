@@ -126,7 +126,7 @@ export * from './cutsound';
 export * from './musicFit';
 export * from './studioVoice';
 export { evenBy, evenedAt, evenedLoudness, findLevels, heardFrom, heardLong, playedLoudness, spokenLevels, unevenIn } from './levels';
-export { chooseCovers, coverClip, coverMoments, COVERS, coverScene, glanceAt, gridCrop, hasFootage, nearbyMoments, productsAt, quietStretches, type CoverFace, type CoverLook, type CoverOffer, type Glance, type Pixels, type Room } from './covers';
+export { chooseCovers, coverClip, coverMoments, COVERS, coverScene, glanceAt, gridCrop, hasFootage, isGraphic, nearbyMoments, productsAt, quietStretches, type CoverFace, type CoverLook, type CoverOffer, type Glance, type Pixels, type Room } from './covers';
 export { closingWords } from './ask';
 export { brandedTitle, brandStyle, CLEAR_LINES } from './commands/brandStyle';
 export { coverWith, type CoverChange } from './commands/cover';

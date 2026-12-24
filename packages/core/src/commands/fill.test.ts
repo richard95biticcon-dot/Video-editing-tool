@@ -269,7 +269,10 @@ describe('colours of a table', () => {
     expect(fieldsOf(e.seq, e.project).find((f) => f.name === 'Colour')).toEqual({ name: 'Colour', kind: 'color', clipIds: [card, box] });
     const fill = (Colour: string) => e.run<Made>('fill_table', { rows: [{ Name: 'Vanilla', Colour }], columns: { price: '', photo: '' } }).sequences[0]!;
     const painted = (id: string) => e.project.sequences[id]!.tracks.flatMap((t) => t.clips).filter((c) => c.column === 'Colour').map(paintOf);
-    expect(painted(fill('#C9973F').sequenceId)).toEqual(['#c9973f', '#c9973f']);
+    const vanilla = fill('#C9973F').sequenceId;
+    expect(painted(vanilla)).toEqual(['#c9973f', '#c9973f']);
+    // A card is called by its colour, so the timeline would name the one of the original.
+    expect(e.project.sequences[vanilla]!.tracks.flatMap((t) => t.clips).find((c) => c.kind === 'solid')!.name).toBe('Colour #c9973f');
     expect(painted(fill('c93').sequenceId)).toEqual(['#cc9933', '#cc9933']);
     const empty = fill('');
     expect(painted(empty.sequenceId)).toEqual(['#1f3a34', '#1f3a34']);

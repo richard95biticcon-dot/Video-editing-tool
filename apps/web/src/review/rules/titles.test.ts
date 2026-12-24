@@ -118,6 +118,16 @@ describe('titles', () => {
     expect(card.fix('contrast')).toEqual([]);
   });
 
+  it('writes in the dark colour of the brand when a card turns light, without the shadow that light letters needed', () => {
+    const f = new Film();
+    f.run('set_brand', { colors: ['#e8d9b5', '#1f3a34', '#d8562a'] });
+    const { clipId: card } = f.run('add_solid', { color: '#1f3a34', at: 0, duration: 4, role: 'main' });
+    const { clipId: id } = f.run('add_text', { text: 'Contains 180 mg caffeine', at: 0, duration: 4, style: { fill: '#ffffff', shadow: { enabled: true, color: '#000000cc', blur: 12 } } });
+    f.run('set_clip', { clipIds: [card as string], fill: '#e8d9b5' });
+    expect(f.fix('contrast')).toEqual([]);
+    expect(f.track('overlay').clips.find((c) => c.id === id)!.text!.style).toMatchObject({ fill: '#1f3a34', shadow: { enabled: false } });
+  });
+
   it('compares text with the photo behind it', () => {
     // Cream all over, with a black band in the middle.
     const cream = 'f1ece0'.repeat(24) + '151515'.repeat(16) + 'f1ece0'.repeat(24);

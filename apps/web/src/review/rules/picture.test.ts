@@ -96,7 +96,7 @@ describe('jumps on one camera', () => {
 
   it('are hidden by another one that was there', () => {
     const film = cut();
-    expect(film.found('camera-jumps')).toMatchObject([{ severity: 'tip', at: 2, detail: '3 seconds of the talk are missing here and the same camera goes on, so people see the cut. Another camera hides it.' }]);
+    expect(film.found('camera-jumps')).toMatchObject([{ severity: 'tip', at: 2, detail: 'A part of the talk is missing here (3 seconds) and the same camera goes on, so people see the cut. Another camera hides it.' }]);
     expect(film.fix('camera-jumps')).toEqual([]);
     expect(film.track('main').clips.map((c) => c.assetId)).toEqual(['talk', 'broll']);
   });
@@ -125,6 +125,17 @@ describe('movement', () => {
     film.run('add_clip', { assetId: 'still', at: 0, duration: 6, role: 'main' });
     film.run('add_text', { text: 'And this?', at: 3, duration: 3 });
     expect(film.found('static')).toEqual([]);
+  });
+
+  it('may rest for a moment longer on the card at the end, which is there to be read', () => {
+    const film = silent();
+    film.run('add_clip', { assetId: 'broll', at: 0, duration: 3 });
+    const { clipId: card } = film.run('add_solid', { color: '#1f3a34', at: 3, duration: 4.5 });
+    expect(film.found('static')).toMatchObject([{ severity: 'tip', at: 3 }]);
+    const { clipId: words } = film.run('add_text', { text: 'Free shipping until 31 January', at: 3, duration: 4.5 });
+    expect(film.found('static')).toEqual([]);
+    for (const clipId of [card, words]) film.run('trim_clip', { clipId: clipId as string, end: 9 });
+    expect(film.found('static')).toMatchObject([{ severity: 'problem' }]);
   });
 
   it('breaks up a long talking shot between sentences', () => {

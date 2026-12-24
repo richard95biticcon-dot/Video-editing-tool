@@ -1,5 +1,16 @@
+import { makeClip } from '@cutroom/core';
 import { expect, it } from 'vitest';
-import { toggleAccent } from './words';
+import { inReadingOrder, toggleAccent } from './words';
+
+it('puts titles in the order in which they are read', () => {
+  const title = (id: string, start: number, y: number) => {
+    const clip = makeClip('text', { id, start, duration: 50 });
+    return { ...clip, transform: { ...clip.transform, y } };
+  };
+  const order = (...titles: Parameters<typeof inReadingOrder>[0]) => inReadingOrder(titles).map((c) => c.id).join(' ');
+  expect(order(title('button', 0, 0.2), title('small', 5, 0), title('name', 10, -0.2))).toBe('name small button');
+  expect(order(title('third', 90, -0.4), title('first', 0, 0.3), title('second', 40, 0))).toBe('first second third');
+});
 
 it('marks the selected words and leaves the spaces around them alone', () => {
   expect(toggleAccent('buy two get one', 3, 8)).toEqual({ text: 'buy *two* get one', from: 4, to: 9 });

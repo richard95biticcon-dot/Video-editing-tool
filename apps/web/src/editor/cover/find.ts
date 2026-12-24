@@ -36,7 +36,7 @@ export function knownCovers({ tracks, width, height }: Sequence): Covers | null 
 export async function findCovers({ signal, progress }: Work): Promise<Covers> {
   const [project, seq] = [getProject(), getSequence()];
   const { fps, tracks, width, height } = seq;
-  const words = !hasFootage(seq);
+  const words = !hasFootage(project, seq);
   const stretches = quietStretches(project, seq);
   const moments = coverMoments(stretches, fps);
   if (!moments.length) throw new ApiFailure('no_picture', 'Nothing on this timeline can be seen for long enough.', 'Put footage or a picture on it, or choose the moment yourself.', 0);

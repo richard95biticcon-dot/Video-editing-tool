@@ -236,7 +236,10 @@ const contrasts: Rule = (c) => titles(c).flatMap(({ clip, track, text }): Findin
   return [{
     ...TOO_CLOSE, ...base, id: `contrast:${clip.id}`,
     detail: weakFill ? `The colour of ${quote(text)} is too close to the ${boxed ? 'box' : 'card'} behind it.` : `The highlighted words in ${quote(text)} are too close in colour to the ${boxed ? 'box' : 'card'} behind them.`,
-    ...c.fix(makeIt(readable), [{ name: 'set_text', input: { clipIds: [clip.id], style: { ...(weakFill ? { fill: readable } : {}), ...(weakAccent ? { accent: readable } : {}) } } }], [track]),
+    // On a card the letters get a colour of the brand before black or white, and lose a dark shadow that would only smudge dark ones.
+    ...(boxed || style.fillTo
+      ? c.fix(makeIt(readable), [{ name: 'set_text', input: { clipIds: [clip.id], style: { ...(weakFill ? { fill: readable } : {}), ...(weakAccent ? { accent: readable } : {}) } } }], [track])
+      : c.fix('Make it readable', [{ name: 'make_readable', input: { clipIds: [clip.id] } }], [track])),
   }];
 });
 

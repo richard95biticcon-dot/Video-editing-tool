@@ -19,9 +19,17 @@ export function useServerFiles(projectId: string): { files: Job[] | null; error:
   return { ...state, reload: () => setAgain((n) => n + 1) };
 }
 
-/** The names no other file can have any more, in small letters: two that differ only in those are one file on most disks. */
-export function useTakenNames(projectId: string): ReadonlySet<string> {
+/**
+ * Which export has a name: those that are finished, and those that are being made and have their names already. In small letters, because two that
+ * differ only in those are one file on most disks.
+ */
+export function holders(projectId: string, jobs: Record<string, Job>, finished: readonly Job[]): ReadonlyMap<string, Job> {
+  const making = Object.values(jobs).filter((j) => j.projectId === projectId && j.kind === 'export' && (j.status === 'queued' || j.status === 'running'));
+  return new Map([...making, ...finished].flatMap((job): [string, Job][] => (job.fileName ? [[job.fileName.toLowerCase(), job]] : [])));
+}
+
+export function useHolders(projectId: string): ReadonlyMap<string, Job> {
   const { files } = useServerFiles(projectId);
-  const making = useApp((s) => Object.values(s.jobs).flatMap((j) => (j.projectId === projectId && j.kind === 'export' && (j.status === 'queued' || j.status === 'running') ? (j.fileName ?? []) : [])).join('\n'));
-  return useMemo(() => new Set([...(files ?? []).flatMap((j) => j.fileName ?? []), ...making.split('\n').filter(Boolean)].map((name) => name.toLowerCase())), [files, making]);
+  const jobs = useApp((s) => s.jobs);
+  return useMemo(() => holders(projectId, jobs, files ?? []), [jobs, files, projectId]);
 }

@@ -56,7 +56,7 @@ function nameOf(ctx: CommandContext, seq: Sequence, [first]: readonly Range[]): 
 /** A copy of a timeline for a part of it, opened, without what was said and written about the whole. */
 function openCopy(ctx: CommandContext, source: Sequence): Sequence {
   const copy = copySequence(source, ctx.newId, ctx.now);
-  for (const key of ['asShot', 'built', 'cover', 'madeFrom', 'posts', 'row', 'variant', 'verdicts'] as const) delete copy[key];
+  for (const key of ['asShot', 'built', 'cover', 'edition', 'madeFrom', 'posts', 'put', 'row', 'variant', 'verdicts'] as const) delete copy[key];
   Object.assign(copy, { inPoint: null, outPoint: null });
   // What is locked would stay where it is while everything else moves up.
   for (const track of copy.tracks) Object.assign(track, { locked: false, aiLocked: false });

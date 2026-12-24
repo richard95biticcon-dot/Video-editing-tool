@@ -15,7 +15,7 @@ import { SILENCE_DB, type Clip, type Ease, type Keyframe, type MotionRef } from 
 import { clone } from '../util';
 import { closest, command, CommandError, type CommandContext } from './define';
 import { beat, blend, clipIds, ease, fit, grade, hex, motionIn, motionLoop, shadow, stroke } from './schemas';
-import { redressOn } from './stage';
+import { paintCard, redressOn } from './stage';
 
 /** Copies the fields that were given onto a nested object and leaves the rest alone. */
 function patch(target: object, values: object | undefined): void {
@@ -118,7 +118,10 @@ export const lookCommands = [
         if (clip.crop.top + clip.crop.bottom > 0.98) clip.crop.bottom = Math.max(0, 0.98 - clip.crop.top);
         if (v.beat === null) delete clip.beat;
         else if (v.beat) clip.beat = v.beat;
-        if (v.fill && clip.kind === 'solid') redressOn(ctx.project, ctx.seq, clip);
+        if (v.fill && clip.kind === 'solid') {
+          paintCard(clip, v.fill);
+          redressOn(ctx.project, ctx.seq, clip);
+        }
         dropAnimation(ctx, clip, [
           ...TRANSFORM_KEYS.filter((k) => v[k] !== undefined).map((k) => `transform.${k}`),
           ...(v.opacity !== undefined ? ['opacity'] : []), ...(v.radius !== undefined ? ['radius'] : []),

@@ -2,7 +2,7 @@ import { adNamed, clipEnd, footprintOf, sequenceDuration, timelineFormat, writeT
 import { describe, expect, it } from 'vitest';
 import { Film } from '../review/testing';
 import { PRESETS, presetOf, printLimits, shapeFor } from './presets';
-import { DEFAULTS, FORMATS, besideOf, cuesOf, estimate, fileName, fileNames, fits, formatOf, hasSound, mixFor, partsOf, planOf, sizeOf, stretchOf, toFile, unavailable, type ExportSettings } from './settings';
+import { DEFAULTS, FORMATS, besideOf, cuesOf, estimate, fileName, fileNames, filesFrom, fits, formatOf, hasOwnWords, hasSound, hasVersion, mixFor, nextVersion, partsOf, planOf, sizeOf, stretchOf, toFile, unavailable, type ExportSettings } from './settings';
 
 const film = () => Film.finished('clip');
 const plan = (f: Film, extra: Partial<ExportSettings> = {}) => planOf(f.project, f.seq.id, 'Test', { ...DEFAULTS, ...extra });
@@ -203,6 +203,31 @@ describe('file names', () => {
     expect(fileNames('BRSK_JAN_{shape}', [flavours[0]!, flavours[0]!], facts)).toEqual(['BRSK_JAN_1x1', 'BRSK_JAN_1x1_2']);
     // Words with one sign behind them are no scheme.
     expect(fileNames('{sequence}_v2', client.slice(3, 4), facts)).toEqual(['D Original_v2']);
+  });
+
+  it('count their version up when files with these names are there already', () => {
+    const f = film();
+    const facts = { project: f.project, settings: DEFAULTS, now: new Date(2026, 5, 9) };
+    const seq = (called: string) => ({ ...f.seq, id: called, name: called });
+    const next = (pattern: string, there: string[], called = ['A', 'B']) => nextVersion(pattern, (p) => filesFrom(p, called.map(seq), facts), new Set(there.map((name) => `${name.toLowerCase()}.mp4`)));
+    expect(next('BRSK_JAN_{sequence}_v1', [])).toBeNull();
+    expect(next('BRSK_JAN_{sequence}_v1', ['BRSK_JAN_C_v1'])).toBeNull();
+    // One of them is enough, so that a round has one number. What was counted up by hand before is passed over.
+    expect(next('BRSK_JAN_{sequence}_v1', ['BRSK_JAN_B_v1'])).toEqual({ pattern: 'BRSK_JAN_{sequence}_v2', version: 'v2' });
+    expect(next('BRSK_JAN_{sequence}_v1', ['BRSK_JAN_B_v1', 'BRSK_JAN_A_v2'])).toMatchObject({ version: 'v3' });
+    expect(next('{sequence} V09 final', ['a v09 final'])).toEqual({ pattern: '{sequence} V10 final', version: 'V10' });
+    // Without one the second round is the second version. A word that only begins with a v is none.
+    expect(next('BRSK_{sequence}', ['BRSK_A'])).toEqual({ pattern: 'BRSK_{sequence}_v2', version: 'v2' });
+    expect(next('{sequence}_v2go', ['A_v2go'])).toEqual({ pattern: '{sequence}_v2go_v2', version: 'v2' });
+    // Versions in the names of the videos cannot be counted up here, and names from which the version drops out have no end.
+    expect(next('{sequence}', ['Ad_v1'], ['Ad_v1', 'Ad_v2'])).toBeNull();
+    expect(next('{angle}_v1', ['A'])).toBeNull();
+    expect([hasVersion('Ad_v1'), hasVersion('Ad v12.mp4'), hasVersion('Ad_vs2'), hasVersion('dev3')]).toEqual([true, true, false, false]);
+  });
+
+  it('belong to one client when they have words of their own', () => {
+    expect(['BRSK_JAN_{sequence}_v1', '{sequence} v2', 'Q1_{shape}'].map(hasOwnWords)).toEqual([true, true, true]);
+    expect(['{sequence}', '{date}_{sequence}_{shape}', '{project} - {sequence}'].map(hasOwnWords)).toEqual([false, false, false]);
   });
 
   it('drops what a video does not have, with the sign in front of it', () => {

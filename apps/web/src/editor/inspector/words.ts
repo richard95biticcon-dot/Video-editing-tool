@@ -1,3 +1,11 @@
+import { clipEnd, type Clip } from '@cutroom/core';
+
+/** Titles as they are read: from top to bottom when they are seen together, or else one after the other. */
+export function inReadingOrder(titles: Clip[]): Clip[] {
+  const together = Math.max(...titles.map((c) => c.start)) < Math.min(...titles.map(clipEnd));
+  return [...titles].sort((a, b) => (together ? a.transform.y - b.transform.y : a.start - b.start));
+}
+
 /** Wraps words in asterisks, which colours them, or takes the marks off again. With nothing selected it means the word at the caret. */
 export function toggleAccent(text: string, from: number, to: number): { text: string; from: number; to: number } {
   if (from === to) {

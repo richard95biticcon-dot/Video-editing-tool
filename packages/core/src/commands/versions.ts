@@ -4,12 +4,13 @@ import { handedOn, holdsWork } from '../built';
 import { takeBuses } from '../buses';
 import { coveredBy, COVERS_MORE } from '../clearPlace';
 import { numbered } from '../defaults';
+import { putAgain } from '../putByHand';
 import { SEEN } from '../standing';
 import { exactFps } from '../time';
 import { allClips, clipEnd, frameOfSourceTime, handles, sequenceDuration, sortTrack, splitClip, trimHead, trimTail } from '../timeline';
-import type { CaptionWord, Clip, Project, Sequence, Track } from '../types';
+import type { CaptionWord, Clip, Edition, Project, Sequence, Track } from '../types';
 import { clone } from '../util';
-import { openingEnd, sameShape, whyNoBody, whyNotAgain } from '../versions';
+import { keepsPlaces, openingEnd, sameShape, wayInto, whyNoBody, whyNotAgain } from '../versions';
 import { command, CommandError, type CommandContext } from './define';
 import { fillSequence } from './fill';
 import { refit } from './reshape';
@@ -173,8 +174,19 @@ function bodyOf(ctx: CommandContext, part: Sequence, cut: number): { lying: { tr
   return { lying };
 }
 
+/** An edition of both parts. What is not known of the one it comes from is left out. */
+const edition = (opening: number | undefined, body: number | undefined): Edition => ({ ...(opening === undefined ? {} : { opening }), ...(body === undefined ? {} : { body }) });
+
+interface Taken {
+  /** Seconds of its own opening that stay, and of what is new. */
+  opening: number;
+  replaced: number;
+  /** How many things stand where somebody has put them before. */
+  placed: number;
+}
+
 /** Everything after the opening of `source` takes the place of everything after the opening of `target`. */
-function giveBody(ctx: CommandContext, source: Sequence, target: Sequence): { opening: number; replaced: number } {
+function giveBody(ctx: CommandContext, source: Sequence, target: Sequence, keeps: boolean): Taken {
   const cut = openingEnd(target);
   assertOpen(ctx, target, cut);
   ctx.copied.add(target.id);
@@ -182,13 +194,16 @@ function giveBody(ctx: CommandContext, source: Sequence, target: Sequence): { op
   const rate = exactFps(fps);
   const before = sequenceDuration(target);
   const whole = shownWhole(ctx.project, target);
+  const was = clone(target);
   const own = sortOut(ctx, target, cut);
   const old = target.tracks.flatMap((track) => track.clips.filter((c) => own.get(c.id) === 'whole').map((clip) => ({ track, clip })));
   for (const track of target.tracks) track.clips = track.clips.filter((c) => own.get(c.id) === 'opening');
   const reaches = (clip: Clip, end: number) => !['audio', 'video', 'sequence'].includes(clip.kind) && clipEnd(clip) > cut && clipEnd(clip) >= end - NEAR_END * rate;
   const stays = (clip: Clip) => reaches(clip, before);
 
+  const other = !sameShape(source, target);
   const part = copySequence(source, ctx.newId, ctx.now);
+  const theirs = { ...part.put };
   conformFps(part, fps);
   const { lying } = bodyOf(ctx, part, cut);
   const end = sequenceDuration(part);
@@ -206,7 +221,11 @@ function giveBody(ctx: CommandContext, source: Sequence, target: Sequence): { op
     if (track.bus) home.bus = track.bus;
     else delete home.bus;
     // In another shape the captions keep the height they have there.
-    if (track.captionStyle) home.captionStyle = { ...clone(track.captionStyle), ...(home.captionStyle && !sameShape(source, target) ? { y: home.captionStyle.y } : {}) };
+    if (track.captionStyle) {
+      home.captionStyle = { ...clone(track.captionStyle), ...(home.captionStyle && other ? { y: home.captionStyle.y } : {}) };
+      if (theirs[track.id]) theirs[home.id] = theirs[track.id]!;
+      else if (!keeps) delete was.put?.[home.id];
+    }
     const first = Math.min(...track.clips.map((c) => c.start));
     home.clips = home.clips.filter((c) => c.kind !== 'caption' || c.start < first);
     for (const clip of home.clips) {
@@ -238,16 +257,22 @@ function giveBody(ctx: CommandContext, source: Sequence, target: Sequence): { op
   target.markers = [...target.markers.filter((m) => m.at < cut || m.feedback), ...part.markers].sort((a, b) => a.at - b.at);
   if (target.inPoint !== null && target.inPoint >= end) target.inPoint = null;
   if (target.outPoint !== null && target.outPoint > end) target.outPoint = null;
-  Object.assign(target, { background: source.background, loudness: source.loudness, masterVolume: source.masterVolume, built: handedOn(source, target) });
+  Object.assign(target, {
+    background: source.background, loudness: source.loudness, masterVolume: source.masterVolume,
+    built: { ...handedOn(source, target, true), took: edition(target.built?.took?.opening, (other ? source.edition : source.built?.took)?.body) },
+  });
   takeBuses(target, source);
   refit(ctx, target, [...fresh], source, captionsThere);
-  if (!sameShape(source, target)) keepWhole(ctx.project, target, [...fresh], whole);
+  if (other) keepWhole(ctx.project, target, [...fresh], whole);
+  const placed = putAgain(ctx.project, was, target, { fresh: keeps ? [...fresh] : [], theirs, sameFrame: !other });
+  // With things in places of its own it is another one than that.
+  target.edition = edition(target.edition?.opening, placed ? ctx.now : source.edition?.body);
   const script = source.variant?.scriptId;
   if (script && target.variant) {
     target.variant.scriptId = script;
     for (const v of ctx.project.ad.variants) if (v.sequenceId === target.id) v.scriptId = script;
   }
-  return { opening: cut / rate, replaced: (before - cut) / rate };
+  return { opening: cut / rate, replaced: (before - cut) / rate, placed };
 }
 
 type Place = Pick<Clip['transform'], 'x' | 'y'>;
@@ -270,7 +295,7 @@ function keepClear(ctx: CommandContext, old: Sequence, next: Sequence, wished: R
 }
 
 /** Makes `target` again from `source`. Its name, its shape, its tag and its texts for the post stay. */
-export function makeAgain(ctx: CommandContext, source: Sequence, target: Sequence): { opening: number; replaced: number } {
+export function makeAgain(ctx: CommandContext, source: Sequence, target: Sequence): Taken {
   assertOpen(ctx, target, 0);
   if (holds(ctx.project, source.tracks.flatMap((t) => t.clips), target.id)) throw new CommandError(`"${target.name}" is used inside "${source.name}", so it cannot be made from it.`, 'Leave it out.');
   const replaced = sequenceDuration(target) / exactFps(target.fps);
@@ -278,7 +303,7 @@ export function makeAgain(ctx: CommandContext, source: Sequence, target: Sequenc
   const { id, name, width, height, createdAt, madeFrom, variant, placement, posts, row, markers, verdicts, cover } = old;
   const { madeFrom: _made, variant: _tag, placement: _place, posts: _posts, row: _row, ...copy } = copySequence(source, ctx.newId, ctx.now);
   const next: Sequence = {
-    ...copy, id, name, width, height, createdAt, built: handedOn(source), inPoint: null, outPoint: null, markers: [...copy.markers, ...markers.filter((m) => m.feedback)].sort((a, b) => a.at - b.at), ...(verdicts ? { verdicts } : {}),
+    ...copy, id, name, width, height, createdAt, built: { ...handedOn(source, old), took: { ...source.edition } }, inPoint: null, outPoint: null, markers: [...copy.markers, ...markers.filter((m) => m.feedback)].sort((a, b) => a.at - b.at), ...(verdicts ? { verdicts } : {}),
     ...(madeFrom ? { madeFrom } : {}), ...(variant ? { variant } : {}), ...(placement ? { placement } : {}), ...(posts ? { posts } : {}), ...(cover ? { cover } : {}),
   };
   ctx.project.sequences[id] = next;
@@ -295,7 +320,9 @@ export function makeAgain(ctx: CommandContext, source: Sequence, target: Sequenc
   refit(ctx, next, all, source);
   if (!sameShape(source, next)) keepWhole(ctx.project, next, all, shownWhole(ctx.project, old));
   keepClear(ctx, old, next, wished);
-  return { opening: 0, replaced };
+  const placed = putAgain(ctx.project, old, next, { fresh: all, theirs: { ...next.put }, sameFrame: sameShape(source, next) });
+  if (placed) next.edition = { opening: ctx.now, body: ctx.now };
+  return { opening: 0, replaced, placed };
 }
 
 /** Only the AI is told so: who works at a timeline is noted, but not whether that was for the person or for what it is doing right now. */
@@ -304,18 +331,18 @@ export const OWN_WORK = 'If that was only you, for what you are doing now, call 
 export const versionCommands = [
   command({
     name: 'update_versions', title: 'Update versions', group: 'sequence',
-    description: 'Applies every change made in one ad to its other versions, instead of repeating each edit there. "body": everything after the opening of `from` replaces everything after the opening of each ad in `to`, and each keeps its own opening, so a test of hooks stays a test of hooks. The opening is what clips with the beat "hook" cover on the main track from the start. "all": versions in another shape, and copies filled from a table, are made again from `from`; they keep their name, their shape, their row and the texts for the post, and lose what was changed only there. A timeline in which somebody has worked on what would be replaced is only touched with "anyway".',
+    description: 'Applies every change made in one ad to its other versions, instead of repeating each edit there. "body": everything after the opening of `from` replaces everything after the opening of each ad in `to`, and each keeps its own opening, so a test of hooks stays a test of hooks. The opening is what clips with the beat "hook" cover on the main track from the start. "all": versions in another shape, and copies filled from a table, are made again from `from`; they keep their name, their shape, their row, the texts for the post and where somebody has put things there, and lose what else was changed only there. A timeline in which somebody has worked on what would be replaced is only touched with "anyway".',
     input: z.object({
       from: z.string().optional().describe('The one that is right. Left out: the open sequence.'),
       to: z.array(z.string()).min(1).max(200).describe('Sequences to bring up to date. Those that have to stay as they are come back in `left`, with the reason.'),
       part: z.enum(['body', 'all']),
-      anyway: z.boolean().default(false).describe('Also those that somebody has worked on. What was done there is lost, so ask the person first.'),
+      anyway: z.boolean().default(false).describe('Also those that somebody has worked on. Every change made only there is lost, except what was moved, resized or hidden in another shape, so ask the person first.'),
     }),
     run(ctx, input) {
       const from = ctx.sequence(input.from);
       const targets = [...new Set(input.to)].map((id) => ctx.sequence(id)).filter((target) => target.id !== from.id);
       if (!targets.length) throw new CommandError(`"${from.name}" is the one the others are updated from.`, 'Name the others in `to`.');
-      const updated: { sequenceId: string; name: string; keptOpening?: number; replacedSeconds: number; seconds: number }[] = [];
+      const updated: { sequenceId: string; name: string; keptOpening?: number; replacedSeconds: number; seconds: number; keptPlaces?: number }[] = [];
       const left: { sequenceId: string; name: string; reason: string }[] = [];
       const tenth = (n: number) => Math.round(n * 10) / 10;
       for (const target of targets) {
@@ -328,10 +355,10 @@ export const versionCommands = [
           continue;
         }
         const nested = allClips(target).map(({ clip }) => clip.sequenceId);
-        const { opening, replaced } = input.part === 'body' ? giveBody(ctx, from, target) : makeAgain(ctx, from, target);
+        const { opening, replaced, placed } = input.part === 'body' ? giveBody(ctx, wayInto(ctx.project, from, target) ?? from, target, keepsPlaces(from, target)) : makeAgain(ctx, from, target);
         dropScenes(ctx, nested);
         const seq = ctx.project.sequences[id]!;
-        updated.push({ sequenceId: id, name, ...(opening ? { keptOpening: tenth(opening) } : {}), replacedSeconds: tenth(replaced), seconds: tenth(sequenceDuration(seq) / exactFps(seq.fps)) });
+        updated.push({ sequenceId: id, name, ...(opening ? { keptOpening: tenth(opening) } : {}), replacedSeconds: tenth(replaced), seconds: tenth(sequenceDuration(seq) / exactFps(seq.fps)), ...(placed ? { keptPlaces: placed } : {}) });
       }
       if (!updated.length) throw new CommandError(`Nothing was updated. ${left.map((l) => l.reason).join(' ')}`);
       return { from: from.id, updated, ...(left.length ? { left } : {}) };
@@ -345,6 +372,6 @@ const HOW_TO_MARK = 'Select the clips at its start and give them the part "Hook"
 function whyLeft(ctx: CommandContext, from: Sequence, target: Sequence, { part, anyway }: { part: 'body' | 'all'; anyway: boolean }): CommandError | null {
   const why = part === 'body' ? whyNoBody(from, target) : whyNotAgain(ctx.project, from, target);
   if (why) return new CommandError(why, part === 'body' ? HOW_TO_MARK : openingEnd(target) ? 'Take over only the body, so that it keeps its own opening.' : 'Leave it out.');
-  if (ctx.actor !== 'ai' || anyway || holdsWork(target, part) === false) return null;
+  if (ctx.actor !== 'ai' || anyway || holdsWork(target, part, keepsPlaces(from, target) ? 'kept' : 'lost') === false) return null;
   return new CommandError(`${target.built ? 'Somebody has' : 'Nobody knows whether somebody has'} worked on "${target.name}" itself, and an update would replace that.`, OWN_WORK);
 }

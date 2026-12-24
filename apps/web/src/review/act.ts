@@ -1,6 +1,7 @@
 /** What the buttons beside a finding do. */
 import { audibleClips, versionsOf } from '@cutroom/core';
 import { ensureTranscripts } from '../ai/actions';
+import { frameLater } from '../editor/cameras/actions';
 import { openCover } from '../editor/cover/CoverDialog';
 import { go, projectPath } from '../lib/router';
 import { getProject, run, runTogether, select, useProjectStore } from '../state/project';
@@ -25,13 +26,21 @@ function fixOn(sequenceIds: readonly string[], finding: Finding, wanted: (found:
   // Looked up again each time: after a fix that cured two at once, the edits that were worked out before would hit something else.
   const next = (id: string) => findings(id).find((f) => f.fix && !done.has(`${id}/${f.id}`) && wanted(f));
   if (!sequenceIds.some(next)) return false;
-  return runTogether(finding.fix?.label ?? finding.title, (options) => {
+  const later: (() => void)[] = [];
+  const worked = runTogether(finding.fix?.label ?? finding.title, (options) => {
+    const { group, groupTitle } = options;
     for (const id of sequenceIds) for (let found = next(id); found; found = next(id)) {
       done.add(`${id}/${found.id}`);
-      for (const { name, input } of found.fix!.edits) run(name, input as never, options);
+      for (const { name, input } of found.fix!.edits) {
+        const { inTheMiddle: middle } = run(name, input as never, options).output as { inTheMiddle?: string[] };
+        if (middle) later.push(() => frameLater(middle, { group, groupTitle }, getProject().sequences[id]!));
+      }
     }
     if (getProject().activeSequenceId !== open) run('activate_sequence', { sequenceId: open }, options);
   });
+  // Another camera shows the middle of its picture until somebody has looked for faces in it.
+  if (worked) for (const frame of later) frame();
+  return worked;
 }
 
 /** Runs the fix of a finding, or of everything like it on this sequence. */

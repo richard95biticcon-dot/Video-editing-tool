@@ -12,13 +12,13 @@ import { getSequence, liveEdit, run, setFocus, useProject, useSequence } from '.
 import { seek } from '../../state/transport';
 import { setView, useView } from '../../state/view';
 import { Button, IconButton, Menu, type MenuEntry } from '../../ui';
-import { addChapter, addMarker, deleteTimeline, markRange } from '../actions';
+import { addChapter, addMarker, cutMarked, deleteTimeline, markRange } from '../actions';
 import { LiveCameras } from '../cameras/CamerasSection';
 import { CoverSection } from '../cover/CoverSection';
 import { lookAsSet } from '../preview/lookAt';
 import { copyInShape, cutOffIn, cutOffWords, keepInShot, reshape, showWhole } from '../shape';
 import { openTable } from '../table/TableDialog';
-import { updateLabel } from '../versions/update';
+import { ahead, behind, countOf, updateLabel } from '../versions/update';
 import { openVersions } from '../versions/VersionsDialog';
 import { ChoiceRow, ColorRow, PairRow, SelectRow, SliderRow, plain } from './fields';
 import { HeadBar, Name, type Finding } from './Head';
@@ -185,10 +185,11 @@ function RangeSection({ seq }: { seq: Sequence }) {
   return (
     <Section id="seq.range" title="In and out" words="range mark work area" about="The part that plays in a loop, that is exported on its own, or that is cut out" summary={marked ? `${clock(from)} to ${clock(to)}` : undefined} changed={marked} onReset={() => markRange('clear')}>
       <PairRow label="Range" words="in out point" items={[{ property: plain<number>(from, set('in')), prefix: 'In', label: 'In point', ...range }, { property: plain<number>(to, set('out')), prefix: 'Out', label: 'Out point', ...range }]} />
-      <Part words="mark in out clear">
+      <Part words="mark in out clear cut remove delete extract">
         <div className={css.actions}>
           <Button size="sm" title={`Marks the start at the playhead${withKeys('edit.mark-in')}`} onClick={() => markRange('in')}>In here</Button>
           <Button size="sm" title={`Marks the end at the playhead${withKeys('edit.mark-out')}`} onClick={() => markRange('out')}>Out here</Button>
+          {marked && <Button size="sm" title={`Takes this part out of every track and closes the gap${withKeys('edit.ripple-delete')}`} onClick={() => cutMarked()}>Cut it out</Button>}
           {marked && <Button size="sm" variant="ghost" onClick={() => markRange('clear')}>Clear</Button>}
         </div>
       </Part>
@@ -245,7 +246,7 @@ function VersionSection({ seq }: { seq: Sequence }) {
   const versions = useMemo(() => versionsOf(project, seq).filter((v) => v.related), [project, seq]);
   const others = versions.map((v) => v.seq).sort((a, b) => inOrder(a.name, b.name));
   const [, ...names] = shortNames([seq, ...others].map((s) => s.name));
-  const behind = versions.filter((v) => v.expected).map((v) => v.seq);
+  const [newer, late] = useMemo(() => [ahead(project, seq), behind(project, seq)], [project, seq]);
   const shape = shapeOf(seq);
   const { angles, hooks, scripts } = project.ad;
   const { variant } = seq;
@@ -262,7 +263,11 @@ function VersionSection({ seq }: { seq: Sequence }) {
       )}
       {others.length > 0 && (
         <Part words="update versions body opening keep together">
-          <div className={css.actions}><Button size="sm" title="Takes over what was changed in this one. Other openings keep their own opening." onClick={() => openVersions(seq.id)}>{updateLabel(behind)}</Button></div>
+          {newer ? <p className={css.note}>"{newer.name}" has changes that are not in here yet.</p> : late.length > 0 && <p className={css.note}>{countOf(late)} {late.length > 1 ? 'do' : 'does'} not have the last changes of this one yet.</p>}
+          <div className={css.actions}>
+            {newer && <Button size="sm" onClick={() => openVersions(newer.id)}>Bring this one up to date</Button>}
+            <Button size="sm" title="Takes over what was changed in this one. Other openings keep their own opening." onClick={() => openVersions(seq.id)}>{updateLabel(versions.filter((v) => v.expected).map((v) => v.seq))}</Button>
+          </div>
         </Part>
       )}
       <Part words="what changed compare difference before after earlier version take back">

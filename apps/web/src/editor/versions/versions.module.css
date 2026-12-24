@@ -205,6 +205,13 @@
   color: var(--warn);
 }
 
+.row .stays {
+  color: var(--text-3);
+}
+
+.late {
+  color: var(--warn);
+}
 .none {
   margin: 0;
   line-height: 1.5;

@@ -270,6 +270,29 @@ describe('set_cover', () => {
     expect(shown(true).map((l) => l.clip.text?.text ?? l.clip.kind)).toEqual(['video', 'On the cover']);
   });
 
+  it('counts a title card among the texts, although it is a timeline of its own', () => {
+    const { e, clips } = start();
+    const kinds = (words?: true) => {
+      const { project, sequenceId, frame } = coverScene(e.project, e.seq.id, { at: 180, ...(words ? { words } : {}) });
+      return evaluateScene(project.sequences[sequenceId]!, frame).items.map((i) => (i.type === 'layer' ? i.layer.clip.kind : null));
+    };
+    const quiet = quietStretches(e.project, e.seq);
+    const { clipId } = e.run('add_ready_scene', { scene: 'quote', at: 5, words: { Quote: 'Still sharp', 'Who said it': 'Tomas' } });
+    expect([kinds(), kinds(true)]).toEqual([['video'], ['video', 'sequence']]);
+    // No moment is left out because the card comes in there, and none is offered because of it.
+    expect(quietStretches(e.project, e.seq)).toEqual(quiet);
+    // A cover that shows the card goes along with it, one that does not stays with the footage.
+    e.run('set_cover', { at: 6, words: true });
+    e.run('move_clips', { clipIds: [clipId], to: 7 });
+    expect(e.seq.cover).toEqual({ at: 240, words: true });
+    e.run('set_cover', { words: false });
+    e.run('move_clips', { clipIds: [clipId], to: 5 });
+    expect(e.seq.cover).toEqual({ at: 240 });
+    // Footage in a timeline of its own is footage.
+    e.run('nest_clips', { clipIds: [clips[1]] });
+    expect(kinds()).toEqual(['sequence']);
+  });
+
   it('shows the texts by itself when there is nothing else to see', () => {
     const e = new Editor();
     e.run('add_text', { text: 'Only words', at: 0, duration: 4, preset: 'headline' });

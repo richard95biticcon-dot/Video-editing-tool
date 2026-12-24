@@ -45,6 +45,14 @@ export function dressPhoto(photo: Clip, { tones }: Pick<Asset, 'tones'>, color: 
   photo.mask.shape = 'none';
 }
 
+export const cardName = (color: string): string => `Colour ${color}`;
+
+/** Another colour for a card. It is called by its colour, unless somebody gave it a name. */
+export function paintCard(card: Clip, color: string): void {
+  if (/^Colour #[\da-f]{6,8}$/i.test(card.name)) card.name = cardName(color);
+  card.fill = color;
+}
+
 /** After somebody chose another colour for a card. A photo on it would go on hiding that colour with its own ground. One that somebody dressed in another way stays so. */
 export function redressOn(project: Project, seq: Sequence, card: Clip): void {
   const { ground, product } = shotAt(project, seq, card.start) ?? {};
@@ -179,7 +187,7 @@ function paint(ctx: CommandContext, shot: Shot): void {
   const [product, logo] = [assetOf(project, shot.product), assetOf(project, shot.logo)];
   if (shot.ground.kind === 'solid') {
     const color = groundUnderAll(project, logo, product, shot.ground.fill ?? '#111111');
-    if (shot.ground.fill !== color) Object.assign(shot.ground, { fill: color, name: `Colour ${color}` });
+    paintCard(shot.ground, color);
     if (shot.product && product && !product.hasAlpha) dressPhoto(shot.product, product, color);
     if (shot.logo) logoOnCard(shot.logo);
     const button = shot.button?.text?.style;

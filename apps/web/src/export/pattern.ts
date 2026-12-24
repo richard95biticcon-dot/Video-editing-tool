@@ -3,6 +3,7 @@
  * a sheet only with the names it wrote itself. Nothing here touches the window.
  */
 import type { PostPlace } from '../kit';
+import { renamed } from './leads';
 
 export type Part = 'name' | 'video' | 'title' | 'text' | 'link';
 
@@ -110,7 +111,7 @@ export interface How {
   campaign: string;
   group: string;
   paused: boolean;
-  /** Where people land when the row that is copied does not say. */
+  /** Where people land. Empty: where the ad leads that is copied. */
   link: string;
 }
 
@@ -139,12 +140,13 @@ export function newRows(pattern: Pattern, like: readonly string[] | null, { into
   const ending = !like || parts.video === null || !like[parts.video] || /\.\w{2,4}$/.test(like[parts.video]!);
   const stop = status !== null && paused ? pausedFor(like?.[status]) : null;
   const old = oldName(pattern, like);
+  const led = (parts.link !== null && like?.[parts.link]) || '';
   return ads.map((ad) => {
     const cells = new Map<number, string>();
     const put = (column: number | null, text: string) => void (column !== null && cells.set(column, text));
     for (const [column, cell] of like?.entries() ?? []) {
-      const tags = old && retagged(cell, old, ad.name);
-      if (tags) put(column, tags);
+      const text = (old && retagged(cell, old, ad.name)) || (link && renamed(cell, led, link));
+      if (text) put(column, text);
     }
     for (const column of own) if (like?.[column]) put(column, '');
     if (into !== 'same') {
@@ -156,7 +158,7 @@ export function newRows(pattern: Pattern, like: readonly string[] | null, { into
       put(campaign.name, names.campaign);
     }
     if (stop) put(status, stop);
-    if (parts.link !== null && link && !like?.[parts.link]) put(parts.link, link);
+    if (link && link !== led) put(parts.link, (old && retagged(link, old, ad.name)) || link);
     if (ad.title) put(parts.title, ad.title);
     if (ad.text) put(parts.text, ad.text);
     put(parts.name, ad.name);
@@ -174,6 +176,11 @@ export function naming(pattern: Pattern, like: readonly string[] | null): { chan
   const changes = (i: number) => retagged(like![i]!, name, 'another') !== null;
   return { changed: named.filter(changes).map((i) => columns[i]!), left: named.filter((i) => !changes(i)).map((i) => columns[i]!) };
 }
+
+const WORDS = /\b(?:body|title|headline|description|subtitle|text)s?(?: \d+)?$/;
+/** Columns in which the new ads keep words of the old one that people read, such as "Free returns" below the headline. */
+export const keptWords = ({ columns, parts }: Pattern, like: readonly string[] | null): { column: string; words: string }[] =>
+  columns.flatMap((column, i) => (like?.[i]?.trim() && WORDS.test(plain(column)) && !Object.values(parts).includes(i) ? [{ column, words: like[i]!.trim() }] : []));
 
 /** "Winter%20H1" and "Winter+H1" as they were typed. */
 function unescaped(text = ''): string {

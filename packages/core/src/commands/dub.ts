@@ -6,6 +6,7 @@ import { busesOf, busOf } from '../buses';
 import { retimeWords, withoutSpaces } from '../captions';
 import { makeClip } from '../defaults';
 import { languageName, linesToDub, paceFor, spokenLines } from '../dub';
+import { putAgain } from '../putByHand';
 import { spokenPart } from '../repair';
 import { exactFps } from '../time';
 import { clipEnd, insertClip, isFree, removeClip } from '../timeline';
@@ -180,6 +181,7 @@ export const dubCommands = [
       settle();
       if (deaf.length && input.old !== 'stays') ctx.note(`What is said inside ${deaf.map((c) => `"${c.name}"`).join(' and ')} stays as it is. That is a timeline of its own: open it and translate it as well.`);
       const lines = spoken.flatMap(({ voice, late, pictureIds }) => (voice ? [{ clipId: voice.id, speed: Math.round(voice.speed * 1000) / 1000, late, start: ctx.seconds(voice.start), end: ctx.seconds(clipEnd(voice)), pictureIds }] : []));
+      if (old) putAgain(project, old, copy, { fresh: copy.tracks.flatMap((t) => t.clips), theirs: { ...copy.put }, sameFrame: true });
       const { id, name } = old ? takePlace(ctx, project.sequences[copy.id]!, old) : copy;
       project.activeSequenceId = id;
       return { sequenceId: id, name, lines };

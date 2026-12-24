@@ -33,6 +33,7 @@ import { command, CommandError, type CommandContext } from './define';
 import { putClip } from './edit';
 import { at, beat, captionStyle, clipIds, hex, motionIn, motionLoop, stroke, textStyle, toEnd } from './schemas';
 import { atTheFoot } from './smallPrint';
+import { cardName } from './stage';
 
 /** The colour people know their captions by: that of the spoken word, or of the box behind it. */
 const spokenColor = (style: CaptionStyle): string => (style.animation === 'box' ? style.activeBox : style.activeColor);
@@ -165,7 +166,7 @@ export const cutsIn = ({ project, seq, fps }: CommandContext): number[] =>
 /** Puts words on pages, a caption clip each, replacing what was there in the same time span. `caption` makes the page that starts at so many seconds. */
 export function layPages<W extends TranscriptWord>(ctx: CommandContext, track: Track, words: W[], maxWords: number, { until, cuts = cutsIn(ctx) }: { until: number; cuts?: readonly number[] }, caption: (page: W[], origin: number) => CaptionContent): string[] {
   const style = track.captionStyle!;
-  const maxChars = Math.round((style.width * 1080) / (style.size * letterWidth(style))) * style.maxLines;
+  const maxChars = Math.ceil((style.width * 1080) / (style.size * letterWidth(style))) * style.maxLines;
   const ids: string[] = [];
   // A page stays up a moment after its last word, but never past everything else: that would end the video on black.
   const last = Math.min(until, Math.max(0, ...ctx.seq.tracks.filter((t) => t !== track).flatMap((t) => t.clips.map(clipEnd))) || Infinity);
@@ -460,7 +461,7 @@ export const graphicsCommands = [
     description: 'Adds a full-frame colour, for backgrounds behind cut-out products, end cards and flashes.',
     input: z.object({ color: hex, at, duration: z.number().min(0.03).max(3600).default(3), trackId: z.string().optional(), role: z.enum(['main', 'broll', 'overlay']).default('main'), mode: z.enum(['place', 'append', 'insert', 'overwrite']).default('place'), beat: beat.optional() }),
     run(ctx, input) {
-      const clip = makeClip('solid', { id: ctx.clipId(), name: `Colour ${input.color}`, start: ctx.frames(input.at), duration: Math.max(1, ctx.frames(input.duration)), fill: input.color, origin: ctx.actor, ...(input.beat ? { beat: input.beat } : {}) });
+      const clip = makeClip('solid', { id: ctx.clipId(), name: cardName(input.color), start: ctx.frames(input.at), duration: Math.max(1, ctx.frames(input.duration)), fill: input.color, origin: ctx.actor, ...(input.beat ? { beat: input.beat } : {}) });
       putClip(ctx, clip, { role: input.role, mode: input.mode, ...(input.trackId ? { track: ctx.track(input.trackId) } : {}) });
       return ctx.describe(clip.id);
     },

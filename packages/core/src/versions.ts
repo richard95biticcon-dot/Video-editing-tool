@@ -65,9 +65,50 @@ function sameVideo(project: Timelines, a: Sequence, b: Sequence): boolean {
   return first(a) === first(b) || (built(first(a)) && built(first(b)) && sameTag(a, b));
 }
 
+const openings = new WeakMap<Sequence, string>();
 /** What people see and hear first, to tell a new opening from a copy that still has the old one. */
-const opening = (seq: Sequence): string =>
-  JSON.stringify(seq.tracks.flatMap((t) => t.clips.filter((c) => c.beat === 'hook').map((c) => [c.kind, c.assetId, Math.round(c.sourceIn * 10), c.text?.text, c.card?.fields, c.fill, c.duration])));
+function opening(seq: Sequence): string {
+  const known = openings.get(seq);
+  if (known !== undefined) return known;
+  const hooks = seq.tracks.flatMap((t) => t.clips.filter((c) => c.beat === 'hook').map((c) => [c.kind, c.assetId, Math.round(c.sourceIn * 10), c.text?.text, c.card?.fields, c.fill, c.duration]));
+  openings.set(seq, JSON.stringify(hooks));
+  return openings.get(seq)!;
+}
+
+type Part = 'opening' | 'body';
+
+/** Whether both stand as they were built from the same plan, perhaps one after the other. */
+function samePlan(a: Sequence, b: Sequence, parts: readonly Part[]): boolean {
+  const [p, q] = [a.built?.from, b.built?.from];
+  const untouched = ({ built }: Sequence) => !built!.handed && !parts.some((part) => built!.worked?.[part]);
+  return Boolean(p && q && !a.put && untouched(a) && untouched(b)) && p!.music === q!.music && p!.captions === q!.captions && parts.every((part) => JSON.stringify(p![part]) === JSON.stringify(q![part]));
+}
+
+/**
+ * Whether `seq` has all by now that is in `from`, in its body or in all of it, or lacks what was changed there last. In another shape or with another row
+ * of a table it is an edition of its own, and knows which one of `from` it was made after. Null when nobody knows, because it was not noted yet.
+ */
+function stepOf(from: Sequence, seq: Sequence, part: 'body' | 'all'): 'same' | 'behind' | 'other' | null {
+  if (![from, seq].some((s) => s.edition || s.built?.took)) return null;
+  const parts: Part[] = part === 'body' ? ['body'] : ['opening', 'body'];
+  const has = sameShape(from, seq) && sameRow(from, seq) ? seq.edition : seq.built?.took;
+  // Without a number it is as it was when the first copy was made.
+  const [there, here] = [from.edition, has].map((edition) => parts.map((p) => edition?.[p] ?? 0)) as [number[], number[]];
+  if (there.every((at, i) => at === here[i]) || samePlan(from, seq, parts)) return 'same';
+  return there.some((at, i) => at > here[i]!) ? 'behind' : 'other';
+}
+
+/** Whether somebody has put things in their place for the shape of `to`, so that they stay there when it is updated from `from`. */
+export const keepsPlaces = (from: Sequence, to: Sequence): boolean => !sameShape(from, to) || (to.row !== undefined && from.row === undefined);
+
+/**
+ * The same video as `from` in the shape of `to`, when it has all that is in `from`. Other openings in that shape take their body from it, so that what
+ * somebody has put in its place there has to be done only once.
+ */
+export function wayInto(project: Timelines, from: Sequence, to: Sequence): Sequence | undefined {
+  if (sameShape(from, to)) return undefined;
+  return Object.values(project.sequences).find((seq) => seq.id !== to.id && !seq.scene && sameShape(seq, to) && !whyNoBody(seq, to) && sameVideo(project, from, seq) && stepOf(from, seq, 'body') === 'same' && !seq.built?.worked?.body);
+}
 
 /** Why the body of `from` cannot go into `to`, or null when it can. */
 export function whyNoBody(from: Sequence, to: Sequence): string | null {
@@ -104,18 +145,48 @@ export interface Version {
   related: boolean;
   /** An update of this one is what people expect. The others only get one when somebody asks for it. */
   expected: boolean;
+  /** 'same': it has everything already that would go into it. 'behind': not what was changed last. 'other': it has changes of its own, or of a third one. Null when nobody knows. */
+  step: 'same' | 'behind' | 'other' | null;
 }
+
+/** What this one was made from, when that has another shape and is still there, or the first of the shapes that were built in one go. What all shapes should have is changed in that one. */
+export function originalShape(project: Timelines, seq: Sequence): Sequence | undefined {
+  const built = (s: Sequence) => s.variant?.scriptId !== undefined && lineOf(project, s).length === 1;
+  const original = project.sequences[seq.madeFrom ?? ''] ?? (built(seq) ? Object.values(project.sequences).find((s) => !s.scene && built(s) && sameTag(s, seq) && sameRow(s, seq)) : undefined);
+  return original && !sameShape(original, seq) && sameRow(original, seq) && original.language === seq.language ? original : undefined;
+}
+
+/** What a change in `from` means for one other timeline. `offshoot`: `from` is itself another shape of something. */
+function versionOf(project: Timelines, from: Sequence, seq: Sequence, offshoot: boolean): Version {
+  const [body, again] = [whyNoBody(from, seq), whyNotAgain(project, from, seq)];
+  const same = sameVideo(project, from, seq);
+  const filled = seq.row !== undefined && from.row === undefined;
+  const script = from.variant?.scriptId;
+  const related = same || lineOf(project, seq).at(-1) === lineOf(project, from).at(-1) || (script !== undefined && seq.variant?.scriptId === script);
+  const part = again === null && (same || filled || body !== null) ? 'all' : body === null ? 'body' : null;
+  // Whoever works on the square copy does so for that shape, and not for the video it was made from.
+  const goes = !offshoot || (part === 'body' ? sameShape(from, seq) : lineOf(project, seq).includes(from.id));
+  return {
+    seq, part, reason: part ? '' : (body ?? again)!, related, step: part && stepOf(from, seq, part),
+    expected: goes && (part === 'all' ? same || filled : part === 'body' && related && opening(from) !== opening(seq)),
+  };
+}
+
+const others = ({ sequences }: Timelines, seq: Sequence): Sequence[] => Object.values(sequences).filter((s) => s.id !== seq.id && !s.scene);
 
 /** Every other timeline, with what a change in this one means for it. Those that belong to it come first. */
 export function versionsOf(project: Timelines, from: Sequence): Version[] {
-  const script = from.variant?.scriptId;
-  const first = lineOf(project, from).at(-1);
-  return Object.values(project.sequences).filter((s) => s.id !== from.id && !s.scene).map((seq): Version => {
-    const [body, again] = [whyNoBody(from, seq), whyNotAgain(project, from, seq)];
-    const same = sameVideo(project, from, seq);
-    const filled = seq.row !== undefined && from.row === undefined;
-    const related = same || lineOf(project, seq).at(-1) === first || (script !== undefined && seq.variant?.scriptId === script);
-    const part = again === null && (same || filled || body !== null) ? 'all' : body === null ? 'body' : null;
-    return { seq, part, reason: part ? '' : (body ?? again)!, related, expected: part === 'all' ? same || filled : part === 'body' && related && opening(from) !== opening(seq) };
-  }).sort((a, b) => Number(b.expected) - Number(a.expected) || a.seq.createdAt - b.seq.createdAt);
+  const offshoot = originalShape(project, from) !== undefined;
+  return others(project, from).map((seq) => versionOf(project, from, seq, offshoot)).sort((a, b) => Number(b.expected) - Number(a.expected) || a.seq.createdAt - b.seq.createdAt);
+}
+
+/** The timelines whose last changes this one does not have although it should, the latest first, with what this one is to them. */
+export function newsFor(project: Timelines, seq: Sequence): { from: Sequence; version: Version }[] {
+  const last = ({ edition }: Sequence) => Math.max(edition?.opening ?? 0, edition?.body ?? 0);
+  const has = Math.min(...[seq.edition, seq.built?.took].map((edition) => Math.min(edition?.opening ?? 0, edition?.body ?? 0)));
+  return others(project, seq).flatMap((from) => {
+    if (last(from) <= has) return [];
+    const version = versionOf(project, from, seq, originalShape(project, from) !== undefined);
+    return version.expected && version.step === 'behind' ? [{ from, version }] : [];
+  }).sort((a, b) => last(b.from) - last(a.from));
 }

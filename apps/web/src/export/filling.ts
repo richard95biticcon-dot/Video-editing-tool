@@ -9,7 +9,9 @@ import { showError, toast } from '../state/app';
 import { perProject } from '../state/perProject';
 import { useProject } from '../state/project';
 import { openExport } from '../state/view';
-import { likeFirst, naming, newRows, patternOf, tooLong, type How, type NewAd, type Part, type Pattern } from './pattern';
+import { asAddress, elsewhere, type Elsewhere } from './leads';
+import { newestOf } from './page';
+import { keptWords, likeFirst, naming, newRows, patternOf, tooLong, type How, type NewAd, type Part, type Pattern } from './pattern';
 import { useExportPage } from './queue';
 import { save } from './run';
 
@@ -23,9 +25,11 @@ interface Filling extends Omit<How, 'link'> {
   place: string;
   /** Exports that are ticked. Null as long as nobody chose: the newest of every ad. */
   picks: string[] | null;
+  /** Where the new ads lead. Null as long as nobody said. */
+  link: string | null;
 }
 
-const useFilling = create<Filling>(() => ({ text: '', brought: null, like: null, place: '', picks: null, into: 'same', campaign: '', group: '', paused: true }));
+const useFilling = create<Filling>(() => ({ text: '', brought: null, like: null, place: '', picks: null, link: null, into: 'same', campaign: '', group: '', paused: true }));
 perProject(useFilling);
 
 export function openAccountSheet(): void {
@@ -36,7 +40,7 @@ export function openAccountSheet(): void {
 function bring(sheet: Sheet): boolean {
   try {
     const pattern = patternOf(sheet.rows);
-    useFilling.setState({ brought: { sheet, pattern }, like: likeFirst(pattern, sheet.rows), place: pattern.place, text: '' });
+    useFilling.setState({ brought: { sheet, pattern }, like: likeFirst(pattern, sheet.rows), place: pattern.place, text: '', link: null });
     return true;
   } catch (error) {
     toast((error as Error).message, { tone: 'error', life: 12000, detail: 'Bring the file in which your account lets you edit many ads at once. Its columns have names such as Ad name, Video name and Text.' });
@@ -50,12 +54,11 @@ const take: TakesTable = (text, _, file) => {
 };
 
 const stem = (fileName: string): string => fileName.replace(/\.\w+$/, '');
-const only = (choices: readonly PageChoice[]): PageChoice[] => choices.filter((c, i) => choices.findIndex((other) => other.sequenceId === c.sequenceId) === i);
 
 /** The newest file of every ad, or of everything in a project that has no ads. */
 function usual({ sequences }: Project, videos: readonly PageChoice[]): string[] {
   const ads = videos.filter((v) => sequences[v.sequenceId]?.variant);
-  return only(ads.length ? ads : videos).map((v) => v.jobId);
+  return newestOf(ads.length ? ads : videos, Object.keys(sequences)).map((v) => v.jobId);
 }
 
 export interface Row {
@@ -88,6 +91,12 @@ export interface AccountForm extends Omit<Filling, 'picks' | 'place'> {
   toggle: (jobId: string) => void;
   /** What the new campaign or ad set is called when nobody names it. */
   usualName: string;
+  /** Where the new ads lead when nobody says. */
+  usualLink: string;
+  /** When that is not where they should. */
+  astray: Elsewhere | null;
+  /** Words of the old ad that stay in the new ones. */
+  kept: ReturnType<typeof keptWords>;
   /** Columns with the name of the old ad: where the new one takes its place, and where it stays. */
   naming: ReturnType<typeof naming>;
   /** Why it cannot be saved yet. */
@@ -105,15 +114,18 @@ export function useAccountForm(videos: readonly PageChoice[] | undefined): Accou
   const chosen = rows.filter((r) => r.on);
   const copied = brought && like !== null ? brought.sheet.rows[like]! : null;
   const change = (fields: Partial<Filling>) => useFilling.setState(fields);
+  const known = { product: project.ad.product.url, website: project.brand.website };
+  const led = (brought && brought.pattern.parts.link !== null && copied?.[brought.pattern.parts.link]) || '';
+  const usualLink = led || asAddress(known.product || known.website);
   const start = () => {
     const { sheet, pattern } = brought!;
-    const how: How = { into: copied ? into : 'same', paused: state.paused, link: project.ad.product.url, campaign: state.campaign.trim() || project.name, group: state.group.trim() || project.name };
+    const how: How = { into: copied ? into : 'same', paused: state.paused, link: state.link?.trim() || usualLink, campaign: state.campaign.trim() || project.name, group: state.group.trim() || project.name };
     const name = `${project.name}, ${place?.name ?? 'ads'}${/\.\w+$/.exec(sheet.name)?.[0] ?? '.csv'}`;
     save(sheet.write(pattern.keep, like, newRows(pattern, copied, how, chosen.map((r) => r.ad))), name);
     toast(`${plural(chosen.length, 'ad')} put into the sheet.`, { tone: 'ok', detail: `"${name}" is in your downloads.` });
   };
   return {
-    ...state, take, change, place, rows, chosen, start, usualName: project.name,
+    ...state, take, change, place, rows, chosen, start, usualName: project.name, usualLink, astray: state.link === null ? elsewhere(led, known) : null, kept: brought ? keptWords(brought.pattern, copied) : [],
     setPart: (part, column) => brought && change({ brought: { ...brought, pattern: { ...brought.pattern, parts: { ...brought.pattern.parts, [part]: column } } } }),
     toggle: (jobId) => change({ picks: picks.includes(jobId) ? picks.filter((id) => id !== jobId) : [...picks, jobId] }),
     naming: brought ? naming(brought.pattern, copied) : { changed: [], left: [] },

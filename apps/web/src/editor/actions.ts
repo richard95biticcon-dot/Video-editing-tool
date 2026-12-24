@@ -94,16 +94,18 @@ export function remove(ripple: boolean): void {
   else if (focus?.type === 'marker') run('remove_markers', { markerIds: [focus.id] });
   else if (focus?.type === 'key') run('remove_keyframes', { clipId: focus.clipId, path: focus.path, at: seconds(focus.t) });
   else if (selection.length) run('delete_clips', { clipIds: selection, ripple: ripple ? 'all' : 'none', ...alone() });
-  else {
-    const seq = getSequence();
-    if (seq.inPoint === null && seq.outPoint === null) {
-      toast('Select something to delete.');
-      return;
-    }
-    const start = seconds(seq.inPoint ?? 0);
-    const end = seconds(seq.outPoint ?? sequenceDuration(seq));
-    if (run('delete_ranges', { ranges: [{ start, end }], close: ripple })) run('set_range', { in: null, out: null });
-  }
+  else if (getSequence().inPoint === null && getSequence().outPoint === null) toast('Select something to delete.');
+  else cutMarked(ripple);
+}
+
+/** Takes what lies between the in and the out point out of every track. The marks go with it, as one step. */
+export function cutMarked(close = true): void {
+  const seq = getSequence();
+  const range = { start: seconds(seq.inPoint ?? 0), end: seconds(seq.outPoint ?? sequenceDuration(seq)) };
+  runTogether(close ? 'Cut out what is marked' : 'Empty what is marked', (options) => {
+    run('delete_ranges', { ranges: [range], close }, options);
+    run('set_range', { in: null, out: null }, options);
+  });
 }
 
 export function nudge(frames: number): void {

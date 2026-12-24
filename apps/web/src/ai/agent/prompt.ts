@@ -1,5 +1,5 @@
 /** What the copilot knows before the first word: who it is, how the project works, the craft, and where the person is right now. */
-import { aspectOf, briefly, describeAsset, describeChanges, describeSequence, exactFps, quote, sequenceDuration, type Asset, type Project, type ProjectKind, type Sequence } from '@cutroom/core';
+import { aspectOf, briefly, describeAsset, describeChanges, describeSequence, exactFps, newsFor, quote, sequenceDuration, versionsOf, type Asset, type Project, type ProjectKind, type Sequence } from '@cutroom/core';
 import { CLIP_EDITING_RULES, PLAYBOOK } from '@cutroom/core/marketing';
 import { APP_NAME } from '../../brand';
 import { houseRules } from '../../brandkit/lessons';
@@ -198,6 +198,14 @@ function libraryOf(assets: readonly Asset[]): string {
 /** "Yesterday" and "for Christmas" mean nothing to someone who does not know what day it is. */
 const today = (): string => new Date().toLocaleString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
+/** Which versions of the open video lack what was changed in another one last. */
+function stepOf(project: Project, seq: Sequence): string {
+  const [newer] = newsFor(project, seq);
+  if (newer) return `The open sequence does not have the last changes of ${newer.from.id} ${quote(newer.from.name)} yet (update_versions from there).`;
+  const late = versionsOf(project, seq).filter((v) => v.expected && v.step === 'behind').map((v) => v.seq.id);
+  return late.length ? `The last changes of the open sequence are not in ${late.slice(0, 20).join(', ')} yet (update_versions).` : '';
+}
+
 /** Where the person is and what they have, at the moment they press send. */
 export function editorBlock({ timeline, abilities, stopped, planFirst }: { timeline: string; abilities: string; stopped: boolean; planFirst: boolean }): string {
   const project = getProject();
@@ -213,6 +221,7 @@ export function editorBlock({ timeline, abilities, stopped, planFirst }: { timel
     stopped ? 'The person stopped your last reply before it was finished.' : '',
     `Screen: ${SCREENS[mode]}${mode === 'ads' ? `, step "${project.ad.step}"` : mode === 'clips' ? `, step "${project.clip.step}"` : ''}. Project: ${quote(project.name)}.`,
     `Open sequence: ${called(videos.find((v) => v.seq === seq) ?? { seq })}, ${aspectOf(seq.width, seq.height)}, ${(sequenceDuration(seq) / exactFps(seq.fps)).toFixed(1)} s.${others.length ? ` Others${videos[0]?.number ? ', numbered in the order of their page' : ''}: ${others.slice(0, 20).map(called).join(', ')}${others.length > 20 ? ` and ${others.length - 20} more` : ''}.` : ''}`,
+    stepOf(project, seq),
     `Playhead: ${currentSeconds().toFixed(2)} s. Selected: ${selection.length ? describeSelection(selection) : 'nothing'}.`,
     `Library: ${libraryOf(Object.values(project.assets))}.`,
     `It is ${today()}.`,

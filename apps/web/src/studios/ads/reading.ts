@@ -6,7 +6,7 @@ import { brandOfShop, newToKit, type ShopBrand } from '../../brandkit/shop';
 import { giveToCopilot, picturesOf, wordsOf } from '../../documents/store';
 import { api, type ApiFailure } from '../../lib/api';
 import type { Written } from '../../lib/docs';
-import { useChoice } from '../../export/form';
+import { keepPattern, patternFor, useChoice } from '../../export/form';
 import { plural } from '../../lib/format';
 import { showError, toast } from '../../state/app';
 import { perProject } from '../../state/perProject';
@@ -105,10 +105,10 @@ export function readText(text: string, over: Partial<Reading> = {}): void {
 
 /** Rules that hold already are not asked about again, and a tone that somebody wrote stands until they say otherwise. */
 function newRules(rules: FoundRule[]): FoundRule[] {
-  const { brand: { tone, avoid }, ad } = getProject();
+  const { id, brand: { tone, avoid }, ad } = getProject();
   const known: Record<FoundRule['about'], (text: string) => boolean> = {
     tone: (text) => sameLine(tone) === sameLine(text), avoid: (text) => avoid.some((a) => sameLine(a) === sameLine(text)), rule: (text) => refuses(text) !== null,
-    hook: (text) => ad.hooks.some((h) => sameLine(h.verbal) === sameLine(text)), names: (text) => useChoice.getState().pattern === text,
+    hook: (text) => ad.hooks.some((h) => sameLine(h.verbal) === sameLine(text)), names: (text) => patternFor(useChoice.getState(), id) === text,
   };
   return rules.filter((r) => !known[r.about](r.text)).map((r) => ({ ...r, on: r.on && (r.about !== 'tone' || !tone.trim()) }));
 }
@@ -197,7 +197,7 @@ export async function takeFound(answers: Answers): Promise<void> {
     taught = teachAll(agreed('rule'), o);
   });
   const [pattern] = agreed('names');
-  if (pattern) useChoice.setState({ pattern });
+  if (pattern) keepPattern(getProject().id, pattern);
   await taught.catch(showError);
   const wanted = pictures.filter((p) => p.on);
   closeReading();

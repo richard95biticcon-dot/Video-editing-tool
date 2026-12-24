@@ -31,7 +31,7 @@ import { addCaption } from '../panels/captions/add';
 import { askLine } from '../paper/LineDialog';
 import { isSpoken } from '../paper/swap';
 import { studioEntries } from '../studioVoice';
-import { addChapter, addMarker, canPaste, copiedLook, copy, cut, duplicate, extendToPlayhead, freeze, group, markRange, nest, paste, pasteAttributes, remove, selectForward, split, swap, toggleEnabled, toggleMuted, ungroup } from '../actions';
+import { addChapter, addMarker, canPaste, copiedLook, copy, cut, cutMarked, duplicate, extendToPlayhead, freeze, group, markRange, nest, paste, pasteAttributes, remove, selectedIds, selectForward, split, swap, toggleEnabled, toggleMuted, ungroup } from '../actions';
 import { meant, pickedWith } from '../pairs';
 import { askReplacement } from '../replace';
 import { fitInto, matchFrame, partFor } from '../sourceLink';
@@ -241,10 +241,13 @@ function markerMenu(id: string): MenuEntry[] {
 
 const rulerMenu = (frame: number): MenuEntry[] => {
   const { inPoint, outPoint } = getSequence();
+  const unmarked = inPoint === null && outPoint === null;
   return [
     { label: 'Set in point here', shortcut: 'edit.mark-in', run: () => void run('set_range', { in: secondsOf(frame) }) },
     { label: 'Set out point here', shortcut: 'edit.mark-out', run: () => void run('set_range', { out: secondsOf(frame) }) },
-    { label: 'Clear in and out', shortcut: 'edit.mark-clear', disabled: inPoint === null && outPoint === null, why: 'Neither is set.', run: () => markRange('clear') },
+    { label: 'Clear in and out', shortcut: 'edit.mark-clear', disabled: unmarked, why: 'Neither is set.', run: () => markRange('clear') },
+    // The key means what is selected, as long as something is.
+    { label: 'Cut out what is marked', ...(selectedIds().length ? {} : { shortcut: 'edit.ripple-delete' }), disabled: unmarked, why: 'Set an in point and an out point first.', run: () => cutMarked() },
     'line',
     { label: 'Add marker here', shortcut: 'edit.marker', run: () => void run('add_marker', { at: secondsOf(frame) }) },
     { label: 'Begin a chapter here', run: () => addChapter(secondsOf(frame)) },

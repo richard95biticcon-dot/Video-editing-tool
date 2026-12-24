@@ -1,5 +1,5 @@
 /** Brings what was changed in one timeline into the others that belong to it. The work itself is the edit `update_versions`. */
-import { allClips, clipSource, CommandError, exactFps, holdsWork, openingEnd, runCommand, sameShape, sequenceDuration, versionsOf, type Project, type Sequence, type Version } from '@cutroom/core';
+import { allClips, clipSource, CommandError, exactFps, holdsWork, keepsPlaces, newsFor, openingEnd, runCommand, sameShape, sequenceDuration, versionsOf, type Project, type Sequence, type Version } from '@cutroom/core';
 import { ensureFaces } from '../../ai/actions';
 import { plural } from '../../lib/format';
 import { toast } from '../../state/app';
@@ -14,14 +14,21 @@ export const countOf = (seqs: readonly Sequence[]): string => plural(seqs.length
 /** What the buttons say that open the dialog: "Update the other 5 ads". */
 export const updateLabel = (seqs: readonly Sequence[]): string => (seqs.length > 1 ? `Update the other ${countOf(seqs)}` : seqs.length ? `Update the other ${kindOf(seqs)}` : 'Update the others');
 
-/** Whether an update would replace somebody's work. Null when nobody knows. */
-export const holds = ({ seq, part }: Version): boolean | null => holdsWork(seq, part ?? 'body');
+/** Whether an update from this one would replace somebody's work. Null when nobody knows. In another shape, what was put in its place there stays. */
+export const holds = (from: Sequence, { seq, part }: Version): boolean | null => holdsWork(seq, part ?? 'body', keepsPlaces(from, seq) ? 'kept' : 'lost');
 /** Those that are marked before anybody has said anything. Work by hand is only ever replaced by somebody who marks it. */
-export const takenAnyway = (v: Version): boolean => v.expected && holds(v) === false;
+export const takenAnyway = (from: Sequence, v: Version): boolean => v.expected && v.step !== 'same' && holds(from, v) === false;
+
+/** Those that do not have what was changed in this one last. One that somebody has worked on is meant to be different, so it is not among them. */
+export const behind = (project: Project, from: Sequence): Sequence[] => expected(project, from).filter((v) => v.step === 'behind' && holds(from, v) === false).map((v) => v.seq);
+/** The one that has changes this one does not have yet, the latest when there are several. */
+export const ahead = (project: Project, seq: Sequence): Sequence | undefined => newsFor(project, seq).find(({ from, version }) => holds(from, version) === false)?.from;
 
 export interface Outcome {
   /** Seconds of its own opening that stay. */
   kept: number;
+  /** How many things stay where somebody has put them there. */
+  places: number;
   /** How long it is afterwards. */
   seconds: number;
   notes: string[];
@@ -40,12 +47,13 @@ export function outcomeOf(project: Project, from: Sequence, { seq, part }: Versi
   if (!outcome) {
     const kept = part === 'body' ? openingEnd(seq) / exactFps(seq.fps) : 0;
     try {
-      const { project: next, notes } = runCommand(project, 'update_versions', { from: from.id, to: [seq.id], part: part ?? 'body' }, { transcripts: useProjectStore.getState().transcripts });
+      const { project: next, notes, output } = runCommand(project, 'update_versions', { from: from.id, to: [seq.id], part: part ?? 'body' }, { transcripts: useProjectStore.getState().transcripts });
       const after = next.sequences[seq.id]!;
-      outcome = { kept, seconds: sequenceDuration(after) / exactFps(after.fps), notes, problem: null };
+      const { updated } = output as { updated: { keptPlaces?: number }[] };
+      outcome = { kept, places: updated[0]?.keptPlaces ?? 0, seconds: sequenceDuration(after) / exactFps(after.fps), notes, problem: null };
     } catch (error) {
       if (!(error instanceof CommandError)) throw error;
-      outcome = { kept, seconds: sequenceDuration(seq) / exactFps(seq.fps), notes: [], problem: [error.message, error.hint].filter(Boolean).join(' ') };
+      outcome = { kept, places: 0, seconds: sequenceDuration(seq) / exactFps(seq.fps), notes: [], problem: [error.message, error.hint].filter(Boolean).join(' ') };
     }
     known.set(key, outcome);
   }
@@ -67,7 +75,8 @@ export async function update(fromId: string, versions: readonly Version[], signa
   if (signal.aborted || getProject().id !== id || !getProject().sequences[fromId]) return false;
   const notes: string[] = [];
   const done = runTogether('Update versions', (how) => {
-    for (const part of ['body', 'all'] as const) {
+    // The other shapes first: other openings in those take over what somebody has put in its place there.
+    for (const part of ['all', 'body'] as const) {
       const to = versions.filter((v) => v.part === part && getProject().sequences[v.seq.id]).map((v) => v.seq.id);
       if (to.length) notes.push(...run('update_versions', { from: fromId, to, part }, how).notes);
     }

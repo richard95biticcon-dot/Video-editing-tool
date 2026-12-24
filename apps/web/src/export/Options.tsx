@@ -1,13 +1,15 @@
 /** How the files are made and what they are called. Only shows what means something for the chosen format. */
-import { ASPECTS, aspectOf, exactFps, type Sequence } from '@cutroom/core';
+import { ASPECTS, aspectOf, exactFps, type RemovedExports, type Sequence } from '@cutroom/core';
 import { Plus, Proportions } from 'lucide-react';
 import { useRef } from 'react';
 import { withKeys } from '../lib/shortcuts';
 import { useApp } from '../state/app';
 import { Button, IconButton, Input, Menu, Row, Segmented, Select, Toggle, type SelectOption } from '../ui';
 import { Cover } from './Cover';
+import { openDeleting } from './deleting';
 import css from './export.module.css';
 import type { Form, OutFile } from './form';
+import { useExportPage } from './queue';
 import { AD_PARTS, FORMATS, FRAME_RATES, NAME_PARTS, SIDES, fits, formatOf, hasCaptions, jointOf, sizeOf, takesFile, unavailable, type ExportSettings, type FormatId } from './settings';
 
 const QUALITY: Record<ExportSettings['quality'], string> = { draft: 'Draft', standard: 'Standard', high: 'High' };
@@ -147,17 +149,21 @@ function Range({ form: { settings, files, change } }: { form: Form }) {
   );
 }
 
-/** Says what else would only be seen on the finished files: the folder puts a 2 behind a name that is there already. */
-function Taken({ form: { files, taken, name, rename } }: { form: Form }) {
+/** Says what else would only be seen on the finished files. A second round is a new version, or takes the place of the first. */
+function Taken({ form: { files, taken, rename } }: { form: Form }) {
   if (!taken) return null;
-  const [one, { next }] = [files.length === 1, taken];
-  const version = next && /(v\d+)(?!.*v\d)/i.exec(next)?.[1];
+  const { count, older, next } = taken;
+  const one = files.length === 1;
+  const there = one ? 'There is a file with this name already' : count === files.length ? 'There are files with these names already' : `${count} of these names ${count === 1 ? 'is' : 'are'} there already`;
+  // Back to where the question came from, unless something has to be said about files that stayed.
+  const back = ({ left }: Pick<RemovedExports, 'left'>) => void (left.length || useExportPage.setState({ page: 'new' }));
+  const remove = () => openDeleting({ jobIds: older, answer: (removed) => (removed ? void removed.then(back, () => {}) : back({ left: [] })) });
   return (
-    <p className={css.taken}>
-      {one ? 'There is a file with this name already.' : 'There are files with these names already.'}{version ? '' : ` ${one ? 'This one gets' : 'The new ones get'} a number at the end.`}
-      {version && <Button size="sm" onClick={() => rename(next)}>Call {one ? 'this one' : 'these'} {version}</Button>}
-      {!version && name?.includes('{') && <Button size="sm" onClick={() => rename(`${name}${jointOf(name)}v2`)}>Add v2 to the name</Button>}
-    </p>
+    <div className={css.taken}>
+      <p>{there}, so the new {count === 1 ? 'one gets' : 'ones get'} a number at the end.</p>
+      {next && <Button size="sm" onClick={() => rename(next.pattern)}>Call {one ? 'it' : 'all'} {next.version}</Button>}
+      {older.length > 0 && <Button size="sm" onClick={remove}>Delete the older {older.length === 1 ? 'one' : 'ones'}…</Button>}
+    </div>
   );
 }
 

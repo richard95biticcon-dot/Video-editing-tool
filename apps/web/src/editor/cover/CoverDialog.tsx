@@ -1,5 +1,5 @@
 /** The window for the cover of a video: the moments that would work, words on top of one of them, and what to do with the picture. */
-import { clipEnd, COVERS, coverWith, exactFps, framesToSeconds, gridCrop, hasFootage, sequenceDuration, timecode, titlePreset, visibleTracks, type Cover, type CoverChange, type CoverOffer, type CoverTitle, type Sequence } from '@cutroom/core';
+import { clipEnd, COVERS, coverWith, exactFps, framesToSeconds, gridCrop, hasFootage, isGraphic, sequenceDuration, timecode, titlePreset, visibleTracks, type Cover, type CoverChange, type CoverOffer, type CoverTitle, type Project, type Sequence } from '@cutroom/core';
 import { Check, Download, FolderDown, LocateFixed } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { create } from 'zustand';
@@ -79,7 +79,7 @@ function useSearch(seq: Sequence): Search & { others: () => void } {
       const found = knownCovers(seq) ?? await findCovers({ signal, progress: (share, message = 'Looking through the video') => signal.aborted || setState((s) => ({ ...s, working: { share, message } })) });
       const from = (page * COVERS) % (Math.ceil(found.offers.length / COVERS) * COVERS);
       const offers = found.offers.slice(from, from + COVERS);
-      const pictures = await coverPixels(getProject(), seq, offers.map((o) => o.frame), { side: SMALL, words: !hasFootage(seq), signal });
+      const pictures = await coverPixels(getProject(), seq, offers.map((o) => o.frame), { side: SMALL, words: !hasFootage(getProject(), seq), signal });
       setState({ found, offers, pictures, working: null, error: null });
     };
     setState((s) => ({ ...s, working: { share: null, message: 'Looking through the video' }, error: null }));
@@ -90,7 +90,7 @@ function useSearch(seq: Sequence): Search & { others: () => void } {
 }
 
 /** Whether the video writes or draws anything over the picture at a frame. */
-const writesAt = (seq: Sequence, frame: number): boolean => visibleTracks(seq).some((t) => t.clips.some((c) => c.enabled && ['text', 'caption', 'card', 'shape'].includes(c.kind) && c.start <= frame && frame < clipEnd(c)));
+const writesAt = (project: Project, seq: Sequence, frame: number): boolean => visibleTracks(seq).some((t) => t.clips.some((c) => c.enabled && isGraphic(project, c) && c.start <= frame && frame < clipEnd(c)));
 
 const placeOf = ({ room }: CoverOffer): Pick<CoverChange, 'x' | 'y' | 'width'> => ({ x: room.x, y: room.y, width: room.width });
 
@@ -205,7 +205,7 @@ function CoverDialog() {
               <SliderNumber label="Size of the words" value={title.text.style.size} min={30} max={260} step={1} digits={0} onChange={(size) => change({ style: { size } })} />
             </Row>
           )}
-          {at !== null && hasFootage(seq) && (draft?.words || writesAt(seq, at)) && <Toggle label="Show the texts of the video too" about="Titles, captions and graphics that are there at this moment" checked={!!draft?.words} onChange={(words) => change({ words })} />}
+          {at !== null && hasFootage(project, seq) && (draft?.words || writesAt(project, seq, at)) && <Toggle label="Show the texts of the video too" about="Titles, captions and graphics that are there at this moment" checked={!!draft?.words} onChange={(words) => change({ words })} />}
         </div>
       </div>
     </Dialog>

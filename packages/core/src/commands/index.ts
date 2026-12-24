@@ -167,16 +167,18 @@ export function runCommand(project: Project, name: string, input: unknown, optio
 function carryOut(project: Project, def: CommandDef, input: unknown, options: RunOptions): CommandResult {
   const wanted = checkedInput(def, input);
   const alone = (wanted as { alone?: boolean } | undefined)?.alone === true;
-  const how = { ...options, name: def.name, alone, noted: def.undoable && !EVERYWHERE.has(def.name) };
-  const done: Edited = { project, notes: [], asides: [] };
+  const how = { ...options, now: options.now ?? Date.now(), name: def.name, alone };
+  const done: Edited = { project, notes: [], asides: [], copied: new Set() };
   const edit = <T>(by: (ctx: CommandContext) => T): T => {
     const { output, ...next } = oneEdit(done.project, by, how);
     done.project = next.project;
     done.notes.push(...next.notes);
     done.asides.push(...next.asides);
+    done.copied = new Set([...done.copied, ...next.copied]);
     return output;
   };
   const output = def.steps ? def.steps({ get project() { return done.project; }, transcripts: options.transcripts ?? {}, notes: done.notes, edit }, wanted) : edit((ctx) => def.run(ctx, wanted));
+  done.project = markWork(project, done.project, { now: how.now, copied: done.copied, work: def.undoable && !EVERYWHERE.has(def.name) });
   const behind = behindNews(project, done.project);
   const [patches, inverse] = patchesBetween(project, done.project);
   return { project: done.project, patches, inverse, output, notes: [...done.notes, ...behind], aside: [...done.asides, ...behind], title: def.title, undoable: def.undoable };
@@ -186,10 +188,12 @@ interface Edited {
   project: Project;
   notes: string[];
   asides: string[];
+  /** Timelines whose clips were taken over from another one. */
+  copied: ReadonlySet<string>;
 }
 
 /** One edit, and all that goes along with it. */
-function oneEdit<T>(project: Project, by: (ctx: CommandContext) => T, { actor = 'human', transcripts = {}, newId = makeId, now = Date.now(), name, alone, noted }: RunOptions & { name: string; alone: boolean; noted: boolean }): Edited & { output: T } {
+function oneEdit<T>(project: Project, by: (ctx: CommandContext) => T, { actor = 'human', transcripts = {}, newId = makeId, now, name, alone }: RunOptions & { name: string; alone: boolean; now: number }): Edited & { output: T } {
   let output!: T;
   let notes: string[] = [];
   let asides: string[] = [];
@@ -214,14 +218,13 @@ function oneEdit<T>(project: Project, by: (ctx: CommandContext) => T, { actor = 
   const spoken = keepOnWords(project, stepped, { actor, newId, now, transcripts, canEdit, ...went });
   notes.push(...spoken.notes);
   const seated = keepSeated(project, spoken.project, { actor, newId, now });
-  const covered = carryCovers(project, carryMarkers(project, carryRemarks(project, seated)));
-  const next = noted ? markWork(project, covered) : covered;
+  const next = carryCovers(project, carryMarkers(project, carryRemarks(project, seated)));
   for (const [id, seq] of Object.entries(next.sequences)) {
     if (seq === project.sequences[id]) continue;
     const problems = checkSequence(seq, next);
     if (problems.length) throw new CommandError(`${name} would have damaged the timeline (${problems[0]}), so nothing was changed.`, 'This is a bug in the editor. Try a different way of making the same edit.');
   }
-  return { project: next, output, notes, asides };
+  return { project: next, output, notes, asides, copied: went.copied };
 }
 
 export interface ToolDefinition {

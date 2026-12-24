@@ -20,9 +20,11 @@ import { markedPart, ownVideoEntries } from '../passage';
 import { copyInShape } from '../shape';
 import { openShorter } from '../shorter/ShorterDialog';
 import { openTable } from '../table/TableDialog';
+import { Step } from '../versions/Step';
 import { expected, updateLabel } from '../versions/update';
 import { openVersions } from '../versions/VersionsDialog';
 import { MAX_ZOOM, MIN_ZOOM } from './geometry';
+import { nameTimeline } from './naming';
 import css from './timeline.module.css';
 import { zoomTo } from './view';
 
@@ -50,6 +52,7 @@ export function Toolbar() {
       <IconButton label={list ? 'Close the list of clips' : 'List every clip, to find one and jump to it'} shortcut="edit.clips" icon={<ListVideo size={15} />} on={list} onClick={() => (list ? setView({ clipList: false }) : findOnTimeline())} />
       <SequencePicker />
       <BackOut />
+      <Step />
       <i />
       {TOOLS.map((t) => <IconButton key={t.id} label={actionOf(`edit.tool-${t.id}`)!.label} shortcut={`edit.tool-${t.id}`} icon={t.icon} on={tool === t.id} onClick={() => setView({ tool: t.id })} />)}
       <i />
@@ -99,6 +102,7 @@ export function sequenceEntries(): MenuEntry[] {
     { label: 'New sequence', icon: <Plus size={14} />, items: ['9:16', '4:5', '1:1', '16:9'].map((aspect) => ({ label: { '9:16': 'Vertical 9:16', '4:5': 'Feed 4:5', '1:1': 'Square 1:1', '16:9': 'Wide 16:9' }[aspect]!, run: () => void run('create_sequence', { name: `Sequence ${all.length + 1}`, aspect }) })) },
     { label: 'Copy into another shape', items: ['9:16', '4:5', '1:1', '16:9'].map((aspect) => ({ label: aspect, run: () => copyInShape(aspect) })) },
     { label: 'Duplicate', run: () => void run('duplicate_sequence', {}) },
+    { label: 'Rename', run: nameTimeline },
     part && { label: 'Marked part as its own video', items: ownVideoEntries(() => [part], () => '') },
     { label: 'Shorter version', run: openShorter },
     { label: dubLabel(seq), run: () => openDub() },

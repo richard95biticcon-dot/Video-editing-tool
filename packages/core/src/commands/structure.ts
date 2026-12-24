@@ -8,7 +8,7 @@ import { areaFor, captionsCovered, placementsFor } from '../safe';
 import { captionsOf } from '../seams';
 import { exactFps } from '../time';
 import { allClips, clipEnd, holdsSequence, sequenceDuration, untie } from '../timeline';
-import type { Marker, Sequence } from '../types';
+import type { Marker, Put, Sequence } from '../types';
 import { clone } from '../util';
 import { freeName, inShape, sameShape } from '../versions';
 import { playInto } from './buses';
@@ -32,6 +32,12 @@ export function copySequence(source: Sequence, newId: (prefix: 'seq' | 'trk' | '
   copy.id = newId('seq');
   copy.createdAt = now;
   forgetRemarks(copy);
+  // What somebody has put where is known in the copy as well.
+  const put: Record<string, Put> = {};
+  const renamed = (old: string, id: string): string => {
+    if (source.put?.[old]) put[id] = { ...source.put[old], taken: true };
+    return id;
+  };
   const ids = new Map<string, string>();
   const renew = (old: string, prefix: 'lnk' | 'grp') => {
     if (!ids.has(old)) ids.set(old, newId(prefix));
@@ -39,9 +45,9 @@ export function copySequence(source: Sequence, newId: (prefix: 'seq' | 'trk' | '
   };
   for (const marker of copy.markers) marker.id = newId('mrk');
   for (const track of copy.tracks) {
-    track.id = newId('trk');
+    track.id = renamed(track.id, newId('trk'));
     for (const clip of track.clips) {
-      clip.id = newId('clp');
+      clip.id = renamed(clip.id, newId('clp'));
       if (clip.linkId) clip.linkId = renew(clip.linkId, 'lnk');
       if (clip.groupId) clip.groupId = renew(clip.groupId, 'grp');
       for (const effect of clip.effects) {
@@ -55,6 +61,8 @@ export function copySequence(source: Sequence, newId: (prefix: 'seq' | 'trk' | '
       }
     }
   }
+  if (Object.keys(put).length) copy.put = put;
+  else delete copy.put;
   return copy;
 }
 
@@ -94,7 +102,8 @@ export function conformFps(seq: Sequence, next: number): void {
 export function addCopy(ctx: CommandContext, source: Sequence, copy: Sequence): void {
   const { sequences, ad } = ctx.project;
   const shape = aspectOf(copy.width, copy.height);
-  Object.assign(copy, { madeFrom: source.id, built: handedOn(source) });
+  Object.assign(copy, { madeFrom: source.id, built: { ...handedOn(source, copy), took: { ...source.edition } } });
+  if (!sameShape(source, copy)) delete copy.put;
   if (copy.variant) Object.assign(copy.variant, { parentId: source.id, aspect: shape });
   sequences[copy.id] = copy;
   const listed = ad.variants.find((v) => v.sequenceId === source.id);

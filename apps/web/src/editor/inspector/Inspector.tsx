@@ -30,7 +30,7 @@ import { SourceSection } from './Source';
 import { SpeedSection } from './Speed';
 import { SplitScreenSection } from './SplitScreen';
 import { TakesSection } from './Takes';
-import { TextSection } from './Text';
+import { GroupText, TextSection } from './Text';
 import { AiSection } from './WithAi';
 
 export function Inspector() {
@@ -84,6 +84,7 @@ function ClipSections({ clips, heard }: Meant) {
   const all = (...kinds: Clip['kind'][]) => clips.every((c) => kinds.includes(c.kind));
   const visible = clips.every((c) => c.kind !== 'audio');
   const footage = clips.every(isMedia);
+  const titles = clips.filter((c) => c.text);
   const nested = useProject((p) => (clips.length === 1 ? p.sequences[clips[0]!.sequenceId ?? ''] : undefined));
   const scene = nested?.scene && nested;
   const drawn = !!scene || all('text') || all('shape') || all('card') || all('solid') || all('caption');
@@ -99,7 +100,7 @@ function ClipSections({ clips, heard }: Meant) {
       {listening && sound}
       {clips.length === 1 && clips[0]!.kind !== 'sequence' && <TakesSection clip={clips[0]!} />}
       {all('video') && <CamerasSection clips={clips} />}
-      {all('text') && <TextSection clips={clips} />}
+      {all('text') ? <TextSection clips={clips} /> : titles.length > 0 && <GroupText clips={titles} />}
       {all('caption') && <><CaptionSection clips={clips} /><CaptionStyleSection clips={clips} /></>}
       {all('shape') && <ShapeSection clips={clips} />}
       {all('card') && <GraphicSection clips={clips} />}

@@ -3,10 +3,12 @@ import { chapterList, chaptersOf, type Asset, type Job } from '@cutroom/core';
 import { z } from 'zod';
 import { askToDelete, olderThan, onDisk, roomOf, type OnDisk } from '../../export/deleting';
 import { exportFolder, sizeInWords, whyNot } from '../../export/facts';
+import { patternFor, useChoice } from '../../export/form';
+import { holders } from '../../export/made';
 import { PRESETS, presetOf } from '../../export/presets';
 import { startExports, unfinished, useKept, useQueue } from '../../export/queue';
 import { lostIn } from '../../export/run';
-import { fileNames, formatOf, partsOf, takesChapters, unavailable } from '../../export/settings';
+import { fileNames, filesFrom, formatOf, hasVersion, nextVersion, partsOf, takesChapters, unavailable } from '../../export/settings';
 import { api, ApiFailure } from '../../lib/api';
 import { ago, bytes, clock, plural } from '../../lib/format';
 import { until } from '../../lib/until';
@@ -112,10 +114,10 @@ export const fileTools = [
       preset: z.enum(presetIds).optional().describe(`Left out: post, one MP4 for every platform. ${PRESETS.filter((p) => p.group !== 'platform').map((p) => `${p.id}: ${p.name}`).join('. ')}.`),
       timeline: z.enum(['xml', 'fcpxml', 'otio', 'edl']).optional().describe('In place of a preset: the timeline as a file of this kind. xml: for Premiere Pro and DaVinci Resolve. fcpxml: for Final Cut Pro, also read by Resolve. otio: OpenTimelineIO. edl: only the cuts, for programs that read nothing else.'),
       captions: z.enum(['picture', 'file', 'both', 'none']).optional().describe('For a video. Left out: in the picture, where there are any. file: what is said, in whole lines, as an .srt file beside the video, which viewers switch on and off. It needs no captions on the timeline. The preset "captions" writes only that file.'),
-      name: z.string().min(1).max(120).optional().describe('The file name without its ending. May hold {sequence}, {project}, {shape}, {size}, {date} and {number}, and for ads {hook} (its number, as H1), {line} (its words), {angle} and {script}. Left out: the name of the sequence.'),
+      name: z.string().min(1).max(120).optional().describe('The file name without its ending. May hold {sequence}, {project}, {shape}, {size}, {date} and {number}, and for ads {hook} (its number, as H1), {line} (its words), {angle} and {script}. Left out: the way the person names the files of this project, or else the name of the sequence.'),
     }),
     title: ({ sequenceIds = [], timeline }) => (sequenceIds.length > 1 ? `Exporting ${sequenceIds.length} ${timeline ? 'timelines' : 'videos'}` : `Exporting the ${timeline ? 'timeline' : 'video'}`),
-    async run({ sequenceIds, preset, timeline, captions, name = '{sequence}' }, { signal }) {
+    async run({ sequenceIds, preset, timeline, captions, name: wish }, { signal }) {
       const settings = { ...presetOf(timeline ? 'edit' : preset ?? 'post').settings, ...(timeline ? { format: timeline } : {}), ...(captions ? { captions } : {}) };
       const format = formatOf(settings.format);
       const impossible = unavailable(format, useApp.getState().settings?.ffmpeg);
@@ -124,13 +126,20 @@ export const fileTools = [
       const check = (sequenceId: string) => (getProject().sequences[sequenceId] ? reviewSequence(getProject(), sequenceId, useProjectStore.getState().transcripts) : []);
       // Files that were just added are still being made ready.
       await until((listen) => useProjectStore.subscribe(listen), () => !ids.some((sequenceId) => check(sequenceId).some((f) => ruleOf(f) === 'importing')), signal);
+      const finished = await api.exports(getProject().id);
       const project = getProject();
       const sequences = ids.map((sequenceId) => {
         const seq = project.sequences[sequenceId];
         if (!seq) throw new ApiFailure('not_found', `There is no sequence "${sequenceId}".`, undefined, 404);
         return seq;
       });
-      const names = fileNames(name, sequences, { project, settings, now: new Date() });
+      const name = wish ?? patternFor(useChoice.getState(), project.id) ?? '{sequence}';
+      const facts = { project, settings, now: new Date() };
+      const there = holders(project.id, useApp.getState().jobs, finished);
+      const again = filesFrom(name, sequences, facts).filter((file) => there.has(file.toLowerCase()));
+      const next = hasVersion(name) && nextVersion(name, (pattern) => filesFrom(pattern, sequences, facts), there);
+      if (next) throw new ApiFailure('conflict', `There is a file with this name already: ${again.join(', ')}.`, `Take name "${next.pattern}". Only when the person wants the new files in the place of the old ones, delete those first with manage_exports.`, 409);
+      const names = fileNames(name, sequences, facts);
       const files = sequences.map((seq, i) => ({ seq, sequenceId: seq.id, settings, name: names[i]!, stop: whyNot(project, seq, format, settings.range, check(seq.id), useProjectStore.getState().transcripts) }));
       const stopped = files.filter((f) => f.stop);
       if (stopped.length) throw new ApiFailure('invalid', stopped.map((f) => `"${f.seq.name}" cannot be exported: ${f.stop}`).join(' '), format.part === 'captions' ? 'transcribe writes down what is said in a recording.' : 'Put that right, or leave it out. check_video says more.', 422);
@@ -138,7 +147,7 @@ export const fileTools = [
       startExports(orders);
       const lost = format.timeline ? [...new Set(ids.flatMap((sequenceId) => lostIn(project, sequenceId, format)))] : [];
       const chapters = takesChapters(format.id) ? sequences.filter((seq) => chaptersOf(seq).length).map((seq) => `\nThe chapters in "${seq.name}", for the person to paste under the video:\n${chapterList(chaptersOf(seq))}`) : [];
-      return `Started: ${orders.map((o) => `${o.name}.${format.ext}`).join(', ')}. The Cutroom window draws them. When it is closed before they are done, they carry on the next time this project is opened. Call get_exports with wait: true to hear when they are done and where they are.${lost.length ? ` Tell the person that this does not come along, because the format cannot hold it: ${lost.join('; ')}.` : ''}${chapters.join('')}`;
+      return `Started: ${orders.map((o) => `${o.name}.${format.ext}`).join(', ')}. The Cutroom window draws them. When it is closed before they are done, they carry on the next time this project is opened. Call get_exports with wait: true to hear when they are done and where they are.${again.length ? ` There is a file called ${again.join(', ')} already, so what is new gets a number at the end of its name.` : ''}${lost.length ? ` Tell the person that this does not come along, because the format cannot hold it: ${lost.join('; ')}.` : ''}${chapters.join('')}`;
     },
   }),
 

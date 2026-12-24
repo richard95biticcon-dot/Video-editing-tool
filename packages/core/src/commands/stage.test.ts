@@ -183,6 +183,7 @@ describe('a closing card', () => {
     e.run('set_clip', { clipIds: [ground.id], fill: GREEN });
     const framed = closing(e).product!;
     expect(framed).toMatchObject({ radius: 36, shadow: { enabled: true }, backdrop: { type: 'none' } });
+    expect(closing(e).ground.name).toBe(`Colour ${GREEN}`);
     // All of the photo has to fit now, not only the bottle.
     const box = roughBox(e.project, e.seq, framed)!;
     const { bottom } = clearOf(e.project, e.seq, ground);
