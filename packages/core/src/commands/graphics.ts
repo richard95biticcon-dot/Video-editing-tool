@@ -12,6 +12,7 @@ import { changeMark, DRAWN, drawnMark, SHAPE_NAMES } from '../drawn';
 import { dresser, keepWords } from '../dress';
 import { hasField, patternAfter } from '../fill';
 import { shotStarts } from '../glimpses';
+import { labelsAmong, seatLabels } from '../labels';
 import { refScale } from '../layout';
 import { inkNew } from '../legible';
 import { misfit, motionPreset, moveFits } from '../motion';
@@ -20,7 +21,7 @@ import { captionsInTheWay, captionWish, clearWidth, placeLook, putCaptions, seat
 import { areaFor, keepSafe } from '../safe';
 import { captionsOf } from '../seams';
 import type { SavedTitle } from '../shelf';
-import { DEFAULT_TEXT_STYLE, SMALL_PRINT, TITLE_PRESETS, mergeStyle, titlePreset, type StyleChanges } from '../textStyles';
+import { DEFAULT_TEXT_STYLE, LOWER_THIRD, SMALL_PRINT, TITLE_PRESETS, mergeStyle, titlePreset, type StyleChanges } from '../textStyles';
 import { framesToSeconds } from '../time';
 import { clearRange, clipEnd, insertClip, removeClip } from '../timeline';
 import { titleStyles } from '../titleStyles';
@@ -346,6 +347,8 @@ export const graphicsCommands = [
       const there = ctx.clip(clip.id);
       if (input.y === undefined) keepOff(ctx, there.clip);
       if (input.y === undefined && !input.follows && input.preset === SMALL_PRINT) atTheFoot(ctx, there.clip, p.y);
+      // Written by hand, a name stands where the names of the others do.
+      if (input.x === undefined && input.y === undefined && !input.follows && input.preset === LOWER_THIRD) seatLabels(ctx.project, ctx.seq, [labelsAmong(ctx.project, ctx.seq, ctx.transcripts, [there.clip])[0] ?? there]);
       if (input.readable ?? !(input.follows || namesColors(input.style))) beRead(ctx, there);
       return ctx.describe(clip.id);
     },

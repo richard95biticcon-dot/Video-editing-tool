@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { inBritish } from './english';
 import { examplesOf } from './examples';
 import { factsOf } from './facts';
-import { asLines, asTerms, bundleIn, isBritish, isInside, makingIn, money, occasionOf, perUse, senseIn } from './known';
+import { asLines, asTerms, bundleIn, dealOf, isBritish, isInside, makingIn, money, occasionOf, perUse, senseIn } from './known';
 import { MUCH } from './testing';
 
 const product = (over: Partial<Product>): Product => ({ ...emptyProduct(), ...over });
@@ -82,6 +82,17 @@ it('works out what one of several costs, when that is less', () => {
   expect(bundleIn('2 for £50', '£20')).toMatchObject({ each: null });
   expect([bundleIn('Two for one', '£20'), bundleIn('Free delivery', '£20')]).toEqual([null, null]);
 });
+
+it.each([
+  ['Free shipping on the first pack until 31 January', 'Free shipping on the first pack', 'Until 31 January'],
+  ['20% off, ends Friday.', '20% off', 'Ends Friday'],
+  ['15% off everything through Sunday', '15% off everything', 'Through Sunday'],
+  ['Two for one, while stocks last', 'Two for one', 'While stocks last'],
+  ['Free shipping through our app', 'Free shipping through our app', null],
+  ['Save $20 if you order by Friday', 'Save $20 if you order by Friday', null],
+  ['Buy two, get one free', 'Buy two, get one free', null],
+  ['', '', null],
+])('takes the end of an offer from the offer, and from nowhere else: %s', (offer, deal, until) => expect(dealOf(offer)).toEqual({ deal, until }));
 
 it('says the terms to somebody', () => {
   expect(asTerms('Returns within 30 days')).toBe("You've got 30 days to send it back.");

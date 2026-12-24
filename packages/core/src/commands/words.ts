@@ -10,6 +10,7 @@ import { firstLine, labelsAmong, labelText, seatLabels } from '../labels';
 import { freeColor, giveTurn, isNumbered, personNamed, sameName, stretchesOf } from '../speakers';
 import { exactFps } from '../time';
 import { chooseNumbers, chooseStrong } from '../strong';
+import { LOWER_THIRD } from '../textStyles';
 import { clipEnd, findClip, sequenceDuration } from '../timeline';
 import { renameShown } from '../together';
 import { correctedWords, timelineWords } from '../transcripts';
@@ -313,7 +314,7 @@ export const wordCommands = [
 
   command({
     name: 'add_name_labels', title: 'Add name labels', group: 'text',
-    description: 'Puts a name label (lower third) on the timeline for each speaker, the first time they speak for long enough to read it and are the one in the picture, clear of the captions and of the app\'s buttons. The labels are ordinary titles. Speakers need names first (name_speaker); the line under the name comes from style_speaker.',
+    description: 'Puts a name label (lower third) on the timeline for each speaker, the first time they speak for long enough to read it and are in the picture. All of them stand at one height above the captions, on the side of the person when others are in the picture, clear of faces and of the app\'s buttons. In upright video the captions go down a little when they leave no room. The labels are ordinary titles. Speakers need names first (name_speaker); the line under the name comes from style_speaker.',
     input: z.object({ speakers: z.array(speaker).max(20).optional().describe('Omit for everybody who has a name and no label yet.'), seconds: z.number().min(1).max(15).default(4) }),
     run(ctx, input) {
       const words = timelineWords(ctx.project, ctx.seq, ctx.transcripts);
@@ -342,14 +343,14 @@ export const wordCommands = [
         }
         const person = personOf(ctx, name);
         const { clipId } = invoke(ctx, addText as never, {
-          text: labelText(person), at: time.start, duration: time.end - time.start, preset: 'lower-third', out: { id: 'fade' },
+          text: labelText(person), at: time.start, duration: time.end - time.start, preset: LOWER_THIRD, x: 0, y: 0, out: { id: 'fade' },
           // Upright video is watched on a phone.
           style: { ...(ctx.seq.height > ctx.seq.width ? { size: 52 } : {}), ...(readsOnLabel(person.color) ? { accent: person.color } : {}) },
         } as never) as { clipId: string };
         made.push({ clipId, speaker: name, start: ctx.seconds(findClip(ctx.seq, clipId)!.clip.start) });
       }
       const labels = made.map(({ clipId }) => findClip(ctx.seq, clipId)!.clip);
-      seatLabels(ctx.project, ctx.seq, labelsAmong(ctx.project, ctx.seq, ctx.transcripts, labels), titles.filter((c) => personNamed(ctx.project, firstLine(c.text!.text))));
+      seatLabels(ctx.project, ctx.seq, labelsAmong(ctx.project, ctx.seq, ctx.transcripts, labels));
       return { labels: made };
     },
   }),

@@ -1,6 +1,7 @@
-import { makeProject, type Project } from '@cutroom/core';
+import { makeClip, makeProject, makeSequence, makeTrack, type Project } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
 import { countWords } from '../../../studios/ads/craft/wording';
+import { staysFrom } from '../stay';
 import { localIdeas, type IdeaGroup } from './ideas';
 import { hasBlank, revealed, secondsFor } from './words';
 
@@ -67,6 +68,16 @@ describe('localIdeas', () => {
     expect(first!.title).toBe('From this video');
     expect(first!.ideas.map((i) => i.text)).toContain('It cost me four thousand dollars in one night');
   });
+});
+
+it('does not let anything new stand on black after the video, or go just before its end', () => {
+  const card = makeClip('solid', { id: 'card', start: 0, duration: 600 });
+  const seq = makeSequence({ id: 'seq', fps: 30, tracks: [makeTrack('video', { id: 'main', role: 'main', clips: [card] })] });
+  // It would take 4.3 seconds to read, and three are left of the closing card.
+  expect(staysFrom(seq, 17, 4.3)).toBe(3);
+  expect(staysFrom(seq, 16.6, 3)).toBeCloseTo(3.4);
+  expect(staysFrom(seq, 12, 3)).toBe(3);
+  expect([staysFrom(seq, 20, 3), staysFrom(seq, 19.6, 3), staysFrom(makeSequence({ id: 'empty' }), 0, 3)]).toEqual([3, 3, 3]);
 });
 
 describe('revealed', () => {

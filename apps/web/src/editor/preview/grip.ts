@@ -1,5 +1,5 @@
 /** Where the handles of a thing stand, and what of a picture can be taken hold of. Only arithmetic. */
-import type { Area, Box, Clip } from '@cutroom/core';
+import { upright, type Area, type Box, type Clip } from '@cutroom/core';
 import { into, turn, type Place } from './trace';
 
 /** In CSS pixels: small things keep a middle to take hold of, and the first and last letters of words and small logos stay free. */
@@ -14,6 +14,14 @@ export function roomAround(box: Box, words = false): Box {
   const [width, height] = [Math.abs(box.width), Math.abs(box.height)];
   const aside = words || width < SMALL;
   return { ...box, width: Math.max(LEAST.width, width + (aside ? ASIDE.width : 0)), height: Math.max(LEAST.height, height + (aside ? ASIDE.height : 0)) };
+}
+
+/** The upright box around all of these, turned ones among them. */
+export function around(boxes: readonly Box[]): Box {
+  const all = boxes.map(upright);
+  const span = (at: 'cx' | 'cy', of: 'width' | 'height') => [Math.min(...all.map((b) => b[at] - b[of] / 2)), Math.max(...all.map((b) => b[at] + b[of] / 2))] as const;
+  const [[left, right], [top, bottom]] = [span('cx', 'width'), span('cy', 'height')];
+  return { cx: (left + right) / 2, cy: (top + bottom) / 2, width: right - left, height: bottom - top, rotation: 0 };
 }
 
 /** A corner or the middle of a side of a turned box: -1, 0 or 1 for left, middle and right, and for top, middle and bottom. */

@@ -114,6 +114,14 @@ describe('the cut on paper', () => {
     expect(e.lastNotes).toEqual([]);
   });
 
+  it('lets the chosen footage begin and end with the clip of its line, to the frame', () => {
+    const e = editor();
+    e.run('set_paper_cut', { lines: [{ assetId: 'ast_tall', ...range(TALL, 1) }, { assetId: 'ast_wide', ...range(WIDE, 2), over: 'ast_still' }, { assetId: 'ast_tall', ...range(TALL, 0) }] });
+    e.run('build_paper_cut', {});
+    const line = e.track('main').clips[1]!;
+    expect(e.track('broll').clips.map((c) => [c.start, clipEnd(c)])).toEqual([[line.start, clipEnd(line)]]);
+  });
+
   it('covers a voice without a picture in the middle of a cut first of all, or says how long the video is black', () => {
     const e = new Editor({ transcripts: { ast_wide: transcript('ast_wide', ...WIDE), ast_voice: transcript('ast_voice', 'This one [0.4] was only recorded with a microphone while we walked through the whole workshop and talked.') } });
     e.project = { ...e.project, assets: { ...e.project.assets, ast_dog: { ...e.project.assets.ast_tall!, id: 'ast_dog', name: 'dog_running.mp4', duration: 3, hasAudio: false } } };

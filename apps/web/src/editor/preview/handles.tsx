@@ -9,7 +9,7 @@ import { useView } from '../../state/view';
 import { writeOnGraphic } from '../inspector/Graphic';
 import { propertyEdits, setProperty, valueNow } from '../properties';
 import { arrange, splitWith } from '../splitScreen';
-import { edgeOf, roomAround, showsAt } from './grip';
+import { around, edgeOf, roomAround, showsAt } from './grip';
 import { MaskBox, maskDrag } from './MaskBox';
 import { OutlinePoints } from './Outline';
 import { onPiece, sceneIn } from './pieces';
@@ -44,6 +44,12 @@ function uncropped(box: Box, crop: Clip['crop']): Box {
 const SEATED = { 'top-left': 'nw', 'top-right': 'ne', 'bottom-left': 'sw', 'bottom-right': 'se' } as const;
 
 const placed = (box: Box): CSSProperties => ({ left: box.cx - Math.abs(box.width) / 2, top: box.cy - Math.abs(box.height) / 2, width: Math.abs(box.width), height: Math.abs(box.height), transform: `rotate(${box.rotation}deg)` });
+
+interface Thing {
+  clip: Clip;
+  /** In CSS pixels. */
+  box: Box;
+}
 
 interface Stage {
   /** Size of the picture on screen, in CSS pixels. */
@@ -93,6 +99,8 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
     const part = asset?.hasAlpha && asset.tones?.subject;
     return !clip || !part || showsAt(uncropped(scaled(box, k), clip.crop), part, clip.transform, p);
   };
+  /** Whether this is inside the frame one sees around it. Around small words that is larger than they are. */
+  const isFramed = ({ box, kind }: DrawnLayer, p: Place): boolean => kind !== 'adjustment' && boxContains(roomAround(scaled(box, k), kind === 'text'), p.x, p.y);
   /** From the top, and what can be seen here before what only has its frame here. */
   const under = (p: Place): DrawnLayer[] => {
     const hits = [...(getPlayer()?.onScreen() ?? layers)].reverse().filter((l) => means(l) && covers(l, p));
@@ -139,15 +147,13 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
     return out;
   };
 
-  const move = (e: Down, clip: Clip, box: Box, click?: () => void) => {
+  const move = (e: Down, things: Thing[], click?: () => void) => {
     const start = at(e);
-    const seats = seatsOf(getProject(), getSequence(), clip).map((seat) => ({ x: (seat.x + 0.5) * width - box.cx, y: (seat.y + 0.5) * height - box.cy }));
-    const x0 = Number(valueNow(clip, 'transform.x'));
-    const y0 = Number(valueNow(clip, 'transform.y'));
-    // Size of the upright rectangle around the turned box, which is what lines up with the frame.
-    const a = Math.abs(Math.cos((box.rotation * Math.PI) / 180));
-    const b = Math.abs(Math.sin((box.rotation * Math.PI) / 180));
-    const half = { x: (Math.abs(box.width) * a + Math.abs(box.height) * b) / 2, y: (Math.abs(box.width) * b + Math.abs(box.height) * a) / 2 };
+    const from = things.map(({ clip }) => ({ id: clip.id, x: Number(valueNow(clip, 'transform.x')), y: Number(valueNow(clip, 'transform.y')) }));
+    // The upright rectangle around them is what lines up with the frame.
+    const box = around(things.map((t) => t.box));
+    const half = { x: box.width / 2, y: box.height / 2 };
+    const seats = things.length > 1 ? [] : seatsOf(getProject(), getSequence(), things[0]!.clip).map((seat) => ({ x: (seat.x + 0.5) * width - box.cx, y: (seat.y + 0.5) * height - box.cy }));
     live(e, (p, event) => {
       let dx = p.x - start.x;
       let dy = p.y - start.y;
@@ -160,8 +166,19 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
       const sx = stick(box.cx + dx, half.x, width, event.altKey || !!seat);
       const sy = stick(box.cy + dy, half.y, height, event.altKey || !!seat);
       setLines({ x: sx.line, y: sy.line });
-      updateGestureMany([...propertyEdits([clip.id], 'transform.x', x0 + (dx + sx.shift) / width), ...propertyEdits([clip.id], 'transform.y', y0 + (dy + sy.shift) / height)]);
+      updateGestureMany(from.flatMap(({ id, x, y }) => [...propertyEdits([id], 'transform.x', x + (dx + sx.shift) / width), ...propertyEdits([id], 'transform.y', y + (dy + sy.shift) / height)]));
     }, click);
+  };
+
+  /** Everything that is selected goes along when one of them is pulled, but a card that fills the frame stays behind what lies on it. */
+  const together = (ids: readonly string[]): Thing[] => {
+    const seq = getSequence();
+    const all = (getPlayer()?.onScreen() ?? layers).flatMap((layer) => {
+      const found = ids.includes(layer.clipId) && layer.kind !== 'adjustment' && layer.kind !== 'caption' ? findClip(seq, layer.clipId) : undefined;
+      const tile = found && tileOf(getProject(), seq, found.clip);
+      return !found || found.track.locked || found.clip.surface || (tile && !tile.small) ? [] : [{ clip: found.clip, box: scaled(layer.box, k), fills: fills(layer) > SHOT }];
+    });
+    return all.some((one) => !one.fills) ? all.filter((one) => !one.fills) : all;
   };
 
   const pivotOf = (clip: Clip, box: Box, [x, y] = [clip.transform.anchorX, clip.transform.anchorY]): Place => {
@@ -278,9 +295,11 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
     clearTimeout(beneath.current);
     const p = at(e);
     const hits = under(p);
-    // What is already selected keeps the drag, so a clip can be moved while something sits on top of it. Its empty edge gives way to what is seen there.
-    const held = hits.find((l) => selection.includes(l.clipId));
-    const current = held && (isSeen(held, p) || fills(hits[0]!) > SHOT) ? held : undefined;
+    const behind = !hits.length || fills(hits[0]!) > SHOT;
+    // What is already selected keeps the drag, so a clip can be moved while something sits on top of it. Its empty edge gives way to what is seen there,
+    // and the room between its letters and its frame only counts where nothing but the shot is behind it.
+    const held = hits.find((l) => selection.includes(l.clipId)) ?? (behind ? chosen.find((l) => isFramed(l, p)) : undefined);
+    const current = held && (behind || isSeen(held, p)) ? held : undefined;
     const target = current ?? hits[0];
     if (!target) {
       select([]);
@@ -289,6 +308,8 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
     if (!current) select([target.clipId], e.shiftKey ? 'add' : 'replace');
     const found = findClip(getSequence(), target.clipId);
     if (!found || found.track.locked) return;
+    // A hand that slips beside what is selected must not move the shot or the card behind it.
+    if (!current && chosen.length && fills(target) > SHOT) return;
     // Another click reaches the layer underneath, unless it is the first half of a double-click.
     const click = () => {
       if (!current) return;
@@ -302,9 +323,11 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
     // Choosing it must not already push it off what it lies on.
     if (corners) return current && dragCorners(e, found.clip.id, corners, null, { width, height }, { click });
     if (overlay !== 'transform') return;
+    const all = together(useProjectStore.getState().selection);
+    if (all.length > 1) return move(e, all, click);
     const tile = tileOf(getProject(), getSequence(), found.clip);
     if (tile && !tile.small) pan(e, tile, click);
-    else move(e, found.clip, scaled(target.box, k), click);
+    else move(e, [{ clip: found.clip, box: scaled(target.box, k) }], click);
   };
 
   const chosen = layers.filter((l) => selection.includes(l.clipId));

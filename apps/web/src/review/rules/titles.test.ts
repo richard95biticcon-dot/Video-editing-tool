@@ -142,11 +142,15 @@ describe('titles', () => {
 
   it('keeps words off faces', () => {
     const { f, id } = film();
-    f.run('delete_clips', { clipIds: f.track('overlay').clips.filter((c) => c.start === 0).map((c) => c.id) });
+    f.run('delete_clips', { clipIds: f.track('overlay').clips.filter((c) => c.id !== id).map((c) => c.id) });
     f.asset('talk', { faces: { interval: 0.5, samples: Array.from({ length: 80 }, () => [{ x: 0.5, y: 0.35, w: 0.5, h: 0.3 }]) } });
-    f.run('set_clip', { clipIds: [id], y: -0.15 });
-    expect(f.found('on-face')).toMatchObject([{ clipIds: [id], fix: {} }]);
-    expect(f.fix('on-face')).toEqual([]);
+    // A box around the words hides the face from everything else, but not from the check.
+    for (const mode of ['none', 'block'] as const) {
+      f.run('set_text', { clipIds: [id], style: { box: { mode, color: '#101010' } } });
+      f.run('set_clip', { clipIds: [id], y: -0.15 });
+      expect(f.found('on-face'), mode).toMatchObject([{ clipIds: [id], fix: {} }]);
+      expect(f.fix('on-face'), mode).toEqual([]);
+    }
     for (const rule of ['on-captions', 'under-buttons', 'on-words']) expect(f.found(rule), rule).toEqual([]);
   });
 

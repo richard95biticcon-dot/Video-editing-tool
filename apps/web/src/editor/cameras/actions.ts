@@ -1,10 +1,12 @@
 /** What the menus and the Inspector offer for recordings of the same event. */
 import { alongside, clipEnd, findClip, knownMatch, ranWith, type Asset, type Clip } from '@cutroom/core';
+import { ensureSubjects } from '../../ai/framing';
 import { lineUp, recordingsIn, sureness } from '../../ai/together';
 import { showError, toast } from '../../state/app';
 import { getProject, getSequence, run, select, useProjectStore } from '../../state/project';
 import { currentFrame } from '../../state/transport';
 import type { MenuEntry } from '../../ui';
+import { startWork } from '../inspector/work';
 import { secondsOf } from '../timeline/view';
 import { openCameras } from './CamerasDialog';
 
@@ -46,10 +48,25 @@ export function camerasOf(clip: Clip): Camera[] {
   return cameras.length > 1 ? cameras : [];
 }
 
-/** Shows another camera for whole clips, or only from a frame on. */
+/** Shows another camera for whole clips, or only from a frame on. The change is there at once; where nobody has looked for faces yet, the picture goes to them afterwards. */
 export function showCamera(assetId: string, clipIds: string[], from?: number): void {
-  const done = run('show_camera', { assetId, clipIds, ...(from === undefined ? {} : { from: secondsOf(from) }) });
-  if (done?.output.clipIds.length && useProjectStore.getState().selection.length) select(done.output.clipIds);
+  const how = { group: `camera ${Date.now()}`, groupTitle: 'Show another camera' };
+  const done = run('show_camera', { assetId, clipIds, ...(from === undefined ? {} : { from: secondsOf(from) }) }, how);
+  if (!done?.output.clipIds.length) return;
+  if (useProjectStore.getState().selection.length) select(done.output.clipIds);
+  const { inTheMiddle: middle } = done.output;
+  if (!middle) return;
+  const seq = getSequence();
+  toast(`Looking for whoever is in "${getProject().assets[assetId]!.name}"`, { detail: 'The shot shows the middle of its picture until then. After that it goes with whoever speaks.' });
+  startWork(`camera ${assetId} ${middle[0]!}`, async (signal) => {
+    await ensureSubjects(seq, middle, signal);
+    for (const id of middle) {
+      const place = getProject().sequences[seq.id];
+      const clip = place && findClip(place, id)?.clip;
+      // It may be gone by then, or show somebody else.
+      if (clip?.assetId === assetId) run('auto_reframe', { clipIds: [id], zoom: Math.min(3, Math.max(1, clip.transform.scale)) }, { ...how, on: seq.id });
+    }
+  });
 }
 
 /** The recordings that these clips come from, and those that are known to have run with them. */

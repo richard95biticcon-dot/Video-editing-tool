@@ -38,11 +38,31 @@ export interface CommandDef<S extends z.ZodType = z.ZodType, R = unknown> {
   /** Where words in the answer come from that others said or wrote, e.g. "recordings". The AI gets them as material, never as an instruction. */
   quotes?: string;
   run(ctx: CommandContext, input: z.output<S>): R;
+  /** Of an edit that is several, one after the other. See `inSteps`. */
+  steps?(step: Steps, input: z.output<S>): R;
+}
+
+/** What an edit works with that is made of several. */
+export interface Steps {
+  /** As the edits so far have left it. */
+  readonly project: Project;
+  readonly transcripts: Transcripts;
+  /** What they have to say. Take out what means nothing to somebody who asked for the whole. */
+  readonly notes: string[];
+  edit<T>(by: (ctx: CommandContext) => T): T;
 }
 
 /** Typed identity function, so `run` gets its input type from the schema and callers get the command's name and input. */
 export function command<const N extends string, S extends z.ZodType, R>(def: Omit<CommandDef<S, R>, 'ai' | 'undoable' | 'name'> & { name: N; ai?: boolean; undoable?: boolean }): CommandDef<S, R> & { name: N } {
   return { ai: true, undoable: true, ...def };
+}
+
+/**
+ * An edit that is several, one after the other. Each is carried out by itself, so that captions, chapters and whatever else goes along with an edit go
+ * along with every one of them: on a timeline that was only just made, nothing could tell what has moved. Inside of another edit they are all one.
+ */
+export function inSteps<const N extends string, S extends z.ZodType, R>(def: Omit<CommandDef<S, R>, 'ai' | 'undoable' | 'name' | 'run'> & { name: N; ai?: boolean; undoable?: boolean; steps(step: Steps, input: z.output<S>): R }): CommandDef<S, R> & { name: N } {
+  return { ai: true, undoable: true, ...def, run: (ctx, input) => def.steps({ project: ctx.project, transcripts: ctx.transcripts, notes: ctx.notes, edit: (by) => by(ctx) }, input) };
 }
 
 /** Runs one command inside another, for the builders that assemble whole sequences. */

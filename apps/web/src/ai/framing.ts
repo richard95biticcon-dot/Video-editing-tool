@@ -1,5 +1,5 @@
 /** Keeps people in the picture: finds out where they are and who they are, then frames them. */
-import { allClips, clipSource, shareInSight, type CommandInput, type Sequence } from '@cutroom/core';
+import { allClips, alongside, clipEnd, clipSource, framesToSeconds, knownMatch, shareInSight, type CommandInput, type Sequence } from '@cutroom/core';
 import { getProject, getSequence, run } from '../state/project';
 import { ensureFaces, measure } from './actions';
 import type { How } from './sound';
@@ -17,6 +17,24 @@ export async function ensureSubjects(seq: Sequence, clipIds?: readonly string[],
   const faceless = ids.flatMap((id) => getProject().assets[id] ?? []).filter((a) => a.status === 'ready' && a.duration <= WATCHED && !a.worth?.along && !a.faces?.samples.some((found) => found.length) && shareInSight(a, seq) < 0.98);
   // Without it, such a shot only shows its middle.
   await Promise.all(faceless.map(({ id }) => measure(id, ['worth'], signal).catch(() => signal?.throwIfAborted())));
+}
+
+/** The same for what another camera filmed while clips are there, before it is shown in them. Only where a part of its picture stays out of sight. */
+export async function ensureOther({ assetId, clipIds, from = 0, to = Infinity }: CommandInput<'show_camera'>, seq: Sequence, signal?: AbortSignal): Promise<void> {
+  const project = getProject();
+  const camera = project.assets[assetId];
+  const cut = !!camera && shareInSight(camera, seq) < 0.98;
+  const seconds = (frame: number) => framesToSeconds(frame, seq.fps);
+  const ranges = allClips(seq).flatMap(({ clip }) => {
+    if (!camera || clip.kind !== 'video' || !clip.assetId || (clipIds ? !clipIds.includes(clip.id) : seconds(clipEnd(clip)) <= from || seconds(clip.start) >= to)) return [];
+    const { crop: { left, right, top, bottom }, transform: { scale } } = clip;
+    const match = cut || scale > 1.02 || left + right + top + bottom > 0.02 ? knownMatch(project, clip.assetId, assetId) : undefined;
+    const there = match && alongside(clip, clip, match, camera.duration, seq.fps);
+    return there ? [clipSource(there, seq.fps)] : [];
+  });
+  if (!ranges.length) return;
+  await ensureFaces([assetId], signal, () => ranges);
+  await ensureWho([assetId], signal);
 }
 
 /** Keeps people in the picture by panning with them, and where nobody is seen what moves. Without clip ids: every video on the open sequence. */

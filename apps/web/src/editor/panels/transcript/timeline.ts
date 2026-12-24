@@ -4,7 +4,9 @@ import { useDeferredValue, useMemo, useRef } from 'react';
 import { cleanly } from '../../../ai/shots';
 import { run, runTogether, useProject, useProjectStore } from '../../../state/project';
 import { currentSeconds, seekSeconds, useTransport } from '../../../state/transport';
+import { tellStillSaid } from './elsewhere';
 import type { Span, SpokenWord } from './text';
+import { refsOf } from './voices';
 import type { Clock } from './Words';
 
 export const timelineClock: Clock = { now: currentSeconds, playing: () => useTransport.getState().playing, subscribe: (listener) => useTransport.subscribe(listener) };
@@ -37,7 +39,9 @@ export function placesOf(seq: Sequence): Map<string, Range> {
 /** Cuts words out, with the breath that belongs to them, and shows the place. */
 export function cutWords(words: readonly SpokenWord[], span: Span, places: ReadonlyMap<string, Range>): boolean {
   const range = cleanly([cutOf(words, span, places)])[0]!;
+  const said = refsOf(words, span);
   if (!runTogether(span.from === span.to ? 'Cut out a word' : `Cut out ${span.to - span.from + 1} words`, (o) => run('delete_ranges', { ranges: [range] }, o))) return false;
   if (!useTransport.getState().playing) seekSeconds(range.start);
+  tellStillSaid(said);
   return true;
 }

@@ -5,6 +5,7 @@ import { clearSpot, COVERS_MORE, standsBadly, takenBy } from '../clearPlace';
 import { refitMark } from '../drawn';
 import { clipSource, facesKnown } from '../faces';
 import { scenesOf, type Scene } from '../floor';
+import { labelsAmong, seatLabels } from '../labels';
 import { goWithIt, wayOfWhatMoves } from '../moving';
 import { coverOverflow } from '../reframe';
 import { captionWish, clearHeight, putCaptions, seatCaptions, wishIn } from '../captionSeat';
@@ -59,15 +60,29 @@ function recrop(clip: Clip, asset: Asset, seq: Sequence, was: Frame, scenes: Ret
 /** A place that is this much better than the one something had is worth leaving that, although it was no better in the other shape. */
 const MUCH_BETTER = 0.2;
 
+const stays = ({ keyframes }: Clip): boolean => AXES.every((axis) => !keyframes[`transform.${axis}`]?.length);
+
+/** Left between the edge of the frame and what would have hung over it, as a part of the width. */
+const EDGE = 0.02;
+/** How far something hangs over the left edge of the frame, below zero, or over the right one, as a part of the width. */
+function hangsOver(project: Project, seq: Sequence, clip: Clip): number {
+  const taken = takenBy(project, seq, clip);
+  if (!taken || taken.width > seq.width) return 0;
+  return (Math.min(0, taken.cx - taken.width / 2) + Math.max(0, taken.cx + taken.width / 2 - seq.width)) / seq.width;
+}
+
 /**
  * Titles and graphics lie on more in one shape than in the other: a photo shows another part of itself there, and everything takes up more of a lower
- * frame. What comes back finds another place for them then. Stickers belong on what they are on.
+ * or a narrower frame. What comes back finds another place for them then. Stickers belong on what they are on.
  */
 function holdClear(project: Project, seq: Sequence, clips: readonly Clip[], was: Frame): () => void {
-  const free = clips.filter((c) => (c.text || (c.card && !stickerOf(c.card.template))) && c.enabled && !c.text?.pin && AXES.every((axis) => !c.keyframes[`transform.${axis}`]?.length));
-  const before = free.map((clip) => ({ clip, on: standsBadly(project, { ...seq, width: was.width, height: was.height }, clip) }));
+  const free = clips.filter((c) => (c.text || (c.card && !stickerOf(c.card.template))) && c.enabled && !c.text?.pin && stays(c));
+  const old = { ...seq, width: was.width, height: was.height };
+  const before = free.map((clip) => ({ clip, on: standsBadly(project, old, clip), whole: !hangsOver(project, old, clip) }));
   return () => {
-    for (const { clip, on } of before) {
+    for (const { clip, on, whole } of before) {
+      const over = whole ? hangsOver(project, seq, clip) : 0;
+      if (over) clip.transform.x -= over + Math.sign(over) * EDGE;
       const [taken, now] = [takenBy(project, seq, clip), standsBadly(project, seq, clip)];
       if (!taken || now <= COVERS_MORE) continue;
       const to = clearSpot(project, seq, taken, taken.y, new Set([clip.id]));
@@ -86,6 +101,7 @@ export function refit(ctx: CommandContext, seq: Sequence, clips: readonly Clip[]
   const area = areaFor(ctx.project, seq);
   const { held, settle: settleSeats } = holdSeats(ctx.project, seq, was);
   const settleClear = holdClear(ctx.project, seq, clips.filter((c) => !held.has(c.id)), was);
+  const [low, atRight] = [clips.filter((c) => c.transform.y > 0 && stays(c)), new Set(clips.filter((c) => c.transform.x > 0.05).map((c) => c.id))];
   const settle = refitParts(ctx, seq, clips, was);
   const settleFront = holdBehind(ctx.project, seq);
   const captions = captionsOf(seq);
@@ -115,6 +131,8 @@ export function refit(ctx: CommandContext, seq: Sequence, clips: readonly Clip[]
   seatCaptions(ctx.project, seq);
   settleSeats();
   settleClear();
+  // The names of people stand in the lower third of every shape, on the side they were on.
+  seatLabels(ctx.project, seq, labelsAmong(ctx.project, seq, ctx.transcripts, low).map((l) => ({ ...l, right: l.right || atRight.has(l.clip.id) })));
   // A picture shown whole above a sound wave shares the room with it, and that is another room now.
   const wave = clips.find((c) => c.card?.template === 'wave');
   const [back, ...others] = seq.tracks.find((t) => t.role === 'main')?.clips ?? [];

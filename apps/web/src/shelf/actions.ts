@@ -125,7 +125,7 @@ export const captionsIn = (item: ShelfItemOf<'caption'>, title: string, write: (
 export async function addSavedTitle(item: ShelfItemOf<'title'>, words = '', place: Place = { at: currentSeconds() }): Promise<void> {
   let clipId = '';
   const said = (saved: string) => words.trim() || saved;
-  if (await put(item, `Title "${item.name}"`, (act, title) => { clipId = putTitle(act, title, place, said(title.text), staysFrom(place.at, secondsFor(said(title.text)))); })) select([clipId]);
+  if (await put(item, `Title "${item.name}"`, (act, title) => { clipId = putTitle(act, title, place, said(title.text), staysFrom(getSequence(), place.at, secondsFor(said(title.text)))); })) select([clipId]);
 }
 export const restyleTitles = (item: ShelfItemOf<'title'>, clipIds: string[]): Promise<boolean> => put(item, `Title style "${item.name}"`, (act, title) => wearTitle(act, clipIds, title));
 export const setHeadline = (item: ShelfItemOf<'title'>, where: HeadlinePlace): Promise<boolean> => put(item, `${where === 'clip' ? 'Headline' : 'New headlines'} in "${item.name}"`, (act, title) => wearHeadline(act, title, where));

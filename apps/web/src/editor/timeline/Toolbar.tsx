@@ -16,6 +16,7 @@ import { Button, IconButton, Menu, Slider, type MenuEntry } from '../../ui';
 import { addMarker, addTransition, deleteTimeline, remove, split, toggleClosedUp, zoomToFit } from '../actions';
 import { findOnTimeline } from '../goTo';
 import { dubLabel, openDub } from '../dub/work';
+import { markedPart, ownVideoEntries } from '../passage';
 import { copyInShape } from '../shape';
 import { openShorter } from '../shorter/ShorterDialog';
 import { openTable } from '../table/TableDialog';
@@ -90,6 +91,7 @@ export function sequenceEntries(): MenuEntry[] {
   const names = shortNames(ads.map((s) => s.name));
   const others = expected(getProject(), seq).map((v) => v.seq);
   const inside = plain.filter((s) => s.id !== activeId && allClips(s).length > 0 && !holdsSequence(getProject(), s, activeId));
+  const part = markedPart();
   return [
     ...plain.slice(0, 30).map((s) => line(s)),
     ads.length > 0 && { label: `Ad versions (${ads.length})`, items: ads.map((s, i) => line(s, names[i])) },
@@ -97,6 +99,7 @@ export function sequenceEntries(): MenuEntry[] {
     { label: 'New sequence', icon: <Plus size={14} />, items: ['9:16', '4:5', '1:1', '16:9'].map((aspect) => ({ label: { '9:16': 'Vertical 9:16', '4:5': 'Feed 4:5', '1:1': 'Square 1:1', '16:9': 'Wide 16:9' }[aspect]!, run: () => void run('create_sequence', { name: `Sequence ${all.length + 1}`, aspect }) })) },
     { label: 'Copy into another shape', items: ['9:16', '4:5', '1:1', '16:9'].map((aspect) => ({ label: aspect, run: () => copyInShape(aspect) })) },
     { label: 'Duplicate', run: () => void run('duplicate_sequence', {}) },
+    part && { label: 'Marked part as its own video', items: ownVideoEntries(() => [part], () => '') },
     { label: 'Shorter version', run: openShorter },
     { label: dubLabel(seq), run: () => openDub() },
     { label: 'Fill from a table', run: () => openTable(seq.id) },

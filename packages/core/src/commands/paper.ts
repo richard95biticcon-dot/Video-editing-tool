@@ -2,8 +2,8 @@
 import { z } from 'zod';
 import { heardOnce } from '../alternates';
 import { ASPECTS, makeSequence, numbered } from '../defaults';
-import { withoutGlimpses } from '../glimpses';
-import { cutaways, cutOf, fitted, goodStart, linesIn, piecesOf, repeatsIn, STUMBLE, type Placed } from '../paper';
+import { shotStarts, withoutGlimpses } from '../glimpses';
+import { cutaways, cutOf, fitted, goodStart, linesIn, onCuts, piecesOf, repeatsIn, STUMBLE, type Placed } from '../paper';
 import { placementsFor } from '../safe';
 import { inOrder, judgeTakes } from '../takes';
 import { exactFps } from '../time';
@@ -107,7 +107,7 @@ function build(ctx: CommandContext, input: z.output<typeof options>, name: strin
   }
   const pictures = laid.filter((c) => c.kind !== 'audio');
   const dark = subtractRanges([{ start: 0, end: at / rate }], pictures);
-  const over = cutaways(placed, footage, at / rate, dark);
+  const over = onCuts(cutaways(placed, footage, at / rate, dark), shotStarts(project, seq).map((frame) => frame / rate), footage);
   for (const { assetId, at: from, seconds } of over) {
     const asset = project.assets[assetId]!;
     // Both ends on a frame, so that nothing flashes up between two of them.

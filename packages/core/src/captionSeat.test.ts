@@ -240,13 +240,11 @@ describe('a name label', () => {
     }
   });
 
-  it('stands above the hair when there is room, and on it rather than on the face or the captions when there is none', () => {
-    const over = (face: FaceBox) => {
+  it('gets room from the captions rather than standing on the hair or the chin', () => {
+    for (const face of [from(0.36, 0.7), from(0.25, 0.74)]) {
       const { e } = labelled(face);
       const clip = e.seq.tracks.flatMap((t) => t.clips).find((c) => c.text)!;
-      return coveredBy(e.project, e.seq, clip, ['hair']).share;
-    };
-    expect(over(from(0.36, 0.7))).toBe(0);
-    expect(over(from(0.25, 0.74))).toBeGreaterThan(0);
+      expect(coveredBy(e.project, e.seq, clip, ['hair', 'chin']).share, JSON.stringify(face)).toBe(0);
+    }
   });
 });

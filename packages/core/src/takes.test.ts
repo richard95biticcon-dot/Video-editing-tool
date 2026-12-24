@@ -3,12 +3,16 @@ import { linesIn, repeatsIn } from './paper';
 import { BROKEN_OFF, FALSE_START, inOrder, judgeTakes, restartsIn, SAID_AGAIN, SAID_BETTER, TO_THE_CREW, type Take } from './takes';
 import type { TranscriptWord } from './types';
 
-/** Lines as they are heard, a second apart. "Ana: text" names the speaker. */
+/** Lines as they are heard, a second apart. "Ana: text" names the speaker, "[0.5]" is a silence of that length. */
 function heard(...lines: string[]): TranscriptWord[] {
   let at = 0;
   return lines.flatMap((line) => {
     const [, speaker, text] = /^(?:(\w+): )?(.*)$/.exec(line)!;
-    const words = text!.split(' ').map((word) => ({ text: word, start: (at += 0.05), end: (at += 0.25), ...(speaker ? { speaker } : {}) }));
+    const words = text!.split(' ').flatMap((word) => {
+      const silence = /^\[([\d.]+)\]$/.exec(word);
+      if (silence) at += Number(silence[1]);
+      return silence ? [] : [{ text: word, start: (at += 0.05), end: (at += 0.25), ...(speaker ? { speaker } : {}) }];
+    });
     at += 1;
     return words;
   });
@@ -33,6 +37,20 @@ describe('takes', () => {
 
   it('leaves a finished sentence alone, even when the next one begins the same', () => {
     expect(verdicts(takes('a', 'I did too.', 'I did too many of them.'))).toEqual(['keep', 'keep']);
+  });
+
+  it('is not misled by a full stop that the transcriber put behind half a line', () => {
+    expect(verdicts(takes('a', 'I keep it in the fridge at work, and at 3 I open one instead of.', 'I keep it in the fridge at work, and at 3 I open one instead of queuing for 10 minutes.'))).toEqual([FALSE_START, 'keep']);
+    expect(verdicts(takes('a', 'Your first pack with free shipping.', 'Your first pack with free shipping until the end of January, the link is below.'))).toEqual([FALSE_START, 'keep']);
+    expect(verdicts(takes('a', 'I have never heard of the.', 'We opened in May.'))).toEqual(['keep', 'keep']);
+  });
+
+  it('hears a slip at the end of a line, and a remark between two goes at one', () => {
+    expect(verdicts(takes('a', 'I drank four coffees a day and [0.5] sorry, again.', 'I drank four coffees a day and I was still tired.'))).toEqual([FALSE_START, 'keep']);
+    expect(verdicts(takes('a', 'My barista hates this can, and here is why.', 'No, that was too fast.', 'My barista hates this can, and here is why.'))).toEqual([SAID_AGAIN, TO_THE_CREW, 'keep']);
+    // Anywhere else it is what somebody has to say.
+    expect(verdicts(takes('a', 'They wanted it in a week.', 'No, that was too fast.', 'So we took a month for it.'))).toEqual(['keep', 'keep', 'keep']);
+    expect(verdicts(takes('a', 'I told her that I was sorry.', 'I told her that I was leaving for good.'))).toEqual(['keep', 'keep']);
   });
 
   it('does not take a list for repeats', () => {

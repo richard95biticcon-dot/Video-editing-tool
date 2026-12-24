@@ -1,4 +1,4 @@
-import { makeAsset, makeProject, makeSequence, runCommand, type CommandInput, type CommandName, type CommandOutput, type Project } from '@cutroom/core';
+import { makeAsset, makeProject, makeSequence, overlap, roughBox, runCommand, type CommandInput, type CommandName, type CommandOutput, type Project } from '@cutroom/core';
 import { expect, it } from 'vitest';
 import { reviewSequence } from '../../../review/check';
 import { COMBINATIONS, LOGO, SHAPES, type Act } from './build';
@@ -15,6 +15,38 @@ const project = (width: number, height: number): Project => {
   });
   return { ...plain, brand: { ...plain.brand, logoAssetId: 'two' }, ad: { ...plain.ad, product: { ...plain.ad.product, imageAssetIds: ['two'] } } };
 };
+
+/** What an element for the offer is made of, on a timeline of this shape. */
+function made(id: string, offer: string, width: number, height: number) {
+  let now = project(width, height);
+  now = { ...now, ad: { ...now.ad, product: { ...now.ad.product, offer, price: '$3.49' } } };
+  const act: Act = <N extends CommandName>(name: N, input: CommandInput<N>) => {
+    const result = runCommand(now, name, input);
+    now = result.project;
+    return result.output as CommandOutput<N>;
+  };
+  const ids = COMBINATIONS.find((e) => e.id === id)!.build(act, { at: 0, seconds: 3 }, now, []);
+  const seq = now.sequences.seq!;
+  const clips = ids.map((one) => seq.tracks.flatMap((t) => t.clips).find((c) => c.id === one)!);
+  return { texts: clips.flatMap((c) => c.text?.text ?? []), boxes: clips.map((c) => roughBox(now, seq, c)!) };
+}
+
+it('promises nothing that the offer does not say', () => {
+  expect(made('offer', 'Free shipping on the first pack until 31 January', 1080, 1920).texts).toEqual(['Free shipping on the first pack', 'Until 31 January']);
+  expect(made('offer', 'Two for one', 1080, 1920).texts).toEqual(['Two for one']);
+  expect(made('countdown-bar', '20% off, ends Friday', 1080, 1920).texts).toEqual(['Ends Friday']);
+  for (const id of ['offer', 'countdown-bar']) expect(made(id, '', 1080, 1920).texts.every((text) => /^\[.+\]$/.test(text))).toBe(true);
+});
+
+it('keeps an offer of any length on its card', () => {
+  for (const offer of ['20% off', 'Free shipping on the first pack until 31 January', 'A second pack of any flavour for half the price, and free shipping for both, for everybody who orders until 31 January']) {
+    for (const [width, height] of [[1080, 1920], [1080, 1350], [1080, 1080], [1920, 1080]] as const) {
+      const [card, ...words] = made('offer', offer, width, height).boxes;
+      for (const box of words) expect(overlap(box, card!), `${offer} at ${width}x${height}`).toBeGreaterThan(0.999);
+      if (words[1]) expect(overlap(words[0]!, words[1])).toBe(0);
+    }
+  }
+});
 
 for (const [width, height] of [[1080, 1920], [1920, 1080], [1080, 1080]] as const) {
   it(`puts every element together at ${width} by ${height}, in order from the lowest`, () => {

@@ -1,6 +1,7 @@
 /** What every camera filmed at the playhead, side by side. Pressing one puts it on screen. */
 import { clipAt, clipEnd, exactFps, ranWith, sameMoment, sourceTimeAt, type Clip } from '@cutroom/core';
 import { useMemo, useState } from 'react';
+import { create } from 'zustand';
 import { Thumb } from '../../kit';
 import { getProject, useProject, useSequence } from '../../state/project';
 import { currentFrame, useTransport } from '../../state/transport';
@@ -43,6 +44,12 @@ function Views({ clips, onlyRest }: { clips: Clip[]; onlyRest: boolean }) {
   );
 }
 
+const Amount = ({ rest, onChange }: { rest: boolean; onChange: (rest: boolean) => void }) => (
+  <Line label="Change">
+    <Segmented label="How much of the shot changes" value={rest ? 'rest' : 'all'} options={[{ value: 'all', label: 'All of it' }, { value: 'rest', label: 'From here on', title: 'From the playhead on' }]} onChange={(value) => onChange(value === 'rest')} />
+  </Line>
+);
+
 /** For selected clips: changes them as a whole, or a single one from the playhead on. */
 export function CamerasSection({ clips }: { clips: Clip[] }) {
   const together = useProject((p) => p.together);
@@ -51,25 +58,26 @@ export function CamerasSection({ clips }: { clips: Clip[] }) {
   return (
     <Section id="cameras" title="Cameras" words="multicam angle several switch" about="What the cameras that were lined up with this one filmed at the same moment" open>
       <Part words="angle switch show"><Views clips={clips} onlyRest={rest && clips.length === 1} /></Part>
-      {clips.length === 1 && (
-        <Line label="Change">
-          <Segmented label="How much of the shot changes" value={rest ? 'rest' : 'all'} options={[{ value: 'all', label: 'All of it' }, { value: 'rest', label: 'From here on', title: 'From the playhead on' }]} onChange={(value) => setRest(value === 'rest')} />
-        </Line>
-      )}
+      {clips.length === 1 && <Amount rest={rest} onChange={setRest} />}
     </Section>
   );
 }
+
+/** Kept while clips are selected and the playhead is elsewhere, because somebody goes on cutting the same way. */
+const useCutting = create<{ rest: boolean }>(() => ({ rest: true }));
 
 /** For the shot at the playhead while nothing is selected. Works during playback, so a talk can be cut while watching it. */
 export function LiveCameras() {
   const together = useProject((p) => p.together);
   const main = useSequence((s) => s.tracks.find((t) => t.role === 'main'));
   const frame = usePlace();
+  const rest = useCutting((s) => s.rest);
   const clip = main && clipAt(main, frame);
   if (!together?.length || !clip || !camerasOf(clip).length) return null;
   return (
-    <Section id="cameras" title="Cameras" words="multicam angle several switch live" about="Press one, also while it plays: the rest of the shot shows that camera" open>
-      <Part words="angle switch show"><Views clips={[clip]} onlyRest /></Part>
+    <Section id="cameras" title="Cameras" words="multicam angle several switch live" about="Press one, also while it plays. It shows in the shot at the playhead, in all of it or from here on" open>
+      <Part words="angle switch show"><Views clips={[clip]} onlyRest={rest} /></Part>
+      <Amount rest={rest} onChange={(on) => useCutting.setState({ rest: on })} />
     </Section>
   );
 }

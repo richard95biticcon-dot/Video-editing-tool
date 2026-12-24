@@ -12,7 +12,7 @@ import { awaitWords, locatePeople } from '../../studios/ads/flow';
 import { findCameras, findPeople, needsCamera, needsFaces } from '../../studios/clips/produce';
 import { awaitTranscripts, ensureBeats } from '../actions';
 import { material, plainly } from '../claude';
-import { ensureSubjects } from '../framing';
+import { ensureOther, ensureSubjects } from '../framing';
 import { ensureLevels } from '../levels';
 import { ensureRhythm } from '../rhythm';
 import { ensureShots } from '../shots';
@@ -92,11 +92,14 @@ const say = () => {};
 
 /** All of it is free. Words that are being written down are waited for, but none are ordered: that can cost money. */
 const BEFORE: Before = {
-  add_captions: heard, cut_words: heard, tighten_speech: heard, pick_out_words: heard, punch_ins: heard,
+  add_captions: heard, tighten_speech: heard, pick_out_words: heard, punch_ins: heard,
+  cut_words: ({ everywhere }, seq, signal) => Promise.all((everywhere ? Object.values(getProject().sequences) : [seq]).map((s) => heard(null, s, signal))),
+  copy_passage: ({ sequenceId }, seq, signal) => heard(null, getProject().sequences[sequenceId ?? ''] ?? seq, signal),
   studio_voice: ({ clipIds }, seq, signal) => ensureLevels(allClips(seq).flatMap(({ clip }) => (clip.assetId && clipIds.includes(clip.id) ? clip.assetId : [])), signal),
   snap_cuts_to_beat: (_, seq, signal) => (seq.id === getSequence().id ? ensureBeats(signal) : Promise.resolve()),
   cut_to_music: ({ shots, songId }, seq, signal) => ensureRhythm([...(songId ? [songId] : musicOn(getProject(), seq).map((m) => m.asset.id)), ...shots.map((s) => s.assetId)], { signal }),
   auto_reframe: ({ clipIds }, seq, signal) => ensureSubjects(seq, clipIds, signal),
+  show_camera: (input, seq, signal) => ensureOther(input, seq, signal),
   add_name_labels: (_, seq, signal) => ensureWho(filmsOn(seq), signal),
   async update_versions({ from, to }, seq, signal) {
     const { sequences } = getProject();

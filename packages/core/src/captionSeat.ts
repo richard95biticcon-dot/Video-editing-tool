@@ -104,7 +104,11 @@ export function captionPlace(project: Where, seq: Sequence, track: Track, wish =
   const usual = clearHeight(project, seq, style, wish);
   const [from, to] = [(area?.top ?? 0) + half, 1 - (area?.bottom ?? 0) - half];
   if (from >= to) return usual;
-  return tidy(freeHeight(momentsOf(project, seq, track, yielding), { wish: middle(seq, usual), from: from * seq.height, to: to * seq.height, cx: seq.width / 2 }, seq) / seq.height - 0.5);
+  const [moments, cx] = [momentsOf(project, seq, track, yielding), seq.width / 2];
+  const best = tidy(freeHeight(moments, { wish: middle(seq, usual), from: from * seq.height, to: to * seq.height, cx }, seq) / seq.height - 0.5);
+  // The label of a person is there for so short a time that a step to the side would not seem worth it. Captions that have made way for one stay there.
+  const now = track.captionSeat && same(style.y, track.captionSeat.y) && style.y >= from - 0.501 && style.y <= to - 0.499 ? style.y : best;
+  return covering(moments, cx, middle(seq, now)) < covering(moments, cx, middle(seq, best)) - 1e-6 ? now : best;
 }
 
 /** Where all captions stand while one picture fills the frame. */

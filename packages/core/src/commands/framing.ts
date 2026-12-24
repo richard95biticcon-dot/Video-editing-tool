@@ -8,11 +8,12 @@ import { goWithIt, wayOfWhatMoves } from '../moving';
 import { coverOverflow, reframe } from '../reframe';
 import { freeCaptions, seatCaptions } from '../captionSeat';
 import { pieceFor, sharers, whatMatters } from '../splitScreen';
+import { framesToSeconds } from '../time';
 import { clipEnd, splitClip, withPartners, type ClipLocation } from '../timeline';
 import { timelineWords, type TimelineWord } from '../transcripts';
 import type { Asset, Clip, Sequence, Track } from '../types';
 import { firstAbove } from '../util';
-import { whoIsIn } from '../who';
+import { whoIsIn, type Who } from '../who';
 import { command, CommandError, type CommandContext } from './define';
 import { dropOver, inTwoParts } from './pieces';
 import { holdHeadlines } from './seam';
@@ -113,6 +114,42 @@ export function follow(clip: Clip, asset: Asset, seq: Sequence, scenes: readonly
   const way = wayOfWhatMoves(clip, asset, seq, zoom);
   if (way) goWithIt(clip, way);
   return way !== null;
+}
+
+/** Where a camera that is left running has somebody all the time, for a moment at which nobody has looked: whoever speaks most, or the only one it shows. */
+function usually({ angles: [angle, another] }: Who, clip: Clip, words: readonly TimelineWord[], fps: number): Scene[] {
+  const people = angle && !another ? angle.people : [];
+  const [start, end] = [framesToSeconds(clip.start, fps), framesToSeconds(clipEnd(clip), fps)];
+  const said = (name: string | null) => words.reduce((sum, w) => (name && w.speaker === name && w.start < end && w.end > start ? sum + w.end - w.start : sum), 0);
+  const [first, second] = people.map((face) => ({ face, said: said(face.name) })).sort((a, b) => b.said - a.said);
+  if (!first || (second && first.said <= second.said)) return [];
+  const { x, y, w, h } = first.face;
+  return [{ start: clip.start, end: clipEnd(clip), people: 1, seen: [{ frame: clip.start, faces: [{ x, y, w, h }] }] }];
+}
+
+/** Whether only a part of its picture is in sight, so that it matters which. */
+function showsPart({ fit, crop, transform }: Clip, asset: Asset, seq: Sequence): boolean {
+  const { x, y } = coverOverflow(asset, seq, transform.scale);
+  return fit === 'cover' ? Math.max(x, y) > 1.02 : crop.left + crop.right + crop.top + crop.bottom > 0.02;
+}
+
+/**
+ * Frames shots that show another camera now, where people are somewhere else in the picture: whoever speaks, as near as before. `full` are those that fill
+ * the frame. Gives the shots that show their middle, because nobody has looked for people there yet.
+ */
+export function frameOthers(ctx: CommandContext, clips: readonly Clip[], full: ReadonlySet<string>): Clip[] {
+  const { seq } = ctx;
+  const words = timelineWords(ctx.project, seq, ctx.transcripts);
+  const [rests, heard] = [restsBetween(ctx, words), voicesAt(ctx, words)];
+  return clips.filter((clip) => {
+    const asset = ctx.asset(clip.assetId!);
+    const known = facesKnown(asset, [clipSource(clip, ctx.fps)]);
+    if (!full.has(clip.id)) return !known && showsPart(clip, asset, seq);
+    const who = whoIsIn(ctx.project, asset.id, ctx.transcripts);
+    const scenes = known ? scenesOf([clip], asset, ctx.fps, { names: who.names, calm: calmly(ctx, [clip], rests), ...(heard ? { heard } : {}) }) : [];
+    const seen = scenes.some((s) => s.seen.some(({ faces }) => faces.length));
+    return !follow(clip, asset, seq, seen ? scenes : usually(who, clip, words, ctx.fps), clip.transform.scale) && !known && showsPart(clip, asset, seq);
+  });
 }
 
 export const framingCommands = [

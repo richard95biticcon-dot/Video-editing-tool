@@ -4,12 +4,15 @@ import type { Match } from '../align';
 import { frameLike } from '../cameras';
 import { isKeptClosed } from '../closed';
 import { makeClip, makeSequence, numbered } from '../defaults';
+import { GLIMPSE } from '../glimpses';
+import { pictureSize, showInstead, standsAlone } from '../splitScreen';
 import { exactFps } from '../time';
 import { clipEnd, insertClip, isFree, removeClip, sourceSpan, splitClip, trimHead, withPartners, type ClipLocation } from '../timeline';
 import { alongside, knownMatch, noteShown, noteTogether, ranWith } from '../together';
 import type { Asset, Clip, Ran, Track, TrackRole } from '../types';
 import { clone } from '../util';
 import { command, CommandError, type CommandContext } from './define';
+import { frameOthers } from './framing';
 import { at } from './schemas';
 
 const pace = z.number().min(0.9).max(1.1).default(1).describe('Seconds of the first recording that go by in one second of this one.');
@@ -214,7 +217,7 @@ export const cameraCommands = [
 
   command({
     name: 'show_camera', title: 'Show another camera', group: 'edit',
-    description: 'Shows what another camera filmed at the same moment, for whole clips (clipIds) or for a stretch of time (from, to). Sound, timing and everything else stay as they are. Only for recordings that were lined up by their sound, which get_timeline lists as "recorded together". Use it to change single shots of a cut between cameras; when someone says "show Ben here", find the camera that shows Ben.',
+    description: 'Shows what another camera filmed at the same moment, for whole clips (clipIds) or for a stretch of time (from, to). Sound, timing and everything else stay as they are, and where only a part of the picture is in sight it goes to whoever speaks in the new one. Only for recordings that were lined up by their sound, which get_timeline lists as "recorded together". Use it to change single shots of a cut between cameras; when someone says "show Ben here", find the camera that shows Ben.',
     input: z.object({
       assetId: z.string().describe('The recording to show.'),
       clipIds: z.array(z.string()).min(1).optional(),
@@ -224,14 +227,14 @@ export const cameraCommands = [
     run(ctx, { assetId, clipIds, from, to }) {
       const camera = ctx.asset(assetId);
       if (camera.kind !== 'video') throw new CommandError(`"${camera.name}" has no picture.`);
-      const [start, end] = [from === undefined ? 0 : ctx.frames(from), to === undefined ? Infinity : ctx.frames(to)];
+      const [start, end, brief] = [from === undefined ? 0 : ctx.frames(from), to === undefined ? Infinity : ctx.frames(to), ctx.frames(GLIMPSE)];
       if (!clipIds && from === undefined && to === undefined) throw new CommandError('Nothing says where.', 'Give clipIds, or from and to.');
       const event = ranWith(ctx.project, assetId);
       const target = event.find((r) => r.assetId === assetId);
       const chosen = ctx.seq.tracks.filter((t) => t.kind === 'video' && (clipIds || ctx.canEdit(t))).flatMap((t) => t.clips.filter((c) => c.kind === 'video' && (clipIds ? clipIds.includes(c.id) : event.some((r) => r.assetId === c.assetId)) && c.start < end && clipEnd(c) > start));
       if (!target || !chosen.length) throw new CommandError(target ? 'Nothing there was filmed together with it.' : `"${camera.name}" has not been lined up with other recordings.`, 'Line the recordings up by their sound first.');
       const shown: string[] = [];
-      const missing = new Set<string>();
+      const [missing, full] = [new Set<string>(), new Set<string>()];
       for (const { id } of chosen) {
         const place = ctx.clip(id);
         let { clip } = place;
@@ -243,7 +246,9 @@ export const cameraCommands = [
         if (own === target) continue;
         // It may have run for only a part of this clip.
         const there = alongside(clip, clip, knownMatch(ctx.project, own.assetId, assetId)!, camera.duration, ctx.fps);
-        const [first, last] = [Math.max(clip.start, start, there?.start ?? Infinity), Math.min(clipEnd(clip), end, there ? clipEnd(there) : 0)];
+        // What a cut would leave of the other picture for less than a moment only flashes up.
+        const [begins, ends] = [start - clip.start < brief ? clip.start : start, clipEnd(clip) - end < brief ? clipEnd(clip) : end];
+        const [first, last] = [Math.max(begins, there?.start ?? Infinity), Math.min(ends, there ? clipEnd(there) : 0)];
         if (last <= first) {
           missing.add(clip.name);
           continue;
@@ -252,13 +257,19 @@ export const cameraCommands = [
         if (first > clip.start) clip = cutLinked(ctx, place, first);
         if (!clip.audio.muted && ctx.project.assets[own.assetId]?.hasAudio) keepSound(ctx, clip);
         const { sourceIn, speed, ramp, preservePitch } = alongside(clip, clip, knownMatch(ctx.project, own.assetId, assetId)!, camera.duration, ctx.fps)!;
+        const frame = showInstead(ctx.project, ctx.seq, clip, true);
+        if (clip.fit === 'cover' && standsAlone(clip, pictureSize(ctx.project, clip)!, ctx.seq)) full.add(clip.id);
         Object.assign(clip, { assetId, name: camera.name, sourceIn, speed, preservePitch, ...(ramp ? { ramp } : {}) });
         onPicture(clip, camera);
+        frame();
         shown.push(clip.id);
       }
+      const middle = frameOthers(ctx, shown.map((id) => ctx.clip(id).clip), full).map((c) => c.id);
       if (missing.size) ctx.note(`"${camera.name}" did not run during ${listed([...missing].map((name) => `"${name}"`))}, so that part stayed.`);
       if (!shown.length && !missing.size) ctx.note(`"${camera.name}" is what is shown there already.`);
-      return { clipIds: shown };
+      // For people the page looks for them by itself, and frames the shot when it is done.
+      if (middle.length && ctx.actor === 'ai') ctx.note(`Nobody has looked yet for faces in what these show now, so they show the middle of the picture: ${middle.join(', ')}. analyze_media with "people" looks for them, auto_reframe then moves the picture to them.`);
+      return { clipIds: shown, ...(middle.length ? { inTheMiddle: middle } : {}) };
     },
   }),
 ];

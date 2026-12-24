@@ -70,7 +70,7 @@ function show(page: ProductPage, over: Partial<Reading> = {}): void {
     pictures: page.images.slice(0, 40).map((url, i) => ({ url, on: i < PICKED_FIRST })),
     ...over,
     // What the person has typed stands until they say otherwise.
-    facts: facts.map((f) => ({ ...f, on: !alreadyThere(product, f).replaces })),
+    facts: facts.map((f) => ({ ...f, on: f.on && !alreadyThere(product, f).replaces })),
   });
 }
 

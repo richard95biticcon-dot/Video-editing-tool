@@ -2,7 +2,8 @@
  * Shapes, and ready combinations of several clips. Each one is a function that only uses commands, so the same function
  * draws the card on a made-up project and puts the thing on the real timeline.
  */
-import { areaFor, brandStyle, emptyBrand, readableOn, type BrandKit, type CommandInput, type CommandName, type CommandOutput, type Project, type SplitLayout, type StyleChanges } from '@cutroom/core';
+import { areaFor, brandStyle, DEFAULT_TEXT_STYLE, emptyBrand, mergeStyle, readableOn, refScale, titlePreset, titleSize, type BrandKit, type CommandInput, type CommandName, type CommandOutput, type Project, type Sequence, type SplitLayout, type StyleChanges } from '@cutroom/core';
+import { dealOf } from '../../../studios/ads/craft/known';
 
 export type Act = <N extends CommandName>(name: N, input: CommandInput<N>) => CommandOutput<N>;
 
@@ -66,7 +67,7 @@ function given(project: Project) {
   const seq = sequences[activeSequenceId]!;
   const { width, height } = seq;
   const covered = areaFor(project, seq);
-  return { brand, product: ad.product, light, dark, accent, width, height, tall: height >= width, top: (covered?.top ?? 0) - 0.5, bottom: 0.5 - (covered?.bottom ?? 0) };
+  return { brand, product: ad.product, light, dark, accent, seq, width, height, tall: height >= width, top: (covered?.top ?? 0) - 0.5, bottom: 0.5 - (covered?.bottom ?? 0) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -95,17 +96,29 @@ type TextInput = CommandInput<'add_text'>;
 /** Letters. What people wrote about their product can be a whole page. */
 const LONGEST = 160;
 
-/** Writes one text in the brand's look. The style given here goes over the brand's. */
-function write(act: Act, brand: BrandKit, spot: Spot, preset: TextInput['preset'] & string, text: string, { style = {}, ...more }: Partial<TextInput>): string {
+type Preset = TextInput['preset'] & string;
+/** The brand's look of a text. The style given here goes over it. */
+function dressed(brand: BrandKit, preset: Preset, style: StyleChanges = {}): StyleChanges {
   const own = brandStyle(preset, brand);
-  const both: StyleChanges = { ...own, ...style, ...(own.box || style.box ? { box: { ...own.box, ...style.box } } : {}) };
-  return act('add_text', { text: text.slice(0, LONGEST), preset, at: spot.at, duration: spot.seconds, style: both, loop: null, ...more } as TextInput).clipId;
+  return { ...own, ...style, ...(own.box || style.box ? { box: { ...own.box, ...style.box } } : {}) };
 }
+
+/** Writes one text in the brand's look. */
+const write = (act: Act, brand: BrandKit, spot: Spot, preset: Preset, text: string, { style, ...more }: Partial<TextInput>): string =>
+  act('add_text', { text: text.slice(0, LONGEST), preset, at: spot.at, duration: spot.seconds, style: dressed(brand, preset, style as StyleChanges), loop: null, ...more } as TextInput).clipId;
+
+interface Line { preset: Preset; text: string; width: number; style: StyleChanges }
+/** How much of the height of the frame such a text takes up. */
+const heightOf = (seq: Sequence, brand: BrandKit, { preset, text, width, style }: Line): number =>
+  titleSize({ text: { text: text.slice(0, LONGEST), width, style: mergeStyle(mergeStyle(DEFAULT_TEXT_STYLE, titlePreset(preset).style), dressed(brand, preset, style)) } }, seq).height / seq.height;
 
 const panel = (act: Act, { at, seconds }: Spot, more: Partial<ShapeInput>): string => act('add_shape', { shape: 'rect', at, duration: seconds, in: { id: 'fade' }, ...more } as ShapeInput).clipId;
 
 const FLAT = { shadow: { enabled: false } } as const;
 const BOXLESS = { ...FLAT, box: { mode: 'none' } } as const;
+
+/** Nobody makes up an offer or its end: on an ad it would be a promise. The check goes on asking until the brackets are gone. */
+const TO_FILL_IN = { deal: '[20% off]', until: '[Until Sunday]' };
 
 /** A short fact from the product, or a word that asks to be replaced. Long ones would break the layout. */
 const short = (texts: string[], count: number, instead: string[]): string[] => {
@@ -141,17 +154,29 @@ export const COMBINATIONS: Element[] = [
     },
   },
   {
-    id: 'offer', name: 'Offer card', about: 'The deal in big letters, and until when.', seconds: 3,
+    id: 'offer', name: 'Offer card', about: 'The deal in big letters, and until when, if your offer says so.', seconds: 3,
     build(act, spot, project) {
-      const { brand, product, accent, tall, bottom } = given(project);
+      const { brand, product, accent, tall, bottom, seq } = given(project);
       const ink = readableOn(accent);
-      const height = tall ? 0.24 : 0.48;
+      const { deal, until } = product.offer.trim() ? dealOf(product.offer) : TO_FILL_IN;
+      const width = tall ? 0.74 : 0.42;
+      const all: Line[] = [
+        { preset: 'stat', text: deal, width, style: { size: deal.length > 14 ? 64 : 124, fill: ink, accent: ink, ...BOXLESS } },
+        ...(until ? [{ preset: 'disclaimer' as const, text: until, width, style: { size: 42, weight: 700, fill: ink, ...BOXLESS } }] : []),
+      ];
+      // The card is as tall as its words, however long the offer is.
+      const [edge, gap] = [72, 24].map((pixels) => (pixels * refScale(seq)) / seq.height) as [number, number];
+      const lines = all.map((line) => ({ line, tall: heightOf(seq, brand, line) }));
+      const height = lines.reduce((sum, l) => sum + l.tall, 0) + gap * (lines.length - 1) + edge * 2;
       // Below the middle, unless the apps write there.
       const y = Math.min(0.08, bottom - height / 2);
+      let top = y - height / 2 + edge;
       return [
         panel(act, spot, { width: tall ? 0.82 : 0.46, height, y, fill: accent, radius: 44, in: { id: 'pop' } }),
-        write(act, brand, spot, 'stat', product.offer || '20% off', { y: y - (tall ? 0.025 : 0.05), width: tall ? 0.74 : 0.42, style: { size: (product.offer || '').length > 14 ? 64 : 124, fill: ink, accent: ink, ...BOXLESS } }),
-        write(act, brand, spot, 'disclaimer', product.price ? `Now ${product.price}` : 'Until Sunday', { y: y + (tall ? 0.07 : 0.16), style: { size: 42, weight: 700, fill: ink, ...BOXLESS } }),
+        ...lines.map(({ line: { preset, text, ...line }, tall: own }) => {
+          top += own + gap;
+          return write(act, brand, spot, preset, text, { ...line, y: top - gap - own / 2 } as Partial<TextInput>);
+        }),
       ];
     },
   },
@@ -170,7 +195,7 @@ export const COMBINATIONS: Element[] = [
   {
     id: 'countdown-bar', name: 'Running out', about: 'A bar that gets shorter until the offer ends.', seconds: 5, rest: 0.4,
     build(act, spot, project) {
-      const { brand, accent, dark, tall, top } = given(project);
+      const { brand, product, accent, dark, tall, top } = given(project);
       const above = tall ? 0.045 : 0.08;
       // The words over it have to stay below the menu of the apps.
       const y = Math.max(tall ? -0.3 : -0.36, top + above + (tall ? 0.02 : 0.034));
@@ -179,7 +204,7 @@ export const COMBINATIONS: Element[] = [
       const left = panel(act, spot, { ...bar, fill: accent });
       act('set_clip', { clipIds: [left], anchorX: 0 });
       act('set_keyframes', { clipId: left, path: 'transform.scaleX', keys: [{ t: 0, v: 1, ease: 'linear' }, { t: spot.seconds, v: 0 }] });
-      return [track, left, write(act, brand, spot, 'badge', 'Offer ends soon', { y: y - above })];
+      return [track, left, write(act, brand, spot, 'badge', dealOf(product.offer).until ?? TO_FILL_IN.until, { y: y - above })];
     },
   },
   {

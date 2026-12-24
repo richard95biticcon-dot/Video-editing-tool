@@ -5,6 +5,7 @@
 import { isFiller } from './captions';
 import type { Transcripts } from './commands/define';
 import { gistOf } from './gist';
+import { GLIMPSE } from './glimpses';
 import { essence, judgeTakes, restartsIn, TO_THE_CREW, type Take, type TakeWord } from './takes';
 import { correctedWords, sentences, wordFinder, type Range } from './transcripts';
 import type { Asset, PaperLine, Project, TranscriptWord } from './types';
@@ -184,6 +185,27 @@ export function cutaways(lines: readonly Placed[], media: readonly Asset[], tota
     if (line) add(asset, line.start, Math.min(roomAt(line), Math.max(2.5, Math.min(LONGEST, line.end - line.start))));
   }
   return out.sort((a, b) => a.at - b.at);
+}
+
+/**
+ * Puts both ends of what lies over the talk on the cut beside them. A line begins with its first word, which is heard a breath after the cut, and in
+ * that breath the speaker would only flash up. `cuts`: the seconds with which another picture begins.
+ */
+export function onCuts(over: readonly Cutaway[], cuts: readonly number[], media: readonly Asset[]): Cutaway[] {
+  const onCut = (at: number): number => {
+    const cut = cuts.reduce((best, c) => (Math.abs(c - at) < Math.abs(best - at) ? c : best), Infinity);
+    return Math.abs(cut - at) < GLIMPSE ? cut : at;
+  };
+  const longest = new Map(media.map((a) => [a.id, a.kind === 'image' ? Infinity : a.duration - 0.1]));
+  const out: Cutaway[] = [];
+  over.forEach((one, i) => {
+    const [last, was] = [out[i - 1], over[i - 1]];
+    // Two that follow each other stay together, also when the first one is too short to reach the cut.
+    const at = last && was && one.at - was.at - was.seconds < 0.02 ? last.at + last.seconds : onCut(one.at);
+    const end = Math.min(onCut(one.at + one.seconds), at + Math.max(one.seconds, longest.get(one.assetId) ?? 0));
+    out.push(end - at < GLIMPSE ? one : { ...one, at, seconds: end - at });
+  });
+  return out;
 }
 
 /** Where in a file to begin: past the moment in which somebody presses the button and lowers the camera. */

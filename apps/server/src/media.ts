@@ -1,5 +1,5 @@
 /** The media side as the rest of the server uses it: entries for things still being made, stored files and copies to send elsewhere. */
-import { makeAsset, makeId, type Asset, type MediaFile, type Project, type Transcript } from '@cutroom/core';
+import { makeAsset, makeId, onVoice, type Asset, type MediaFile, type Project, type Transcript } from '@cutroom/core';
 import { createWriteStream } from 'node:fs';
 import { copyFile, rm, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -97,8 +97,9 @@ export class MediaService implements Media {
   }
 
   async transcript(projectId: string, assetId: string): Promise<Transcript | null> {
-    await this.library.find(projectId, assetId);
-    return readJson<Transcript>(join(this.library.folder(projectId, assetId), TRANSCRIPT));
+    const { asset } = await this.library.find(projectId, assetId);
+    const heard = await readJson<Transcript>(join(this.library.folder(projectId, assetId), TRANSCRIPT));
+    return heard && { ...heard, words: onVoice(heard.words, asset.silences ?? []) };
   }
 
   async setTranscript(projectId: string, assetId: string, transcript: Transcript): Promise<Asset> {

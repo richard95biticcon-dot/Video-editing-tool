@@ -14,10 +14,12 @@ import { Button, Empty, IconButton, Menu, NumberField, Popover, RightClick, Row,
 import { addChapter } from '../actions';
 import { mayTalk } from '../paper/lines';
 import { openPaper } from '../paper/PaperDialog';
+import { ownVideoEntries } from '../passage';
 import { Panel } from './parts';
 import { Bleep } from './transcript/Bleep';
 import { pauseOf, secondsOf } from './transcript/cut';
 import { Differently, Respoken, reword, useRewording, WaitForWords } from './transcript/Differently';
+import { cutEverywhere, videosSaying } from './transcript/elsewhere';
 import { FindBar, useFind } from './transcript/Find';
 import { GetTimelineWords } from './transcript/GetTimelineWords';
 import { useHeard } from './transcript/heard';
@@ -114,9 +116,12 @@ function Script({ project, words, missing }: { project: Project; words: SpokenWo
     const short = span.to - span.from < 20;
     const said = words.slice(span.from, span.to + 1);
     const silenced = said.every((_, i) => bleeped.some((b) => b.from === span.from + i));
+    const everywhere = videosSaying(refsOf(words, span));
     return [
       { label: 'Cut out', shortcut: 'del', tone: 'danger', run: () => cut(span) },
+      everywhere.length > 1 && { label: `Cut out of all ${everywhere.length} videos`, tone: 'danger', run: () => cutEverywhere(refsOf(words, span)) && pick(null) },
       { label: 'Keep only this', run: () => keepOnly(words, span, clips) && pick(null) },
+      { label: 'Make its own video', items: ownVideoEntries(() => [passageOf(words, span, clips)], () => chapterTitle(textOf(words, { from: span.from, to: Math.min(span.from + 24, span.to) })), () => pick(null)) },
       { label: 'Correct the text…', shortcut: 'enter', run: () => view.current?.correct(span) },
       { label: 'Add words after it…', run: () => view.current?.correct({ from: span.to, to: span.to }, true) },
       { label: 'Say it differently…', tone: 'ai', run: () => reword('yes') },
@@ -210,13 +215,18 @@ function play(words: SpokenWord[], { from, to }: Span): void {
   getPlayer()?.play({ from: Math.round(words[from]!.start * fps), to: Math.round(words[to]!.end * fps) });
 }
 
-/** Cuts away everything except these words. False when it could not be done. */
-function keepOnly(words: SpokenWord[], { from, to }: Span, clips: ReadonlyMap<string, Range>): boolean {
+/** The time that these words take, with a breath around them, but nothing of another shot that would only flash up. */
+function passageOf(words: SpokenWord[], { from, to }: Span, clips: ReadonlyMap<string, Range>): Range {
   const length = Math.max(...[...clips.values()].map((c) => c.end));
   const start = Math.max(0, words[from]!.start - 0.1, words[from - 1]?.end ?? 0);
   const end = Math.min(length, words[to]!.end + 0.25, words[to + 1]?.start ?? Infinity);
-  const ranges = cleanly([{ start: 0, end: start }, { start: end, end: length }].filter((r) => r.end - r.start > 0.05));
-  if (!ranges.length || !runTogether('Keep only the selected words', (o) => run('delete_ranges', { ranges }, o))) return false;
+  const around = cleanly([{ start: 0, end: start }, { start: end, end: length }].filter((r) => r.end - r.start > 0.05));
+  return { start: around.find((r) => r.start === 0)?.end ?? 0, end: around.findLast((r) => r.start > 0)?.start ?? length };
+}
+
+/** Cuts away everything except these words. False when it could not be done. */
+function keepOnly(words: SpokenWord[], span: Span, clips: ReadonlyMap<string, Range>): boolean {
+  if (!run('keep_ranges', { ranges: [passageOf(words, span, clips)] })) return false;
   seekSeconds(0);
   return true;
 }

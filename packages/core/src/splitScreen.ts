@@ -481,17 +481,20 @@ export function turnedSplit(look: SplitLook, was: Size, now: Size): SplitLook {
   return { ...look, layout: look.layout === 'stack' ? 'columns' : look.layout === 'columns' ? 'stack' : look.layout };
 }
 
-/** Remembers the part of the frame that a clip has among others. When it shows another file, what comes back puts that picture there. */
-export function showInstead(project: Whole, seq: Sequence, clip: Clip): () => void {
+/**
+ * Remembers the part of the frame that a clip has among others. When it shows another file, what comes back puts that picture there. `camera`: it is
+ * what another one filmed, where people are somewhere else and just as near.
+ */
+export function showInstead(project: Whole, seq: Sequence, clip: Clip, camera = false): () => void {
   const canvas = { width: seq.width, height: seq.height };
   const [size, split] = [pictureSize(project, clip), splitOf(project, seq, clip.id)];
   if (!size || !split || (split.look?.layout === 'corner' && split.parts[0]!.clip.id === clip.id)) return () => {};
-  const [part, edges] = [partOf(clip, size, canvas), edgesOf(clip)];
+  const [part, edges, zoom] = [partOf(clip, size, canvas), edgesOf(clip), camera ? aimOf(clip, size, canvas).zoom : 1];
   return () => {
     const now = pictureSize(project, clip);
     // Of the same shape it is another take or version, and the same part of it is meant.
-    if (!now || Math.abs(now.width * size.height - now.height * size.width) <= Math.max(now.width, now.height)) return;
-    showPiece(clip, now, canvas, { piece: pieceFor(now, canvas, part, whatMatters(project, seq, clip, now, part)), part });
+    if (!now || (!camera && Math.abs(now.width * size.height - now.height * size.width) <= Math.max(now.width, now.height))) return;
+    showPiece(clip, now, canvas, { piece: pieceFor(now, canvas, part, whatMatters(project, seq, clip, now, part, zoom)), part });
     setEdges(clip, edges);
   };
 }

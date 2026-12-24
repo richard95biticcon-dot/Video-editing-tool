@@ -67,15 +67,15 @@ const headOf = (face: Area): Head<Area> => ({
   chin: { x: face.x, y: face.y + ((1 + CHIN) / 2) * face.height, width: face.width * NARROWER, height: face.height * CHIN },
 });
 
-/** The heads that can be seen at a frame, in pixels of the frame. */
-function headsAt(project: Media, seq: Sequence, frame: number, depth = 0): Head<Box>[] {
+/** The heads that can be seen at a frame, in pixels of the frame. `except`: clips that are taken away first, or what is to be moved would hide the face it lies on. */
+function headsAt(project: Media, seq: Sequence, frame: number, except: ReadonlySet<string> = new Set(), depth = 0): Head<Box>[] {
   const frameBox: Box = { cx: seq.width / 2, cy: seq.height / 2, width: seq.width, height: seq.height, rotation: 0 };
   const [found, over]: [Head<Box>[], Box[]] = [[], []];
   for (const { clip: whole } of layersAt(seq, frame)) {
     const { clip, time, inner, place } = insideOf(project, seq, whole, frame, depth);
     const track = project.assets[whole.assetId ?? '']?.faces;
     const heads = inner
-      ? headsAt(project, inner.seq, inner.frame, depth + 1).map(({ face, hair, chin }): Head<Area> => ({ face: partOf(face, inner.seq), hair: hair && partOf(hair, inner.seq), chin: chin && partOf(chin, inner.seq) }))
+      ? headsAt(project, inner.seq, inner.frame, except, depth + 1).map(({ face, hair, chin }): Head<Area> => ({ face: partOf(face, inner.seq), hair: hair && partOf(hair, inner.seq), chin: chin && partOf(chin, inner.seq) }))
       : track ? sampleAt(track, time).map(headOf) : [];
     const own = roughBox(project, seq, clip);
     const window = own && common(upright(own), frameBox);
@@ -86,9 +86,10 @@ function headsAt(project: Media, seq: Sequence, frame: number, depth = 0): Head<
     };
     for (const { face, hair, chin } of heads) {
       const box = seen(face);
-      if (box && box.height >= FAR * seq.height && !over.some((o) => overlap(box, o) > HIDDEN)) found.push({ face: box, hair: seen(hair), chin: seen(chin) });
+      const behind = (o: Box) => overlap(box!, o) * Math.min(box!.width * box!.height, o.width * o.height) > HIDDEN * box!.width * box!.height;
+      if (box && box.height >= FAR * seq.height && !over.some(behind)) found.push({ face: box, hair: seen(hair), chin: seen(chin) });
     }
-    if (hides(clip, project.assets)) over.push(window);
+    if (!except.has(whole.id) && hides(clip, project.assets)) over.push(window);
   }
   return found;
 }
@@ -155,7 +156,7 @@ function piecesAt(project: Pick<Project, 'assets' | 'sequences' | 'brand' | 'ad'
 
 /** What should stay visible at a frame. */
 export function thingsAt(project: Pick<Project, 'assets' | 'sequences' | 'brand' | 'ad'>, seq: Sequence, frame: number, { kinds = SEEN, except = new Set() }: { kinds?: readonly Kind[]; except?: ReadonlySet<string> } = {}): InFrame[] {
-  const heads = headsAt(project, seq, frame).flatMap((head) => (['face', 'hair', 'chin'] as const).flatMap((what): InFrame[] => (head[what] ? [{ what, box: head[what] }] : [])));
+  const heads = headsAt(project, seq, frame, except).flatMap((head) => (['face', 'hair', 'chin'] as const).flatMap((what): InFrame[] => (head[what] ? [{ what, box: head[what] }] : [])));
   return [...heads, ...piecesAt(project, seq, frame, except)].filter((t) => kinds.includes(t.what));
 }
 

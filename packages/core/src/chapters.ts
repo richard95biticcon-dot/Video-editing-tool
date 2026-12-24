@@ -29,10 +29,12 @@ export function chaptersOf(seq: Sequence, { from, to }: { from: number; to: numb
   return first.start < SHORTEST ? [{ ...first, start: 0 }, ...rest] : [{ start: 0, title: OPENING }, first, ...rest];
 }
 
-/** A first name for one that begins where this is said: the first sentence, as far as a line holds it. */
+/** A first name for one that begins where this is said: the first sentence, as far as a line holds it. One that is too long ends where it takes a breath. */
 export function chapterTitle(said: string): string {
   const sentence = /^.*?[.!?…](?=\s|$)/su.exec(said)?.[0] ?? said;
-  return (/^.{1,60}(?=\s|$)/su.exec(sentence)?.[0] ?? sentence.slice(0, 60)).replace(/[\s.,;:!…–—-]+$/u, '');
+  const line = /^.{1,60}(?=\s|$)/su.exec(sentence)?.[0] ?? sentence.slice(0, 60);
+  const breath = line.length < sentence.length ? /^.{16,}(?=[,;:–—]\s)/su.exec(line)?.[0] : undefined;
+  return (breath ?? line).replace(/[\s.,;:!…–—-]+$/u, '');
 }
 
 /** The second that is named for it. A frame or two before a full second still counts as that one. */

@@ -38,7 +38,7 @@ function whereFor(element: Element, place: Place | undefined): Spot {
   if (element.last && !place) return { at: 0, seconds: element.seconds, last: true };
   if (element.at !== undefined && !place) return { at: element.at, seconds: element.seconds };
   if (element.whole) return { at: 0, seconds: lengthOf(getSequence()) || element.seconds, ...(place?.trackId ? { trackId: place.trackId } : {}) };
-  const usual = (at: number) => (element.fills ? element.seconds : staysFrom(at, element.seconds));
+  const usual = (at: number) => (element.fills ? element.seconds : staysFrom(getSequence(), at, element.seconds));
   if (place) return { at: place.at, seconds: usual(place.at), ...(place.trackId ? { trackId: place.trackId } : {}) };
   const { at, duration: wanted } = spot(element.seconds);
   // A part of the timeline that somebody has marked is what they want.

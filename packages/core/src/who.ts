@@ -532,7 +532,8 @@ export function shownAt(project: Known & Pick<Project, 'sequences'>, seq: Sequen
           if (window && holds(window, at.cx, at.cy) && !over.some((o) => holds(o, at.cx, at.cy))) seen.push({ name, x: at.cx, y: at.cy, window });
         }
       }
-      if (box && hides(clip, project.assets)) over.push(upright(box));
+      // Words with a box around them only cover a part of somebody, and may be the label with their name.
+      if (box && !clip.text && hides(clip, project.assets)) over.push(upright(box));
     }
     return seen;
   };

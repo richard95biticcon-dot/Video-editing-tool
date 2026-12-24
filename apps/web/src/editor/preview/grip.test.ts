@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { edgeOf, roomAround, showsAt } from './grip';
+import { around, edgeOf, roomAround, showsAt } from './grip';
 
 const box = (width: number, height: number, rotation = 0) => ({ cx: 100, cy: 200, width, height, rotation });
 const upright = { flipX: false, flipY: false };
@@ -14,6 +14,13 @@ describe('handles', () => {
 
   it('leave the first and last letters of a text free', () => {
     expect(roomAround(box(120, 60), true)).toEqual(box(142, 68));
+  });
+
+  it('know what several things take up together', () => {
+    expect(around([box(40, 20)])).toEqual(box(40, 20));
+    const { cx, cy, width, height } = around([{ ...box(40, 20), cx: 50 }, { ...box(60, 100, 90), cx: 200, cy: 260 }]);
+    // The second one lies on its side.
+    expect([cx, cy, width, height].map(Math.round)).toEqual([140, 240, 220, 100]);
   });
 
   it('are found on a turned box', () => {

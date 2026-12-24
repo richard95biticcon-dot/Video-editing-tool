@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { describeSequence } from '../describe';
+import { partOf, pieceShown } from '../pieces';
+import { coverOverflow } from '../reframe';
 import { ranWith, sameMoment } from '../together';
 import { sourceTimeAt } from '../timeline';
-import type { Clip, Transcript } from '../types';
+import type { Clip, FaceBox, FaceTrack, Transcript } from '../types';
 import { undo } from '../history';
 import { Editor } from './testing';
 
@@ -268,6 +270,13 @@ describe('show_camera', () => {
     expect(e.track('main').clips).toHaveLength(6);
   });
 
+  it('leaves nothing of the other picture that would only flash up', () => {
+    const e = film();
+    cut(e);
+    e.run('show_camera', { assetId: 'right', from: 0.2, to: 3.7 });
+    expect(e.track('main').clips.map((c) => [c.assetId, c.start])).toEqual([['right', 0], ['right', 120], ['left', 240], ['right', 360], ['left', 480], ['right', 600]]);
+  });
+
   it('leaves titles in their place on a main track without gaps', () => {
     const e = film();
     cut(e);
@@ -302,5 +311,73 @@ describe('show_camera', () => {
     cut(e);
     expect(() => e.run('show_camera', { assetId: 'ast_tall', from: 0, to: 2 })).toThrow('has not been lined up');
     expect(() => e.run('show_camera', { assetId: 'anna', from: 0, to: 2 })).toThrow('no picture');
+  });
+});
+
+describe('the part of its picture that another camera shows', () => {
+  /** Ruth is heard from 30 to 40 on the clock of the talk, and Tom from then on. "left" is the wide shot with him on the left and her on the right, "right" is her camera. */
+  const words = Array.from({ length: 60 }, (_, i) => ({ text: `w${i}`, start: 30 - BEGAN.anna + i / 2, end: 30.4 - BEGAN.anna + i / 2, speaker: i < 20 ? 'Ruth' : 'Tom' }));
+  const face = (x: number, talk: number): FaceBox => ({ x, y: 0.4, w: 0.1, h: 0.17, talk });
+  const looks = (began: number, at: (clock: number) => FaceBox[]): FaceTrack => ({ interval: 0.5, samples: Array.from({ length: 120 }, (_, i) => at(began + i / 2)) });
+  const speaks = (who: string, clock: number, i: number): number => ((who === 'Ruth') === clock < 40 && clock >= 30 && clock < 60 && i % 2 ? 0.5 : 0.02);
+  /** Upright, with the wide shot from 0, 8 and 16 s and her camera from 4, 12 and 20 s. */
+  function talk(seen: 'all' | 'some' | 'none') {
+    const e = film({ anna: { assetId: 'anna', language: 'en', provider: 'test', words } });
+    const wide = looks(BEGAN.left, (clock) => [face(0.25, speaks('Tom', clock, clock * 2)), face(0.8, speaks('Ruth', clock, clock * 2))]);
+    const hers = looks(BEGAN.right, (clock) => [face(0.6, speaks('Ruth', clock, clock * 2))]);
+    // Of the wide shot nobody has seen what it filmed from 41 to 47.
+    const ranges = seen === 'some' ? { ranges: [{ start: 0, end: 31 }, { start: 37, end: 60 }] } : {};
+    const { left, right } = e.project.assets;
+    if (seen !== 'none') e.project = { ...e.project, assets: { ...e.project.assets, left: { ...left!, faces: { ...wide, ...ranges } }, right: { ...right!, faces: hers } } };
+    cut(e);
+    e.run('set_sequence', { aspect: '9:16' });
+    if (seen !== 'none') e.run('auto_reframe', { clipIds: e.track('main').clips.filter((_, i) => i !== 3).map((c) => c.id) });
+    return e;
+  }
+  /** Where the middle of the frame is in the picture of a shot. */
+  const aim = (e: Editor, i: number): number => 0.5 - e.track('main').clips[i]!.transform.x / coverOverflow({ width: 1920, height: 1080 }, e.seq).x;
+
+  it('goes to whoever speaks', () => {
+    const e = talk('all');
+    const [first, second, , fourth] = e.track('main').clips;
+    expect([aim(e, 0), aim(e, 1)]).toEqual([expect.closeTo(0.8, 2), expect.closeTo(0.6, 2)]);
+    expect(e.run('show_camera', { assetId: 'left', clipIds: [second!.id, fourth!.id] })).toEqual({ clipIds: [second!.id, fourth!.id] });
+    expect([aim(e, 1), aim(e, 3)]).toEqual([expect.closeTo(0.8, 2), expect.closeTo(0.25, 2)]);
+    e.run('show_camera', { assetId: 'right', clipIds: [first!.id] });
+    expect(aim(e, 0)).toBeCloseTo(0.6, 2);
+    expect(e.lastNotes).toEqual([]);
+  });
+
+  it('stays as near as it was, and is where people usually sit when nobody has looked at that moment', () => {
+    const e = talk('some');
+    const id = e.track('main').clips[3]!.id;
+    e.run('set_clip', { clipIds: [id], scale: 1.4, x: 0.3 });
+    expect(e.run('show_camera', { assetId: 'left', clipIds: [id] })).toEqual({ clipIds: [id] });
+    expect(e.clip(id).transform.scale).toBe(1.4);
+    expect(0.5 - e.clip(id).transform.x / coverOverflow({ width: 1920, height: 1080 }, e.seq, 1.4).x).toBeCloseTo(0.25, 2);
+  });
+
+  it('is the middle until somebody has looked, which it says', () => {
+    const e = talk('none');
+    const id = e.track('main').clips[0]!.id;
+    e.run('set_clip', { clipIds: [id], x: -0.8 });
+    expect(e.run('show_camera', { assetId: 'right', clipIds: [id] }, { actor: 'ai' })).toEqual({ clipIds: [id], inTheMiddle: [id] });
+    expect(e.clip(id).transform.x).toBe(0);
+    expect(e.lastNotes[0]).toContain(`they show the middle of the picture: ${id}. analyze_media`);
+    e.run('set_sequence', { aspect: '16:9' });
+    expect(e.run('show_camera', { assetId: 'left', clipIds: [id] })).toEqual({ clipIds: [id] });
+  });
+
+  it('fills the same half of a split screen', () => {
+    const e = talk('all');
+    const shot = e.track('main').clips[0]!.id;
+    const other = e.run('add_clip', { assetId: 'ast_tall', at: 0, duration: 4, role: 'broll' }).clipId;
+    e.run('split_screen', { clipIds: [other, shot], layout: 'stack' });
+    const size = { width: 1920, height: 1080 };
+    const before = partOf(e.clip(shot), size, e.seq);
+    e.run('show_camera', { assetId: 'right', clipIds: [shot] });
+    const { x, width } = pieceShown(e.clip(shot));
+    expect(x + width / 2).toBeCloseTo(0.6, 2);
+    for (const side of ['x', 'y', 'width', 'height'] as const) expect(partOf(e.clip(shot), size, e.seq)[side]).toBeCloseTo(before[side], 4);
   });
 });

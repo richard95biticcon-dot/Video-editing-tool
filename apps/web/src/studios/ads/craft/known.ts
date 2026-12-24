@@ -244,6 +244,16 @@ export function bundleIn(offer: string, price: string | null): Bundle | null {
   return { count, text: upper(text), each: one && each < one.value ? `${money(whole.symbol, each)} each` : null };
 }
 
+/** Until when, said at the end of an offer. "Order by Friday" is part of the deal itself, and "through our app" is no date. */
+const UNTIL = new RegExp(`[\\s,.;:–—-]+((?:(?:only|valid|now) )?(?:until|till|ends?(?: on)?|ending|through(?=[^,.;!]*(?:\\d|day\\b|\\b${MONTH}\\b))) [^,.;!]{3,32}|while (?:stocks?|supplies) lasts?|(?:today|tonight|this (?:week|weekend|month)) only)[.!]?\\s*$`, 'i');
+
+/** An offer in two parts, for two sizes of letters: "Free shipping" and "Until 31 January". One that says no end has none, and nobody may make one up. */
+export function dealOf(offer: string): { deal: string; until: string | null } {
+  const said = UNTIL.exec(offer)?.[1];
+  const deal = said ? bare(offer.slice(0, offer.lastIndexOf(said))) : '';
+  return said && deal ? { deal, until: upper(said) } : { deal: offer.trim(), until: null };
+}
+
 /** The terms, said to somebody: "Returns within 30 days" becomes "You've got 30 days to send it back." */
 export function asTerms(typed: string): string {
   const [, free, time] = /^(free )?returns?\s+(?:within|for|up to|in)\s+(\d+\s+\w+|[a-z]+ (?:days|weeks|months|years))$/i.exec(bare(typed)) ?? [];

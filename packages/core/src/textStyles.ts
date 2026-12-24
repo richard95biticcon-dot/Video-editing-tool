@@ -36,6 +36,8 @@ export const DEFAULT_TEXT_STYLE: TextStyle = {
 
 /** The style of what has to be there and is not meant to be noticed first. */
 export const SMALL_PRINT = 'disclaimer';
+/** The style of what says who somebody is. Its place is worked out, see labels.ts. */
+export const LOWER_THIRD = 'lower-third';
 
 export interface TitlePreset {
   id: string;
@@ -95,7 +97,7 @@ export const TITLE_PRESETS: TitlePreset[] = [
     style: { font: 'Oswald', weight: 700, size: 64, uppercase: true, tracking: 40, fill: '#ffffff', box: { mode: 'block', color: '#d93a3a', padX: 28, padY: 12, radius: 10 } },
   },
   {
-    id: 'lower-third', name: 'Lower third', group: 'Info', sample: '*Dr. Maya Chen*\nDermatologist, 14 years', y: 0.28, x: -0.1, width: 0.7, motionIn: 'slide-right',
+    id: LOWER_THIRD, name: 'Lower third', group: 'Info', sample: '*Dr. Maya Chen*\nDermatologist, 14 years', y: 0.28, x: -0.1, width: 0.7, motionIn: 'slide-right',
     style: { font: 'Inter', weight: 600, size: 44, align: 'left', lineHeight: 1.28, accent: '#ffffff', fill: '#d6d6d6', box: { mode: 'block', color: '#101010d9', padX: 34, padY: 22, radius: 14 } },
   },
   {

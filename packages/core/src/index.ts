@@ -68,6 +68,8 @@ export * from './emoji';
 export * from './strong';
 export { answerTo, closing, isReply, lineEnd, readLines, saidLines, unnamed, wordWeight, WORDING, type Reading, type SaidLine } from './wording';
 export { judgeTakes, type Judged, type Take } from './takes';
+export { saidOn, type Said, type SaidOn } from './elsewhere';
+export { onVoice } from './onVoice';
 export { cutOf, heardLines, linesIn, NO_ROOM, piecesOf, repeatsIn, type Piece } from './paper';
 export { paperShape } from './commands/paper';
 export { AS_WRITTEN, findTakes, mayHoldTakes, type LineTake, type ScriptLine } from './recorded';

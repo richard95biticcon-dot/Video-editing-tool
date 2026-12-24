@@ -41,7 +41,7 @@ export function essence(words: readonly Pick<TranscriptWord, 'text'>[]): string[
 }
 
 /** How many words two lines have in common, in the same order. */
-function common(a: readonly string[], b: readonly string[]): number {
+export function common(a: readonly string[], b: readonly string[]): number {
   let row = new Array<number>(b.length + 1).fill(0);
   for (const word of a) {
     const next = [0];
@@ -73,7 +73,13 @@ export function onlyBegins(a: readonly string[], b: readonly string[]): boolean 
 
 const FINISHED = /[.!?]["”’)]*$/;
 const TRAILS_OFF = /(?:[-–—,]|\.\.\.|…)["”’)]*$/;
-const finished = (take: Take): boolean => FINISHED.test(take.text) && !TRAILS_OFF.test(take.text);
+/** No sentence stops here, whatever sign the transcriber put behind it. */
+const HANGS = /\b(?:the|an?|of|and|or|but|because|than|if|my|your|our|their|every|very)["”’)]*[.!?]["”’)]*$/i;
+const finished = (take: Take): boolean => FINISHED.test(take.text) && !TRAILS_OFF.test(take.text) && !HANGS.test(take.text);
+
+/** So many words that are the very beginning of a much longer line nearby are another go at it, with a full stop or without. */
+const ENOUGH = 5;
+const isBegun = (take: Take, a: readonly string[], b: readonly string[]): boolean => onlyBegins(a, b) && (!finished(take) || (a.length >= ENOUGH && a.every((word, i) => word === b[i]) && !sameLine(a, b)));
 
 const CREW = [
   /^(?:(?:ok(?:ay)?|alright|right|sorry|wait|no|hold on|one second)\s)*(?:let (?:me|us|is)|i will|(?:can|could) (?:i|we)|i am going to|gonna|shall we|we will)?\s?(?:start|try|do|say|take|go|run)\s(?:(?:that|this)(?: one)?|it|the line)?\s?(?:over|again|from the top|one more time|once more)$/,
@@ -83,6 +89,18 @@ const CREW = [
   /^(?:sorry\s)?(?:one more time|once more|from the top|again|my bad|sorry about that|sorry|oops|damn it|and action|action|rolling)$/,
 ];
 const toTheCrew = (words: readonly string[]): boolean => words.length > 0 && words.length <= 10 && CREW.some((pattern) => pattern.test(words.join(' ')));
+
+/** Can be a line of the video as well, so it only counts between two goes at one and the same line. */
+const REMARK = /^(?:(?:no|oh|ah|ok(?:ay)?|sorry|wait|hmm)\s?)*(?:(?:(?:that|this|it) (?:was|is)|i (?:was|am|went)) (?:(?:(?:way|much|a bit|a little) )?too \w+|wrong|not (?:it|good|right|great)|bad|terrible|no good)|i (?:messed|screwed) (?:(?:that|this|it) )?up|hold on|one (?:second|moment)|give me a (?:second|moment))?$/;
+
+/** Seconds of silence in which somebody notices the slip. */
+const NOTICES = 0.3;
+
+/** The words before the slip in "I drank four coffees and (silence) sorry, again". Null for a line without one. */
+function beforeSlip({ words }: Take): string[] | null {
+  const at = words.findIndex((word, i) => i > 1 && word.start - words[i - 1]!.end >= NOTICES && toTheCrew(essence(words.slice(i))));
+  return at < 0 ? null : essence(words.slice(0, at));
+}
 
 /** Lines this far apart in one recording are meant: a call to action often comes twice. */
 const REACH = 150;
@@ -107,8 +125,9 @@ export function judgeTakes(takes: readonly Take[]): Judged[] {
   takes.forEach((take, i) => {
     if (!words[i]!.length) out[i]!.out = 'Nothing but a filler sound';
     else if (toTheCrew(words[i]!)) out[i]!.out = TO_THE_CREW;
-    else if (!finished(take)) {
-      const next = takes.findIndex((_, j) => j > i && j <= i + 3 && together(i, j) && onlyBegins(words[i]!, words[j]!));
+    else {
+      const said = beforeSlip(take);
+      const next = takes.findIndex((_, j) => j > i && j <= i + 3 && together(i, j) && (isBegun(take, words[i]!, words[j]!) || (said && (onlyBegins(said, words[j]!) || sameLine(said, words[j]!)))));
       if (next >= 0) Object.assign(out[i]!, { out: FALSE_START, instead: next });
     }
   });
@@ -134,6 +153,8 @@ export function judgeTakes(takes: readonly Take[]): Judged[] {
     const whole = takes.findIndex((_, j) => j !== i && !out[j]!.out && together(Math.min(i, j), Math.max(i, j)) && onlyBegins(words[i]!, words[j]!));
     if (whole >= 0) Object.assign(out[i]!, { out: whole > i ? FALSE_START : BROKEN_OFF, instead: whole });
   });
+  // "No, that was too fast": what follows is the line before it once more.
+  out.forEach((line, i) => { if (!line.out && REMARK.test(words[i]!.join(' ')) && (out[i - 1]?.instead ?? -1) > i) line.out = TO_THE_CREW; });
   return out;
 }
 

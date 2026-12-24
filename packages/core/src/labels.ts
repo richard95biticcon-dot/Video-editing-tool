@@ -16,6 +16,7 @@ import { shownAt } from './who';
 
 export const labelText = ({ name, about }: Pick<Person, 'name' | 'about'>): string => `*${name}*${about ? `\n${about}` : ''}`;
 export const firstLine = (text: string): string => text.split('\n')[0]!.replace(/\*/g, '');
+const namedOn = (project: Pick<Project, 'people'>, { text }: Clip): Person | undefined => text && personNamed(project, firstLine(text.text));
 
 /** Between a label and the edge of the frame, and that of a picture that is only a part of it. Fractions of the frame. */
 const [SIDE, INSIDE] = [0.05, 0.025];
@@ -37,7 +38,7 @@ export interface Label {
 export function labelsAmong(project: Project, seq: Sequence, transcripts: Transcripts, clips: readonly Clip[]): Label[] {
   const shown = shownAt(project, seq, transcripts);
   return clips.flatMap((clip): Label[] => {
-    const person = clip.text && personNamed(project, firstLine(clip.text.text));
+    const person = namedOn(project, clip);
     if (!person) return [];
     const faces = shown(clip.start + Math.floor(clip.duration / 2));
     const own = faces.find(({ name }) => name && sameName(name, person.name));
@@ -93,25 +94,31 @@ function heights(project: Project, seq: Sequence, seats: readonly Seat[], wish: 
 }
 
 /**
- * Gives labels their place. Where the captions leave no room between them and the chin, as in upright video, they go down as far as the apps let them,
+ * Gives labels their place, above the captions. Where those leave no room below the chin, as in upright video, they go down as far as the apps let them,
  * unless somebody has put them where they are. Labels that are on the timeline already say at which height the others stand.
  */
-export function seatLabels(project: Project, seq: Sequence, labels: readonly Label[], there: readonly Clip[] = []): void {
+export function seatLabels(project: Project, seq: Sequence, labels: readonly Label[]): void {
   const seats = labels.flatMap((label) => seatOf(project, seq, label));
   if (!seats.length) return;
+  const there = seq.tracks.flatMap((t) => t.clips.filter((c) => namedOn(project, c) && !labels.some(({ clip }) => clip.id === c.id)));
   const known = there.flatMap((clip) => takenBy(project, seq, clip) ?? []).find(({ y }) => y > 0);
-  const wish = known ? (0.5 + known.y) * seq.height + known.height / 2 : LOWER * seq.height;
   const except = new Set([...labels.map(({ clip }) => clip), ...there].map((c) => c.id));
-  let { bottoms, cost } = heights(project, seq, seats, wish, except);
-
   const track = captionsOf(seq);
-  const [style, usual] = [track?.captionStyle, track && captionWish(project, seq, track)];
-  if (track && style && typeof usual === 'number' && !track.captionSeat?.kept && seats.some((s) => track.clips.some((c) => c.start < s.start + s.duration && clipEnd(c) > s.start))) {
+  const meanwhile = seats.some((s) => track?.clips.some((c) => c.start < s.start + s.duration && clipEnd(c) > s.start));
+  const style = meanwhile ? track!.captionStyle! : null;
+  const half = style ? captionHeight(style, seq) / 2 + 2 * AIR : 0;
+  const withCaptionsAt = (y: number) => heights(
+    project, style ? { ...seq, tracks: seq.tracks.map((t) => (t.id === track!.id ? { ...t, captionStyle: { ...style, y } } : t)) } : seq, seats,
+    (known ? 0.5 + known.y + known.height / 2 / seq.height : style && y > 0 ? Math.min(LOWER, 0.5 + y - half) : LOWER) * seq.height, except,
+  );
+  let { bottoms, cost } = withCaptionsAt(style?.y ?? 0);
+  const usual = style && captionWish(project, seq, track!);
+  if (style && usual !== null && !track!.captionSeat?.kept) {
     const lowest = clearHeight(project, seq, style, 0.5);
-    const lower = heights(project, { ...seq, tracks: seq.tracks.map((t) => (t.id === track.id ? { ...t, captionStyle: { ...style, y: lowest } } : t)) }, seats, wish, except);
+    const lower = withCaptionsAt(lowest);
     if (lower.cost + AWAY * (lowest - style.y) < cost - WORTH_IT) {
       bottoms = lower.bottoms;
-      putCaptions(track, usual, Math.min(lowest, Math.max(style.y, Math.max(...bottoms) / seq.height - 0.5 + 2 * AIR + captionHeight(style, seq) / 2)));
+      putCaptions(track!, usual, Math.min(lowest, Math.max(style.y, Math.max(...bottoms) / seq.height - 0.5 + half)));
     }
   }
   seats.forEach(({ clip: { transform }, cx, height, at }, i) => {
