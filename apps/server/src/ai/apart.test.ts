@@ -97,12 +97,12 @@ describe('a recording taken apart', () => {
     const folder = tempDir('late');
     const file = make(`${folder}/late.wav`, '-f', 'lavfi', '-i', "aevalsrc='0.5*sin(1400*t)*gt(sin(10.7*t)+sin(18.2*t),0.3)':d=6");
     const recording = await lab.add(file, { kind: 'audio', name: 'Late.wav', binId: null });
-    await lab.services.media.setTranscript(lab.projectId, recording.id, { assetId: recording.id, language: 'en', provider: 'test', words: [{ text: 'now', start: 3, end: 3.4 }] });
+    await lab.services.media.setTranscript(lab.projectId, recording.id, { assetId: recording.id, language: 'en', provider: 'test', words: [{ text: 'now', start: 3.07, end: 3.25 }] });
     const { job } = await split({ inputs: { audio: recording.id }, prompt: 'the voice mock:shifted' });
     const done = await lab.ended(job.id);
     const [voice] = await partsOf(done);
     expect(voice!.ai!.late).toBeCloseTo(0.12, 2);
-    expect((await lab.services.media.transcript(lab.projectId, voice!.id))!.words[0]!.start).toBeCloseTo(1.12, 2);
+    expect((await lab.services.media.transcript(lab.projectId, voice!.id))!.words[0]!.start).toBeCloseTo(1.19, 1);
     expect(done.message).toBeUndefined();
 
     const half = await split({ inputs: { audio: recording.id }, prompt: 'the voice mock:halved' });

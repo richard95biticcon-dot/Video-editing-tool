@@ -1,5 +1,5 @@
 /** Cuts in time: onto the beat of the music, closer at every other cut of somebody who talks, and smooth where something was cut out. */
-import { audibleClips, beatFrames, jumpsOn, musicOn, offBeat, smoothable, type Clip } from '@cutroom/core';
+import { audibleClips, beatFrames, jumpsOn, musicOn, offBeat, smoothable, type Clip, type Jump } from '@cutroom/core';
 import { Music, Sparkles, TriangleAlert } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { ensureTranscripts } from '../../../ai/actions';
@@ -8,6 +8,7 @@ import { showError, toast } from '../../../state/app';
 import { getSequence, run, undo, useProject, useProjectStore, useSequence } from '../../../state/project';
 import { askCopilot, openLeft } from '../../../state/view';
 import { Button, Row, Segmented, Select, SliderNumber, Toggle } from '../../../ui';
+import { coverJumps, useJumpsToHide } from '../../cameras/actions';
 import { openMontage } from '../../montage/open';
 import { findBeats, useListening } from '../listen';
 import { PanelBody, Section } from '../parts';
@@ -92,21 +93,25 @@ function PunchIns() {
   const seq = useSequence((s) => s);
   const assets = useProject((p) => p.assets);
   const selection = useProjectStore((s) => s.selection);
+  /** The file with the voice of every shot of somebody who talks: its own, or that of a recorder which is tied to the camera. */
+  const voices = useMemo(() => new Map(audibleClips({ assets }, seq).flatMap(({ clip, track }) => [[clip.id, clip.assetId!] as const, ...(track.kind === 'audio' && clip.linkId ? [[clip.linkId, clip.assetId!] as const] : [])])), [assets, seq]);
+  const voiceOf = (clip: Clip): string | undefined => voices.get(clip.id) ?? voices.get(clip.linkId ?? '');
   const talking = useMemo(() => {
-    const heard = audibleClips({ assets }, seq).filter(({ clip, track }) => clip.kind === 'video' && !track.locked);
+    const heard = picturesOf(seq).map((t) => ({ main: t.role === 'main', clips: t.clips.filter((c) => c.kind === 'video' && c.enabled && voiceOf(c)) })).filter((t) => t.clips.length);
     // Sound of the b-roll is no voice, and a shot in between would break the change from far to near.
-    const story = heard.filter((c) => c.track.role === 'main');
-    return (story.length ? story : heard).map((c) => c.clip);
-  }, [assets, seq]);
+    const story = heard.filter((t) => t.main);
+    return (story.length ? story : heard).flatMap((t) => t.clips);
+  }, [voices, seq]);
   const chosen = talking.filter((c) => selection.includes(c.id));
   const clips = chosen.length > 1 || (sentences && chosen.length) ? chosen : talking;
+  const files = [...new Set(clips.flatMap((c) => voiceOf(c) ?? []))];
   const punched = useMemo(() => talking.filter((c) => c.motionLoop?.id === 'punch-in').map((c) => c.id), [talking]);
-  const unheard = useProjectStore((s) => (sentences ? [...new Set(clips.map((c) => c.assetId!))].filter((id) => !s.transcripts[id]).length : 0));
+  const unheard = useProjectStore((s) => (sentences ? files.filter((id) => !s.transcripts[id]).length : 0));
 
   const punch = async () => {
     setBusy(true);
     try {
-      if (sentences && !(await ensureTranscripts([...new Set(clips.map((c) => c.assetId!))]))) return;
+      if (sentences && !(await ensureTranscripts(files))) return;
       // Listening takes a while, and the clips may have changed since.
       const done = run('punch_ins', { strength, splitSentences: sentences, clipIds: stillThere(clips) });
       if (done && !done.output.punchedIn) toast('There was no second clip to go closer on.', { detail: 'Turn on "New sentences too", so that there are cuts to do it at.' });
@@ -134,15 +139,22 @@ function Jumps() {
   const assets = useProject((p) => p.assets);
   const selection = useProjectStore((s) => s.selection);
   const all = useMemo(() => smoothable(picturesOf(seq).flatMap((t) => jumpsOn(t, assets, seq.fps))), [assets, seq]);
-  const chosen = all.filter(({ from, to }) => selection.includes(from.id) && selection.includes(to.id));
+  const others = useJumpsToHide();
+  const isChosen = ({ from, to }: Jump): boolean => selection.includes(from.id) && selection.includes(to.id);
+  const chosen = all.filter(isChosen);
   const jumps = chosen.length ? chosen : all;
+  const hideable = others.some(isChosen) ? others.filter(isChosen) : others;
   const smooth = all.filter((j) => j.hidden).map(({ to }) => to.id);
   return (
-    <Section title="Jumps" about="Where a pause or some words were cut out of a shot, whoever talks glides across instead of jumping. Best for calm pictures; in busy ones a punch-in hides more.">
+    <Section title="Jumps" about={`Where a pause or some words were cut out of a shot, whoever talks glides across instead of jumping. Best for calm pictures; in busy ones a punch-in hides more.${others.length ? ' Where a second or more is missing, another camera hides it best.' : ''}`}>
       <div className={css.go}>
         <Button disabled={!jumps.length} onClick={() => run('smooth_jumps', chosen.length ? { clipIds: selection } : {})}>Smooth them</Button>
+        {hideable.length > 0 && <Button onClick={() => coverJumps(hideable === others ? {} : { clipIds: selection })}>Show another camera</Button>}
         {smooth.length > 0 && <Button variant="ghost" onClick={() => run('set_transition', { clipIds: smooth, type: null })}>Take them off</Button>}
-        <p>{!jumps.length ? 'No shot jumps on this timeline.' : `${plural(jumps.length, 'jump')}${chosen.length ? ' in the selection' : ''}${smooth.length ? `, ${smooth.length} smooth` : ''}`}</p>
+        <p>{!jumps.length && !hideable.length ? 'No shot jumps on this timeline.' : [
+          (jumps.length > 0 || !hideable.length) && `${plural(jumps.length, 'jump')}${hideable.length ? ' to smooth' : ''}${chosen.length ? ' in the selection' : ''}${smooth.length ? `, ${smooth.length} smooth` : ''}`,
+          hideable.length > 0 && `${plural(hideable.length, 'jump')} that another camera can hide`,
+        ].filter(Boolean).join(', ')}</p>
       </div>
     </Section>
   );

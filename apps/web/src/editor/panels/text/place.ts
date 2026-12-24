@@ -1,11 +1,12 @@
 /** Titles on their way to the timeline, in the brand's look. */
-import { brandStyle } from '@cutroom/core';
+import { brandStyle, requiredLines, type TitlePreset } from '@cutroom/core';
+import { lessonsNow } from '../../../brandkit/lessons';
 import type { DragPayload } from '../../../lib/drag';
 import { getProject, getSequence, run, select } from '../../../state/project';
 import { currentSeconds } from '../../../state/transport';
 import { showGraphic } from '../../inspector/Graphic';
 import { staysFrom } from '../stay';
-import { secondsFor } from './words';
+import { firstWords, secondsFor } from './words';
 
 /** `look` is a preset, or the id of a style of this project, which the title follows from then on. */
 export function addTitle(text: string, look: string, place?: { at: number; trackId?: string }): void {
@@ -16,6 +17,9 @@ export function addTitle(text: string, look: string, place?: { at: number; track
   select([made.output.clipId]);
   if (!place) showGraphic(made.output.clipId);
 }
+
+/** What a style says in the open timeline before anybody has written anything. */
+export const startsAs = (preset: TitlePreset): string => firstWords(preset, requiredLines(lessonsNow()), getSequence().tracks.flatMap((track) => track.clips.flatMap((c) => c.text?.text ?? [])));
 
 export const titleDrag = (text: string, look: string): DragPayload => ({ type: 'build', kind: 'video', seconds: secondsFor(text), build: (place) => addTitle(text, look, place) });
 

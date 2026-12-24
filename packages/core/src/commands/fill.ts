@@ -12,6 +12,7 @@ import { editCommands } from './edit';
 import { rewriteScene, swapOnScene } from './readyScenes';
 import { insideOf } from './scenes';
 import { clipIds } from './schemas';
+import { inkTitles, readableTitles } from './stage';
 import { addCopy, copySequence } from './structure';
 
 /** More than this at once is a mistake more often than a wish. */
@@ -92,15 +93,19 @@ export function fillSequence(ctx: CommandContext, seq: Sequence, values: Readonl
       invoke(ctx, replaceMedia, { clipIds: [clip.id], assetId: asset.id });
     }
   }
-  for (const clip of seq.tracks.flatMap((t) => t.clips)) {
-    if (!clip.column || !isPainted(clip)) continue;
-    const value = row.get(fieldKey(clip.column)) ?? '';
+  const painted = seq.tracks.flatMap((t) => t.clips).filter((clip) => clip.column && isPainted(clip));
+  const clear = painted.length ? readableTitles(ctx) : new Set<string>();
+  for (const clip of painted) {
+    const value = row.get(fieldKey(clip.column!)) ?? '';
     const color = colorNamed(value);
-    if (!value) lacks([clip.column], 'the colour of the original stays');
+    if (!value) lacks([clip.column!], 'the colour of the original stays');
     else if (!color) throw new CommandError(`"${value}" is not a colour.`, 'Write it like #c9973f, or leave the cell empty to keep the colour of the original.');
     else if (clip.shape) clip.shape.fill = color;
     else clip.fill = color;
   }
+  // A row may bring the very colour that the words on the card are written in.
+  if (clear.size) for (const id of readableTitles(ctx)) clear.delete(id);
+  if (clear.size) inkTitles(ctx, clear);
   for (const post of Object.values(seq.posts ?? {})) {
     for (const key of ['title', 'text'] as const) {
       const { text, missing } = writeLines(post[key], row);

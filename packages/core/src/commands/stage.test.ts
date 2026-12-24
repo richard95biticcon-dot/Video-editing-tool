@@ -238,6 +238,36 @@ describe('an arranged card', () => {
     expect(places(e)).not.toEqual(arranged);
   });
 
+  it('without a product stands in the middle as one block', () => {
+    for (const aspect of ['9:16', '4:5', '1:1', '16:9']) {
+      const e = ad({ aspect, captions: false });
+      e.run('delete_clips', { clipIds: [closing(e).product!.id], ripple: 'none' });
+      e.run('arrange_shot', { at: closing(e).ground.start / 30 + 1 });
+      const { ground, logo, lines, button } = closing(e);
+      const ref = refScale(e.seq);
+      const [mark, ...words] = [logo!, ...lines, button!].map((c) => seen(e, c)).map(({ cy, height }) => ({ top: (cy - height / 2 - e.seq.height / 2) / ref, bottom: (cy + height / 2 - e.seq.height / 2) / ref }));
+      expect(words[0]!.top - mark!.bottom, aspect).toBeGreaterThan(20);
+      expect(words[0]!.top - mark!.bottom, aspect).toBeLessThan(145);
+      const clear = clearOf(e.project, e.seq, ground);
+      expect(Math.abs(mark!.top - clear.top - (clear.bottom - words.at(-1)!.bottom)), aspect).toBeLessThan(30);
+    }
+  });
+
+  it('keeps the logo as large as somebody has made it, and makes room for it', () => {
+    const e = ad();
+    const { logo, lines } = closing(e);
+    e.run('set_clip', { clipIds: [logo!.id], scale: logo!.transform.scale * 1.3 });
+    const { width } = seen(e, closing(e).logo!);
+    e.run('set_text', { clipIds: [lines[0]!.id], text: '$34 today. Free returns for 60 days.' });
+    e.run('arrange_shot', { at: closing(e).ground.start / 30 + 1 });
+    expect(seen(e, closing(e).logo!).width).toBeCloseTo(width, 0);
+    apart(e);
+    const usual = ad();
+    for (const one of [e, usual]) one.run('duplicate_sequence', { aspect: '1:1' });
+    apart(e);
+    expect(seen(e, closing(e).logo!).width / seen(usual, closing(usual).logo!).width).toBeGreaterThan(1.2);
+  });
+
   it('leaves the others alone when one of them gets a movement of its own', () => {
     const e = ad();
     const { product, lines } = closing(e);

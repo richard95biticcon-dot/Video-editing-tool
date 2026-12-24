@@ -138,6 +138,65 @@ describe('lines of a sound recorder that ran beside cameras', () => {
   });
 });
 
+describe('jumps where the same camera goes on', () => {
+  /** What Ruth says from 35 to 50, on her own camera, without these stretches of it. */
+  const talk = (...out: [from: number, to: number][]) => {
+    e.run('cut_cameras', { recordings: e.project.together![0]!.recordings, shots: [{ assetId: 'ruth', start: 35, end: 50 }], sounds: ['rec'] });
+    e.run('delete_ranges', { ranges: out.map(([from, to]) => ({ start: from - 35, end: to - 35 })) });
+  };
+  const cover = (how: object = {}) => e.run<{ hidden: number; left: number; clipIds: string[] }>('cover_jumps', how);
+
+  it('get another camera for a while, which makes way again between two words', () => {
+    talk([38, 41]);
+    expect(shown()).toEqual(['ruth', 'ruth']);
+    const sound = e.track('voice').clips.map((c) => [c.start, c.sourceIn]);
+    expect(cover()).toMatchObject({ hidden: 1, left: 0 });
+    expect(shown()).toEqual(['ruth', 'wide', 'ruth']);
+    expectInStep();
+    expect(e.track('voice').clips.map((c) => [c.start, c.sourceIn])).toEqual(expect.arrayContaining(sound));
+    const back = shots()[2]!;
+    expect(back.start / 25).toBeCloseTo(6.5, 0);
+    // A word every half second, of 0.4 s each: the camera changes in the 0.1 s after one, to less than a frame.
+    expect((moment(back, back.start) + 0.04) % 0.5).toBeLessThan(0.18);
+  });
+
+  it('are hidden one after the other, and never by what jumps there itself', () => {
+    talk([37, 39], [41, 43], [45, 47]);
+    expect(shown()).toEqual(['ruth', 'ruth', 'ruth', 'ruth']);
+    expect(cover()).toMatchObject({ hidden: 3, left: 0, clipIds: [expect.any(String), expect.any(String)] });
+    expect(shown()).toEqual(['ruth', 'wide', 'ruth', 'wide']);
+    expectInStep();
+  });
+
+  it('stay in a shot so short that another camera would only flash up', () => {
+    talk([37, 39], [39.8, 42]);
+    expect(cover()).toMatchObject({ hidden: 1, left: 1 });
+    expect(shown()).toEqual(['ruth', 'ruth', 'wide', 'ruth']);
+  });
+
+  it('stay where only a breath or a filler word is missing, unless somebody asks', () => {
+    talk([38, 38.5]);
+    expect(() => cover()).toThrow('No jumps were found');
+    expect(cover({ missing: 0.3 })).toMatchObject({ hidden: 1 });
+  });
+
+  it('lose the glide that hid them before, and only those between the clips that were meant', () => {
+    talk([37, 39], [43, 45]);
+    e.run('smooth_jumps', {});
+    const [, second, third] = shots().map((c) => c.id);
+    cover({ clipIds: [second, third] });
+    expect(shots().map((c) => [c.assetId, c.transitionIn?.type ?? null])).toEqual([['ruth', null], ['ruth', 'smooth'], ['wide', null]]);
+  });
+
+  it('say what to do where no other camera shows whoever speaks', () => {
+    talk([38, 41]);
+    const { recordings } = e.project.together![0]!;
+    e.project = { ...e.project, together: [{ id: 'evt', recordings: recordings.filter((r) => r.assetId !== 'wide') }] };
+    expect(() => cover()).toThrow('No other camera shows whoever speaks');
+    expect(shown()).toEqual(['ruth', 'ruth']);
+  });
+});
+
 describe('files of one talk', () => {
   const read = (...ids: string[]) => (id: string): boolean => ids.includes(id);
   const files = () => ['rec', 'wide', 'tom', 'ast_wide'].map((id) => e.project.assets[id]!);

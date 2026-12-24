@@ -39,8 +39,8 @@ export const placeMode = z
   .enum(['place', 'append', 'insert', 'overwrite'])
   .describe('place: use free space, moving to another track if occupied (safest). append: after the last clip on the track. insert: push everything later to the right. overwrite: replace what is there.');
 
-/** Puts a finished clip on the timeline according to the mode, creating a track when nothing suitable is free. */
-export function putClip(ctx: CommandContext, clip: Clip, opts: { track?: Track; role?: TrackRole; mode: z.infer<typeof placeMode> }): void {
+/** Puts a finished clip on the timeline according to the mode, creating a track when nothing suitable is free. That the clips put there `together` need a track each is nothing to tell. */
+export function putClip(ctx: CommandContext, clip: Clip, opts: { track?: Track; role?: TrackRole; mode: z.infer<typeof placeMode>; together?: ReadonlySet<string> }): void {
   const kind = clip.kind === 'audio' ? 'audio' : 'video';
   const { seq } = ctx;
   if (opts.track && !trackAccepts(opts.track, clip)) throw new CommandError(`"${opts.track.name}" is ${opts.track.kind === 'audio' ? 'an audio' : 'a video'} track and cannot hold a ${clip.kind} clip.`, `Use a ${kind} track: ${seq.tracks.filter((t) => t.kind === kind).map((t) => `${t.id} (${t.name})`).join(', ')}.`);
@@ -71,7 +71,7 @@ export function putClip(ctx: CommandContext, clip: Clip, opts: { track?: Track; 
       seq.tracks.splice(index, 0, ctx.newTrack(kind, role ? { role } : {}));
       track = seq.tracks[index]!;
     }
-    if (preferred && !isFree(preferred, clip.start, clipEnd(clip))) ctx.note(`"${preferred.name}" was occupied there, so it went on ${track.name === preferred.name ? 'another track like it' : `"${track.name}"`}.`);
+    if (preferred && !isFree(preferred, clip.start, clipEnd(clip), opts.together)) ctx.note(`"${preferred.name}" was occupied there, so it went on ${track.name === preferred.name ? 'another track like it' : `"${track.name}"`}.`);
   }
   insertClip(track!, clip);
 }

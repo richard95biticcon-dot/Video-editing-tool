@@ -94,6 +94,28 @@ describe('cards', () => {
     expect(film.found('logo-covered')[0]!.fix).toBeUndefined();
   });
 
+  it('show a logo that has the colour of its card', () => {
+    const inColor = (color: string) => ({ role: 'logo' as const, width: 1400, height: 520, hasAlpha: true, tones: { colors: '', busy: '', rim: [{ color, share: 1 }] } });
+    const closing = () => {
+      const film = new Film('ad').asset('logo', inColor('#1f3a34')).asset('still', inColor('#5a5a5a'));
+      film.run('set_brand', { logoAssetId: 'logo', colors: ['#e8d9b5', '#1f3a34', '#d8562a'] });
+      film.run('add_solid', { color: '#1f3a34', at: 0, duration: 3, role: 'main' });
+      const { clipId } = film.run('add_clip', { assetId: 'logo', at: 0, duration: 3, role: 'overlay' });
+      film.run('set_clip', { clipIds: [clipId as string], scale: 0.4 });
+      return film;
+    };
+    const shown = (film: Film) => film.seq.tracks.flatMap((t) => t.clips).map((c) => c.assetId ?? c.fill);
+    // The only other version is no better, so the card gives way.
+    const alone = closing();
+    expect(alone.found('logo-lost')).toMatchObject([{ severity: 'problem', fix: { label: 'Arrange the card' } }]);
+    expect(alone.fix('logo-lost')).toEqual([]);
+    expect(shown(alone)).toEqual(['#e8d9b5', 'logo']);
+    const both = closing().asset('still', inColor('#fefefe'));
+    expect(both.found('logo-lost')).toMatchObject([{ fix: { label: 'Use the version for this colour' } }]);
+    expect(both.fix('logo-lost')).toEqual([]);
+    expect(shown(both)).toEqual(['#1f3a34', 'still']);
+  });
+
   it('know every part of a card', () => {
     const { film } = card();
     expect(shotParts(shotAt(film.project, film.seq, 30)!)).toHaveLength(4);

@@ -147,7 +147,22 @@ function Range({ form: { settings, files, change } }: { form: Form }) {
   );
 }
 
-function Name({ form: { files, format, name, rename } }: { form: Form }) {
+/** Says what else would only be seen on the finished files: the folder puts a 2 behind a name that is there already. */
+function Taken({ form: { files, taken, name, rename } }: { form: Form }) {
+  if (!taken) return null;
+  const [one, { next }] = [files.length === 1, taken];
+  const version = next && /(v\d+)(?!.*v\d)/i.exec(next)?.[1];
+  return (
+    <p className={css.taken}>
+      {one ? 'There is a file with this name already.' : 'There are files with these names already.'}{version ? '' : ` ${one ? 'This one gets' : 'The new ones get'} a number at the end.`}
+      {version && <Button size="sm" onClick={() => rename(next)}>Call {one ? 'this one' : 'these'} {version}</Button>}
+      {!version && name?.includes('{') && <Button size="sm" onClick={() => rename(`${name}${jointOf(name)}v2`)}>Add v2 to the name</Button>}
+    </p>
+  );
+}
+
+function Name({ form }: { form: Form }) {
+  const { files, format, name, rename } = form;
   const input = useRef<HTMLInputElement>(null);
   const single = files[0] && files.every((f) => f.seq === files[0]!.seq) ? files[0].seq.name : null;
   const value = name ?? single ?? '{sequence}';
@@ -167,6 +182,7 @@ function Name({ form: { files, format, name, rename } }: { form: Form }) {
         <Menu align="end" trigger={<Button icon={<Plus size={13} />}>Insert</Button>} entries={Object.entries({ ...NAME_PARTS, ...(files.some((f) => f.seq.variant) ? AD_PARTS : {}) }).map(([part, label]) => ({ label, run: () => insert(part) }))} />
       </Row>
       {names.length > 0 && (names.length > 1 || value !== files[0]!.name) && <ul aria-label="What the files are called">{names.map((n) => <li key={n} title={n}>{n}</li>)}</ul>}
+      <Taken form={form} />
     </div>
   );
 }

@@ -30,6 +30,11 @@ export function edgeOf({ cx, cy, width, height, rotation }: Box, [x, y]: readonl
   return { x: cx + d.x, y: cy + d.y };
 }
 
+/** Less than this is no move: letters never reach quite as far on both sides of their middle. In CSS pixels. */
+const HAIR = 1.5;
+/** How far something goes that was pulled this far and sticks to a line of the frame, if it does. What stood on that line before stays exactly where it was across it. */
+export const pulled = (by: number, { shift, line }: { shift: number; line: number | null }): number => (line !== null && Math.abs(by + shift) < HAIR ? 0 : by + shift);
+
 /** Whether something can be seen here of a picture with empty edges. `box` is that of the whole picture. */
 export function showsAt(box: Box, part: Area, { flipX, flipY }: Pick<Clip['transform'], 'flipX' | 'flipY'>, p: Place): boolean {
   const at = into(box, p);

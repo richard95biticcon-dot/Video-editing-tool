@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { around, edgeOf, roomAround, showsAt } from './grip';
+import { around, edgeOf, pulled, roomAround, showsAt } from './grip';
 
 const box = (width: number, height: number, rotation = 0) => ({ cx: 100, cy: 200, width, height, rotation });
 const upright = { flipX: false, flipY: false };
@@ -28,6 +28,14 @@ describe('handles', () => {
     const right = edgeOf(box(40, 20, 90), [1, 0]);
     expect([right.x, right.y].map(Math.round)).toEqual([100, 220]);
   });
+});
+
+it('goes straight down when it is pulled straight down, though its letters are not quite even on both sides', () => {
+  const middle = (shift: number) => ({ shift, line: 200 });
+  expect([pulled(0, middle(-0.8)), pulled(3, middle(-2.4))]).toEqual([0, 0]);
+  // From elsewhere it does stick to the line, and without one it follows the pointer.
+  expect(pulled(40, middle(4))).toBe(44);
+  expect(pulled(1, { shift: 0, line: null })).toBe(1);
 });
 
 describe('a cut-out with empty edges', () => {

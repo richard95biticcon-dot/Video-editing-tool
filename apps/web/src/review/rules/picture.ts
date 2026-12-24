@@ -1,5 +1,5 @@
 /** What people look at: is there always something, does it move, is it sharp? */
-import { PLACED, clipEnd, clipSize, halfShown, handles, hiddenBetween, motionPreset, subtractRanges, type Asset, type Clip } from '@cutroom/core';
+import { PLACED, clipEnd, clipSize, halfShown, handles, hiddenBetween, jumpsToHide, motionPreset, subtractRanges, type Asset, type Clip } from '@cutroom/core';
 import type { Edit } from '../../state/project';
 import { during, speaks, tracksOf, type Context, type Placed, type Rule } from '../context';
 import type { Finding } from '../finding';
@@ -77,6 +77,19 @@ const scraps: Rule = (c) => c.shown.filter((p) => p.clip.duration <= SCRAP_FRAME
   };
 });
 
+/** A part of the talk was cut out and the same camera goes on, though another one ran beside it. One fix hides them all, because one hidden jump often hides the next. */
+const cameraJumps: Rule = (c) => {
+  const seen = jumpsToHide(c.project, c.seq, c.transcripts).filter(({ from, to, hidden }) => !hidden && visible(c, to.start - 1, to.start).some((p) => p.clip.id === from.id) && visible(c, to.start, to.start + 1).some((p) => p.clip.id === to.id));
+  const [first] = seen;
+  if (!first) return [];
+  const where = seen.length > 1 ? `At ${seen.length} places a part of the talk is missing` : `${lasts(first.missing)} of the talk are missing here`;
+  return [{
+    id: 'camera-jumps', severity: 'tip', area: 'picture', title: 'The picture jumps where something was cut out', at: c.seconds(first.to.start), clipIds: seen.map(({ to }) => to.id),
+    detail: `${where} and the same camera goes on, so people see the cut. Another camera hides ${seen.length > 1 ? 'them' : 'it'}.`,
+    ...c.fix('Show another camera', [{ name: 'cover_jumps', input: {} }], c.seq.tracks.filter((t) => t.clips.some((clip) => seen.some(({ to }) => to.id === clip.id)))),
+  }];
+};
+
 // ---------------------------------------------------------------------------------------------------------------------
 // Movement
 
@@ -106,6 +119,12 @@ function changes(c: Context): number[] {
   return [...at].filter((frame) => frame >= 0 && frame <= c.end).sort((a, b) => a - b);
 }
 
+/** Words are heard in a shot: in its own sound, or in that of a recorder which is tied to the camera. */
+function isTalking(c: Context, { id, linkId }: Clip): boolean {
+  const voices = new Set(c.heard.flatMap(({ clip }) => (clip.id === id || (linkId && clip.linkId === linkId) ? clip.id : [])));
+  return c.words.some((w) => voices.has(w.clipId));
+}
+
 const standstill: Rule = (c) => {
   if (!c.short) return [];
   const edges = changes(c);
@@ -118,7 +137,7 @@ const standstill: Rule = (c) => {
     const film = layers.findLast(films);
     if (film) {
       const { clip, track } = film;
-      const talks = c.words.some((w) => w.clipId === clip.id);
+      const talks = isTalking(c, clip);
       const known = talks || !!c.project.assets[clip.assetId ?? '']?.scenes;
       if (!known || length <= (c.ad ? SHOT.ad : SHOT.other)) return [];
       return [{
@@ -192,4 +211,4 @@ const enlarged: Rule = (c) => {
   });
 };
 
-export const pictureRules: Rule[] = [gaps, scraps, standstill, uncovered, enlarged];
+export const pictureRules: Rule[] = [gaps, scraps, cameraJumps, standstill, uncovered, enlarged];

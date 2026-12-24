@@ -1,9 +1,9 @@
-import { makeClip, makeProject, makeSequence, makeTrack, type Project } from '@cutroom/core';
+import { makeClip, makeProject, makeSequence, makeTrack, SMALL_PRINT, titlePreset, type Project } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
 import { countWords } from '../../../studios/ads/craft/wording';
 import { staysFrom } from '../stay';
 import { localIdeas, type IdeaGroup } from './ideas';
-import { hasBlank, revealed, secondsFor } from './words';
+import { firstWords, hasBlank, revealed, secondsFor } from './words';
 
 const texts = (groups: IdeaGroup[]) => groups.flatMap((g) => g.ideas.map((i) => i.text));
 
@@ -88,6 +88,15 @@ describe('revealed', () => {
     expect(revealed('ab cd', 'chars', 1)).toBe('ab cd');
     expect(revealed('ab\ncd', 'chars', 0)).toBe('*ab*\n*cd*');
   });
+});
+
+it('offers the line that every video needs as small print, and next the one that is still missing', () => {
+  const required = ['Contains 180 mg caffeine per can', 'Paid partnership with Halden'].map((text) => ({ id: text, text, seconds: 2 }));
+  const [small, headline] = [titlePreset(SMALL_PRINT), titlePreset('headline')];
+  expect(firstWords(small, required, [])).toBe(required[0]!.text);
+  expect(firstWords(small, required, [required[0]!.text])).toBe(required[1]!.text);
+  expect(firstWords(small, required, required.map((r) => r.text))).toBe(required[0]!.text);
+  expect([firstWords(small, [], []), firstWords(headline, required, [])]).toEqual([small.sample, headline.sample]);
 });
 
 it('gives longer titles more time', () => {

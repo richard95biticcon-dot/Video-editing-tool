@@ -94,10 +94,10 @@ export const inTheWay = (project: Where, seq: Sequence, wanted: Wanted, y: numbe
 /** A difference in how much of something is covered that can be seen. */
 export const COVERS_MORE = 0.05;
 
-/** How badly a clip stands where it is now, 0 to 1: on what should be seen, and on what a photo behind it shows. */
-export function standsBadly(project: Where, seq: Sequence, clip: Clip): number {
-  const taken = takenBy(project, seq, clip);
-  return taken ? covering(allMoments(project, seq, taken, new Set([clip.id])), taken.cx, (0.5 + taken.y) * seq.height) : 0;
+/** How badly things that belong together stand where they are now, 0 to 1: on what should be seen, and on what a photo behind them shows. */
+export function standsBadly(project: Where, seq: Sequence, clips: readonly Clip[]): number {
+  const taken = takenByAll(project, seq, clips);
+  return taken ? covering(allMoments(project, seq, taken, new Set(clips.map((c) => c.id))), taken.cx, (0.5 + taken.y) * seq.height) : 0;
 }
 
 /** Where a clip is seen, without the empty edges of a cut-out. */
@@ -112,6 +112,17 @@ export function takenBy(project: Where, seq: Sequence, clip: Clip): (Wanted & { 
   if (!box) return null;
   const { cx, cy, width, height } = box;
   return { start: clip.start, duration: clip.duration, cx, width, height, y: cy / seq.height - 0.5 };
+}
+
+/** What several clips take up as one thing. */
+export function takenByAll(project: Where, seq: Sequence, clips: readonly Clip[]): (Wanted & { y: number }) | null {
+  const all = clips.flatMap((clip) => takenBy(project, seq, clip) ?? []);
+  if (all.length < 2) return all[0] ?? null;
+  const [from, to] = [Math.min(...all.map((a) => a.start)), Math.max(...all.map((a) => a.start + a.duration))];
+  const [left, right] = [Math.min(...all.map((a) => a.cx - a.width / 2)), Math.max(...all.map((a) => a.cx + a.width / 2))];
+  const half = (a: { height: number }) => a.height / seq.height / 2;
+  const [top, bottom] = [Math.min(...all.map((a) => a.y - half(a))), Math.max(...all.map((a) => a.y + half(a)))];
+  return { start: from, duration: to - from, cx: (left + right) / 2, width: right - left, height: (bottom - top) * seq.height, y: (top + bottom) / 2 };
 }
 
 /** Eyes, nose and mouth, from the forehead to the lips. One line of text hides the eyes, although that is a small part of a face. */

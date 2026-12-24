@@ -14,6 +14,8 @@ export interface Jump {
 
 /** Seconds of the recording. After longer than this people sit differently, and gliding from one to the other looks odd. */
 export const NEAR = 30;
+/** Seconds of the recording. When less is missing, such as a breath or a filler word, people still sit as they did, and another camera would only be restless. */
+export const MOVED = 1;
 
 /** Those that can be smoothed, or are smooth already. */
 export const smoothable = (jumps: Jump[]): Jump[] => jumps.filter(({ hidden }) => hidden === null || hidden === 'smooth');

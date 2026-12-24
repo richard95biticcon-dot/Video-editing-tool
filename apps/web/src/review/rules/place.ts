@@ -1,5 +1,5 @@
 /** Can the logo and the product be seen, and does nothing on a card lie on something else? Words have rules of their own. */
-import { clipEnd, isLogo, overlap, shotAt, type Box, type Clip, type StagedShot } from '@cutroom/core';
+import { clipEnd, isLogo, logoOn, overlap, shotAt, showsOn, type Box, type Clip, type StagedShot } from '@cutroom/core';
 import { arrangeCard, cardOf, drawnThere, hidesFace, putRight } from '../clear';
 import type { Context, Placed, Rule } from '../context';
 import type { Finding } from '../finding';
@@ -8,6 +8,8 @@ import { listed, quote } from '../say';
 
 /** How much of a logo or a product may be missing before people notice. */
 const MISSING = { logo: 0.12, product: 0.06 };
+/** How much of the outline of a logo has to be clear. */
+const CLEAR = 0.6;
 
 /** The part of a box that lies outside of these edges, 0 to 1, and whether most of that is at the bottom. */
 function outside({ cx, cy, width, height }: Box, edges: { left: number; right: number; top: number; bottom: number }): { share: number; below: boolean } {
@@ -25,6 +27,13 @@ const mostOutside = (c: Context, clip: Clip, edges: Parameters<typeof outside>[1
 
 const logos = (c: Context): Placed[] => c.shown.filter(({ clip }) => isLogo(clip, c.project));
 
+const colorOf = ({ ground }: StagedShot): string => (ground.fill ?? '#000000').slice(0, 7);
+/** Its outline cannot be told from the card. One that somebody painted has other colours than its file. */
+function vanishes({ project }: Context, { assetId, effects }: Clip, card: StagedShot): boolean {
+  const tones = project.assets[assetId ?? '']?.tones;
+  return !!tones && !tones.ground && !effects.some((e) => e.enabled) && showsOn(tones, colorOf(card)) < CLEAR;
+}
+
 const hiddenLogos: Rule = (c) => logos(c).flatMap(({ clip, track }): Finding[] => {
   const box = boxOf(c, clip);
   if (!box) return [];
@@ -32,6 +41,14 @@ const hiddenLogos: Rule = (c) => logos(c).flatMap(({ clip, track }): Finding[] =
   const base = { severity: 'problem' as const, area: 'picture' as const, at: c.seconds(clip.start), clipIds: [clip.id] };
   if (outside(box, { left: 0, right: width, top: 0, bottom: height }).share > MISSING.logo) {
     return [{ ...base, id: `logo-off-frame:${clip.id}`, title: 'The logo is cut off', detail: 'A part of it lies outside the picture.', ...putRight(c, { clip, track }) }];
+  }
+  const card = cardOf(c, clip);
+  if (card && vanishes(c, clip, card)) {
+    const other = logoOn(c.project, colorOf(card));
+    return [{
+      ...base, id: `logo-lost:${clip.id}`, title: 'The logo can hardly be seen', detail: 'It has nearly the colour of the card it stands on, so nobody would see who this is from.',
+      ...(other && other.id !== clip.assetId && !vanishes(c, { ...clip, assetId: other.id }, card) ? c.fix('Use the version for this colour', [{ name: 'replace_media', input: { clipIds: [clip.id], assetId: other.id } }], [track]) : arrangeCard(c, card)),
+    }];
   }
   if (!c.area?.placements.length || !(c.short || c.seq.placement)) return [];
   const { share, below } = outside(box, { left: 0, right: width, top: c.area.top * height, bottom: (1 - c.area.bottom) * height });

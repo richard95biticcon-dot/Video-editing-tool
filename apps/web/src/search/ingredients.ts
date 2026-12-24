@@ -18,7 +18,7 @@ import { signOffs } from '../editor/panels/elements/signoffs';
 import { stickerGroups } from '../editor/panels/elements/stickers';
 import { useElements } from '../editor/panels/elements/store';
 import { layersAt } from '../editor/panels/subject';
-import { addTitle } from '../editor/panels/text/place';
+import { addTitle, startsAs } from '../editor/panels/text/place';
 import { choose, hasType } from '../editor/panels/transitions/apply';
 import { currentCut, selectedCuts, type Cut } from '../editor/panels/transitions/cuts';
 import { sinceChosen } from '../editor/panels/transitions/store';
@@ -29,7 +29,7 @@ import { actionFor } from '../macros/keys';
 import { addPiece, addSavedTitle, applyBrand, applyCaptionStyle, applyProduct, toggleEffects, toggleLook } from '../shelf/actions';
 import { wearsEffects, wearsLook } from '../shelf/use';
 import { getProject, getSequence, run, useProjectStore } from '../state/project';
-import { currentFrame } from '../state/transport';
+import { currentFrame, seek } from '../state/transport';
 import { goTo } from '../studios/ads/state';
 import { inEditor, on as onPage, under, type Entry, type Row } from './entries';
 import { ALSO } from './names';
@@ -100,7 +100,13 @@ export function ingredients(): Entry[] {
     ...under('Motion', Move, also(SLOTS.flatMap(({ value, title }) => findMoves('', value).map((m) => ({
       id: `motion.${value}.${m.id}`, label: `${m.name}: ${title.toLowerCase()}`, detail: state(hasMotion(clips, value, m.id), m.about), words: 'motion animation animate move entrance exit', blocked: nobody || missing(m, clips), run: () => applyMotion(subjects(), value, m.id),
     }))))),
-    ...under('Titles', Type, also(TITLE_PRESETS.map((t) => ({ id: `title.${t.id}`, label: `Title: ${t.name}`, detail: `"${t.sample.replace(/\*/g, '').replace(/\n/g, ' ')}"`, words: `add text title headline ${t.group}`, run: () => addTitle(t.sample, t.id) })))),
+    ...under('Titles', Type, also([
+      ...TITLE_PRESETS.map((t) => ({ id: `title.${t.id}`, label: `Title: ${t.name}`, detail: `"${startsAs(t).replace(/\*/g, '').replace(/\n/g, ' ')}"`, words: `add text title headline ${t.group}`, run: () => addTitle(startsAs(t), t.id) })),
+      { id: 'title.first', label: 'Title at the beginning', detail: 'Over the first seconds, whatever the playhead stands on. Write yours in its settings.', words: 'add text opening opener intro start first name episode show', run: () => {
+        seek(0);
+        addTitle(TITLE_PRESETS.find((t) => t.id === 'editorial')!.sample, 'editorial');
+      } },
+    ])),
     ...under('Captions', Captions, CAPTION_PRESETS.map((c) => ({ id: `captions.${c.id}`, label: `Captions: ${c.name}`, detail: c.use, words: 'caption style subtitles look karaoke word by word', blocked: !captionTrack(seq)?.clips.length && SILENT, run: () => void run('set_caption_style', { preset: c.id }) }))),
     ...under('Sounds', AudioLines, [
       ...sounds.choices.map((sound): Row => ({ id: `sound.${sound.value}`, label: `Sound: ${sound.label}`, detail: sound.about ?? 'Built in and free. Goes to the playhead.', words: 'sound effect sfx built in', run: () => put(sound) })),

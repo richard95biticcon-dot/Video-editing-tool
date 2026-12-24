@@ -84,6 +84,31 @@ describe('leftover pieces', () => {
   });
 });
 
+describe('jumps on one camera', () => {
+  /** A talk without the seconds 3 to 6, and another camera that ran beside it. */
+  const cut = (together = true): Film => {
+    const film = silent();
+    if (together) film.project = { ...film.project, together: [{ id: 'evt', recordings: [{ assetId: 'talk', at: 0, pace: 1 }, { assetId: 'broll', at: 0, pace: 1, shows: [] }] }] };
+    film.run('add_clip', { assetId: 'talk', at: 0, from: 1, to: 3, role: 'main' });
+    film.run('add_clip', { assetId: 'talk', at: 2, from: 6, to: 9, role: 'main' });
+    return film;
+  };
+
+  it('are hidden by another one that was there', () => {
+    const film = cut();
+    expect(film.found('camera-jumps')).toMatchObject([{ severity: 'tip', at: 2, detail: '3 seconds of the talk are missing here and the same camera goes on, so people see the cut. Another camera hides it.' }]);
+    expect(film.fix('camera-jumps')).toEqual([]);
+    expect(film.track('main').clips.map((c) => c.assetId)).toEqual(['talk', 'broll']);
+  });
+
+  it('are only mentioned where they are seen, and where another camera ran', () => {
+    expect(cut(false).found('camera-jumps')).toEqual([]);
+    const film = cut();
+    film.run('add_clip', { assetId: 'still', at: 1.5, duration: 1, role: 'broll' });
+    expect(film.found('camera-jumps')).toEqual([]);
+  });
+});
+
 describe('movement', () => {
   it('gets a still moving, and calls a long one a problem', () => {
     const film = silent();
@@ -105,6 +130,16 @@ describe('movement', () => {
   it('breaks up a long talking shot between sentences', () => {
     const film = silent();
     film.run('add_clip', { assetId: 'talk', at: 0, from: 0.95, to: 18 });
+    expect(film.found('static')).toMatchObject([{ severity: 'tip', fix: { label: 'Zoom in between sentences' } }]);
+    expect(film.fix('static')).toEqual([]);
+  });
+
+  it('knows that somebody talks in front of a camera whose sound comes from a recorder', () => {
+    const film = silent().asset('broll', { duration: 60 });
+    const camera = film.run('add_clip', { assetId: 'broll', at: 0, duration: 17, role: 'main', part: 'picture' });
+    const sound = film.run('add_clip', { assetId: 'talk', at: 0, from: 0.95, to: 17.95, role: 'voice', part: 'sound' });
+    expect(film.found('static')).toEqual([]);
+    film.run('link_clips', { action: 'link', clipIds: [camera.clipId as string, sound.clipId as string] });
     expect(film.found('static')).toMatchObject([{ severity: 'tip', fix: { label: 'Zoom in between sentences' } }]);
     expect(film.fix('static')).toEqual([]);
   });

@@ -396,16 +396,18 @@ export const structureCommands = [
       const captions = look && receiveCaptions(ctx, look);
       const homes = found.map(({ track, originalTrackId }) => ctx.seq.tracks.find((t) => t.id === originalTrackId && ctx.canEdit(t)) ?? (track.role === 'main' ? main : track.role === 'captions' ? captions : undefined));
       const inRow = goesInRow(ctx, homes, input.mode);
+      const together = new Set(found.map(({ clip }) => clip.id));
       untie(found.map(({ clip }) => clip));
       found.forEach(({ clip, track, joined }, i) => {
         const home = homes[i];
         clip.start += target - start;
         clip.origin = ctx.actor;
         if (!joined) delete clip.transitionIn;
-        if (!inRow) putClip(ctx, clip, { ...(home ? { track: home } : {}), ...(track.role ? { role: track.role } : {}), mode: input.mode === 'insert' ? 'overwrite' : input.mode });
+        if (!inRow) putClip(ctx, clip, { ...(home ? { track: home } : {}), ...(track.role ? { role: track.role } : {}), mode: input.mode === 'insert' ? 'overwrite' : input.mode, together });
       });
       if (inRow) putInRow(ctx, found.map(({ clip, track }, i) => ({ clip, track: homes[i], role: track.role })), target);
       bringScenes(ctx, ctx.seq, found.map(({ clip }) => clip), input.from);
+      refit(ctx, ctx.seq, found.map(({ clip }) => clip), input.from, true);
       return { newClipIds: found.map(({ clip }) => clip.id) };
     },
   }),

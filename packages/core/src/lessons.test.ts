@@ -3,7 +3,7 @@ import { COMMANDS, commandTools } from './commands';
 import { Editor } from './commands/testing';
 import { emptyBrand } from './defaults';
 import { undo } from './history';
-import { describeLessons, lessonsOf, MOST_LESSONS, refusesLesson, sameLesson, unasked, withLesson, withLessons } from './lessons';
+import { describeLessons, lessonsOf, MOST_LESSONS, refusesLesson, requiredLines, sameLesson, unasked, withLesson, withLessons } from './lessons';
 import type { Lesson } from './types';
 
 const lesson = (id: string, text: string, more: Partial<Lesson> = {}): Lesson => ({ id, text, at: 1, ...more });
@@ -48,6 +48,14 @@ describe('what a brand has learned', () => {
     const full = Array.from({ length: MOST_LESSONS }, (_, i) => lesson(`l${i}`, `Rule ${i}`));
     expect(refusesLesson(full, 'One more')).toMatch(/most/);
     expect(refusesLesson(full, 'Another wording', 'l3')).toBeNull();
+  });
+
+  it('knows the lines that have to stand in every video, and for how long', () => {
+    const lines = (...texts: string[]) => requiredLines(texts.map((text, i) => lesson(`l${i}`, text))).map(({ id, text, seconds }) => [id, text, seconds]);
+    expect(lines('Has to be in every video: "Contains 180 mg caffeine per can" readable for two seconds at least.')).toEqual([['l0', 'Contains 180 mg caffeine per can', 2]]);
+    expect(lines('Always show “Drink responsibly, 18 or older” for 3.5 seconds', 'The words "Paid partnership with Halden" must be visible.')).toEqual([['l0', 'Drink responsibly, 18 or older', 3.5], ['l1', 'Paid partnership with Halden', 2]]);
+    // How to write a name, what nobody should say, and a rule without words to copy.
+    expect(lines('Always put "Brisk" first', 'Never show "Best coffee in town" in every video', 'Has to be in every video: the logo at the end.', 'Write "cold brew coffee" in small letters')).toEqual([]);
   });
 
   it('changes one where it stands, and puts a new one last', () => {

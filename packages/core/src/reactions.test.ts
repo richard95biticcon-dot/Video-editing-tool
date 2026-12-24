@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Editor } from './commands/testing';
 import { describeSpoken, describeTranscript } from './describe';
-import { ownSounds, reactionsIn } from './reactions';
+import { ownSounds, ownTimes, reactionsIn } from './reactions';
 import { pauseRanges, timelineReactions, type Range } from './transcripts';
 import type { Transcript, TranscriptWord } from './types';
 
@@ -48,6 +48,39 @@ describe('reactionsIn', () => {
     expect(reactionsIn(words, heard(words, 8, [], 100))).toEqual([]);
     expect(reactionsIn(words, heard([], 8, [], 0))).toEqual([]);
     expect(reactionsIn([], heard(words, 8))).toEqual([]);
+  });
+});
+
+describe('ownTimes', () => {
+  /** What is heard, and what the transcriber made of it. */
+  const timed = (list: [string, number, number][], sounds: [number, number][], room?: number) => {
+    const written = said(list);
+    return ownTimes(written, heard([], 8, sounds.map(([from, to]) => [from, to, VOICE]), room)).map((w) => [w.text, Math.round(w.start * 100) / 100, Math.round(w.end * 100) / 100]);
+  };
+
+  it('begins a word after a rest where it is heard, also over the stop inside it', () => {
+    const [thought, something, had] = timed([['thought', 1, 1.4], ['something', 1.98, 2], ['had', 2, 2.3]], [[1, 1.4], [1.6, 1.75], [1.8, 2.3]]);
+    expect([thought, had]).toEqual([['thought', 1, 1.4], ['had', 2, 2.3]]);
+    expect(something).toEqual(['something', expect.closeTo(1.6, 1), 2]);
+  });
+
+  it('shares the sound among several that were squeezed together, by their letters', () => {
+    const [, the, show] = timed([['Shift.', 1, 1.4], ['The', 1.94, 1.96], ['show', 1.96, 2.02], ['about', 2.02, 2.4]], [[1, 1.4], [1.67, 2.4]]);
+    expect(the![1]).toBeCloseTo(1.65, 1);
+    expect(show).toEqual(['show', the![2], 2.02]);
+    expect(((show![2] as number) - (show![1] as number)) / ((the![2] as number) - (the![1] as number))).toBeCloseTo(4 / 3, 1);
+  });
+
+  it('takes no more than a word can last, and nothing of the word before', () => {
+    // Somebody talks on, and the transcriber wrote only "a" of it.
+    expect(timed([['cat', 1, 1.4], ['a', 2.98, 3], ['dog', 3, 3.4]], [[1, 3.4]])[1]).toEqual(['a', 2.87, 3]);
+    expect(timed([['cat', 1, 1.4], ['something', 1.5, 1.52]], [[1, 1.52]])[1]).toEqual(['something', 1.4, 1.52]);
+  });
+
+  it('leaves alone what has time enough, what is silent before, and what music covers', () => {
+    const list: [string, number, number][] = [['No', 1, 1.2], ['way.', 2, 2.4], ['Really', 4, 4.05]];
+    expect(timed(list, [[1, 1.2], [1.5, 2.4], [4, 4.05]])).toEqual(list);
+    expect(timed([['No', 1, 1.2], ['Really', 1.9, 1.95]], [[1, 1.2], [1.5, 1.95]], 110)[1]).toEqual(['Really', 1.9, 1.95]);
   });
 });
 

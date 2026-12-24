@@ -50,6 +50,7 @@ const PAGES: [id: string, label: string, words: string, tab: LeftTab, turn?: () 
   ['stickers', 'Stickers to choose from', 'emoji badge label button sale icon clipart decoration own words', 'elements', () => setElements({ tab: 'stickers', query: '' })],
   ['drawn', 'Marks drawn by hand', 'arrow circle underline highlighter scribble annotate pen draw point red video picture product', 'elements', () => setElements({ tab: 'drawn', query: '' })],
   ['speakers', 'Who speaks: names and colours', 'speakers colors people diarization', 'transcript'],
+  ['correct', 'Correct words of the script', 'find and replace search word spelling typo wrong misheard name everywhere every place change fix', 'transcript'],
   ['bleep', 'Bleep words', 'swearing swear curse censor beep mute', 'transcript'],
   ['differently', 'Say it differently', 'change replace fix word words sentence respeak overdub retake rewrite new voice said wrong mistake', 'transcript', () => reword('waiting')],
 ];

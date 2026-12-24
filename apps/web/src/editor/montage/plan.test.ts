@@ -4,10 +4,11 @@ import { NO_FILTERS, type Look } from '../panels/media/listing';
 import { allShots, heardOf, inputOf, markedOneByOne, moved, nearestBar, planOf, shotsIn, sorted, USUAL, type Plan } from './plan';
 
 const file = (id: string, more: Partial<Asset> = {}) => makeAsset({ id, kind: 'video', name: `${id}.mov`, duration: 20, width: 1080, height: 1920, fps: 30, status: 'ready', createdAt: 1, ...more });
+const MINUTE = 60_000;
 const beats = Array.from({ length: 60 }, (_, i) => i * 0.5);
 const song = file('song', { kind: 'audio', name: 'Song.mp3', duration: 30, width: 0, height: 0, fps: 0, beats, repeats: { bar: 4, one: 1, end: 30, fades: 30, places: [] } });
 const assets = {
-  a: file('a', { filmedAt: '2026-05-02T10:00:00', createdAt: 9 }), b: file('b', { filmedAt: '2026-05-01T10:00:00', createdAt: 8 }), c: file('c', { createdAt: 7 }),
+  a: file('a', { filmedAt: '2026-05-02T10:00:00', createdAt: 9 * MINUTE }), b: file('b', { filmedAt: '2026-05-01T10:00:00', createdAt: 8 * MINUTE }), c: file('c', { createdAt: 7 * MINUTE }),
   logo: file('logo', { kind: 'image', role: 'logo' }), song,
 };
 const project = { ...startProject('edit'), assets };

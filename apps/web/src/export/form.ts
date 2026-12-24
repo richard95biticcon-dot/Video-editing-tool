@@ -9,9 +9,10 @@ import { useApp } from '../state/app';
 import { run, runTogether, useProject, useProjectStore } from '../state/project';
 import { currentSeconds } from '../state/transport';
 import { whyNot } from './facts';
+import { useTakenNames } from './made';
 import { presetOf, type Preset } from './presets';
 import { useKept } from './queue';
-import { aiIn, estimate, fileNames, formatOf, isPattern, kindOf, partsOf, planOf, unavailable, type Estimate, type ExportSettings, type Format, type Plan } from './settings';
+import { aiIn, estimate, fileNames, formatOf, isPattern, kindOf, nextVersion, partsOf, planOf, unavailable, type Estimate, type ExportSettings, type Format, type Plan } from './settings';
 
 interface Choice {
   preset: string;
@@ -63,6 +64,8 @@ export interface Form {
   /** Null: every file is called like its sequence. */
   name: string | null;
   rename: (name: string | null) => void;
+  /** Whether there are files with one of these names already, and the pattern that counts their version up, if it has one. */
+  taken: { next: string | null } | null;
   /** Makes versions of these sequences in another shape, and exports those instead. */
   reshape: (sequences: Sequence[], shape: string) => void;
   /** Versions made while this window was open. */
@@ -110,8 +113,16 @@ export function useForm(wanted: string[] | undefined): Form {
     });
   }, [project, transcripts, chosen, settings, name, encoders, experience, format, reviews]);
 
+  const there = useTakenNames(project.id);
+  const taken = useMemo(() => {
+    if (!files.some((f) => there.has(`${f.name}.${format.ext}`.toLowerCase()))) return null;
+    const sequences = chosen.flatMap((id) => project.sequences[id] ?? []);
+    const named = (pattern: string) => fileNames(pattern, sequences, { project, settings, now: new Date() }).flatMap((own, i) => partsOf(project, sequences[i]!, own, settings).map((part) => `${part.name}.${format.ext}`));
+    return { next: nextVersion(name ?? '{sequence}', named, there) };
+  }, [project, chosen, settings, name, format, files, there]);
+
   return {
-    preset, settings, format, files, chosen, choose, name,
+    preset, settings, format, files, chosen, choose, name, taken,
     versions: made.flatMap((id) => (chosen.includes(id) ? (project.sequences[id] ?? []) : [])),
     change: ({ range, at, ...rest }) => {
       if (range !== undefined || at !== undefined) setNow((n) => ({ range: range ?? n.range, at: at ?? n.at }));

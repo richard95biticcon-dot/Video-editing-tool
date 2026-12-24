@@ -14,10 +14,11 @@ import { cancelJob, dismissJob, placeInLine, putNext, retryJob } from '../state/
 import { Button, Empty, IconButton, Menu, Progress, Spinner, Tip, type MenuEntry } from '../ui';
 import { isActive, othersOf } from './claims';
 import { DeleteFiles, Room } from './DeleteFiles';
-import { onDisk, openDeleting, useDeleting, type OnDisk } from './deleting';
+import { onDisk, openDeleting, type OnDisk } from './deleting';
 import css from './export.module.css';
 import { exportFolder } from './facts';
 import { endingOf, Look } from './Look';
+import { useServerFiles } from './made';
 import { chapterPost, postsOf, printPosts, type Post } from './posts';
 import { callOffWaiting, carryOn, drop, forget, startAgain, useKept, useQueue, type Entry, type Facts, type Wish } from './queue';
 import { save } from './run';
@@ -118,20 +119,6 @@ function List({ pages, there, files, error, reload }: { pages: ProjectPages | nu
 
 const PAGE = 12;
 const MEANWHILE = `Work on meanwhile, here or in other windows. If this page is closed, the export goes on when you open the project again. ${mac ? 'The Mac stays awake until it is done.' : 'Only the computer must not go to sleep.'}`;
-
-/** What the server has, asked for again whenever another one is finished or some are deleted. */
-function useServerFiles(projectId: string): { files: Job[] | null; error: Error | null; reload: () => void } {
-  const finished = useApp((s) => Object.values(s.jobs).filter((j) => j.projectId === projectId && j.kind === 'export' && j.status === 'done').length);
-  const deleted = useDeleting((s) => s.times);
-  const [state, setState] = useState<{ files: Job[] | null; error: Error | null }>({ files: null, error: null });
-  const [again, setAgain] = useState(0);
-  useEffect(() => {
-    let current = true;
-    api.exports(projectId).then((files) => current && setState({ files, error: null }), (error: Error) => current && setState((s) => ({ ...s, error })));
-    return () => void (current = false);
-  }, [projectId, finished, deleted, again]);
-  return { ...state, reload: () => setAgain((n) => n + 1) };
-}
 
 function fromServer(project: Project, folder: string, job: Job, facts: Partial<Facts> = {}): Finished {
   const fileName = job.fileName ?? job.title;

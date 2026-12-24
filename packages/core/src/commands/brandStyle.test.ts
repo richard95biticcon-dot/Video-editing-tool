@@ -5,7 +5,7 @@ import { emptyBrand, makeProject } from '../defaults';
 import { TITLE_PRESETS, titlePreset } from '../textStyles';
 import { findClip } from '../timeline';
 import type { BrandKit } from '../types';
-import { brandedTitle, brandStyle } from './brandStyle';
+import { brandedTitle, brandStyle, CLEAR_LINES } from './brandStyle';
 import { runCommand } from './index';
 
 const brand = (fields: Partial<BrandKit>): BrandKit => ({ ...emptyBrand(), ...fields });
@@ -44,6 +44,16 @@ describe('title presets in the brand kit', () => {
     expect(brandStyle('handwritten', emptyBrand(), true)).toEqual({});
     // The heavy font of the price has one weight, which would be thin in another.
     expect(brandStyle('price', emptyBrand(), true).weight).toBe(900);
+  });
+
+  it('gives two lines enough room when the letters are those of the brand', () => {
+    const poppins = brand({ headingFont: 'Poppins' });
+    // Close lines are set for the font of the preset. In Poppins the tail of a "g" would touch the line below.
+    expect(['headline', 'price', 'stat', 'question'].map((id) => brandedTitle(id, poppins).lineHeight)).toEqual(Array(4).fill(CLEAR_LINES));
+    // Capitals have no tails, and lines that are further apart stay so.
+    expect(brandedTitle('shout', poppins).lineHeight).toBe(titlePreset('shout').style.lineHeight);
+    expect(brandedTitle('quote', brand({ bodyFont: 'Poppins' })).lineHeight).toBe(titlePreset('quote').style.lineHeight);
+    expect(brandStyle('step', poppins)).not.toHaveProperty('lineHeight');
   });
 
   it('keeps handwriting handwritten', () => {

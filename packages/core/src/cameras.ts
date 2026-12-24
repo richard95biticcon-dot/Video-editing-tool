@@ -194,6 +194,14 @@ const merged = (shots: Shot[]): Shot[] => shots.reduce<Shot[]>((out, shot) => {
   return out;
 }, []);
 
+/** What can be seen for a while in place of a view: the closest other picture of whoever says most of it, or that of everybody. */
+export function otherView(views: readonly View[], turns: readonly Speaking[], assetId: string, part: Range): string | undefined {
+  const share = (t: Range) => Math.min(t.end, part.end) - Math.max(t.start, part.start);
+  const most = turns.reduce<Speaking | null>((best, t) => (share(t) > (best ? share(best) : 0) ? t : best), null);
+  const there = views.filter((v) => v.assetId !== assetId && covers(v, part) && (v.wide || (most && v.who.includes(most.who))));
+  return there.sort((a, b) => Number(a.wide) - Number(b.wide) || a.who.length - b.who.length)[0]?.assetId;
+}
+
 /** `jumps` are the moments, in order, at which a part of the talk is missing. */
 export function decideShots(views: readonly View[], turns: readonly Speaking[], range: Range, { shortest, wideEvery }: Rhythm, calm: (range: Range) => number, jumps: readonly number[] = []): Shot[] {
   const viewOf = (assetId: string): View => views.find((v) => v.assetId === assetId)!;
@@ -247,14 +255,7 @@ export function decideShots(views: readonly View[], turns: readonly Speaking[], 
     if (Math.abs(before.end - after.start) < 0.001 && room.end > room.start) before.end = after.start = rest(room);
   }
 
-  // The closest other picture of whoever says most of it, or that of everybody.
-  const instead = (assetId: string, part: Range): string | undefined => {
-    const share = (t: Range) => Math.min(t.end, part.end) - Math.max(t.start, part.start);
-    const most = turns.reduce<Speaking | null>((best, t) => (share(t) > (best ? share(best) : 0) ? t : best), null);
-    const there = views.filter((v) => v.assetId !== assetId && covers(v, part) && (v.wide || (most && v.who.includes(most.who))));
-    return there.sort((a, b) => Number(a.wide) - Number(b.wide) || a.who.length - b.who.length)[0]?.assetId;
-  };
-  if (jumps.length) shots = withoutJumps(shots, jumps, shortest, instead, rest);
+  if (jumps.length) shots = withoutJumps(shots, jumps, shortest, (assetId, part) => otherView(views, turns, assetId, part), rest);
 
   return wideEvery > 0 ? withWideViews(shots, wides, Math.max(WIDE, shortest), shortest, wideEvery, rest) : shots;
 }

@@ -27,6 +27,16 @@ export function Tip({ label, shortcut, side = 'bottom', children }: { label: Rea
   );
 }
 
+/**
+ * Who has the focus when something opens: the field with autoFocus, or else the window itself, not its first button, whose hint would cover what is beside
+ * it. A dialog that lies below takes the focus back from the field until the new window is in charge, so the field gets it once more here.
+ */
+function giveFocus(e: Event): void {
+  e.preventDefault();
+  const own = e.currentTarget as HTMLElement;
+  (own.querySelector<HTMLElement>('[data-wants-focus]') ?? own).focus();
+}
+
 /** A `width` of "full" takes the whole page and leaves no margin around what is inside. With `bare`, the title is only read out and the window sits near the top. */
 export function Dialog({ open, onClose, title, about, width = 520, bare, footer, children }: { open: boolean; onClose: () => void; title: string; about?: ReactNode; width?: number | 'full'; bare?: boolean; footer?: ReactNode; children: ReactNode }) {
   const full = width === 'full';
@@ -34,8 +44,8 @@ export function Dialog({ open, onClose, title, about, width = 520, bare, footer,
     <RDialog.Root open={open} onOpenChange={(o) => !o && onClose()}>
       <RDialog.Portal>
         <RDialog.Overlay className={css.scrim} />
-        {/* Without a field that takes the focus, the window itself does, not its close button. A press on a message is meant for the message. */}
-        <RDialog.Content className={css.dialog} data-full={full || undefined} data-bare={bare || undefined} style={full ? undefined : { maxWidth: width }} onOpenAutoFocus={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).focus(); }} onInteractOutside={(e) => { if ((e.target as Element).closest(`.${css.toast}`)) e.preventDefault(); }} {...(about ? {} : { 'aria-describedby': undefined })}>
+        {/* A press on a message is meant for the message. */}
+        <RDialog.Content className={css.dialog} data-full={full || undefined} data-bare={bare || undefined} style={full ? undefined : { maxWidth: width }} onOpenAutoFocus={giveFocus} onInteractOutside={(e) => { if ((e.target as Element).closest(`.${css.toast}`)) e.preventDefault(); }} {...(about ? {} : { 'aria-describedby': undefined })}>
           <header>
             <div>
               <RDialog.Title asChild>
@@ -64,8 +74,7 @@ export function Popover({ trigger, children, side = 'bottom', align = 'start', w
     <RPopover.Root {...(open === undefined ? {} : { open })} {...(onOpenChange ? { onOpenChange } : {})}>
       <RPopover.Trigger asChild>{trigger}</RPopover.Trigger>
       <RPopover.Portal>
-        {/* The list itself takes the focus, not its first button, whose hint would cover what is beside it. */}
-        <RPopover.Content className={css.popover} side={side} align={align} sideOffset={6} collisionPadding={8} style={width ? { width } : undefined} onOpenAutoFocus={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).focus(); }}>
+        <RPopover.Content className={css.popover} side={side} align={align} sideOffset={6} collisionPadding={8} style={width ? { width } : undefined} onOpenAutoFocus={giveFocus}>
           {children}
         </RPopover.Content>
       </RPopover.Portal>

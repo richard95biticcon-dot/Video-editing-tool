@@ -21,6 +21,10 @@ const LOUD = 0.5;
 const [QUICK, SLOW] = [0.04, 0.13];
 /** Seconds by which a word can stand beside its own sound. */
 const BESIDE = 0.15;
+/** Seconds without a sound inside a word, such as before the t of "after", and between two words that are said in one go. */
+const [WITHIN, TOUCH] = [0.1, 0.02];
+/** Seconds by which a caption can be late before anybody sees it. */
+const NOTICED = 0.05;
 
 const round = (seconds: number): number => Math.round(seconds * 1000) / 1000;
 
@@ -32,10 +36,9 @@ function quietest(data: Uint8Array, share: number): number {
   return Math.max(0, counts.findIndex((count) => (left -= count) < 0));
 }
 
-/** The stretches between the words, before the first and after the last in which something is about as loud as the voices. Seconds of the file. */
-export function reactionsIn(words: readonly TranscriptWord[], { sampleRate, bucket, data }: Peaks): Range[] {
-  const spoken = mergeRanges(words.map(({ start, end }) => ({ start, end })));
-  if (!spoken.length || !data.length) return [];
+/** How loud a recording is between two places of its waveform, and from which level on that is about as loud as the voices in it. Null where that cannot be told. */
+function loudness(spoken: readonly Range[], { sampleRate, bucket, data }: Peaks) {
+  if (!spoken.length || !data.length) return null;
   const rate = sampleRate / bucket;
   const at = (seconds: number) => Math.min(data.length, Math.max(0, Math.round(seconds * rate)));
   const sums = new Float64Array(data.length + 1);
@@ -46,11 +49,17 @@ export function reactionsIn(words: readonly TranscriptWord[], { sampleRate, buck
   const usual = levels[levels.length >> 1]!;
   const quiet = quietest(data, 0.1);
   // Music or noise that is nearly as loud as the voices: what comes between the words cannot be told from it.
-  if (usual < quiet * 1.3 || !usual) return [];
-  const line = quiet + (usual - quiet) * LOUD;
+  return usual < quiet * 1.3 || !usual ? null : { rate, at, level, line: quiet + (usual - quiet) * LOUD };
+}
 
+/** The stretches between the words, before the first and after the last in which something is about as loud as the voices. Seconds of the file. */
+export function reactionsIn(words: readonly TranscriptWord[], peaks: Peaks): Range[] {
+  const spoken = mergeRanges(words.map(({ start, end }) => ({ start, end })));
+  const heard = loudness(spoken, peaks);
+  if (!heard) return [];
+  const { rate, at, level, line } = heard;
   const reach = Math.max(1, Math.round(AROUND * rate));
-  const gaps = [{ from: 0, to: at(spoken[0]!.start - BEFORE) }, ...spoken.map(({ end }, i) => ({ from: at(end + AFTER), to: i + 1 < spoken.length ? at(spoken[i + 1]!.start - BEFORE) : data.length }))];
+  const gaps = [{ from: 0, to: at(spoken[0]!.start - BEFORE) }, ...spoken.map(({ end }, i) => ({ from: at(end + AFTER), to: i + 1 < spoken.length ? at(spoken[i + 1]!.start - BEFORE) : peaks.data.length }))];
   return gaps.flatMap(({ from, to }) => {
     if (to - from < LEAST * rate) return [];
     const loud: Range[] = [];
@@ -59,18 +68,48 @@ export function reactionsIn(words: readonly TranscriptWord[], { sampleRate, buck
   });
 }
 
+const lettersOf = ({ text }: TranscriptWord): number => text.match(/[\p{L}\p{N}]/gu)?.length ?? 0;
+/** Whether a word is far too short for its letters. */
+const isSqueezed = (word: TranscriptWord): boolean => word.end - word.start < lettersOf(word) * QUICK;
+
+/**
+ * Words begin where they are heard to begin. The free transcriber gives a word after a rest next to no time at its very end, sometimes two or three in a
+ * row. Their caption would flash up late, and what is heard of them before would pass for a pause and be cut out.
+ */
+export function ownTimes(words: readonly TranscriptWord[], peaks: Peaks): TranscriptWord[] {
+  const heard = loudness(mergeRanges(words.map(({ start, end }) => ({ start, end }))), peaks);
+  if (!heard) return [...words];
+  const { rate, at, level, line } = heard;
+  const reach = Math.max(1, Math.round(AROUND * rate));
+  const timed = [...words];
+  for (let i = 0, next = 1; i < words.length; i = next, next++) {
+    if (!isSqueezed(words[i]!)) continue;
+    while (next < words.length && isSqueezed(words[next]!) && words[next]!.start - words[next - 1]!.end < TOUCH) next++;
+    const run = words.slice(i, next);
+    const [from, end, letters] = [run[0]!.start, run.at(-1)!.end, run.reduce((sum, w) => sum + lettersOf(w), 0)];
+    const free = Math.max(words[i - 1]?.end ?? 0, end - letters * SLOW);
+    let loud = at(from);
+    for (let k = loud - 1; k >= at(free) && loud - k <= WITHIN * rate; k--) if (level(Math.max(0, k - reach), Math.min(peaks.data.length, k + reach + 1)) >= line) loud = k;
+    const start = Math.max(free, loud / rate);
+    if (from - start < NOTICED) continue;
+    let now = start;
+    run.forEach((word, k) => {
+      const begins = now;
+      now += ((end - start) * lettersOf(word)) / letters;
+      timed[i + k] = { ...word, start: round(begins), end: round(now) };
+    });
+  }
+  return timed;
+}
+
 /**
  * The words with the time they really take, and what is heard besides them. A transcriber sometimes puts a word right beside its own sound and gives it
  * next to no time. Taken for a laugh, that sound would be marked as one; taken for a pause, it would be cut out, and the word with it.
  */
 export function ownSounds(words: readonly TranscriptWord[], reactions: readonly Range[]): { words: TranscriptWord[]; reactions: Range[] } {
   const timed = [...words];
-  /** Whether a word is far too short for its letters, and this is about as long as they take. */
-  const fits = (at: number, { start, end }: Range): boolean => {
-    const word = timed[at];
-    const letters = word?.text.match(/[\p{L}\p{N}]/gu)?.length ?? 0;
-    return !!word && word.end - word.start < letters * QUICK && end - start <= letters * SLOW;
-  };
+  /** Whether this is about as long as the letters of a squeezed word take. */
+  const fits = (at: number, { start, end }: Range): boolean => !!timed[at] && isSqueezed(timed[at]!) && end - start <= lettersOf(timed[at]!) * SLOW;
   const others = reactions.filter((sound) => {
     const next = timed.findIndex((w) => w.start >= sound.end - BESIDE);
     const before = next < 0 ? timed.length - 1 : next - 1;

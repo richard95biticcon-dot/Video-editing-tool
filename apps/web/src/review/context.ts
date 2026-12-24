@@ -1,8 +1,8 @@
 /** Everything the rules ask about a sequence, worked out once. */
 import {
-  DEFAULT_CAPTION_PRESET, SILENCE_DB, areaFor, captionPreset, cardPictures, clipEnd, exactFps, frameOfSourceTime, fromMoment, gainOf, heardTracks, platformsFor, playedLoudness, positionOfSourceTime, runsAsAd, sequenceDuration, timelineWords,
+  DEFAULT_CAPTION_PRESET, SILENCE_DB, areaFor, captionPreset, cardPictures, clipEnd, exactFps, frameOfSourceTime, fromMoment, gainOf, heardTracks, lessonsOf, platformsFor, playedLoudness, positionOfSourceTime, runsAsAd, sequenceDuration, timelineWords,
   visibleTracks,
-  type Asset, type CaptionStyle, type Clip, type Project, type SafeArea, type Sequence, type TimelineWord, type Track, type Transcripts,
+  type Asset, type CaptionStyle, type Clip, type Lesson, type Project, type SafeArea, type Sequence, type TimelineWord, type Track, type Transcripts,
 } from '@cutroom/core';
 import { PLATFORMS, type Platform } from '@cutroom/core/marketing';
 import type { Edit } from '../state/project';
@@ -33,6 +33,8 @@ export interface Context {
   seq: Sequence;
   transcripts: Transcripts;
   now: number;
+  /** What the brand has learned, also what is kept with the client. */
+  lessons: readonly Lesson[];
   /** Frames per second, exact. */
   rate: number;
   /** Length in frames, which is what gets exported. */
@@ -87,13 +89,13 @@ export function usesOf(project: Project, seq: Sequence, depth = 0): Use[] {
   }));
 }
 
-export function readContext(project: Project, seq: Sequence, transcripts: Transcripts, now: number): Context {
+export function readContext(project: Project, seq: Sequence, transcripts: Transcripts, now: number, lessons: readonly Lesson[] = lessonsOf(project.brand, null)): Context {
   const rate = exactFps(seq.fps);
   const uses = usesOf(project, seq);
   const own = uses.filter((use) => use.outer === use.clip && use.assetId === use.clip.assetId);
   const [platforms, area, ad] = [platformsFor(project, seq), areaFor(project, seq), runsAsAd(project, seq)];
   return {
-    project, seq, transcripts, now, rate, uses, platforms, ad,
+    project, seq, transcripts, now, lessons, rate, uses, platforms, ad,
     end: sequenceDuration(seq),
     shown: own.filter((use) => use.seen),
     heard: own.flatMap((use) => (use.heard && use.asset ? { ...use, asset: use.asset, loudness: playedLoudness(project.assets, use.clip) } : [])),

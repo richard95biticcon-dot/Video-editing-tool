@@ -9,7 +9,10 @@ import { ruleOf, type Finding } from './finding';
 import { NO_CAPTIONS } from './rules/captions';
 import { review } from './useReview';
 
-const findings = (sequenceId: string): Finding[] => review(getProject(), sequenceId, useProjectStore.getState().transcripts);
+function findings(sequenceId: string): Finding[] {
+  const { transcripts, client } = useProjectStore.getState();
+  return review(getProject(), sequenceId, transcripts, client);
+}
 
 export const alike = (a: Finding, b: Finding): boolean => ruleOf(a) === ruleOf(b) && a.title === b.title && a.severity === b.severity;
 

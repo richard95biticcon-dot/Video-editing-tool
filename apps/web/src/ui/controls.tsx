@@ -49,11 +49,11 @@ export function Spinner({ size = 14 }: { size?: number }) {
 }
 
 export function Input({ large, invalid, className, ...rest }: ComponentProps<'input'> & { large?: boolean; invalid?: boolean }) {
-  return <input className={cx(css.input, large && css.inputLg, invalid && css.invalid, className)} aria-invalid={invalid || undefined} spellCheck={false} {...rest} />;
+  return <input className={cx(css.input, large && css.inputLg, invalid && css.invalid, className)} aria-invalid={invalid || undefined} data-wants-focus={rest.autoFocus || undefined} spellCheck={false} {...rest} />;
 }
 
 export function TextArea({ invalid, className, ...rest }: ComponentProps<'textarea'> & { invalid?: boolean }) {
-  return <textarea className={cx(css.textarea, invalid && css.invalid, className)} aria-invalid={invalid || undefined} {...rest} />;
+  return <textarea className={cx(css.textarea, invalid && css.invalid, className)} aria-invalid={invalid || undefined} data-wants-focus={rest.autoFocus || undefined} {...rest} />;
 }
 
 /** Label, control, and an optional hint or error, wired together for screen readers. */

@@ -79,7 +79,10 @@ const finished = (take: Take): boolean => FINISHED.test(take.text) && !TRAILS_OF
 
 /** So many words that are the very beginning of a much longer line nearby are another go at it, with a full stop or without. */
 const ENOUGH = 5;
-const isBegun = (take: Take, a: readonly string[], b: readonly string[]): boolean => onlyBegins(a, b) && (!finished(take) || (a.length >= ENOUGH && a.every((word, i) => word === b[i]) && !sameLine(a, b)));
+/** The same words without a stumble among them: "with, uh, with free shipping". The sound in between is often written down as a word. */
+const smoothed = (words: readonly string[]): string[][] => words.flatMap((word, i) => [1, 2].filter((n) => words[i + n] === word).map((n) => words.toSpliced(i, n)));
+const isBegun = (take: Take, a: readonly string[], b: readonly string[]): boolean => (!finished(take) && onlyBegins(a, b))
+  || [a, ...smoothed(a)].some((said) => said.length >= ENOUGH && onlyBegins(said, b) && said.every((word, i) => word === b[i]) && !sameLine(said, b));
 
 const CREW = [
   /^(?:(?:ok(?:ay)?|alright|right|sorry|wait|no|hold on|one second)\s)*(?:let (?:me|us|is)|i will|(?:can|could) (?:i|we)|i am going to|gonna|shall we|we will)?\s?(?:start|try|do|say|take|go|run)\s(?:(?:that|this)(?: one)?|it|the line)?\s?(?:over|again|from the top|one more time|once more)$/,

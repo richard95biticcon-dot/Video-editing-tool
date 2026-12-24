@@ -37,12 +37,15 @@ export interface Seat {
 
 /** Between two things that stand above or beside each other. In reference pixels, as everything here. */
 const GAP = 40;
-/** A product needs more above it: it moves a little, and its shadow is soft. */
+/** A product needs more above it: it moves a little, and its shadow is soft. So does a block of words below its logo, and in a tall frame a little more. */
 const AIR = 66;
+const [MORE_AIR, MOST_AIR] = [0.2, 140];
 /** Captions, and what the apps draw at the bottom, may lie on this much of the product, from below. Its name is mostly in the middle. */
 const COVERED = 0.25;
 /** The largest a logo gets above everything else: the side of a square of its area, and fractions of the frame. */
 const LOGO = { side: 290, width: 0.46, height: 0.085 };
+/** With nothing else on its card it gets so much larger, and by hand no taller than this part of the room. */
+const [ALONE, TALLEST] = [1.6, 0.4];
 /** Another order is only taken when it makes the product this much larger. */
 const CLEARLY = 1.25;
 /** Letters never get smaller than this to go beside a product. */
@@ -67,6 +70,9 @@ function restOf({ keyframes, transform }: Clip): Pick<Clip['transform'], 'x' | '
   const [x, y, scale] = [keyframes['transform.x'], keyframes['transform.y'], keyframes['transform.scale']];
   return { x: x?.at(-1)?.v ?? transform.x, y: y?.at(-1)?.v ?? transform.y, scale: scale?.length ? Math.max(...scale.map((k) => k.v)) : transform.scale };
 }
+
+/** How much larger than it came out somebody made the logo since. It stays that much larger, and the others make room for it as well. */
+export const logoBy = (clip: Clip): number => (clip.seat?.scale ? restOf(clip).scale / clip.seat.scale : 1);
 
 /** Two names for what everybody would call the same colour. */
 export const sameTone = (a: string | undefined, b: string | undefined): boolean =>
@@ -147,7 +153,11 @@ export function seatsFor(project: Media, seq: Sequence, shot: Shot): Seat[] {
     const scale = height / (part.height * whole.height);
     return seat(clip, x - (part.x + part.width / 2 - 0.5) * whole.width * scale, y - (part.y + part.height / 2 - 0.5) * whole.height * scale, { scale: round(scale) });
   };
-  const logoHeight = logo ? Math.min(LOGO.height * frame.height, (LOGO.width * frame.width) / logo.shape, LOGO.side / Math.sqrt(logo.shape)) : 0;
+  const alone = !shot.lines.length && !shot.button && !product && shot.ground.kind === 'solid';
+  const logoHeight = logo ? Math.min(
+    Math.min(LOGO.height * frame.height, (LOGO.width * frame.width) / logo.shape, LOGO.side / Math.sqrt(logo.shape)) * (alone ? ALONE : 1) * logoBy(logo.clip),
+    (clear.right - clear.left) / logo.shape, (clear.bottom - clear.top) * TALLEST,
+  ) : 0;
 
   /** A graphic among the words. Where it is narrower it gets taller. */
   const graphic = (clip: Clip, card: CardContent, width: number) => {
@@ -212,9 +222,12 @@ export function seatsFor(project: Media, seq: Sequence, shot: Shot): Seat[] {
       return { seats: [...seats, ...words.at(middle, top), ...ask.at(middle, room.bottom - ask.height)], area: 0 };
     }
     if (!product) {
-      // Without a picture the words are the picture, so they stand in the middle of what is left.
+      // Without a picture the words are the picture. They stand in the middle, as one block with the logo.
       const all = column(wide, [...shot.lines, ...(shot.button ? [shot.button] : [])], smaller);
-      return { seats: [...seats, ...all.at(middle, Math.max(top, (top + room.bottom - all.height) / 2))], area: 0 };
+      const free = room.bottom - room.top - logoHeight - all.height;
+      const between = logo && all.height ? Math.max(GAP, Math.min(Math.max(AIR, free * MORE_AIR), MOST_AIR, free)) : 0;
+      const start = room.top + Math.max(0, free - between) / 2;
+      return { seats: [...(logo ? [show(logo, middle, start + logoHeight / 2, logoHeight)] : []), ...all.at(middle, start + logoHeight + between)], area: 0 };
     }
     seats.push(...words.at(middle, top));
     if (shot.lines.length) top += words.height + GAP;
@@ -280,11 +293,11 @@ const roundedSize = ({ width, height }: Size): string => `${Math.round(width)}x$
 
 const close = (a: number, b: number): boolean => Math.abs(a - b) < 0.0005;
 
-/** Whether something still stands where it was put when its shot was arranged, or comes to rest there. Words may have grown there: the others make room for them. */
-function isSeated(clip: Clip): boolean {
+/** Whether something still stands where it was put when its shot was arranged, or comes to rest there. Words and the logo may have grown there: the others make room for them. */
+function isSeated(clip: Clip, isLogo: boolean): boolean {
   const { seat, text, card } = clip;
   const { x, y, scale } = restOf(clip);
-  return !!seat && close(seat.x, x) && close(seat.y, y) && (text ? close(seat.width ?? text.width, text.width) : close(seat.scale, scale) && close(seat.width ?? 0, card?.width ?? 0));
+  return !!seat && close(seat.x, x) && close(seat.y, y) && (text ? close(seat.width ?? text.width, text.width) : (isLogo || close(seat.scale, scale)) && close(seat.width ?? 0, card?.width ?? 0));
 }
 
 export const shotParts = ({ product, logo, lines, button }: Shot): Clip[] => [product, logo, ...lines, button].filter((c) => c !== null);
@@ -301,7 +314,7 @@ export function arrangedShots(project: Media, seq: Sequence): { shot: Shot; asPu
   const placed = new Set(all.flatMap(shotParts));
   // What was pinned to a side since is no part of a shot any more, but it still stands in it.
   const strays = seated.filter((c) => !placed.has(c));
-  return all.map((shot) => ({ shot, asPut: shotParts(shot).every(isSeated) && !strays.some((c) => c.start < clipEnd(shot.ground) && clipEnd(c) > shot.ground.start) }));
+  return all.map((shot) => ({ shot, asPut: shotParts(shot).every((c) => isSeated(c, c === shot.logo)) && !strays.some((c) => c.start < clipEnd(shot.ground) && clipEnd(c) > shot.ground.start) }));
 }
 
 /** Those that nobody has changed by hand since. */
@@ -314,7 +327,7 @@ export function needs(project: Media, seq: Sequence, shot: Shot): string {
     if (c.text) return `${c.text.text} ${roundedSize(titleSize(c, seq))}`;
     if (c.card) return `${cardTexts(c.card).join(' ')} ${roundedSize(cardSize(c.card, seq))}`;
     const asset = project.assets[c.assetId ?? '']!;
-    return `${c.assetId} ${roundedSize(asset)} ${partOf(asset, shot.ground) === WHOLE ? 'whole' : 'cut out'}`;
+    return `${c.assetId} ${roundedSize(asset)} ${partOf(asset, shot.ground) === WHOLE ? 'whole' : 'cut out'} ${c === shot.logo ? Math.round(logoBy(c) * 100) : ''}`;
   });
   return [left, right, top, bottom, seq.width, seq.height, ...sizes].join('|');
 }

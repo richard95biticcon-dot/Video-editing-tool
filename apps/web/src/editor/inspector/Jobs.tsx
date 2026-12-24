@@ -6,6 +6,7 @@ import { followPeople } from '../../ai/framing';
 import { plural } from '../../lib/format';
 import { toast } from '../../state/app';
 import { getProject, getSequence, run, undo, useProject, useProjectStore, useSequence } from '../../state/project';
+import { coverJumps, useJumpsToHide } from '../cameras/actions';
 import { isDubbed, openDub } from '../dub/work';
 import { openShorter } from '../shorter/ShorterDialog';
 import { ChoiceRow, SelectRow, SliderRow, ToggleRow, plain } from './fields';
@@ -111,19 +112,32 @@ function PunchIns({ why }: { why: string | undefined }) {
 
 const jumpsNow = (seq = getSequence()) => smoothable(seq.tracks.flatMap((t) => (t.locked ? [] : jumpsOn(t, getProject().assets, seq.fps))));
 
+const HIDING = [{ value: 'camera', label: 'Another camera' }, { value: 'glide', label: 'A glide' }];
+
 function Jumps({ why }: { why: string | undefined }) {
-  const count = useSequence((s) => jumpsNow(s).length);
+  const [count, hideable] = [useSequence((s) => jumpsNow(s).length), useJumpsToHide().length];
+  const [way, choose] = useSetting<string>('camera');
   const [seconds, length] = useSetting<number>(0.25);
+  const [stays, stay] = useSetting<number>(4);
+  const byCamera = hideable > 0 && way === 'camera';
+  const places = byCamera ? hideable : count;
   const work = async () => {
+    if (byCamera) return coverJumps({ seconds: stays });
     const done = run('smooth_jumps', { seconds });
     if (done) toast(`${plural(done.output.smoothed, 'jump')} smoothed.`, { tone: 'ai', action: { label: 'Undo', run: undo } });
   };
   return (
     <QuickJob
-      id="jobs.smooth" title="Smooth the jumps" words="morph cut smooth cut jump cuts talking head hide" summary="Free" why={why ?? (count ? undefined : 'No shot has a plain cut where something was taken out.')} action="Smooth them" work={work}
-      about={`Where a pause or some words were cut out of a shot, whoever talks glides across instead of jumping.${count ? ` ${plural(count, 'place')} here.` : ''} In busy pictures a punch-in hides more.`}
+      id="jobs.smooth" title="Smooth the jumps" words="morph cut smooth cut jump cuts talking head hide another camera angle multicam" summary="Free" why={why ?? (places ? undefined : 'No shot has a plain cut where something was taken out.')}
+      action={byCamera ? 'Show another camera' : 'Smooth them'} work={work}
+      about={`${byCamera ? 'Where a second or more was cut out and the same camera goes on, another one shows whoever speaks for a while. Nobody sees that something is missing.' : 'Where a pause or some words were cut out of a shot, whoever talks glides across instead of jumping.'}${places ? ` ${plural(places, 'place')} here.` : ''}${byCamera ? '' : ' In busy pictures a punch-in hides more.'}`}
     >
-      <SliderRow label="Takes" words="length duration" title="How long the glide lasts" min={0.1} max={0.6} limits={[0.08, 1]} step={0.01} digits={2} unit="s" neutral={0.25} property={length} />
+      {hideable > 0 && <ChoiceRow label="Hidden by" words="another camera glide" options={HIDING} property={choose} />}
+      {byCamera ? (
+        <SliderRow label="Stays" words="length duration" title="How long the other camera stays" min={2} max={10} limits={[2, 30]} step={0.5} digits={1} unit="s" neutral={4} property={stay} />
+      ) : (
+        <SliderRow label="Takes" words="length duration" title="How long the glide lasts" min={0.1} max={0.6} limits={[0.08, 1]} step={0.01} digits={2} unit="s" neutral={0.25} property={length} />
+      )}
     </QuickJob>
   );
 }

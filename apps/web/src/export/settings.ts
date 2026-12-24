@@ -338,6 +338,22 @@ export function fileNames(pattern: string, sequences: readonly Sequence[], facts
   });
 }
 
+const VERSION = /(?<=(?:^|[\s_.-])v)\d+(?![\p{L}\d])/giu;
+/**
+ * The pattern with its version counted up, when files with these names are there already: after "_v1" comes "_v2", where the folder would only
+ * put a 2 behind the name. Null when nothing is in the way, or when the pattern has no version.
+ */
+export function nextVersion(pattern: string, named: (pattern: string) => readonly string[], there: ReadonlySet<string>): string | null {
+  const taken = (wish: string): boolean => named(wish).some((name) => there.has(name.toLowerCase()));
+  const found = [...pattern.matchAll(VERSION)].at(-1);
+  if (!found || !taken(pattern)) return null;
+  const [number] = found;
+  const counted = (n: number): string => `${pattern.slice(0, found.index)}${String(n).padStart(number.length, '0')}${pattern.slice(found.index + number.length)}`;
+  let next = Number(number) + 1;
+  while (taken(counted(next))) next += 1;
+  return counted(next);
+}
+
 // ---------------------------------------------------------------------------------------------------------------------
 // Expected size and time
 

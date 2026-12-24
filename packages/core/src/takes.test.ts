@@ -48,6 +48,9 @@ describe('takes', () => {
   it('hears a slip at the end of a line, and a remark between two goes at one', () => {
     expect(verdicts(takes('a', 'I drank four coffees a day and [0.5] sorry, again.', 'I drank four coffees a day and I was still tired.'))).toEqual([FALSE_START, 'keep']);
     expect(verdicts(takes('a', 'My barista hates this can, and here is why.', 'No, that was too fast.', 'My barista hates this can, and here is why.'))).toEqual([SAID_AGAIN, TO_THE_CREW, 'keep']);
+    // "With, uh, with free shipping", as the free transcriber writes it down.
+    expect(verdicts(takes('a', 'Your first pack with up with free shipping.', 'Your first pack with free shipping until the end of January, the link is below.'))).toEqual([FALSE_START, 'keep']);
+    expect(verdicts(takes('a', 'We ship it day after day to you.', 'We ship it to people in four countries, all of them in Europe.'))).toEqual(['keep', 'keep']);
     // Anywhere else it is what somebody has to say.
     expect(verdicts(takes('a', 'They wanted it in a week.', 'No, that was too fast.', 'So we took a month for it.'))).toEqual(['keep', 'keep', 'keep']);
     expect(verdicts(takes('a', 'I told her that I was sorry.', 'I told her that I was leaving for good.'))).toEqual(['keep', 'keep']);

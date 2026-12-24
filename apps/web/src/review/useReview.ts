@@ -1,5 +1,5 @@
 /** The check of open sequences, kept up to date while the person goes on editing. */
-import type { Project, Sequence, Transcripts } from '@cutroom/core';
+import { lessonsOf, type Client, type Project, type Sequence, type Transcripts } from '@cutroom/core';
 import { useDeferredValue, useMemo } from 'react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
@@ -11,14 +11,14 @@ import type { Finding } from './finding';
 const known = new WeakMap<Sequence, { reads: unknown[]; found: Finding[] }>();
 
 /** Checks again only when something the rules read has changed, so a page with forty ads on it stays quick. */
-export function review(project: Project, sequenceId: string, transcripts: Transcripts): Finding[] {
+export function review(project: Project, sequenceId: string, transcripts: Transcripts, client: Client | null): Finding[] {
   const seq = project.sequences[sequenceId];
   if (!seq) return [];
   const nested = seq.tracks.some((t) => t.clips.some((c) => c.sequenceId));
-  const reads = [project.kind, project.assets, project.brand, project.fixes, project.bleep, project.ad, project.clip, project.activeSequenceId === sequenceId, nested && project.sequences, transcripts];
+  const reads = [project.kind, project.assets, project.brand, client?.learned, project.fixes, project.bleep, project.ad, project.clip, project.activeSequenceId === sequenceId, nested && project.sequences, transcripts];
   const last = known.get(seq);
   if (last?.reads.every((value, i) => value === reads[i])) return last.found;
-  const found = reviewSequence(project, sequenceId, transcripts);
+  const found = reviewSequence(project, sequenceId, transcripts, undefined, lessonsOf(project.brand, client));
   known.set(seq, { reads, found });
   return found;
 }
@@ -44,18 +44,19 @@ export interface Review {
 export function useReviews(sequenceIds: string[]): Map<string, Review> {
   const project = useDeferredValue(useProject((p) => p));
   const transcripts = useDeferredValue(useProjectStore((s) => s.transcripts));
+  const client = useProjectStore((s) => s.client);
   const ids = useLeft((s) => s.ids);
   useLevelsOn(sequenceIds);
   const wanted = sequenceIds.join(' ');
   return useMemo(() => {
     const leave = new Set(ids);
     return new Map(wanted.split(' ').map((sequenceId) => {
-      const found = review(project, sequenceId, transcripts);
+      const found = review(project, sequenceId, transcripts, client);
       // What stops an export cannot be waved through.
       const open = found.filter((f) => f.severity === 'blocker' || !leave.has(`${sequenceId}/${f.id}`));
       return [sequenceId, { open, left: found.length - open.length }];
     }));
-  }, [project, transcripts, ids, wanted]);
+  }, [project, transcripts, client, ids, wanted]);
 }
 
 export const useReview = (sequenceId: string): Review => useReviews([sequenceId]).get(sequenceId)!;

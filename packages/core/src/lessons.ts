@@ -36,6 +36,31 @@ export const withLesson = (list: readonly Lesson[], lesson: Lesson): Lesson[] =>
 export const withLessons = (list: readonly Lesson[], texts: readonly string[], known: readonly Lesson[], made: (text: string) => Lesson): Lesson[] =>
   texts.reduce<Lesson[]>((all, text) => (refusesLesson([...known.filter((l) => !all.includes(l)), ...all], text) ? all : [...all, made(text)]), [...list]);
 
+/** Words that have to stand on the picture of every video, such as what is in a product. */
+export interface RequiredLine {
+  id: string;
+  text: string;
+  /** How long people have to be able to read them. */
+  seconds: number;
+}
+
+const EVERYWHERE = /\b(?:in|on) (?:every|all|each) (?:the )?(?:videos?|ads?|films?|clips?|spots?)\b|\balways (?:show|include|add|put)\b|\b(?:must|has to|have to|needs? to) be (?:readable|legible|visible|seen|shown)\b/i;
+const FORBIDDEN = /\b(?:never|not|no|don'?t)\b/i;
+const QUOTED = /["“„]([^"“”„]+)["“”]/g;
+const COUNTED = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const LASTS = new RegExp(`(\\d+(?:[.,]\\d+)?|\\b(?:${COUNTED.join('|')}))\\s*(?:full\\s+)?(?:s|secs?|seconds?)\\b`, 'i');
+/** Fewer words are a name, and the rule says how to write it. */
+const LEAST_WORDS = 3;
+
+/** What the rules quote word for word and want to see in every video. */
+export const requiredLines = (lessons: readonly Lesson[]): RequiredLine[] => lessons.flatMap(({ id, text }) => {
+  const rule = text.replace(QUOTED, '""');
+  if (!EVERYWHERE.test(rule) || FORBIDDEN.test(rule.split('""')[0]!)) return [];
+  const count = LASTS.exec(rule)?.[1]?.toLowerCase() ?? 'two';
+  const seconds = COUNTED.indexOf(count) + 1 || Number(count.replace(',', '.'));
+  return [...text.matchAll(QUOTED)].map(([, said]) => said!.trim()).filter((said) => words(said).split(' ').length >= LEAST_WORDS).map((said, i) => ({ id: i ? `${id}-${i + 1}` : id, text: said, seconds }));
+});
+
 /** As the start of a request to Claude. Empty when there is nothing to say. */
 export function describeLessons(lessons: readonly Lesson[]): string {
   if (!lessons.length) return '';

@@ -9,7 +9,7 @@ import { useView } from '../../state/view';
 import { writeOnGraphic } from '../inspector/Graphic';
 import { propertyEdits, setProperty, valueNow } from '../properties';
 import { arrange, splitWith } from '../splitScreen';
-import { around, edgeOf, roomAround, showsAt } from './grip';
+import { around, edgeOf, pulled, roomAround, showsAt } from './grip';
 import { MaskBox, maskDrag } from './MaskBox';
 import { OutlinePoints } from './Outline';
 import { onPiece, sceneIn } from './pieces';
@@ -166,7 +166,7 @@ export function Handles({ width, height, k, onEditText }: Stage & { onEditText: 
       const sx = stick(box.cx + dx, half.x, width, event.altKey || !!seat);
       const sy = stick(box.cy + dy, half.y, height, event.altKey || !!seat);
       setLines({ x: sx.line, y: sy.line });
-      updateGestureMany(from.flatMap(({ id, x, y }) => [...propertyEdits([id], 'transform.x', x + (dx + sx.shift) / width), ...propertyEdits([id], 'transform.y', y + (dy + sy.shift) / height)]));
+      updateGestureMany(from.flatMap(({ id, x, y }) => [...propertyEdits([id], 'transform.x', x + pulled(dx, sx) / width), ...propertyEdits([id], 'transform.y', y + pulled(dy, sy) / height)]));
     }, click);
   };
 

@@ -72,6 +72,16 @@ describe('captions on other pages', () => {
     decided();
   });
 
+  it('puts as many words on a line as its letters leave room for', () => {
+    const most = (font: string): number => {
+      e.run('set_caption_style', { preset: 'slab', style: { font, maxWords: 4 } });
+      e.run('add_captions', {});
+      return Math.max(...texts().map((t) => t.length));
+    };
+    expect(most('Anton')).toBeGreaterThan(14);
+    expect(most('Archivo Black')).toBeLessThanOrEqual(12);
+  });
+
   it('does the same for a look that shows another number, also when nobody speaks', () => {
     e.run('write_captions', { lines: [{ text: 'Subimos el precio un lunes.', start: 3, end: 6 }, { text: 'Nadie dijo nada.', start: 6, end: 8 }] });
     const [first] = pages();

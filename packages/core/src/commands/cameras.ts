@@ -4,11 +4,12 @@ import type { Match } from '../align';
 import { frameLike } from '../cameras';
 import { isKeptClosed } from '../closed';
 import { makeClip, makeSequence, numbered } from '../defaults';
-import { shotsBeside } from '../besides';
+import { shotsBeside, standIns, STAYS } from '../besides';
 import { GLIMPSE } from '../glimpses';
+import { jumpsOn, MOVED, smoothable } from '../jumps';
 import { pictureSize, showInstead, standsAlone } from '../splitScreen';
 import { exactFps } from '../time';
-import { clipEnd, insertClip, isFree, removeClip, sourceSpan, splitClip, trimHead, withPartners, type ClipLocation } from '../timeline';
+import { clipEnd, insertClip, isFree, positionOfSourceTime, removeClip, sourceSpan, splitClip, trimHead, withPartners, type ClipLocation } from '../timeline';
 import { alongside, knownMatch, noteShown, noteTogether, ranWith } from '../together';
 import type { Asset, Clip, Ran, Track, TrackRole } from '../types';
 import { clone } from '../util';
@@ -114,6 +115,51 @@ export function filmSounds(ctx: CommandContext, clipIds: readonly string[]): { p
   const pictures = laid.map((id) => ctx.clip(id).clip);
   return { pictures, middle: frameOthers(ctx, pictures, new Set(laid)) };
 }
+
+/**
+ * Puts what another camera filmed at the same moment in place of clips, as far as they lie between two frames. `missing` are the names of those it did not
+ * run with, `middle` those that show the middle of their picture, because nobody has looked for faces in it yet.
+ */
+function showOther(ctx: CommandContext, camera: Asset, clipIds: readonly string[], start = 0, end = Infinity): { shown: string[]; missing: Set<string>; middle: string[] } {
+  const [event, brief] = [ranWith(ctx.project, camera.id), ctx.frames(GLIMPSE)];
+  const shown: string[] = [];
+  const [missing, full] = [new Set<string>(), new Set<string>()];
+  for (const id of clipIds) {
+    const place = ctx.clip(id);
+    let { clip } = place;
+    const own = event.find((r) => r.assetId === clip.assetId);
+    if (!own) {
+      missing.add(clip.name);
+      continue;
+    }
+    if (own.assetId === camera.id) continue;
+    // It may have run for only a part of this clip.
+    const there = alongside(clip, clip, knownMatch(ctx.project, own.assetId, camera.id)!, camera.duration, ctx.fps);
+    // What a cut would leave of the other picture for less than a moment only flashes up.
+    const [begins, ends] = [start - clip.start < brief ? clip.start : start, clipEnd(clip) - end < brief ? clipEnd(clip) : end];
+    const [first, last] = [Math.max(begins, there?.start ?? Infinity), Math.min(ends, there ? clipEnd(there) : 0)];
+    if (last <= first) {
+      missing.add(clip.name);
+      continue;
+    }
+    if (last < clipEnd(clip)) cutLinked(ctx, place, last);
+    if (first > clip.start) clip = cutLinked(ctx, place, first);
+    if (!clip.audio.muted && ctx.project.assets[own.assetId]?.hasAudio) keepSound(ctx, clip);
+    const { sourceIn, speed, ramp, preservePitch } = alongside(clip, clip, knownMatch(ctx.project, own.assetId, camera.id)!, camera.duration, ctx.fps)!;
+    const frame = showInstead(ctx.project, ctx.seq, clip, true);
+    if (clip.fit === 'cover' && standsAlone(clip, pictureSize(ctx.project, clip)!, ctx.seq)) full.add(clip.id);
+    Object.assign(clip, { assetId: camera.id, name: camera.name, sourceIn, speed, preservePitch, ...(ramp ? { ramp } : {}) });
+    onPicture(clip, camera);
+    frame();
+    shown.push(clip.id);
+  }
+  return { shown, missing, middle: frameOthers(ctx, shown.map((id) => ctx.clip(id).clip), full).map((c) => c.id) };
+}
+
+/** What somebody has to do where a new picture shows its middle. For people the page looks for faces by itself, and frames the shot when it is done. */
+const lookFor = (ctx: CommandContext, middle: readonly string[]): void => {
+  if (middle.length && ctx.actor === 'ai') ctx.note(`Nobody has looked yet for faces in what these show now, so they show the middle of the picture: ${middle.join(', ')}. analyze_media with "people" looks for them, auto_reframe then moves the picture to them.`);
+};
 
 export const cameraCommands = [
   command({
@@ -259,49 +305,49 @@ export const cameraCommands = [
     run(ctx, { assetId, clipIds, from, to }) {
       const camera = ctx.asset(assetId);
       if (camera.kind !== 'video') throw new CommandError(`"${camera.name}" has no picture.`);
-      const [start, end, brief] = [from === undefined ? 0 : ctx.frames(from), to === undefined ? Infinity : ctx.frames(to), ctx.frames(GLIMPSE)];
+      const [start, end] = [from === undefined ? 0 : ctx.frames(from), to === undefined ? Infinity : ctx.frames(to)];
       if (!clipIds && from === undefined && to === undefined) throw new CommandError('Nothing says where.', 'Give clipIds, or from and to.');
       const event = ranWith(ctx.project, assetId);
-      const target = event.find((r) => r.assetId === assetId);
       const chosen = ctx.seq.tracks.filter((t) => t.kind === 'video' && (clipIds || ctx.canEdit(t))).flatMap((t) => t.clips.filter((c) => c.kind === 'video' && (clipIds ? clipIds.includes(c.id) : event.some((r) => r.assetId === c.assetId)) && c.start < end && clipEnd(c) > start));
-      if (!target || !chosen.length) throw new CommandError(target ? 'Nothing there was filmed together with it.' : `"${camera.name}" has not been lined up with other recordings.`, 'Line the recordings up by their sound first.');
-      const shown: string[] = [];
-      const [missing, full] = [new Set<string>(), new Set<string>()];
-      for (const { id } of chosen) {
-        const place = ctx.clip(id);
-        let { clip } = place;
-        const own = event.find((r) => r.assetId === clip.assetId);
-        if (!own) {
-          missing.add(clip.name);
-          continue;
-        }
-        if (own === target) continue;
-        // It may have run for only a part of this clip.
-        const there = alongside(clip, clip, knownMatch(ctx.project, own.assetId, assetId)!, camera.duration, ctx.fps);
-        // What a cut would leave of the other picture for less than a moment only flashes up.
-        const [begins, ends] = [start - clip.start < brief ? clip.start : start, clipEnd(clip) - end < brief ? clipEnd(clip) : end];
-        const [first, last] = [Math.max(begins, there?.start ?? Infinity), Math.min(ends, there ? clipEnd(there) : 0)];
-        if (last <= first) {
-          missing.add(clip.name);
-          continue;
-        }
-        if (last < clipEnd(clip)) cutLinked(ctx, place, last);
-        if (first > clip.start) clip = cutLinked(ctx, place, first);
-        if (!clip.audio.muted && ctx.project.assets[own.assetId]?.hasAudio) keepSound(ctx, clip);
-        const { sourceIn, speed, ramp, preservePitch } = alongside(clip, clip, knownMatch(ctx.project, own.assetId, assetId)!, camera.duration, ctx.fps)!;
-        const frame = showInstead(ctx.project, ctx.seq, clip, true);
-        if (clip.fit === 'cover' && standsAlone(clip, pictureSize(ctx.project, clip)!, ctx.seq)) full.add(clip.id);
-        Object.assign(clip, { assetId, name: camera.name, sourceIn, speed, preservePitch, ...(ramp ? { ramp } : {}) });
-        onPicture(clip, camera);
-        frame();
-        shown.push(clip.id);
-      }
-      const middle = frameOthers(ctx, shown.map((id) => ctx.clip(id).clip), full).map((c) => c.id);
+      if (!event.length || !chosen.length) throw new CommandError(event.length ? 'Nothing there was filmed together with it.' : `"${camera.name}" has not been lined up with other recordings.`, 'Line the recordings up by their sound first.');
+      const { shown, missing, middle } = showOther(ctx, camera, chosen.map((c) => c.id), start, end);
       if (missing.size) ctx.note(`"${camera.name}" did not run during ${listed([...missing].map((name) => `"${name}"`))}, so that part stayed.`);
       if (!shown.length && !missing.size) ctx.note(`"${camera.name}" is what is shown there already.`);
-      // For people the page looks for them by itself, and frames the shot when it is done.
-      if (middle.length && ctx.actor === 'ai') ctx.note(`Nobody has looked yet for faces in what these show now, so they show the middle of the picture: ${middle.join(', ')}. analyze_media with "people" looks for them, auto_reframe then moves the picture to them.`);
+      lookFor(ctx, middle);
       return { clipIds: shown, ...(middle.length ? { inTheMiddle: middle } : {}) };
+    },
+  }),
+
+  command({
+    name: 'cover_jumps', title: 'Hide the jumps with another camera', group: 'edit',
+    description: 'Where a part of a talk was cut out and the same camera goes on, shows another camera that ran at that moment for a few seconds, so that nobody sees the jump: the closest other picture of whoever speaks there, or that of everybody. Finds the jumps by itself; sound and timing stay as they are. For recordings that were lined up by their sound. Where only one camera ran, smooth_jumps or punch_ins hide jumps.',
+    input: z.object({
+      clipIds: z.array(z.string()).optional().describe('Only the jumps between these clips. Omit for the whole timeline.'),
+      seconds: z.number().min(2).max(30).default(STAYS).describe('How long the other camera stays. It keeps the rest of a shot of which hardly anything would be left.'),
+      missing: z.number().min(0.1).max(3600).default(MOVED).describe('Seconds of the recording that have to be missing. After less, such as a filler word, people still sit as they did.'),
+    }),
+    run(ctx, input) {
+      const { assets } = ctx.project;
+      const jumps = ctx.editableTracks().filter((t) => t.kind === 'video').flatMap((t) => smoothable(jumpsOn(t, assets, ctx.fps, Infinity))).filter(({ from, to, missing }) => missing >= input.missing && (!input.clipIds || (input.clipIds.includes(from.id) && input.clipIds.includes(to.id))));
+      if (!jumps.length) throw new CommandError('No jumps were found.', 'A jump is where something was cut out of a recording and the same camera goes on.');
+      const standIn = standIns(ctx.project, ctx.transcripts, ctx.fps);
+      const shown: string[] = [];
+      const middle: string[] = [];
+      for (const { to: { id } } of jumps) {
+        const { clip, track } = ctx.clip(id);
+        // Another camera in the shot before may have hidden this one too.
+        const other = jumpsOn(track, assets, ctx.fps, Infinity).some((j) => j.to.id === id) && standIn(clip, input.seconds);
+        if (!other) continue;
+        delete clip.transitionIn;
+        const done = showOther(ctx, ctx.asset(other.assetId), [id], 0, other.until === undefined ? Infinity : Math.round(positionOfSourceTime(clip, other.until, ctx.fps)));
+        shown.push(...done.shown);
+        middle.push(...done.middle);
+      }
+      if (!shown.length) throw new CommandError('No other camera shows whoever speaks at these jumps.', ctx.actor === 'ai' ? 'line_up_recordings puts recordings of the same talk beside each other. smooth_jumps hides jumps with one camera.' : 'Line the recordings up by their sound first. With one camera, "Smooth the jumps" glides across.');
+      const left = jumps.filter(({ to: { id } }) => jumpsOn(ctx.clip(id).track, assets, ctx.fps, Infinity).some((j) => j.to.id === id)).length;
+      if (left && ctx.actor === 'ai') ctx.note(`${left} of the jumps stayed, because no other camera shows whoever speaks there, or the shot is too short.`);
+      lookFor(ctx, middle);
+      return { hidden: jumps.length - left, left, clipIds: shown, ...(middle.length ? { inTheMiddle: middle } : {}) };
     },
   }),
 ];

@@ -11,6 +11,9 @@ const FONT_OF: Record<string, 'headingFont' | 'bodyFont'> = {
   button: 'bodyFont', badge: 'bodyFont', quote: 'bodyFont', 'lower-third': 'bodyFont', disclaimer: 'bodyFont',
 };
 
+/** The close lines of a preset were set for its own letters. From the tail of a "g" to the top of an "l" Poppins needs 1.08 of its size, more than any other font of the app. */
+export const CLEAR_LINES = 1.16;
+
 const presetStyle = (presetId: string): TextStyle => mergeStyle(DEFAULT_TEXT_STYLE, titlePreset(presetId).style as StyleChanges);
 
 /**
@@ -25,8 +28,11 @@ export function brandStyle(presetId: string, brand: BrandKit, oneHand = false): 
   const font = FONT_OF[presetId] ?? (oneHand && presetId === 'native' ? 'bodyFont' : undefined);
   if (font && (oneHand || brand[font] !== plain[font])) {
     changes.font = brand[font];
-    // The heavy fonts among the presets come in one weight, which is the lightest of others.
-    if (base.weight === 400 && brand[font] !== base.font) changes.weight = 900;
+    if (brand[font] !== base.font) {
+      // The heavy fonts among the presets come in one weight, which is the lightest of others.
+      if (base.weight === 400) changes.weight = 900;
+      if (!base.uppercase) changes.lineHeight = Math.max(base.lineHeight, CLEAR_LINES);
+    }
   }
   if (presetId === 'price' && (background !== plain.colors[1] || text !== plain.colors[0]) && contrast(text, background) >= 4.5) Object.assign(changes, { fill: text, box: { color: background } });
   if (accent === plain.colors[2]) return changes;

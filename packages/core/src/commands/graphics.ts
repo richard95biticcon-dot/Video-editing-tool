@@ -1,7 +1,7 @@
 /** Titles, shapes, colour cards, adjustment layers and captions. */
 import { z } from 'zod';
 import { swapper, unstarred } from '../accents';
-import { sizeInRoom, widthForWords } from '../boxes';
+import { letterWidth, sizeInRoom, widthForWords } from '../boxes';
 import { clearPlace, takenBy } from '../clearPlace';
 import { brandedCaptions, captionChoice, captionsFor, chooseCaptions, followBrand, pickedOut } from '../captionLook';
 import { CAPTION_PRESETS, captionFixes, captionPreset, correctCaption, goWithPicture, inkOn, pageWords, readingTime, retimeWords, rewordCaption, wordsText } from '../captions';
@@ -165,7 +165,7 @@ export const cutsIn = ({ project, seq, fps }: CommandContext): number[] =>
 /** Puts words on pages, a caption clip each, replacing what was there in the same time span. `caption` makes the page that starts at so many seconds. */
 export function layPages<W extends TranscriptWord>(ctx: CommandContext, track: Track, words: W[], maxWords: number, { until, cuts = cutsIn(ctx) }: { until: number; cuts?: readonly number[] }, caption: (page: W[], origin: number) => CaptionContent): string[] {
   const style = track.captionStyle!;
-  const maxChars = Math.round((style.width * 1080) / (style.size * (style.uppercase ? 0.68 : 0.56))) * style.maxLines;
+  const maxChars = Math.round((style.width * 1080) / (style.size * letterWidth(style))) * style.maxLines;
   const ids: string[] = [];
   // A page stays up a moment after its last word, but never past everything else: that would end the video on black.
   const last = Math.min(until, Math.max(0, ...ctx.seq.tracks.filter((t) => t !== track).flatMap((t) => t.clips.map(clipEnd))) || Infinity);

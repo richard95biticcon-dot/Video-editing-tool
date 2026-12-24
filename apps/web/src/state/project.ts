@@ -8,6 +8,7 @@ import {
   newNumbers,
   nextOn,
   ownSounds,
+  ownTimes,
   reactionsIn,
   readLog,
   record,
@@ -654,10 +655,12 @@ export function settleJob(job: Job): void {
   if (assetId === null) for (const other of Object.values(useApp.getState().jobs)) if (other.id !== job.id) settleJob(other);
 }
 
-/** The transcript with what is heard between its words. Without a waveform a laugh cannot be told from a pause. */
+/** The transcript with what is heard between its words, and with words that begin where they are heard to. Without a waveform a laugh cannot be told from a pause. */
 async function listened(transcript: Transcript, waveform: string | undefined): Promise<Transcript> {
   const peaks = waveform ? await loadPeaks(waveform).catch(() => null) : null;
-  return peaks ? { ...transcript, ...ownSounds(transcript.words, reactionsIn(transcript.words, peaks)) } : transcript;
+  if (!peaks) return transcript;
+  const words = ownTimes(transcript.words, peaks);
+  return { ...transcript, ...ownSounds(words, reactionsIn(words, peaks)) };
 }
 
 const wordsOf = ({ words }: Transcript): string => words.map((w) => w.text).join(' ');

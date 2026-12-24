@@ -18,6 +18,25 @@ describe('captions', () => {
     expect(film.fix('no-captions')).toEqual([]);
   });
 
+  it('notices a line without one, however little of the video it is, but not a word or two', () => {
+    const without = (words: number): Film => {
+      const film = Film.finished();
+      const { clips } = film.track('captions');
+      const from = clips.findIndex((c) => c.start > 120);
+      let to = from;
+      for (let n = 0; n < words; to++) n += clips[to]!.caption!.words.length;
+      film.run('delete_clips', { clipIds: clips.slice(from, to).map((c) => c.id) });
+      return film;
+    };
+    expect(without(1).found('no-captions')).toEqual([]);
+    const film = without(4);
+    const [found, ...others] = film.found('no-captions');
+    expect(others).toEqual([]);
+    expect(found).toMatchObject({ severity: 'tip', title: 'A line has no caption', detail: expect.stringMatching(/^“?"?\S+( \S+){3,}.* is heard, and nothing is written\.$/) });
+    expect(found!.at).toBeGreaterThan(4);
+    expect(film.fix('no-captions')).toEqual([]);
+  });
+
   it('does without them where a card shows the words that are read out', () => {
     const film = Film.finished();
     const [from, to] = [4, 10];

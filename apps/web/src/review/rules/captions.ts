@@ -25,6 +25,8 @@ const readOut = (c: Context): Placed[] => c.shown.filter(({ clip }) => {
 
 /** The id is known to the list, which offers to write the captions where that needs a transcript first. */
 export const NO_CAPTIONS = 'no-captions';
+/** So many words in a row are a line. Among captions people see somebody talk and nothing written, however long the video is. */
+const LINE = 4;
 
 const missing: Rule = (c) => {
   const shown = captions(c);
@@ -33,7 +35,16 @@ const missing: Rule = (c) => {
   const spoken = speech.reduce((n, r) => n + r.end - r.start, 0);
   const without = silent.reduce((n, r) => n + r.end - r.start, 0);
   const unwritten = shown.length ? [] : unheard(c);
-  if (without <= Math.max(1.5, spoken * 0.12) && !unwritten.length) return [];
+  const much = without > Math.max(1.5, spoken * 0.12);
+  if (!much && shown.length) {
+    const lines = silent.map(({ start, end }) => c.words.filter((w) => w.start + w.end > 2 * start && w.start + w.end < 2 * end)).filter((words) => words.length >= LINE);
+    return lines.map((words): Finding => ({
+      id: `${NO_CAPTIONS}:${words[0]!.assetId}:${words[0]!.index}`, severity: 'tip', area: 'text', title: 'A line has no caption', at: words[0]!.start,
+      detail: `${quote(words.map((w) => w.text).join(' '))} is heard, and nothing is written.`,
+      ...c.fix('Write them again', [{ name: 'add_captions', input: {} }], c.seq.tracks.filter((t) => t.role === 'captions')),
+    }));
+  }
+  if (!much && !unwritten.length) return [];
   const at = silent[0]?.start ?? c.seconds(unwritten[0]!.clip.start);
   const hidden = c.seq.tracks.find((t) => t.hidden && t.clips.some((clip) => clip.caption));
   // Footage nobody has described or transcribed may just as well have no speech in it.

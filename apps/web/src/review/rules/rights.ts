@@ -1,11 +1,11 @@
 /** May this media be used here, and does it have to be said where it comes from? */
-import { clearPlace, DEFAULT_TEXT_STYLE, inTheWay, makeClip, mergeStyle, takenBy, titlePreset, type Asset } from '@cutroom/core';
+import { brandStyle, clearPlace, clipEnd, DEFAULT_TEXT_STYLE, inTheWay, makeClip, mergeStyle, requiredLines, takenBy, titlePreset, type Asset } from '@cutroom/core';
 import { PLATFORMS } from '@cutroom/core/marketing';
 import { appName, type Context, type Rule, type Use } from '../context';
 import { creditedPosts, creditText, isCredited, wantsCredit } from '../credits';
 import type { Finding } from '../finding';
 import { languageOf, openSentence, saysSo } from '../openness';
-import { listed, quote } from '../say';
+import { lasts, listed, quote } from '../say';
 import { comesThrough } from './picture';
 import { written } from './wording';
 
@@ -78,9 +78,9 @@ const NAMED = 3;
 const TRIED = 8;
 
 /** The latest moment at which a line of small print covers nothing, or else the one at which it covers least. In frames. */
-function quietMoment(c: Context, line: string): number {
+function quietMoment(c: Context, line: string, seconds = NAMED): number {
   const { style, width, y } = titlePreset('disclaimer');
-  const long = Math.min(c.end, Math.round(NAMED * c.rate));
+  const long = Math.min(c.end, Math.round(seconds * c.rate));
   const clip = makeClip('text', { id: '', start: 0, duration: long, text: { text: line, width, style: mergeStyle(DEFAULT_TEXT_STYLE, style) } });
   let best = { start: c.end - long, way: Infinity };
   // The first seconds belong to the hook.
@@ -109,6 +109,37 @@ const uncredited: Rule = (c) => {
       : c.fix('Put it on the picture', [{ name: 'add_text', input: { text: line, at: c.seconds(quietMoment(c, line)), duration: Math.min(NAMED, c.seconds(c.end)), preset: 'disclaimer' } }])),
   }];
 };
+
+/** "180mg" and "180 mg" are the same words. */
+const wordsOf = (text: string): string[] => text.toLowerCase().match(/\p{L}+|\p{N}+/gu) ?? [];
+
+/** For how many frames in a row all these words stand on the picture, in one title or in several together, and from where on. */
+function longestSeen(c: Context, line: string): { start: number; length: number } {
+  const wanted = wordsOf(line);
+  const titles = written(c).filter((t) => !t.caption).map(({ clip, text }) => ({ start: clip.start, end: Math.min(c.end, clipEnd(clip)), says: new Set(wordsOf(text)) })).filter((t) => wanted.some((w) => t.says.has(w)));
+  const edges = [...new Set(titles.flatMap((t) => [t.start, t.end]))].sort((a, b) => a - b);
+  let best = { start: 0, length: 0 };
+  let since: number | undefined;
+  for (const [i, end] of edges.slice(1).entries()) {
+    const there = titles.filter((t) => t.start <= edges[i]! && t.end >= end);
+    since = wanted.every((w) => there.some((t) => t.says.has(w))) ? since ?? edges[i]! : undefined;
+    if (since !== undefined && end - since > best.length) best = { start: since, length: end - since };
+  }
+  return best;
+}
+
+/** What a rule of the brand wants to see in every video, word for word. Nothing is forgotten as easily on the seventh of nine ads. */
+const required: Rule = (c) => requiredLines(c.lessons).flatMap(({ id, text, seconds }): Finding[] => {
+  const { start, length } = longestSeen(c, text);
+  if (c.seconds(length) >= seconds) return [];
+  const base = { id: `required:${id}`, severity: 'problem' as const, area: 'rights' as const };
+  if (length) return [{ ...base, title: 'A line that every video needs is gone too soon', at: c.seconds(start), detail: `${quote(text, 90)} stays for ${lasts(c.seconds(length))}. This brand wants it there for ${lasts(seconds)}. Make it longer on the timeline.` }];
+  const long = Math.min(Math.max(NAMED, seconds), c.seconds(c.end));
+  return [{
+    ...base, title: 'A line that every video needs is missing', detail: `${quote(text, 90)} has to stand on the picture of every video of this brand, for ${lasts(seconds)} at least.`,
+    ...c.fix('Put it on the picture', [{ name: 'add_text', input: { text, at: c.seconds(quietMoment(c, text, long)), duration: long, preset: 'disclaimer', style: brandStyle('disclaimer', c.project.brand), readable: true } }]),
+  }];
+});
 
 const unknownMusic: Rule = (c) => {
   if (!c.ad) return [];
@@ -163,4 +194,4 @@ const undisclosed: Rule = (c) => {
   }];
 };
 
-export const rightsRules: Rule[] = [terms, limits, uncredited, unknownMusic, undisclosed];
+export const rightsRules: Rule[] = [terms, limits, uncredited, required, unknownMusic, undisclosed];

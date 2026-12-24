@@ -1,6 +1,7 @@
 /** Lets the copilot run the same check people see before an export, and use its ready-made repairs. */
 import type { Sequence } from '@cutroom/core';
 import { z } from 'zod';
+import { lessonsNow } from '../../brandkit/lessons';
 import { plural } from '../../lib/format';
 import { reviewSequence, ruleOf, worstFirst, type Finding } from '../../review';
 import { getProject, getSequence, useProjectStore } from '../../state/project';
@@ -15,7 +16,7 @@ const wording = (names: string[], where: string, { severity, title, detail, fix 
 
 export const line = (finding: Finding): string => wording([finding.id], when(finding), finding, finding.clipIds?.length ? ` (${finding.clipIds.slice(0, 6).join(', ')})` : '');
 
-export const check = (sequenceId: string): Finding[] => reviewSequence(getProject(), sequenceId, useProjectStore.getState().transcripts);
+export const check = (sequenceId: string): Finding[] => reviewSequence(getProject(), sequenceId, useProjectStore.getState().transcripts, undefined, lessonsNow());
 
 /** What is found on several timelines. The same fault in every version of an ad is read once, with the names it has in each of them, also when each has a voice take of its own. */
 function together(checked: readonly { seq: Sequence; findings: Finding[] }[]): string {

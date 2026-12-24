@@ -18,6 +18,13 @@ const FONTS: Record<string, number> = {
   Caveat: 0.66, 'Playfair Display': 0.88, 'DM Serif Display': 0.84, 'JetBrains Mono': 1.06,
 };
 
+/** Fonts whose capitals are no wider than their small letters. */
+const NARROW_CAPITALS: ReadonlySet<string> = new Set(['Anton', 'Bebas Neue', 'Bangers', 'Luckiest Guy']);
+
+/** About how much of its size a letter takes in running text, spaces counted. A little more than was measured, so that a full line hardly ever has to be set smaller. */
+export const letterWidth = ({ font, uppercase, tracking }: Pick<TextStyle, 'font' | 'uppercase' | 'tracking'>): number =>
+  (uppercase && !NARROW_CAPITALS.has(font) ? 0.68 : 0.56) * (FONTS[font] ?? 1) + tracking / 1000;
+
 /** Widths are a guess here. Lines are counted as if letters were a little wider, because a line too few is worse than a little air. */
 const WIDER = 1.03;
 

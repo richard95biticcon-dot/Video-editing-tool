@@ -1,5 +1,10 @@
 /** What can be worked out from the words of a title alone. */
+import { SMALL_PRINT, type RequiredLine, type TitlePreset } from '@cutroom/core';
 import { countWords } from '../../../studios/ads/craft/wording';
+
+/** What a style says while nobody has written anything. Small print has the line that every video of the brand needs, first one that is not in this one yet. */
+export const firstWords = ({ id, sample }: Pick<TitlePreset, 'id' | 'sample'>, required: readonly RequiredLine[], titles: readonly string[]): string =>
+  (id === SMALL_PRINT && (required.find(({ text }) => !titles.includes(text)) ?? required[0])?.text) || sample;
 
 /** Long enough to read it, and never shorter than an opening title needs. */
 export const secondsFor = (text: string): number => Math.max(3, Math.round((1 + countWords(text) * 0.33) * 10) / 10);

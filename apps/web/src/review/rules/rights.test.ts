@@ -1,6 +1,7 @@
 import type { MediaRights } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
 import { LANGUAGES } from '../../studios/clips/languages';
+import { reviewSequence } from '../check';
 import { openSentence, saysSo } from '../openness';
 import { Film } from '../testing';
 
@@ -66,6 +67,40 @@ describe('rights', () => {
     expect(film.found('music-rights')).toMatchObject([{ severity: 'tip' }]);
     film.asset('music', { ai: { provider: 'local', model: 'local/music', capability: 'music' } });
     expect(film.found('music-rights')).toEqual([]);
+  });
+});
+
+describe('a line that every video of the brand needs', () => {
+  const learned = [{ id: 'les', text: 'Has to be in every video: "Contains 180 mg caffeine per can" readable for two seconds at least.', at: 1 }];
+  const film = () => {
+    const made = Film.finished();
+    made.run('set_learned', { learned });
+    return made;
+  };
+
+  it('is missed, and stands there after one press', () => {
+    const made = film();
+    expect(made.found('required')).toMatchObject([{ severity: 'problem', title: 'A line that every video needs is missing', detail: expect.stringContaining('"Contains 180 mg caffeine per can"') }]);
+    expect(made.fix('required')).toEqual([]);
+    // Small print that covers something or cannot be read would only be the next fault.
+    const [note] = made.seq.tracks.flatMap((t) => t.clips).filter((c) => c.text?.text.startsWith('Contains'));
+    expect(made.check().filter((f) => f.clipIds?.includes(note!.id))).toEqual([]);
+  });
+
+  it('may be written differently or stand in two titles at once, but not for a moment only', () => {
+    const made = film();
+    made.run('add_text', { text: 'Contains 180MG', at: 4, duration: 3, y: 0.1 });
+    expect(made.found('required')[0]!.title).toMatch(/missing/);
+    const { clipId } = made.run('add_text', { text: 'caffeine per can.', at: 5.5, duration: 3, y: 0.2 });
+    expect(made.found('required')).toMatchObject([{ at: 5.5, title: 'A line that every video needs is gone too soon', detail: expect.stringContaining('stays for 1.5 seconds') }]);
+    made.run('trim_clip', { clipId: clipId as string, start: 5 });
+    expect(made.found('required')).toEqual([]);
+  });
+
+  it('is also known when the rule is kept with the client', () => {
+    const { project, transcripts } = Film.finished();
+    const found = (lessons?: typeof learned) => reviewSequence(project, project.activeSequenceId, transcripts, NOW, lessons).filter((f) => f.id === 'required:les').length;
+    expect([found(), found(learned)]).toEqual([0, 1]);
   });
 });
 

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { groundUnder, hides, lineWidth, overlap, roughBox, sizeInRoom, titleSize, upright, wordsFit } from './boxes';
+import { groundUnder, hides, letterWidth, lineWidth, overlap, roughBox, sizeInRoom, titleSize, upright, wordsFit } from './boxes';
 import { Editor } from './commands/testing';
 import { DEFAULT_TEXT_STYLE } from './textStyles';
 
@@ -21,6 +21,23 @@ it('takes narrow letters for narrow and wide ones for wide', () => {
   // What a browser measures in Montserrat Bold, at a size of 1.
   const measured = { 'Knives for people who cook': 14.5, 'Your brand': 5.76, 'halden.example': 8.37, 'SAVE 30% TODAY': 9.14, illicit: 2.53, women: 3.95, 'Three things that changed': 13.99 };
   for (const [line, width] of Object.entries(measured)) expect(Math.abs(lineWidth(line, 1) / width - 1), line).toBeLessThan(0.06);
+});
+
+it('knows how much room a letter of running text takes in every font', () => {
+  // What a browser measures on average in a few sentences, at a size of 1: small letters, and the same in capitals.
+  const measured: Record<string, [small: number, capital: number]> = {
+    Inter: [0.489, 0.592], Montserrat: [0.545, 0.642], Poppins: [0.51, 0.573], Roboto: [0.447, 0.551], 'Space Grotesk': [0.484, 0.537], Anton: [0.401, 0.409], 'Bebas Neue': [0.337, 0.337], 'Archivo Black': [0.545, 0.666],
+    Oswald: [0.405, 0.468], Bangers: [0.365, 0.364], 'Luckiest Guy': [0.501, 0.495], 'Permanent Marker': [0.497, 0.588], Caveat: [0.341, 0.454], 'Playfair Display': [0.458, 0.594], 'DM Serif Display': [0.439, 0.522], 'JetBrains Mono': [0.6, 0.6],
+  };
+  for (const [font, widths] of Object.entries(measured)) {
+    widths.forEach((width, i) => {
+      const off = letterWidth({ font, uppercase: i === 1, tracking: 0 }) / width;
+      expect(off, `${font} ${i ? 'capitals' : 'small'}`).toBeGreaterThan(0.98);
+      expect(off, `${font} ${i ? 'capitals' : 'small'}`).toBeLessThan(1.21);
+    });
+  }
+  expect(letterWidth({ font: 'Anton', uppercase: true, tracking: 20 })).toBeCloseTo(letterWidth({ font: 'Anton', uppercase: true, tracking: 0 }) + 0.02);
+  expect(letterWidth({ font: 'A font of their own', uppercase: true, tracking: 0 })).toBe(0.68);
 });
 
 it('knows about where a title, a graphic, a shape and a picture stand', () => {

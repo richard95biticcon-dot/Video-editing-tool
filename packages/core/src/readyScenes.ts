@@ -8,7 +8,7 @@ import { areaFor, captionHeight } from './safe';
 import { DEFAULT_TEXT_STYLE } from './textStyles';
 import { exactFps } from './time';
 import { allClips, clipEnd, sequenceDuration } from './timeline';
-import type { Asset, Clip, Project, SceneOrigin, Sequence, TextStyle, Track } from './types';
+import type { Asset, CaptionStyle, Clip, Project, SceneOrigin, Sequence, TextStyle, Track } from './types';
 
 export type SceneLook = NonNullable<SceneOrigin['look']>;
 type Edges = NonNullable<SceneOrigin['clear']>;
@@ -531,15 +531,18 @@ export function usualSeconds(ready: ReadyScene): number {
   return planScene(ready, { width: 1080, height: 1920 }, { look: lookOf(given), clear: { left: -460, right: 460, top: -800, bottom: 800 }, words: samplesOf(ready, given), pictures: {} }).seconds;
 }
 
-/** What is free for words on a clip: not under the buttons of the apps, and not on the captions. */
-export function clearOf(project: Pick<Project, 'kind' | 'ad' | 'clip'>, seq: Sequence, { start, duration }: Pick<Clip, 'start' | 'duration'>, shape: Size = seq): Edges {
+/** How the captions look that can be seen while a clip is there. */
+export const captionsDuring = (seq: Sequence, { start, duration }: Pick<Clip, 'start' | 'duration'>): CaptionStyle | undefined =>
+  seq.tracks.find((t) => !t.hidden && t.clips.some((c) => c.caption && c.start < start + duration && clipEnd(c) > start))?.captionStyle;
+
+/** What is free for words on a clip: not under the buttons of the apps, and not on the captions. Those leave more room on one side than on the other, which is the one that is meant when none is given. */
+export function clearOf(project: Pick<Project, 'kind' | 'ad' | 'clip'>, seq: Sequence, time: Pick<Clip, 'start' | 'duration'>, shape: Size = seq, side?: 'above' | 'below'): Edges {
   const frame = inPixels(shape);
   const area = areaFor(project, { ...seq, width: shape.width, height: shape.height });
   const edge = (side: 'left' | 'right' | 'top' | 'bottom', length: number) => Math.round(length / 2 - Math.max(MARGIN, (area?.[side] ?? 0) * length));
   const out = { left: -edge('left', frame.width), right: edge('right', frame.width), top: -edge('top', frame.height), bottom: edge('bottom', frame.height) };
-  const style = seq.tracks.find((t) => !t.hidden && t.clips.some((c) => c.caption && c.start < start + duration && clipEnd(c) > start))?.captionStyle;
+  const style = captionsDuring(seq, time);
   if (!style) return out;
   const [y, half] = [style.y * frame.height, (captionHeight(style, shape) * frame.height) / 2 + 36];
-  // They leave more room on one side than on the other, and the scene takes that.
-  return y - out.top > out.bottom - y ? { ...out, bottom: Math.round(Math.min(out.bottom, y - half)) } : { ...out, top: Math.round(Math.max(out.top, y + half)) };
+  return (side ? side === 'above' : y - out.top > out.bottom - y) ? { ...out, bottom: Math.round(Math.min(out.bottom, y - half)) } : { ...out, top: Math.round(Math.max(out.top, y + half)) };
 }

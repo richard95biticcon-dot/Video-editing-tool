@@ -92,19 +92,26 @@ export function holdHeadlines(project: Project, seq: Sequence, canvas: Size = se
   return { own, settle: () => { for (const clip of own) if (clip.headlineAt !== undefined || met || seams(project, seq, seq).length) seatHeadline(project, seq, clip); } };
 }
 
+/** The titles that stand on the line between two pictures or right below it, by their ids. */
+export function onLines(project: Project, seq: Sequence, canvas: Size = seq): Map<string, { clip: Clip; above: boolean }> {
+  const lines = seams(project, seq, canvas);
+  const titles = new Map<string, { clip: Clip; above: boolean }>();
+  for (const clip of lines.length ? seq.tracks.flatMap((t) => (t.kind === 'video' ? t.clips : [])) : []) {
+    if (!clip.text || clip.keyframes['transform.y']) continue;
+    const at = lines.find((l) => l.start < clip.start + clip.duration && l.end > clip.start);
+    const half = textHeight(clip, canvas) / 2;
+    if (at && (near(clip.transform.y + half, at.line) || near(clip.transform.y - half, at.line))) titles.set(clip.id, { clip, above: clip.transform.y < at.line });
+  }
+  return titles;
+}
+
 /** Finds the words that stand on a line now. What comes back puts them on it again, wherever it is then. */
 export function holdWords(project: Project, seq: Sequence, canvas: Size = seq): () => void {
   const lines = seams(project, seq, canvas);
   const track = captionsOf(seq);
   const style = track?.captionStyle;
   const headlines = holdHeadlines(project, seq, canvas);
-  const titles: { clip: Clip; above: boolean }[] = [];
-  for (const clip of seq.tracks.flatMap((t) => (t.kind === 'video' ? t.clips : []))) {
-    if (!clip.text || clip.keyframes['transform.y'] || headlines.own.has(clip)) continue;
-    const at = lines.find((l) => l.start < clip.start + clip.duration && l.end > clip.start);
-    const half = textHeight(clip, canvas) / 2;
-    if (at && (near(clip.transform.y + half, at.line) || near(clip.transform.y - half, at.line))) titles.push({ clip, above: clip.transform.y < at.line });
-  }
+  const titles = [...onLines(project, seq, canvas).values()].filter(({ clip }) => !headlines.own.has(clip));
   const below = style && lines[0] && near(style.y, under(lines[0].line, style, canvas)) ? track : null;
   const wish = below && captionWish(project, seq, below);
   const single = (track?.clips ?? []).filter((clip) => {

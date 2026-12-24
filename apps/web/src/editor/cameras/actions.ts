@@ -1,9 +1,11 @@
 /** What the menus and the Inspector offer for recordings of the same event. */
-import { alongside, clipEnd, findClip, knownMatch, ranWith, type Asset, type Clip } from '@cutroom/core';
+import { alongside, clipEnd, findClip, jumpsToHide, knownMatch, ranWith, type Asset, type Clip, type CommandInput, type Jump } from '@cutroom/core';
+import { useMemo } from 'react';
 import { ensureSubjects } from '../../ai/framing';
 import { lineUp, recordingsIn, sureness } from '../../ai/together';
+import { plural } from '../../lib/format';
 import { showError, toast } from '../../state/app';
-import { getProject, getSequence, run, select, useProjectStore } from '../../state/project';
+import { getProject, getSequence, run, select, undo, useProject, useProjectStore, useSequence } from '../../state/project';
 import { currentFrame } from '../../state/transport';
 import type { MenuEntry } from '../../ui';
 import { startWork } from '../inspector/work';
@@ -48,25 +50,49 @@ export function camerasOf(clip: Clip): Camera[] {
   return cameras.length > 1 ? cameras : [];
 }
 
-/** Shows another camera for whole clips, or only from a frame on. The change is there at once; where nobody has looked for faces yet, the picture goes to them afterwards. */
-export function showCamera(assetId: string, clipIds: string[], from?: number): void {
-  const how = { group: `camera ${Date.now()}`, groupTitle: 'Show another camera' };
-  const done = run('show_camera', { assetId, clipIds, ...(from === undefined ? {} : { from: secondsOf(from) }) }, how);
-  if (!done?.output.clipIds.length) return;
-  if (useProjectStore.getState().selection.length) select(done.output.clipIds);
-  const { inTheMiddle: middle } = done.output;
-  if (!middle) return;
+interface Step { group: string; groupTitle: string }
+
+/** Where nobody has looked for faces yet, a new picture shows its middle. This looks for them, and moves it to whoever speaks. */
+function frameLater(clipIds: string[], how: Step): void {
   const seq = getSequence();
-  toast(`Looking for whoever is in "${getProject().assets[assetId]!.name}"`, { detail: 'The shot shows the middle of its picture until then. After that it goes with whoever speaks.' });
-  startWork(`camera ${assetId} ${middle[0]!}`, async (signal) => {
-    await ensureSubjects(seq, middle, signal);
-    for (const id of middle) {
+  const shows = new Map(clipIds.map((id) => [id, findClip(seq, id)!.clip.assetId!]));
+  toast(`Looking for whoever is in ${[...new Set(shows.values())].map((id) => `"${getProject().assets[id]!.name}"`).join(' and ')}`, { detail: 'The shot shows the middle of its picture until then. After that it goes with whoever speaks.' });
+  startWork(`camera ${clipIds[0]!}`, async (signal) => {
+    await ensureSubjects(seq, clipIds, signal);
+    for (const [id, assetId] of shows) {
       const place = getProject().sequences[seq.id];
       const clip = place && findClip(place, id)?.clip;
       // It may be gone by then, or show somebody else.
       if (clip?.assetId === assetId) run('auto_reframe', { clipIds: [id], zoom: Math.min(3, Math.max(1, clip.transform.scale)) }, { ...how, on: seq.id });
     }
   });
+}
+
+/** Shows another camera for whole clips, or only from a frame on. The change is there at once. */
+export function showCamera(assetId: string, clipIds: string[], from?: number): void {
+  const how = { group: `camera ${Date.now()}`, groupTitle: 'Show another camera' };
+  const done = run('show_camera', { assetId, clipIds, ...(from === undefined ? {} : { from: secondsOf(from) }) }, how);
+  if (!done?.output.clipIds.length) return;
+  if (useProjectStore.getState().selection.length) select(done.output.clipIds);
+  if (done.output.inTheMiddle) frameLater(done.output.inTheMiddle, how);
+}
+
+/** The jumps of the open sequence that another camera can hide. */
+export function useJumpsToHide(): Jump[] {
+  const [project, seq, transcripts] = [useProject((p) => p), useSequence((s) => s), useProjectStore((s) => s.transcripts)];
+  return useMemo(() => jumpsToHide(project, { ...seq, tracks: seq.tracks.filter((t) => !t.locked) }, transcripts), [project, seq, transcripts]);
+}
+
+/** Hides them that way. Without clips on the whole timeline. */
+export function coverJumps(how: Omit<CommandInput<'cover_jumps'>, 'missing'> = {}): void {
+  const step = { group: `camera ${Date.now()}`, groupTitle: 'Hide the jumps with another camera' };
+  const done = run('cover_jumps', how, step);
+  if (!done) return;
+  const { hidden, left, inTheMiddle: middle } = done.output;
+  toast(`${plural(hidden, 'jump')} hidden with another camera.`, {
+    tone: 'ok', action: { label: 'Undo', run: undo }, ...(left ? { detail: `${plural(left, 'jump')} stayed: no other camera shows whoever speaks there, or the shot is too short.` } : {}),
+  });
+  if (middle) frameLater(middle, step);
 }
 
 /** The recordings that these clips come from, and those that are known to have run with them. */

@@ -278,4 +278,17 @@ describe('colours of a table', () => {
     // The number of an article is not taken for one on its own.
     expect([isColor('#C9973F'), isColor('#c93'), isColor('123456'), colorNamed('123456')]).toEqual([true, true, false, '#123456']);
   });
+
+  it('leave no words behind that have the colour of their card', () => {
+    const e = new Editor();
+    e.run('set_brand', { colors: ['#e8d9b5', '#1f3a34', '#d8562a'] });
+    const card = e.run('add_solid', { color: '#e8d9b5', at: 0, duration: 4, role: 'main' }).clipId;
+    e.run('add_text', { text: '{Name}', at: 0, duration: 4, y: -0.3, style: { size: 80, fill: '#1f3a34', stroke: { width: 0 }, shadow: { enabled: false } } });
+    // Somebody wanted this one so, and it is no business of the table.
+    e.run('add_text', { text: 'Hardly there', at: 0, duration: 4, y: 0.3, style: { size: 80, fill: '#e8dfc8', stroke: { width: 0 }, shadow: { enabled: false } } });
+    e.run('set_column', { clipIds: [card], column: 'Colour' });
+    const { sequences } = e.run<Made>('fill_table', { rows: [{ Name: 'Original', Colour: '#1F3A34' }, { Name: 'Vanilla', Colour: '#C9973F' }] });
+    const inks = sequences.map(({ sequenceId }) => e.project.sequences[sequenceId]!.tracks.flatMap((t) => t.clips).filter((c) => c.text).map((c) => c.text!.style.fill));
+    expect(inks).toEqual([['#e8d9b5', '#e8dfc8'], ['#1f3a34', '#e8dfc8']]);
+  });
 });

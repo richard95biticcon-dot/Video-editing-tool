@@ -5,7 +5,7 @@ import { givenBy } from '../cards';
 import { coveredBy, COVERS_MORE } from '../clearPlace';
 import { contrast } from '../contrast';
 import { behindWords, groundFor, inkFor, ownGround, showsOn, type Ink } from '../legible';
-import { arrangedShots, needs, shotParts, sameTone, seatedShots, seatsFor, shotAt, sizeChosen, type Seat, type Shot } from '../stage';
+import { arrangedShots, logoBy, needs, shotParts, sameTone, seatedShots, seatsFor, shotAt, sizeChosen, type Seat, type Shot } from '../stage';
 import { SEEN } from '../standing';
 import { mergeStyle } from '../textStyles';
 import { clipEnd, findClip } from '../timeline';
@@ -77,12 +77,20 @@ function logoOnCard(clip: Clip): void {
   clip.shadow.enabled = false;
 }
 
-/** Changes the look of words. What stands on nothing it could be read on gets an outline. Says whether that can be seen: the second colour is only for words between asterisks. */
+/** Whether anybody would notice these letters: the second colour is only for words between asterisks. */
+const makesDifference = ({ text }: Clip, ink: Ink | null): boolean => !!ink && (ink.fill !== text!.style.fill || !!ink.stroke || !!ink.box || text!.text.includes('*'));
+
+/** Changes the look of words. What stands on nothing it could be read on gets an outline. Says whether that can be seen. */
 export function applyInk(clip: Clip, ink: Ink | null): boolean {
-  if (!ink) return false;
-  const { style, text } = clip.text!;
-  clip.text!.style = mergeStyle(style, ink);
-  return ink.fill !== style.fill || !!ink.stroke || !!ink.box || text.includes('*');
+  const seen = makesDifference(clip, ink);
+  if (ink) clip.text!.style = mergeStyle(clip.text!.style, ink);
+  return seen;
+}
+
+/** The titles of the open timeline that can be read where they stand. */
+export function readableTitles({ project, seq }: CommandContext): Set<string> {
+  const given = givenBy(project);
+  return new Set(seq.tracks.flatMap((track) => track.clips.filter((c) => c.text && !makesDifference(c, inkFor(c.text.style, behindWords(project, seq, c, track), given))).map((c) => c.id)));
 }
 
 /** Colours first, because the words on a card go by it, then the places. */
@@ -108,30 +116,32 @@ function seat(project: Project, seq: Sequence, shot: Shot): void {
     const { clipId, x, y, scale, width, size } = place;
     const { clip } = findClip(seq, clipId)!;
     const given = sizeChosen(clip) ? clip.seat!.size : undefined;
+    const larger = clipId === shot.logo?.id ? logoBy(clip) : 1;
     bringAlong(clip, place);
     Object.assign(clip.transform, { x, y, ...(scale === undefined ? {} : { scale }) });
     if (clip.text && width !== undefined) clip.text.width = width;
     if (clip.text && size !== undefined) clip.text.style.size = size;
     if (clip.card && width !== undefined) clip.card.width = width;
-    clip.seat = { x, y, scale: clip.transform.scale, ...(clip.text ? { width: clip.text.width, size: given ?? clip.text.style.size } : clip.card ? { width: clip.card.width } : {}) };
+    clip.seat = { x, y, scale: clip.transform.scale / larger, ...(clip.text ? { width: clip.text.width, size: given ?? clip.text.style.size } : clip.card ? { width: clip.card.width } : {}) };
   }
 }
 
 /**
  * For changes that fit a timeline into another frame than it `was` made for: call it before, and what comes back after. Says which clips it takes care
- * of. A shot in which somebody has moved something is only arranged again when things lie on each other then that did not before.
+ * of. A shot in which somebody has moved something is only arranged again when things lie on each other then that did not before, or for one of the clips
+ * that `settle` is given.
  */
-export function holdSeats(project: Project, seq: Sequence, was: Pick<Sequence, 'width' | 'height'> = seq): { held: ReadonlySet<string>; settle: () => void } {
+export function holdSeats(project: Project, seq: Sequence, was: Pick<Sequence, 'width' | 'height'> = seq): { held: ReadonlySet<string>; settle: (anew?: ReadonlySet<string>) => void } {
   const shots = arrangedShots(project, seq);
   const covered = (shot: Shot, frame: Sequence) => Math.max(0, ...shotParts(shot).map((c) => coveredBy(project, frame, c, SEEN).share));
   const [mine, moved] = [shots.filter((s) => s.asPut), shots.filter((s) => !s.asPut)];
   const before = moved.map(({ shot }) => ({ at: shot.ground.start, on: covered(shot, { ...seq, width: was.width, height: was.height }) }));
   return {
     held: new Set(mine.flatMap(({ shot }) => shotParts(shot)).map((c) => c.id)),
-    settle: () => {
+    settle: (anew) => {
       const again = (at: number, worse: (shot: Shot) => boolean = () => true) => { const shot = shotAt(project, seq, at); if (shot && worse(shot)) seat(project, seq, shot); };
       for (const { shot } of mine) again(shot.ground.start);
-      for (const { at, on } of before) again(at, (shot) => covered(shot, seq) > on + COVERS_MORE);
+      for (const { at, on } of before) again(at, (shot) => shotParts(shot).some((c) => anew?.has(c.id)) || covered(shot, seq) > on + COVERS_MORE);
     },
   };
 }

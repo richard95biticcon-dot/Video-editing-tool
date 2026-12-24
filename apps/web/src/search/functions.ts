@@ -157,8 +157,8 @@ function trackEntries(): Entry[] {
 
 const OWN_VIDEO = 'passage section part extract excerpt subclip range between in and out points separate own video new sequence teaser';
 const TIMELINE_WORDS: [RegExp, string][] = [
-  [/^New sequence/, 'create timeline vertical square wide landscape portrait'], [/^Copy into another shape: 16/, 'duplicate resize aspect ratio reformat version youtube landscape tv'], [/^Copy into another shape: 9/, 'duplicate resize aspect ratio reformat version tiktok reels shorts stories'], [/^Copy into another shape/, 'duplicate resize aspect ratio reformat version instagram feed'], [/^Duplicate/, 'copy sequence version'],
-  [/^Shorter/, 'cutdown cut down 30 15 6 second seconds make it shorter shorten trim length'], [/^Put another/, 'nest nested compound combine join merge timelines intro outro end card insert sequence'], [/^(Another language|Lines in)/, 'translate dub dubbing localise localize foreign say again correct'], [/^Fill from a table/, 'excel csv spreadsheet price list catalogue products batch data template variables fields'], [/^Texts for the post/, 'post text caption description title hashtags primary text headline ad copy copywriting write social tiktok instagram youtube facebook meta linkedin what to write beside the video'], [/^Update/, 'versions variants bring changes'], [/^Marked part/, OWN_VIDEO], [/^What changed/, 'compare difference diff before after earlier version versions side by side wipe take back revert what did i change'], [/^Delete/, 'remove sequence'],
+  [/^New sequence/, 'create timeline vertical square wide landscape portrait'], [/^Copy into another shape: 16/, 'duplicate resize aspect ratio reformat version youtube landscape tv wide horizontal'], [/^Copy into another shape: 9/, 'duplicate resize aspect ratio reformat version tiktok reels shorts stories vertical upright portrait'], [/^Copy into another shape: 1:/, 'duplicate resize aspect ratio reformat version instagram linkedin feed square'], [/^Copy into another shape/, 'duplicate resize aspect ratio reformat version instagram feed tall'], [/^Duplicate/, 'copy sequence version'],
+  [/^Shorter/, 'cutdown cut down 30 15 6 second seconds make it shorter shorten trim length'], [/^Put another/, 'nest nested compound combine join merge timelines intro outro end card insert sequence'], [/^(Another language|Lines in)/, 'translate dub dubbing localise localize foreign say again correct'], [/^Fill from a table/, 'excel csv spreadsheet price list catalogue products batch data template variables fields'], [/^Texts for the post/, 'post text caption description title hashtags primary text headline ad copy copywriting write social tiktok instagram youtube facebook meta linkedin what to write beside the video show notes shownotes episode podcast'], [/^Update/, 'versions variants bring changes'], [/^Marked part/, OWN_VIDEO], [/^What changed/, 'compare difference diff before after earlier version versions side by side wipe take back revert what did i change'], [/^Delete/, 'remove sequence'],
 ];
 
 function timelineMenu(): Entry[] {
@@ -169,6 +169,11 @@ function timelineMenu(): Entry[] {
   }));
   return under('Timeline', ListVideo, [
     ...own,
+    { id: 'timeline.name', label: 'Rename this timeline', words: 'sequence name title call video clip episode', icon: PenLine, run: () => {
+      select([]);
+      showSetting();
+      setTimeout(() => document.querySelector<HTMLInputElement>('input[aria-label="Name of the sequence"]')?.select());
+    } },
     ...(markedPart() ? [] : [{ id: 'timeline.passage', label: 'Marked part as its own video', words: OWN_VIDEO, blocked: 'Mark where it begins and ends on the timeline first, or select its words in the script.', run: () => {} }]),
     { id: 'track.gaps', label: 'Close every gap on the main track', words: 'remove spaces black holes ripple', blocked: !gaps && 'The main track has no gaps.', run: () => void run('close_gaps', { trackId: main!.id }) },
     { id: 'track.video', label: 'Add a video track', words: 'layer new', icon: Layers, run: () => void run('add_track', { kind: 'video' }) },

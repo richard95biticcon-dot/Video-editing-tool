@@ -80,14 +80,23 @@ export function changeMark(shape: ShapeContent, { shape: next, thickness, drawn,
   }
 }
 
-/** The same mark or route in a frame of another shape: as large as before, because the words or the thing it belongs to are too. */
-export function refitMark({ shape, keyframes }: Clip, was: Size, now: Size): void {
-  if (!shape || !drawsItself(shape.shape)) return;
+/** So much of a side of the frame is all of it. */
+export const ACROSS = 0.97;
+
+/** A shape in a frame of another shape, as large as before. What went from one side of the frame to the other goes on doing so. */
+export function keepShapeSize({ shape, keyframes }: Clip, was: Size, now: Size): void {
+  if (!shape) return;
   for (const side of ['width', 'height'] as const) {
+    if (!drawsItself(shape.shape) && shape[side] >= ACROSS) continue;
     const by = (was[side] / refScale(was)) * (refScale(now) / now[side]);
     shape[side] = Math.min(3, shape[side] * by);
     for (const key of keyframes[`shape.${side}`] ?? []) key.v = Math.min(3, key.v * by);
   }
+}
+
+/** A mark or a route is as large as before in every frame, because the words or the thing it belongs to are too. */
+export function refitMark(clip: Clip, was: Size, now: Size): void {
+  if (clip.shape && drawsItself(clip.shape.shape)) keepShapeSize(clip, was, now);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
