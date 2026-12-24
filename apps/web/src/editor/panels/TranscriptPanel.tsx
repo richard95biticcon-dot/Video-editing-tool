@@ -1,5 +1,5 @@
-import { chapterTitle, clipEnd, coveredWords, cutOf, cutsOf, exactFps, fillerRanges, pauseRanges, repeatsIn, timelineReactions, type Project, type Range } from '@cutroom/core';
-import { Ellipsis, Eraser, ListOrdered, Play, TextSelect, X } from 'lucide-react';
+import { chapterTitle, clipEnd, coveredWords, cutOf, cutsOf, exactFps, pausesOn, repeatsIn, type Project, type Range } from '@cutroom/core';
+import { Ellipsis, ListOrdered, Play, TextSelect, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { cleanly, useShots } from '../../ai/shots';
 import { plural } from '../../lib/format';
@@ -10,13 +10,14 @@ import { getPlayer, seekSeconds } from '../../state/transport';
 import { askCopilot, openLeft } from '../../state/view';
 import { mark } from '../../studios/clips/edits';
 import { linesOf } from '../../studios/clips/moments';
-import { Button, Empty, IconButton, Menu, NumberField, Popover, RightClick, Row, Tip, Toggle, type MenuEntry } from '../../ui';
+import { Button, Empty, IconButton, Menu, RightClick, Tip, type MenuEntry } from '../../ui';
 import { addChapter } from '../actions';
 import { mayTalk } from '../paper/lines';
 import { openPaper } from '../paper/PaperDialog';
 import { ownVideoEntries } from '../passage';
 import { Panel } from './parts';
 import { Bleep } from './transcript/Bleep';
+import { CleanUp } from './transcript/CleanUp';
 import { pauseOf, secondsOf } from './transcript/cut';
 import { Differently, Respoken, reword, useRewording, WaitForWords } from './transcript/Differently';
 import { cutEverywhere, videosSaying } from './transcript/elsewhere';
@@ -25,10 +26,10 @@ import { GetTimelineWords } from './transcript/GetTimelineWords';
 import { useHeard } from './transcript/heard';
 import css from './transcript/script.module.css';
 import { AskWho, saysThis, Speakers, useNames } from './transcript/Speakers';
-import { doubtsIn, fillersIn, placeText, textOf, type Pause, type Span, type SpokenWord } from './transcript/text';
+import { doubtsIn, fillersIn, lastAtOrBelow, placeText, textOf, type Pause, type Span, type SpokenWord } from './transcript/text';
 import { cutWords, placesOf, timelineClock, useTimelineWords } from './transcript/timeline';
 import { refsOf } from './transcript/voices';
-import { Wordless } from './transcript/Wordless';
+import { playGap, Wordless } from './transcript/Wordless';
 import { Words, type WordsHandle } from './transcript/Words';
 import wordsCss from './transcript/words.module.css';
 
@@ -74,6 +75,11 @@ function Script({ project, words, missing }: { project: Project; words: SpokenWo
   const transcripts = useProjectStore((s) => s.transcripts);
   const bleeped = useMemo(() => coveredWords(words, transcripts, project.bleep).map((i): Span => ({ from: i, to: i })), [words, transcripts, project.bleep]);
   const marks = useMemo(() => ({ filler: fillers, repeat: repeats, bleep: bleeped, doubt, found: find.found, 'now-found': find.found[find.at] ? [find.found[find.at]!] : [] }), [fillers, repeats, bleeped, doubt, find.found, find.at]);
+  /** After which words a pause is meant. */
+  const meant = useMemo(() => {
+    const kept = project.pauses && Object.keys(project.pauses).length ? pausesOn(project, seq, transcripts, { minSeconds: 0.1, padding: 0, reactions: true }).filter((p) => p.meant) : [];
+    return new Set(kept.map((p) => lastAtOrBelow(words, p.start, (w) => w.start)));
+  }, [project.pauses, project.assets, seq, transcripts, words]);
   const { voices, names, form } = useNames(words);
   useShots(useMemo(() => [...new Set(words.map((w) => w.assetId))], [words]));
   const [asking, setAsking] = useState(false);
@@ -95,17 +101,28 @@ function Script({ project, words, missing }: { project: Project; words: SpokenWo
     if (range.end <= range.start || !runTogether(reaction ? 'Cut out a sound' : 'Shorten a pause', (o) => run('delete_ranges', { ranges: [range] }, o))) return;
     toast(reaction ? `The sound and the silence around it are cut out, ${seconds(range.end - range.start)}.` : `Pause shortened by ${seconds(range.end - range.start)}.`, { tone: 'ok', ...undoing });
   };
-  /** A sound without words that was clicked, and where it stands on the page. */
-  const [sound, setSound] = useState<{ pause: Pause; left: number; top: number } | null>(null);
+  const keep = ({ after }: Pause, stays = true) => void run('keep_pauses', { at: [(words[after]!.end + words[after + 1]!.start) / 2], keep: stays });
+  const write = ({ after }: Pause) => view.current?.correct({ from: after, to: after }, true);
+  /** A gap that was clicked and is there for a reason, and where it stands on the page. */
+  const [gap, setGap] = useState<{ pause: Pause; left: number; top: number } | null>(null);
   const onPause = (pause: Pause, chip: Element) => {
-    if (!pause.reaction) return shorten(pause);
+    if (!pause.reaction && !pause.meant) return shorten(pause);
     const { left, bottom } = chip.getBoundingClientRect();
-    setSound({ pause, left, top: bottom });
+    setGap({ pause, left, top: bottom });
   };
-  const withSound = (then: (pause: Pause) => void) => () => {
-    setSound(null);
-    then(sound!.pause);
+  const withGap = (then: (pause: Pause) => void) => () => {
+    setGap(null);
+    then(gap!.pause);
   };
+  /** The pause under the right-click menu. */
+  const right = useRef<Pause | null>(null);
+  const pauseEntries = (pause: Pause): MenuEntry[] => [
+    { label: pause.reaction ? 'Cut it out' : 'Shorten it', run: () => shorten(pause) },
+    { label: 'Keep it as it is', ...(pause.meant ? { checked: true } : {}), run: () => keep(pause, !pause.meant) },
+    'line',
+    { label: 'Play it', run: () => playGap(words, pause.after) },
+    pause.reaction && { label: 'Write it down…', run: () => write(pause) },
+  ];
   const shown = selection && selection.to < words.length ? selection : null;
 
   const entries = (): MenuEntry[] => {
@@ -160,7 +177,7 @@ function Script({ project, words, missing }: { project: Project; words: SpokenWo
         <Tip label="Choose lines from your recordings, put them in order, and get a timeline"><Button size="sm" variant="ghost" icon={<ListOrdered size={13} />} onClick={() => openPaper()}>Cut on paper</Button></Tip>
       </div>
       {missing.length > 0 && <details className={css.missing}><summary>{plural(missing.length, 'file')} without words</summary><GetTimelineWords assets={missing} /></details>}
-      <RightClick entries={entries}>
+      <RightClick entries={() => (right.current ? pauseEntries(right.current) : entries())}>
         <div className={css.words}>
           <Words
             ref={view}
@@ -173,7 +190,9 @@ function Script({ project, words, missing }: { project: Project; words: SpokenWo
             onDelete={cut}
             marks={marks}
             minPause={maxPause}
+            meant={meant}
             onPause={onPause}
+            onRight={(pause) => { right.current = pause; }}
             names={names}
           />
         </div>
@@ -193,11 +212,8 @@ function Script({ project, words, missing }: { project: Project; words: SpokenWo
         </div>
       ) : <Respoken><p className={css.tip}>Select words and press Delete to cut the video. Double-click a word to correct it.</p></Respoken>}
       {form}
-      {sound && sound.pause.after < words.length - 1 && (
-        <Wordless
-          words={words} {...sound.pause} left={sound.left} top={sound.top} onClose={() => setSound(null)} onCut={withSound(shorten)}
-          onWrite={withSound(({ after }) => view.current?.correct({ from: after, to: after }, true))}
-        />
+      {gap && gap.pause.after < words.length - 1 && (
+        <Wordless words={words} {...gap} onClose={() => setGap(null)} onCut={withGap(shorten)} onWrite={withGap(write)} onFree={withGap((pause) => keep(pause, false))} />
       )}
     </Panel>
   );
@@ -265,62 +281,4 @@ function clipIdea(words: SpokenWord[], span: Span): void {
     run('set_clip_settings', { step: 'moments', sourceAssetId: source.assetId, ...(cut ? { fromCut: cut.seq.id } : {}) });
     go(projectPath(getProject().id, 'clips'));
   } } });
-}
-
-/** Filler words, long pauses and lines said twice: how many, how much time they take, and buttons that cut them out. */
-function CleanUp({ project, words, repeats, maxPause, setMaxPause, onShow }: { project: Project; words: SpokenWord[]; repeats: ReturnType<typeof repeatsIn>; maxPause: number; setMaxPause: (seconds: number) => void; onShow: (span: Span) => void }) {
-  const [open, setOpen] = useState(false);
-  const transcripts = useProjectStore((s) => s.transcripts);
-  const seq = project.sequences[project.activeSequenceId]!;
-  const fillers = useMemo(() => fillerRanges(words as Parameters<typeof fillerRanges>[0]), [words]);
-  const laughs = useMemo(() => timelineReactions(project, seq, transcripts).length, [project.assets, seq, transcripts]);
-  const [reactions, setReactions] = useState(false);
-  const pauses = useMemo(() => pauseRanges(project, seq, transcripts, { minSeconds: maxPause, padding: Math.min(0.1, maxPause / 2), reactions }), [project.assets, seq, transcripts, maxPause, reactions]);
-  const found = [repeats.length, fillers.length, pauses.length];
-  /** Repeats go first, because what is left of the pauses depends on them. */
-  const tidy = (input: { repeats?: boolean; fillers: boolean; maxPause: number | null }) => {
-    let removed = 0;
-    const cut: string[] = [];
-    const done = runTogether('Clean up the speech', (o) => {
-      if (input.repeats) {
-        const { output } = run('cut_repeats', {}, o);
-        removed += output.removedSeconds;
-        cut.push(plural(output.cut.length, 'repeat'));
-      }
-      if (!input.fillers && input.maxPause === null) return;
-      const { output } = run('tighten_speech', { fillers: input.fillers, maxPause: input.maxPause, keep: 0.1, reactions }, o);
-      removed += output.removedSeconds;
-      if (output.fillers) cut.push(plural(output.fillers, 'filler word'));
-      if (output.pauses) cut.push(plural(output.pauses, 'pause'));
-    });
-    if (!done) return;
-    setOpen(false);
-    toast(`${seconds(removed)} shorter.`, { tone: 'ok', detail: `${cut.join(', ')} cut.`, ...undoing });
-  };
-  return (
-    <Popover open={open} onOpenChange={setOpen} align="end" width={290} trigger={<Button icon={<Eraser size={13} />} className={css.clean}>Clean up{found.some(Boolean) && <small>{found.reduce((a, b) => a + b, 0)}</small>}</Button>}>
-      <div className={css.form}>
-        <section>
-          <div><b>{fillers.length ? plural(fillers.length, 'filler word') : 'No filler words'}</b><small>{fillers.length ? `Um, uh and the like: ${seconds(secondsOf(fillers))}` : 'The transcript has no um or uh. Some services leave them out.'}</small></div>
-          <Button size="sm" disabled={!fillers.length} onClick={() => tidy({ fillers: true, maxPause: null })}>Cut out</Button>
-        </section>
-        <section>
-          <div><b>{pauses.length ? plural(pauses.length, 'long pause') : 'No long pauses'}</b><small>{pauses.length ? `${seconds(secondsOf(pauses))} can go` : 'Lower the limit to find shorter ones.'}</small></div>
-          <Button size="sm" disabled={!pauses.length} onClick={() => tidy({ fillers: false, maxPause })}>Shorten</Button>
-        </section>
-        <Row label="Longer than"><NumberField label="Shortest pause to cut" value={maxPause} min={0.2} max={3} step={0.1} unit="s" onChange={setMaxPause} /></Row>
-        {laughs > 0 && <Toggle checked={reactions} onChange={setReactions} label="Sounds without words as well" about={`${laughs === 1 ? 'One was' : `${laughs} were`} heard: a laugh, a clap, or a line that nobody wrote down. ${reactions ? 'They count as pauses now.' : 'They stay, with a breath around them.'}`} />}
-        <section>
-          <div><b>{repeats.length ? plural(repeats.length, 'repeat') : 'No repeats'}</b><small>{repeats.length ? 'The last good take stays. Click one to see it.' : 'No line was said twice or only begun.'}</small></div>
-          <Button size="sm" disabled={!repeats.length} onClick={() => tidy({ repeats: true, fillers: false, maxPause: null })}>Cut out</Button>
-        </section>
-        {repeats.length > 0 && (
-          <ul className={css.repeats}>
-            {repeats.map((r) => <li key={r.from}><button type="button" onClick={() => { setOpen(false); onShow({ from: r.from, to: r.to }); }}><span>{textOf(words, r)}</span><small>{r.why}</small></button></li>)}
-          </ul>
-        )}
-        <Button variant="primary" block disabled={found.filter(Boolean).length < 2} onClick={() => tidy({ repeats: repeats.length > 0, fillers: true, maxPause })}>Do all of it</Button>
-      </div>
-    </Popover>
-  );
 }

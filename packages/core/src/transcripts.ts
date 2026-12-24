@@ -273,6 +273,15 @@ export function timelineReactions(project: Pick<Project, 'assets'>, seq: Sequenc
 /** Seconds that stay before and after a laugh, which needs a moment to come and to go. */
 const BREATH = 0.5;
 
+/** A pause on the timeline, less the breath that stays when it is shortened. */
+export interface SpokenPause extends Range {
+  /** Somebody said so. Nothing shortens it by itself. */
+  meant: boolean;
+}
+
+/** Adds a second to those that lie in pauses that are meant. In order, each one once. */
+export const withPause = (seconds: readonly number[], at: number): number[] => [...new Set([...seconds, Math.round(at * 100) / 100])].sort((a, b) => a - b);
+
 export interface PauseOptions {
   minSeconds: number;
   padding?: number;
@@ -285,20 +294,27 @@ export interface PauseOptions {
  * Pauses on the timeline longer than `minSeconds`, leaving `padding` of breath on both sides of the speech. A gap in which a laugh or the like is
  * heard is none, except for what is left of it beyond a breath. Clips in which nobody speaks are not pauses: they are b-roll or a deliberate beat.
  */
-export function pauseRanges(project: Pick<Project, 'assets'>, seq: Sequence, transcripts: Transcripts, { minSeconds, padding = 0.08, clipIds, reactions = false }: PauseOptions): Range[] {
+export function pausesOn(project: Pick<Project, 'assets' | 'pauses'>, seq: Sequence, transcripts: Transcripts, { minSeconds, padding = 0.08, clipIds, reactions = false }: PauseOptions): SpokenPause[] {
   const rate = exactFps(seq.fps);
   const heard = clipsHeard(project, seq, transcripts);
-  const kept = heard.flatMap(({ speech, loud }) => [...speech, ...(reactions ? [] : loud).map((r) => ({ start: r.start - BREATH, end: r.end + BREATH }))]);
+  const speech = heard.flatMap((h) => h.speech);
+  const loud = reactions ? [] : heard.flatMap((h) => h.loud.map((r) => ({ start: r.start - BREATH, end: r.end + BREATH })));
   const covered = heard.flatMap(({ clip }) => (!clipIds || clipIds.includes(clip.id) ? [{ start: clip.start / rate, end: clipEnd(clip) / rate }] : []));
-  return subtractRanges(covered, mergeRanges(kept))
+  const seconds = heard.flatMap(({ clip }) => onTimeline(clip, (project.pauses?.[clip.assetId ?? ''] ?? []).map((at) => ({ start: at, end: at })), seq.fps).map((r) => r.start));
+  // From word to word, because the second that was kept can lie in a laugh.
+  const kept = seconds.length ? subtractRanges(covered, mergeRanges(speech)).filter((gap) => seconds.some((at) => at > gap.start && at < gap.end)) : [];
+  return subtractRanges(covered, mergeRanges([...speech, ...loud]))
     .filter((r) => r.end - r.start >= minSeconds)
     .map((r) => {
       // No breath is needed before the very first word or after the very last one on a cut edge at the sequence ends.
       const atStart = r.start <= 1e-6;
-      return { start: atStart ? 0 : r.start + padding, end: r.end - padding };
+      return { start: atStart ? 0 : r.start + padding, end: r.end - padding, meant: kept.some((gap) => gap.start < r.end && gap.end > r.start) };
     })
     .filter((r) => r.end - r.start > 1 / rate);
 }
+
+/** Those that can be shortened: all but the ones that are meant. */
+export const pauseRanges = (...of: Parameters<typeof pausesOn>): Range[] => pausesOn(...of).flatMap(({ meant, ...range }) => (meant ? [] : [range]));
 
 /** Time taken up by "um", "uh" and friends, stretched into the pause around them so the cut is clean. */
 export function fillerRanges(words: TimelineWord[]): Range[] {

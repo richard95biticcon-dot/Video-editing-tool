@@ -17,6 +17,7 @@ import { setEffects } from '../editor/panels/effects/store';
 import { setElements } from '../editor/panels/elements/store';
 import { setMedia } from '../editor/panels/media/store';
 import { setText } from '../editor/panels/text/store';
+import { useCleanUp } from '../editor/panels/transcript/CleanUp';
 import { reword } from '../editor/panels/transcript/Differently';
 import { SCOPES, SCOPE_KINDS } from '../editor/preview/plots';
 import { fullScreen } from '../editor/preview/Preview';
@@ -51,6 +52,7 @@ const PAGES: [id: string, label: string, words: string, tab: LeftTab, turn?: () 
   ['drawn', 'Marks drawn by hand', 'arrow circle underline highlighter scribble annotate pen draw point red video picture product', 'elements', () => setElements({ tab: 'drawn', query: '' })],
   ['speakers', 'Who speaks: names and colours', 'speakers colors people diarization', 'transcript'],
   ['correct', 'Correct words of the script', 'find and replace search word spelling typo wrong misheard name everywhere every place change fix', 'transcript'],
+  ['clean', 'Clean up the script: pauses, um and lines said twice', 'silence gaps filler words uh repeats repeated duplicate takes stutter tighten shorten remove delete dead air keep dramatic pause list', 'transcript', () => useCleanUp.setState({ open: true })],
   ['bleep', 'Bleep words', 'swearing swear curse censor beep mute', 'transcript'],
   ['differently', 'Say it differently', 'change replace fix word words sentence respeak overdub retake rewrite new voice said wrong mistake', 'transcript', () => reword('waiting')],
 ];

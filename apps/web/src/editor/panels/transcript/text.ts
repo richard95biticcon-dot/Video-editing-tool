@@ -32,6 +32,8 @@ export interface Pause {
   after: number;
   seconds: number;
   reaction?: true;
+  /** Somebody said that it stays. */
+  meant?: true;
 }
 
 export interface Paragraph {
@@ -82,8 +84,8 @@ function reactionBetween(a: SpokenWord, b: SpokenWord, gap: number, heard: Heard
   return heard?.reactions?.find((r) => r.start >= from && r.end <= to + 0.05 && r.end - r.start <= gap);
 }
 
-/** `heard` holds the full transcripts the words come from. Pauses shorter than `minPause` are not shown. */
-export function layOut(words: SpokenWord[], heard: Record<string, Heard | undefined>, minPause: number): Paragraph[] {
+/** `heard` holds the full transcripts the words come from. Pauses shorter than `minPause` are not shown. `meant` says after which words one stays. */
+export function layOut(words: SpokenWord[], heard: Record<string, Heard | undefined>, minPause: number, meant?: ReadonlySet<number>): Paragraph[] {
   const out: Paragraph[] = [];
   const seen = new Map<string, number>();
   let current: Paragraph | null = null;
@@ -96,7 +98,7 @@ export function layOut(words: SpokenWord[], heard: Record<string, Heard | undefi
     const gap = previous ? word.start - previous.end : 0;
     if (current && gap >= minPause) {
       const loud = reactionBetween(previous!, word, gap, source);
-      current.parts.push(loud ? { after: i - 1, seconds: loud.end - loud.start, reaction: true } : { after: i - 1, seconds: gap });
+      current.parts.push({ after: i - 1, seconds: loud ? loud.end - loud.start : gap, ...(loud ? { reaction: true } : {}), ...(meant?.has(i - 1) ? { meant: true } : {}) });
       run = null;
     }
     if (!current || next !== place || word.index <= previous!.index || word.speaker !== previous!.speaker) {

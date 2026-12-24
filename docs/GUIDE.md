@@ -51,7 +51,8 @@ Have you cut the recording already? Then the clips come out of your cut: with it
    writes down what is said and tells the voices apart, free, on your computer. When everybody had a microphone with a file of its own, **Their microphone** is surer.
 3. Listen to each voice, write down who it is, and say whom each camera shows. Then press **Line up and cut**. It makes an ordinary timeline that shows whoever
    is speaking. Right-click a shot to take another camera there.
-4. In the **Script** panel, **Clean up** takes out pauses, "um" and lines that were said twice. Select words and press Delete to cut them out of the video. When the same words
+4. In the **Script** panel, **Clean up** takes out pauses, "um" and lines that were said twice. It lists the pauses: click one to hear it, and take its tick away when it is
+   meant. Nothing shortens it from then on, also not in clips made from this recording. Select words and press Delete to cut them out of the video. When the same words
    are in other videos of the project, the message offers to cut them out there as well.
 5. For short clips, go on in the **Clips** studio. For one passage, select its words in the **Script** panel, right-click them and choose **Make its own video**.
 

@@ -1697,6 +1697,8 @@ export interface Project {
   /** Which recordings were made side by side, found out by their sound. */
   together?: Together[];
   bleep?: Bleep;
+  /** Pauses that are meant, by asset id: seconds of the recording inside them. Nothing shortens such a pause by itself, on any timeline. */
+  pauses?: Record<string, number[]>;
   /** The cut on paper: lines from the recordings in the order in which they will be heard. */
   paper?: PaperLine[];
   /** What was sent to people to watch, by the id of the page. */

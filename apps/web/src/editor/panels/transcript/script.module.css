@@ -245,6 +245,49 @@
   opacity: 1;
   color: var(--text);
 }
+.pauses {
+  display: grid;
+  max-height: 176px;
+  margin: 0 -6px;
+  padding: 0;
+  overflow: hidden auto;
+  list-style: none;
+}
+.pauses li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding-left: 6px;
+  border-radius: 6px;
+}
+.pauses li:hover {
+  background: var(--bg-3);
+}
+.pauses input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+.pauses button {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px 4px 0;
+  text-align: left;
+}
+.pauses span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pauses small {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.pauses [data-meant] span {
+  color: var(--text-3);
+}
 .repeats {
   display: grid;
   gap: 1px;

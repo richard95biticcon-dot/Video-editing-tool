@@ -86,8 +86,8 @@
 .block i::after {
   content: 's';
 }
-/* A laugh or a line that was missed is worth keeping, so it stands out from the pauses. */
-.block i[data-pause='reaction'] {
+/* A laugh or a line that was missed is worth keeping, and a pause that is meant stays, so they stand out from the other pauses. */
+.block i:is([data-pause='reaction'], [data-pause='meant']) {
   color: var(--text);
   background: var(--bg-3);
 }
@@ -98,12 +98,12 @@
 .sheet[data-pauses] i {
   cursor: pointer;
 }
-/* A click cuts a pause out at once. A sound opens a box first. */
+/* A click cuts a pause out at once. A sound or a pause that is meant opens a box first. */
 .sheet[data-pauses] i:hover {
   background: var(--danger-soft);
   color: var(--danger);
 }
-.sheet[data-pauses] i[data-pause='reaction']:hover {
+.sheet[data-pauses] i:is([data-pause='reaction'], [data-pause='meant']):hover {
   background: var(--bg-4);
   color: var(--text);
 }

@@ -93,7 +93,7 @@ const say = () => {};
 
 /** All of it is free. Words that are being written down are waited for, but none are ordered: that can cost money. */
 const BEFORE: Before = {
-  add_captions: heard, tighten_speech: heard, pick_out_words: heard, punch_ins: heard,
+  add_captions: heard, tighten_speech: heard, keep_pauses: heard, pick_out_words: heard, punch_ins: heard,
   cut_words: ({ everywhere }, seq, signal) => Promise.all((everywhere ? Object.values(getProject().sequences) : [seq]).map((s) => heard(null, s, signal))),
   copy_passage: ({ sequenceId }, seq, signal) => heard(null, getProject().sequences[sequenceId ?? ''] ?? seq, signal),
   studio_voice: ({ clipIds }, seq, signal) => ensureLevels(allClips(seq).flatMap(({ clip }) => (clip.assetId && clipIds.includes(clip.id) ? clip.assetId : [])), signal),

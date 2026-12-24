@@ -2,13 +2,13 @@
 import { z } from 'zod';
 import { beatFrames } from '../beats';
 import { saidOn, type Said } from '../elsewhere';
-import { GLIMPSE, shotStarts, withoutGlimpses } from '../glimpses';
+import { GLIMPSE, shotStarts, SLIP, withoutGlimpses } from '../glimpses';
 import { jumpsOn, NEAR, smoothable } from '../jumps';
 import { cutOf } from '../paper';
 import { seenWith } from '../splitScreen';
-import { clipEnd, handles, splitClip, trimHead, trimTail } from '../timeline';
+import { clipEnd, handles, sourceTimeAt, splitClip, trimHead, trimTail } from '../timeline';
 import { makeTransition } from '../transitions';
-import { audibleClips, fillerRanges, mergeRanges, pauseRanges, sentences, timelineWords } from '../transcripts';
+import { audibleClips, clipsHeard, fillerRanges, mergeRanges, pausesOn, sentences, timelineWords, withPause } from '../transcripts';
 import type { Clip, Track } from '../types';
 import { command, CommandError, inSteps, type CommandContext } from './define';
 import { cutTime } from './edit';
@@ -64,16 +64,50 @@ export const smartCommands = [
       const known = speaking.filter(({ asset }) => ctx.transcripts[asset.id] || asset.silences);
       if (!known.length) throw new CommandError('The speech has not been analysed yet.', 'Transcribe it first.');
       const words = timelineWords(ctx.project, ctx.seq, ctx.transcripts).filter((w) => !input.clipIds || input.clipIds.includes(w.clipId));
-      const pauses = input.maxPause === null ? [] : pauseRanges(ctx.project, ctx.seq, ctx.transcripts, {
+      const found = input.maxPause === null ? [] : pausesOn(ctx.project, ctx.seq, ctx.transcripts, {
         minSeconds: input.maxPause, padding: Math.min(input.keep, input.maxPause / 2), reactions: input.reactions, ...(input.clipIds ? { clipIds: input.clipIds } : {}),
       });
+      const pauses = found.filter((p) => !p.meant);
+      const kept = found.length - pauses.length;
       const fillers = input.fillers ? fillerRanges(words) : [];
       const ranges = withoutGlimpses(ctx.project, ctx.seq, ctx.transcripts, mergeRanges([...pauses, ...fillers]), input.reactions);
       if (!ranges.length) {
-        ctx.note('Nothing to remove; the speech is already tight.');
-        return { cuts: 0, pauses: 0, fillers: 0, removedSeconds: 0 };
+        ctx.note(kept ? 'Nothing to remove; the pauses that are left are meant.' : 'Nothing to remove; the speech is already tight.');
+        return { cuts: 0, pauses: 0, fillers: 0, kept, removedSeconds: 0 };
       }
-      return { ...cutTime(ctx, ranges), pauses: pauses.length, fillers: fillers.length };
+      return { ...cutTime(ctx, ranges), pauses: pauses.length, fillers: fillers.length, kept };
+    },
+  }),
+
+  command({
+    name: 'keep_pauses', title: 'Keep pauses', group: 'edit',
+    description: 'Marks pauses in the speech as meant, such as the silence after a punchline or before an answer that is hard to give. tighten_speech and the clips made from the recording leave them alone from then on, on every timeline.',
+    input: z.object({
+      at: z.array(z.number().min(0)).min(1).max(500).describe('For each pause a second on the timeline inside it.'),
+      keep: z.boolean().default(true).describe('false: it may be shortened again.'),
+    }),
+    run(ctx, input) {
+      const all = pausesOn(ctx.project, ctx.seq, ctx.transcripts, { minSeconds: 0, padding: 0, reactions: true });
+      const wanted = [...new Set(input.at.map((second) => {
+        const pause = all.find((p) => second >= p.start - 0.02 && second <= p.end + 0.02);
+        if (!pause) throw new CommandError(`Nobody pauses at ${Math.round(second * 100) / 100} seconds.`, ctx.actor === 'ai' ? 'Somebody speaks there, or nobody in this clip does. get_transcript says when the words end and begin.' : 'Somebody speaks there, or it is a shot without words, which stays anyway.');
+        return pause;
+      }))];
+      const seconds = (ctx.project.pauses ??= {});
+      const heard = clipsHeard(ctx.project, ctx.seq, ctx.transcripts).map(({ clip }) => clip);
+      for (const { start, end } of wanted) {
+        for (const clip of heard) {
+          const [from, to] = [Math.max(ctx.frames(start), clip.start), Math.min(ctx.frames(end), clipEnd(clip))];
+          if (to <= from) continue;
+          const id = clip.assetId!;
+          const [a, b] = [from, to - 1].map((frame) => sourceTimeAt(clip, frame - clip.start, ctx.fps)).sort((x, y) => x - y) as [number, number];
+          const others = (seconds[id] ?? []).filter((at) => at < a - SLIP || at > b + SLIP);
+          if (input.keep) seconds[id] = withPause(others, (a + b) / 2);
+          else if (others.length) seconds[id] = others;
+          else delete seconds[id];
+        }
+      }
+      return { pauses: wanted.length, seconds: Math.round(wanted.reduce((sum, p) => sum + p.end - p.start, 0) * 10) / 10 };
     },
   }),
 

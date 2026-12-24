@@ -1,4 +1,4 @@
-import { AudioLines, LocateFixed } from 'lucide-react';
+import { AudioLines, LocateFixed, Lock } from 'lucide-react';
 import {
   Fragment, memo, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type Ref,
 } from 'react';
@@ -39,8 +39,12 @@ export interface WordsProps {
   marks?: Partial<Record<Mark, Span[]>>;
   /** Pauses at least this long are shown, in seconds. */
   minPause?: number;
+  /** Positions of the words after which a pause is meant. */
+  meant?: ReadonlySet<number>;
   /** Makes pauses clickable. `chip` is what shows the pause in the text. */
   onPause?: (pause: Pause, chip: Element) => void;
+  /** Something was clicked with the right button, before the menu opens: a pause, or null for words. */
+  onRight?: (pause: Pause | null) => void;
   /** Colours for the names of speakers, and what a click on a name does. `position` is the first word of the paragraph. */
   names?: { colors: ReadonlyMap<string, string>; onOpen: (position: number, name: HTMLElement) => void };
   /** Draggable ends of a stretch of words. */
@@ -54,13 +58,13 @@ const ordered = (a: number, b: number): Span => ({ from: Math.min(a, b), to: Mat
 const BOX = 236;
 const isLong = ({ from, to }: Span, more: boolean): boolean => more || to > from + 1;
 
-export function Words({ words, label, clock, selection, onSelect, onWord, onDelete, marks, minPause = 0.8, onPause, names, grips, className, ref }: WordsProps) {
+export function Words({ words, label, clock, selection, onSelect, onWord, onDelete, marks, minPause = 0.8, meant, onPause, onRight, names, grips, className, ref }: WordsProps) {
   const scroller = useRef<HTMLDivElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
   const startGrip = useRef<HTMLButtonElement>(null);
   const endGrip = useRef<HTMLButtonElement>(null);
   const transcripts = useProjectStore((s) => s.transcripts);
-  const paragraphs = useMemo(() => layOut(words, transcripts, minPause), [words, transcripts, minPause]);
+  const paragraphs = useMemo(() => layOut(words, transcripts, minPause, meant), [words, transcripts, minPause, meant]);
   const [fixing, setFixing] = useState<{ span: Span; more: boolean; x: number; y: number } | null>(null);
   const [away, setAway] = useState(false);
   const live = useRef({ words, paragraphs, selection, away });
@@ -280,6 +284,9 @@ export function Words({ words, label, clock, selection, onSelect, onWord, onDele
           if (at >= 0) startFixing({ from: at, to: at });
         }}
         onContextMenu={(e) => {
+          const chip = onPause && (e.target as Element).closest('[data-pause]');
+          onRight?.(chip ? pauseAt(chip) : null);
+          if (chip) return;
           const at = near(e.clientX, e.clientY);
           if (at < 0 || (selection && at >= selection.from && at <= selection.to)) return;
           anchor.current = head.current = at;
@@ -322,7 +329,7 @@ export function Words({ words, label, clock, selection, onSelect, onWord, onDele
 
 const sameText = (a: (Run | Pause)[], b: (Run | Pause)[]): boolean => a.length === b.length && a.every((part, i) => {
   const other = b[i]!;
-  return isRun(part) ? isRun(other) && part.text === other.text : !isRun(other) && part.reaction === other.reaction && part.seconds.toFixed(1) === other.seconds.toFixed(1);
+  return isRun(part) ? isRun(other) && part.text === other.text : !isRun(other) && part.reaction === other.reaction && part.meant === other.meant && part.seconds.toFixed(1) === other.seconds.toFixed(1);
 });
 
 /** With a colour the name is a button. The keyboard gets to the same place through the list of speakers. */
@@ -343,9 +350,11 @@ const Lines = memo(function Lines({ parts }: { parts: (Run | Pause)[] }) {
   return <p>{parts.map((part, i) => (isRun(part) ? part.text : <Fragment key={i}><Gap {...part} /><wbr /></Fragment>))}</p>;
 }, (a, b) => sameText(a.parts, b.parts));
 
-const Gap = ({ seconds, reaction }: Pause) => (reaction
-  ? <i data-pause="reaction" title={`Something is heard here for ${seconds.toFixed(1)} seconds that is not written down`}>{'\u2060'}<AudioLines size={11} />{seconds.toFixed(1)}</i>
-  : <i data-pause title={`A pause of ${seconds.toFixed(1)} seconds`}>{`\u2060${seconds.toFixed(1)}`}</i>);
+const Gap = ({ seconds, reaction, meant }: Pause) => (
+  <i data-pause={reaction ? 'reaction' : meant ? 'meant' : ''} title={reaction ? `Something is heard here for ${seconds.toFixed(1)} seconds that is not written down` : `A pause of ${seconds.toFixed(1)} seconds${meant ? '. It is meant, so nothing shortens it by itself' : ''}`}>
+    {'\u2060'}{reaction && <AudioLines size={11} />}{meant && <Lock size={10} />}{seconds.toFixed(1)}
+  </i>
+);
 
 function FixBox({ words, span, more, style, onClose }: { words: SpokenWord[]; span: Span; more: boolean; style: CSSProperties; onClose: () => void }) {
   const heard = textOf(words, span);

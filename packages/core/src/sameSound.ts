@@ -8,7 +8,7 @@ import type { Transcripts } from './commands/define';
 import { giveTurn } from './speakers';
 import { exactFps } from './time';
 import { allClips, clipEnd } from './timeline';
-import { wordsOfPart, type Range } from './transcripts';
+import { wordsOfPart, withPause, type Range } from './transcripts';
 import type { Asset, BleepedWord, CaptionWord, Clip, Project, Sequence } from './types';
 
 interface Heard {
@@ -39,7 +39,7 @@ const beginning = ({ parts }: Heard): number => parts.reduce((sum, { from }) => 
 const wordsFrom = ({ recording, parts }: Heard, transcripts: Transcripts): number[] =>
   parts.reduce((words, { from, duration }) => wordsOfPart(words, from, duration), (transcripts[recording.id]?.words ?? []).map((word, number) => ({ ...word, number }))).map((w) => w.number);
 
-type Decided = Pick<Project, 'assets' | 'fixes' | 'voices' | 'bleep'>;
+type Decided = Pick<Project, 'assets' | 'fixes' | 'voices' | 'bleep' | 'pauses'>;
 
 /**
  * Whatever was decided about the words of `before` counts for `take` as well. What was decided about `take` itself stays. Null when they do not
@@ -54,7 +54,7 @@ export function carryWords(project: Decided, transcripts: Transcripts, before: A
     const at = { start: Math.max(0, start + by), end: Math.min(take.duration, end + by) };
     return at.end > at.start ? at : null;
   };
-  const { bleep, voices, fixes } = project;
+  const { bleep, voices, fixes, pauses } = project;
   for (const word of bleep?.words.filter((w) => w.assetId === before.id) ?? []) {
     const at = place(word);
     if (at && !isBleeped(bleep!.words, take.id, at)) bleep!.words.push({ ...word, ...at, assetId: take.id });
@@ -62,6 +62,10 @@ export function carryWords(project: Decided, transcripts: Transcripts, before: A
   for (const turn of voices?.[before.id] ?? []) {
     const at = place(turn);
     if (at) voices![take.id] = giveTurn(voices![take.id] ?? [], at, turn.person);
+  }
+  for (const second of pauses?.[before.id] ?? []) {
+    const at = second + by;
+    if (at > 0 && at < take.duration) pauses![take.id] = withPause(pauses![take.id] ?? [], at);
   }
   const said = wordsFrom(is, transcripts);
   // Somebody had this file listened to again, so its words are counted differently.

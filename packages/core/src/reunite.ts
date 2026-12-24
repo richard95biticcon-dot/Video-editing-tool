@@ -16,7 +16,7 @@ function equal(a: unknown, b: unknown): boolean {
 }
 
 /** Parts in which every thing stands for itself. */
-const MANY = ['sequences', 'bins', 'searches', 'textStyles', 'fixes', 'people', 'voices', 'knownFaces', 'pages', 'ad', 'clip'] as const satisfies readonly (keyof Project)[];
+const MANY = ['sequences', 'bins', 'searches', 'textStyles', 'fixes', 'people', 'voices', 'pauses', 'knownFaces', 'pages', 'ad', 'clip'] as const satisfies readonly (keyof Project)[];
 /** Says nothing about what somebody has worked on. */
 const ASIDE: ReadonlySet<string> = new Set(['assets', 'log', 'updatedAt', 'activeSequenceId', ...MANY]);
 
