@@ -3,7 +3,7 @@ import { useEffect, useMemo, type ReactNode } from 'react';
 import { useLevels, watchLevels } from '../../ai/levels';
 import { useShots } from '../../ai/shots';
 import { usePeopleKnown } from '../../ai/who';
-import { clock, plural } from '../../lib/format';
+import { allOf, clock, plural } from '../../lib/format';
 import { getProject, useProject } from '../../state/project';
 import { openExport } from '../../state/view';
 import { Button } from '../../ui';
@@ -97,5 +97,5 @@ function Next({ step, kept, files }: { step: Step; kept: number; files: string[]
   if (step === 'moments') return <Button variant="primary" disabled={!kept} title={kept ? undefined : 'Keep at least one moment first'} onClick={() => goTo('style')}>{kept ? `Style ${kept === 1 ? 'the clip' : `${kept} clips`}` : 'Style'}</Button>;
   if (step === 'style') return <MakeClips count={kept} />;
   if (!files.length) return null;
-  return <Button variant="primary" onClick={() => openExport(files)}>{files.length === 1 ? 'Export the clip' : `Export all ${files.length}`}</Button>;
+  return <Button variant="primary" onClick={() => openExport(files)}>{files.length === 1 ? 'Export the clip' : `Export ${allOf(files.length)}`}</Button>;
 }

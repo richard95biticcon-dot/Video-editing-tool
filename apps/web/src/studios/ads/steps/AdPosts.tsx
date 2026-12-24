@@ -2,7 +2,7 @@ import type { Sequence } from '@cutroom/core';
 import { CopyCheck } from 'lucide-react';
 import { useMemo } from 'react';
 import { ClaudeButton, PostCard } from '../../../kit';
-import { plural } from '../../../lib/format';
+import { allOf, plural } from '../../../lib/format';
 import { openSettings } from '../../../state/app';
 import { useProject } from '../../../state/project';
 import { Button, Tip } from '../../../ui';
@@ -24,7 +24,7 @@ export function AdPosts({ seq }: { seq: Sequence }) {
   const open = useMemo(() => withoutPosts(project).filter((id) => !written || !others.some((o) => o.sequenceId === id)), [project, others, written]);
   const all = open.length === ad.variants.filter((v) => sequences[v.sequenceId]).length;
   const forAll = { size: 'sm', variant: 'ghost', disabled: writing, onClick: () => void writePosts(open) } as const;
-  const theOthers = `them for ${all ? `all ${open.length} ads` : `the ${plural(open.length, 'ad')} without any`}`;
+  const theOthers = `them for ${all ? `${allOf(open.length)} ads` : `the ${plural(open.length, 'ad')} without any`}`;
   if (!places.length) return <p className={css.hint}>Choose under "Runs on" where the ads will run. Every place takes a text of its own.</p>;
   return (
     <div className={css.posts}>

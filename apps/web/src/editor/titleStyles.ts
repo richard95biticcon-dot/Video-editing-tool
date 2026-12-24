@@ -1,6 +1,6 @@
 /** What people do with the title styles of a project, from the Inspector, the Text panel, the menu of a clip and the command search. */
 import { differsIn, followedBy, followersOf, titleStyles, type Clip, type Project, type TitleStyle } from '@cutroom/core';
-import { plural } from '../lib/format';
+import { allOf, plural } from '../lib/format';
 import { toast } from '../state/app';
 import { getProject, getSequence, run, runTogether, select } from '../state/project';
 import { openLeft } from '../state/view';
@@ -34,6 +34,8 @@ export const newStyle = (clips: Clip[], name?: string): string | null => {
 };
 
 export const follow = (clips: Clip[], styleId: string | null): void => void run('follow_text_style', { clipIds: idsOf(clips), styleId });
+/** What it says on the button that gives every title of a style the look of a changed one. Where it is the only one, the next ones will get it. */
+export const updates = (titles: number): string => (titles > 1 ? `Update ${allOf(titles)}` : 'Update the style');
 export const updateAll = (styleId: string, clip: Clip): void => void run('set_text_style', { styleId, fromClipId: clip.id });
 
 export function removeStyle({ id, name }: TitleStyle): void {
@@ -55,7 +57,7 @@ export function titleEntry(clips: Clip[]): MenuEntry {
   const [changed] = same ? clips.filter((c) => differsIn(c, style, getSequence().fps).length) : [];
   const all = titleStyles(project);
   return { label: 'Title style', items: [
-    changed && { label: `Update all ${followersOf(project, style!.id).length} like this one`, disabled: clips.length > 1, why: 'Select only the title the others should look like.', run: () => updateAll(style!.id, changed) },
+    changed && { label: updates(followersOf(project, style!.id).length), disabled: clips.length > 1, why: 'Select only the title the others should look like.', run: () => updateAll(style!.id, changed) },
     changed && { label: 'Put back what was changed', run: () => follow(clips, style!.id) },
     changed && 'line',
     ...all.map((s): MenuEntry => ({ label: `Follow "${s.name}"`, checked: !!same && s.id === style.id, run: () => follow(clips, s.id) })),

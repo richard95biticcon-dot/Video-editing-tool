@@ -3,7 +3,7 @@ import { Clapperboard, Film, Mic, Square, Type, Video } from 'lucide-react';
 import { useCallback, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { UsualCaptionsSelect } from '../../../editor/panels/captions/UsualCaptions';
 import { ClaudeButton, PricedButton, Thumb, useModel } from '../../../kit';
-import { plural } from '../../../lib/format';
+import { allOf, plural } from '../../../lib/format';
 import { openSettings, toast, useApp } from '../../../state/app';
 import { run, useProject, useProjectStore } from '../../../state/project';
 import { Button, Empty, Segmented, Spinner, Tip } from '../../../ui';
@@ -221,7 +221,7 @@ function OldVoices({ lines, speaker }: { lines: Revoice[]; speaker: ModelInfo })
   return (
     <div className={css.old}>
       <p><b>{one ? '1 line still has' : `${lines.length} lines still have`} {free ? 'the voice of this computer' : 'an earlier voice'}.</b> {!left.length ? `${Name} has said ${one ? 'it' : 'them'} before, so it costs nothing.` : free ? 'It is only for trying out.' : `${Name} only speaks what is made from now on.`}</p>
-      <PricedButton size="sm" requests={left.map((l) => l.request)} start={(agreed) => speakAgain(lines, agreed)}>{`Say ${one ? 'it' : `all ${lines.length}`} again with ${name}`}</PricedButton>
+      <PricedButton size="sm" requests={left.map((l) => l.request)} start={(agreed) => speakAgain(lines, agreed)}>{`Say ${one ? 'it' : allOf(lines.length)} again with ${name}`}</PricedButton>
     </div>
   );
 }

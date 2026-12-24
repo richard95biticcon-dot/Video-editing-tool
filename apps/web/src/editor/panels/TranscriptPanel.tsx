@@ -2,7 +2,7 @@ import { chapterTitle, clipEnd, coveredWords, cutOf, cutsOf, exactFps, mayTalk, 
 import { Ellipsis, ListOrdered, Play, TextSelect, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { cleanly, useShots } from '../../ai/shots';
-import { plural } from '../../lib/format';
+import { allOf, plural } from '../../lib/format';
 import { go, projectPath } from '../../lib/router';
 import { toast } from '../../state/app';
 import { getProject, getSequence, run, runTogether, select, undo, useProjectStore } from '../../state/project';
@@ -136,7 +136,7 @@ function Script({ project, words, missing }: { project: Project; words: SpokenWo
     const free = everywhere.length - locked;
     return [
       { label: 'Cut out', shortcut: 'del', tone: 'danger', run: () => cut(span) },
-      free > 1 && { label: `Cut out of ${locked ? '' : 'all '}${free} videos`, tone: 'danger', run: () => cutEverywhere(refsOf(words, span)) && pick(null) },
+      free > 1 && { label: `Cut out of ${locked ? free : allOf(free)} videos`, tone: 'danger', run: () => cutEverywhere(refsOf(words, span)) && pick(null) },
       { label: 'Keep only this', run: () => keepOnly(words, span, clips) && pick(null) },
       { label: 'Make its own video', items: ownVideoEntries(() => [passageOf(words, span, clips)], () => chapterTitle(textOf(words, { from: span.from, to: Math.min(span.from + 24, span.to) })), () => pick(null)) },
       { label: 'Correct the text…', shortcut: 'enter', run: () => view.current?.correct(span) },

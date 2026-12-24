@@ -16,6 +16,13 @@ export class CommandError extends Error {
   }
 }
 
+/** Something on a track would have to change that somebody has locked. */
+export class LockedError extends CommandError {
+  constructor(readonly trackId: string, readonly sequenceId: string, message: string, hint: string) {
+    super(message, hint);
+  }
+}
+
 /** A call with fields or values that do not fit. Its words are for the AI that made the call; no button makes such a one. */
 export class InputError extends CommandError {}
 
@@ -196,7 +203,7 @@ export class CommandContext {
   }
 
   assertEditable(track: Track): void {
-    if (track.locked) throw new CommandError(`Track "${track.name}" is locked.`, this.actor === 'ai' ? 'The user locked it on purpose. Work around it, or ask them to unlock it.' : 'Unlock the track first.');
+    if (track.locked) throw new LockedError(track.id, this.seq.id, `Track "${track.name}" is locked.`, this.actor === 'ai' ? 'The user locked it on purpose. Work around it, or ask them to unlock it.' : 'Unlock the track first.');
     if (this.actor === 'ai' && track.aiLocked) throw new CommandError(`Track "${track.name}" is protected from AI edits.`, 'The user wants to handle this track by hand. Leave it alone and work on other tracks.');
   }
 

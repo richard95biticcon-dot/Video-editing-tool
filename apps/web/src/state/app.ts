@@ -98,7 +98,7 @@ export function closeToast(id: number): void {
 }
 
 /** Shows any thrown thing in a form a person can act on. Cancelled work is not an error. */
-export function showError(error: unknown, title?: string): void {
+export function showError(error: unknown, title?: string, action?: Toast['action']): void {
   if ((error as Error)?.name === 'AbortError') return;
   const { message, hint, code } = error as Partial<ApiFailure>;
   if (alreadyTold(message)) return;
@@ -107,6 +107,7 @@ export function showError(error: unknown, title?: string): void {
     detail: [title ? message : undefined, hint].filter(Boolean).join(' '),
     ...(code === 'no_key' ? { action: { label: 'Open API keys', run: () => openSettings('keys') } } : {}),
     ...(code === 'budget' ? { action: { label: 'Change limit', run: () => openSettings('spend') } } : {}),
+    ...(action ? { action } : {}),
   });
 }
 

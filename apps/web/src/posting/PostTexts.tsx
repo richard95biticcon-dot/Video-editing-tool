@@ -2,6 +2,7 @@ import { runsAsAd, type Sequence } from '@cutroom/core';
 import { CopyCheck, ListPlus, Plus } from 'lucide-react';
 import { useMemo } from 'react';
 import { ClaudeButton, PostCard } from '../kit';
+import { allOf } from '../lib/format';
 import { hasKey, openSettings, useApp } from '../state/app';
 import { useProject, useProjectStore } from '../state/project';
 import { Button, Menu } from '../ui';
@@ -29,7 +30,7 @@ export function PostTexts({ seq, all, what }: { seq: Sequence; all: readonly Seq
   const like = useMemo(() => (written ? othersLike(project, seq, all, transcripts) : []), [project, seq, all, transcripts, written]);
   const lacking = like.filter((s) => textOf(s) !== textOf(seq));
   const forAll = { size: 'sm', variant: 'ghost', className: css.all, disabled: busy || !places.length, onClick: () => void writePosts(all.map((s) => s.id)) } as const;
-  const theOthers = `them for all ${all.length} ${what}`;
+  const theOthers = `them for ${allOf(all.length)} ${what}`;
   return (
     <div className={css.posts}>
       {claude

@@ -1,6 +1,7 @@
 import {
   CommandError,
   EDITABLE_ASSET_FIELDS,
+  LockedError,
   allClips,
   emptyHistory,
   findClip,
@@ -37,13 +38,14 @@ import {
   type Project,
   type Rehearsal,
   type Sequence,
+  type Track,
   type Transcript,
 } from '@cutroom/core';
 import { create } from 'zustand';
 import { api, ApiFailure } from '../lib/api';
 import { onServerEvent } from '../lib/events';
 import { loadPeaks } from '../lib/media';
-import { setJobs, showError, toast, useApp } from './app';
+import { setJobs, showError, toast, useApp, type Toast } from './app';
 import { keepSteps, takeSteps } from './steps';
 
 export type SaveState = 'saved' | 'dirty' | 'saving' | 'retrying' | 'conflict';
@@ -150,6 +152,16 @@ export function openedOn(on: string | undefined): Project {
 /** The timeline a clip is on. What was made for the clip belongs there, whichever is open by then. */
 export const timelineWith = (clipId: string): Sequence | undefined => [getSequence(), ...Object.values(getProject().sequences)].find((seq) => findClip(seq, clipId));
 
+const unlock = (trackId: string, on: string): NonNullable<Toast['action']> => ({ label: 'Unlock it', run: () => void run('set_track', { trackId, locked: false }, { on }) });
+
+/** Says why an edit was refused. What is locked can be unlocked right there. */
+export const showRefusal = (error: CommandError): void => showError(error, undefined, error instanceof LockedError ? unlock(error.trackId, error.sequenceId) : undefined);
+
+export function refuseLocked(track: Track): boolean {
+  if (track.locked) toast(`"${track.name}" is locked.`, { detail: 'Click the padlock on the track, or unlock it here.', action: unlock(track.id, getSequence().id) });
+  return track.locked;
+}
+
 /** Makes an edit. Returns null, after telling the user why, when it could not be done. */
 export function run<N extends CommandName>(name: N, input: CommandInput<N>, options: RunOptions & { strict: true }): RunResult<N>;
 export function run<N extends CommandName>(name: N, input: CommandInput<N>, options?: RunOptions): RunResult<N> | null;
@@ -161,7 +173,7 @@ export function run<N extends CommandName>(name: N, input: CommandInput<N>, opti
     return { output: output as CommandOutput<N>, notes };
   } catch (error) {
     if (options.strict || !(error instanceof CommandError)) throw error;
-    showError(error);
+    showRefusal(error);
     return null;
   }
 }
@@ -192,7 +204,7 @@ export function runTogether(title: string, work: (options: RunOptions & { strict
   } catch (error) {
     set({ project: before.project, history: before.history, selection: before.selection, apart: before.apart });
     if (!(error instanceof CommandError)) throw error;
-    showError(error);
+    showRefusal(error);
     return false;
   }
 }

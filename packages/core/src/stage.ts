@@ -2,7 +2,7 @@
  * Where a product, a logo and the words stand on a plain ground, so that each can be seen: nothing lies on anything else, nothing is under the
  * buttons of the apps or on the captions, and the product is as large as that allows. Works in every shape of frame.
  */
-import { opaque, titleSize, wordsFit } from './boxes';
+import { hides, opaque, overlap, roughBox, titleSize, wordsFit } from './boxes';
 import { cardSize, cardTemplate, cardTexts, cardWidth } from './cards';
 import { sameTone } from './contrast';
 import { fitSize, refScale, type Size } from './layout';
@@ -88,12 +88,22 @@ export function stretch(clips: readonly Clip[], clip: Clip): [from: number, to: 
   return [from, to];
 }
 
+/** A colour over the whole frame. Nothing below it can be seen, so what lies above stands on this. */
+function fills(clip: Clip, project: Media, seq: Sequence): boolean {
+  if (clip.kind !== 'solid' || !hides(clip, project.assets)) return false;
+  const box = roughBox({ assets: project.assets, sequences: {} }, seq, clip);
+  return !!box && box.width * box.height >= seq.width * seq.height * 0.99 && overlap(box, { cx: seq.width / 2, cy: seq.height / 2, width: seq.width, height: seq.height, rotation: 0 }) > 0.99;
+}
+
 /** What can be arranged at a frame. Null when there is nothing at the bottom, or a note about a shot that is still to be filmed. */
 export function shotAt(project: Media, seq: Sequence, frame: number): Shot | null {
   const visible = seq.tracks.filter((t) => t.kind === 'video' && !t.hidden);
   const here = (c: Clip) => c.enabled && c.start <= frame && clipEnd(c) > frame && c.kind !== 'adjustment';
-  const at = visible.findIndex((t) => t.clips.some(here));
-  const ground = visible[at]?.clips.find(here);
+  const layers = visible.map((t) => t.clips.find(here));
+  const card = layers.findLastIndex((c) => !!c && fills(c, project, seq));
+  // A flash of a colour over everything is nothing to stand on.
+  const at = layers.some((c, i) => c && i > card) && card >= 0 ? card : layers.findIndex(Boolean);
+  const ground = layers[at];
   if (!ground || ground.text || ground.card || ground.caption || !opaque(ground.fill ?? '#000000')) return null;
   // A film that is too short is there several times in a row, and what lies on it goes across the cuts.
   const [from, to] = stretch(visible[at]!.clips, ground);
@@ -203,24 +213,31 @@ export function seatsFor(project: Media, seq: Sequence, shot: Shot): Seat[] {
     return { width: Math.max(0, ...set.map((s) => s.width)), height, fits, left, at };
   };
 
+  const logoWide = logo ? logoHeight * logo.shape : 0;
+  /** Some apps draw their buttons down one side only. Everything stands in the middle of the frame all the same, or as near to it as the widest thing can. */
+  const centred = (seats: Seat[], wide: number, { left, right }: Room): Seat[] => {
+    const by = Math.min(Math.max(0, left + wide / 2), right - wide / 2) / frame.width;
+    return seats.map((s) => ({ ...s, x: round(s.x + by) }));
+  };
+
   /** How tall the product can be from `top` on when it is the last thing. */
   const reach = (top: number): number => Math.min((clear.bottom - top) / (1 - COVERED), frame.height / 2 - 30 - top);
 
   /** One below the other: logo, words, product, button. Or with the product at the end, where it can be larger. */
   const stacked = (room: Room, smaller: number, productLast = false): Placed => {
-    const middle = (room.left + room.right) / 2;
     const wide = room.right - room.left;
     const seats: Seat[] = [];
     let top = room.top;
     if (logo) {
-      seats.push(show(logo, middle, top + logoHeight / 2, logoHeight));
+      seats.push(show(logo, 0, top + logoHeight / 2, logoHeight));
       top += logoHeight + GAP;
     }
     const words = column(wide, shot.lines, smaller);
     const ask = column(wide, shot.button ? [shot.button] : [], smaller);
+    const widest = Math.max(logoWide, words.width, ask.width);
     if (shot.ground.kind !== 'solid') {
       // The film shows something in the middle, so the words keep to its ends.
-      return { seats: [...seats, ...words.at(middle, top), ...ask.at(middle, room.bottom - ask.height)], area: 0 };
+      return { seats: centred([...seats, ...words.at(0, top), ...ask.at(0, room.bottom - ask.height)], widest, room), area: 0 };
     }
     if (!product) {
       // Without a picture the words are the picture. They stand in the middle, as one block with the logo.
@@ -228,12 +245,12 @@ export function seatsFor(project: Media, seq: Sequence, shot: Shot): Seat[] {
       const free = room.bottom - room.top - logoHeight - all.height;
       const between = logo && all.height ? Math.max(GAP, Math.min(Math.max(AIR, free * MORE_AIR), MOST_AIR, free)) : 0;
       const start = room.top + Math.max(0, free - between) / 2;
-      return { seats: [...(logo ? [show(logo, middle, start + logoHeight / 2, logoHeight)] : []), ...all.at(middle, start + logoHeight + between)], area: 0 };
+      return { seats: centred([...(logo ? [show(logo, 0, start + logoHeight / 2, logoHeight)] : []), ...all.at(0, start + logoHeight + between)], widest, room), area: 0 };
     }
-    seats.push(...words.at(middle, top));
+    seats.push(...words.at(0, top));
     if (shot.lines.length) top += words.height + GAP;
     if (shot.button && productLast) {
-      seats.push(...ask.at(middle, top));
+      seats.push(...ask.at(0, top));
       top += ask.height + GAP;
     }
     if (seats.length) top += AIR - GAP;
@@ -242,9 +259,9 @@ export function seatsFor(project: Media, seq: Sequence, shot: Shot): Seat[] {
     const tall = Math.min(height, (wide * 0.94) / product.shape);
     // What a flat product leaves over goes around it in equal parts.
     const y = top + (last ? Math.max(tall / 2, Math.min(height, room.bottom - top) / 2) : height / 2);
-    seats.push(show(product, middle, y, tall));
-    if (!last) seats.push(...ask.at(middle, room.bottom - ask.height));
-    return { seats, area: tall * tall * product.shape };
+    seats.push(show(product, 0, y, tall));
+    if (!last) seats.push(...ask.at(0, room.bottom - ask.height));
+    return { seats: centred(seats, Math.max(widest, tall * product.shape), room), area: tall * tall * product.shape };
   };
 
   /** The product on the left, the words beside it, and both together in the middle. */
@@ -260,16 +277,17 @@ export function seatsFor(project: Media, seq: Sequence, shot: Shot): Seat[] {
     const words = column(wide - across - between, texts, smaller, MOST_BESIDE);
     const all = words.height + (inside ? logoHeight + GAP : 0);
     if (!words.fits || (words.left < 1 && most > HALF) || all > room.bottom - top) return null;
-    const beside = Math.max(words.width, inside ? logoHeight * logo.shape : 0);
-    const left = (room.left + room.right - across - between - beside) / 2;
+    const beside = Math.max(words.width, inside ? logoWide : 0);
+    const both = across + between + beside;
+    const left = -both / 2;
     const x = left + across + between + beside / 2;
     const start = (top + room.bottom - all) / 2;
     return {
-      seats: [
-        ...(logo ? [show(logo, inside ? x : (room.left + room.right) / 2, (inside ? start : room.top) + logoHeight / 2, logoHeight)] : []),
+      seats: centred([
+        ...(logo ? [show(logo, inside ? x : 0, (inside ? start : room.top) + logoHeight / 2, logoHeight)] : []),
         show(product, left + across / 2, top + Math.max(tall, room.bottom - top) / 2, tall),
         ...words.at(x, inside ? start + logoHeight + GAP : start),
-      ],
+      ], Math.max(both, logoWide), room),
       area: tall * across,
       words: words.left,
     };

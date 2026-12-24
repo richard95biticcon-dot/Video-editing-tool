@@ -1,5 +1,5 @@
 /** Cuts in time: onto the beat of the music, closer at every other cut of somebody who talks, and smooth where something was cut out. */
-import { audibleClips, beatFrames, jumpsOn, musicOn, offBeat, smoothable, type Clip, type Jump } from '@cutroom/core';
+import { audibleClips, beatFrames, jumpsOn, musicOn, offBeat, PUNCH, smoothable, type Clip, type Jump } from '@cutroom/core';
 import { Music, Sparkles, TriangleAlert } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { ensureTranscripts } from '../../../ai/actions';
@@ -124,7 +124,7 @@ function PunchIns() {
   };
   return (
     <Section title="Punch-ins" about="Goes a little closer at every other cut. It hides jump cuts and keeps a still shot alive.">
-      <Row label="Closer by" title="100 % is a sixth larger"><SliderNumber label="How much closer" value={strength} min={0.2} max={2} step={0.05} scale={100} unit="%" onChange={(value) => setCuts({ strength: value })} /></Row>
+      <Row label="Closer by"><SliderNumber label="How much closer" value={strength} min={0.04 / PUNCH} max={0.32 / PUNCH} step={0.01 / PUNCH} scale={100 * PUNCH} unit="%" onChange={(value) => setCuts({ strength: value })} /></Row>
       <Toggle checked={sentences} onChange={(on) => setCuts({ sentences: on })} label="New sentences too" about={`Also cuts where a sentence begins, to have more places for it.${unheard ? ' Listens to the recording first.' : ''}`} />
       <div className={css.go}>
         <Button busy={busy} disabled={!talking.length} onClick={() => void punch()}>Punch in</Button>

@@ -1,5 +1,6 @@
 /** What the screens show about who is who: a picture of everybody, and how sure it is. */
 import type { AnglePerson, Area, Who } from '@cutroom/core';
+import { allOf } from '../../lib/format';
 
 export interface Portrait {
   /** Second of the file. */
@@ -33,7 +34,7 @@ export function nextAsked({ angles }: Who, voices: readonly string[]): string | 
 /** How far it is known who is who, in one sentence. Null without a face. */
 export function sureness({ angles }: Who): { text: string; open: boolean } | null {
   if (!angles.length) return null;
-  const many = (n: number) => (angles.length === 1 ? 'in the picture' : `in ${n === angles.length ? (n === 2 ? 'both' : `all ${n}`) : `${n} of ${angles.length}`} camera angles`);
+  const many = (n: number) => (angles.length === 1 ? 'in the picture' : `in ${n === angles.length ? allOf(n) : `${n} of ${angles.length}`} camera angles`);
   const unknown = angles.filter((a) => a.people.some((p) => !p.by)).length;
   if (unknown) return { text: `Somebody ${many(unknown)} is not known yet.`, open: true };
   const guessed = angles.filter((a) => a.people.some((p) => p.by === 'guess')).length;

@@ -48,6 +48,9 @@ export const speedText = (speed: number): string => `${Number((speed * 100).toFi
 
 export const plural = (n: number, one: string, many = `${one}s`): string => `${n.toLocaleString('en')} ${n === 1 ? one : many}`;
 
+/** Every one of so many things: both, all 3 */
+export const allOf = (n: number): string => (n === 2 ? 'both' : `all ${n.toLocaleString('en')}`);
+
 /** Pan, lid and handle */
 export const list = (names: readonly string[], last: 'and' | 'or' = 'and'): string => names.join(', ').replace(/, ([^,]*)$/, ` ${last} $1`);
 

@@ -4,7 +4,7 @@ import { PencilLine, Plus, RefreshCw, Undo2 } from 'lucide-react';
 import { useMemo, useState, type ReactElement } from 'react';
 import { useProject, useSequence } from '../../state/project';
 import { Button, Field, IconButton, Input, Popover, Select } from '../../ui';
-import { follow, followersLine, newStyle, openStyle, updateAll } from '../titleStyles';
+import { follow, followersLine, newStyle, openStyle, updateAll, updates } from '../titleStyles';
 import { Line } from './fields';
 import css from './inspector.module.css';
 import { Part } from './section';
@@ -53,7 +53,7 @@ function Changed({ clips, styleId, fps, facts }: { clips: Clip[]; styleId: strin
   const alike = changed.every((c) => !differsIn(c, look, fps).length);
   return (
     <Part className={css.follow} words={WORDS}>
-      <Button size="sm" variant="primary" icon={<RefreshCw size={13} />} disabled={!alike} title={alike ? `Gives all titles that follow "${style.name}" this look, in every timeline. Words, place and size stay.` : 'These titles look different from each other. Select the one the others should look like.'} onClick={() => updateAll(styleId, first)}>Update all {count}</Button>
+      <Button size="sm" variant="primary" icon={<RefreshCw size={13} />} disabled={!alike} title={alike ? `Gives all titles that follow "${style.name}" this look, in every timeline. Words, place and size stay.` : 'These titles look different from each other. Select the one the others should look like.'} onClick={() => updateAll(styleId, first)}>{updates(count)}</Button>
       <Button size="sm" icon={<Undo2 size={13} />} title={`Makes ${clips.length === 1 ? 'this title' : 'these titles'} look like "${style.name}" again`} onClick={() => follow(clips, styleId)}>Put back</Button>
       <span className={css.fact} title={`Different here: ${names}`}>{names}</span>
     </Part>

@@ -14,7 +14,7 @@ import { captionByHandCommands } from './captionByHand';
 import { lateWordCommands } from './lateWords';
 import { cardCommands } from './cards';
 import { clipLookCommands } from './clipLook';
-import { closest, CommandContext, CommandError, editableBy, InputError, type Actor, type CommandDef, type CommandGroup, type Transcripts } from './define';
+import { closest, CommandContext, CommandError, editableBy, InputError, LockedError, type Actor, type CommandDef, type CommandGroup, type Transcripts } from './define';
 import { editCommands } from './edit';
 import { graphicsCommands } from './graphics';
 import { replaceCommands } from './replaceWords';
@@ -163,7 +163,7 @@ export function runCommand(project: Project, name: string, input: unknown, optio
     const done = carryOut(project, def, input, options);
     return { ...done, notes: done.notes.map(inPlainWords), aside: done.aside.map(inPlainWords) };
   } catch (error) {
-    if (!(error instanceof CommandError) || error instanceof InputError) throw error;
+    if (!(error instanceof CommandError) || error instanceof InputError || error instanceof LockedError) throw error;
     throw new CommandError(inPlainWords(error.message), inPlainWords(error.hint));
   }
 }
@@ -249,5 +249,5 @@ export function commandTools(groups?: CommandGroup[]): ToolDefinition[] {
   });
 }
 
-export { CommandError, CommandContext, InputError, invoke, closest } from './define';
+export { CommandError, CommandContext, InputError, LockedError, invoke, closest } from './define';
 export type { Actor, CommandDef, CommandGroup, Transcripts } from './define';

@@ -451,6 +451,60 @@ describe('an arranged card', () => {
   });
 });
 
+describe('a card over the film', () => {
+  const over = () => {
+    const e = new Editor();
+    e.run('add_assets', { assets: [LOGO] });
+    e.run('set_brand', { colors: ['#ffffff', CREAM, GREEN], logoAssetId: LOGO.id });
+    e.run('add_clip', { assetId: 'ast_tall', to: 6 });
+    e.run('add_solid', { color: CREAM, at: 3, duration: 3, role: 'overlay' });
+    e.run('add_clip', { assetId: LOGO.id, at: 3, duration: 3, role: 'overlay', fit: 'contain' });
+    e.run('add_text', { text: 'Three for £72', at: 3, duration: 3, y: 0 });
+    e.run('add_text', { text: 'Shop now', preset: 'button', at: 3, duration: 3, y: 0.2 });
+    return e;
+  };
+
+  it('is arranged like one that follows it', () => {
+    const e = over();
+    const film = JSON.stringify(e.track('main').clips);
+    const shot = shotAt(e.project, e.seq, 120)!;
+    expect([shot.ground.fill, shot.logo?.assetId, shot.lines.length, !!shot.button]).toEqual([CREAM, LOGO.id, 1, true]);
+    e.run('arrange_shot', { at: 4 });
+    const boxes = shotParts(shotAt(e.project, e.seq, 120)!).map((c) => seen(e, c));
+    // One block in the middle of what the apps leave free, from the logo down to the button.
+    expect(boxes.map((b) => Math.round(b.cx))).toEqual([540, 540, 540]);
+    for (const [i, box] of boxes.slice(1).entries()) expect(box.cy - box.height / 2).toBeGreaterThan(boxes[i]!.cy + boxes[i]!.height / 2);
+    expect(JSON.stringify(e.track('main').clips)).toBe(film);
+  });
+
+  it('keeps its order when its words change', () => {
+    const e = over();
+    e.run('arrange_shot', { at: 4 });
+    const line = () => shotAt(e.project, e.seq, 120)!.lines[0]!;
+    e.run('set_text', { clipIds: [line().id], text: 'Three for £72, and free shipping for everybody who orders this week' });
+    const [logo, words, button] = shotParts(shotAt(e.project, e.seq, 120)!).map((c) => seen(e, c));
+    expect(words!.cy - words!.height / 2).toBeGreaterThan(logo!.cy + logo!.height / 2);
+    expect(button!.cy - button!.height / 2).toBeGreaterThan(words!.cy + words!.height / 2);
+  });
+
+  it('is none when it is only a flash, a veil or a panel', () => {
+    const ground = (more: Record<string, unknown>, alone = false) => {
+      const e = new Editor();
+      e.run('add_clip', { assetId: 'ast_tall', to: 6 });
+      e.run('add_solid', { color: '#ffffff', at: 3, duration: 3, role: 'overlay' });
+      const { id } = e.track('overlay').clips[0]!;
+      if (Object.keys(more).length) e.run('set_clip', { clipIds: [id], ...more });
+      if (!alone) e.run('add_text', { text: 'Three for £72', at: 3, duration: 3, y: 0 });
+      return shotAt(e.project, e.seq, 120)!.ground.kind;
+    };
+    expect(ground({})).toBe('solid');
+    expect(ground({}, true)).toBe('video');
+    expect(ground({ opacity: 0.5 })).toBe('video');
+    expect(ground({ scale: 0.8 })).toBe('video');
+    expect(ground({ y: 0.4 })).toBe('video');
+  });
+});
+
 describe('a closing film', () => {
   const FILM = makeAsset({ id: 'ast_film', kind: 'video', name: 'film', width: 1080, height: 1920, duration: 2.6, fps: 30 });
   const filmed = () => {

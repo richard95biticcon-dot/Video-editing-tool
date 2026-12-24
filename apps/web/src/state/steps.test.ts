@@ -81,7 +81,8 @@ async function load() {
   const [{ api, ApiFailure }, project, { forgetSteps }] = [await import('../lib/api'), await import('./project'), await import('./steps')];
   vi.spyOn(api, 'openProject').mockImplementation(async () => ({ ...copy(disk), jobs: [] }));
   vi.spyOn(api, 'saveProject').mockImplementation(async (sent, rev) => {
-    if (rev !== disk.rev) throw new ApiFailure('conflict', 'This project was changed in another window.', undefined, 409);
+    // The page of an earlier test may still have been about to save its own project.
+    if (sent.id !== disk.project.id || rev !== disk.rev) throw new ApiFailure('conflict', 'This project was changed in another window.', undefined, 409);
     disk = { project: copy(sent), rev: rev + 1 };
     return { rev: disk.rev };
   });

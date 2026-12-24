@@ -3,7 +3,7 @@
  * draws the card on a made-up project and puts the thing on the real timeline.
  */
 import {
-  areaFor, arrivalFor, brandStyle, closingWords, DEFAULT_TEXT_STYLE, emptyBrand, groundFor, logoOn, mergeStyle, packshotOf, readableOn, refScale, showArt, standingFree, titlePreset, titleSize,
+  areaFor, arrivalFor, brandStyle, closingWords, DEFAULT_TEXT_STYLE, emptyBrand, groundFor, logoOn, mergeStyle, offerSize, packshotOf, readableOn, refScale, showArt, standingFree, titlePreset, titleSize,
   type Asset, type BrandKit, type CommandInput, type CommandName, type CommandOutput, type Project, type Sequence, type SplitLayout, type StyleChanges,
 } from '@cutroom/core';
 import { dealOf } from '../../../studios/ads/craft/known';
@@ -173,10 +173,12 @@ function closingCard(act: Act, spot: Spot, project: Project, { role, cover, line
   } else ids.push(write(act, brand, spot, 'headline', sender, { y: y(-0.2), style: { size: 96, fill: ink, ...FLAT } }));
   // Whatever stands there already is not said again below it.
   const words = !logo && line.split('\n')[0] === sender ? line.split('\n').slice(1).join('\n') : line;
-  if (words) ids.push(write(act, brand, spot, 'headline', words, { y: y(0.02), style: { size: 58, weight: 700, fill: ink, ...FLAT } }));
+  if (words) ids.push(write(act, brand, spot, 'headline', words, { y: y(0.02), style: { ...(cover ? { size: 58, weight: 700 } : { size: offerSize(words) }), fill: ink, ...FLAT } }));
   ids.push(write(act, brand, spot, 'button', button, { y: y(0.2) }));
   const site = brand.website.trim().replace(/^https?:\/\/(www\.)?|\/$/g, '');
   if (site && site !== button) ids.push(write(act, brand, spot, 'disclaimer', site, { y: y(0.31), style: { size: 34, fill: ink, ...FLAT } }));
+  // A cover is larger than a logo and stays where it is.
+  if (!cover) act('arrange_shot', { at: spot.at });
   return ids;
 }
 
@@ -200,8 +202,9 @@ export const COMBINATIONS: Element[] = [
       const { clipId } = act('add_clip', { assetId: picture.id, at, duration: shown, role: 'broll', fit: 'contain' });
       if (picture.hasAlpha) act('set_clip', { clipIds: [clipId], shadow: { enabled: true, color: '#00000066', blur: 60, x: 0, y: 30 } });
       act('set_motion', { clipIds: [clipId], loop: picture.hasAlpha ? { id: 'float' } : { id: 'push-in', strength: 0.5 } });
-      const name = write(act, brand, { at, seconds: shown }, 'headline', product.name || TO_FILL_IN.product, still);
-      const price = write(act, brand, { at: at + LATER, seconds: shown - LATER }, 'price', product.price ? `*${product.price}*` : TO_FILL_IN.price, {});
+      // Both get their places when the shot is arranged. Until then they stand in their order, the name first.
+      const name = write(act, brand, { at, seconds: shown }, 'headline', product.name || TO_FILL_IN.product, { ...still, y: -0.3 });
+      const price = write(act, brand, { at: at + LATER, seconds: shown - LATER }, 'price', product.price ? `*${product.price}*` : TO_FILL_IN.price, { y: -0.2 });
       act('arrange_shot', { at });
       const { line, button } = asking(project);
       const last = closingCard(act, { at: at + shown, seconds: seconds - shown }, project, { role: 'main', cover: null, line: line || TO_FILL_IN.product, button });

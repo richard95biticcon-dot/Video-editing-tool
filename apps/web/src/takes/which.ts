@@ -1,6 +1,6 @@
 /** Which takes stand next to each other, which part of them, how large, and what happens with the one that is kept. */
 import { alternatesOf, clipsShowing, clockTime, exactFps, findClip, goesOnAt, isPictured, secondsIn, sourceSpan, takesOf, type Asset, type Clip, type Sequence, type Transcript } from '@cutroom/core';
-import { clock, money, plural } from '../lib/format';
+import { allOf, clock, money, plural } from '../lib/format';
 
 type Files = Readonly<Record<string, Asset>>;
 
@@ -58,7 +58,7 @@ const FAVORITE: Goal = { id: 'favorite', label: 'Becomes the favourite', about: 
 export function goalsFor(seq: Sequence, assets: Files, takes: readonly Asset[], clipId: string | null, place?: Place): Goal[] {
   const nameOf = (clip: Clip): string => assets[clip.assetId ?? '']?.name ?? clip.name;
   const one = (clip: Clip): Goal => ({ id: clip.id, label: `Goes into the clip at ${clockTime(clip.start / exactFps(seq.fps))}`, about: `In place of "${nameOf(clip)}".`, clipIds: [clip.id] });
-  const all = (clips: Clip[]): Goal => ({ id: `all ${clips[0]!.assetId}`, label: `Goes into all ${clips.length} clips`, about: `Every one on this timeline that shows "${nameOf(clips[0]!)}".`, clipIds: clips.map((c) => c.id) });
+  const all = (clips: Clip[]): Goal => ({ id: `all ${clips[0]!.assetId}`, label: `Goes into ${allOf(clips.length)} clips`, about: `Every one on this timeline that shows "${nameOf(clips[0]!)}".`, clipIds: clips.map((c) => c.id) });
   const showing = (files: readonly Asset[]): Clip[] => clipsShowing(seq, new Set(files.map((a) => a.id)));
 
   if (place) return [{ id: 'place', label: `Goes onto ${place.name}`, about: `In place of "${assets[place.assetId]?.name ?? 'what is there'}".`, clipIds: [], place }, ...goalsFor(seq, assets, takes, clipId)];

@@ -23,6 +23,9 @@ function soundsEnglish(text: string, { description, benefits, features }: Pick<P
 
 const siteOf = (url: string): string => /^(?:https?:\/\/)?(?:www\.)?([^/?#\s]+\.[^/?#\s]+)/i.exec(url.trim())?.[1] ?? '';
 
+/** How large the offer is on a closing card. "Three for £72" is what the ad is about and may be large, a sentence leaves the first place to the picture and the button. */
+export const offerSize = (text: string): number => Math.max(68, Math.round(112 - text.trim().length * 1.6));
+
 /** What it is and what it costs, which nobody should have to remember from the shots before. */
 const nameAndPrice = ({ name, price }: Pick<Product, 'name' | 'price'>): string => [name.trim(), price.trim() && `*${price.trim()}*`].filter(Boolean).join('\n');
 

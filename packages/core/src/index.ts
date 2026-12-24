@@ -133,7 +133,7 @@ export * from './musicFit';
 export * from './studioVoice';
 export { evenBy, evenedAt, evenedLoudness, findLevels, heardFrom, heardLong, playedLoudness, spokenLevels, unevenIn } from './levels';
 export { chooseCovers, coverClip, coverMoments, COVERS, coverScene, glanceAt, gridCrop, hasFootage, isGraphic, nearbyMoments, productsAt, quietStretches, type CoverFace, type CoverLook, type CoverOffer, type Glance, type Pixels, type Room } from './covers';
-export { closingWords } from './ask';
+export { closingWords, offerSize } from './ask';
 export { brandedTitle, brandStyle, CLEAR_LINES } from './commands/brandStyle';
 export { coverWith, type CoverChange } from './commands/cover';
 export { arrivalFor, SIGN_OFFS, signOffGround, wordsUnder, type Arrival, type SignOff } from './commands/signoffs';

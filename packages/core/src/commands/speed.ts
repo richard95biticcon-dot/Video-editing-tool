@@ -14,7 +14,7 @@ import {
 } from '../timeline';
 import type { Asset, Clip, SpeedPoint, Track } from '../types';
 import { clone } from '../util';
-import { command, CommandError, invoke, type CommandContext } from './define';
+import { command, CommandError, invoke, LockedError, type CommandContext } from './define';
 import { editCommands } from './edit';
 import { named } from './pile';
 import { at, ripple } from './schemas';
@@ -358,7 +358,7 @@ export const speedCommands = [
       }
       if (Math.abs(by - 1) < 1e-6) return { seconds: ctx.seconds(sequenceDuration(seq)), was: ctx.seconds(sequenceDuration(seq)) };
       const locked = filled.find((t) => t.role !== 'music' && !ctx.canEdit(t));
-      if (locked) throw new CommandError(`"${locked.name}" is locked, and everything has to get the new pace together.`, ctx.actor === 'ai' ? 'Ask the user to unlock it.' : 'Unlock the track first.');
+      if (locked) throw new LockedError(locked.id, ctx.seq.id, `"${locked.name}" is locked, and everything has to get the new pace together.`, ctx.actor === 'ai' ? 'Ask the user to unlock it.' : 'Unlock the track first.');
       const to = (frame: number) => Math.round(frame / by);
       const cuts = (mainTrack(seq)?.clips ?? []).flatMap((c) => [c.start, clipEnd(c)]);
       for (const track of filled) {

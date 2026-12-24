@@ -5,7 +5,7 @@ import { asPerson } from '../../../casting/mark';
 import { openCasting } from '../../../casting/open';
 import { Agreement, Faces } from '../../../casting/People';
 import { ModelSelect, NeedsKey, pickAsset, PresenterPicker, PricedButton, useModel, useVoices, VoicePicker } from '../../../kit';
-import { plural } from '../../../lib/format';
+import { allOf } from '../../../lib/format';
 import { useProject } from '../../../state/project';
 import { Button, Row, Segmented, TextArea, Tip } from '../../../ui';
 import { canBelong, soundOf, whoIn } from '../craft/voices';
@@ -93,7 +93,7 @@ export function PresenterShot({ card, aspect }: { card: Card; aspect: string }) 
       {untrue && <p className={css.warn}><TriangleAlert size={13} /><span>{untrue.where} says "{untrue.match}". {untrue.why} {untrue.fix}</span></p>}
       <div className={css.actions}>
         <PricedButton requests={mine.length ? pricesOf(mine) : null} why={why} start={(agreed) => haveThemSay(mine, agreed)}>{assets[card.voAssetId ?? '']?.ai?.capability === 'avatar' ? 'Say it again' : 'Let them say it'}</PricedButton>
-        {all.length > 1 && <PricedButton size="sm" variant="aiSoft" requests={pricesOf(all)} start={(agreed) => haveThemSay(all, agreed)}>{`Say all ${plural(all.length, 'open line')}`}</PricedButton>}
+        {all.length > 1 && <PricedButton size="sm" variant="aiSoft" requests={pricesOf(all)} start={(agreed) => haveThemSay(all, agreed)}>{`Say ${allOf(all.length)} open lines`}</PricedButton>}
       </div>
       {mine[0]?.voice && <p className={css.quiet}>The line is spoken by {named} first. Both are in the price.</p>}
       <p className={css.quiet}>{person && isSomebody(person, assets) ? '' : 'They can explain, but never say that they bought or used it, because nobody did. '}The ad has to be marked as made with AI.</p>

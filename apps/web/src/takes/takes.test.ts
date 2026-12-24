@@ -56,7 +56,7 @@ describe('what happens with the one that is kept', () => {
   it('goes into the clip that was asked about, or into all that show the same', () => {
     const first = place('take1');
     place('take1', { at: 3 });
-    expect(goals(['take1', 'take2'], first)).toEqual([['Goes into the clip at 0:00.0', 1], ['Goes into all 2 clips', 2], ['Becomes the favourite', 0]]);
+    expect(goals(['take1', 'take2'], first)).toEqual([['Goes into the clip at 0:00.0', 1], ['Goes into both clips', 2], ['Becomes the favourite', 0]]);
   });
 
   it('goes into clips that show one of them, and only becomes the favourite when none does', () => {

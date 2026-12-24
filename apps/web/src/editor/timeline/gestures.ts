@@ -6,7 +6,7 @@ import { speedText } from '../../lib/format';
 import { dragPointer, type Handlers } from '../../lib/pointer';
 import { printCombo } from '../../lib/shortcuts';
 import { toast } from '../../state/app';
-import { beginGesture, cancelGesture, finishGesture, getProject, getSequence, resetGesture, run, runTogether, select, setFocus, undo, updateGesture, updateGestureMany, useProjectStore } from '../../state/project';
+import { beginGesture, cancelGesture, finishGesture, getProject, getSequence, refuseLocked, resetGesture, run, runTogether, select, setFocus, undo, updateGesture, updateGestureMany, useProjectStore } from '../../state/project';
 import { currentFrame, seek } from '../../state/transport';
 import { useView } from '../../state/view';
 import { selectForward } from '../actions';
@@ -35,11 +35,6 @@ const command = (e: { ctrlKey: boolean; metaKey: boolean }): boolean => e.ctrlKe
 function travel(down: Down): (clientX: number) => number {
   const from = laneX(down.clientX);
   return (clientX) => Math.round((laneX(clientX) - from) / ppf());
-}
-
-function refuseLocked(track: Track): boolean {
-  if (track.locked) toast(`"${track.name}" is locked.`, { detail: 'Click the padlock on the track to unlock it.' });
-  return track.locked;
 }
 
 /** Pressing on the body of a clip. What happens next depends on the tool. */

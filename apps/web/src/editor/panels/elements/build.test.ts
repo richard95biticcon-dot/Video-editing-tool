@@ -53,6 +53,16 @@ it('closes an episode with the cover of the show, and an ad with the logo', () =
   expect([other.clips[1]!.assetId, other.texts]).toEqual(['two', ['Two for one', 'Shop now']]);
 });
 
+it('writes the offer as large as the closing card of a built ad, and in its place when it is a sentence', () => {
+  for (const [width, height] of [[1080, 1920], [1080, 1350], [1080, 1080], [1920, 1080]] as const) {
+    const size = (offer: string) => made('end-card', offer, width, height).clips[2]!.text!.style.size;
+    expect(size('Two for one')).toBeGreaterThan(90);
+    const { boxes } = made('end-card', 'A second pack of any flavour for half the price, and free shipping for both, for everybody who orders until 31 January', width, height);
+    const [, ...parts] = boxes;
+    for (const [i, box] of parts.entries()) for (const other of parts.slice(i + 1)) expect(overlap(box, other), `${width}x${height}`).toBe(0);
+  }
+});
+
 describe('a whole ad without a voice', () => {
   const brisk = (width: number, height: number, hasAlpha = true): Project => {
     const plain = project(width, height);
@@ -73,6 +83,16 @@ describe('a whole ad without a voice', () => {
     expect([clips[0]!.start + clips[0]!.duration, clips[4]!.start + clips[4]!.duration]).toEqual([clips[4]!.start, 240]);
     expect(new Set(clips.slice(4).map((c) => c.groupId)).size).toBe(1);
     expect(clips.slice(0, 4).every((c) => !c.groupId)).toBe(true);
+  });
+
+  it('names the product first and then its price, whatever there is to see on the photo', () => {
+    for (const [width, height] of [[1080, 1920], [1080, 1350], [1080, 1080], [1920, 1080]] as const) {
+      const shop = brisk(width, height);
+      // The highest thing on it is far up, where the words would go.
+      shop.assets.can = { ...shop.assets.can!, width: 1500, height: 1500, hasAlpha: false, tones: { colors: '', busy: '', ground: '#e8d9b5', subject: { x: 0.26, y: 0.12, width: 0.46, height: 0.7 } } };
+      const [, , name, price] = made('product-ad', 'Free delivery', width, height, shop).boxes;
+      expect(name!.cy, `${width}x${height}`).toBeLessThan(price!.cy);
+    }
   });
 
   it('makes nothing up, says nothing twice and speaks no English in a shop of another language', () => {

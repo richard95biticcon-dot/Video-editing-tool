@@ -61,6 +61,9 @@ const pan = (axis: Pan['axis'], way: 1 | -1): MotionPreset['at'] => (p, s, secon
   return { ...(axis === 'x' ? { x: at * least } : { y: at * least }), scale: 1 + 0.09 * s, pan: { axis, at, least, most: PACE * seconds * s } };
 };
 
+/** How much larger a punch in at full strength makes its clip. */
+export const PUNCH = 0.16;
+
 export const MOTIONS: MotionPreset[] = [
   { id: 'fade', name: 'Fade', kind: 'inout', about: 'Neutral, never distracts.', seconds: 0.3, at: (p) => ({ opacity: p }) },
   { id: 'pop', name: 'Pop', kind: 'inout', about: 'Scales up with a small overshoot; stickers, prices, headlines.', seconds: 0.35, at: (p, s) => ({ scale: 1 + (ease('back', p) - 1) * 0.55 * s, opacity: fadeQuick(p) }) },
@@ -91,7 +94,7 @@ export const MOTIONS: MotionPreset[] = [
   { id: 'pan-right', name: 'Pan right', kind: 'camera', about: 'Crosses a wide shot in an upright frame; drifts over any other.', seconds: 0, at: pan('x', -1) },
   { id: 'tilt-up', name: 'Tilt up', kind: 'camera', about: 'Climbs a tall picture in a wide frame, such as a tower; drifts over any other.', seconds: 0, at: pan('y', 1) },
   { id: 'tilt-down', name: 'Tilt down', kind: 'camera', about: 'Comes down a tall picture in a wide frame; drifts over any other.', seconds: 0, at: pan('y', -1) },
-  { id: 'punch-in', name: 'Punch in', kind: 'camera', about: 'Instant closer crop held for the clip; emphasis on a talking head.', seconds: 0, at: (_p, s) => ({ scale: 1 + 0.16 * s }) },
+  { id: 'punch-in', name: 'Punch in', kind: 'camera', about: 'Instant closer crop held for the clip; emphasis on a talking head.', seconds: 0, at: (_p, s) => ({ scale: 1 + PUNCH * s }) },
 ];
 
 export const motionPreset = (id: string): MotionPreset | undefined => MOTIONS.find((m) => m.id === id);

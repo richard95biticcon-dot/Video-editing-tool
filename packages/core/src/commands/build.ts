@@ -3,7 +3,7 @@
  * The result is an ordinary timeline made with the same commands a person uses, so everything in it can be edited.
  */
 import { z } from 'zod';
-import { closingWords, overlayWords } from '../ask';
+import { closingWords, offerSize, overlayWords } from '../ask';
 import { levelVoices } from '../balance';
 import { ingredients, shownPackshot, shownReview, takesPackshot, usable, withHook } from '../built';
 import { overlap, roughBox } from '../boxes';
@@ -89,8 +89,6 @@ const ON_A_LABEL = 24;
 const onLabel = (text: string): boolean => text.trim().length <= ON_A_LABEL && !text.includes('\n');
 /** A few words may be large. The more there are, the smaller they get, so that a sentence still leaves room for the picture. */
 const sizeFor = (text: string, most: number): number => Math.max(56, Math.round(most - text.trim().length * 0.6));
-/** The offer on the closing card. "Three for £72" is what the ad is about and may be large, a sentence leaves the first place to the picture and the button. */
-const offerSize = (text: string): number => Math.max(68, Math.round(112 - text.trim().length * 1.6));
 
 /**
  * How the words on the screen are set. One ad has one hand: every title is in the type of the headings, the opening a little larger than the others.
