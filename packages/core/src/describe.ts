@@ -352,7 +352,7 @@ export function describeBrand({ brand, assets }: Project): string[] {
   return [
     ['Brand', brand.name], ['Tone of voice', brand.tone], ['Never say', brand.avoid.join('; ')],
     ['Brand colours [text, background, accent]', chosen(brand.colors.join(' '), plain.colors.join(' '))],
-    ['Fonts', chosen(`${brand.headingFont} / ${brand.bodyFont}`, `${plain.headingFont} / ${plain.bodyFont}`)],
+    ['Fonts', chosen(`${brand.headingFont}${brand.headingWeight ? ` in weight ${brand.headingWeight}` : ''} / ${brand.bodyFont}`, `${plain.headingFont} / ${plain.bodyFont}`)],
     ['Own fonts', ownFonts(assets).map((f) => f.family).join('; ')],
     ['Logo', brand.logoAssetId ?? 'none in the brand kit'],
     ['Podcast', brand.show ? [brand.show.name, brand.show.by && `by ${brand.show.by}`, brand.show.artAssetId ? `cover ${brand.show.artAssetId}` : 'no cover'].filter(Boolean).join(', ') : ''],

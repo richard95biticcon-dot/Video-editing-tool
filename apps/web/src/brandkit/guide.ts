@@ -16,6 +16,7 @@ export interface GuideLook {
   /** Text, background, accent, then the rest, as the brand kit has them. */
   colors?: string[];
   headingFont?: string;
+  headingWeight?: number;
   bodyFont?: string;
   /** What the guide sets its titles in, when that is not here and something close takes its place. */
   instead?: string;
@@ -130,14 +131,17 @@ function captionsIn(said: string, swatches: readonly Swatch[], here: readonly Fo
 export function lookOf(blocks: readonly Block[], here: readonly FontFamily[], current: string[]): GuideLook | null {
   const lines = linesOf(blocks);
   const swatches = swatchesIn(blocks);
-  const [heading, body] = (['heading', 'body'] as const).map((what) => faceIn(saidOf(lines, what) ?? '', here));
+  const [titles, small] = [saidOf(lines, 'heading') ?? '', saidOf(lines, 'body') ?? ''];
+  const [heading, body] = [faceIn(titles, here), faceIn(small, here)];
+  // Behind the first comma it can also say what not to do: "Poppins, never light".
+  const weight = weightIn(titles.split(/[,.;(]/)[0]!)?.[1];
   const captions = captionsIn(saidOf(lines, 'captions') ?? '', swatches, here);
   // One colour is somebody's remark, two and more are a palette.
   const colors = swatches.length > 1 ? colorsOf(swatches, current) : undefined;
   if (!colors && !heading && !body && !captions) return null;
   const title = heading ? typeface(heading, 1, here) : null;
   return {
-    swatches, ...(colors ? { colors } : {}), ...(title ? { headingFont: title.family } : {}), ...(title && !title.same ? { instead: heading! } : {}),
+    swatches, ...(colors ? { colors } : {}), ...(title ? { headingFont: title.family, ...(weight ? { headingWeight: weight } : {}) } : {}), ...(title && !title.same ? { instead: heading! } : {}),
     ...(body ? { bodyFont: typeface(body, 2, here).family } : {}), ...(captions ? { captions } : {}),
   };
 }

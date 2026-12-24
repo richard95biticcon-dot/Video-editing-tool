@@ -140,9 +140,9 @@ function Recipe({ asset, moment, moments, seen }: StyledProps & { seen: Sequence
       <Part title="Captions" on={captions} onToggle={(value) => set({ captions: value })}>
         {captions && (
           <CaptionLooks
-            usual style={style} y={seen?.tracks.find((t) => t.captionStyle)?.captionStyle?.y ?? style.y} free={style.y === usualY} words={words.length > 2 ? words : ['this', 'is', 'how', 'it', 'looks']}
+            usual style={style} words={words.length > 2 ? words : ['this', 'is', 'how', 'it', 'looks']}
             onChange={(change) => liveEdit(`captions ${Object.keys(change).join()}`, [{ name: 'set_usual_captions', input: restyle(change) }])} onWords={(maxWords) => run('set_usual_captions', restyle({ maxWords }))}
-            onFree={() => run('set_usual_captions', restyle({ y: usualY }))} onPreset={ready} onReset={() => ready(style.preset)} onSaved={(item) => void setUsualCaptions(item, 'clips')}
+            place={{ y: seen?.tracks.find((t) => t.captionStyle)?.captionStyle?.y ?? style.y, free: style.y === usualY, onFree: () => void run('set_usual_captions', restyle({ y: usualY })) }} onPreset={ready} onReset={() => ready(style.preset)} onSaved={(item) => void setUsualCaptions(item, 'clips')}
             speakers={{ on: speakerColors, people: voices, onChange: (value) => set({ speakerColors: value }) }}
           />
         )}

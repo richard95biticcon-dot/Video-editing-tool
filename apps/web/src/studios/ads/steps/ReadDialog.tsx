@@ -1,9 +1,10 @@
-import { CAPTION_PRESETS, emptyBrand } from '@cutroom/core';
+import { CAPTION_PRESETS, emptyBrand, nearestWeight } from '@cutroom/core';
 import type { Awareness } from '@cutroom/core/marketing';
 import { Check, Sparkles } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { ClaudeButton } from '../../../kit';
 import { cx, plural } from '../../../lib/format';
+import { weightName } from '../../../lib/weights';
 import { useProjectStore } from '../../../state/project';
 import { Button, Dialog, Spinner, Tag, TextArea } from '../../../ui';
 import { examplesOf } from '../craft/examples';
@@ -154,7 +155,7 @@ function ShopRow({ shop: { kit, instead, captions, on }, guide }: { shop: NonNul
   const colors = useProjectStore((s) => s.project?.brand.colors) ?? [];
   const chosen = kit.colors && String(colors) !== String(emptyBrand().colors);
   const what = [
-    kit.name && `the name ${kit.name}`, guide && kit.website && `the address ${kit.website}`, kit.colors && (guide ? 'these colours' : 'the colours of the shop'), kit.headingFont && `titles in ${kit.headingFont}${instead ? `, the closest there is here to ${instead}` : ''}`,
+    kit.name && `the name ${kit.name}`, guide && kit.website && `the address ${kit.website}`, kit.colors && (guide ? 'these colours' : 'the colours of the shop'), kit.headingFont && `titles in ${kit.headingFont}${kit.headingWeight ? ` ${weightName(nearestWeight(kit.headingFont, kit.headingWeight))}` : ''}${instead ? `, the closest there is here to ${instead}` : ''}`,
     guide && kit.bodyFont && `small text in ${kit.bodyFont}`, captions ? `captions in ${captions.said}` : kit.captionPreset && `captions in the style "${CAPTION_PRESETS.find((p) => p.id === kit.captionPreset)!.name}"`,
   ].filter(Boolean).join(', ');
   return (

@@ -101,6 +101,25 @@ describe('letters that can be read', () => {
     expect(inkFor(style({ size: 26 }), { colors: [], calm: false }, brand)).toMatchObject({ box: { mode: 'line' } });
   });
 
+  it('puts the colour of a card around letters that cross what stands on it', () => {
+    const can = { colors: [CREAM, '#19302a'], calm: false, shares: [{ [CREAM]: 0.6, '#19302a': 0.4 }] };
+    expect(inkFor(style({ size: 90 }), can, brand)).toEqual({ fill: '#1d3b2a', accent: '#1d3b2a', stroke: { color: CREAM, width: 8 }, shadow: { enabled: false } });
+    expect(inkFor(style({ size: 26 }), can, brand)).toMatchObject({ fill: '#1d3b2a', box: { mode: 'line', color: CREAM } });
+    // Then it can be read, and nothing changes any more.
+    expect(inkFor(style({ size: 90, ...inkFor(style({ size: 90 }), can, brand), box: style().box, shadow: style().shadow } as Partial<TextStyle>), can, brand)).toBeNull();
+    // When there is another card after a cut, one colour will not do, and the brand's dark one holds light letters together on both.
+    expect(inkFor(style({ size: 90 }), { ...can, shares: [...can.shares, { '#19302a': 1 }] }, brand)).toMatchObject({ fill: '#ffffff', stroke: { color: '#1d3b2a' } });
+    expect(inkFor(style({ size: 90 }), { ...can, shares: [...can.shares, { '#19302a': 0.3, '#ffffff': 0.3 }] }, brand)).toMatchObject({ fill: '#ffffff', stroke: { color: '#000000' } });
+  });
+
+  it('keeps the second colour, a little darker where it would only just be missed', () => {
+    const accent = (color: string) => inkFor(style({ accent: color }), { colors: [CREAM], calm: true }, brand)!.accent!;
+    expect(accent('#b3123a')).toBe('#b3123a');
+    expect(accent('#ee7b3a')).not.toBe('#ee7b3a');
+    expect(contrast(accent('#ee7b3a'), CREAM)).toBeGreaterThanOrEqual(3);
+    expect(accent('#d7f64a')).toBe('#1d3b2a');
+  });
+
   it('puts letters on a button that can be told from the button', () => {
     const button = style({ fill: '#101010', accent: '#101010', box: { mode: 'block', color: '#1d3b2a', padX: 70, padY: 30, radius: 999 } });
     const ink = inkFor(button, { colors: [CREAM], calm: true }, brand)!;

@@ -1,13 +1,14 @@
-import { brandedTitle, captionsFor, contrast, groundFor, readableOn, type BrandKit, type Spelling } from '@cutroom/core';
+import { brandedTitle, captionsFor, contrast, groundFor, nearestWeight, readableOn, type BrandKit, type Spelling } from '@cutroom/core';
 import { ArrowRight, Pipette, Plus, TriangleAlert, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { UsualCaptions } from '../editor/panels/captions/UsualCaptions';
 import { AssetSlot, CaptionSample, FontSelect, TextSample, VoicePicker } from '../kit';
 import { cx } from '../lib/format';
+import { weightOptions } from '../lib/weights';
 import { YourBrands } from '../shelf';
 import { showError, toast } from '../state/app';
 import { endLive, getProject, liveEdit, run, useProject } from '../state/project';
-import { Button, Chips, ColorField, Dialog, Field, IconButton, Input, TextArea } from '../ui';
+import { Button, Chips, ColorField, Dialog, Field, IconButton, Input, Select, TextArea } from '../ui';
 import { useBrandKit } from './BrandButton';
 import css from './brandkit.module.css';
 import { brandPalette, readLogoColors } from './colors';
@@ -56,10 +57,11 @@ function Kit() {
         <Part title="Fonts">
           <div className={css.pair}>
             <Field label="Headings">{(id) => <FontSelect id={id} label="Heading font" value={brand.headingFont} onChange={(headingFont) => save({ headingFont })} />}</Field>
+            <HeadingWeight brand={brand} />
             <Field label="Everything else">{(id) => <FontSelect id={id} label="Body font" value={brand.bodyFont} onChange={(bodyFont) => save({ bodyFont })} />}</Field>
           </div>
         </Part>
-        <Part title="Captions" about="The style new captions start with.">
+        <Part title="Captions" about="How new captions look. Pick a style, then set it to your letters and colours.">
           <UsualCaptions where="brand" choice={brand} words={SAMPLE} />
         </Part>
         <Part title="How it talks" about="The AI writes in this tone and never uses the words you rule out.">
@@ -95,6 +97,23 @@ function Kit() {
       </div>
       <Preview brand={brand} />
     </div>
+  );
+}
+
+const AS_MEANT = 'as meant';
+/** Nothing to choose for a font that comes in one weight. */
+function HeadingWeight({ brand: { headingFont, headingWeight } }: { brand: BrandKit }) {
+  const weights = weightOptions(headingFont);
+  if (weights.length < 2) return null;
+  return (
+    <Field label="Weight of headings">
+      {(id) => (
+        <Select
+          id={id} label="Weight of headings" value={headingWeight ? String(nearestWeight(headingFont, headingWeight)) : AS_MEANT} options={[{ value: AS_MEANT, label: 'Goes by the style' }, ...weights]}
+          onChange={(weight) => run('set_brand', { headingWeight: weight === AS_MEANT ? null : Number(weight) })}
+        />
+      )}
+    </Field>
   );
 }
 
@@ -221,7 +240,7 @@ function Preview({ brand }: { brand: BrandKit }) {
   return (
     <aside className={css.preview} aria-label="Preview">
       <div className={css.card} style={{ background: ground, color: letters }}>
-        <span className={css.logo}>{picture ? <img src={picture} alt="" /> : <b style={{ fontFamily: `'${brand.headingFont}'` }}>{brand.name || 'Your logo'}</b>}</span>
+        <span className={css.logo}>{picture ? <img src={picture} alt="" /> : <b style={{ fontFamily: `'${brand.headingFont}'`, fontWeight: headline.weight }}>{brand.name || 'Your logo'}</b>}</span>
         <TextSample style={{ ...headline, fill: letters, accent: marked, shadow: { ...headline.shadow, enabled: false } }} text={'Say it in\n*your colours*'} scale={scale} />
         <p style={{ fontFamily: `'${brand.bodyFont}'` }}>Smaller text looks like this, in the font you picked for everything else.</p>
         <TextSample style={{ ...button, size: 52, fill: readableOn(button.box.color), shadow: { ...button.shadow, enabled: false } }} text="Shop now" scale={scale} />

@@ -125,7 +125,7 @@ function layout(ctx: CommandContext, given: Given, logo: Asset | undefined, text
   const picture = logo ? logoSize(logo, sizes.logo ** 2, { width: frame.width * sizes.most.width, height: frame.height * sizes.most.height }) : { width: lineWidth(text, size), height: size * 1.1 };
   const inside = frame.width * (tall ? CARD.tall : CARD.wide) - CARD.pad * 2;
   const fitted = (room: number): Words[] => ([
-    [texts.line, sizes.line, 700, given.heading], [texts.site, sizes.site, 600, given.body],
+    [texts.line, sizes.line, given.headingWeight ?? 700, given.heading], [texts.site, sizes.site, 600, given.body],
   ] as const).flatMap(([text, most, weight, font], i) => {
     if (!text) return [];
     const single = oneLine(text, most, room);
@@ -203,7 +203,7 @@ class Stage {
 
   logo(from: number, enter: Enter, x = 0, y = this.plan.logo.y): void {
     const { name, logo } = this.plan;
-    if (!this.picture) return void this.keep(invoke(this.ctx, addText, { text: name.text, ...this.time(from, Infinity), preset: 'headline', ...this.place(x, y), width: 1, in: enter, loop: null, style: { ...PLAIN, size: name.size, weight: 800, font: this.given.heading, fill: this.colours.ink } }).clipId);
+    if (!this.picture) return void this.keep(invoke(this.ctx, addText, { text: name.text, ...this.time(from, Infinity), preset: 'headline', ...this.place(x, y), width: 1, in: enter, loop: null, style: { ...PLAIN, size: name.size, weight: this.given.headingWeight ?? 800, font: this.given.heading, fill: this.colours.ink } }).clipId);
     const { clipId } = invoke(this.ctx, addClip, { assetId: this.picture.id, ...this.time(from, Infinity), fit: 'contain' });
     const { seq } = this.ctx;
     invoke(this.ctx, setClip, { clipIds: [clipId], ...this.place(x, y), scale: (logo.width * refScale(seq)) / fitSize('contain', this.picture, seq).width });

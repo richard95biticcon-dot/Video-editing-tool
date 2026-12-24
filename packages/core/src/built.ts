@@ -242,8 +242,8 @@ export function ingredients(project: Project, variant: Pick<VariantTag, 'scriptI
         pictures: own ? [beat.assetId, beat.sourceIn, beat.sourceOut, beat.sourceNext] : stand,
       };
     });
-    const { colors, headingFont, bodyFont, logoAssetId } = brand;
-    return { words: sign(signed.map((b) => b.words)), voices: sign(signed.map((b) => b.voices)), pictures: sign(signed.map((b) => b.pictures)), brand: sign([colors, headingFont, bodyFont, beats.some((b) => b.role === 'cta') ? logoAssetId : null]) };
+    const { colors, headingFont, headingWeight, bodyFont, logoAssetId } = brand;
+    return { words: sign(signed.map((b) => b.words)), voices: sign(signed.map((b) => b.voices)), pictures: sign(signed.map((b) => b.pictures)), brand: sign([colors, headingFont, ...(headingWeight ? [headingWeight] : []), bodyFont, beats.some((b) => b.role === 'cta') ? logoAssetId : null]) };
   };
   return {
     opening: partOf(all.slice(0, 1)), body: partOf(all.slice(1)),

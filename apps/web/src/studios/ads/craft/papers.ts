@@ -101,8 +101,8 @@ function colourRule({ swatches }: GuideLook): FoundRule[] {
 
 /** The guide's look with the name and the address that the other papers know. */
 function brandOf(look: GuideLook | null, name: string, website: string): ShopBrand | null {
-  const { colors, headingFont, bodyFont, instead = null, captions } = look ?? {};
-  const kit: ShopBrand['kit'] = { ...(name ? { name } : {}), ...(website ? { website } : {}), ...(colors ? { colors } : {}), ...(headingFont ? { headingFont } : {}), ...(bodyFont ? { bodyFont } : {}) };
+  const { colors, headingFont, headingWeight, bodyFont, instead = null, captions } = look ?? {};
+  const kit: ShopBrand['kit'] = { ...(name ? { name } : {}), ...(website ? { website } : {}), ...(colors ? { colors } : {}), ...(headingFont ? { headingFont } : {}), ...(headingWeight ? { headingWeight } : {}), ...(bodyFont ? { bodyFont } : {}) };
   return Object.keys(kit).length || captions ? { kit, instead, ...(captions ? { captions } : {}) } : null;
 }
 

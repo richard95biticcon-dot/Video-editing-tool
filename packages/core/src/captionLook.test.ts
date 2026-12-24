@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CAPTION_PRESETS, captionPreset } from './captions';
-import { brandedCaptions, captionsFor, shadeAmongWhite, shadeOn } from './captionLook';
+import { brandedCaptions, captionLabel, captionsFor, shadeAmongWhite, shadeOn } from './captionLook';
 import { contrast } from './contrast';
 import { emptyBrand } from './defaults';
 import { labOf, rgbOf } from './kept';
@@ -42,6 +42,36 @@ describe('ready-made captions', () => {
     expect(chosen).toEqual(own);
     expect(chosen).not.toBe(own);
     expect(captionsFor({ captionPreset: 'punch' }, halden)).toEqual(brandedCaptions('punch', halden));
+  });
+});
+
+describe('a label behind captions', () => {
+  const brisk: BrandKit = { ...emptyBrand(), colors: ['#e8d9b5', '#1f3a34', '#d8562a'] };
+
+  it('comes in a colour of the brand on which every word can be read, and takes over from the outline', () => {
+    for (const brand of [emptyBrand(), halden, brisk]) for (const { id } of CAPTION_PRESETS) {
+      const style = brandedCaptions(id, brand);
+      if (style.box.mode !== 'none') continue;
+      const next = { ...style, ...captionLabel(style, 'line', brand) };
+      for (const letters of [next.fill, next.accent, ...(next.animation === 'box' ? [] : [next.activeColor])]) expect(contrast(letters, next.box.color), `${id} ${letters}`).toBeGreaterThanOrEqual(4.5);
+      expect([next.box.mode, next.stroke.width, next.shadow.enabled]).toEqual(['line', 0, false]);
+    }
+    expect(captionLabel(brandedCaptions('clean', brisk), 'block', brisk).box!.color).toBe('#1f3a34');
+  });
+
+  it('can be left out, and then an outline holds the letters together', () => {
+    for (const id of ['native', 'broadcast', 'terminal']) {
+      const style = brandedCaptions(id, brisk);
+      const next = { ...style, ...captionLabel(style, 'none', brisk) };
+      expect(next.stroke.width, id).toBeGreaterThanOrEqual(3);
+      for (const letters of [next.fill, next.activeColor, next.accent]) expect(contrast(letters, next.stroke.color), `${id} ${letters}`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it('keeps its colour when it only changes its shape', () => {
+    const style = brandedCaptions('broadcast', brisk);
+    expect(captionLabel(style, 'line', brisk)).toEqual({ box: { ...style.box, mode: 'line' } });
+    expect(captionLabel(style, 'block', brisk)).toEqual({});
   });
 });
 

@@ -66,7 +66,7 @@ describe('the papers of a folder', () => {
 
   it('give the brand kit its look, its words and its rules', () => {
     expect(all.shop).toEqual({
-      kit: { name: 'Halden Bottles', website: 'halden.example', colors: ['#e8d9b5', '#1f3a34', '#d8562a'], headingFont: 'Poppins' }, instead: null,
+      kit: { name: 'Halden Bottles', website: 'halden.example', colors: ['#e8d9b5', '#1f3a34', '#d8562a'], headingFont: 'Poppins', headingWeight: 600 }, instead: null,
       captions: { said: 'Poppins, white on a pine box', preset: 'broadcast', style: { font: 'Poppins', fill: '#ffffff', activeColor: '#ffffff', box: { color: '#1f3a34' } } },
     });
     expect(rules('avoid')).toEqual(['premium', 'eco', 'guilt-free', 'boiling']);

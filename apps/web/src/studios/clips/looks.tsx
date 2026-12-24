@@ -1,19 +1,19 @@
 /** How captions and headlines look: the same tiles and fields for all new clips, in the step Style, and for one that is finished. */
 import {
-  brandedCaptions, brandHasLook, colorsSpoken, HEADLINE_LOOKS, HEADLINE_SECONDS, headlineStyle, speakersTake, usualHeadline, type CaptionStyle, type CommandInput, type HeadlineLook, type Sequence, type TextStyle,
+  brandHasLook, HEADLINE_LOOKS, HEADLINE_SECONDS, headlineStyle, usualHeadline, type CommandInput, type HeadlineLook, type Sequence, type TextStyle,
 } from '@cutroom/core';
-import { useMemo, useRef, useState } from 'react';
+import { useMemo } from 'react';
 import { openBrandKit } from '../../brandkit';
-import { GoesBySpeaker, SpeakerRows, type SpeakerRowsProps } from '../../editor/panels/captions/BySpeaker';
+import { CaptionRows, Free, Height, type CaptionRowsProps } from '../../editor/panels/captions/CaptionRows';
 import { PresetGrid } from '../../editor/panels/captions/PresetGrid';
+import rows from '../../editor/panels/captions/rows.module.css';
 import { Card, Cards } from '../../editor/panels/parts';
 import { StyledTitle, useFontLoads } from '../../editor/panels/text/TitlePicture';
-import { FontSelect } from '../../kit';
 import { list, plural } from '../../lib/format';
 import { useShelf, wearsCaptions, wearsHeadline, YourCaptions, YourHeadlines } from '../../shelf';
 import { toast } from '../../state/app';
 import { endLive, getProject, run, undo, useProject } from '../../state/project';
-import { Button, ColorField, NumberField, Row, SliderNumber } from '../../ui';
+import { Button, NumberField, Row, SliderNumber } from '../../ui';
 import css from './looks.module.css';
 import { beginning } from './sampleWords';
 
@@ -31,75 +31,6 @@ export function BrandLine() {
   );
 }
 
-/** Something the app decides until somebody does. */
-function Free({ on, children, title, onClick }: { on: boolean; children: string; title: string; onClick: () => void }) {
-  return <button type="button" className={css.free} aria-pressed={on} title={title} onClick={onClick}>{children}</button>;
-}
-
-interface HeightProps {
-  of: 'captions' | 'headline';
-  /** Where they stand in the picture that is shown, as a fraction of its height from the middle. */
-  y: number;
-  /** Nobody has chosen this height. */
-  free: boolean;
-  onChange: (y: number) => void;
-  onFree: () => void;
-}
-const Height = ({ of, y, free, onChange, onFree }: HeightProps) => (
-  <Row label="Height" title="Up and down from the middle of the picture">
-    <SliderNumber label={`Height of the ${of}`} min={-45} max={45} step={1} digits={0} unit="%" value={Math.round(y * 100)} onChange={(v) => onChange(v / 100)} onDone={endLive} />
-    <Free on={free} title={free ? 'In every clip where it is clear of faces and of the buttons of the apps' : `Let the app find the place in every clip, clear of faces and buttons`} onClick={onFree}>Auto</Free>
-  </Row>
-);
-
-interface CaptionRowsProps {
-  style: CaptionStyle;
-  y: number;
-  /** Nobody has chosen the height. */
-  free: boolean;
-  /** Offered where more than one person is heard. */
-  speakers: SpeakerRowsProps;
-  onChange: (style: Partial<CaptionStyle>) => void;
-  /** Lays the captions out again, so it is not done while a slider is held. */
-  onWords: (maxWords: number) => void;
-  onFree: () => void;
-  /** Back to the ready-made look, as the brand kit has it. */
-  onReset: () => void;
-}
-
-/** What can be set about a caption style, the most wanted things first. The rest is in the editor. */
-function CaptionRows({ style, y, free, speakers, onChange, onWords, onFree, onReset }: CaptionRowsProps) {
-  const brand = useProject((p) => p.brand);
-  const saved = useShelf('caption');
-  const [held, setHeld] = useState<number | null>(null);
-  const wished = useRef<number | null>(null);
-  const { box, animation } = style;
-  const changed = !wearsCaptions(style, brandedCaptions(style.preset, brand)) && !saved?.some((item) => wearsCaptions(style, item.content!));
-  const taken = speakers.on ? speakersTake(style) : null;
-  const color = (label: string, name: string, part: 'fill' | 'activeColor' | 'activeBox' | 'box', value: string, change: (hex: string) => void) => (
-    <Row label={label}>{taken?.has(part) ? <GoesBySpeaker /> : <ColorField label={name} value={value} swatches={brand.colors} onChange={change} onDone={endLive} />}</Row>
-  );
-  return (
-    <div className={css.rows}>
-      <Row label="Font"><FontSelect label="Font of the captions" value={style.font} onChange={(font) => { onChange({ font }); endLive(); }} /></Row>
-      <Row label="Size"><SliderNumber label="Size of the captions" min={24} max={180} step={1} digits={0} value={style.size} onChange={(size) => onChange({ size })} onDone={endLive} /></Row>
-      <Height of="captions" y={y} free={free} onChange={(next) => onChange({ y: next })} onFree={onFree} />
-      <Row label="Words at once">
-        <SliderNumber label="Words at once" min={1} max={12} step={1} digits={0} value={held ?? style.maxWords} onChange={(n) => setHeld((wished.current = n))} onDone={() => {
-          if (wished.current !== null && wished.current !== style.maxWords) onWords(wished.current);
-          setHeld((wished.current = null));
-        }} />
-      </Row>
-      {color('Letters', 'Colour of the letters', 'fill', style.fill, (fill) => onChange({ fill }))}
-      {animation === 'box' ? color('Word box', 'Colour of the box behind the spoken word', 'activeBox', style.activeBox, (activeBox) => onChange({ activeBox }))
-        : colorsSpoken(animation) && color('Spoken word', 'Colour of the spoken word', 'activeColor', style.activeColor, (activeColor) => onChange({ activeColor }))}
-      {box.mode !== 'none' && color('Label', 'Colour of the label behind the letters', 'box', box.color, (hex) => onChange({ box: { ...box, color: hex } }))}
-      {(speakers.on || speakers.people.length > 1) && <SpeakerRows {...speakers} />}
-      <Button size="sm" variant="ghost" className={css.back} disabled={!changed} title={changed ? 'Takes back what was changed here' : 'Nothing was changed: this is how the brand kit has it'} onClick={onReset}>Back to the brand's look</Button>
-    </div>
-  );
-}
-
 interface CaptionLooksProps extends CaptionRowsProps {
   /** Something that is said, to choose by. */
   words: string[];
@@ -110,14 +41,14 @@ interface CaptionLooksProps extends CaptionRowsProps {
 }
 
 /** All styles, their own first, and under them what can be set about the chosen one. */
-export function CaptionLooks({ words, onPreset, onSaved, usual = false, ...rows }: CaptionLooksProps) {
+export function CaptionLooks({ words, onPreset, onSaved, usual = false, ...rest }: CaptionLooksProps) {
   const saved = useShelf('caption');
-  const { style } = rows;
+  const { style } = rest;
   return (
     <>
       <YourCaptions words={words} wears={style} loose={usual} use={usual ? 'Click to make new clips in it.' : 'Click to use it in this clip.'} onUse={onSaved} />
       <PresetGrid value={saved?.some((item) => wearsCaptions(style, item.content!)) ? null : style.preset} words={words} onChange={onPreset} />
-      <CaptionRows {...rows} />
+      <CaptionRows {...rest} />
     </>
   );
 }
@@ -156,7 +87,7 @@ export function HeadlineLooks({ look, words, y, onChange, onSaved, onlySound }: 
         {own && <Card name="Own look" about="Set on a timeline or by the copilot" on onUse={() => {}}>{picture(own.style)}</Card>}
         {ready.map(({ id, name, use, style }) => <Card key={id} name={name} about={use} on={!look.own && id === (look.look ?? usualHeadline(brand))} onUse={() => onChange({ look: id })}>{picture(style)}</Card>)}
       </Cards>
-      <div className={css.rows}>
+      <div className={rows.rows}>
         <Row label="Size" title="Long headlines are set smaller than this by themselves"><SliderNumber label="Size of the headline" min={30} max={160} step={1} digits={0} value={size} onChange={(next) => onChange({ size: next }, 'size')} onDone={endLive} /></Row>
         {onlySound ? <p className={css.note}>It is shown all the time, because a recording that is only sound has nothing else to look at.</p> : (
           <>

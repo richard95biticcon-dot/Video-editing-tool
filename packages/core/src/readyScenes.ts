@@ -103,6 +103,9 @@ class Desk {
   private place = ({ x, y }: Spot): Spot => ({ x: x / this.frame.width, y: y / this.frame.height });
   private size = ({ width, height }: Room): Room => ({ width: width / this.frame.width, height: height / this.frame.height });
 
+  /** The font for headings, this heavy unless the brand has a weight for them. */
+  heading = (weight: number): Pick<TextStyle, 'font' | 'weight'> => ({ font: this.look.heading, weight: this.look.headingWeight ?? weight });
+
   /** About how large words come out in the room they have. */
   measure(text: string, room: Room, letters: Letters): Room {
     const { width, height } = this.size(room);
@@ -156,7 +159,7 @@ const NAME: ReadyScene = {
     return {
       seconds: tenth(1.4 + reading(`${name} ${role}`)),
       elements: [
-        ...d.words('Name', name, { x: left, y: meet, width: room - 56, height: 220 }, { size: 72, weight: 800, font: d.look.heading, fill: d.onDark, lineHeight: 1.08, box: label(d.look.dark, 28, 16) }, { pin: 'bottom-left', in: { id: 'wipe', seconds: 0.45 } }),
+        ...d.words('Name', name, { x: left, y: meet, width: room - 56, height: 220 }, { size: 72, ...d.heading(800), fill: d.onDark, lineHeight: 1.08, box: label(d.look.dark, 28, 16) }, { pin: 'bottom-left', in: { id: 'wipe', seconds: 0.45 } }),
         ...d.words('Role', role, { x: left, y: meet, ...own }, small, { pin: 'top-left', at: 0.25, in: { id: 'wipe', seconds: 0.4 } }),
       ],
     };
@@ -178,7 +181,7 @@ const QUOTE: ReadyScene = {
     const x = d.tall ? left : -wide / 2;
     const [above, below] = [130, who ? 128 : 0];
     const room = { width: wide, height: Math.min(d.tall ? 820 : 560, free - above - below) };
-    const letters: Letters = { size: d.tall ? 96 : 88, weight: 800, font: d.look.heading, fill: d.onDark, lineHeight: 1.16 };
+    const letters: Letters = { size: d.tall ? 96 : 88, ...d.heading(800), fill: d.onDark, lineHeight: 1.16 };
     const { height } = d.measure(quote, room, letters);
     const from = middle - (above + height + below) / 2 + above;
     const spoken = Math.min(5, Math.max(0.6, wordCount(quote) * 0.24));
@@ -294,7 +297,7 @@ const COLUMNS: ReadyScene = {
       const come = mine ? 0 : 0.12;
       return [
         d.shape(`${name} column`, 'rect', { x: x + column / 2, y: middle, width: column, height }, { fill, radius: 30, at: come, in: { id: 'slide-up', seconds: 0.4 } }),
-        ...d.words(name, d.say(name), { x: x + column / 2, y: from + head / 2 + 8, width: column - 44, height: 90 }, { size: 54, weight: 800, font: d.look.heading, fill: ink, lineHeight: 1 }, { at: come + 0.2 }),
+        ...d.words(name, d.say(name), { x: x + column / 2, y: from + head / 2 + 8, width: column - 44, height: 90 }, { size: 54, ...d.heading(800), fill: ink, lineHeight: 1 }, { at: come + 0.2 }),
         ...rows.flatMap((n, i) => {
           const text = d.say(`${name} ${n}`);
           const y = from + head + (i + 0.5) * row;
@@ -334,7 +337,7 @@ const LADDER: ReadyScene = {
         const y = middle - height / 2 + steps.slice(0, i).reduce((sum, s) => sum + s.height + gap, 0) + high / 2;
         const at = i * beat;
         const ink = last ? d.onAccent : d.onDark;
-        const letters: Letters = { size: last ? 128 : 80, weight: 900, font: d.look.heading, fill: ink, lineHeight: 1, align: 'right' };
+        const letters: Letters = { size: last ? 128 : 80, ...d.heading(900), fill: ink, lineHeight: 1, align: 'right' };
         const room = { width: wide * 0.64, height: high };
         const price = d.say(`${name} price`);
         const { width } = d.measure(price, room, letters);
@@ -367,7 +370,7 @@ const MYTH: ReadyScene = {
     const [myth, fact] = [d.say('Myth'), d.say('Fact')];
     const [pad, gap, tag] = [44, 74, 62];
     const room = { width: wide - pad * 2, height: Math.min(300, (high - gap - tag) / 2 - pad * 2) };
-    const letters: Letters = { size: 68, weight: 800, font: d.look.heading, lineHeight: 1.12 };
+    const letters: Letters = { size: 68, ...d.heading(800), lineHeight: 1.12 };
     const [first, second] = [myth, fact].map((text) => d.measure(text, room, letters).height + pad * 2) as [number, number];
     const from = middle - (first + gap + second - tag / 2) / 2;
     const crossed = 0.4 + reading(myth);
@@ -401,7 +404,7 @@ const CHAPTER: ReadyScene = {
     const large = Math.min(330, d.clear.height * 0.42);
     const high = number ? large * 0.94 : 0;
     const room = { width: Math.min(right - x, 1300), height: Math.min(430, d.clear.height - high) };
-    const letters: Letters = { size: d.tall ? 124 : 116, weight: 900, font: d.look.heading, fill: d.onDark, lineHeight: 1.04 };
+    const letters: Letters = { size: d.tall ? 124 : 116, ...d.heading(900), fill: d.onDark, lineHeight: 1.04 };
     const { height } = d.measure(title, room, letters);
     const y = middle - (high + height) / 2 + high;
     const sweep = (name: string, fill: string, at: number): SceneInput => ({
@@ -413,7 +416,7 @@ const CHAPTER: ReadyScene = {
       seconds: tenth(covered + 0.9 + reading(title)),
       elements: [
         ...(d.first ? [d.ground('Background', d.look.dark)] : [{ ...sweep('Panel', d.spice, 0), until: 0.7 }, sweep('Background', d.look.dark, 0.12)]),
-        ...d.words('Number', number, { x: x - 6, y, width: right - x, height: 400 }, { size: large, weight: 900, font: d.look.heading, fill: d.spice, lineHeight: 0.94, tracking: -30 }, { pin: 'bottom-left', at: covered, in: { id: 'slide-up', seconds: 0.4 } }),
+        ...d.words('Number', number, { x: x - 6, y, width: right - x, height: 400 }, { size: large, ...d.heading(900), fill: d.spice, lineHeight: 0.94, tracking: -30 }, { pin: 'bottom-left', at: covered, in: { id: 'slide-up', seconds: 0.4 } }),
         ...d.words('Title', title, { x, y, ...room }, letters, { pin: 'top-left', at: covered + 0.14, in: { id: 'words', seconds: Math.min(1.2, 0.14 * wordCount(title) + 0.1) } }),
       ],
     };
@@ -426,9 +429,9 @@ const BAND: ReadyScene = {
   blanks: [{ name: 'Words', sample: '[Your offer]', max: 60, read: repeated }],
   pictures: [],
   lay(d) {
-    const { accent, dark, heading } = d.look;
+    const { accent, dark } = d.look;
     const words = d.say('Words');
-    const letters: Letters = { size: 74, weight: 900, font: heading, uppercase: true, lineHeight: 1 };
+    const letters: Letters = { size: 74, ...d.heading(900), uppercase: true, lineHeight: 1 };
     const [runs, speed, turn] = [16, 125, -3];
     const way = runs * speed;
     // How wide letters are is a guess here, so there are some more of them at both ends.
@@ -457,7 +460,7 @@ export const readyScene = (id: string | undefined): ReadyScene | undefined => RE
 /** What stands on a new one. */
 export const samplesOf = ({ blanks }: ReadyScene, given: Given): Record<string, string> => Object.fromEntries(blanks.map(({ name, sample }) => [name, typeof sample === 'string' ? sample : sample(given)]));
 
-export const lookOf = ({ light, dark, accent, heading, body }: Given): SceneLook => ({ light, dark, accent, heading, body });
+export const lookOf = ({ light, dark, accent, heading, headingWeight, body }: Given): SceneLook => ({ light, dark, accent, heading, ...(headingWeight ? { headingWeight } : {}), body });
 
 /** The pieces of a scene by name, the first of each when somebody has doubled one. */
 export function sceneParts(scene: Sequence): Map<string, { clip: Clip; track: Track }> {

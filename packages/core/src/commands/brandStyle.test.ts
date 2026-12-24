@@ -56,6 +56,14 @@ describe('title presets in the brand kit', () => {
     expect(brandStyle('step', poppins)).not.toHaveProperty('lineHeight');
   });
 
+  it('is as heavy as the brand sets its headings, and nothing else is', () => {
+    const own = brand({ headingFont: 'Poppins', headingWeight: 600, bodyFont: 'Poppins' });
+    expect(['headline', 'shout', 'question', 'price', 'stat', 'step'].map((id) => brandedTitle(id, own).weight)).toEqual(Array(6).fill(600));
+    for (const id of ['button', 'badge', 'quote', 'handwritten', 'disclaimer']) expect(brandedTitle(id, own).weight, id).toBe(brandedTitle(id, { ...own, headingWeight: 900 }).weight);
+    // It belongs to the font the app starts with as well.
+    expect(brandStyle('headline', brand({ headingWeight: 700 }))).toEqual({ font: emptyBrand().headingFont, weight: 700 });
+  });
+
   it('keeps handwriting handwritten', () => {
     expect(brandStyle('handwritten', brand({ headingFont: 'Anton', bodyFont: 'Poppins' }))).toEqual({});
   });

@@ -10,7 +10,7 @@ export interface OwnCaptions {
 }
 
 export interface ShopBrand {
-  kit: Partial<Pick<BrandKit, 'name' | 'website' | 'colors' | 'headingFont' | 'bodyFont' | 'captionPreset'>>;
+  kit: Partial<Pick<BrandKit, 'name' | 'website' | 'colors' | 'headingFont' | 'headingWeight' | 'bodyFont' | 'captionPreset'>>;
   /** What the shop writes its titles in, when that is not here and something close takes its place. */
   instead: string | null;
   captions?: OwnCaptions;
@@ -64,6 +64,7 @@ export function newToKit({ name, website, ...kit }: ShopBrand['kit'], now: Brand
     ...(name && !now.name.trim() ? { name } : {}), ...(website && !now.website.trim() ? { website } : {}),
     ...(kit.colors && kit.colors.some((color, i) => color !== now.colors[i]) ? { colors: kit.colors } : {}),
     ...(kit.headingFont && kit.headingFont !== now.headingFont ? { headingFont: kit.headingFont } : {}),
+    ...(kit.headingWeight && kit.headingWeight !== now.headingWeight ? { headingWeight: kit.headingWeight } : {}),
     ...(kit.bodyFont && kit.bodyFont !== now.bodyFont ? { bodyFont: kit.bodyFont } : {}),
     ...(kit.captionPreset && now.captionPreset === emptyBrand().captionPreset && !now.captionStyle ? { captionPreset: kit.captionPreset } : {}),
   };

@@ -1149,7 +1149,7 @@ export interface SceneOrigin {
   /** The ready one (readyScenes.ts), or "own" for one that was described. */
   id: string;
   /** Its colours and fonts. */
-  look?: { light: string; dark: string; accent: string; heading: string; body: string };
+  look?: { light: string; dark: string; accent: string; heading: string; headingWeight?: number; body: string };
   /** Where words could stand, clear of the captions and of the buttons of the apps: pixels from the middle of a frame whose short side is 1080. */
   clear?: { left: number; right: number; top: number; bottom: number };
   /** The video begins with it: what covers the picture is there from the first frame, and does not come in over it. */
@@ -1299,6 +1299,8 @@ export interface BrandKit extends CaptionChoice {
   logoAssetId: string | null;
   colors: string[];
   headingFont: string;
+  /** How heavy headings are, 100 to 900. Left out, every style is as heavy as it is meant. */
+  headingWeight?: number;
   bodyFont: string;
   /** How the brand talks, in the owner's words. */
   tone: string;

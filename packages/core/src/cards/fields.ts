@@ -13,6 +13,8 @@ export interface Given {
   /** The one of those two on which the accent shows best. */
   ground: string;
   heading: string;
+  /** How heavy the brand sets its headings, when it says so. */
+  headingWeight?: number;
   body: string;
   brand: string;
   logo: string | null;
@@ -71,7 +73,7 @@ export function givenBy({ brand, ad: { product } }: Pick<Project, 'brand' | 'ad'
   const said = product.proof.find((p) => p.kind === 'testimonial' && p.text.trim());
   return {
     ...tonesOfBrand(brand),
-    heading: brand.headingFont, body: brand.bodyFont, brand: brand.name.trim() || product.name.trim(), logo: brand.logoAssetId,
+    heading: brand.headingFont, ...(brand.headingWeight ? { headingWeight: brand.headingWeight } : {}), body: brand.bodyFont, brand: brand.name.trim() || product.name.trim(), logo: brand.logoAssetId,
     price: product.price.trim(), benefits: product.benefits, review: { text: said?.text.trim() ?? '', name: said ? (authorIn(said.source)?.slice(0, 40) ?? '') : null, source: said?.source.trim() ?? '' },
   };
 }

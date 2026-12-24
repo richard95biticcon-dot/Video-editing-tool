@@ -227,8 +227,8 @@ function Spoken({ seq, track, voices }: { seq: Sequence; track: Track; voices: V
   return (
     <Sample label="Change how the captions look" sample={<CaptionSample style={first ? inSpeakerColor(now, first.color) : now} words={words} scale={0.2} />}>
       <CaptionLooks
-        style={style} y={now.y} free={style.y === captionPreset(style.preset).y} words={words} onChange={change} onWords={(maxWords) => run('set_caption_style', { style: { maxWords } })}
-        onFree={() => run('place_captions', {})} onPreset={(preset) => run('set_caption_style', { preset })} onReset={reset} onSaved={(item) => void applyCaptionStyle(item)}
+        style={style} place={{ y: now.y, free: style.y === captionPreset(style.preset).y, onFree: () => void run('place_captions', {}) }} words={words} onChange={change} onWords={(maxWords) => run('set_caption_style', { style: { maxWords } })}
+        onPreset={(preset) => run('set_caption_style', { preset })} onReset={reset} onSaved={(item) => void applyCaptionStyle(item)}
         speakers={{ on: bySpeaker, people: voices, onChange: (on) => void run('color_captions_by_speaker', { on }) }}
       />
     </Sample>

@@ -40,6 +40,12 @@ describe('a brand guide', () => {
     expect(look(GUIDE)).not.toHaveProperty('instead');
   });
 
+  it('says how heavy titles are, when the guide does', () => {
+    expect(look(GUIDE)).toHaveProperty('headingWeight', 600);
+    expect(look('Titles: Gotham Bold\nBody: Georgia Regular')).toHaveProperty('headingWeight', 700);
+    expect(look('Headlines: Poppins, never light.')).not.toHaveProperty('headingWeight');
+  });
+
   it('gives captions their type, their colour and their box', () => {
     expect(look(GUIDE)!.captions).toEqual({ said: 'Poppins, white on a pine box', preset: 'broadcast', style: { font: 'Poppins', fill: '#ffffff', activeColor: '#ffffff', box: { color: '#1f3a34' } } });
     expect(look('Captions are set in Inter Bold, yellow (#ffd400).')!.captions).toMatchObject({ preset: 'clean', style: { font: 'Inter', weight: 700, fill: '#ffd400', activeColor: '#ffd400' } });

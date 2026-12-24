@@ -1,9 +1,10 @@
 /** The look that captions get when they are made: a ready-made style, a saved one, or a look of its own that came from a timeline or the copilot. */
-import { CAPTION_PRESETS, captionPreset, type CaptionChoice } from '@cutroom/core';
+import { CAPTION_PRESETS, captionPreset, captionsFor, type CaptionChoice, type CaptionStyle } from '@cutroom/core';
 import { setUsualCaptions, useShelf, wearsCaptions, YourCaptions } from '../../../shelf';
 import type { CaptionPlace } from '../../../shelf/use';
-import { run } from '../../../state/project';
+import { liveEdit, run, useProject } from '../../../state/project';
 import { Select } from '../../../ui';
+import { CaptionRows } from './CaptionRows';
 import { PresetGrid } from './PresetGrid';
 
 interface UsualProps {
@@ -21,11 +22,18 @@ function useWorn({ captionStyle }: CaptionChoice) {
 
 export function UsualCaptions({ where, choice, words }: UsualProps & { words: string[] }) {
   const { worn } = useWorn(choice);
+  const brand = useProject((p) => p.brand);
   const own = choice.captionStyle;
+  const style = captionsFor(choice, brand);
+  const input = (change: Partial<CaptionStyle>) => ({ where: [where], style: change });
   return (
     <>
       <YourCaptions words={words} wears={own} use="Click to make new captions in it." onUse={(item) => void setUsualCaptions(item, where)} />
       <PresetGrid value={own ? null : choice.captionPreset} words={words} onChange={(preset) => takeReady(where, preset)} {...(own && !worn ? { own: { style: own, on: true } } : {})} />
+      <CaptionRows
+        style={style} reset="Back to the ready-made style" onReset={() => takeReady(where, style.preset)} onWords={(maxWords) => run('set_usual_captions', input({ maxWords }))}
+        onChange={(change) => liveEdit(`${where} captions ${Object.keys(change).join()}`, [{ name: 'set_usual_captions', input: input(change) }])}
+      />
     </>
   );
 }

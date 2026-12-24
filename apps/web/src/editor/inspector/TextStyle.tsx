@@ -2,12 +2,11 @@
 import { DEFAULT_TEXT_STYLE, fontFamily, type TextStyle } from '@cutroom/core';
 import { AlignCenter, AlignLeft, AlignRight, Blend, CaseUpper, Italic } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { weightOptions } from '../../lib/weights';
 import { IconButton } from '../../ui';
 import { ChoiceRow, ColorRow, FontRow, PairRow, SelectRow, SliderRow, useSource, type Bind, type Source, type Value } from './fields';
 import { ShadowRows } from './Frame';
 import { Group } from './section';
-
-const WEIGHTS: Record<number, string> = { 100: 'Thin', 200: 'Extra light', 300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'Semibold', 700: 'Bold', 800: 'Extra bold', 900: 'Black' };
 
 const ALIGN = [
   { value: 'left' as const, label: <AlignLeft size={13} />, title: 'Left' }, { value: 'center' as const, label: <AlignCenter size={13} />, title: 'Centre' }, { value: 'right' as const, label: <AlignRight size={13} />, title: 'Right' },
@@ -28,7 +27,6 @@ export function StyleRows({ bind, children }: { bind: Bind; children?: ReactNode
   const italic = useSource<boolean>(bind('italic'));
   const upper = useSource<boolean>(bind('uppercase'));
   const weight = useSource<number>(bind('weight'));
-  const weights = (family?.weights ?? Object.keys(WEIGHTS).map(Number)).map((w) => ({ value: String(w), label: WEIGHTS[w] ?? String(w) }));
   const flip = (p: typeof italic) => () => {
     p.set(!p.value);
     p.done();
@@ -36,7 +34,7 @@ export function StyleRows({ bind, children }: { bind: Bind; children?: ReactNode
   return (
     <>
       <FontRow {...bind<string>('font')} label="Font" words="typeface family" />
-      <SelectRow label="Weight" words="bold italic" options={weights} property={{ ...weight, value: weight.value === null ? null : String(weight.value), set: (w: string) => weight.set(Number(w)), canAnimate: false, animated: false }}>
+      <SelectRow label="Weight" words="bold italic" options={weightOptions(font)} property={{ ...weight, value: weight.value === null ? null : String(weight.value), set: (w: string) => weight.set(Number(w)), canAnimate: false, animated: false }}>
         <IconButton size="sm" label={family?.italic === false ? `${font} has no italic` : 'Italic'} icon={<Italic size={13} />} on={!!italic.value} disabled={family?.italic === false && !italic.value} onClick={flip(italic)} />
       </SelectRow>
       <SliderRow {...bind<number>('size')} label="Size" words="font text" min={16} max={260} limits={[4, 1000]} step={1} unit="px" />

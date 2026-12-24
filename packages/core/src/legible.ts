@@ -1,5 +1,6 @@
 /** What lies behind words and logos, and in which colours they can be told from it. */
 import { opaque, roughBox, upright } from './boxes';
+import { shadeOn } from './captionLook';
 import { givenBy, type Given } from './cards';
 import { contrast, whiteOf } from './contrast';
 import { clipAtFrame } from './evaluate';
@@ -24,6 +25,15 @@ export interface Behind {
 /** The largest part of the place, 0 to 1, that has one of these colours at any moment. */
 export const mostOf = ({ shares }: Behind, is: (color: string) => boolean): number =>
   Math.max(0, ...shares.map((at) => Object.entries(at).reduce((sum, [color, share]) => sum + (is(color) ? share : 0), 0)));
+
+/** From this part of the place on, one colour is the ground and the others are things that stand on it. */
+const MOSTLY = 0.4;
+
+/** The colours that fill most of the place, one after the other, such as those of cards with a product on them. None when a photo or a film is among them. */
+function plainGrounds(shares: Behind['shares'] = []): string[] {
+  const largest = shares.map((at) => Object.entries(at).reduce<readonly [string, number]>((most, one) => (one[1] > most[1] ? one : most), ['', 0]));
+  return largest.every(([, share]) => share >= MOSTLY) ? [...new Set(largest.map(([color]) => color))] : [];
+}
 
 /** How busy a part of a picture may be. A soft gradient is, a printed label is not. */
 const CALM = 2;
@@ -133,8 +143,14 @@ const LARGE = 56;
 export const enoughFor = (size: number): number => (size >= LARGE ? 3 : 4.5);
 /** A single word in another colour is there to be seen, and between readable ones it may be a little harder to read. */
 const ACCENT = 3;
+/** One that misses it by so little is still the same colour when it is a little darker or lighter. */
+const NEARLY = 2.2;
+const accentOn = (color: string, ground: string, otherwise: string): string =>
+  contrast(color, ground) >= ACCENT ? color : contrast(color, ground) >= NEARLY ? shadeOn(color, ground, ACCENT) : otherwise;
 /** An outline this thick, as a fraction of the letters, holds them together on any ground. */
 const OUTLINE = 0.06;
+/** A dark colour that white letters stand out from like this does what black does. */
+const AS_BLACK = 7;
 /** Below this size an outline eats the letters, and a label reads better. */
 const TOO_SMALL_FOR_OUTLINE = 40;
 
@@ -147,22 +163,34 @@ export function ownGround({ box, stroke, fill, size }: TextStyle): string | null
 export type Ink = Partial<Pick<TextStyle, 'fill' | 'accent' | 'stroke'>> & { box?: Partial<TextStyle['box']>; shadow?: Partial<TextStyle['shadow']> };
 
 /** What has to change about words so that they can be read on what is behind them. Null when they can be already. */
-export function inkFor(style: TextStyle, behind: Pick<Behind, 'colors' | 'calm'>, { light, dark }: Pick<Given, 'light' | 'dark'>): Ink | null {
+export function inkFor(style: TextStyle, behind: Pick<Behind, 'colors' | 'calm'> & Partial<Pick<Behind, 'shares'>>, { light, dark }: Pick<Given, 'light' | 'dark'>): Ink | null {
   if (style.fillTo) return null;
   const least = enoughFor(style.size);
   const own = ownGround(style);
   const colors = own ? [own] : behind.colors;
+  const inks = [style.fill, light, dark, '#ffffff', '#101010'];
   const clear = (color: string, enough = least) => colors.every((c) => contrast(color, c) >= enough);
   const changed = (ink: Ink): Ink | null => (ink.fill === style.fill && ink.accent === style.accent && !ink.stroke && !ink.box ? null : ink);
   if (own || (behind.calm && colors.length)) {
-    const fill = [style.fill, light, dark, '#ffffff', '#101010'].find((color) => clear(color));
+    const fill = inks.find((color) => clear(color));
     // A dark shadow makes dark letters look smudged.
-    if (fill) return changed({ fill, accent: clear(style.accent, ACCENT) ? style.accent : fill, ...(own || contrast(fill, '#000000') > 4.5 ? {} : { shadow: { enabled: false } }) });
+    if (fill) return changed({ fill, accent: colors.length === 1 ? accentOn(style.accent, colors[0]!, fill) : clear(style.accent, ACCENT) ? style.accent : fill, ...(own || contrast(fill, '#000000') > 4.5 ? {} : { shadow: { enabled: false } }) });
+  }
+  const label = { mode: 'line', padX: 14, padY: 7, radius: 8 } as const;
+  const outline = Math.max(style.stroke.width, Math.round(style.size * 0.09));
+  // The ground itself goes around the letters: nobody sees that on the ground, and it holds them together on what stands there.
+  const [ground, another] = plainGrounds(behind.shares);
+  const onGround = ground && !another && inks.find((color) => contrast(color, ground) >= 4.5);
+  if (onGround) {
+    const ink = { fill: onGround, accent: accentOn(style.accent, ground, onGround), shadow: { enabled: false } };
+    return style.size < TOO_SMALL_FOR_OUTLINE ? { ...ink, box: { ...label, color: ground } } : { ...ink, stroke: { color: ground, width: outline } };
   }
   const white = whiteOf(light);
-  const accent = contrast(style.accent, '#000000') >= 5 ? style.accent : white;
-  if (style.size < TOO_SMALL_FOR_OUTLINE) return { fill: white, accent, box: { mode: 'line', color: '#000000b3', padX: 14, padY: 7, radius: 8 }, shadow: { enabled: false } };
-  return { fill: white, accent, stroke: { color: '#000000', width: Math.max(style.stroke.width, Math.round(style.size * 0.09)) } };
+  // Over one card and then another the letters are held together by the brand's own dark colour, and over pictures by black.
+  const edge = ground && contrast(white, dark) >= AS_BLACK ? dark : '#000000';
+  const accent = ground ? accentOn(style.accent, edge, white) : contrast(style.accent, edge) >= 5 ? style.accent : white;
+  if (style.size < TOO_SMALL_FOR_OUTLINE) return { fill: white, accent, box: { ...label, color: ground ? edge : '#000000b3' }, shadow: { enabled: false } };
+  return { fill: white, accent, stroke: { color: edge, width: outline } };
 }
 
 /**

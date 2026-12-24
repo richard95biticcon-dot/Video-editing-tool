@@ -8,7 +8,7 @@ export * from './textStyles';
 export { changedSettings, differsIn, followedBy, followersOf, settingNames, titleStyles, type Follower } from './titleStyles';
 export { cutOut, cutOutOf, cutOutsBelow, hasBehind, onFrame, picturesBelow, standing, stillToCut, withSpare, type Below, type Standing } from './behind';
 export * from './captions';
-export { brandedCaptions, captionChoice, captionsFor, shadeOn } from './captionLook';
+export { brandedCaptions, captionChoice, captionLabel, captionsFor, shadeOn } from './captionLook';
 export * from './effects';
 export * from './transitions';
 export * from './ease';

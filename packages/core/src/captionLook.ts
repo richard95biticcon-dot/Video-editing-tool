@@ -78,6 +78,25 @@ export function shadeAmongWhite(color: string): string | null {
 /** A colour for words that are picked out: one that can be read on their label, or that stands out from the others where they have none. Null when it cannot. */
 export const pickedOut = (color: string, { mode, color: label }: TextStyle['box']): string | null => (mode === 'none' ? shadeAmongWhite(color) : shadeOn(color, label.slice(0, 7)));
 
+/**
+ * What changes with a label behind the letters, or without one: it comes in the first colour of the brand they can be read on, and takes over from the
+ * outline. Letters without a label are light, with an outline that holds them together on a white shirt.
+ */
+export function captionLabel({ box, fill, size, activeColor, accent, animation, shadow }: CaptionStyle, mode: TextStyle['box']['mode'], brand: BrandKit): Partial<CaptionStyle> {
+  if (mode === box.mode) return {};
+  if (mode !== 'none' && box.mode !== 'none') return { box: { ...box, mode } };
+  const { light, dark } = tonesOfBrand(brand);
+  if (mode === 'none') {
+    const letters = contrast(fill, '#000000') >= READABLE ? fill : whiteOf(light);
+    const loose = animation === 'box' ? {} : { activeColor: activeColor === fill ? letters : (shadeAmongWhite(activeColor) ?? letters) };
+    return { box: { ...box, mode }, fill: letters, ...loose, accent: shadeAmongWhite(accent) ?? letters, stroke: { color: '#000000', width: Math.max(3, Math.round(size * 0.06)) } };
+  }
+  const color = [dark, light].find((c) => contrast(fill, c) >= READABLE) ?? readableOn(fill);
+  const label = { ...box, mode, color };
+  const spoken = animation === 'box' || activeColor === fill ? {} : { activeColor: shadeOn(activeColor, color) };
+  return { box: label, ...spoken, accent: shadeOn(accent, color), stroke: { color: '#000000', width: 0 }, shadow: { ...shadow, enabled: false } };
+}
+
 /** Whether a font can be set bold enough to be read on footage. */
 export const heavy = (font: string): boolean => {
   const known = fontFamily(font);

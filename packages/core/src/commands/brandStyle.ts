@@ -26,13 +26,15 @@ export function brandStyle(presetId: string, brand: BrandKit, oneHand = false): 
   const [text = plain.colors[0]!, background = plain.colors[1]!, accent = plain.colors[2]!] = brand.colors.map((c) => c.slice(0, 7));
   const changes: StyleChanges = {};
   const font = FONT_OF[presetId] ?? (oneHand && presetId === 'native' ? 'bodyFont' : undefined);
-  if (font && (oneHand || brand[font] !== plain[font])) {
+  const weight = font === 'headingFont' ? brand.headingWeight : undefined;
+  if (font && (oneHand || weight || brand[font] !== plain[font])) {
     changes.font = brand[font];
     if (brand[font] !== base.font) {
       // The heavy fonts among the presets come in one weight, which is the lightest of others.
       if (base.weight === 400) changes.weight = 900;
       if (!base.uppercase) changes.lineHeight = Math.max(base.lineHeight, CLEAR_LINES);
     }
+    if (weight) changes.weight = weight;
   }
   if (presetId === 'price' && (background !== plain.colors[1] || text !== plain.colors[0]) && contrast(text, background) >= 4.5) Object.assign(changes, { fill: text, box: { color: background } });
   if (accent === plain.colors[2]) return changes;

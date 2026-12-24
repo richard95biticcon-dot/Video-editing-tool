@@ -116,7 +116,7 @@ function putWords(ctx: CommandContext, e: SceneElement, time: Time, given: Given
   const { clipId } = invoke(ctx, addText, {
     text: e.text!, ...time, preset: 'headline', x: 0, y: 0, width: Math.min(1, Math.max(0.05, e.width ?? 0.86)),
     in: e.in === undefined ? { id: 'fade' } : e.in, out: e.out, loop: e.loop ?? null,
-    style: { ...PLAIN, size, weight: size >= LARGE ? 800 : 600, font: size >= LARGE ? given.heading : given.body, align: pinX === 0 ? 'left' : pinX === 1 ? 'right' : 'center', accent: given.accent, ...e.style },
+    style: { ...PLAIN, size, weight: size >= LARGE ? (given.headingWeight ?? 800) : 600, font: size >= LARGE ? given.heading : given.body, align: pinX === 0 ? 'left' : pinX === 1 ? 'right' : 'center', accent: given.accent, ...e.style },
   });
   const { clip, track } = ctx.clip(clipId);
   const text = clip.text!;

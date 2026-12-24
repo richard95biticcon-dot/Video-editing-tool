@@ -226,13 +226,16 @@ export const libraryCommands = [
     description: 'Changes the brand kit: name, logo, colours, fonts, tone of voice, words to avoid, spellings, website, default caption style and voice, and their podcast with its name and cover. colors are [text, background, accent]. What is made from now on takes its colours and type from it: titles, end cards, and the captions and headlines of new clips and ads.',
     input: z.object({
       name: z.string().max(200), logoAssetId: z.string().nullable(), colors: z.array(hex).min(1).max(8), headingFont: font, bodyFont: font,
+      headingWeight: z.number().int().min(100).max(900).nullable().describe('How heavy headings are: 400 is regular, 600 semibold, 700 bold, 900 black. null: each style as it is meant.'),
       tone: z.string().max(4000), avoid: z.array(z.string().max(200)).max(100),
       spellings: z.array(z.object({ heard: z.string().min(1).max(200), write: z.string().min(1).max(200) })).max(300).describe('Names the transcriber gets wrong and how to write them. Replaces the whole list.'),
       website: z.string().max(500), captionPreset: z.enum(CAPTION_PRESETS.map((p) => p.id) as [string, ...string[]]), voiceId: z.string().nullable(),
       show: z.object({ name: z.string().max(200), by: z.string().max(200), artAssetId: z.string().nullable().describe('A square picture.') }).partial().nullable().describe('Their podcast: its name, who makes it, its cover. It goes into the sound file of every episode. null: they have none.'),
     }).partial(),
-    run(ctx, { show, ...input }) {
+    run(ctx, { show, headingWeight, ...input }) {
       const was = clone(ctx.project.brand);
+      if (headingWeight) ctx.project.brand.headingWeight = headingWeight;
+      else if (headingWeight === null) delete ctx.project.brand.headingWeight;
       if (show?.artAssetId) ctx.asset(show.artAssetId);
       if (show) ctx.project.brand.show = { name: '', by: '', artAssetId: null, ...ctx.project.brand.show, ...show };
       if (show === null || Object.values(ctx.project.brand.show ?? {}).every((value) => !value)) delete ctx.project.brand.show;

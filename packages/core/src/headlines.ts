@@ -23,6 +23,8 @@ interface Colours {
   /** For letters straight on the picture. */
   white: string;
   heading: string;
+  /** How heavy the brand sets its headings, when it says so. */
+  bold: number | undefined;
 }
 
 export interface HeadlineKind {
@@ -40,22 +42,22 @@ export const HEADLINE_LOOKS: readonly HeadlineKind[] = [
   { id: 'label', name: 'Label', use: 'White, as if it was typed in the app', width: 0.8, style: () => label },
   {
     id: 'dark', name: 'Dark label', use: 'The dark colour of the brand behind every line', width: 0.8,
-    style: ({ light, dark, accent, heading }) => {
+    style: ({ light, dark, accent, heading, bold }) => {
       const fill = readable(dark, { light, dark });
-      return { font: heading, weight: 800, size: 62, lineHeight: 1.36, tracking: -8, fill, accent: contrast(accent, dark) >= 3 ? accent : fill, shadow: FLAT, box: { mode: 'line', color: dark, padX: 24, padY: 11, radius: 12 } };
+      return { font: heading, weight: bold ?? 800, size: 62, lineHeight: 1.36, tracking: -8, fill, accent: contrast(accent, dark) >= 3 ? accent : fill, shadow: FLAT, box: { mode: 'line', color: dark, padX: 24, padY: 11, radius: 12 } };
     },
   },
   {
     id: 'accent', name: 'Bright label', use: 'The accent colour of the brand behind every line', width: 0.8,
-    style: ({ light, dark, accent, heading }) => {
+    style: ({ light, dark, accent, heading, bold }) => {
       const fill = readable(accent, { light, dark });
-      return { font: heading, weight: 800, size: 62, lineHeight: 1.36, tracking: -8, fill, accent: fill, shadow: FLAT, box: { mode: 'line', color: accent, padX: 24, padY: 11, radius: 12 } };
+      return { font: heading, weight: bold ?? 800, size: 62, lineHeight: 1.36, tracking: -8, fill, accent: fill, shadow: FLAT, box: { mode: 'line', color: accent, padX: 24, padY: 11, radius: 12 } };
     },
   },
   {
     id: 'card', name: 'Card', use: 'All lines on one light card', width: 0.8,
-    style: ({ light, dark, accent, heading }) => ({
-      font: heading, weight: 800, size: 64, lineHeight: 1.14, tracking: -8, fill: readable(light, { light, dark }), accent: shadeOn(accent, light, 3),
+    style: ({ light, dark, accent, heading, bold }) => ({
+      font: heading, weight: bold ?? 800, size: 64, lineHeight: 1.14, tracking: -8, fill: readable(light, { light, dark }), accent: shadeOn(accent, light, 3),
       shadow: { enabled: true, color: '#00000059', blur: 44, x: 0, y: 14 }, box: { mode: 'block', color: light, padX: 42, padY: 30, radius: 26 },
     }),
   },
@@ -75,13 +77,13 @@ export const HEADLINE_LOOKS: readonly HeadlineKind[] = [
 
 const coloursOf = (brand: BrandKit): Colours => {
   const { light, dark, accent } = tonesOfBrand(brand);
-  return { light, dark, accent, white: whiteOf(light), heading: brand.headingFont };
+  return { light, dark, accent, white: whiteOf(light), heading: brand.headingFont, bold: brand.headingWeight };
 };
 
 /** Whether the brand kit has colours, or a font for headings, that somebody chose. */
 export function brandHasLook(brand: BrandKit): boolean {
   const plain = emptyBrand();
-  return brand.headingFont !== plain.headingFont || plain.colors.some((color, i) => (brand.colors[i] ?? color).slice(0, 7) !== color);
+  return brand.headingFont !== plain.headingFont || brand.headingWeight !== undefined || plain.colors.some((color, i) => (brand.colors[i] ?? color).slice(0, 7) !== color);
 }
 
 /** The look a headline has until somebody chooses one: in the colours of the brand as soon as it has some. */
