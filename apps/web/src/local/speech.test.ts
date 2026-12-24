@@ -31,6 +31,13 @@ describe('putting together', () => {
     expect(words).toEqual([{ text: 'Hello,', start: 100.2, end: 100.6 }, { text: 'world', start: 100.6, end: 101 }, { text: 'again', start: 101.1, end: 101.4 }].map((w) => ({ ...w, start: expect.closeTo(w.start, 5), end: expect.closeTo(w.end, 5) })));
   });
 
+  it('keeps a word with a hyphen in one piece, and the words of a language without spaces apart', () => {
+    const samples = new Float32Array(4 * RATE).fill(0.1);
+    const heard = (...texts: string[]) => wordsOf({ start: 10, samples, words: texts.map((text, i) => ({ text, timestamp: [i * 0.4, (i + 1) * 0.4] as [number, number] })) });
+    expect(heard(' A', ' T', '-shirt', ' for', ' $1', ',290').map((w) => [w.text, w.start, w.end])).toEqual([['A', 10, 10.4], ['T-shirt', 10.4, 11.2], ['for', 11.2, 11.6], ['$1,290', 11.6, 12.4]]);
+    expect(heard('今日', 'は', '寒い').map((w) => w.text)).toEqual(['今日', 'は', '寒い']);
+  });
+
   it('gives every token its own moment, not that of the next one', () => {
     // Three tokens that were given, then: beginning, "ask", "not", "what", end.
     const late = Float32Array.from([0, 0, 0, 0, 2, 4, 5, 5]);

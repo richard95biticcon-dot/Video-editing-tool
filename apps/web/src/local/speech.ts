@@ -104,7 +104,11 @@ export function wordsOf({ start, samples, words }: Heard): TranscriptWord[] {
   const length = samples.length / RATE;
   const heard = hearing(samples);
   const said: TranscriptWord[] = [];
-  for (const { text, timestamp: [from, to] } of words) {
+  // Most languages put a space before a word, and so does the model. What then comes without one is the rest of a word: "T" and "-shirt".
+  const alone = ({ text }: Heard['words'][number]) => /^\s/.test(text);
+  const spaced = words.filter(alone).length > words.length / 2;
+  for (const word of words) {
+    const { text, timestamp: [from, to] } = word;
     const clean = text.trim();
     if (!clean || /^[[(♪].*[\])♪]$/.test(clean)) continue;
     const last = said.at(-1);
@@ -115,7 +119,8 @@ export function wordsOf({ start, samples, words }: Heard): TranscriptWord[] {
     }
     const earliest = Math.min(length, Math.max(last ? last.end - start : 0, from));
     const [begin, end] = heard(earliest, Math.min(length, Math.max(earliest + 0.02, to ?? earliest + 0.3)));
-    if (end > begin) said.push({ text: clean, start: start + begin, end: start + end });
+    if (last && spaced && !alone(word)) Object.assign(last, { text: last.text + clean, end: Math.max(last.end, start + end) });
+    else if (end > begin) said.push({ text: clean, start: start + begin, end: start + end });
   }
   const whole = said.map((w) => w.text).join(' ');
   if (INVENTED.test(whole)) {
