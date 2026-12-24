@@ -92,10 +92,13 @@ describe('another line in the place of one', () => {
     expect(clipEnd(next!)).toBe(clipEnd(voice));
 
     // The line before the cut: the picture of it still goes on for a moment when the next one is heard already.
-    swap([shot!.id]);
+    e.run('swap_line', { clipIds: [shot!.id], line: { assetId: 'hook', from: 0, to: 2 } });
     const [first, second] = main();
-    expect([first!.assetId, lead(), second!.start]).toEqual(['other', 6, clipEnd(first!)]);
+    expect([first!.assetId, lead(), second!.start]).toEqual(['hook', 6, clipEnd(first!)]);
     expect(clipEnd(first!) - clipEnd(e.track('voice').clips[0]!)).toBe(6);
+    // Of one recording it does not, because nobody can say two things at once.
+    swap([first!.id]);
+    expect([main()[0]!.assetId, lead(), main()[1]!.start]).toEqual(['other', 0, clipEnd(main()[0]!)]);
   });
 
   it('leaves another picture that was put over a part of the line there', () => {
@@ -148,6 +151,20 @@ describe('a line that a recorder took down beside the cameras', () => {
     expect(shots()[1]![0]).toBe('tom');
     expect(sound().map(inStep)).toEqual([true, true, true, true]);
     expect(e.track('main').clips.every((c, i, all) => c.start === (i ? clipEnd(all[i - 1]!) : 0))).toBe(true);
+  });
+
+  it('is not heard before its picture where the same camera was seen already', () => {
+    e.run('voice_first', { seconds: 0.4 });
+    const early = () => sound().map((c, i) => e.track('main').clips[i]!.start - c.start);
+    expect(early()[1]).toBeGreaterThan(5);
+    swap(sound()[0]!, 5, 6);
+    expect(shots().slice(0, 2).map(([camera]) => camera)).toEqual(['ruth', 'ruth']);
+    expect(early().slice(0, 2)).toEqual([0, 0]);
+    expect(sound().map(inStep)).toEqual([true, true, true, true]);
+    // Back with Tom in front of her she can be heard first again.
+    swap(sound()[0]!, 0, 3);
+    e.run('voice_first', { seconds: 0.4 });
+    expect(early()[1]).toBeGreaterThan(5);
   });
 
   it('changes the camera where somebody else goes on', () => {

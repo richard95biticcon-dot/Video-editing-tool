@@ -17,6 +17,7 @@ import { showOther } from './cameras';
 import { command, CommandError, type CommandContext } from './define';
 import { frameOthers } from './framing';
 import { recordAgain } from './repair';
+import { neverTwice } from './voiceFirst';
 
 /** Those of these clips in which somebody is heard, on one track and in their order. A sound that was taken off its picture speaks for it. */
 export function saidBy(project: Pick<Project, 'assets'>, seq: Sequence, clipIds: readonly string[]): ClipLocation[] {
@@ -161,6 +162,7 @@ export const swapLineCommands = [
       if (!shots.length) for (const run of pictures) showWith(ctx, run, clone(clip), asset, now);
       const middle = shots.length ? showCameras(ctx, pictures, clip, shots, now) : [];
       for (const seat of seats) seat();
+      if (pictures.length === 1) neverTwice(ctx, pictures.flatMap(({ picture, after }) => [picture.id, ...(after ? [after.id] : [])]));
       lookFor(ctx, middle);
       return { ...ctx.describe(clip.id), longerBy, ...(middle.length ? { inTheMiddle: middle } : {}) };
     },

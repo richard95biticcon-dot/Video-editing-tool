@@ -57,19 +57,24 @@ export function letVoicesLead(ctx: CommandContext, seconds: number, only?: reado
   return { cuts: found.length, sooner };
 }
 
-/** Lets every picture that comes after its sound come together with it again. */
-function backTogether(ctx: CommandContext, only?: readonly string[]): number {
+/** Lets every picture that comes after its sound come together with it again, at cuts between two cameras or at those where `sameCamera` goes on. */
+function backTogether(ctx: CommandContext, only?: readonly string[], sameCamera = false): number {
   const project = isDraft(ctx.project) ? current(ctx.project) : ctx.project;
   const seq = project.sequences[ctx.seq.id]!;
   const moves = seq.tracks.filter((t) => t.kind === 'video' && ctx.canEdit(t)).flatMap(({ clips }) => clips.flatMap((after, i) => {
     const before = clips[i - 1];
-    if (!before || clipEnd(before) !== after.start || (only && !only.includes(after.id)) || recordingOf(project.assets, before) === recordingOf(project.assets, after)) return [];
+    if (!before || clipEnd(before) !== after.start || (only && !only.includes(after.id)) || (recordingOf(project.assets, before) === recordingOf(project.assets, after)) !== sameCamera) return [];
     // What is heard before a word was cut out in front of the picture was never seen with it.
     const own = Math.min(...heardWith(project, seq, after).flatMap(({ clip }) => (clip.start < clipEnd(after) && clipEnd(clip) > after.start ? [clip.start] : [])));
     return own < after.start && own > before.start ? [{ before, after, to: own }] : [];
   }));
   show(ctx, moves);
   return moves.length;
+}
+
+/** Where these shots go on with the camera before them, whoever it shows cannot be heard before their picture comes: they would say two things at once. */
+export function neverTwice(ctx: CommandContext, shots: readonly string[]): void {
+  backTogether(ctx, shots, true);
 }
 
 export const voiceFirstCommands = [
