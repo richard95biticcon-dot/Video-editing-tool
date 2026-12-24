@@ -236,6 +236,29 @@ describe('linking', () => {
     expect(existsSync(join(root, 'a.mp4'))).toBe(true);
   });
 
+  it('leaves out what a Mac keeps in folders that look like one file, and says what is only in iCloud', async () => {
+    const root = at('Pictures', 'x').slice(0, -2);
+    for (const name of ['Photos Library.photoslibrary/originals/0/A1.mp4', 'Holiday.app/clip.mp4', 'Editor.app/Contents/Resources/logo.mp4', 'Editor.app/Contents/Info.plist']) {
+      mkdirSync(dirname(join(root, name)), { recursive: true });
+      writeFileSync(join(root, name), name.endsWith('plist') ? '<plist/>' : readFileSync(film));
+    }
+    writeFileSync(join(root, '.IMG_0001.MOV.icloud'), 'bplist00');
+    const { assets, skipped } = await services.intake.link(projectId, root);
+    // A folder that is only named like a program is a folder.
+    expect(assets.map((a) => a.name)).toEqual(['clip.mp4']);
+    expect(Object.fromEntries(skipped.map((s) => [s.name, s.reason]))).toEqual({
+      'Photos Library.photoslibrary': expect.stringMatching(/^This is the library of the Photos app\..+Export\.$/),
+      'Editor.app': 'This is a program, not media.',
+      'IMG_0001.MOV': expect.stringMatching(/^This file is only in iCloud\..+downloaded\.$/),
+    });
+    expect(await services.intake.link(projectId, join(root, 'Photos Library.photoslibrary'))).toMatchObject({ assets: [], skipped: [{ name: 'Photos Library.photoslibrary' }] });
+    // Final Cut keeps the media of a timeline in its library, and a timeline may miss it.
+    mkdirSync(join(root, 'Shop.fcpbundle/Original Media'), { recursive: true });
+    writeFileSync(join(root, 'Shop.fcpbundle/Original Media/Take 1.mp4'), readFileSync(film));
+    expect((await services.intake.look({ folder: root, names: ['Take 1.mp4'] })).files.map((f) => f.name)).toEqual(['Take 1.mp4']);
+    await settled();
+  });
+
   it('notices when a file has gone, come back or changed', async () => {
     const path = at('mine', 'talk.mp4');
     writeFileSync(path, readFileSync(film));

@@ -239,7 +239,7 @@ function image(video: VideoFacts, still: Pick<Still, 'format' | 'demuxer'>): Fac
 async function describe(ffmpeg: Ffmpeg, path: string, s: Stream, still: Still | undefined): Promise<VideoFacts> {
   const pixels = s.pix_fmt ?? '';
   const { decoders } = (await ffmpeg.info()) ?? {};
-  if (decoders && !decoders.has(s.codec_name!)) throw unsupported(`The ffmpeg on this computer cannot read ${NAMES[s.codec_name!] ?? s.codec_name}.`, `Install a full build of ffmpeg ("npm run doctor" shows how), or save the file as ${still ? 'PNG or JPEG' : 'MP4'}.`);
+  if (decoders && !decoders.has(s.codec_name!)) throw unsupported(`The ffmpeg on this computer cannot read ${NAMES[s.codec_name!] ?? s.codec_name}.`, still?.format === 'svg' ? 'Drop the file into the library: the browser makes a picture of it then. Or save it as PNG.' : `Install a full build of ffmpeg ("npm run doctor" shows how), or save the file as ${still ? 'PNG or JPEG' : 'MP4'}.`);
   if (!s.width || !s.height || !pixels) throw unsupported('The size of the picture could not be read, so the file is probably damaged.', 'Try to play it in another player. If it plays there, convert it to MP4 and import that.');
   if (s.width * s.height > MAX_PIXELS) throw unsupported(`This picture is too large (${s.width} x ${s.height}).`, 'Make it at most 16000 pixels wide and high.');
   const avif = still?.format === 'avif' ? await readPhoto(path) : null;

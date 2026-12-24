@@ -6,11 +6,14 @@ vi.hoisted(() => {
   Object.assign(globalThis, { window: globalThis, addEventListener() {}, document: { hidden: false, addEventListener() {} }, location: { pathname: '/', search: '' }, history: { pushState() {}, replaceState() {} } });
 });
 vi.mock('../lib/events', () => ({ onServerEvent() {}, tellServer() {}, connect() {} }));
+/** What the browser makes of a drawing. There is none here to draw it. */
+const drawn = vi.hoisted(() => ({ picture: null as File | null }));
+vi.mock('../lib/svg', async (original) => ({ ...(await original<typeof import('../lib/svg')>()), pictureOf: async () => drawn.picture }));
 
 const { api, ApiFailure, offline } = await import('../lib/api');
 const { useApp } = await import('./app');
 const { useProjectStore } = await import('./project');
-const { dismissUpload, giveTranscript, importFiles, useUploads } = await import('./uploads');
+const { dismissUpload, filesFromDrop, giveTranscript, importFiles, useUploads } = await import('./uploads');
 
 const file = (name: string) => ({ file: new File(['sound and picture'], name) });
 const arrived = (name: string) => ({ assets: [makeAsset({ id: `ast_${name}`, kind: 'video', name })], bins: [], skipped: [] });
@@ -113,4 +116,38 @@ it('lets nobody wait for a file that was given up', async () => {
   await failed();
   dismissUpload(useUploads.getState().items[0]!.id);
   expect(await made).toEqual([]);
+});
+
+it('leaves the library of the Photos app out, and says once how to get at the pictures', async () => {
+  const send = vi.spyOn(api, 'upload').mockImplementation((_, __, name) => Promise.resolve(arrived(name)));
+  const inside = (name: string, path: string) => ({ ...file(name), path });
+  const made = await importFiles([
+    inside('beach.mp4', 'Pictures'), inside('A1.jpeg', 'Pictures/Photos Library.photoslibrary/originals/0'), inside('A1_4.jpeg', 'Pictures/Photos Library.photoslibrary/resources/derivatives/0'), inside('.DS_Store', 'Pictures/Photos Library.photoslibrary'),
+  ]);
+  expect(made.map((a) => a.name)).toEqual(['beach.mp4']);
+  expect(send).toHaveBeenCalledTimes(1);
+  expect(useApp.getState().toasts.map((t) => [t.title, t.detail])).toEqual([['"Photos Library.photoslibrary" was left out.', expect.stringMatching(/^This is the library of the Photos app\. .+Export\.$/)]]);
+});
+
+it('does not read what lies in such a library when it is dropped', async () => {
+  const read = vi.fn();
+  const folder = (name: string, children: object[]) => ({ isFile: false, isDirectory: true, name, createReader: () => ({ readEntries: (done: (batch: object[]) => void) => done(children.splice(0)) }) });
+  const entry = folder('Pictures', [{ isFile: true, isDirectory: false, name: 'beach.mp4', file: (done: (f: File) => void) => done(file('beach.mp4').file) }, { ...folder('Photos Library.photoslibrary', []), createReader: read }]);
+  const found = await filesFromDrop({ items: [{ kind: 'file', webkitGetAsEntry: () => entry }], files: [] } as unknown as DataTransfer);
+  expect(found.map((f) => [f.file.name, f.path])).toEqual([['beach.mp4', 'Pictures'], ['Photos Library.photoslibrary', 'Pictures/Photos Library.photoslibrary']]);
+  expect(read).not.toHaveBeenCalled();
+});
+
+it('sends a logo as a picture when the ffmpeg of this computer cannot read drawings', async () => {
+  const reason = 'The ffmpeg on this computer cannot read SVG drawings.';
+  const send = vi.spyOn(api, 'upload').mockImplementation(async (_, __, name) => (name.endsWith('.svg') ? { assets: [], bins: [], skipped: [{ name, reason }] } : arrived(name)));
+  drawn.picture = new File(['pixels'], 'logo.png', { type: 'image/png' });
+  expect((await importFiles([file('logo.svg')], { role: 'logo' })).map((a) => a.name)).toEqual(['logo.png']);
+  expect(send.mock.calls.map(([, , name, options]) => [name, options?.role])).toEqual([['logo.svg', 'logo'], ['logo.png', 'logo']]);
+  expect(useApp.getState().toasts).toEqual([]);
+
+  // Nobody can read this one, so what the server said is what counts.
+  drawn.picture = null;
+  expect(await importFiles([file('damaged.svg')])).toEqual([]);
+  expect(useApp.getState().toasts.map((t) => [t.title, t.detail])).toEqual([['"damaged.svg" was left out.', reason]]);
 });

@@ -7,7 +7,8 @@ It is being built. `docs/STATUS.md` says what works today.
 
 ## Set up on a Mac
 
-You need [Node](https://nodejs.org) 22.12 or newer. `npm run doctor` says what is missing.
+You need [Node](https://nodejs.org) 22.12 or newer, and Chrome or Edge. `npm run doctor` says what is missing. Put the folder somewhere iCloud does not copy,
+your home folder for example: videos and their working copies are large.
 
 ```bash
 git clone --branch claude/intelligent-noether-oa1kpq https://github.com/richard95biticcon-dot/video-editing-tool.git
@@ -21,7 +22,9 @@ cd video-editing-tool && npm install
 npm start
 ```
 
-Then open http://127.0.0.1:4317 in Chrome. ffmpeg is included; if you have Homebrew, `brew install ffmpeg` gives a newer one, which is used when present.
+It opens by itself, in Chrome or a relative of it when there is one, at http://127.0.0.1:4317. It was not tried in Safari or Firefox. ffmpeg is included; if you
+have Homebrew, `brew install ffmpeg` gives a newer one, which is used when present. When the Mac asks whether the Terminal may use a folder or a drive, say yes, or
+the files in it cannot be read.
 
 ## Keys
 

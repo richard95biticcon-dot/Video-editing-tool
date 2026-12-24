@@ -8,11 +8,12 @@ import { timelineIn } from '../foreign/store';
 import { api } from '../lib/api';
 import { onServerEvent } from '../lib/events';
 import { hasFiles } from '../lib/drag';
+import { fitting } from '../lib/platform';
 import { FIRST_MODE, go, projectPath } from '../lib/router';
 import { openPack } from '../pack/open';
 import { useLoadedShelf } from '../shelf/store';
 import { Logo } from '../shell/Logo';
-import { openSettings, showError, useApp } from '../state/app';
+import { openSettings, showError, toast, useApp } from '../state/app';
 import { useProjectStore } from '../state/project';
 import { importFiles, type PickedFile } from '../state/uploads';
 import { Button, Spinner } from '../ui';
@@ -44,6 +45,18 @@ async function start(kind: ProjectKind, { clientId, product }: Whose, files?: Pi
     });
   });
   await importFiles(files);
+}
+
+/** `npm start` opens Chrome or one of its relatives when there is one. Whoever comes here with another browser is told. */
+function OtherBrowser() {
+  const { origin } = window.location;
+  const copy = () => navigator.clipboard.writeText(origin).then(() => toast('The address is copied.', { tone: 'ok', detail: 'Paste it into Chrome or Edge.' }), () => toast('The address could not be copied.', { detail: `Type it into Chrome or Edge: ${origin}` }));
+  return (
+    <div className={css.notice} data-tone="warn">
+      <p><strong>Open {APP_NAME} in Chrome or Edge.</strong> It plays and exports with what those can do, and was not tried in this browser. Your projects are the same there.</p>
+      <Button onClick={() => void copy()}>Copy the address</Button>
+    </div>
+  );
 }
 
 export function Home() {
@@ -91,6 +104,7 @@ export function Home() {
         <Button variant="ghost" icon={<Settings size={15} />} onClick={() => openSettings('keys')}>Settings and keys</Button>
       </header>
       <main>
+        {!fitting && <OtherBrowser />}
         <Clients clients={clients} projects={projects ?? []} of={of} />
         {client ? <ClientHead client={client} projects={projects ?? []} items={mine} /> : <h1>What are you making?</h1>}
         <Starts busy={busy} clientId={client?.id} onStart={begin} />

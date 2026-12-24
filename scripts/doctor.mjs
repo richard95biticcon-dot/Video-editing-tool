@@ -1,6 +1,7 @@
 /** npm run doctor: looks for whatever could keep Cutroom from working and says how to fix it. */
 import { mkdirSync, readFileSync, rmSync, statfsSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
+import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { INSTALL_FFMPEG, INSTALL_NODE, NODE_WANTED, forThisSystem, loadServer, nodeIsNewEnough, packagesAreInstalled } from './lib.mjs';
 
@@ -45,6 +46,9 @@ async function checkFfmpeg({ ffmpeg, ffprobe }) {
   if (!needed.length && !nice.length) ok('ffmpeg has every encoder, decoder and filter that is used');
 }
 
+/** iCloud copies the desktop and the documents of many Macs, and takes files off the disk when it is full. */
+const mayBeInCloud = (folder) => process.platform === 'darwin' && ['Desktop', 'Documents', 'Library/Mobile Documents'].some((name) => `${folder}/`.startsWith(`${join(homedir(), name)}/`));
+
 function checkFolder(folder) {
   const test = join(folder, `.doctor-${process.pid}`);
   try {
@@ -56,6 +60,7 @@ function checkFolder(folder) {
   } catch (error) {
     return problem(`Cutroom cannot write to ${folder} (${error.message}).`, `Give yourself access to that folder, or choose another one with CUTROOM_DATA, for example: ${forThisSystem({ mac: 'CUTROOM_DATA=~/Movies/Cutroom npm start', linux: 'CUTROOM_DATA=~/Videos/cutroom npm start', windows: 'set CUTROOM_DATA=D:\\Cutroom && npm start' })}`);
   }
+  if (mayBeInCloud(folder)) note('iCloud may keep a copy of that folder, and videos would fill it up.', 'If iCloud Drive holds your Desktop and Documents, move this folder out of them, for example into your home folder.');
   const { bavail, bsize } = statfsSync(folder);
   const free = (bavail * bsize) / GB;
   const text = `${free.toFixed(free < 10 ? 1 : 0)} GB free on that disk`;

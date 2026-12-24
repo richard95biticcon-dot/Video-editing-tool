@@ -43,8 +43,9 @@ export const ACTIONS: readonly KeyAction[] = [
     ['frames-on', 'shift+right', 'Ten frames forward', 'step jump'],
     ['cut-back', 'up', 'Previous cut', 'edit point go to'],
     ['cut-on', 'down', 'Next cut', 'edit point go to'],
-    ['start', 'home', 'Go to the start', 'beginning first'],
-    ['end', 'end', 'Go to the end', 'last'],
+    // A MacBook has no Home and End, and Command with an arrow would leave the page there.
+    ['start', 'home mod+left', 'Go to the start', 'beginning first'],
+    ['end', 'end mod+right', 'Go to the end', 'last'],
     ['loop', 'shift+l', 'Loop on or off', 'repeat', { places: ['timeline'] }],
   ]),
   ...table('edit', 'Cut', ['timeline'], [

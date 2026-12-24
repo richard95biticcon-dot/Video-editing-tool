@@ -1,5 +1,5 @@
 /** Finds ffmpeg and ffprobe: FFMPEG_PATH, then PATH, then the copy that came with npm install. */
-import { accessSync, constants, statSync } from 'node:fs';
+import { accessSync, chmodSync, constants, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { delimiter, dirname, join } from 'node:path';
 
@@ -19,10 +19,15 @@ function runnable(path: string): string | null {
 /** Accepts the program itself or the folder it is in, because people set FFMPEG_PATH to either. */
 const from = (path: string | undefined, name: string): string | null => (path ? (runnable(path) ?? runnable(join(path, WINDOWS ? `${name}.exe` : name))) : null);
 
+/** The programs for a Mac come without the right to be started. A script of their package gives it to them, and npm does not run such scripts everywhere. */
+export function unlocked(path: string): string | null {
+  if (!runnable(path)) chmodSync(path, 0o755);
+  return runnable(path);
+}
+
 function bundled(name: 'ffmpeg' | 'ffprobe'): string | null {
   try {
-    const { path } = createRequire(import.meta.url)(`@${name}-installer/${name}`) as { path: string };
-    return runnable(path);
+    return unlocked((createRequire(import.meta.url)(`@${name}-installer/${name}`) as { path: string }).path);
   } catch {
     return null; // not installed, or no build for this system
   }

@@ -19,8 +19,18 @@ const PLACES: Record<string, string> = { BracketLeft: '[', BracketRight: ']', Co
 
 const plain = ({ altKey, code }: KeyboardEvent): string | undefined => (altKey ? (/^Key[A-Z]$/.test(code) ? code.slice(3).toLowerCase() : /^Digit\d$/.test(code) ? code.slice(5) : mac ? PLACES[code] : undefined) : undefined);
 
+/**
+ * Many keyboards outside of America have [ ] { } and \ behind Option: "[" is Option+5 on a German Mac. Then the character is
+ * what was meant. In America Option writes none of these, so nothing is lost there.
+ */
+const written = ({ key, altKey, metaKey, ctrlKey }: KeyboardEvent): string[] => (mac && altKey && !metaKey && !ctrlKey && /^[!-/:-@[-`{-~]$/.test(key) ? [key] : []);
+
+/** What a press can mean, the likeliest first. */
+const combosOf = (event: KeyboardEvent): string[] => [...written(event), pressed(event)];
 /** "mod+shift+z". `mod` is Command on a Mac and Control elsewhere. */
-export function comboOf(event: KeyboardEvent): string {
+export const comboOf = (event: KeyboardEvent): string => combosOf(event)[0]!;
+
+function pressed(event: KeyboardEvent): string {
   const key = event.key.toLowerCase();
   const name = NAMES[key] ?? (event.code === 'Space' ? 'space' : (plain(event) ?? key));
   const parts = [];
@@ -69,8 +79,8 @@ export function listen(shortcuts: readonly Shortcut[], { first, word, unknown }:
   const letters = new Typing();
   const on = (always: boolean) => (event: KeyboardEvent) => {
     if (event.defaultPrevented || event.isComposing || recording.on) return;
-    const combo = comboOf(event);
-    const shortcut = shortcuts.find((s) => (s.always ?? actionOf(s.id)?.always ?? false) === always && keysOf(s.id).includes(combo) && (s.when?.() ?? true));
+    const combos = combosOf(event);
+    const shortcut = combos.flatMap((combo) => shortcuts.find((s) => (s.always ?? actionOf(s.id)?.always ?? false) === always && keysOf(s.id).includes(combo) && (s.when?.() ?? true)) ?? [])[0];
     if (!always && (typing(event.target) || somethingOpen())) return;
     if (!always && word && event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
       const before = letters.noticed;
@@ -81,7 +91,7 @@ export function listen(shortcuts: readonly Shortcut[], { first, word, unknown }:
       }
       if (letters.first) first?.();
     }
-    if (!shortcut) return always ? undefined : unknown?.(combo);
+    if (!shortcut) return always ? undefined : unknown?.(combos[0]!);
     event.preventDefault();
     shortcut.run();
   };

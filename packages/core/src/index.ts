@@ -106,6 +106,7 @@ export type { FoundMedia, OpenedTimelines } from './commands/timelines';
 export * from './peaks';
 export * from './cells';
 export * from './cameraFiles';
+export * from './foreignFolders';
 export * from './cards';
 export { authorIn, ratingIn, reviewCard, reviewIn, reviewOf, type ReviewCard } from './reviews';
 export { spokenCards, spokenNumbers, type SpokenCard, type SpokenNumber } from './spoken';

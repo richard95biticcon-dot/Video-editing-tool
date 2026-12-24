@@ -1,10 +1,11 @@
 /** Getting files and whole folders into the project. */
-import { isFootage, numbered, RAW_ENDINGS, rawTwins, TWIN_LEFT, type Asset, type AssetRole, type Feed } from '@cutroom/core';
+import { foreignFolder, isFootage, numbered, RAW_ENDINGS, rawTwins, TWIN_LEFT, type Asset, type AssetRole, type Feed } from '@cutroom/core';
 import { create } from 'zustand';
 import { openTimelines, timelineIn } from '../foreign/store';
 import { api, ApiFailure, type UploadOptions } from '../lib/api';
 import { DOCS } from '../lib/docs';
 import { list, plural } from '../lib/format';
+import { isDrawing, pictureOf } from '../lib/svg';
 import { notesIn, openArrivals } from '../notes/store';
 import { isPack } from '../pack/open';
 import { showError, toast, useApp } from './app';
@@ -123,11 +124,19 @@ export async function giveTranscript(assetId: string, file: File): Promise<void>
 export async function importFiles(files: PickedFile[], { wordsFor, ...options }: ImportOptions = {}): Promise<Asset[]> {
   const projectId = getProject().id;
   const then = useProjectStore.getState();
-  const there = files.filter(({ file, path }) => !JUNK.test(file.name) && !path?.split('/').some((part) => JUNK.test(part)));
+  /** Folders of other programs, each named once however many files lie in it. */
+  const foreign = new Map<string, string>();
+  const there = files.filter(({ file, path }) => {
+    const folders = path?.split('/') ?? [];
+    if (JUNK.test(file.name) || folders.some((part) => JUNK.test(part))) return false;
+    const library = folders.find((part) => foreignFolder(part));
+    if (library) foreign.set(library, foreignFolder(library)!);
+    return !library;
+  });
   const full = ({ file, path }: PickedFile): string => `${path ?? ''}/${file.name}`;
   const twins = rawTwins(there.map(full));
   const wanted = there.filter((picked) => !twins.has(full(picked)));
-  const skipped = there.filter((picked) => twins.has(full(picked))).map(({ file }) => ({ name: file.name, reason: TWIN_LEFT }));
+  const skipped = [...[...foreign].map(([name, reason]) => ({ name, reason })), ...there.filter((picked) => twins.has(full(picked))).map(({ file }) => ({ name: file.name, reason: TWIN_LEFT }))];
   const given: { file: string; asset: Asset }[] = [];
   const results = await Promise.all(
     wanted.map(({ file, path }) => new Promise<Asset[]>((resolve) => {
@@ -163,10 +172,13 @@ export async function importFiles(files: PickedFile[], { wordsFor, ...options }:
             return;
           }
           const words = isTranscript(file.name);
-          let result = await api.upload(projectId, file, file.name, {
+          const give = (it: File) => api.upload(projectId, it, it.name, {
             ...options, ...(path ? { path } : {}), signal: abort.signal,
             onProgress: (progress) => patch(id, { progress }),
           });
+          let result = await give(file);
+          const picture = !result.assets.length && isDrawing(file) && (await pictureOf(file));
+          if (picture) result = await give(picture);
           if (words && wordsFor && wanted.length === 1 && !result.assets.length) result = { assets: [(await api.giveTranscript(projectId, wordsFor, file)).asset], bins: [], skipped: [] };
           if (words) given.push(...result.assets.map((asset) => ({ file: file.name, asset })));
           if (useProjectStore.getState().project?.id === projectId) importAssets(result.assets, result.bins);
@@ -275,8 +287,10 @@ export async function filesFromDrop(data: DataTransfer): Promise<PickedFile[]> {
       out.push(path ? { file, path } : { file });
       return;
     }
-    const reader = (entry as FileSystemDirectoryEntry).createReader();
     const here = path ? `${path}/${entry.name}` : entry.name;
+    // One file that is empty stands for all of them. Reading the library of the Photos app would take minutes, and none of it is taken.
+    if (foreignFolder(entry.name)) return void out.push({ file: new File([], entry.name), path: here });
+    const reader = (entry as FileSystemDirectoryEntry).createReader();
     // readEntries hands back at most 100 at a time.
     for (;;) {
       const batch = await new Promise<FileSystemEntry[]>((resolve, reject) => reader.readEntries(resolve, reject));

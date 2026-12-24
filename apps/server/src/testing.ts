@@ -1,7 +1,7 @@
 /** Shared by the tests: throw-away folders, small waits, and media files whose frames carry their own number. */
 import type { ServerEvent } from '@cutroom/core';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
@@ -24,7 +24,8 @@ export const inspect = <T>(args: string[]): Promise<T> => judge.probe<T>(args, {
 export function tempDir(label: string): string {
   const base = process.env.CUTROOM_TEST_TMP ?? tmpdir();
   mkdirSync(base, { recursive: true });
-  const folder = mkdtempSync(join(base, `cutroom-${label}-`));
+  // A Mac reaches this folder through a link, and the app gives real paths.
+  const folder = realpathSync(mkdtempSync(join(base, `cutroom-${label}-`)));
   afterAll(() => rmSync(folder, { recursive: true, force: true }));
   return folder;
 }

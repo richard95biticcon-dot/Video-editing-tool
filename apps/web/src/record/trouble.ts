@@ -19,7 +19,7 @@ const REASONS: Record<FeedKind, Record<string, Trouble>> = {
     NotAllowedError: say('Nothing was chosen to be recorded.', `Press the button again and pick a tab, a window or the whole screen. ${MAC('Screen & System Audio Recording')}`),
     NotFoundError: say('The browser found no screen it can record.', 'Try again, or record the screen with another program and bring the file in.'),
     NotReadableError: say('The system does not hand over this picture.', `Pick another window or the whole screen. ${MAC('Screen & System Audio Recording')}`),
-    NotSupportedError: say('This browser cannot record a screen.', 'Open Cutroom in Chrome, Edge, Firefox or Safari on a computer.'),
+    NotSupportedError: say('This browser cannot record a screen.', 'Open Cutroom in Chrome or Edge on a computer.'),
   },
 };
 // Some browsers use this name when the device exists but does not start.
@@ -46,4 +46,4 @@ export const NOT_WRITTEN = say('The recording could not be written to disk any m
 export const BROKE = say('The browser stopped recording by itself.', 'What was recorded up to here is safe. Keep it, then record the rest as a second part.');
 export const NOT_STARTED = say('The browser could not start the recording.', 'Try again. If it happens again, choose a smaller picture or another browser.');
 export const NOTHING = say('Nothing was recorded.', 'Wait until you see the picture, then try again.');
-export const NO_RECORDER = say('This browser cannot record.', 'Open Cutroom in Chrome, Edge, Firefox or Safari on a computer.');
+export const NO_RECORDER = say('This browser cannot record.', 'Open Cutroom in Chrome or Edge on a computer.');

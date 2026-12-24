@@ -1,5 +1,5 @@
 /** The ways media gets into a project: uploads, folders, links to files on this computer, addresses on the web and cut-outs. */
-import { clockTime, fileStem, isId, makeAsset, makeId, rawTwins, TIMELINE_FILES, timelineFormat, timelineName, TWIN_LEFT, type Asset, type AssetRole, type Bin, type Capability, type Cue, type FilesThere, type ImportResult, type LayerPlace, type LookBody, type MediaRights, type TimelineFile, type TranscriptWord } from '@cutroom/core';
+import { clockTime, fileStem, foreignFolder, isId, makeAsset, makeId, rawTwins, TIMELINE_FILES, timelineFormat, timelineName, TWIN_LEFT, type Asset, type AssetRole, type Bin, type Capability, type Cue, type FilesThere, type ImportResult, type LayerPlace, type LookBody, type MediaRights, type TimelineFile, type TranscriptWord } from '@cutroom/core';
 import { mkdir, readdir, readFile, realpath, rm, stat } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { basename, dirname, extname, isAbsolute, join } from 'node:path';
@@ -52,11 +52,14 @@ const FOLDER_MS = 20_000;
 const ELSEWHERE = /^(\\\\|\/\/|\/net\/)/;
 
 const SYSTEM_FILE = /^(\.DS_Store|\._.*|Thumbs\.db|ehthumbs\.db|desktop\.ini|Icon\r|\.localized|\.directory)$/i;
+/** What a Mac leaves in the place of a file that is only in iCloud: ".IMG_0001.MOV.icloud". */
+const IN_CLOUD = /^\.(.+)\.icloud$/i;
 const UNFINISHED = /^(~\$|\.~lock)|\.(tmp|part|partial|crdownload|download|opdownload)$/i;
 
 /** Why a file is left out without even looking inside. */
 function junk(name: string, path = ''): string | null {
   if (SYSTEM_FILE.test(name)) return 'This is a file the system keeps for itself, not media.';
+  if (IN_CLOUD.test(name)) return 'This file is only in iCloud. Show it in the Finder, press the cloud beside it, and bring it in when it is downloaded.';
   if (UNFINISHED.test(name)) return 'This is an unfinished or temporary file.';
   if (name.startsWith('.') || path.split(/[\\/]/).some((part) => /^\.[^./]/.test(part))) return 'This is a hidden file.';
   return null;
@@ -131,6 +134,8 @@ export class Intake {
     const start = await findPath(typed);
     const info = await stat(start).catch(() => null);
     if (!info) throw new ServerError('not_found', `There is nothing at ${start}.`, 'Check the path. You can drag a file into a terminal window to see its full path.', 404);
+    const foreign = info.isDirectory() && foreignFolder(basename(start));
+    if (foreign) return skip(tidyName(basename(start)), foreign);
     const skipped: ImportResult['skipped'] = [];
     const found = info.isDirectory() ? await walk(start, basename(start), skipped) : [{ path: start, folder: '' }];
     const timelines = new Map<string, TimelineFile>();
@@ -406,6 +411,9 @@ async function timelineAt(path: string): Promise<TimelineFile | null> {
   return timelineFormat(name, text) ? { name, text, path } : null;
 }
 
+/** On a Mac a program is a folder too, with hundreds of small pictures in it. */
+const isProgram = (path: string): Promise<boolean> => stat(join(path, 'Contents', 'Info.plist')).then(() => /\.app$/i.test(path), () => false);
+
 async function walk(root: string, folder: string, skipped: ImportResult['skipped'], { wants, until = Infinity }: { wants?: (name: string) => boolean; until?: number } = {}): Promise<{ path: string; folder: string }[]> {
   const files: { path: string; folder: string }[] = [];
   const visit = async (here: string, shown: string, depth: number): Promise<void> => {
@@ -420,7 +428,9 @@ async function walk(root: string, folder: string, skipped: ImportResult['skipped
       const reason = junk(entry.name);
       // Links are followed for files only, because a link to a folder can lead round in circles.
       const isFile = entry.isFile() || (entry.isSymbolicLink() && (await stat(path).then((s) => s.isFile(), () => false)));
-      if (reason) skipped.push({ name: entry.name, reason });
+      // Somebody who looks for a file by its name wants it wherever it is.
+      const foreign = !wants && entry.isDirectory() && (foreignFolder(entry.name) ?? ((await isProgram(path)) && 'This is a program, not media.'));
+      if (reason || foreign) skipped.push({ name: entry.name.replace(IN_CLOUD, '$1'), reason: reason || (foreign as string) });
       else if (entry.isDirectory()) {
         if (depth < 20) await visit(path, `${shown}/${entry.name}`, depth + 1);
       } else if (isFile) {
