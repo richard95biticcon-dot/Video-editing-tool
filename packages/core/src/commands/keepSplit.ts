@@ -45,7 +45,7 @@ interface Now {
 function whatIsLeft(was: Clip, now: readonly Clip[], { known, fps, newId }: Now, others: readonly Piece[]): Piece[] {
   const own = now.find((c) => c.id === was.id);
   if (!isStill(was)) {
-    const pieces = (own ?? was).assetId === was.assetId ? piecesOf(was, now, known, fps, newId) : [];
+    const pieces = (own ?? was).assetId === was.assetId ? piecesOf(now, known, fps, newId)(was) : [];
     if (pieces.length || !own) return pieces;
   }
   const cut = now.filter((c) => !known.has(c.id) && sameFile(c, was) && linkBefore(c, newId) === was.linkId);
@@ -181,7 +181,7 @@ export function watchLinked(ctx: CommandContext, seq: Sequence, before: Project,
     for (const places of groups) if (keepTogether(ctx, seq, before, places, { now, known, whole, held, alone })) now = picturesOn(seq);
     for (const ids of together) {
       const [lead, ...others] = ids.flatMap((id) => findClip(seq, id) ?? []);
-      for (const at of others) if (at.clip.linkId && at.clip.linkId === lead!.clip.linkId) putBeside(ctx, seq, lead!.clip, at);
+      for (const at of others) if (at.clip.linkId && at.clip.linkId === lead!.clip.linkId && ctx.canEdit(at.track)) putBeside(ctx, seq, lead!.clip, at);
     }
   };
 }

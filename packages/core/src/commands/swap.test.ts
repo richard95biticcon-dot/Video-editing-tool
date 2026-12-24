@@ -77,6 +77,15 @@ describe('two shots change places', () => {
     expect([heard.start, heard.duration, heard.sourceIn]).toEqual([picture.start, picture.duration, picture.sourceIn]);
   });
 
+  it('can be linked to each other, and to something else', () => {
+    const { e, ids } = shots();
+    const { clipId: title } = e.run('add_text', { text: 'Both', at: 0, duration: 3 });
+    e.run('link_clips', { clipIds: [ids[0], ids[1], title], action: 'link' });
+    e.run('swap_clips', { clipId: ids[0], withId: ids[1], keep: 'lengths' });
+    expect(row(e).slice(0, 2)).toEqual(['b 0-60 @2', 'a 60-90 @2']);
+    expect([e.clip(title).duration, checkSequence(e.seq)]).toEqual([90, []]);
+  });
+
   it('say what cannot change places', () => {
     const { e, ids } = shots(true);
     expect(() => e.run('swap_clips', { clipId: ids[0], withId: ids[0] })).toThrow('A clip cannot change places with itself.');

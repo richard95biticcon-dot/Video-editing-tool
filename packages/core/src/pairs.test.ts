@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { Editor } from './commands/testing';
+import { clipsOf, cut, film, moment, three } from './commands/testingTalk';
 import { outOfStep } from './pairs';
+import type { Clip } from './types';
 
 /** Three shots of four seconds. The sounds of those named lie on a track of their own. */
 function shots(closed: boolean, detached = [0, 1, 2]) {
@@ -117,4 +119,54 @@ it('a shot of a J cut that moves on a track without gaps is heard and seen from 
   e.run('move_clips', { clipIds: [ids[1]], to: 12, mode: 'insert' });
   const even = [[0, 120], [120, 240], [240, 360]];
   expect(layout()).toEqual({ main: even, voice: even });
+});
+
+describe('two microphones that ran beside the cameras', () => {
+  const heard = (e: Editor): Clip[] => [...clipsOf(e, 'anna'), ...clipsOf(e, 'ben')];
+  /** Where the talk began if all of it was there, by this clip. */
+  const began = (e: Editor, clip: Clip) => moment(e, clip, clip.start) - clip.start / 30;
+  /** Every sound belongs to a shot, and both come from the same moments. */
+  function inStep(e: Editor): boolean {
+    return heard(e).every((sound) => {
+      const shot = e.track('main').clips.find((c) => c.linkId === sound.linkId);
+      return shot !== undefined && Math.abs(began(e, shot) - began(e, sound)) < 1.01 / 30;
+    });
+  }
+
+  it('stay with their shot when a cut is made where they are heard already and it is not seen yet', () => {
+    const e = film();
+    cut(e);
+    const [before, shot] = e.track('main').clips.slice(3, 5) as [Clip, Clip];
+    e.run('roll_edit', { clipId: shot.id, by: 0.5, alone: true });
+    e.run('split_clip', { at: shot.start / 30 + 0.25 });
+    // The cut is in the shot before, and in both sounds of the one that comes.
+    expect(e.track('main').clips).toHaveLength(7);
+    expect(heard(e).filter((c) => c.linkId === shot.linkId).map((c) => [c.assetId, c.start - shot.start, c.duration])).toEqual([['anna', 0, 8], ['anna', 8, 112], ['ben', 0, 8], ['ben', 8, 112]]);
+    expect(inStep(e)).toBe(true);
+    // So all of it goes along when the shot does.
+    e.run('delete_clips', { clipIds: [before.id], ripple: 'all' });
+    expect(inStep(e)).toBe(true);
+  });
+
+  it('go with the shot when a sound that was cut has its picture seen for longer again', () => {
+    const e = film();
+    cut(e);
+    const [, second, third] = e.track('main').clips as [Clip, Clip, Clip];
+    e.run('roll_edit', { clipId: third.id, by: 0.5, alone: true });
+    // One second goes, over the end of a shot and the beginning of the next.
+    e.run('delete_ranges', { ranges: [{ start: 7.8, end: 8.8 }] });
+    e.run('delete_clips', { clipIds: [second.id], ripple: 'all' });
+    expect(inStep(e)).toBe(true);
+  });
+
+  it('both stay when a camera leaves the frame that has a sound of its own as well', () => {
+    const e = three([{ assetId: 'left', beside: ['right'], start: 40, end: 50 }, { assetId: 'right', start: 50, end: 54 }], ['left', 'anna']);
+    const [shot] = e.track('main').clips as [Clip];
+    e.run('hide_camera', { assetId: 'right', clipIds: [shot.id] });
+    const left = e.clip(shot.id);
+    const sounds = e.seq.tracks.flatMap((t) => (t.kind === 'audio' ? t.clips : [])).filter((c) => c.start === 0);
+    expect(sounds.map((c) => [c.assetId, c.linkId === left.linkId])).toEqual([['left', true], ['anna', true]]);
+    e.run('move_clips', { clipIds: [shot.id], mode: 'insert', by: 10 });
+    expect(sounds.map((c) => e.clip(c.id).start - e.clip(shot.id).start)).toEqual([0, 0]);
+  });
 });

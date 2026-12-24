@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { undo } from '../history';
 import { partOf } from '../pieces';
-import { pictureSize, splitOf, splitsIn } from '../splitScreen';
+import { ownShot, pictureSize, splitOf, splitsIn } from '../splitScreen';
 import { checkSequence, clipEnd } from '../timeline';
 import type { Clip } from '../types';
 import type { CommandError } from './define';
@@ -227,6 +227,50 @@ describe('cameras that share the frame', () => {
     const e = talk();
     e.run('show_camera', { assetId: 'left', clipIds: [main(e)[1]!.id] });
     expect(hint(() => e.run('split_screen', { clipIds: [main(e)[0]!.id, main(e)[1]!.id] }))).toBe('All of these show "left.mp4". One camera cannot show two moments of a talk at once. "Show another camera" with beside shows another one next to it.');
+  });
+
+  it('are cut and laid out only where all of them may be changed', () => {
+    for (const lock of ['locked', 'aiLocked'] as const) {
+      const e = three([{ assetId: 'left', beside: ['right'], start: 30, end: 40 }]);
+      const upper = splitsIn(e.project, e.seq)[0]!.parts[1]!.clip.id;
+      e.run('set_track', { trackId: e.track('main').id, [lock]: true }, { actor: 'human' });
+      const before = e.track('main').clips;
+      expect(hint(() => e.run('show_camera', { assetId: 'wide', clipIds: [upper], from: 2, to: 5, beside: true }, { actor: lock === 'locked' ? 'human' : 'ai' }))).toContain('Track "Main" is');
+      // Another camera in the place of the upper one leaves the lower one alone.
+      e.run('show_camera', { assetId: 'wide', clipIds: [upper], from: 2, to: 5 }, { actor: lock === 'locked' ? 'human' : 'ai' });
+      expect(e.track('main').clips).toEqual(before);
+    }
+  });
+
+  it('can be told apart by their sound, but a recorder beside them is that of both', () => {
+    const e = three([{ assetId: 'left', beside: ['right'], start: 30, end: 40 }, { assetId: 'right', start: 40, end: 44 }], ['left', 'anna']);
+    const [left, right] = splitsIn(e.project, e.seq)[0]!.parts.map((p) => p.clip) as [Clip, Clip];
+    const heard = (assetId: string) => e.seq.tracks.flatMap((t) => (t.kind === 'audio' ? t.clips : [])).find((c) => c.assetId === assetId)!;
+    const [own, anna] = [heard('left'), heard('anna')];
+    const names = (clip: Clip) => [...ownShot(e.project, e.seq, clip)].sort();
+    expect(names(anna)).toEqual([left.id, right.id, own.id, anna.id].sort());
+    expect([names(left), names(right)]).toEqual([[left.id], [right.id]]);
+    // What is done to the recorder is done to it, and to all that are in step with it.
+    e.run('slip_clip', { clipId: anna.id, by: 1 });
+    expect([left, right, own, anna].map((c) => Math.round((e.clip(c.id).sourceIn - c.sourceIn) * 100))).toEqual([100, 100, 100, 100]);
+    e.run('set_speed', { clipId: anna.id, speed: 1.25 });
+    expect([left, right, own, anna].map((c) => e.clip(c.id).speed)).toEqual([1.25, 1.25, 1.25, 1.25]);
+    e.run('delete_clips', { clipIds: [anna.id], ripple: 'none' });
+    expect(e.seq.tracks.flatMap((t) => t.clips.map((c) => c.assetId))).toEqual(['right', 'left', 'anna']);
+    expect(checkSequence(e.seq, e.project)).toEqual([]);
+  });
+
+  it('are shown beside shots that lie over each other too', () => {
+    const e = three([{ assetId: 'left', start: 20, end: 50 }]);
+    // Somebody laid the third camera over the first for five seconds, in step with it.
+    e.run('add_clip', { assetId: 'wide', at: 5, from: 20, to: 25, role: 'broll', part: 'picture' });
+    e.run('show_camera', { assetId: 'right', from: 0, to: 20, beside: true });
+    expect(checkSequence(e.seq, e.project)).toEqual([]);
+    expect(spans(e).sort((a, b) => Number(a[0]) - Number(b[0]))).toEqual([[0, 600, 'left right'], [150, 300, 'wide right']]);
+    inStep(e);
+    // The two that are seen lie over the two that they cover.
+    const rows = splitsIn(e.project, e.seq).map((s) => s.parts.map((p) => e.seq.tracks.findIndex((t) => t.id === p.track.id)));
+    expect(Math.max(...rows.find((r) => r.includes(0))!)).toBeLessThan(Math.min(...rows.find((r) => !r.includes(0))!));
   });
 
   it('look alike wherever they do so', () => {

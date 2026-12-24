@@ -133,6 +133,19 @@ describe('a scene from its elements', () => {
     expect(() => e.run('change_scene', { clipId, duration: 0.8 })).toThrow('"Ring" only comes after 0.8 s');
   });
 
+  it('goes to a track above when it gets longer than there is room on its own', () => {
+    const e = film();
+    const { clipId } = e.run<Made>('add_scene', { at: 0, duration: 3, elements });
+    const home = e.seq.tracks[layer(e, clipId)]!;
+    const { clipId: next } = e.run('add_text', { text: 'And then this', at: 3.5, duration: 2, trackId: home.id });
+    e.run('change_scene', { clipId, duration: 3.5 });
+    expect([layer(e, clipId), clipEnd(e.clip(clipId))]).toEqual([layer(e, next), 105]);
+    e.run('change_scene', { clipId, duration: 5 });
+    expect(clipEnd(e.clip(clipId))).toBe(150);
+    expect(layer(e, clipId)).toBeGreaterThan(layer(e, next));
+    expect([e.clip(next).start, clipEnd(e.clip(next))]).toEqual([105, 165]);
+  });
+
   it('keeps the names and the room of its pieces while somebody types on them', () => {
     const e = film();
     const { sequenceId, pieces } = e.run<Made>('add_scene', { at: 0, elements: [{ name: 'Words', text: 'Short', style: { size: 90 }, width: 0.6, height: 0.06 }] });
@@ -188,6 +201,14 @@ describe('ready scenes', () => {
       }
     });
   }
+
+  it.each(READY_SCENES)('$name can be laid into a banner', (scene) => {
+    for (const frame of [[1500, 500], [300, 600], [160, 600]] as const) {
+      const e = film([...frame]);
+      const { clipId } = add(e, scene.id);
+      expect(names(e, clipId).length).toBeGreaterThan(0);
+    }
+  });
 
   it('last as long as they need, and everything on them has come by then', () => {
     for (const scene of READY_SCENES) {

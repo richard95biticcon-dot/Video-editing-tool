@@ -1,4 +1,5 @@
 /** Maps what was said in the source files onto the timeline, which is what makes text-based editing possible. */
+import { isDraft } from 'immer';
 import { isFiller } from './captions';
 import type { Transcripts } from './commands/define';
 import { whoSpeaks } from './speakers';
@@ -28,10 +29,19 @@ export const wordsOfPart = <W extends TranscriptWord>(words: readonly W[], from:
 const EDGE = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
 const bare = (text: string): string => text.normalize('NFKC').toLowerCase().replace(EDGE, '');
 
+/** What stands before the first and behind the last letter or digit. */
+const signsOf = (text: string): [string, string] => [/^[^\p{L}\p{N}]*/u.exec(text)![0], /[^\p{L}\p{N}]*$/u.exec(text)![0]];
+
+/** What is to be written, without the signs around it that stood around the heard words as well. Those belong to the sentence. */
+function withoutSigns(write: string, heard: string): string {
+  const [[lead, tail], [was, end]] = [signsOf(write), signsOf(heard)];
+  return write.slice(lead === was ? lead.length : 0, write.length - (tail === end ? tail.length : 0));
+}
+
 /** Writes misheard names the right way. A name heard as several words becomes one entry that lasts as long as all of them. Words that are `settled` stay. */
 export function respell<W extends TranscriptWord>(words: W[], spellings: Spelling[], settled: (word: W) => boolean = () => false): W[] {
   const rules = spellings
-    .map((s) => ({ heard: s.heard.split(/\s+/).map(bare).filter(Boolean), write: s.write.trim() }))
+    .map((s) => ({ heard: s.heard.split(/\s+/).map(bare).filter(Boolean), write: withoutSigns(s.write.trim(), s.heard.trim()) }))
     .filter((r) => r.heard.length && r.write)
     .sort((a, b) => b.heard.length - a.heard.length);
   if (!rules.length) return words;
@@ -41,11 +51,10 @@ export function respell<W extends TranscriptWord>(words: W[], spellings: Spellin
     if (!rule) { out.push(words[i++]!); continue; }
     const first = words[i]!;
     const last = words[i + rule.heard.length - 1]!;
-    // Punctuation belongs to the sentence, not the name.
-    const lead = /^[^\p{L}\p{N}]*/u.exec(first.text.trim())![0];
-    const tail = /[^\p{L}\p{N}]*$/u.exec(last.text.trim())![0];
+    // Punctuation belongs to the sentence, not the name. What that brings itself, such as the sign of a price, is not written twice.
+    const [[lead], [, tail], [own, end]] = [signsOf(first.text.trim()), signsOf(last.text.trim()), signsOf(rule.write)];
     const { confidence: _, ...rest } = first;
-    out.push({ ...(rest as W), text: `${lead}${rule.write}${tail}`, end: last.end });
+    out.push({ ...(rest as W), text: `${lead.endsWith(own) ? lead.slice(0, lead.length - own.length) : lead}${rule.write}${tail.startsWith(end) ? tail.slice(end.length) : tail}`, end: last.end });
     i += rule.heard.length;
   }
   return out;
@@ -153,16 +162,30 @@ export function wordFinder<W extends TranscriptWord>(words: readonly W[]): (stre
   };
 }
 
+type Read = (stretch: Range) => (TranscriptWord & { index: number })[];
+/** Transcripts as corrected, ready to be looked into, and what they were corrected by. Sixty videos can be cut from an hour of talk. */
+const prepared = new WeakMap<readonly TranscriptWord[], { by: readonly unknown[]; find: Read }>();
+
+function readerOf(project: Pick<Project, 'fixes' | 'brand' | 'people' | 'voices'>, assetId: string, words: TranscriptWord[]): Read {
+  const by = [assetId, project.fixes, project.brand.spellings, project.people, project.voices];
+  const known = prepared.get(words);
+  if (known && by.every((part, i) => part === known.by[i])) return known.find;
+  const find = wordFinder(correctedWords(project, assetId, words));
+  // In the middle of an edit they can still change without looking like others.
+  if (by.every((part) => !isDraft(part) && Object.isFrozen(part))) prepared.set(words, { by, find });
+  return find;
+}
+
 /** Reads what one clip after the other says, in timeline seconds. A transcript is prepared once, however many clips show parts of it. */
 export function clipReader(project: Pick<Project, 'fixes' | 'brand' | 'people' | 'voices'>, fps: Sequence['fps'], transcripts: Transcripts): (clip: Clip) => TimelineWord[] {
   const rate = exactFps(fps);
-  const finders = new Map<string, (stretch: Range) => (TranscriptWord & { index: number })[]>();
+  const finders = new Map<string, Read>();
   return (clip) => {
     const { assetId } = clip;
     const heard = assetId ? transcripts[assetId]?.words : undefined;
     if (!assetId || !heard) return [];
     let find = finders.get(assetId);
-    if (!find) finders.set(assetId, (find = wordFinder(correctedWords(project, assetId, heard))));
+    if (!find) finders.set(assetId, (find = readerOf(project, assetId, heard)));
     return find({ start: clip.sourceIn, end: clip.sourceIn + sourceSpan(clip, fps) }).map((word) => ({
       ...word, clipId: clip.id, assetId,
       start: positionOfSourceTime(clip, word.start, fps) / rate,

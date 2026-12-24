@@ -2,9 +2,10 @@
  * Nobody cuts a sentence short because of a picture. When a shot goes or gets shorter while a voice on a track of its own is still speaking, the main
  * track keeps that time and a shot beside it fills it. So every later shot stays with the words it was cut to, and no line is spoken over another.
  */
-import { footageOf, mainTrack, overGap, sameClip, sameTiming, shiftOf, shotsUnder, whereNow, withPartner, type Footage } from './closed';
+import { footageOf, heardOver, mainTrack, overGap, sameClip, sameTiming, shiftOf, shotsUnder, whereNow, withPartner, type Footage } from './closed';
 import { clipEnd, handles, sourceSpan, trimHead, trimTail } from './timeline';
 import type { Asset, Clip, Sequence, Track } from './types';
+import { grouped } from './util';
 
 /** Quiet between two lines is kept up to this much when they come closer. Seconds. */
 const BREATH = 0.35;
@@ -48,11 +49,19 @@ const endOf = (clips: readonly Clip[]): number => Math.max(0, ...clips.map(clipE
 /** Only cuts between shots were moved, and the picture is as long as before. That is about the pictures, and every line stays where it is. */
 const onlyCuts = ({ was, now }: Footage): boolean => now.length === was.length && now.every((c, i) => c.id === was[i]!.id) && endOf(now) === endOf(was);
 
+/** Which shot it is that has this id, or this link, counted from the first one. The first of several. */
+type Order = Record<'ids' | 'links', ReadonlyMap<string | undefined, number>>;
+const orderOf = (shots: readonly Clip[]): Order => {
+  const last = shots.length - 1;
+  const by = (key: 'id' | 'linkId') => new Map(shots.toReversed().map((c, i) => [c[key], last - i]));
+  return { ids: by('id'), links: by('linkId') };
+};
+
 /** Where a line begins when only its pictures count. Null when none of them is left. */
-function begins(clip: Clip, film: Footage): Line | null {
-  const { was, now, known, fps } = film;
+function begins(clip: Clip, film: Footage, order: Order, linkedTo: ReadonlyMap<string | undefined, readonly Clip[]>): Line | null {
+  const { was, now, shots: left, fps } = film;
   const by = withPartner(clip, film);
-  if (by !== undefined) return { clip, at: clip.start + by, index: now.findIndex((c) => c.linkId === clip.linkId), shots: was.filter((c) => c.linkId === clip.linkId), linked: true };
+  if (by !== undefined) return { clip, at: clip.start + by, index: order.links.get(clip.linkId) ?? -1, shots: linkedTo.get(clip.linkId) ?? [], linked: true };
   const line = { clip, linked: false };
   if (clip.start >= endOf(was)) return { ...line, at: clip.start + endOf(now) - endOf(was), index: now.length, shots: [] };
   const shots = shotsUnder(clip, was, fps);
@@ -60,21 +69,21 @@ function begins(clip: Clip, film: Footage): Line | null {
     const at = clip.start + (film.gaps ? overGap(clip, film) : 0);
     return { ...line, at, index: now.filter((c) => clipEnd(c) <= at).length, shots };
   }
-  const left = shots.map((shot) => now.findIndex((c) => c.id === shot.id)).filter((i) => i >= 0);
-  if (!left.length) return null;
+  const places = shots.flatMap((shot) => order.ids.get(shot.id) ?? []);
+  if (!places.length) return null;
   // Shots under one line can change places without the line going anywhere. Taken apart, it goes with the one it begins over.
-  const index = Math.max(...left) - Math.min(...left) === left.length - 1 ? Math.min(...left) : left[0]!;
+  const index = Math.max(...places) - Math.min(...places) === places.length - 1 ? Math.min(...places) : places[0]!;
   const [first, home] = [shots[0]!, now[index]!];
   const after = clip.start - first.start;
   if (home.id === first.id) {
     const frame = Math.max(first.start, clip.start);
     // The moment it began at may be cut off. Its shot is still there, and so is the time that passed before somebody spoke.
-    const at = clip.start + (whereNow(first, frame, now, known, fps) ?? frame + home.start - first.start) - frame;
+    const at = clip.start + (whereNow(first, frame, film) ?? frame + home.start - first.start) - frame;
     return { ...line, at: Math.max(0, at), index, shots };
   }
-  if (!now.some((c) => c.id === first.id)) return { ...line, at: Math.max(0, home.start + Math.min(after, Math.round(BREATH * fps))), index, shots };
+  if (!left.has(first.id)) return { ...line, at: Math.max(0, home.start + Math.min(after, Math.round(BREATH * fps))), index, shots };
   const at = home.start + after;
-  return { ...line, at, index: Math.min(Math.max(...left), Math.max(index, now.findIndex((c) => clipEnd(c) > at))), shots };
+  return { ...line, at, index: Math.min(Math.max(...places), Math.max(index, now.findIndex((c) => clipEnd(c) > at))), shots };
 }
 
 /** At which ends an edit took something off a shot: it was trimmed there, or the piece that had been split off there went. */
@@ -108,17 +117,19 @@ export function waitForVoice(seq: Sequence, before: Sequence, { assets, canEdit,
   const { was, now, fps } = film;
   if (sameTiming(now, was)) return null;
   const cutsAlone = onlyCuts(film);
+  const ofOthers = heardOver(seq, before);
+  const [order, linkedTo] = [orderOf(now), grouped(was, (c) => c.linkId)];
   const lines: Spoken[] = [];
   for (const track of voices) {
     const known = new Map(before.tracks.find((t) => t.id === track.id)?.clips.map((c) => [c.id, c]));
     for (const clip of track.clips) {
       const own = known.get(clip.id);
       const same = !!own && sameClip(own, clip);
-      if (!same && cutsAlone) continue;
+      if ((!same && cutsAlone) || ofOthers(clip)) continue;
       // The sound of a shot is trimmed with it. That is no line somebody placed: it counts as if it had always been this long.
       const by = same ? 0 : own && withPartner(own, film) !== undefined ? shiftOf(own, clip, fps) : undefined;
       if (by === undefined) return null;
-      const line = clip.enabled ? begins(same ? own : { ...clip, start: clip.start - by }, film) : null;
+      const line = clip.enabled ? begins(same ? own : { ...clip, start: clip.start - by }, film, order, linkedTo) : null;
       if (line) lines.push({ ...line, ended: clipEnd(own!) });
     }
   }
@@ -166,10 +177,11 @@ export function waitForVoice(seq: Sequence, before: Sequence, { assets, canEdit,
     late += seq.closedUp ? by - hole : by;
   };
 
+  const thatWas = new Map(was.map((c) => [c.id, c]));
   /** A shot stays with the words it was cut to, one in which somebody talks lets the voice finish, and the picture does not end before it. */
   const hold = (index: number) => {
     const shot = main.clips[index];
-    const own = shot && was.find((c) => c.id === shot.id);
+    const own = shot && thatWas.get(shot.id);
     if (shot && !own) return;
     const [cut, start] = own ? [own.start, shot.start] : [endOf(was), endOf(main.clips)];
     /** Nobody changed the order of the shots that are left under a line. */
@@ -192,11 +204,12 @@ export function waitForVoice(seq: Sequence, before: Sequence, { assets, canEdit,
     if (holder) wait(index, need, holder);
   };
 
+  const beginning = grouped(lines, (line) => line.index);
+  const ends = (p: (typeof placed)[number]) => p.at + p.line.clip.duration;
+  let last: (typeof placed)[number] | undefined;
   for (let index = 0; index <= main.clips.length; index++) {
     hold(index);
-    for (const line of lines.filter((l) => l.index === index)) {
-      const ends = (p: (typeof placed)[number]) => p.at + p.line.clip.duration;
-      const last = placed.reduce<(typeof placed)[number] | undefined>((best, p) => (best && ends(best) >= ends(p) ? best : p), undefined);
+    for (const line of beginning.get(index) ?? []) {
       const over = last ? clipEnd(last.line.clip) - line.clip.start : 0;
       // Two that were spoken over one another still may.
       const quiet = last && !(last.line.linked && line.linked) ? quietAfter(last.line.ended, line.clip.start) : 0;
@@ -205,13 +218,15 @@ export function waitForVoice(seq: Sequence, before: Sequence, { assets, canEdit,
       // Two lines over one shot only follow each other. It is the next shot that waits.
       if (early > 1 && last && last.line.index < index && index < main.clips.length) wait(index, early, last.line);
       const at = line.linked || early <= 1 ? line.at + late : Math.max(least, line.at + late);
-      placed.push({ line, at });
+      const now = { line, at };
+      placed.push(now);
+      if (!last || ends(now) > ends(last)) last = now;
       waited.places.set(line.clip.id, at);
       hold(index);
     }
   }
   // Whatever became of the shots, their own sound is in step with them.
-  const final = { ...film, now: main.clips };
+  const final = footageOf(before, main.clips.map((c) => ({ ...c })), film.gaps);
   for (const { clip, linked } of lines) {
     const by = linked ? withPartner(clip, final) : undefined;
     if (by !== undefined) waited.places.set(clip.id, clip.start + by);

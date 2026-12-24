@@ -1,4 +1,5 @@
 /** Words between *asterisks* have the accent colour. Here they are found as they read, and what comes in their place leaves the stars in pairs. */
+import { UNSPACED } from './captions';
 
 /** As the letters are drawn, see raster/layout.ts in the engine: a star without a partner is a star. */
 const PAIR = /\*(?=\S)([^*]*[^*\s])\*/g;
@@ -14,8 +15,16 @@ const starred = (text: string): string => text.replace(/\u0001(\s*)([^\u0001\u00
 /** What a person reads. */
 export const unstarred = (text: string): string => bare(marked(text));
 
-/** A web address, a mail address or the name of an account. */
-const ADDRESS = /(?:https?:\/\/|www\.)[^\s\u0001\u0002]+|[\p{L}\p{N}._%+-]*@[\p{L}\p{N}._-]+|[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.\p{L}{2,}(?:\/[^\s\u0001\u0002]*)?/giu;
+const HANGUL = /[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]/;
+/** A letter or a digit of a script that has spaces between its words. Only beside one of those does a word have to end. */
+const LETTER = `(?!${UNSPACED.source})[\\p{L}\\p{N}]`;
+
+/** A web address, a mail address or the name of an account. Where words have no spaces between them, it ends with the first of those. */
+const ADDRESS = new RegExp([
+  `(?:https?://|www\\.)(?:(?!${UNSPACED.source})[^\\s\\u0001\\u0002])+`,
+  `(?:${LETTER}|[._%+-])*@(?:${LETTER}|[._-])+`,
+  `(?:${LETTER}|-)+(?:\\.(?:${LETTER}|-)+)*\\.(?:(?!${UNSPACED.source})\\p{L}){2,}(?:/(?:(?!${UNSPACED.source})[^\\s\\u0001\\u0002])*)?`,
+].join('|'), 'giu');
 
 interface Found {
   from: number;
@@ -24,11 +33,17 @@ interface Found {
   inAddress: boolean;
 }
 
-/** These words wherever they stand by themselves in a marked text: neither inside of a longer word nor of a longer number, so not "$12" in "$12.90". */
+/**
+ * These words wherever they stand by themselves in a marked text: neither inside of a longer word nor of a longer number, so not "$12" in "$12.90". Chinese,
+ * Japanese and Thai have no spaces that would show it, and Korean joins its endings to a word, so there they are found inside of others too.
+ */
 function wholeWords(words: string, flags: string): RegExp {
   const letters = words.match(/\s+|[^]/gu)!.map((c) => (/\s/.test(c) ? '\\s+' : c === '*' ? '\\*?' : c.replace(/[.+?^${}()|[\]\\]/, '\\$&')));
-  const [before, after] = [/^\d/.test(words) ? `(?<!\\d[.,]${MARKS})` : '', /\d$/.test(words) ? `(?!${MARKS}[.,]\\d)` : ''];
-  return new RegExp(`(?<![\\p{L}\\p{N}]${MARKS})${before}${letters.join(MARKS)}(?!${MARKS}[\\p{L}\\p{N}])${after}`, flags);
+  const [first, last] = [words.replace(/^[\s*]+/, '').charAt(0), words.replace(/[\s*]+$/, '').slice(-1)];
+  const before = UNSPACED.test(first) ? '' : `(?<!${LETTER}${MARKS})`;
+  const after = UNSPACED.test(last) || HANGUL.test(last) ? '' : `(?!${MARKS}${LETTER})`;
+  const [less, more] = [/^\d/.test(words) ? `(?<!\\d[.,]${MARKS})` : '', /\d$/.test(words) ? `(?!${MARKS}[.,]\\d)` : ''];
+  return new RegExp(`${before}${less}${letters.join(MARKS)}${after}${more}`, flags);
 }
 
 /**

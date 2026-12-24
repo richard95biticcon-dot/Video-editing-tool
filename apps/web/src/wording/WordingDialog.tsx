@@ -1,7 +1,7 @@
 /** Finds a wording wherever the project says it, and writes it anew in every place that keeps its tick. */
 import { unstarred, writtenPlaces, type WrittenPlace } from '@cutroom/core';
 import { ArrowRight, AudioLines, Check, Link, Lock, SearchX, TextSearch, type LucideIcon } from 'lucide-react';
-import { Fragment, useDeferredValue, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { Fragment, useDeferredValue, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { clock, plural } from '../lib/format';
 import { showError, toast } from '../state/app';
 import { run, undo, useProject, useProjectStore } from '../state/project';
@@ -27,11 +27,15 @@ export function WordingDialog() {
   const project = useProject((p) => p);
   const transcripts = useProjectStore((s) => s.transcripts);
   const [scope, setScope] = useState<'all' | 'open'>('all');
-  const [names, setNames] = useState(false);
+  /** Words that were only misheard. It is said of them alone, and not of whatever is looked for next. */
+  const [misheard, setMisheard] = useState('');
+  const [asked, setAsked] = useState(false);
   const second = useRef<HTMLInputElement>(null);
   const id = useId();
 
   const [wanted, by] = [useDeferredValue(find.trim()), useDeferredValue(replace.trim())];
+  /** In a large project the list comes a moment later than the letters. */
+  const behind = wanted !== find.trim() || by !== replace.trim();
   const found = useMemo(() => writtenPlaces(project, wanted, transcripts, by), [project, wanted, transcripts, by]);
   const { name, id: openId } = project.sequences[project.activeSequenceId]!;
   const places = useMemo(() => (scope === 'all' ? found : found.filter((p) => p.sequenceId === openId)), [found, scope, openId]);
@@ -40,7 +44,8 @@ export function WordingDialog() {
   const [left, setLeft] = useState({ of: '', ids: NONE });
   const off = left.of === wanted ? left.ids : NONE;
   /** A name that was misheard is written in the transcript, where nothing else is. */
-  const heard = names && !!by;
+  const canBeName = !!by && /\p{L}/u.test(wanted);
+  const heard = canBeName && misheard === wanted;
   const isFixed = (p: WrittenPlace): boolean => !!p.fixed && !(heard && p.fixed === 'said');
   const free = places.filter((p) => !p.fixed);
   const chosen = free.filter((p) => !off.has(p.id));
@@ -56,10 +61,22 @@ export function WordingDialog() {
     try {
       const all = scope === 'all' && chosen.length === free.length;
       const { notes } = run('replace_words', { find: wanted, replace: by, everywhere: true, ...(all ? {} : { only: chosen.map((p) => p.id) }), remember: heard }, { strict: true });
+      setMisheard('');
       toast(`${by ? `Written as "${unstarred(by)}"` : `"${wanted}" is gone`} in ${plural(count, 'place')}.`, { tone: 'ok', ...(notes.length ? { detail: notes.join(' ') } : {}), action: { label: 'Undo', run: undo } });
     } catch (error) {
       showError(error);
     }
+  };
+  /** Only what the list shows is written, so it waits for that. */
+  const ask = () => { if (!behind) write(); else if (!by === !replace.trim()) setAsked(true); };
+  useEffect(() => {
+    if (!asked || behind) return;
+    setAsked(false);
+    if (count) write();
+  }, [asked, behind]);
+  const type = (typed: { find: string } | { replace: string }) => {
+    setAsked(false);
+    useWording.setState(typed);
   };
   const press = (next: () => void) => (event: KeyboardEvent) => {
     if (event.key !== 'Enter' || event.nativeEvent.isComposing) return;
@@ -75,20 +92,20 @@ export function WordingDialog() {
         <>
           {places.length > 0 && <span className={css.sum}>{count < places.length ? `${count} of ${plural(places.length, 'place')}` : plural(count, 'place')}</span>}
           {by || !count
-            ? <Button variant="primary" disabled={!by || !count} onClick={write}>Replace{count > 0 && ` in ${plural(count, 'place')}`}</Button>
-            : <Button onClick={write}>Take {wanted.length > 24 ? 'the words' : `"${wanted}"`} out of {plural(count, 'place')}</Button>}
+            ? <Button variant="primary" busy={asked} disabled={!by || !count} onClick={ask}>Replace{count > 0 && ` in ${plural(count, 'place')}`}</Button>
+            : <Button busy={asked} onClick={ask}>Take {wanted.length > 24 ? 'the words' : `"${wanted}"`} out of {plural(count, 'place')}</Button>}
         </>
       )}
     >
       <div className={css.fields}>
         <label htmlFor={`${id}-find`}>Find</label>
         <label htmlFor={`${id}-by`}>Replace with</label>
-        <Input id={`${id}-find`} autoFocus value={find} maxLength={200} spellCheck={false} placeholder="A price, a name, a sentence" onFocus={(e) => e.target.select()} onChange={(e) => useWording.setState({ find: e.target.value })} onKeyDown={press(() => second.current?.focus())} />
-        <Input id={`${id}-by`} ref={second} value={replace} maxLength={200} placeholder="What it says from now on" onChange={(e) => useWording.setState({ replace: e.target.value })} onKeyDown={press(() => { if (by && count) write(); })} />
+        <Input id={`${id}-find`} autoFocus value={find} maxLength={200} spellCheck={false} placeholder="A price, a name, a sentence" onFocus={(e) => e.target.select()} onChange={(e) => type({ find: e.target.value })} onKeyDown={press(() => second.current?.focus())} />
+        <Input id={`${id}-by`} ref={second} value={replace} maxLength={200} placeholder="What it says from now on" onChange={(e) => type({ replace: e.target.value })} onKeyDown={press(() => { if (replace.trim() && (behind || count)) ask(); })} />
       </div>
       <div className={css.ways}>
         <Segmented label="Where to look" value={scope} onChange={setScope} options={[{ value: 'all', label: 'Whole project' }, { value: 'open', label: 'This timeline', title: `Only "${name}"` }]} />
-        {!!by && /\p{L}/u.test(wanted) && <Toggle checked={names} onChange={setNames} label="It was only misheard" about="Corrects the transcripts too, and every new one." />}
+        {canBeName && <Toggle checked={heard} onChange={(on) => setMisheard(on ? wanted : '')} label="It was only misheard" about="Corrects the transcripts too, and every new one." />}
       </div>
       <div className={css.list}>
         {groups.map((group) => <Group key={`${group.id} ${wanted}`} group={group} open={group.sequenceId === openId} find={wanted} by={by} off={off} isFixed={isFixed} onFlip={flip} />)}

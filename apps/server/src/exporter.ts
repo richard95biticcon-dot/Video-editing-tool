@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import type { Readable } from 'node:stream';
 import type { RawData, WebSocket } from 'ws';
 import { z } from 'zod';
+import { addComment } from './comment';
 import { ServerError, type JobContext } from './contracts';
 import { notFound, toApiError } from './errors';
 import type { EventHub } from './events';
@@ -551,6 +552,7 @@ export class Exporter {
         await this.ffmpeg.run(args, { signal: session.stop.signal, onTime: (t) => progress(FRAMES_SHARE + (1 - FRAMES_SHARE) * Math.min(1, (i + Math.min(1, t / length)) / runs.length)) });
       }
       if (request.madeWithAi && ['mp4', 'mov'].includes(request.format)) await appendFile(out, aiNoteForVideo(request.madeWithAi));
+      if (request.notes?.about) await addComment(out, request.notes.about);
       await this.inspect(out, request).catch(async (error) => {
         // Put together once more it would be wrong once more.
         await session.clear();

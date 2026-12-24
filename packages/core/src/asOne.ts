@@ -11,7 +11,7 @@ import { clipAtFrame } from './evaluate';
 import { fitSize, refScale, type Size } from './layout';
 import { captionsDuring, clearOf } from './readyScenes';
 import { isLogo } from './standing';
-import { clipEnd } from './timeline';
+import { clipAt, clipEnd } from './timeline';
 import type { Clip, Project, Sequence } from './types';
 
 /** Reference pixels from the middle of the frame, y down. */
@@ -87,9 +87,9 @@ const halfwayOf = ({ start, duration }: Clip): number => start + Math.floor(dura
 function groundOf(project: Project, seq: Sequence, clip: Clip): { clip: Clip; card: boolean } | null {
   const frame = halfwayOf(clip);
   const below = seq.tracks.slice(0, seq.tracks.findIndex((t) => t.clips.some((c) => c.id === clip.id))).filter((t) => t.kind === 'video' && !t.hidden);
-  for (const { clips } of below.reverse()) {
-    const ground = clips.find((c) => c.enabled && c.start <= frame && clipEnd(c) > frame);
-    const box = ground && !ground.text && !ground.card && hides(ground, project.assets) ? roughBox(project, seq, ground) : null;
+  for (const track of below.reverse()) {
+    const ground = clipAt(track, frame);
+    const box = ground?.enabled && !ground.text && !ground.card && hides(ground, project.assets) ? roughBox(project, seq, ground) : null;
     if (!ground || !box) continue;
     const [across, down] = [box.width >= ACROSS * seq.width, box.height >= ACROSS * seq.height];
     const card = ground.kind === 'solid' || !!ground.shape;

@@ -58,7 +58,7 @@ function ReviewChoice({ script, beat }: { script: AdScript; beat: ScriptBeat }) 
   const options = reviews.map(({ id, text, source }) => ({ value: id, label: [authorIn(source), text].filter(Boolean).join(': '), about: source }));
   return (
     <Tip label="Shows a review on a card. The text above it is then the small line under the name">
-      <span><Select className={css.shot!} label="Review on a card" value={reviewOf({ proof }, beat.review)?.id ?? null} placeholder="Review on a card" options={beat.review ? [{ value: '', label: 'No card' }, ...options] : options} onChange={(review) => run('set_beat', { scriptId: script.id, beatId: beat.id, review: review || null })} /></span>
+      <span><Select className={css.shot!} label="Review on a card" value={reviewOf({ proof }, beat.review)?.id ?? null} placeholder="Show a review" options={beat.review ? [{ value: '', label: 'No card' }, ...options] : options} onChange={(review) => run('set_beat', { scriptId: script.id, beatId: beat.id, review: review || null })} /></span>
     </Tip>
   );
 }

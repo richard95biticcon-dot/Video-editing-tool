@@ -22,6 +22,8 @@ const DEPTH = 25;
 const NOTHING = -70;
 /** Looks in a row at about the same pitch. A syllable has at least so many, and a hum or an engine has more. */
 const [FEW, MANY] = [5, 100];
+/** Seconds that are looked at together, so that one sentence is found in an hour as well as in a short film. */
+const PASSAGE = 30;
 /** Semitones between two looks that are still the same syllable, and how far the pitch of one goes at least. */
 const NEAR = 1.5;
 const MOVES = 0.25;
@@ -118,16 +120,16 @@ export class VoiceFinder {
     this.swing.push(swingIn(re), swingIn(im));
   }
 
-  /** The share of its seconds in which something sounds like a syllable, 0 to 1. */
-  share(): number {
+  /** The shares of its seconds in which something sounds like a syllable, 0 to 1: of all of them, and of the half minute that has most of it. */
+  shares(): { all: number; most: number } {
     const { loud, swing } = this;
-    if (!loud.length) return 0;
+    if (!loud.length) return { all: 0, most: 0 };
     const least = Math.max(NOTHING, partWay(loud, 0.95) - DEPTH);
-    const seconds = new Set<number>();
+    const seconds: number[] = Array.from({ length: Math.ceil(loud.length / 100) }, () => 0);
     let syllable: number[] = [];
     const ends = (to: number): void => {
       const { length } = syllable;
-      if (length >= FEW && length <= MANY && semitones(partWay(syllable, 0.9), partWay(syllable, 0.1)) > MOVES) seconds.add(Math.floor((to - length / 2) / 100));
+      if (length >= FEW && length <= MANY && semitones(partWay(syllable, 0.9), partWay(syllable, 0.1)) > MOVES) seconds[Math.floor((to - length / 2) / 100)] = 1;
       syllable = [];
     };
     swing.forEach((now, i) => {
@@ -136,7 +138,8 @@ export class VoiceFinder {
       if (heard) syllable.push(now);
     });
     ends(swing.length);
-    return Math.round((seconds.size / Math.ceil(loud.length / 100)) * 1000) / 1000;
+    const share = (some: readonly number[]): number => Math.round((some.reduce((sum, one) => sum + one, 0) / some.length) * 1000) / 1000;
+    return { all: share(seconds), most: Math.max(...Array.from({ length: Math.max(1, seconds.length - PASSAGE + 1) }, (_, at) => share(seconds.slice(at, at + PASSAGE)))) };
   }
 }
 

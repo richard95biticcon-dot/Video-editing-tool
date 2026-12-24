@@ -48,9 +48,9 @@ test('words that are bleeped are written with stars, and written out again when 
   const bleep = { on: true, sound: 'tone', mask: 'letters', words: [] } as const;
   const as = (text: string) => caption(said(['this', text, 'works']), {});
   const look = (project: Partial<Project>) => caption(words, {}, { project });
-  near((await look({ bleep: { ...bleep, words: [] } })).largest(await as('sh*t')), 0, 0, 'letters');
-  near((await look({ bleep: { ...bleep, words: [], mask: 'stars' } })).largest(await as('****')), 0, 0, 'stars');
-  near((await look({ bleep: { ...bleep, words: [], on: false } })).largest(await as('shit')), 0, 0, 'off');
+  near((await look({ bleep: { ...bleep, words: [] } })).largest(await as('sh*t,')), 0, 0, 'letters');
+  near((await look({ bleep: { ...bleep, words: [], mask: 'stars' } })).largest(await as('****,')), 0, 0, 'stars');
+  near((await look({ bleep: { ...bleep, words: [], on: false } })).largest(await as('shit,')), 0, 0, 'off');
 });
 
 /** How many pixels have this colour. */

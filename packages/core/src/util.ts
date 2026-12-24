@@ -58,3 +58,14 @@ export function once<K extends object, V>(work: (of: K) => V): (of: K) => V {
     return found;
   };
 }
+
+/** Things that have something in common, in the order in which they come. */
+export function grouped<T, K>(items: Iterable<T>, keyOf: (item: T) => K): Map<K, T[]> {
+  const groups = new Map<K, T[]>();
+  for (const item of items) {
+    const group = groups.get(keyOf(item));
+    if (group) group.push(item);
+    else groups.set(keyOf(item), [item]);
+  }
+  return groups;
+}

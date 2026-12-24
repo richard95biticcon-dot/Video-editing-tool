@@ -80,7 +80,7 @@ export function endCardOf(project: Media, seq: Sequence, { transcripts = {}, lik
   /** Only a card ends with one of these. */
   const isMark = (clip: Clip) => isLogo(clip, project) || (art !== undefined && clip.assetId === art) || isButton(clip) || (clip.beat === 'cta' && isGraphic(project, clip));
   const names = creditLines(project);
-  const over = lanes(seq).filter(({ clip }) => !names(clip));
+  const over = lanes(seq).filter(({ clip }) => !clip.ofFilm && !names(clip));
 
   const cardOf = (ground: Clip[], found: readonly ClipLocation[], from: number): EndCard => {
     const parts = withOthers(found, over).filter(({ clip }) => clip.start >= from - LONGEST * rate);
@@ -88,7 +88,7 @@ export function endCardOf(project: Media, seq: Sequence, { transcripts = {}, lik
     const ties = new Set([...ground, ...parts.map((p) => p.clip)].flatMap((c) => [c.linkId, c.groupId]).filter((id) => id !== undefined));
     // Where the film goes on below it, whatever sets in later belongs to that.
     const until = end > from ? end : start + AHEAD * rate;
-    const heard = ({ role }: Track, clip: Clip) => ties.has(clip.linkId ?? '') || ties.has(clip.groupId ?? '') || (role !== 'voice' && role !== 'music' && !clip.linkId && clip.start >= start - AHEAD * rate && clip.start < until);
+    const heard = ({ role }: Track, clip: Clip) => ties.has(clip.linkId ?? '') || ties.has(clip.groupId ?? '') || (role !== 'voice' && role !== 'music' && !clip.linkId && !clip.ofFilm && clip.start >= start - AHEAD * rate && clip.start < until);
     return { ground, parts, sounds: seq.tracks.flatMap((track) => (track.kind === 'audio' ? track.clips.flatMap((clip, index) => (heard(track, clip) ? [{ track, clip, index }] : [])) : [])), seam: from, end };
   };
 
@@ -105,14 +105,14 @@ export function endCardOf(project: Media, seq: Sequence, { transcripts = {}, lik
   // One that is there from the beginning belongs to the whole video.
   const marks = over.filter(({ clip }) => isMark(clip) && clip.start >= Math.max(LEAST, seam / rate - LONGEST) * rate && clipEnd(clip) >= seam - LEAST * rate);
   const own = !isFilm(project, last);
-  if (own || known(last) || (whatever && !marks.length)) {
+  if (!last.ofFilm && (own || known(last) || (whatever && !marks.length))) {
     const tells = whatever || known(last) || marks.length > 0 || last.kind === 'sequence' || (last.kind === 'solid' && on.length > 0);
     return tells ? cardOf(ground, on, from) : null;
   }
   if (!marks.length) return null;
   // What is written over somebody who speaks there is the card, and not what that person says.
   const first = Math.min(...marks.map(({ clip }) => clip.start));
-  if (first <= from + WITH_THE_SHOT * rate && !ground.some((c) => speaks(project, c, seq.fps, transcripts))) return cardOf(ground, on, from);
+  if (first <= from + WITH_THE_SHOT * rate && !ground.some((c) => c.ofFilm || speaks(project, c, seq.fps, transcripts))) return cardOf(ground, on, from);
   return cardOf([], over.filter(({ clip }) => clip.start >= first - ONE_BY_ONE * rate && clipEnd(clip) >= seam - LEAST * rate), seam);
 }
 

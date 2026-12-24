@@ -32,6 +32,15 @@ describe('spelling and corrections', () => {
     expect(said(respell(words('a cutroomy cut and room'), [{ heard: 'cut room', write: 'Cutroom' }]))).toBe('a cutroomy cut and room');
   });
 
+  it('writes a sign once that the correction brings along', () => {
+    const rewrite = (text: string, heard: string, write: string) => said(respell(words(text), [{ heard, write }]));
+    expect(rewrite('Now ($5 off) today, and 5 off tomorrow.', '$5 off', '$15 off')).toBe('Now ($15 off) today, and 15 off tomorrow.');
+    expect(rewrite('It is 5 off, or $5 off.', '5 off', '$15 off')).toBe('It is $15 off, or $15 off.');
+    expect(rewrite('At @halden and "Halden" today.', '@halden', '@haldn')).toBe('At @haldn and "haldn" today.');
+    expect(rewrite('Buy the "Halden" today. Halden!', '"Halden"', '"Haldn"')).toBe('Buy the "Haldn" today. Haldn!');
+    expect(rewrite('We love yahoo. Yahoo!', 'yahoo', 'Yahoo!')).toBe('We love Yahoo!. Yahoo!');
+  });
+
   it('keeps the original word numbers when words are merged', () => {
     const project = makeProject('p', 'edit');
     project.fixes = { 'a:1': 'Cutroom', 'a:2': '' };
@@ -130,6 +139,10 @@ describe('safe areas', () => {
     const [ad, post] = [false, true].map((posts) => safeArea(seq, ['instagram', 'tiktok', 'youtube'], posts)!) as [SafeArea, SafeArea];
     expect(post.bottom).toBeLessThan(ad.bottom - 0.1);
     expect(post.placements.map((p) => p.id)).toEqual(['ig-reels', 'tiktok-spark', 'yt-shorts']);
+    // Upright, the apps of a platform that is only known for its ads cover a post as well.
+    expect(safeArea(seq, ['meta'], true)).toEqual(safeArea(seq, ['meta']));
+    expect(safeArea(seq, ['snapchat'], true)!.bottom).toBeCloseTo(330 / 1920);
+    expect(safeArea({ ...seq, height: 1350 }, ['meta'], true)!.placements).toEqual([]);
     // Nothing lies over a wide video while it plays.
     expect(safeArea({ ...seq, width: 1920, height: 1080 }, ['youtube'], true)).toEqual({ top: 0.05, bottom: 0.05, left: 0.05, right: 0.05, placements: [] });
   });

@@ -176,6 +176,28 @@ describe('changing a shared frame', () => {
     expect(partsIn(e, talk)).toEqual([[0, 0, 1, 0.5]]);
   });
 
+  it('silences nothing on a track that nobody may change', () => {
+    for (const shut of ['locked', 'aiLocked'] as const) {
+      const actor = shut === 'aiLocked' ? 'ai' : 'human';
+      const e = new Editor({ transcripts: TALK });
+      const phone = e.run('add_clip', { assetId: 'ast_tall', from: 2, duration: 4 }).clipId;
+      const talk = e.run('add_clip', { assetId: 'ast_wide', from: 0, duration: 4, at: 6, role: 'broll' }).clipId;
+      const { clipId: sound } = e.run('detach_audio', { clipId: phone });
+      const { id: trackId } = e.seq.tracks.find((t) => t.clips.some((c) => c.id === sound))!;
+      e.run('set_track', { trackId, [shut]: true });
+      e.run('split_screen', { clipIds: [talk, phone] }, { actor });
+      expect(e.clip(sound).audio.muted).toBe(false);
+      expect(e.lastNotes).toEqual(['"tall.mp4" is still heard as well, because its sound lies on a track that nobody may change.']);
+      const before = e.project;
+      expect(() => e.run('split_screen', { clipIds: [talk], heard: [talk] }, { actor })).toThrow(shut === 'locked' ? 'is locked' : 'is protected from AI edits');
+      expect(e.project).toBe(before);
+      e.run('split_screen', { clipIds: [talk], heard: [talk, phone] }, { actor });
+      // What it was asked for is there already on the locked track, and the other one may change.
+      e.run('split_screen', { clipIds: [talk], heard: [phone] }, { actor });
+      expect([e.clip(talk).audio.muted, e.clip(sound).audio.muted]).toEqual([true, false]);
+    }
+  });
+
   it('takes it apart: over each other', () => {
     const { e, talk, phone } = made();
     const { clips } = e.run<Apart>('split_screen', { clipIds: [phone], layout: 'over' });

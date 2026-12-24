@@ -42,7 +42,8 @@ export function letVoicesLead(ctx: CommandContext, seconds: number, only?: reado
       end = after.start;
       if (!cut || !before) continue;
       const wanted = cut.voice + ctx.frames(seconds);
-      const latest = Math.min(wanted, Math.floor(own - least), after.start + handles(before, assets[before.assetId ?? ''], ctx.fps).tail);
+      // Whoever says only a word is seen while they say it, and not after it.
+      const latest = Math.min(wanted, Math.floor(own - least), Math.floor((cut.voice + cut.over) / 2), after.start + handles(before, assets[before.assetId ?? ''], ctx.fps).tail);
       // Whatever somebody has done to these clips before, both shots stay there.
       const to = Math.min(own - 1, Math.max(before.start + 1, cut.sound, latest));
       if (to < wanted) sooner++;

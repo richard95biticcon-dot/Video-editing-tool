@@ -6,7 +6,7 @@ import { STILL } from './motion';
 import { pictureOnCanvas, spotOnCanvas } from './picture';
 import { captionBand } from './safe';
 import { exactFps } from './time';
-import { clipEnd, sourceTimeAt } from './timeline';
+import { clipAt, sourceTimeAt } from './timeline';
 import type { Area, Asset, Clip, FaceTrack, Project, Sequence, Track } from './types';
 
 type Media = Pick<Project, 'assets' | 'sequences'>;
@@ -26,8 +26,8 @@ export const isLogo = ({ kind, assetId }: Clip, { assets, brand }: Pick<Project,
 
 /** The clips that are there at a frame, highest first. */
 const layersAt = (seq: Sequence, frame: number): { clip: Clip; track: Track }[] => seq.tracks.filter((t) => t.kind === 'video' && !t.hidden).reverse().flatMap((track) => {
-  const clip = track.clips.find((c) => c.enabled && c.start <= frame && clipEnd(c) > frame);
-  return clip ? [{ clip, track }] : [];
+  const clip = clipAt(track, frame);
+  return clip?.enabled ? [{ clip, track }] : [];
 });
 
 /** The faces somebody found around a moment of the file. One that is missing in a single picture was only not recognised. */

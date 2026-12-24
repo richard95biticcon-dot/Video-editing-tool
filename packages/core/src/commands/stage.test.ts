@@ -8,8 +8,8 @@ import { refScale, type Box } from '../layout';
 import { captionHeight } from '../safe';
 import { clearOf } from '../readyScenes';
 import { undo } from '../history';
-import { shotAt } from '../stage';
-import { clipEnd } from '../timeline';
+import { shotAt, shotParts } from '../stage';
+import { clipEnd, findClip } from '../timeline';
 import { tonesOf } from '../tones';
 import type { Asset, Clip } from '../types';
 import { Editor } from './testing';
@@ -146,7 +146,13 @@ describe('a closing card', () => {
     // Where few words keep their size beside it, it takes the room.
     const few = closing(ad({ product: can, captions: false, overlay: '$34', aspect: '4:5' }));
     expect(few.product!.transform.x).toBeLessThan(-0.1);
-    expect(few.lines[0]!.text!.style.size).toBe(68);
+    expect(few.lines[0]!.text!.style.size).toBeGreaterThan(90);
+  });
+
+  it('writes a short offer large, and a sentence so that picture and button keep the first place', () => {
+    const size = (overlay: string) => closing(ad({ product: CUTOUT, captions: false, overlay })).lines[0]!.text!.style.size;
+    expect(size('Three for £72')).toBeGreaterThan(85);
+    expect(size('Free shipping on the first pack until 31 January')).toBeLessThanOrEqual(68);
   });
 
   it('lets a product that somebody made grow or move do so, as large as there is room for in the end', () => {
@@ -420,6 +426,20 @@ describe('an arranged card', () => {
     const { bottom } = clearOf(e.project, e.seq, ground);
     const box = seen(e, button!);
     expect((box.cy + box.height / 2 - e.seq.height / 2) / refScale(e.seq)).toBeLessThan(bottom + 3);
+  });
+
+  it('stays as it is where a part of it lies on a track that nobody may change', () => {
+    for (const [shut, actor] of [[null, 'human'], ['locked', 'human'], ['aiLocked', 'human'], ['aiLocked', 'ai']] as const) {
+      const e = ad();
+      const { button } = closing(e);
+      const { id: trackId } = findClip(e.seq, button!.id)!.track;
+      if (shut) e.run('set_track', { trackId, [shut]: true });
+      const places = () => shotParts(closing(e)).map((c) => c.transform);
+      const before = places();
+      e.run('remove_track', { trackId: e.track('captions').id }, { actor });
+      const mayMove = !shut || (shut === 'aiLocked' && actor === 'human');
+      expect(JSON.stringify(places()) !== JSON.stringify(before), `${shut} ${actor}`).toBe(mayMove);
+    }
   });
 
   it('comes back as it was with one undo', () => {

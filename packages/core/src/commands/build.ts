@@ -83,13 +83,13 @@ function openSequence(ctx: CommandContext, name: string, aspect: string): Sequen
 
 const paperOf = (ctx: CommandContext): string => (ctx.project.brand.colors[1] ?? '#111111').slice(0, 7);
 
-/** Of the line about the offer on the closing card. The button is what people should press. */
-const OFFER_SIZE = 68;
 /** Letters that a label holds in one or two lines. A name with its price below is a headline. */
 const ON_A_LABEL = 24;
 const onLabel = (text: string): boolean => text.trim().length <= ON_A_LABEL && !text.includes('\n');
 /** A few words may be large. The more there are, the smaller they get, so that a sentence still leaves room for the picture. */
 const sizeFor = (text: string, most: number): number => Math.max(56, Math.round(most - text.trim().length * 0.6));
+/** The offer on the closing card. "Three for £72" is what the ad is about and may be large, a sentence leaves the first place to the picture and the button. */
+const offerSize = (text: string): number => Math.max(68, Math.round(112 - text.trim().length * 1.6));
 
 /**
  * How the words on the screen are set. One ad has one hand: every title is in the type of the headings, the opening a little larger than the others.
@@ -100,7 +100,7 @@ function overlayLook({ role, vo, overlay, voAssetId }: ScriptBeat): { preset: st
     // Beside a voice it soon makes room for the captions. Where nobody speaks there is nothing else to read.
     case 'hook': return { preset: 'headline', y: -0.25, ...(vo.trim() || voAssetId ? { seconds: 3.2 } : {}), size: sizeFor(overlay, 112) };
     case 'offer': return onLabel(overlay) ? { preset: 'price', y: -0.24 } : { preset: 'headline', y: -0.24, size: sizeFor(overlay, 104) };
-    case 'cta': return { preset: 'headline', y: -0.05, size: OFFER_SIZE };
+    case 'cta': return { preset: 'headline', y: -0.05, size: offerSize(overlay) };
     case 'proof': return /^["“']/.test(overlay.trim()) ? { preset: 'quote', y: -0.2 } : { preset: 'headline', y: -0.24, size: sizeFor(overlay, 104) };
     default: return { preset: 'headline', y: -0.3, size: sizeFor(overlay, 96) };
   }

@@ -371,7 +371,7 @@ export class Importer implements MediaCare {
     await moveInto(temp, join(folder, 'peaks.bin'));
     return (r) => {
       Object.assign(r.files, { audio: 'audio.wav', peaks: 'peaks.bin' });
-      Object.assign(r.asset, { silences: sound.silences, voiced: sound.voiced });
+      Object.assign(r.asset, { silences: sound.silences, voiced: sound.voiced, voicedMost: sound.voicedMost });
       if (sound.loudness !== null) r.asset.loudness = sound.loudness;
       // Song files only estimate their length.
       if (!facts.video) r.asset.duration = r.facts!.duration = sound.duration;
@@ -512,5 +512,5 @@ function startOver(record: AssetRecord): void {
   record.edition++;
   delete record.problems;
   delete record.clear;
-  for (const field of ['thumbs', 'silences', 'voiced', 'loudness', 'levels', 'scenes', 'worth', 'beats', 'bpm', 'drive', 'repeats', 'voice', 'faces', 'tones', 'error'] as const) delete record.asset[field];
+  for (const field of ['thumbs', 'silences', 'voiced', 'voicedMost', 'loudness', 'levels', 'scenes', 'worth', 'beats', 'bpm', 'drive', 'repeats', 'voice', 'faces', 'tones', 'error'] as const) delete record.asset[field];
 }

@@ -21,7 +21,7 @@ function voice(hz: number, says: (t: number) => boolean = () => true): Sound {
     phase += (hz * 2 ** (-(at * 3) / 12)) / RATE;
     const swell = at < 0.7 && says(t) ? Math.sin((Math.PI * at) / 0.7) : 0;
     let sum = 0;
-    for (let k = 1; k * hz < 3500; k++) sum += Math.sin(2 * Math.PI * k * phase) / k ** 1.2;
+    for (let k = 1; swell && k * hz < 3500; k++) sum += Math.sin(2 * Math.PI * k * phase) / k ** 1.2;
     return 0.2 * swell * sum;
   };
 }
@@ -38,13 +38,14 @@ const rumble = (level: number): Sound => {
 const both = (...sounds: Sound[]): Sound => (t, i) => sounds.reduce((sum, s) => sum + s(t, i), 0);
 
 /** Heard in pieces of any length, as it comes out of a file. */
-function share(sound: Sound, seconds = 10, piece = 30_000): number {
+function shares(sound: Sound, seconds = 10, piece = 30_000): { all: number; most: number } {
   const all = Int16Array.from({ length: seconds * RATE * 2 }, () => 0);
   for (let i = 0; i < seconds * RATE; i++) all[2 * i] = all[2 * i + 1] = Math.round(Math.max(-1, Math.min(1, sound(i / RATE, i))) * 32_767);
   const finder = new VoiceFinder();
   for (let at = 0; at < all.length; at += piece) finder.hear(all.subarray(at, at + piece));
-  return finder.share();
+  return finder.shares();
 }
+const share = (...heard: Parameters<typeof shares>): number => shares(...heard).all;
 
 describe('how much of a recording sounds like a voice', () => {
   it('nearly all of it while somebody speaks, with a deep voice or a high one', () => {
@@ -66,6 +67,14 @@ describe('how much of a recording sounds like a voice', () => {
     expect(share(voice(200, (t) => t < 3), 12)).toBeCloseTo(0.25, 1);
   });
 
+  it('and one sentence in a long recording is found as well as in a short one', () => {
+    const { all, most } = shares(both(voice(200, (t) => t >= 40 && t < 42.5), hiss(0.01)), 70);
+    expect(all).toBeLessThan(0.05);
+    expect(most).toBeCloseTo(0.1, 2);
+    const short = shares(voice(200, (t) => t < 3), 12);
+    expect(short.most).toBe(short.all);
+  });
+
   it('nothing of wind, rain, a hum, a chord, birds and knocking', () => {
     const tone = (hz: number): Sound => (t) => 0.2 * Math.sin(2 * Math.PI * hz * t);
     const chirp: Sound = (t) => (t % 0.5 < 0.1 ? 0.3 * Math.sin(2 * Math.PI * (3000 * t + 400 * Math.sin(40 * t))) : 0);
@@ -76,6 +85,6 @@ describe('how much of a recording sounds like a voice', () => {
 
   it('nothing of what is too short to be heard', () => {
     expect(share(voice(200), 0.02)).toBe(0);
-    expect(new VoiceFinder().share()).toBe(0);
+    expect(new VoiceFinder().shares()).toEqual({ all: 0, most: 0 });
   });
 });

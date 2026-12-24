@@ -6,7 +6,7 @@
 import { produce } from 'immer';
 import { originOf } from '../alternates';
 import { ENDS_SENTENCE, wordsText } from '../captions';
-import { footageOf, freePlace, mainTrack, pull, type Footage } from '../closed';
+import { duringClip, footageOf, freePlace, mainTrack, pull, type Footage } from '../closed';
 import type { IdPrefix } from '../ids';
 import { heardIn } from '../shelf';
 import { clipEnd, framesTo, secondAt, sortTrack, sourceSpan } from '../timeline';
@@ -46,10 +46,10 @@ const TOGETHER = 0.3;
 const HOLD = 0.35;
 const NEAR = 1e-3;
 
-function voicesOf(project: Project, seq: Sequence): Voice[] {
+function voicesOf(project: Project, seq: Sequence): Voice[][] {
   const heard = new Set(audibleClips(project, seq).map(({ clip }) => clip.id));
   const origins = new Map<string, { id: string; at: number }>();
-  return seq.tracks.flatMap(({ clips }) => clips.flatMap((clip): Voice[] => {
+  return seq.tracks.map(({ clips }) => clips.flatMap((clip): Voice[] => {
     if (clip.kind === 'sequence') return clip.speed && clip.sequenceId ? [{ clip, of: clip.sequenceId, at: 0, heard: clip.enabled && !clip.audio.muted }] : [];
     const asset = clip.assetId ? project.assets[clip.assetId] : undefined;
     if (!asset?.hasAudio || !clip.speed) return [];
@@ -80,6 +80,8 @@ type Plan = { pieces: Piece[] } | { lost: 'cut' | 'gone' };
 
 class Keeper {
   private readonly voices: Voice[];
+  /** The same track by track, in the order in which they come there. */
+  private readonly rows: Voice[][];
   private readonly nowVoices: Voice[];
   private readonly now: Map<string, Voice>;
   private readonly known: Set<string>;
@@ -89,11 +91,14 @@ class Keeper {
   /** By the id of a clip that speaks, or of a recording, the track its captions are on. */
   private readonly shownOn = new Map<string, string>();
   private readonly rate: number;
+  /** Whether anything happened that captions could mind. */
+  readonly needed: boolean;
 
   constructor(private readonly before: Project, private readonly old: Sequence, private readonly after: Project, private readonly seq: Sequence, along: boolean) {
     this.rate = exactFps(old.fps);
-    this.voices = voicesOf(before, old);
-    this.nowVoices = voicesOf(after, seq);
+    this.rows = voicesOf(before, old);
+    this.voices = this.rows.flat();
+    this.nowVoices = voicesOf(after, seq).flat();
     this.now = new Map(this.nowVoices.map((v) => [v.clip.id, v]));
     this.known = new Set(old.tracks.flatMap((t) => t.clips.map((c) => c.id)));
     for (const was of this.voices) {
@@ -102,11 +107,7 @@ class Keeper {
     }
     const main = along ? mainTrack(seq) : undefined;
     this.film = main ? footageOf(old, main.clips, !seq.closedUp) : null;
-  }
-
-  /** Whether anything happened that captions could mind. */
-  get needed(): boolean {
-    return this.film !== null || this.changed.length > 0 || this.voices.some((v) => !this.now.has(v.clip.id)) || this.nowVoices.some((v) => !this.known.has(v.clip.id));
+    this.needed = this.film !== null || this.changed.length > 0 || this.voices.some((v) => !this.now.has(v.clip.id)) || this.nowVoices.some((v) => !this.known.has(v.clip.id));
   }
 
   private originOf(assetId: string): string {
@@ -187,7 +188,7 @@ class Keeper {
   plan(caption: Clip, track: Track, next?: number): Plan | null {
     const { words } = caption.caption!;
     if (!words.length) return null;
-    const below = this.voices.filter((v) => v.clip.start < clipEnd(caption) && clipEnd(v.clip) > caption.start);
+    const below = this.rows.flatMap((row) => duringClip(caption, row, ({ clip }) => clip));
     const middle = ({ start, end }: CaptionWord) => caption.start + ((start + end) / 2) * this.rate;
     const speakers = words.map((word) => (word.ref ? this.speaker(middle(word), below, this.originOf(heardIn(word.ref))) : undefined));
     for (const voice of speakers) for (const id of voice ? [voice.clip.id, voice.of] : []) if (!this.shownOn.has(id)) this.shownOn.set(id, track.id);

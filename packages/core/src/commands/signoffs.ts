@@ -8,8 +8,9 @@ import { clearOf } from '../readyScenes';
 import { runsAsAd } from '../safe';
 import { exactFps } from '../time';
 import { clipEnd, handles } from '../timeline';
-import type { Asset, BrandKit, Project, Sequence, Track } from '../types';
+import type { Asset, BrandKit, Project, Sequence } from '../types';
 import { command, invoke, type CommandContext } from './define';
+import { voiceEnd } from './ending';
 import { markCommands } from './marks';
 import { addClip, addShape, addSolid, addText, linkClips, pile, setClip, setKeyframes, setMotion } from './pile';
 import { hex } from './schemas';
@@ -174,7 +175,8 @@ class Stage {
   /** Whole frames, so that all that stays until the end goes in the same one. */
   private time(from: number, seconds: number) {
     const { ctx, at: { start, seconds: length } } = this;
-    const [first, last] = [ctx.frames(start + from), Math.min(ctx.frames(start + from + Math.min(seconds, length)), ctx.frames(start) + ctx.frames(length))];
+    const end = ctx.frames(start) + ctx.frames(length);
+    const [first, last] = [ctx.frames(start + from), from + seconds >= length ? end : Math.min(ctx.frames(start + from + seconds), end)];
     const [at, duration] = [first / exactFps(ctx.fps), Math.max(1, last - first) / exactFps(ctx.fps)];
     return { at, duration, trackId: this.lane(at, duration) };
   }
@@ -274,9 +276,11 @@ const WAYS: Record<SignOff['id'], (stage: Stage) => void> = {
     const { frame, logo, lines } = stage.plan;
     const { spice, ground } = stage.colours;
     const across = Math.hypot(frame.width, frame.height) * 1.03;
+    // A shape is at most three times as wide or high as the frame. In a banner the circle grows past that.
+    const size = Math.min(across, 3 * Math.min(frame.width, frame.height));
     [spice, ground].forEach((fill, i) => {
-      const disc = stage.shape(i ? 'Background' : 'Circle', i * 0.1, i ? Infinity : 0.6, { shape: 'ellipse', width: across, height: across, fill });
-      stage.keys(disc, 'transform.scale', [{ t: 0, v: 0.01, ease: 'inOut' }, { t: 0.45, v: 1 }]);
+      const disc = stage.shape(i ? 'Background' : 'Circle', i * 0.1, i ? Infinity : 0.6, { shape: 'ellipse', width: size, height: size, fill });
+      stage.keys(disc, 'transform.scale', [{ t: 0, v: 0.01, ease: 'inOut' }, { t: 0.45, v: across / size }]);
     });
     const around = Math.hypot(logo.width, logo.height) * 1.08;
     const ring = stage.shape('Ring', 0.5, 0.7, { shape: 'ellipse', width: around, height: around, y: logo.y, fill: '#00000000', stroke: { color: spice, width: 12 } });
@@ -342,11 +346,10 @@ export const signOffCommands = [
       const said = ctx.notes.length;
       const way = SIGN_OFFS.find((s) => s.id === input.way)!;
       const given = givenBy(project);
-      const endOf = (of: (t: Track) => boolean) => Math.max(0, ...seq.tracks.filter(of).flatMap((t) => t.clips.map(clipEnd)));
-      const end = endOf((t) => t.kind === 'video');
+      const end = Math.max(0, ...seq.tracks.filter((t) => t.kind === 'video').flatMap((t) => t.clips.map(clipEnd)));
       const start = input.at ?? Math.max(0, ctx.seconds(end) - (way.covers ?? input.duration));
       // The last words may be spoken over the logo, but not over black.
-      const spoken = ctx.seconds(endOf((t) => t.role === 'voice')) + 0.4 - start;
+      const spoken = ctx.seconds(voiceEnd(project, seq)) + 0.4 - start;
       const seconds = input.at === undefined && way.covers !== null ? Math.min(15, Math.max(input.duration, spoken)) : input.duration;
       const ground = (input.ground ?? signOffGround(way.id, project)).slice(0, 7);
       const ink = readable(ground, given);

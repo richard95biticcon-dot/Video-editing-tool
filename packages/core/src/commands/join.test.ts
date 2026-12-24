@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { undo } from '../history';
+import { motionState } from '../motion';
 import { splitsIn } from '../splitScreen';
 import { checkSequence, clipEnd } from '../timeline';
 import type { Clip } from '../types';
@@ -39,6 +40,20 @@ describe('joining clips', () => {
     expect(plain(e.project)).toEqual(plain(before));
     expect(e.lastNotes).toEqual([]);
     expect(checkSequence(e.seq, e.project)).toEqual([]);
+  });
+
+  it('lets a slow zoom go on as fast as it was, also after a first piece of one frame', () => {
+    const e = new Editor();
+    const id = add(e, 'ast_still', 0, 4);
+    e.run('set_motion', { clipIds: [id], loop: { id: 'push-in' } });
+    const zoom = () => [0, 1, 60, 119].map((frame) => Math.round(motionState(e.clip(id), frame, 30).scale * 1e4) / 1e4);
+    const before = zoom();
+    expect(before[0]).toBeLessThan(before[3]!);
+    for (const cuts of [[1 / 30], [1 / 30, 2 / 30, 2], [3]]) {
+      for (const at of cuts) e.run('split_clip', { at });
+      e.run('join_clips', { clipIds: e.track('main').clips.map((c) => c.id) });
+      expect(zoom(), `cut at ${cuts.join()}`).toEqual(before);
+    }
   });
 
   it('puts the parts of a change of speed together again, forwards and backwards', () => {

@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { holdsWork } from '../built';
+import { makeAsset } from '../defaults';
 import { undo } from '../history';
 import { captionsOf } from '../seams';
+import { allClips } from '../timeline';
 import type { Clip, Sequence } from '../types';
 import { originalShape, versionsOf } from '../versions';
 import { Editor } from './testing';
@@ -283,5 +285,71 @@ describe('what somebody has put in its place in an ad', () => {
     e.run('set_clip', { clipIds: [title(german, 'Zwei Tropfen').id], y: -0.31 });
     expect(into('Nur zwei Tropfen', { insteadOf: german })).toBe(german);
     expect(title(german, 'Nur zwei Tropfen').transform.y).toBe(-0.31);
+  });
+
+  /** The same with captions, a song and a closing card that the app has arranged. */
+  function closing() {
+    const p = translated();
+    const { e, ad, scriptId, beat } = p;
+    const ast_logo = makeAsset({ id: 'ast_logo', kind: 'image', name: 'logo.png', role: 'logo', hasAlpha: true, width: 1000, height: 400 });
+    e.project = { ...e.project, assets: { ...e.project.assets, ast_logo } };
+    e.run('set_brand', { name: 'Halden', website: 'halden.example', logoAssetId: 'ast_logo' });
+    e.run('set_ad_settings', { musicAssetId: 'ast_music' });
+    e.run('renew_ads', { sequenceIds: [ad] });
+    const all = () => allClips(e.project.sequences[ad]!);
+    const named = (name: string) => all().find(({ clip }) => (clip.caption ? clip.caption.words.map((w) => w.text).join(' ') : clip.text?.text ?? clip.name) === name)!.clip;
+    /** Another text in the film, and all of it built again. */
+    const again = () => {
+      e.run('set_beat', { scriptId, beatId: beat, overlay: 'Three drops' });
+      e.run('renew_ads', { sequenceIds: [ad] });
+      expect(all().some(({ clip }) => clip.text?.text === 'Three drops')).toBe(true);
+    };
+    return { ...p, all, named, again };
+  }
+
+  it('stays hidden, whatever it is', () => {
+    const things = closing().all().map(({ clip, track }) => [track.role, clip.kind, clip.name]);
+    expect(new Set(things.map(([role]) => role))).toEqual(new Set(['main', 'broll', 'overlay', 'captions', 'music']));
+    for (const i of things.keys()) {
+      const { e, ad, all, again } = closing();
+      e.run('set_clip', { clipIds: [all()[i]!.clip.id], enabled: false });
+      expect(holdsWork(e.project.sequences[ad]!, 'plan')).toBe(false);
+      again();
+      expect(all().flatMap(({ clip, track }) => (clip.enabled ? [] : [[track.role, clip.kind, clip.name === 'Three drops' ? 'Two drops' : clip.name]]))).toEqual([things[i]]);
+    }
+  });
+
+  it('leaves the song silent when it is another one, which is over sooner and begins again', () => {
+    const { e, all, named, again } = closing();
+    e.run('set_clip', { clipIds: [named('music.mp3').id], enabled: false });
+    e.run('set_ad_settings', { musicAssetId: 'ast_voice' });
+    again();
+    expect(all().filter(({ track }) => track.role === 'music').map(({ clip }) => [clip.assetId, clip.enabled])).toEqual(Array(2).fill(['ast_voice', false]));
+  });
+
+  it('keeps sizes on the closing card, and the others make room for them as before', () => {
+    for (const [name, edit, input] of [
+      ['Shop now', 'set_text', { style: { size: 90 } }], ['Shop now', 'set_text', { style: { lineHeight: 2 } }], ['Shop now', 'set_clip', { rotation: -6 }],
+      ['logo.png', 'set_clip', { scale: 0.5 }], ['still.png', 'set_clip', { scale: 0.3 }],
+    ] as const) {
+      const { e, all, named, again } = closing();
+      const card = () => all().filter(({ clip }) => clip.seat).map(({ clip: { transform, text, seat, name: called } }) => ({ called, transform, size: text?.style.size, height: text?.style.lineHeight, width: text?.width, seat }));
+      const found = card();
+      e.run(edit, { clipIds: [named(name).id], ...input });
+      const [mine, noted] = [card(), Object.keys(e.seq.put ?? {})];
+      expect(mine).not.toEqual(found);
+      expect(noted).toEqual([named(name).id]);
+      again();
+      expect(card()).toEqual(mine);
+    }
+  });
+
+  it('does not take for the work of somebody what the app has moved on the card by itself', () => {
+    const { e, all, named } = closing();
+    const places = () => all().filter(({ clip }) => clip.seat).map(({ clip }) => clip.transform.y);
+    const before = places();
+    e.run('set_text', { clipIds: [named('Shop now').id], text: 'Get two bottles and pay for only one of them today' });
+    expect(places()).not.toEqual(before);
+    expect(e.seq.put).toBeUndefined();
   });
 });

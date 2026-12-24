@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { PRESETS } from '../../export/presets';
 import { reviewSequence } from '../check';
 import { Film, speech } from '../testing';
 
@@ -40,6 +41,20 @@ describe('one platform', () => {
     expect(titlesFor(film, 'meta').some((f) => f.id === 'no-slot')).toBe(false);
     // The project itself is for as many platforms as before.
     expect(film.project.ad.platforms).toEqual(['meta', 'tiktok']);
+  });
+
+  it('has buttons over the captions, also where only its margins for ads are known', () => {
+    const film = Film.finished('clip');
+    film.run('set_caption_style', { style: { y: 0.4 } } as never);
+    for (const { name, runsOn } of PRESETS.filter((p) => p.group === 'platform' && ['tiktok', 'instagram', 'meta', 'snapchat', 'pinterest'].includes(p.runsOn ?? ''))) {
+      expect(titlesFor(film, runsOn).map((f) => f.id.split(':')[0]), name).toContain('captions-covered');
+    }
+  });
+
+  it('makes an ad of what goes to Meta as one', () => {
+    const film = plain(20);
+    expect(titlesFor(film, 'instagram').some((f) => f.id === 'no-cta')).toBe(false);
+    expect(titlesFor(film, 'meta').some((f) => f.id === 'no-cta')).toBe(true);
   });
 
   it('counts for a normal post as well', () => {

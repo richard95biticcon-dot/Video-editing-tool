@@ -319,6 +319,7 @@ export const lookCommands = [
         const sound = clip.kind === 'audio';
         const touching = index > 0 && clipEnd(track.clips[index - 1]!) === clip.start;
         const beside = key === 'transitionIn' && !sound && touching ? besideCut(ctx.seq, at) : { come: [], go: [] };
+        for (const side of ['come', 'go'] as const) beside[side] = beside[side].filter((other) => ctx.canEdit(other.track));
         if (sound && input.type !== null && (input.type !== 'dissolve' || input.where === 'end' || !touching)) throw new CommandError('A sound can only blend into the sound it touches.', 'Use "dissolve" where two clips meet, and fades (set_audio) everywhere else.');
         if (input.type === null) {
           delete clip[key];

@@ -1,5 +1,5 @@
 /** Lets shots share the frame: cut to the time in which they are there together, linked, and each in its part of it. */
-import { soundsOf } from '../alternates';
+import { linkedTo, soundsOf } from '../alternates';
 import { comeAndGo, exchange, fillFrame, firstAim, layOutSplit, MOST_AT_ONCE, pictureSize, roomForSmall, shapeOf, splitAreas, standsAlone, type Aim, type SplitLook } from '../splitScreen';
 import { allClips, clipEnd, findClip, insertClip, isFree, splitClip, untie, withPartners, type ClipLocation } from '../timeline';
 import { heardWith } from '../together';
@@ -18,10 +18,18 @@ export interface Shared {
   shots: { clip: Clip; row: Row }[];
 }
 
+const isDuring = (shot: Clip) => ({ clip }: ClipLocation): boolean => clip.start < clipEnd(shot) && clipEnd(clip) > shot.start;
+
 /** What is heard with a shot. What a recorder took down beside it only counts where the shot is, because others that share the frame may have gone from there. */
 export const heardThere = ({ project }: CommandContext, seq: Sequence, shot: Clip): ClipLocation[] => {
   const own = soundsOf(seq, project.assets, shot);
-  return own.length ? own : heardWith(project, seq, shot).filter(({ clip }) => clip.start < clipEnd(shot) && clipEnd(clip) > shot.start);
+  return own.length ? own : heardWith(project, seq, shot).filter(isDuring(shot));
+};
+
+/** All the sounds that go where a shot goes: its own, and what else is linked to it and heard while it is there, such as a microphone beside the camera. */
+export const goingWith = (ctx: CommandContext, seq: Sequence, shot: Clip): ClipLocation[] => {
+  const own = heardThere(ctx, seq, shot);
+  return [...own, ...linkedTo(seq, shot).filter((at) => at.clip.kind === 'audio' && isDuring(shot)(at) && !own.some((o) => o.clip.id === at.clip.id))];
 };
 
 /** Ties a clip to nothing but these sounds. */
@@ -83,13 +91,13 @@ export function shareFrame(ctx: CommandContext, seq: Sequence, rows: readonly Ro
     if (group.length === 1) {
       const [{ at: { clip }, row }] = group as [(typeof group)[number]];
       if (row.was && !standsAlone(clip, sizes[0]!, canvas)) fillFrame(clip, sizes[0]!, canvas, row.was.aim);
-      byItself(seq, clip, heardThere(ctx, seq, clip), ctx.newId);
+      byItself(seq, clip, goingWith(ctx, seq, clip), ctx.newId);
       continue;
     }
     // What is there at another time moves and is cut by itself.
     const link = group.map(({ at }) => at.clip.linkId).find((id) => id && !links.has(id)) ?? ctx.newId('lnk');
     links.add(link);
-    const sounds = group.flatMap(({ at }) => heardThere(ctx, seq, at.clip).map((s) => s.clip));
+    const sounds = group.flatMap(({ at }) => goingWith(ctx, seq, at.clip).map((s) => s.clip));
     for (const clip of [...group.map(({ at }) => at.clip), ...sounds]) clip.linkId = link;
 
     const look = lookFor(group.length);

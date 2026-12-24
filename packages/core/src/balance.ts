@@ -158,26 +158,37 @@ export function heardAs(assets: Project['assets'], { clip, track }: Place): Hear
   return { group: soundGroup(track, assets[clip.assetId ?? '']), loudness: playedLoudness(assets, clip), balanced: isBalanced(assets, clip) };
 }
 
+/** What is said about a clip that was turned up or down. */
+export const turned = (by: number, why: string): string => `Turned ${by > 0 ? 'up' : 'down'} by ${Math.abs(by)} dB, ${why}.`;
+
+const tenth = (db: number): number => Math.round(db * 10) / 10;
+
 /**
  * Sets how loud a clip plays the recording that has taken the place of another one, which was heard as `was`: as loud as that. Only a voice is turned
  * up to where a voice was. One that comes where nobody spoke is set like the others, and what was done for a voice is taken back for the sound of a
- * street. Returns the decibels, and in words what they were for.
+ * street. Returns the decibels, by how many it stays quieter although it should not, and what to say about it, if anything.
  */
-export function keepLevel(project: Pick<Project, 'assets'>, seq: Sequence, place: Place, was: Heard): { by: number; why: string } {
+export function keepLevel(project: Pick<Project, 'assets'>, seq: Sequence, place: Place, was: Heard): { by: number; lacks: number; note: string } {
   const { assets } = project;
   const { clip, track } = place;
   const asset = assets[clip.assetId ?? ''];
   const now = heardAs(assets, place);
-  if (now.group === 'voice' && was.group !== 'voice') return { by: joinVoices(project, seq, place), why: 'so that it is as loud as the other voices' };
-  if (was.loudness === undefined || now.loudness === undefined) return { by: 0, why: '' };
+  if (now.group === 'voice' && was.group !== 'voice') {
+    const by = joinVoices(project, seq, place);
+    return { by, lacks: 0, note: by ? turned(by, 'so that it is as loud as the other voices') : '' };
+  }
+  if (was.loudness === undefined || now.loudness === undefined) return { by: 0, lacks: 0, note: '' };
   const wanted = was.loudness - now.loudness;
   const before = volumeOf(clip);
   const alike = now.group === was.group && (now.group !== 'voice' || surelyTalks(track, asset));
-  const most = alike ? MOST : was.balanced ? Math.min(0, -before) : 0;
-  const by = Math.abs(Math.min(wanted, most)) < HEARD ? 0 : Math.round(Math.min(wanted, most) * 10) / 10;
-  turnBy(clip, by);
+  const to = Math.min(wanted, MOST - before, alike ? Infinity : was.balanced ? Math.min(0, -before) : 0);
+  if (Math.abs(to) >= HEARD) turnBy(clip, tenth(to));
+  const by = tenth(volumeOf(clip) - before);
   if (was.balanced && now.group === was.group) markBalanced(assets, clip);
-  return { by, why: wanted <= most ? 'so that it is as loud as what was there' : now.group !== 'voice' || (asset && speaksIn(asset) === false) ? 'because nobody speaks in it' : 'because nobody knows yet whether somebody speaks in it' };
+  const lacks = alike && before > SILENCE_DB && wanted - by >= HEARD ? tenth(wanted - by) : 0;
+  if (lacks) return { by, lacks, note: by ? `Turned up by ${by} dB, which is as far as it goes: it is still ${lacks} dB quieter than what was there.` : `It is ${lacks} dB quieter than what was there, and cannot be turned up any further.` };
+  const why = wanted - by < HEARD ? 'so that it is as loud as what was there' : now.group !== 'voice' || (asset && speaksIn(asset) === false) ? 'because nobody speaks in it' : 'because nobody knows yet whether somebody speaks in it';
+  return { by, lacks, note: by ? turned(by, why) : '' };
 }
 
 /**

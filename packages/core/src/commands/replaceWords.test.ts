@@ -95,6 +95,25 @@ describe('writing it anew', () => {
     expect(() => e.run('replace_words', { find: '$7', replace: '$6', everywhere: true })).toThrow('is not written anywhere');
   });
 
+  it('says where a track kept it from writing, for the AI also where somebody works by hand', () => {
+    const e = new Editor();
+    const first = e.seq.id;
+    e.run('add_text', { text: 'Halden for $5', at: 0, duration: 3 });
+    for (const [name, lock] of [['Second', { locked: true }], ['Third', { aiLocked: true }]] as const) {
+      e.run('create_sequence', { name, aspect: '9:16', activate: true });
+      e.run('add_text', { text: 'Only $5', at: 0, duration: 3 });
+      e.run('set_track', { trackId: e.track('overlay').id, ...lock });
+    }
+    e.run('activate_sequence', { sequenceId: first });
+    const before = e.project;
+    expect(e.run('replace_words', { find: '$5', replace: '$6', everywhere: true })).toMatchObject({ replaced: 2 });
+    expect(e.lastNotes).toEqual(['"$5" still stands in "Second", on a track that is locked.']);
+    e.project = before;
+    expect(e.run('replace_words', { find: '$5', replace: '$6', everywhere: true }, { actor: 'ai' })).toMatchObject({ replaced: 1, timelines: [{ sequenceId: first }] });
+    expect(e.lastNotes).toEqual(['"$5" still stands in 2 videos, on a track that is locked or protected from AI edits.']);
+    expect(() => e.run('replace_words', { find: '$5', replace: '$7', everywhere: true }, { actor: 'ai' })).toThrow('stands only where this cannot change it');
+  });
+
   it('takes a cover, an angle and what a table filled in along, and a rule of the brand only for a person', () => {
     const e = new Editor();
     e.run('add_clip', { assetId: 'ast_wide', at: 0, to: 6 });

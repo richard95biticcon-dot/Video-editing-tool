@@ -6,7 +6,7 @@ import { changeCard, rewriteCard } from '../cards';
 import { withSpelling } from '../transcripts';
 import type { Project } from '../types';
 import { writtenBeside, writtenPlaces, type WrittenPlace } from '../written';
-import { CommandError, inSteps, type CommandContext, type Steps } from './define';
+import { CommandError, editableBy, inSteps, type CommandContext, type Steps } from './define';
 import { onScenes, retitle } from './graphics';
 import { reworded } from './studio';
 
@@ -69,11 +69,13 @@ function replaceOpen(ctx: CommandContext, wording: Wording, remember: boolean): 
 
 const PLAN: ReadonlySet<WrittenPlace['kind']> = new Set(['product', 'hook', 'script', 'moment', 'brand']);
 
-function whyNowhere({ project, transcripts }: Steps, { find, replace }: Wording, places: readonly WrittenPlace[]): CommandError {
+const LOCKED = { human: 'Its track is locked.', ai: 'Its track is locked, or protected from AI edits because the user wants to handle it by hand.' };
+
+function whyNowhere({ project, transcripts, actor }: Steps, { find, replace }: Wording, places: readonly WrittenPlace[]): CommandError {
   if (!places.length) return new CommandError(writtenPlaces(project, find, transcripts).length ? `"${replace}" is written everywhere already.` : `"${find}" is not written anywhere in this project.`);
   const fixed = new Set(places.map((p) => p.fixed));
   return new CommandError(`"${find}" stands only where this cannot change it.`, [
-    fixed.has('said') && 'A voice says it: say the line again with other words.', fixed.has('address') && `It is a part of an address, such as in "${places.find((p) => p.fixed === 'address')!.text.slice(0, 80)}": look for the whole address.`, fixed.has('locked') && 'Its track is locked.',
+    fixed.has('said') && 'A voice says it: say the line again with other words.', fixed.has('address') && `It is a part of an address, such as in "${places.find((p) => p.fixed === 'address')!.text.slice(0, 80)}": look for the whole address.`, fixed.has('locked') && LOCKED[actor],
   ].filter(Boolean).join(' '));
 }
 
@@ -92,7 +94,8 @@ function dropEmpty({ sequences, ad: { product }, brand }: Project, changed: read
 function replaceAll(step: Steps, wording: Wording, only: readonly string[] | undefined, remember: boolean) {
   const { find, replace, captions, titles } = wording;
   const open = step.project.activeSequenceId;
-  const all = writtenPlaces(step.project, find, step.transcripts, replace);
+  const places = () => writtenPlaces(step.project, find, step.transcripts, replace, editableBy(step.actor));
+  const all = places();
   const allowed = ({ kind }: WrittenPlace) => (kind === 'caption' ? captions : kind === 'title' || kind === 'graphic' ? titles : kind !== 'rule' || step.actor !== 'ai');
   const wanted = all.filter((p) => !p.fixed && allowed(p) && (!only || only.includes(p.id)));
   if (!wanted.length && !remember) throw whyNowhere(step, wording, all);
@@ -112,7 +115,7 @@ function replaceAll(step: Steps, wording: Wording, only: readonly string[] | und
     dropEmpty(ctx.project, slots);
     return { written: count, silent: reworded(ctx, slots.flatMap((slot) => slot.line ?? [])) };
   });
-  const left = writtenPlaces(step.project, find, step.transcripts, replace);
+  const left = places();
   const inPlan = (p: WrittenPlace) => !p.fixed && PLAN.has(p.kind);
   // Built from the plan again they would say the same, so it is no work on any one of them. See built.ts.
   if (wanted.some(inPlan) && !left.some(inPlan)) {
@@ -121,8 +124,13 @@ function replaceAll(step: Steps, wording: Wording, only: readonly string[] | und
     });
   }
   if (silent) step.notes.push(`${silent > 1 ? `${silent} lines` : 'One line'} of the plan ${silent > 1 ? 'have' : 'has'} no voice now: what was recorded says the old words.`);
-  const said = [...new Set(left.filter((p) => p.fixed === 'said').map((p) => step.project.sequences[p.sequenceId!]!.name))];
-  if (said.length) step.notes.push(`"${find}" is still said in ${said.length > 1 ? `${said.length} videos` : `"${said[0]!}"`}. The voice stays as it is.`);
+  const videosWith = (fixed: WrittenPlace['fixed']): string | null => {
+    const names = [...new Set(left.filter((p) => p.fixed === fixed && allowed(p)).map((p) => step.project.sequences[p.sequenceId!]!.name))];
+    return names.length > 1 ? `${names.length} videos` : names.length ? `"${names[0]!}"` : null;
+  };
+  const [locked, said] = [videosWith('locked'), videosWith('said')];
+  if (locked) step.notes.push(`"${find}" still stands in ${locked}, on a track that is locked${step.actor === 'ai' ? ' or protected from AI edits' : ''}.`);
+  if (said) step.notes.push(`"${find}" is still said in ${said}. The voice stays as it is.`);
   return { replaced: timelines.reduce((sum, t) => sum + t.replaced, written), timelines, ...(written && { beside: written }) };
 }
 

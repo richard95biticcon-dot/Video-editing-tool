@@ -15,6 +15,7 @@ import { command, CommandError, type CommandContext } from './define';
 import { fillSequence } from './fill';
 import { refit } from './reshape';
 import { dropScenes } from './scenes';
+import { makeWay } from './stage';
 import { conformFps, copySequence } from './structure';
 import { keepWhole, shownWhole } from './whole';
 
@@ -265,14 +266,15 @@ function giveBody(ctx: CommandContext, source: Sequence, target: Sequence, keeps
   refit(ctx, target, [...fresh], source, captionsThere);
   if (other) keepWhole(ctx.project, target, [...fresh], whole);
   const placed = putAgain(ctx.project, was, target, { fresh: keeps ? [...fresh] : [], theirs, sameFrame: !other });
+  makeWay(ctx.project, target, placed);
   // With things in places of its own it is another one than that.
-  target.edition = edition(target.edition?.opening, { ...source.edition, ...(placed ? { body: ctx.now } : {}) });
+  target.edition = edition(target.edition?.opening, { ...source.edition, ...(placed.size ? { body: ctx.now } : {}) });
   const script = source.variant?.scriptId;
   if (script && target.variant) {
     target.variant.scriptId = script;
     for (const v of ctx.project.ad.variants) if (v.sequenceId === target.id) v.scriptId = script;
   }
-  return { opening: cut / rate, replaced: (before - cut) / rate, placed };
+  return { opening: cut / rate, replaced: (before - cut) / rate, placed: placed.size };
 }
 
 type Place = Pick<Clip['transform'], 'x' | 'y'>;
@@ -321,8 +323,9 @@ export function makeAgain(ctx: CommandContext, source: Sequence, target: Sequenc
   if (!sameShape(source, next)) keepWhole(ctx.project, next, all, shownWhole(ctx.project, old));
   keepClear(ctx, old, next, wished);
   const placed = putAgain(ctx.project, old, next, { fresh: all, theirs: { ...next.put }, sameFrame: sameShape(source, next) });
-  if (placed) next.edition = { ...next.edition, opening: ctx.now, body: ctx.now };
-  return { opening: 0, replaced, placed };
+  makeWay(ctx.project, next, placed);
+  if (placed.size) next.edition = { ...next.edition, opening: ctx.now, body: ctx.now };
+  return { opening: 0, replaced, placed: placed.size };
 }
 
 /** Only the AI is told so: who works at a timeline is noted, but not whether that was for the person or for what it is doing right now. */

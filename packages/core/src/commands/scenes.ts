@@ -10,7 +10,7 @@ import { DRAWN, drawnMark, refitMark } from '../drawn';
 import { fitSize, refScale, type Size } from '../layout';
 import { sceneParts } from '../readyScenes';
 import { exactFps } from '../time';
-import { allClips, clipEnd, sequenceDuration, sourceSpan } from '../timeline';
+import { allClips, clipEnd, insertClip, sequenceDuration, sourceSpan } from '../timeline';
 import type { Asset, Clip, DrawnShape, SceneOrigin, Sequence, Track } from '../types';
 import { cardCommands, fields } from './cards';
 import { command, CommandError, invoke, type CommandContext } from './define';
@@ -328,7 +328,7 @@ export const sceneCommands = [
     description: 'Changes a scene: elements with a name it has already take the place of those, others come on top, and the rest stays as it is.',
     input: z.object({ clipId: z.string(), duration: duration.optional(), elements: elements.default([]), remove: z.array(z.string()).default([]) }),
     run(ctx, input) {
-      const { clip } = ctx.clip(input.clipId);
+      const { clip, track, index } = ctx.clip(input.clipId);
       const scene = insideOf(ctx, clip);
       const names = [...sceneParts(scene).keys()];
       const unknown = input.remove.find((name) => !names.includes(name));
@@ -343,6 +343,12 @@ export const sceneCommands = [
           if (clipEnd(piece) === before || clipEnd(piece) > end) piece.duration = Math.max(1, end - piece.start);
         }
         clip.duration = Math.max(1, end);
+        // What comes next on its track stays there. The scene is laid over it.
+        if (track.clips[index + 1] && clipEnd(clip) > track.clips[index + 1]!.start) {
+          const [from, length] = [clip.start, clip.duration].map((frames) => ctx.seconds(frames)) as [number, number];
+          track.clips.splice(index, 1);
+          insertClip(ctx.track(pile(ctx, from, from + length)(from, length)), clip);
+        }
       }
       addPieces(ctx, scene, input.elements, seconds);
       if (!allClips(scene).length) throw new CommandError('Nothing would be left of the scene.', 'Delete its clip with delete_clips instead.');

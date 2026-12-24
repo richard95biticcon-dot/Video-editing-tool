@@ -43,6 +43,20 @@ describe('a sound that begins again when it is over', () => {
     expect(handles(e.clip(id), rain, 30)).toEqual({ head: Infinity, tail: Infinity });
   });
 
+  it('ends with the picture when it did before, however long that is now', () => {
+    const shots = [0, 20, 40].map((from) => e.run('add_clip', { assetId: 'ast_wide', from, duration: 4, mode: 'append', part: 'picture' }).clipId);
+    const rain = lay({ clipIds: shots, assetId: 'rain' });
+    const under = lay({ clipIds: shots.slice(0, 1), assetId: 'street' });
+    const length = () => [clipEnd(e.clip(rain)), clipEnd(e.track('main').clips.at(-1)!)];
+    e.run('trim_clip', { clipId: shots[2], endBy: -2.5 });
+    expect(length()).toEqual([285, 285]);
+    e.run('trim_clip', { clipId: shots[2], endBy: 5 });
+    expect(length()).toEqual([435, 435]);
+    e.run('delete_clips', { clipIds: [shots[1]], ripple: 'track' });
+    expect(length()).toEqual([315, 315]);
+    expect(clipEnd(e.clip(under)), 'one that lies under another shot').toBe(120);
+  });
+
   it('keeps music in time, and the blend somebody chose', () => {
     const music = sound('ast_music', { role: 'music' });
     const rain = sound('rain');

@@ -67,9 +67,9 @@ export function chapterNotes(chapters: readonly Chapter[], length: number): stri
   return `;FFMETADATA1\n${inside.map(({ start, title }, i) => `[CHAPTER]\nTIMEBASE=1/1000\nSTART=${ms(start)}\nEND=${ms(inside[i + 1]?.start ?? length)}\ntitle=${plain(title)}\n`).join('')}`;
 }
 
-/** What players show for a sound file, by the names that all of them know. */
-const tagsOf = ({ title, show, by, number, season, about }: SoundNotes): string[] =>
-  Object.entries({ title, album: show, artist: by, album_artist: by, track: number, disc: season, comment: about, genre: 'Podcast' }).flatMap(([tag, value]) => (value ? ['-metadata', `${tag}=${value}`] : []));
+/** What players show for a sound file, by the names that all of them know. The text about it is added afterwards, see comment.ts. */
+const tagsOf = ({ title, show, by, number, season }: SoundNotes): string[] =>
+  Object.entries({ title, album: show, artist: by, album_artist: by, track: number, disc: season, genre: 'Podcast' }).flatMap(([tag, value]) => (value ? ['-metadata', `${tag}=${value}`] : []));
 
 export function recipe(request: ExportRequest, info: FfmpegInfo): Recipe {
   const { format, quality, transport, width, height, fps } = request;

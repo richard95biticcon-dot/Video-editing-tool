@@ -26,9 +26,10 @@ export interface Entrance {
   track: Track;
   before: Clip;
   after: Clip;
-  /** Frames on the timeline: where the sound of the shot begins, and where the voice does. */
+  /** Frames on the timeline: where the sound of the shot begins, where the voice does, and where the sound ends. */
   sound: number;
   voice: number;
+  over: number;
 }
 
 /** Seconds. Whoever begins later than this after the cut is seen before they speak on purpose. */
@@ -87,6 +88,6 @@ export function entrances(project: Known & Pick<Project, 'fixes' | 'brand' | 'pe
     if (!sounds.length) return [];
     const sound = Math.min(...sounds.map(({ clip }) => clip.start));
     const voice = voiceIn(sounds, sounds.some((place) => goesOn(place, seq.fps)));
-    return voice === null || voice - sound > SOON * rate ? [] : [{ track, before, after, sound, voice }];
+    return voice === null || voice - sound > SOON * rate ? [] : [{ track, before, after, sound, voice, over: Math.max(...sounds.map(({ clip }) => clipEnd(clip))) }];
   })));
 }

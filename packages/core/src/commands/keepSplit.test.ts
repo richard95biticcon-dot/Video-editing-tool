@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { shotOfSound, soundsOf } from '../alternates';
 import { splitOf, splitsIn } from '../splitScreen';
-import { checkSequence, clipEnd } from '../timeline';
+import { checkSequence, clipEnd, findClip } from '../timeline';
 import { Editor } from './testing';
 
 const TALK = { ast_wide: { words: Array.from({ length: 100 }, (_, i) => ({ text: `word${i}`, start: i * 0.55, end: i * 0.55 + 0.45 })) }, ast_tall: { words: [] } } as never;
@@ -216,6 +216,19 @@ describe('other edits that know about it', () => {
     expect(splitsIn(e.project, inside).map((s) => [s.look?.layout, s.parts.map((p) => p.clip.name)])).toEqual([['stack', ['wide.mp4', 'tall.mp4']]]);
   });
 
+  it('but nothing leaves a locked track when a shot before it gets shorter', () => {
+    const e = new Editor();
+    const add = (assetId: string, from: number, more = {}) => e.run('add_clip', { assetId, from, duration: 4, mode: 'append', ...more }).clipId;
+    const before = add('ast_wide', 0);
+    const three = [add('ast_wide', 20), add('ast_tall', 2), add('ast_still', 0)];
+    e.run('split_screen', { clipIds: three });
+    const above = splitOf(e.project, e.seq, three[0]!)!.parts.at(-1)!;
+    e.run('set_track', { trackId: above.track.id, locked: true });
+    e.run('trim_clip', { clipId: before, endBy: -1, ripple: 'all' });
+    expect(e.seq.tracks.find((t) => t.id === above.track.id)!.clips).toEqual([above.clip]);
+    expect(e.seq.tracks.filter((t) => t.kind === 'video').flatMap((t) => t.clips)).toHaveLength(4);
+  });
+
   it('another file takes the part of the one before it', () => {
     const { e, phone } = shared();
     e.run('replace_media', { clipIds: [phone], assetId: 'ast_still' });
@@ -244,5 +257,18 @@ describe('other edits that know about it', () => {
     e.run('swap_clips', { clipId: talk, withId: still });
     e.run('set_transition', { clipIds: [talk], type: 'dissolve', seconds: 0.4 });
     expect([e.clip(talk).transitionIn?.type, e.clip(phone).transitionIn?.type]).toEqual(['dissolve', 'dissolve']);
+  });
+
+  it('a transition at its end leaves out what lies on a track that nobody may change', () => {
+    for (const [shut, actor] of [[null, 'human'], ['locked', 'human'], ['aiLocked', 'ai']] as const) {
+      const { e, phone, still } = shared(true);
+      const { id: trackId } = findClip(e.seq, phone)!.track;
+      if (shut) e.run('set_track', { trackId, [shut]: true });
+      e.run('set_transition', { clipIds: [still], type: 'dissolve', seconds: 0.4 }, { actor });
+      expect(e.clip(still).transitionIn, String(shut)).toMatchObject({ type: 'dissolve', align: shut ? 'center' : 'end' });
+      expect(e.clip(phone).transitionOut?.type, String(shut)).toBe(shut ? undefined : 'dissolve');
+      e.run('set_transition', { clipIds: [still], type: null }, { actor });
+      expect([e.clip(still).transitionIn, e.clip(phone).transitionOut]).toEqual([undefined, undefined]);
+    }
   });
 });

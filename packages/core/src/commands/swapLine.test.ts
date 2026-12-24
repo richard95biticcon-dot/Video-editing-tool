@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { makeAsset } from '../defaults';
 import { undo } from '../history';
 import { clipEnd } from '../timeline';
-import type { Transcript, TranscriptWord } from '../types';
+import type { Clip, Transcript, TranscriptWord } from '../types';
 import { Editor } from './testing';
 
 /** A word every 0.4 seconds from a second of the file on. */
@@ -72,6 +72,42 @@ describe('another line in the place of one', () => {
     expect(e.seq.tracks.filter((t) => t.kind === 'audio').flatMap((t) => t.clips).filter((c) => c.assetId === 'hook')).toEqual([]);
     expect(next!.start).toBe(clipEnd(hook!));
     expect(captions()).toBe('My barista really | hates this little | can of mine. | This is cold brew.');
+  });
+
+  it('is seen as long after its first word as the one before, and no frame stays empty', () => {
+    for (const { id } of main()) e.run('detach_audio', { clipId: id });
+    e.run('roll_edit', { clipId: main()[1]!.id, by: 0.2, alone: true });
+    const lead = () => main()[1]!.start - e.track('voice').clips[1]!.start;
+    expect(lead()).toBe(6);
+    const [hook] = main();
+    swap([main()[1]!.id]);
+    const [shot, next] = main();
+    expect(lead()).toBe(6);
+    expect(shot).toMatchObject({ start: 0, duration: hook!.duration, sourceIn: hook!.sourceIn });
+    expect(next).toMatchObject({ assetId: 'other', start: clipEnd(shot!) });
+    // What is seen was filmed when it is heard.
+    const voice = e.track('voice').clips[1]!;
+    expect(next!.sourceIn - voice.sourceIn).toBeCloseTo(0.2, 5);
+    expect(clipEnd(next!)).toBe(clipEnd(voice));
+
+    // The line before the cut: the picture of it still goes on for a moment when the next one is heard already.
+    swap([shot!.id]);
+    const [first, second] = main();
+    expect([first!.assetId, lead(), second!.start]).toEqual(['other', 6, clipEnd(first!)]);
+    expect(clipEnd(first!) - clipEnd(e.track('voice').clips[0]!)).toBe(6);
+  });
+
+  it('leaves another picture that was put over a part of the line there', () => {
+    const [{ id, duration }] = main() as [Clip];
+    e.run('detach_audio', { clipId: id });
+    e.run('add_clip', { assetId: 'ast_still', at: (duration - 24) / 30, duration: 0.8, role: 'main', mode: 'overwrite', part: 'picture' });
+    expect(main().map((c) => [c.assetId, c.start])).toEqual([['hook', 0], ['ast_still', duration - 24], ['body', duration]]);
+    swap([id]);
+    const [shot, still, body] = main();
+    const voice = e.track('voice').clips.find((c) => c.assetId === 'other')!;
+    expect(main().map((c) => c.assetId)).toEqual(['other', 'ast_still', 'body']);
+    expect([clipEnd(shot!), clipEnd(still!), body!.start]).toEqual([still!.start, clipEnd(voice), clipEnd(voice)]);
+    expect(still!.duration / 24).toBeCloseTo(voice.duration / duration, 1);
   });
 
   it('says why it cannot be done', () => {

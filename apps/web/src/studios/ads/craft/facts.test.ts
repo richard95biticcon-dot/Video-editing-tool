@@ -51,6 +51,15 @@ it('says a line of the library the way this shop would', () => {
   expect(say({ competitors: ['cast iron'] }, 'There are {rivals}.')).toBe("There's cast iron.");
 });
 
+it('gives the problem to whoever the line is about', () => {
+  const facts = factsOf(product({ audiences: [{ id: 'a', name: 'Renters', pains: ['Sprays give me a headache'], desires: [], language: [], awareness: 'problem' }] }));
+  const say = (template: string) => sayFor(template, facts.slots, facts);
+  expect(say('If you can live with {pain}, keep your money.')).toBe('If you can live with sprays giving you a headache, keep your money.');
+  expect(say("I told everyone I'd fixed {pain}. I hadn't.")).toBe("I told everyone I'd fixed sprays giving me a headache. I hadn't.");
+  expect(say("If you're dealing with {pain}, there's one thing I'd stop doing today.")).toContain('giving you a headache');
+  expect(say('I want {outcome}.')).toBeNull();
+});
+
 it('takes the first text for the screen whose facts are known', () => {
   const label = (over: Partial<Product>) => { const facts = factsOf(product(over)); return labelFor('{title}, {price} | {title}', { ...facts.slots, ...facts.known }, facts); };
   expect([label({ price: '$79' }), label({})]).toEqual(['Halden pan, $79', 'Halden pan']);

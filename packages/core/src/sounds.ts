@@ -1,13 +1,14 @@
 import type { Asset, Track } from './types';
 
-/** `Asset.voiced` of what has no voice in it stays below this: noise of every kind has nothing of it, and music hardly anything. */
+/** `Asset.voicedMost` of what has no voice in it stays below this: noise of every kind has nothing of it, and music hardly anything. */
 const NOBODY = 0.05;
 
 /** Whether a file was listened to for its words, also when nobody says any. */
 export const wasHeard = ({ hasTranscript }: Pick<Asset, 'hasTranscript'>): boolean => hasTranscript !== undefined;
 
 /** Whether somebody speaks in a file: by its words, else by what it sounds like. Undefined while nobody has listened to it. */
-export const speaksIn = ({ hasTranscript, voiced }: Pick<Asset, 'hasTranscript' | 'voiced'>): boolean | undefined => hasTranscript ?? (voiced === undefined ? undefined : voiced >= NOBODY);
+export const speaksIn = ({ hasTranscript, voiced, voicedMost = voiced }: Pick<Asset, 'hasTranscript' | 'voiced' | 'voicedMost'>): boolean | undefined =>
+  hasTranscript ?? (voicedMost === undefined ? undefined : voicedMost >= NOBODY);
 
 const NAMES: [RegExp, 'voiceover' | 'music' | 'sfx'][] = [
   [/\b(voice ?over|vo|voice|narrat\w*|interview|podcast|speech|talk)\b/, 'voiceover'],

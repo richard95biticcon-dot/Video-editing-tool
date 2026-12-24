@@ -345,6 +345,24 @@ describe('balance_mix', () => {
       e.run('replace_media', { insteadOf: 'ast_song', assetId: 'ast_music' });
       expect(volume(music)).toBeCloseTo(was, 5);
     });
+
+    it('says by how much it stays quieter where it cannot be turned up that far', () => {
+      const { e, volume, loud, before } = mixed();
+      before();
+      const louder = e.project.assets.ast_wide!.loudness! - e.project.assets.ast_quiet!.loudness!;
+      for (const [now, up] of [[12 - louder, louder], [10, 2], [12, 0]] as const) {
+        e.run('set_audio', { clipIds: [loud], volume: now });
+        e.run('replace_media', { clipIds: [loud], assetId: 'ast_quiet' });
+        expect(volume(loud)).toBe(12);
+        expect(e.lastNotes[0]).toBe(up === louder ? `Turned up by ${louder} dB, so that it is as loud as what was there.`
+          : up ? `Turned up by ${up} dB, which is as far as it goes: it is still ${louder - up} dB quieter than what was there.` : `It is ${louder} dB quieter than what was there, and cannot be turned up any further.`);
+        e.run('replace_media', { clipIds: [loud], assetId: 'ast_wide' });
+      }
+      // What is silent stays silent, and nobody has to be told.
+      e.run('set_audio', { clipIds: [loud], volume: -60 });
+      e.run('replace_media', { clipIds: [loud], assetId: 'ast_quiet' });
+      expect([volume(loud), e.lastNotes]).toEqual([-60, []]);
+    });
   });
 
   it('leaves muted clips and locked tracks alone, and says so', () => {

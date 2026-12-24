@@ -9,7 +9,7 @@ import type { Box } from './layout';
 import { STILL } from './motion';
 import { applyMap, invertMap, pictureOnCanvas } from './picture';
 import { captionBand } from './safe';
-import { clipEnd } from './timeline';
+import { clipAt, clipEnd } from './timeline';
 import { tonesIn } from './tones';
 import type { Asset, Clip, Project, Sequence, TextStyle, Tones, Track } from './types';
 
@@ -107,8 +107,8 @@ export function behindAt(project: Media, seq: Sequence, place: Box, frame: numbe
     return { colors: Object.keys(shares), calm: found.length > 0 && found.every((one) => one.calm), shares: [shares] };
   };
   for (const track of seq.tracks.slice(0, below).reverse()) {
-    const clip = track.kind === 'video' && !track.hidden ? track.clips.find((c) => c.enabled && c.start <= frame && clipEnd(c) > frame) : undefined;
-    if (!clip || clip.kind === 'adjustment' || clip.caption) continue;
+    const clip = track.kind === 'video' && !track.hidden ? clipAt(track, frame) : undefined;
+    if (!clip?.enabled || clip.kind === 'adjustment' || clip.caption) continue;
     const { share, ...one } = shown(project, seq, clipAtFrame(clip, frame - clip.start), here);
     if (share * left > SLIVER) found.push({ ...one, share: share * left });
     left *= 1 - share;

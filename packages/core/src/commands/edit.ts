@@ -3,7 +3,7 @@ import { original } from 'immer';
 import { z } from 'zod';
 import { canReplace, isFootage, isReplaceable, soundsOf, soundWithin, spareTake } from '../alternates';
 import { backgroundLevel, UNMEASURED } from '../ambience';
-import { heardAs, isMixed, joinVoices, keepLevel } from '../balance';
+import { heardAs, isMixed, joinVoices, keepLevel, turned } from '../balance';
 import { follow, goAlong, isKeptClosed, mainTrack, nearestCut, reorder } from '../closed';
 import { makeClip, makeSequence, makeTrack } from '../defaults';
 import { sharedEdges } from '../edges';
@@ -16,18 +16,21 @@ import { inkNew } from '../legible';
 import { alongMove, motionPreset, travels } from '../motion';
 import { stopMusic } from '../musicFit';
 import { settleTimed } from '../repair';
+import { moveRow, roomInRow, type End } from '../rows';
 import { carryWords, wordsOver } from '../sameSound';
 import { copyOf, exchange, ownShot, seenWith, sharers, showInstead } from '../splitScreen';
 import {
   allClips, clearRange, clipEnd, closeGap, extractRanges, filledPart, findClip, framesTo, freeTrack, handles, insertClip, isFree,
-  momentIn, openGap, removeClip, roundOf, secondsIn, sortTrack, sourceSpan, sourceTimeAt, splitClip, trackAccepts, trimEdges, trimHead, trimTail, untie, withPartners, type ClipLocation,
+  momentIn, removeClip, roundOf, secondsIn, sortTrack, sourceSpan, sourceTimeAt, splitClip, trackAccepts, trimEdges, trimHead, trimTail, untie, withPartners, type ClipLocation,
 } from '../timeline';
 import { soundRole } from '../sounds';
 import { exactFps } from '../time';
 import type { Asset, Clip, Sequence, Track, TrackRole } from '../types';
 import { clone } from '../util';
-import { command, CommandError, type CommandContext } from './define';
+import { keepSound } from './cameraClips';
+import { command, CommandError, inSteps, type CommandContext } from './define';
 import { endMusic, storyEnd } from './ending';
+import { cutFirst, cutThere, moveIn, type Move } from './moveIn';
 import { makeRoom } from './room';
 import { alone, at, beat, clipIds, fit, motionLoop, ripple, toEnd, trackRole } from './schemas';
 
@@ -121,6 +124,32 @@ function destinations(ctx: CommandContext, clips: readonly { clip: Clip; track: 
   return (track) => (track.kind === lead.track.kind ? same[same.indexOf(track) + offset]! : track);
 }
 
+const MOVE = z.object({
+  clipIds,
+  to: at.optional(),
+  by: z.number().optional().describe('Seconds, negative is earlier.'),
+  trackId: z.string().optional().describe('Destination for the first clip; others keep their relative tracks.'),
+  mode: z.enum(['overwrite', 'insert', 'place']).default('overwrite'),
+  alone: alone.optional(),
+});
+
+/** Every clip that a move is about, with the tracks it comes from and goes to, and by how many frames they move. */
+function movesOf(ctx: CommandContext, input: z.output<typeof MOVE>): { plan: Move[]; by: number } {
+  const { seq } = ctx;
+  const moving = [...(input.alone ? new Set(input.clipIds) : withPartners(seq, input.clipIds))].map((id) => ctx.clip(id));
+  const row = input.alone && moving.find(({ track }) => isKeptClosed(seq, track))?.track;
+  if (row) throw new CommandError(`"${row.name}" is kept without gaps, so a shot there takes its sound along.`, ctx.actor === 'ai' ? 'Leave alone out, or move the sound instead.' : 'Move the sound instead, or switch "Without gaps" off.');
+  const lead = ctx.clip(input.clipIds[0]!);
+  const earliest = Math.min(...moving.map((m) => m.clip.start));
+  const destination = destinations(ctx, moving, lead, input.trackId);
+  const plan = moving.map(({ clip, track }) => {
+    const dest = destination(track);
+    ctx.assertEditable(dest);
+    return { from: track, dest, clip: clone(clip) };
+  });
+  return { plan, by: Math.max(-earliest, input.to !== undefined ? ctx.frames(input.to) - earliest : ctx.frames(input.by ?? 0)) };
+}
+
 /** How far a clip can grow at each end before its file runs out. */
 const roomIn = (ctx: CommandContext, clip: Clip) => handles(clip, clip.assetId ? ctx.project.assets[clip.assetId] : undefined, ctx.fps);
 
@@ -165,29 +194,13 @@ function carryEdge(ctx: CommandContext, shot: Clip, side: 'head' | 'tail', cut: 
   }
 }
 
-/** Puts the sound of a shot onto a track of its own. */
+/** Puts the sound of a shot onto a track of its own, unless it is there already. */
 function detach(ctx: CommandContext, clip: Clip, linked = true): Clip {
   const { assets } = ctx.project;
-  const asset = assets[clip.assetId ?? ''];
-  if (clip.kind !== 'video' || !asset?.hasAudio) throw new CommandError('This clip has no sound to detach.');
+  if (clip.kind !== 'video' || !assets[clip.assetId ?? '']?.hasAudio) throw new CommandError('This clip has no sound to detach.');
   const [there] = clip.audio.muted ? soundsOf(ctx.seq, assets, clip) : [];
   if (there) throw new CommandError(`The sound of "${clip.name}" is on "${there.track.name}" already.`, `It is the clip ${there.clip.id}.`);
-  const sound = makeClip('audio', {
-    id: ctx.clipId(), name: clip.name, assetId: asset.id, start: clip.start, duration: clip.duration, sourceIn: clip.sourceIn,
-    speed: clip.speed, reversed: clip.reversed, preservePitch: clip.preservePitch, audio: { ...clip.audio }, origin: ctx.actor,
-    ...(clip.ramp ? { ramp: clone(clip.ramp) } : {}),
-  });
-  const volume = clip.keyframes['audio.volume'];
-  if (volume) {
-    sound.keyframes['audio.volume'] = clone(volume);
-    delete clip.keyframes['audio.volume'];
-  }
-  clip.audio.muted = true;
-  sound.audio.muted = false;
-  // Whatever the picture is linked to already stays with it.
-  if (linked) sound.linkId = clip.linkId ??= ctx.newId('lnk');
-  putClip(ctx, sound, { role: 'voice', mode: 'place' });
-  return sound;
+  return keepSound(ctx, clip, linked);
 }
 
 /** Takes the sound off the shots that are heard themselves. It can only stay where it is when it is no part of the picture. */
@@ -259,8 +272,8 @@ function inItsPlace(ctx: CommandContext, id: string, gone: ReadonlySet<string>):
   return other.clip.id;
 }
 
-/** Another file in a clip. Its timing, position, effects and animation stay, and in a finished mix how loud it is: what it was turned by for that. */
-function replaceIn(ctx: CommandContext, seq: Sequence, { clip, track }: ClipLocation, asset: Asset, from: number): { by: number; why: string } {
+/** Another file in a clip. Its timing, position, effects and animation stay, and in a finished mix how loud it is. Gives what is to be said about that. */
+function replaceIn(ctx: CommandContext, seq: Sequence, { clip, track }: ClipLocation, asset: Asset, from: number): string {
   const { assets } = ctx.project;
   const before = assets[clip.assetId ?? ''];
   const was = isMixed(assets, seq) && heardAs(assets, { clip, track });
@@ -299,10 +312,8 @@ function replaceIn(ctx: CommandContext, seq: Sequence, { clip, track }: ClipLoca
   if (inOther) for (const word of wordsOver(seq, clip, seq.fps)) if (word.ref) word.ref = inOther(word.ref) ?? word.ref;
   // Who shows only a part of a recording wants no more of it.
   if (whole && !inOther) tellVoice(ctx, seq, clip, asset, before);
-  return was ? keepLevel(ctx.project, seq, { clip, track }, was) : { by: 0, why: '' };
+  return was ? keepLevel(ctx.project, seq, { clip, track }, was).note : '';
 }
-
-const turned = (by: number, why: string): string => `Turned ${by > 0 ? 'up' : 'down'} by ${Math.abs(by)} dB, ${why}.`;
 
 /** The same in every clip that shows one file, on all timelines or on some. */
 function replaceFile(ctx: CommandContext, old: Asset, asset: Asset, only: readonly string[] | undefined, from: number | undefined): string[] {
@@ -427,6 +438,9 @@ function endWithPicture(ctx: CommandContext, clip: Clip): void {
   clip.audio.fadeOut = Math.min(ctx.frames(1.5), clip.duration);
   ctx.note('It was shortened to end with the video. Drag its end to make it longer, or cut it to fit so that its own ending comes last.');
 }
+
+/** Where the last shot of the main track is over. */
+const filmEnd = (seq: Sequence): number => Math.max(0, ...(mainTrack(seq)?.clips.slice(-1) ?? []).map(clipEnd));
 
 export const editCommands = [
   command({
@@ -588,7 +602,7 @@ export const editCommands = [
         }
         if (main.track.kind === 'video') leaveSound(ctx, [main.clip]);
       }
-      const partners = linked(ctx, input.clipId);
+      const partners = input.alone ? [main] : linked(ctx, input.clipId);
       // Of a sound that was cut into pieces only the outer edges go with the edges of its picture.
       const pieces = main.track.kind === 'audio' ? partners.filter((p) => p.track.id === main.track.id) : [main];
       const alone = input.alone || (headWanted !== 0 && pieces[0]!.clip !== main.clip) || (tailWanted !== 0 && pieces.at(-1)!.clip !== main.clip);
@@ -605,14 +619,24 @@ export const editCommands = [
           tail: Math.min(roomIn(ctx, last.clip).tail, mode === 'none' && next ? next.start - clipEnd(last.clip) : Infinity),
         };
       };
+      const canEdit = (track: Track) => ctx.canEdit(track);
+      const endOf = (row: ClipLocation[], head: number, tail: number): End => ({ track: row[0]!.track, at: clipEnd(row.at(-1)!.clip), by: tail - (stands ? 0 : head) });
+      /** As far as these can go together: as there is more of their files, and until something is in the way. */
+      const fitted = (rows: ClipLocation[][], headWanted: number, tailWanted: number): { head: number; tail: number } => {
+        const rooms = rows.map(roomOf);
+        const [head, tail] = [Math.max(headWanted, ...rooms.map((room) => room.head)), Math.min(tailWanted, ...rooms.map((room) => room.tail))];
+        const ends = rows.map((row) => endOf(row, head, tail));
+        const lacks = mode === 'row' && ends[0]!.by > 0 ? ends[0]!.by - roomInRow(ctx.seq, ends, canEdit) : 0;
+        const right = Math.min(lacks, Math.max(0, tail));
+        return { head: head + lacks - right, tail: tail - right };
+      };
       // Where everything behind it moves with a left edge, all of them have to move alike. Otherwise each of the others goes as far as it can.
-      const strict = (headWanted !== 0 && !stands ? [...rows, ...others.filter((o) => o.head).map((o) => o.row)] : rows).map(roomOf);
-      const head = Math.max(headWanted, ...strict.map((room) => room.head));
-      const tail = Math.min(tailWanted, ...strict.map((room) => room.tail));
+      const { head, tail } = fitted(headWanted !== 0 && !stands ? [...rows, ...others.filter((o) => o.head).map((o) => o.row)] : rows, headWanted, tailWanted);
       if (main.clip.duration - head + tail < 1) throw new CommandError('That would leave nothing of the clip.', `It runs from ${ctx.at(main.clip.start)} to ${ctx.at(clipEnd(main.clip))}. Use delete_clips to remove it.`);
       const goes = ({ row, ...edge }: (typeof others)[number]) => {
-        const room = roomOf(row);
-        return { row, head: edge.head ? Math.max(head, room.head) : 0, tail: edge.tail ? Math.min(tail, room.tail) : 0, short: (edge.head && room.head > head) || (edge.tail && room.tail < tail) };
+        const wanted = { head: edge.head ? head : 0, tail: edge.tail ? tail : 0 };
+        const own = fitted([row], wanted.head, wanted.tail);
+        return { row, ...own, short: own.head > wanted.head || own.tail < wanted.tail };
       };
       const moves = [...rows.map((row) => ({ row, head, tail, short: false })), ...others.map(goes)];
       const swallowed = moves.find(({ row, head, tail }) => clipEnd(row.at(-1)!.clip) + tail - row[0]!.clip.start - head < 1);
@@ -627,13 +651,15 @@ export const editCommands = [
       const [oldEnd, videoWas] = [clipEnd(main.clip), storyEnd(ctx.seq)];
       const growth = tail - (stands ? 0 : head);
       const following = mode === 'all' ? ctx.editableTracks() : mode === 'along' ? ctx.musicTracks() : [];
+      const ends = mode === 'row' ? moves.map(({ row, head, tail }) => endOf(row, head, tail)) : [];
+      if (ends.some((e) => e.by > 0)) moveRow(ctx.seq, ends.filter((e) => e.by > 0), canEdit);
       for (const track of ctx.editableTracks()) {
         // Right to left, and measured from each one's own end: linked sound often ends earlier or later than its picture.
         const own = moves.filter(({ row }) => row[0]!.track.id === track.id).sort((a, b) => b.row[0]!.clip.start - a.row[0]!.clip.start);
         for (const { row, head, tail } of own) {
           const [first, last] = [row[0]!, row.at(-1)!];
           const [from, end] = [first.clip.start + head, clipEnd(last.clip)];
-          if (mode !== 'none' && growth > 0) follow(track, end, growth, mode === 'row');
+          if (mode !== 'none' && mode !== 'row' && growth > 0) follow(track, end, growth);
           for (const { clip } of row) {
             if (row.length > 1 && (clipEnd(clip) <= from || clip.start >= end + tail)) {
               track.clips.splice(track.clips.indexOf(clip), 1);
@@ -643,82 +669,52 @@ export const editCommands = [
             trimEdges(clip, clip === first.clip ? head : Math.max(0, from - clip.start), later, ctx.fps);
             if (!stands) clip.start -= head;
           }
-          if (mode !== 'none' && growth < 0) follow(track, end, growth, mode === 'row');
+          if (mode !== 'none' && mode !== 'row' && growth < 0) follow(track, end, growth);
         }
         if (!own.length && following.includes(track)) follow(track, oldEnd, growth);
         sortTrack(track);
       }
+      if (ends.some((e) => e.by < 0)) moveRow(ctx.seq, ends.filter((e) => e.by < 0), canEdit);
       // Where a shot of the main track changed, more can happen to the end of the video after this, and the music is seen to then.
       if (main.track.kind === 'video' && storyEnd(ctx.seq) !== videoWas && !moves.some(({ row }) => row[0]!.track.id === mainTrack(ctx.seq)?.id)) endMusic(ctx, videoWas);
       return { ...ctx.describe(input.clipId), ...(others.length ? { wentAlong: others.flatMap(({ row }) => row.map((c) => c.clip.id)) } : {}) };
     },
   }),
 
-  command({
+  inSteps({
     name: 'move_clips', title: 'Move', group: 'edit',
     description: 'Moves clips in time and/or to another track. "to" sets where the earliest one starts; "by" shifts them. mode "insert" reorders: it closes the hole they leave and pushes later clips on the target track.',
-    input: z.object({
-      clipIds,
-      to: at.optional(),
-      by: z.number().optional().describe('Seconds, negative is earlier.'),
-      trackId: z.string().optional().describe('Destination for the first clip; others keep their relative tracks.'),
-      mode: z.enum(['overwrite', 'insert', 'place']).default('overwrite'),
-      alone: alone.optional(),
-    }),
-    run(ctx, input) {
-      const { seq } = ctx;
-      const ids = input.alone ? new Set(input.clipIds) : withPartners(seq, input.clipIds);
-      const moving = [...ids].map((id) => ctx.clip(id));
-      const row = input.alone && moving.find(({ track }) => isKeptClosed(seq, track))?.track;
-      if (row) throw new CommandError(`"${row.name}" is kept without gaps, so a shot there takes its sound along.`, ctx.actor === 'ai' ? 'Leave alone out, or move the sound instead.' : 'Move the sound instead, or switch "Without gaps" off.');
-      const lead = ctx.clip(input.clipIds[0]!);
-      const earliest = Math.min(...moving.map((m) => m.clip.start));
-      const delta = Math.max(-earliest, input.to !== undefined ? ctx.frames(input.to) - earliest : ctx.frames(input.by ?? 0));
-
-      const destination = destinations(ctx, moving, lead, input.trackId);
-      const plan = moving.map(({ clip, track }) => {
-        const dest = destination(track);
-        ctx.assertEditable(dest);
-        return { from: track, dest, clip: clone(clip) };
-      });
-      const home = plan.find((m) => isKeptClosed(seq, m.dest))?.dest;
-      if (home) {
+    input: MOVE,
+    steps(step, input) {
+      const cut = input.mode === 'insert' ? step.read((ctx) => {
+        const { plan, by } = movesOf(ctx, input);
+        return plan.some((m) => isKeptClosed(ctx.seq, m.dest)) ? null : cutFirst(ctx, plan, by);
+      }) : null;
+      if (cut) step.edit((ctx) => cutThere(ctx, cut));
+      return step.edit((ctx) => {
+        const { seq } = ctx;
+        const { plan, by } = movesOf(ctx, input);
+        const home = plan.find((m) => isKeptClosed(seq, m.dest))?.dest;
         // Linked sound and titles stay out of it: they go along with the clip they lie over.
-        reorder(home, plan.filter((m) => m.dest === home), delta);
+        if (home) reorder(home, plan.filter((m) => m.dest === home), by);
+        else if (input.mode === 'insert') moveIn(ctx, plan, by);
+        else {
+          const ids = new Set(plan.map((m) => m.clip.id));
+          for (const { from, clip } of plan) removeClip(from, clip.id);
+          for (const { dest, clip } of plan) {
+            clip.start += by;
+            if (input.mode === 'place' && !isFree(dest, clip.start, clipEnd(clip))) throw new CommandError(`"${dest.name}" is occupied there.`, 'Use mode "insert" to push clips along, "overwrite" to replace them, or another track.');
+          }
+          const there = [...new Set(plan.map((m) => m.dest))].filter((t) => t.role !== 'captions').map((track) => ({ track, clips: [...track.clips] }));
+          for (const { dest, clip } of plan) {
+            clearRange(dest, clip.start, clipEnd(clip), ctx.fps, ctx.clipId, ids);
+            insertClip(dest, clip);
+          }
+          const gone = there.flatMap(({ track, clips }) => clips.filter((c) => !track.clips.some((now) => now.id === c.id)));
+          if (gone.length) ctx.note(`${gone.length > 1 ? `${gone.length} clips are` : `"${gone[0]!.name}" is`} gone, because ${gone.length > 1 ? 'they were' : 'it was'} covered completely. ${ctx.actor === 'ai' ? 'Mode "insert" makes room instead.' : `Undo brings ${gone.length > 1 ? 'them' : 'it'} back.`}`);
+        }
         return ctx.describe(input.clipIds[0]!);
-      }
-      for (const { from, clip } of plan) removeClip(from, clip.id);
-
-      if (input.mode === 'insert') {
-        let start = earliest + delta;
-        // What lies over the shots that move goes along with them.
-        ctx.following(plan.flatMap((m) => [m.from, m.dest]), 'all');
-        for (const { from, dest, clip } of [...plan].sort((a, b) => b.clip.start - a.clip.start)) {
-          // On a track of its own everything belongs to a moment, and stays there when one of them goes into the story.
-          if (from !== dest && from.role !== 'main') continue;
-          closeGap([from], clipEnd(clip), clip.duration);
-          if (from === plan[0]!.dest && clip.start < start) start = Math.max(0, start - clip.duration);
-        }
-        const length = Math.max(...plan.map((m) => clipEnd(m.clip))) - earliest;
-        openGap([...new Set(plan.map((m) => m.dest))], start, length, ctx.fps, ctx.clipId);
-        for (const { dest, clip } of plan) {
-          clip.start = start + (clip.start - earliest);
-          insertClip(dest, clip);
-        }
-      } else {
-        for (const { dest, clip } of plan) {
-          clip.start += delta;
-          if (input.mode === 'place' && !isFree(dest, clip.start, clipEnd(clip))) throw new CommandError(`"${dest.name}" is occupied there.`, 'Use mode "insert" to push clips along, "overwrite" to replace them, or another track.');
-        }
-        const there = [...new Set(plan.map((m) => m.dest))].filter((t) => t.role !== 'captions').map((track) => ({ track, clips: [...track.clips] }));
-        for (const { dest, clip } of plan) {
-          clearRange(dest, clip.start, clipEnd(clip), ctx.fps, ctx.clipId, ids);
-          insertClip(dest, clip);
-        }
-        const gone = there.flatMap(({ track, clips }) => clips.filter((c) => !track.clips.some((now) => now.id === c.id)));
-        if (gone.length) ctx.note(`${gone.length > 1 ? `${gone.length} clips are` : `"${gone[0]!.name}" is`} gone, because ${gone.length > 1 ? 'they were' : 'it was'} covered completely. ${ctx.actor === 'ai' ? 'Mode "insert" makes room instead.' : `Undo brings ${gone.length > 1 ? 'them' : 'it'} back.`}`);
-      }
-      return ctx.describe(input.clipIds[0]!);
+      });
     },
   }),
 
@@ -826,7 +822,7 @@ export const editCommands = [
       const filled = new Set(single.map((id) => inItsPlace(ctx, id, gone)));
       const ids = new Set([...filled, ...together]);
       const doomed = [...ids].map((id) => ctx.clip(id)).map(({ clip, track }) => ({ id: clip.id, ties: [clip.linkId, clip.groupId], start: clip.start, end: clipEnd(clip), track }));
-      const kept = [...withPartners(ctx.seq, [...ids], false)].filter((id) => !ids.has(id)).map((id) => ctx.clip(id).clip);
+      const kept = [...withPartners(ctx.seq, [...ids], false)].filter((id) => !ids.has(id)).map((id) => findClip(ctx.seq, id)!.clip);
       const row = input.alone && doomed.find((d) => isKeptClosed(ctx.seq, d.track) && kept.some((c) => c.linkId === d.ties[0]) && d.track.clips.some((c) => c.start >= d.end && !ids.has(c.id)))?.track;
       if (row) {
         const instead = ctx.actor === 'ai' ? 'Leave alone out, lay another picture over it, or hide it with set_clip and enabled false.' : 'Lay another picture over it, or turn it off.';
@@ -834,20 +830,18 @@ export const editCommands = [
       }
       // What is kept of a shot would otherwise go with its picture.
       for (const clip of kept) ctx.places.set(clip.id, clip.start);
+      const [ended, film] = [storyEnd(ctx.seq), filmEnd(ctx.seq)];
       for (const d of doomed) removeClip(d.track, d.id);
-      untie(allClips(ctx.seq).map(({ clip }) => clip), doomed.flatMap((d) => d.ties));
+      untie(ctx.editableTracks().flatMap((t) => t.clips), doomed.flatMap((d) => d.ties));
       // The sound of a shot, or the picture over a sound, still needs that time.
       const open = input.alone && kept.length > 0;
       if (open && input.ripple !== 'none' && !parting.size) ctx.note('The place stays open, because the rest of the shot is still there.');
       const holes = open ? [] : input.alone ? doomed : doomed.filter((d) => !filled.has(d.id));
       const mode = holes.length ? ctx.following(holes.map((d) => d.track), input.ripple) : 'none';
       const main = mainTrack(ctx.seq);
-      const rows = new Set(holes.map((d) => d.track));
-      if (mode === 'track' || mode === 'row') {
-        // What is linked to a clip on another track belongs to its moment and stays there.
-        const stays = (clip: Clip) => mode === 'row' && [...withPartners(ctx.seq, [clip.id], false)].some((id) => !rows.has(ctx.clip(id).track));
-        for (const d of holes.sort((a, b) => b.start - a.start)) follow(d.track, d.end, d.start - d.end, mode === 'row', stays);
-      } else if (mode === 'along') {
+      if (mode === 'track') for (const d of holes.sort((a, b) => b.start - a.start)) follow(d.track, d.end, d.start - d.end);
+      else if (mode === 'row') moveRow(ctx.seq, holes.map((d) => ({ track: d.track, at: d.end, by: d.start - d.end })), (track) => ctx.canEdit(track));
+      else if (mode === 'along') {
         for (const d of holes.filter((d) => d.track.id === main!.id).sort((a, b) => b.start - a.start)) for (const track of [main!, ...ctx.musicTracks()]) follow(track, d.end, d.start - d.end);
       } else if (mode === 'all') {
         // Merge what was removed into time ranges first, so a picture and its sound close one gap, not two.
@@ -861,6 +855,8 @@ export const editCommands = [
         for (const [start, end] of ranges.reverse()) for (const t of closeGap(ctx.editableTracks(), end, end - start)) blocked.add(t.name);
         if (blocked.size) ctx.note(`Clips on ${[...blocked].join(', ')} still cover part of the removed time, so those tracks moved less.`);
       }
+      // Music goes on under a logo that arrives behind the last shot. Without that the video ends with the film again.
+      if (film && film === filmEnd(ctx.seq) && ended > film && storyEnd(ctx.seq) <= film) endMusic(ctx, ended, ended);
       return { deleted: doomed.map((d) => d.id) };
     },
   }),
@@ -943,8 +939,8 @@ export const editCommands = [
       if (!clipIds.length) throw new CommandError('Nothing was named in whose place it goes.', 'Give clipIds, or in insteadOf the file whose place it takes.');
       const drawn = clipIds.map((id) => ctx.clip(id).clip).find((c) => !isReplaceable(c));
       if (drawn) throw new CommandError(`"${drawn.name}" shows no file that another one could stand in for.`, 'add_clip puts a picture or a film there, delete_clips takes this away.');
-      const level = clipIds.map((id) => replaceIn(ctx, ctx.seq, ctx.clip(id), asset, from ?? 0)).find(({ by }) => by);
-      if (level) ctx.note(turned(level.by, level.why));
+      const level = clipIds.map((id) => replaceIn(ctx, ctx.seq, ctx.clip(id), asset, from ?? 0)).find(Boolean);
+      if (level) ctx.note(level);
       tellLost(ctx, clipIds.map((id) => ({ seq: ctx.seq, clip: ctx.clip(id).clip })));
       return { replaced: clipIds };
     },
@@ -999,7 +995,10 @@ export const editCommands = [
     description: 'Splits a video clip\'s sound onto its own audio track so it can be cut separately (J and L cuts). They stay linked until unlinked.',
     input: z.object({ clipId: z.string(), linked: z.boolean().default(true) }),
     run(ctx, input) {
-      return ctx.describe(detach(ctx, ctx.clip(input.clipId).clip, input.linked).id);
+      const { clip, track } = ctx.clip(input.clipId);
+      const sound = detach(ctx, clip, input.linked);
+      if (sound.audio.muted) ctx.note(`The sound of "${clip.name}" is silent, as it was on "${track.name}".`);
+      return ctx.describe(sound.id);
     },
   }),
 

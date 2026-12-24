@@ -74,6 +74,20 @@ describe('finding words between which others are coloured', () => {
     expect(piecesAround('Brisk or brisk', 'brisk', '*Brisk*')).toEqual(['Brisk or ', 'brisk', '']);
   });
 
+  it('finds names and prices where words have no spaces between them', () => {
+    expect(swap('哈尔登平底锅，现在只要12元', '哈尔登', '布里斯克')).toBe('布里斯克平底锅，现在只要12元');
+    expect(swap('现在只要12元，原价112元', '12元', '15元')).toBe('现在只要15元，原价112元');
+    expect(swap('现在只要12元，原价120元', '12', '15')).toBe('现在只要15元，原价120元');
+    expect(swap('ハルデンの*フライパン*は最高', 'フライパン', '鍋')).toBe('ハルデンの*鍋*は最高');
+    expect(swap('กระทะฮาลเดนราคาพิเศษ', 'ฮาลเดน', 'บริสก์')).toBe('กระทะบริสก์ราคาพิเศษ');
+    // Korean writes its endings onto the word, but the word begins after a space.
+    expect(swap('할덴은 최고예요, 새할덴', '할덴', '브리스크')).toBe('브리스크은 최고예요, 새할덴');
+    // A Latin name in such a text ends where the other script begins.
+    expect(swap('用Halden做饭，不用Haldenia', 'Halden', 'Brisk')).toBe('用Brisk做饭，不用Haldenia');
+    // An address in it does too, so that it is left alone and the name after it is not.
+    expect(swap('访问halden.example购买halden锅', 'halden', 'Brisk')).toBe('访问halden.example购买Brisk锅');
+  });
+
   it('does not take a part of a number for one', () => {
     expect(swap('Was $12.90, now $12', '$12', '$11')).toBe('Was $12.90, now $11');
     expect(swap('90 g for 12,90 €, 1.290 a year', '90', '95')).toBe('95 g for 12,90 €, 1.290 a year');

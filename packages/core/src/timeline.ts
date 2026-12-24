@@ -59,19 +59,22 @@ export function sortTrack(track: Track): void {
   track.clips.sort((a, b) => a.start - b.start);
 }
 
-export function clipAt(track: Track, frame: number): Clip | undefined {
+/** Which clip of a track is there at a frame, or -1. */
+export function indexAt({ clips }: Track, frame: number): number {
   // Binary search: this runs for every track on every rendered frame.
   let lo = 0;
-  let hi = track.clips.length - 1;
+  let hi = clips.length - 1;
   while (lo <= hi) {
     const mid = (lo + hi) >> 1;
-    const clip = track.clips[mid]!;
+    const clip = clips[mid]!;
     if (frame < clip.start) hi = mid - 1;
     else if (frame >= clipEnd(clip)) lo = mid + 1;
-    else return clip;
+    else return mid;
   }
-  return undefined;
+  return -1;
 }
+
+export const clipAt = (track: Track, frame: number): Clip | undefined => track.clips[indexAt(track, frame)];
 
 export function isFree(track: Track, start: number, end: number, ignore: ReadonlySet<string> = new Set()): boolean {
   return track.clips.every((c) => ignore.has(c.id) || clipEnd(c) <= start || c.start >= end);
@@ -394,7 +397,10 @@ export function joinClips(track: Track, left: Clip, right: Clip, fps: number): v
     left.ramp = [...left.ramp.map((p) => ({ t: (p.t * long) / all, speed: p.speed })), ...right.ramp.slice(1).map((p) => ({ t: (long + p.t * right.duration) / all, speed: p.speed }))];
   }
   if (left.reversed) left.sourceIn = right.sourceIn;
-  shiftMove(left, 0, right.duration);
+  const [move, rest] = [left.motionLoop, right.motionLoop];
+  // It is the second piece that knows how far they have come together: a first one of a single frame says nothing about how fast a move is.
+  if (move?.part && rest?.part && !left.front && move.id === rest.id && move.part.seconds === rest.part.seconds && rest.part.from >= move.part.to) move.part = { ...move.part, to: rest.part.to };
+  else shiftMove(left, 0, right.duration);
   left.duration = all;
   // Over an hour the clocks of two recorders are far enough apart to be seen, though between two cuts they never are.
   if (left.assetId && left.kind !== 'image' && left.speed && !left.ramp?.length && Math.abs(left.sourceIn + sourceSpan(left, fps) - until) * exactFps(fps) > 1) {

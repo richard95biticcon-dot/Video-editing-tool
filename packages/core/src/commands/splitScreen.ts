@@ -21,7 +21,7 @@ import { makeRoom } from './room';
 import { hex } from './schemas';
 import { holdWords } from './seam';
 import { settleMain } from './settle';
-import { byItself, heardThere, putAbove, shareFrame, type Row, type Shared } from './shareFrame';
+import { byItself, goingWith, heardThere, putAbove, shareFrame, type Row, type Shared } from './shareFrame';
 
 const [deleteClips, trimClip] = [named(editCommands, 'delete_clips'), named(editCommands, 'trim_clip')];
 
@@ -150,7 +150,7 @@ function bringTogether(ctx: CommandContext, ids: readonly string[]): { titles: T
   // What belongs to two of them, because they shared the frame before, comes along once.
   const taken = new Set<string>();
   const once = <T extends ClipLocation>(list: readonly T[]): T[] => list.filter(({ clip: { id } }) => !taken.has(id) && taken.add(id));
-  const heardWith = (shot: Clip): ClipLocation[] => heardThere(ctx, seq, shot).filter(({ clip }) => {
+  const heardWith = (shot: Clip): ClipLocation[] => goingWith(ctx, seq, shot).filter(({ clip }) => {
     if (clip.start < clipEnd(shot) && clipEnd(clip) > shot.start) return true;
     // What somebody has put somewhere else is heard there, whatever becomes of its picture.
     delete clip.linkId;
@@ -220,17 +220,23 @@ function seatTitles({ seq }: CommandContext, titles: readonly Title[], partOfSho
   }
 }
 
-/** Lets only some of these shots be heard, and gives those that fell silent. What a recorder took down is heard with every one of those it ran beside. */
-function hear(ctx: CommandContext, seq: Sequence, clips: readonly Clip[], heard: (clip: Clip) => boolean): Clip[] {
+/**
+ * Lets only some of these shots be heard, and gives those that fell silent, and those that do not because nobody may change their track. What a recorder
+ * took down is heard with every one of those it ran beside. When somebody has `asked` for it, such a track is in the way.
+ */
+function hear(ctx: CommandContext, seq: Sequence, clips: readonly Clip[], heard: (clip: Clip) => boolean, asked = false): { silenced: Clip[]; left: Clip[] } {
   const { assets } = ctx.project;
-  const sources = clips.map((clip) => {
-    const sounds = heardThere(ctx, seq, clip).map((s) => s.clip);
-    return { clip, own: sounds.length ? sounds : clip.kind === 'sequence' || assets[clip.assetId ?? '']?.hasAudio ? [clip] : [] };
+  const sources = clips.map((shot) => {
+    const sounds = heardThere(ctx, seq, shot);
+    return { shot, own: sounds.length ? sounds : shot.kind === 'sequence' || assets[shot.assetId ?? '']?.hasAudio ? [findClip(seq, shot.id)!] : [] };
   });
-  const on = new Set(sources.flatMap(({ clip, own }) => (heard(clip) ? own : [])));
-  const silenced = sources.filter(({ own }) => own.some((c) => !c.audio.muted && !on.has(c)));
-  for (const { own } of sources) for (const c of own) c.audio.muted = !on.has(c);
-  return silenced.map((s) => s.clip);
+  const on = new Set(sources.flatMap(({ shot, own }) => (heard(shot) ? own.map((s) => s.clip.id) : [])));
+  const changes = sources.flatMap(({ shot, own }) => own.filter(({ clip }) => Boolean(clip.audio.muted) === on.has(clip.id)).map((at) => ({ shot, ...at })));
+  if (asked) for (const { track } of changes) ctx.assertEditable(track);
+  const falls = (may: boolean): Clip[] => [...new Set(changes.filter(({ clip, track }) => ctx.canEdit(track) === may && !on.has(clip.id)).map(({ shot }) => shot))];
+  const done = { silenced: falls(true), left: falls(false) };
+  for (const { clip, track } of changes) if (ctx.canEdit(track)) clip.audio.muted = !on.has(clip.id);
+  return done;
 }
 
 /** The cameras that filmed these shots, in the order of the shots. None when one of them is not of the same event as the others. */
@@ -368,7 +374,7 @@ export const splitScreenCommands = [
         const [of, order] = [(id: string) => ctx.clip(id).clip.assetId!, cameras.map((c) => c.id)];
         const on = heard && new Set(heard.map(of));
         const { splits, missing, middle } = showBeside(ctx, framesOf(ctx, all.map((at) => at.clip.id)), cameras, {
-          order, wanted, spots: new Map((focus ?? []).map((f) => [of(f.clipId), f])), hear: on && ((clips) => hear(ctx, seq, clips, (clip) => on.has(clip.assetId!))),
+          order, wanted, spots: new Map((focus ?? []).map((f) => [of(f.clipId), f])), hear: on && ((clips) => void hear(ctx, seq, clips, (clip) => on.has(clip.assetId!), true)),
         });
         sayMissing(ctx, missing);
         lookFor(ctx, middle);
@@ -386,8 +392,9 @@ export const splitScreenCommands = [
       const nameOf = new Map(rows.map((row, i) => [row, order[i]!.clip.id]));
       const shown = done.flatMap((d) => d.shots);
       const audible = heard ?? (speaker ? [speaker] : null);
-      const silenced = audible ? hear(ctx, seq, shown.map((s) => s.clip), (clip) => audible.includes(nameOf.get(shown.find((s) => s.clip === clip)!.row)!)) : [];
-      if (speaker && !heard && silenced.length) ctx.note(`Only "${shown.find((s) => nameOf.get(s.row) === speaker)!.clip.name}" is heard.`);
+      const { silenced, left } = audible ? hear(ctx, seq, shown.map((s) => s.clip), (clip) => audible.includes(nameOf.get(shown.find((s) => s.clip === clip)!.row)!), !!heard) : { silenced: [], left: [] };
+      if (left.length) ctx.note(`"${left[0]!.name}" is still heard as well, because its sound lies on a track that nobody may change.`);
+      else if (speaker && !heard && silenced.length) ctx.note(`Only "${shown.find((s) => nameOf.get(s.row) === speaker)!.clip.name}" is heard.`);
       seatTitles(ctx, titles, (id) => {
         const clip = shown.find((s) => nameOf.get(s.row) === id)?.clip;
         return clip && partOf(clip, pictureSize(project, clip)!, canvas);

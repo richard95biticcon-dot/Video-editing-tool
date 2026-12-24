@@ -12,7 +12,7 @@ import { clockTime, exactFps } from './time';
 import { allClips, clipEnd, findClip, frameOfSourceTime, positionOfSourceTime, sequenceDuration, sourceSpan } from './timeline';
 import type { Clip, Project, Sequence, Track } from './types';
 import { same, unlikeClips, unlikeFrames, unlikeTracks, type Seen } from './unlike';
-import { clone } from './util';
+import { clone, grouped } from './util';
 import { sameShape } from './versions';
 
 export type DifferenceKind = 'new' | 'gone' | 'moved' | 'trimmed' | 'swapped' | 'words' | 'look' | 'sound' | 'track' | 'frame';
@@ -117,16 +117,6 @@ function without(ranges: readonly Range[], others: readonly Range[]): Range[] {
   let left = [...ranges];
   for (const [from, to] of others) left = left.flatMap(([a, b]): Range[] => (to <= a || from >= b ? [[a, b]] : [[a, Math.max(a, from)], [Math.min(b, to), b]])).filter(([a, b]) => b > a);
   return left;
-}
-
-function grouped<T, K>(items: Iterable<T>, keyOf: (item: T) => K): Map<K, T[]> {
-  const groups = new Map<K, T[]>();
-  for (const item of items) {
-    const group = groups.get(keyOf(item));
-    if (group) group.push(item);
-    else groups.set(keyOf(item), [item]);
-  }
-  return groups;
 }
 
 const common = (a: Range, b: Range): number => Math.max(0, Math.min(a[1], b[1]) - Math.max(a[0], b[0]));

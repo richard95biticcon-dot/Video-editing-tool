@@ -7,7 +7,7 @@ import { textsOn } from './readyScenes';
 import { exactFps } from './time';
 import { timelinesOf } from './timeline';
 import { sentences, timelineWords } from './transcripts';
-import type { AdHook, Project, ScriptBeat, Sequence, Transcript } from './types';
+import type { AdHook, Project, ScriptBeat, Sequence, Track, Transcript } from './types';
 
 /** On a timeline or beside one. */
 export type WrittenOn = 'title' | 'graphic' | 'caption' | 'spoken' | 'chapter' | 'cover' | 'post';
@@ -81,14 +81,14 @@ function hitsOf(find: string, by: string): Hits {
   };
 }
 
-function onTimeline(project: Project, seq: Sequence, transcripts: Readonly<Record<string, Transcript | undefined>>, hits: Hits): WrittenPlace[] {
+function onTimeline(project: Project, seq: Sequence, transcripts: Readonly<Record<string, Transcript | undefined>>, hits: Hits, canEdit: (track: Track) => boolean): WrittenPlace[] {
   const rate = exactFps(seq.fps);
   const scenes = new Set<string>();
   const shown = seq.tracks.flatMap((track) => track.clips.flatMap((clip): WrittenPlace[] => {
     const place = (kind: WrittenOn, texts: string[]): WrittenPlace[] => {
       const all = texts.flatMap((text) => { const hit = hits(text); return hit ? [{ text, ...hit }] : []; });
       const found = all.some((t) => !t.fixed) ? all.filter((t) => !t.fixed) : all;
-      const fixed = track.locked ? 'locked' as const : found[0]?.fixed;
+      const fixed = canEdit(track) ? found[0]?.fixed : 'locked' as const;
       return found.length ? [{ id: `${kind}/${seq.id}/${clip.id}`, kind, sequenceId: seq.id, clipId: clip.id, at: clip.start / rate, text: found.map((t) => t.text).join(' / '), count: found.reduce((sum, t) => sum + t.count, 0), ...(fixed && { fixed }) }] : [];
     };
     if (clip.text) return place('title', [clip.text.text]);
@@ -114,13 +114,15 @@ function onTimeline(project: Project, seq: Sequence, transcripts: Readonly<Recor
  * The places that say this, timeline by timeline with the open one first, and then what is written beside them. Capital letters do not matter, whole words
  * do. With `by`, what is to stand there instead, only those that do not say it yet.
  */
-export function writtenPlaces(project: Project, find: string, transcripts: Readonly<Record<string, Transcript | undefined>>, by = ''): WrittenPlace[] {
+export function writtenPlaces(
+  project: Project, find: string, transcripts: Readonly<Record<string, Transcript | undefined>>, by = '', canEdit = (track: Track): boolean => !track.locked,
+): WrittenPlace[] {
   if (!unstarred(find).trim()) return [];
   const [starred, plain] = [hitsOf(find, by), hitsOf(unstarred(find), unstarred(by))];
   const open = project.activeSequenceId;
   const timelines = timelinesOf(project).toSorted((a, b) => +(b.id === open) - +(a.id === open));
   return [
-    ...timelines.flatMap((seq) => onTimeline(project, seq, transcripts, starred)),
+    ...timelines.flatMap((seq) => onTimeline(project, seq, transcripts, starred, canEdit)),
     ...writtenBeside(project).flatMap(({ write: _write, line: _line, stars, ...slot }): WrittenPlace[] => {
       const hit = (stars ? starred : plain)(slot.text);
       return hit ? [{ ...slot, ...hit }] : [];

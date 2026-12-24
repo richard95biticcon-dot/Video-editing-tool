@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { asDoubt, asOutcome, asPain, asPeople, asPrice, asRival, asSentence, ing, keywords, overlap, secondsToSay, spokenName, spokenWords } from './wording';
+import { asDoubt, asOutcome, asPain, asPeople, asPrice, asRival, asSentence, ing, keywords, overlap, secondsToSay, spokenName, spokenWords, toMe } from './wording';
 
 describe('asPain', () => {
   it.each([
@@ -16,6 +16,8 @@ describe('asPain', () => {
     ['the charger cable breaks after a month', 'the charger cable breaking after a month'],
     ['scrubbing every night', 'scrubbing every night'],
     ['Serums that sit on the skin and feel sticky', 'serums that sit on the skin and feel sticky'],
+    ['Sprays give me a headache', 'sprays giving you a headache'],
+    ['Pillows that hurt my neck', 'pillows that hurt your neck'],
   ])('%s', (typed, thing) => expect(asPain(typed)).toBe(thing));
   it.each(['too heavy', 'it sticks', 'expensive', 'Why does it rust?', ''])('leaves out what cannot be a thing: %s', (typed) => expect(asPain(typed)).toBeNull());
 });
@@ -29,9 +31,18 @@ describe('asOutcome', () => {
     ['calm mornings', 'calm mornings'],
     ['I want to cook without oil', 'a way to cook without oil'],
     ['Skin that looks awake without makeup', 'skin that looks awake without makeup'],
+    ['a scent that does not give me a headache', 'a scent that does not give you a headache'],
   ])('%s', (typed, thing) => expect(asOutcome(typed)).toBe(thing));
   it.each(['Naturally non-stick', 'Oven safe', 'lightweight', 'Half the weight of cast iron'])('leaves out %s', (typed) => expect(asOutcome(typed)).toBeNull());
 });
+
+it.each([
+  ['sprays giving you a headache', 'sprays giving me a headache'],
+  ['never knowing what you want for your birthday', 'never knowing what I want for my birthday'],
+  ["the feeling that you're late", "the feeling that I'm late"],
+  ['pans you have to scrub yourself', 'pans I have to scrub myself'],
+  ['stuck eggs', 'stuck eggs'],
+])('says "%s" about oneself', (theirs, mine) => expect(toMe(theirs)).toBe(mine));
 
 it('names what they use today, one of it, and refuses brands', () => {
   expect(asRival('Nonstick pans')).toBe('the nonstick pan');

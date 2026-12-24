@@ -65,6 +65,22 @@ describe('voice_first', () => {
     expect(() => e.run('voice_first', { seconds: 0 })).toThrow('Every picture comes with its sound already.');
   });
 
+  it('shows whoever says only a word while they say it, and comes back from there too', () => {
+    const { e, cut, shots, sounds } = talk({ mic: say([['Did', 3, 3.3, 'Tom'], ['it?', 3.3, 3.8, 'Tom'], ['Yes.', 4, 4.4, 'Ruth'], ['How', 4.7, 5, 'Tom'], ['much?', 5, 5.6, 'Tom'], ['Two.', 9, 9.6, 'Ruth']]) });
+    cut({ shots: [['tom', 0, 4], ['ruth', 4, 4.6], ['tom', 4.6, 9], ['ruth', 9, 13]].map(([assetId, start, end]) => ({ assetId, start, end })) });
+    const before = shots();
+    expect(before).toEqual([['tom', 0], ['ruth', 120], ['tom', 138], ['ruth', 270]]);
+    for (const seconds of [0.3, 0.5, 1]) {
+      e.run('voice_first', { seconds });
+      const [, yes] = e.track('main').clips;
+      const answer = e.track('voice').clips[1]!;
+      expect(yes!.start, `${seconds} s`).toBeLessThanOrEqual((answer.start + clipEnd(answer)) / 2);
+      expect(clipEnd(yes!)).toBeGreaterThan(clipEnd(answer));
+      e.run('voice_first', { seconds: 0 });
+      expect([shots(), sounds()], `${seconds} s`).toEqual([before, [0, 120, 138, 270]]);
+    }
+  });
+
   it('is part of a new cut when it is asked for', () => {
     const { cut, shots, leads } = talk();
     cut({ voiceFirst: 0.2 });

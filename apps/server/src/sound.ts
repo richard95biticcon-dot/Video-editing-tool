@@ -49,8 +49,9 @@ export interface Sound {
   /** Integrated loudness in LUFS, or null when it is silent throughout. */
   loudness: number | null;
   silences: [number, number][];
-  /** The share of its seconds in which something has the pitch of a voice, 0 to 1. */
+  /** The shares of its seconds in which something has the pitch of a voice, 0 to 1: of all of them, and of the half minute that has most of it. */
   voiced: number;
+  voicedMost: number;
   /** Power as an ear weighs it, both ears together, for every `TICK`. */
   energy: number[];
 }
@@ -109,12 +110,14 @@ export async function measureSound(path: string, signal?: AbortSignal): Promise<
     frames += chunk.length / 2;
   }
   if (filled) finish();
+  const { all: voiced, most: voicedMost } = finder.shares();
   return {
     duration: frames / SAMPLE_RATE,
     peaks: encodePeaks({ sampleRate: SAMPLE_RATE, bucket: PEAKS_BUCKET, data: Uint8Array.from(peaks) }),
     loudness: integrated(energy),
     silences: quietParts(voice),
-    voiced: finder.share(),
+    voiced,
+    voicedMost,
     energy,
   };
 }

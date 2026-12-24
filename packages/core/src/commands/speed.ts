@@ -4,6 +4,7 @@ import { follow, mainTrack, type Following } from '../closed';
 import { keepOnFilm } from '../follow';
 import { RAMPS } from '../properties';
 import { rampMoment, rampOnto } from '../ramps';
+import { moveRow, roomInRow, type End } from '../rows';
 import { ownShot, sharers } from '../splitScreen';
 import { tempoOf } from '../tempo';
 import { exactFps } from '../time';
@@ -136,14 +137,14 @@ function keepInFile(ctx: CommandContext, clip: Clip): void {
   if (late > 0) (clip.reversed ? trimHead(clip, late, ctx.fps) : trimTail(clip, -late, ctx.fps));
 }
 
-/** Lets the edges of a linked clip meet its neighbours where they met before, and never lie over them. `after` is where the next one begins now. */
-function fitBetween(ctx: CommandContext, { clip, track, index }: ClipLocation, old: Clip, after: (next: Clip) => number, held: boolean): void {
+/** Lets the edges of a linked clip meet its neighbours where they met before, and never lie over them. `after` is where the next one begins now, `meets` whether it still belongs to its end. */
+function fitBetween(ctx: CommandContext, { clip, track, index }: ClipLocation, old: Clip, after: (next: Clip) => number, held: boolean, meets = track.clips[index + 1]?.start === clipEnd(old)): void {
   const [before, next] = [track.clips[index - 1], track.clips[index + 1]];
   const room = handles(clip, clip.assetId ? ctx.project.assets[clip.assetId] : undefined, ctx.fps);
   const early = before ? clipEnd(before) - clip.start : 0;
   if (early > 0 || (before && held && clipEnd(before) === old.start)) trimHead(clip, Math.min(clip.duration - 1, Math.max(early, -room.head)), ctx.fps);
   const late = next ? after(next) - clipEnd(clip) : 0;
-  if (late < 0 || (next && next.start === clipEnd(old))) trimTail(clip, Math.max(1 - clip.duration, Math.min(late, room.tail)), ctx.fps);
+  if (late < 0 || meets) trimTail(clip, Math.max(1 - clip.duration, Math.min(late, room.tail)), ctx.fps);
 }
 
 /** After a clip got another pace: everything linked to it gets the same one, and what lies behind it closes up or makes room. */
@@ -159,22 +160,38 @@ function finish(ctx: CommandContext, clips: readonly ClipLocation[], mode: Follo
     // The picture says how much later the rest of the video begins.
     if (track.id === story?.id) grown = by;
   }
-  for (const found of clips) {
-    if (found === lead) continue;
-    const end = ends.get(found.clip.id)!;
-    const after = (next: Clip) => {
-      if (mode === 'none') return next.start;
-      if (mode !== 'row') return next.start + grown;
-      return grown < 0 ? next.start + (next.start === end ? grown : 0) : Math.max(next.start, end + grown);
-    };
-    fitBetween(ctx, found, olds.get(found.clip.id)!, after, change.now.start === change.was.start);
+  const held = change.now.start === change.was.start;
+  const rest = clips.filter((c) => c !== lead);
+  if (mode === 'row') {
+    const next = ({ track, index }: ClipLocation) => track.clips[index + 1]?.start;
+    const before = new Map(rest.map((c) => [c, next(c)]));
+    pushRow(ctx, lead, rest, grown, ends);
+    // Sound ends with its picture where the next one is not its own to push, such as the sound of a shot of the story.
+    for (const c of rest) fitBetween(ctx, c, olds.get(c.clip.id)!, (n) => n.start, held, before.get(c) === ends.get(c.clip.id) && (!grown || next(c) !== before.get(c)));
+  } else {
+    // Where nothing follows, the sound leaves the same hole as the picture.
+    const leaves = mode === 'none' && clipEnd(change.now) < clipEnd(change.was);
+    for (const c of rest) fitBetween(ctx, c, olds.get(c.clip.id)!, (n) => n.start + (mode === 'none' ? 0 : grown), held, leaves ? false : undefined);
+    if (mode !== 'none') pushOn(ctx, clips, mode, grown, ends);
   }
-  if (mode !== 'none') pushOn(ctx, clips, mode, grown, ends);
   // Sound that lay far from its picture can end up over something else. That makes room.
   for (const { track } of clips) {
     sortTrack(track);
     track.clips.forEach((clip, i) => (clip.start = Math.max(clip.start, i ? clipEnd(track.clips[i - 1]!) : 0)));
   }
+}
+
+/** How long a clip can get of what is wanted, where it lies over or under the main track and pushes what comes behind it. */
+function longest(ctx: CommandContext, track: Track, was: Clip, wanted: number): number {
+  const by = wanted - was.duration;
+  return by > 0 ? was.duration + roomInRow(ctx.seq, [{ track, at: clipEnd(was), by }], (t) => ctx.canEdit(t)) : wanted;
+}
+
+/** Lets what touches the clips that changed close up or make room, over or under the main track. A sound with no room to get longer pushes nothing. */
+function pushRow(ctx: CommandContext, lead: ClipLocation, rest: readonly ClipLocation[], grown: number, ends: ReadonlyMap<string, number>): void {
+  const canEdit = (track: Track) => ctx.canEdit(track);
+  const endOf = ({ clip, track }: ClipLocation): End => ({ track, at: ends.get(clip.id)!, by: grown, clip: clip.id });
+  moveRow(ctx.seq, [endOf(lead), ...rest.map(endOf).filter((end) => grown < 0 || roomInRow(ctx.seq, [endOf(lead), end], canEdit) === grown)], canEdit);
 }
 
 /** Lets what lies behind the clips that changed close up or make room. */
@@ -184,8 +201,7 @@ function pushOn(ctx: CommandContext, clips: readonly ClipLocation[], mode: Follo
   const edited = new Set(clips.map((c) => c.clip.id));
   const behind = (track: Track, from: number) => {
     // Its own clips are already where they belong.
-    const rest = { ...track, clips: track.clips.filter((c) => !edited.has(c.id) || clipEnd(c) <= from) };
-    follow(rest, from, grown, mode === 'row');
+    follow({ ...track, clips: track.clips.filter((c) => !edited.has(c.id) || clipEnd(c) <= from) }, from, grown);
   };
   for (const { clip, track } of clips) if (mode !== 'along' || track.id === story?.id) behind(track, ends.get(clip.id)!);
   const others = (mode === 'all' ? ctx.editableTracks() : mode === 'along' ? ctx.musicTracks() : []).filter((t) => !own.has(t.id));
@@ -261,17 +277,17 @@ export const speedCommands = [
       if (input.speed !== undefined || input.ramp !== undefined || input.moment !== undefined) {
         const asset = clip.assetId ? ctx.project.assets[clip.assetId] : undefined;
         const next = track.clips[index + 1];
-        const room = mode === 'none' && next ? next.start - clip.start : Infinity;
+        const free = (length: number): number => (mode === 'row' ? longest(ctx, track, was, length) : mode === 'none' && next ? Math.min(length, next.start - clip.start) : length);
         const lengthOf = (c: Clip): number => {
           const perFrame = consumed(c, c.duration, ctx.fps) / c.duration;
           const wanted = keep === 'content' ? Math.max(1, Math.round(oldSpan / perFrame)) : c.duration;
           return asset?.duration ? Math.min(wanted, Math.max(1, Math.floor((secondsIn(asset, c) - c.sourceIn) / perFrame + 1e-3))) : wanted;
         };
-        const missed = input.moment === undefined ? 0 : layMoment(ctx, clip, was, input.moment, (c) => Math.min(room, lengthOf(c)));
+        const missed = input.moment === undefined ? 0 : layMoment(ctx, clip, was, input.moment, (c) => free(lengthOf(c)));
         if (missed > 0.1) ctx.note(`The moment of the ramp lies ${missed.toFixed(1)} s of footage away from that picture. ${keep === 'duration' ? 'Keep the footage instead of the length to get there.' : 'Nearer is not possible here.'}`);
         const duration = lengthOf(clip);
-        if (duration > room) ctx.note('Cut short by the next clip. Use ripple "all" to push it along.');
-        clip.duration = Math.min(duration, room);
+        clip.duration = free(duration);
+        if (clip.duration < duration) ctx.note(mode === 'none' ? 'Cut short by the next clip. Use ripple "all" to push it along.' : 'Cut short by the next clip, which stays with a shot of the story.');
       }
       keepOnFilm(ctx, clip, was);
       finish(ctx, clips, mode, { was, now: clip, slot: keep === 'duration', keys: false });
@@ -301,9 +317,11 @@ export const speedCommands = [
       const wanted = input.seconds !== undefined ? ctx.frames(input.seconds) : input.end !== undefined ? ctx.frames(input.end) - clip.start : clipEnd(clip) - ctx.frames(input.start!);
       // When later clips follow, the clip keeps its place, as it does for a trim.
       const anchor = input.start !== undefined && mode === 'none' ? clipEnd(clip) : clip.start;
+      const { track } = ctx.clip(input.clipId);
       const { least, most } = stretchRoom(clips, anchor, mode !== 'none');
       if (wanted < 1 && input.seconds === undefined) throw new CommandError('That would leave nothing of the clip.', `It runs from ${ctx.at(clip.start)} to ${ctx.at(clipEnd(clip))}.`);
-      const length = Math.max(Math.ceil(clip.duration * least - 1e-6), Math.min(Math.floor(clip.duration * most + 1e-6), Math.max(1, wanted)));
+      const fits = Math.max(Math.ceil(clip.duration * least - 1e-6), Math.min(Math.floor(clip.duration * most + 1e-6), Math.max(1, wanted)));
+      const length = mode === 'row' ? longest(ctx, track, clip, fits) : fits;
 
       stretch(clip, anchor === was.start ? anchor : anchor - length, length, ctx.fps);
       finish(ctx, clips, mode, { was, now: clip, slot: false, keys: true });

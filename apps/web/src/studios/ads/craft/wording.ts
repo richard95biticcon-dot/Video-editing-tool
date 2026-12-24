@@ -82,8 +82,18 @@ const TWO_PARTS = /\b(?:and|or|but)\s+(?!(?:the|a|an|my|your|their|his|her|no|no
 const toYou = (text: string): string => text.replace(/\bI'm\b/gi, "you're").replace(/\bI'(ve|d|ll)\b/gi, "you'$1").replace(/\bI am\b/gi, 'you are').replace(/\bI was\b/gi, 'you were')
   .replace(/\bI\b/g, 'you').replace(/\b(?:my|our)\b/gi, 'your').replace(/\b(?:me|us)\b/gi, 'you').replace(/\bmine\b/gi, 'yours').replace(/\b(?:myself|ourselves)\b/gi, 'yourself');
 
-/** Something that bothers people, as a thing: "eggs stick to the pan" becomes "eggs sticking to the pan". */
+/** The other way round, for lines in which somebody talks about themselves: "sprays giving you a headache" becomes "sprays giving me a headache". */
+export const toMe = (text: string): string => text.replace(/\byou're\b/gi, "I'm").replace(/\byou'(ve|d|ll)\b/gi, "I'$1").replace(/\byou (?:are|were)\b/gi, (be) => (/were/i.test(be) ? 'I was' : 'I am'))
+  .replace(/\byour\b/gi, 'my').replace(/\byours\b/gi, 'mine').replace(/\byourself\b/gi, 'myself')
+  .replace(/\byou\b(?=(?:\s+([\w'’]+))?)/gi, (_, next?: string) => (next && (verbOf(next) || /^(?:have|can|can't|could|do|don't|did|never|always|just|only|really|should|would|want|need)$/i.test(next)) ? 'I' : 'me'));
+
+/** Something that bothers people, as a thing and said to them: "eggs stick to the pan" becomes "eggs sticking to the pan". */
 export function asPain(typed: string): string | null {
+  const pain = painIn(typed);
+  return pain && toYou(pain);
+}
+
+function painIn(typed: string): string | null {
   const said = tidy(typed);
   // "I hate stuck eggs": who hates it goes too, but only when a complaint follows.
   const complaint = said.replace(PERSON, '');
@@ -147,8 +157,13 @@ export function asQuestion(typed: string): string | null {
   return short(pain.replace(/^(\S+(?: \S+){0,3}) being /, '$1 '));
 }
 
-/** What people get, as a thing: "eggs slide right off" becomes "eggs that slide right off". */
+/** What people get, as a thing and said to them: "eggs slide right off" becomes "eggs that slide right off". */
 export function asOutcome(typed: string): string | null {
+  const outcome = outcomeIn(typed);
+  return outcome && toYou(outcome);
+}
+
+function outcomeIn(typed: string): string | null {
   const text = lower(tidy(typed).replace(/^(?:(?:i|they|you|we)\s+)?(?:want|wants|wish for|would love|need)\s+(?:to\s+)?/i, '').replace(/^to\s+/i, '').replace(OWNER, ''));
   if (!text || /[?]/.test(text) || text.split(' ').length > 12 || does(text)) return null;
   const head = firstWord(text);

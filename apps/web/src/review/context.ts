@@ -94,7 +94,8 @@ export function readContext(whole: Project, seq: Sequence, transcripts: Transcri
   const rate = exactFps(seq.fps);
   const uses = usesOf(project, seq);
   const own = uses.filter((use) => use.outer === use.clip && use.assetId === use.clip.assetId);
-  const ad = runsAsAd(project, seq);
+  // On Meta a file for ads is one, whatever it was made as.
+  const ad = runsOn === 'meta' || runsAsAd(project, seq);
   const platforms = runsOn ? [runsOn] : platformsFor(project, seq);
   const area = runsOn ? safeArea(seq, platforms, !ad) : areaFor(project, seq);
   return {

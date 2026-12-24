@@ -20,7 +20,7 @@ import { clone } from '../util';
 import { hasVersions, originalShape } from '../versions';
 import { CommandError, inSteps, invoke, type CommandContext } from './define';
 import { editCommands } from './edit';
-import { endMusic, storyEnd } from './ending';
+import { endMusic, heardVoices, lastUnder, storyEnd, voiceEnd } from './ending';
 import { fillSequence } from './fill';
 import { keepOff } from './graphics';
 import { musicCommands } from './music';
@@ -205,6 +205,22 @@ function moveEnd(ctx: CommandContext, clip: Clip, end: number): void {
   trimTail(clip, Math.max(1 - clip.duration, Math.min(end - clipEnd(clip), tail)), ctx.fps);
 }
 
+/** Ends what is seen and heard on a track with the video, unless somebody speaks there. The line that names who made the music comes earlier for it. */
+function stopAt(ctx: CommandContext, track: Track, end: number, isVoice: (track: Track, clip: Clip) => boolean): void {
+  const isCredit = creditLines(ctx.project);
+  const gone = new Set<string>();
+  for (const [i, clip] of [...track.clips].entries()) {
+    if (clipEnd(clip) <= end || isVoice(track, clip)) continue;
+    if (isCredit(clip)) {
+      clip.start = Math.max(i ? clipEnd(track.clips[i - 1]!) : 0, Math.min(clip.start, end - clip.duration));
+      ctx.places.set(clip.id, clip.start);
+    }
+    if (clip.start >= end) gone.add(clip.id);
+    else moveEnd(ctx, clip, end);
+  }
+  if (gone.size) track.clips = track.clips.filter((c) => !gone.has(c.id));
+}
+
 /** Each layer of the card goes above the one before. What lies over the whole video, such as a bar or a logo in the corner, and who made the music stay above. */
 function layUp(ctx: CommandContext, to: Sequence, layers: readonly Track[], seam: number): void {
   const clips = layers.flatMap((t) => t.clips);
@@ -294,6 +310,10 @@ function giveCard(ctx: CommandContext, { from, card, asPut, old, own, music }: G
   const lost = timelineWords(project, to, ctx.transcripts).filter((w) => gone.has(w.clipId)).map((w) => w.text.trim());
   // Its beginning and its end say best what it was.
   if (lost.length) ctx.note(`What was said there goes too: "${(lost.length > 16 ? [...lost.slice(0, 7), '…', ...lost.slice(-6)] : lost).join(' ')}"`);
+  // A title that was there before the rest of the card may have been one of the film.
+  const others = theirs.filter((c) => c.kind !== 'text' && c.kind !== 'audio');
+  const early = others.length ? theirs.filter((c) => c.text && c.start < Math.min(...others.map((o) => o.start)) - SAME) : [];
+  if (early.length) ctx.note(`${early.map((c) => `"${unstarred(c.text!.text).replace(/\s+/g, ' ')}"`).join(' and ')} went on into the old card, and ${early.length > 1 ? 'are' : 'is'} gone with it.`);
   for (const track of to.tracks) if (track.clips.some((c) => gone.has(c.id))) track.clips = track.clips.filter((c) => !gone.has(c.id));
   const main = mainTrack(to)!;
   const seam = clipEnd(main.clips.at(-1)!);
@@ -309,14 +329,15 @@ function giveCard(ctx: CommandContext, { from, card, asPut, old, own, music }: G
 
   // As long as mine, and in any case until the voice has ended.
   const shown = Math.max(seam, ...layers.flatMap((t) => t.clips.map(clipEnd)));
-  const voice = Math.max(0, ...to.tracks.filter((t) => t.kind === 'audio' && t.role === 'voice').flatMap((t) => t.clips.map(clipEnd)));
+  const voice = voiceEnd(project, to);
   const end = shown > seam && voice > seam ? Math.max(shown, voice + Math.round(AFTER_VOICE * rate)) : shown;
-  for (const clip of layers.flatMap((t) => t.clips)) if (clipEnd(clip) >= shown - SAME) moveEnd(ctx, clip, end);
-  // What went on until the old end does so until the new one, and a bar that shows how much is left always does.
+  for (const { clips } of layers) if (clipEnd(clips.at(-1)!) >= shown - SAME) moveEnd(ctx, clips.at(-1)!, end);
+  // What went on until the old end does so until the new one, and a bar that shows how much is left always does. Behind the new one there is nothing.
   const was = old?.end ?? seam;
   for (const track of to.tracks) {
-    if (track === main || track.kind !== 'video' || track.captionStyle || !ctx.canEdit(track)) continue;
-    const last = track.clips.at(-1);
+    if (track === main || track.captionStyle || lastUnder(track) || !ctx.canEdit(track)) continue;
+    stopAt(ctx, track, end, heardVoices(project, to));
+    const last = track.kind === 'video' ? track.clips.at(-1) : undefined;
     if (last && Math.abs(clipEnd(last) - was) <= SAME && (was > seam || last.shape?.shape === 'progress')) moveEnd(ctx, last, end);
   }
 
@@ -333,9 +354,9 @@ function giveCard(ctx: CommandContext, { from, card, asPut, old, own, music }: G
   const credits = to.tracks.flatMap((t) => (ctx.canEdit(t) ? t.clips.filter((c) => clipEnd(c) > seam && names(c)) : []));
   for (const clip of credits) if (standsBadly(project, to, [clip]) > COVERS_MORE) keepOff(ctx, clip);
   inkTitles(ctx, new Set(credits.map((c) => c.id)));
-  // Also music that ended with the picture, under a voice that went on.
+  // Also music that ended with the picture, under a voice that went on, or that was over a little before the old card and would play on behind this one.
   const said = ctx.notes.length;
-  endMusic(ctx, Math.min(before, was));
+  endMusic(ctx, Math.min(before, was, end));
   if (music === 'fit') {
     ctx.notes.length = said;
     playOn(ctx, { seam, end });
@@ -345,6 +366,10 @@ function giveCard(ctx: CommandContext, { from, card, asPut, old, own, music }: G
   // What was said about the old card is about this one now.
   const lowest = ground[0] ?? layers[0]?.clips[0];
   if (old && lowest) for (const clip of [...old.ground, ...old.parts.map((p) => p.clip)]) ctx.became.set(clip.id, [lowest.id]);
+  // Next time nothing of the film is taken for a part of the card that lies over it.
+  const mine = new Set([...layers, ...sounds].flatMap((t) => t.clips.map((c) => c.id)));
+  const seen = endCardOf(project, to, { transcripts: ctx.transcripts, like: endCardFiles(card) });
+  for (const clip of seen ? endCardClips(seen) : []) if (!mine.has(clip.id)) clip.ofFilm = true;
   dropScenes(ctx, nested);
   return other;
 }

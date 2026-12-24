@@ -33,7 +33,9 @@ const useTable = create<Open>(() => ({ sequenceId: null, projectId: '', table: n
 export function openTable(sequenceId: string): void {
   const project = getProject();
   const { id, sequences } = project;
-  const seq = sequences[sequenceId]!;
+  const seq = sequences[sequenceId];
+  // The message that offers this can outlast the video it tells about.
+  if (!seq) return void toast('That video is not there any more.', { detail: 'Redo brings it back.' });
   // A copy that was filled in has no fields left in its texts. Its original has.
   const original = !fieldsOf(seq, project).some((f) => f.kind === 'text') && seq.row && seq.madeFrom && sequences[seq.madeFrom] ? seq.madeFrom : sequenceId;
   run('activate_sequence', { sequenceId: original });

@@ -101,7 +101,8 @@ class Desk {
   picture = (name: string): Asset | undefined => this.basis.pictures[name];
 
   private place = ({ x, y }: Spot): Spot => ({ x: x / this.frame.width, y: y / this.frame.height });
-  private size = ({ width, height }: Room): Room => ({ width: width / this.frame.width, height: height / this.frame.height });
+  /** A part of a scene is never thinner than this. In a very narrow frame a line could be. */
+  private size = ({ width, height }: Room): Room => ({ width: Math.max(0.002, width / this.frame.width), height: Math.max(0.002, height / this.frame.height) });
 
   /** The font for headings, this heavy unless the brand has a weight for them. */
   heading = (weight: number): Pick<TextStyle, 'font' | 'weight'> => ({ font: this.look.heading, weight: this.look.headingWeight ?? weight });

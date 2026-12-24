@@ -2,7 +2,7 @@
  * Several shots in one frame: above each other, side by side, in a grid, or small ones in the corner of a large one. The clips are linked and come and
  * go together. How they share the frame is not written down anywhere, it is read from where they lie. So what somebody moves by hand stays there.
  */
-import { shotOfSound } from './alternates';
+import { linkedTo, recordingOf, shotOfSound } from './alternates';
 import { upright } from './boxes';
 import { defaultTransform } from './defaults';
 import { halfway } from './evaluate';
@@ -14,7 +14,7 @@ import { applyMap, invertMap, pictureOnCanvas } from './picture';
 import { bothParts, largestPiece, middleOf, partOf, showPiece, WHOLE } from './pieces';
 import { centreOn, coverOverflow } from './reframe';
 import { areaFor } from './safe';
-import { clipEnd, findClip, withPartners, type ClipLocation } from './timeline';
+import { clipEnd, findClip, indexAt, withPartners, type ClipLocation } from './timeline';
 import { heardWith } from './together';
 import type { Area, Asset, Clip, Project, Sequence } from './types';
 import { clone } from './util';
@@ -203,8 +203,9 @@ export function pictureSize({ assets, sequences }: Media, clip: Clip): Size | nu
 export function seenWith(seq: Sequence, clip: Clip): ClipLocation[] {
   if (!clip.linkId) return [];
   return seq.tracks.flatMap((track) => {
-    const index = track.kind === 'video' ? track.clips.findIndex((c) => c.linkId === clip.linkId && c.start === clip.start && c.duration === clip.duration && canShare(c)) : -1;
-    return index < 0 ? [] : [{ clip: track.clips[index]!, track, index }];
+    const index = track.kind === 'video' ? indexAt(track, clip.start) : -1;
+    const there = track.clips[index];
+    return there && there.linkId === clip.linkId && there.start === clip.start && there.duration === clip.duration && canShare(there) ? [{ clip: there, track, index }] : [];
   });
 }
 
@@ -225,10 +226,12 @@ export function ownShot(project: Pick<Project, 'assets' | 'together'>, seq: Sequ
   const ids = withPartners(seq, [clip.id], false);
   const others = sharers(project, seq, clip);
   if (!others.length) return ids;
-  const heard = (shot: Clip): string[] => heardWith(project, seq, shot).map((s) => s.clip.id);
-  const own = clip.kind === 'audio' ? shotOfSound(seq, project.assets, clip)! : clip;
-  const theirs = new Set(others.flatMap((at) => heard(at.clip)));
-  if (theirs.has(clip.id) && heard(own).includes(clip.id)) return ids;
+  const { assets } = project;
+  const own = clip.kind === 'audio' ? shotOfSound(seq, assets, clip)! : clip;
+  const filmed = new Set([own, ...others.map((at) => at.clip)].map((shot) => recordingOf(assets, shot)));
+  const recorded = linkedTo(seq, clip).filter((at) => at.clip.kind === 'audio' && !filmed.has(recordingOf(assets, at.clip)));
+  const theirs = new Set([...others.flatMap((at) => heardWith(project, seq, at.clip)), ...recorded].map((at) => at.clip.id));
+  if (theirs.has(clip.id)) return ids;
   for (const id of [...others.map((at) => at.clip.id), ...theirs]) ids.delete(id);
   return ids;
 }

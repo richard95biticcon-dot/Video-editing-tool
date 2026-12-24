@@ -13,7 +13,7 @@ import { isSamePicture, standingFree } from './fill';
 import { voicePart } from './filmed';
 import { GIVE, musicRun } from './musicFit';
 import { clipEnd } from './timeline';
-import { apartFromLayout, byTheApp, captionLayouts, captionsByTheApp, layoutsChanged } from './putByHand';
+import { apartFromLayout, captionLayouts, captionsByTheApp, layoutsChanged, layoutsChosen } from './putByHand';
 import { reviewCard, reviewOf } from './reviews';
 import { isSilent, wordsOfHook } from './silent';
 import type { AdHook, AdScript, Asset, Built, BuiltFrom, BuiltPart, Clip, Edition, Layout, Product, Project, ProofPoint, Put, ScriptBeat, Sequence, Track, VariantTag } from './types';
@@ -116,7 +116,8 @@ function whatChanged(before: Project, project: Project, old: Sequence, seq: Sequ
     const same = names.every((name) => TIMES.has(name) || a.clip[name] === b.clip[name]);
     const layouts = same ? [] : layoutsChanged(a.clip, b.clip);
     const beyond = inside || a.on !== b.on || (!same && apartFromLayout(a.clip) !== apartFromLayout(b.clip));
-    if (layouts.length && !byTheApp(b.clip)) changed.put[id] = layouts;
+    const chosen = layouts.length ? layoutsChosen(a.clip, b.clip) : [];
+    if (chosen.length) changed.put[id] = chosen;
     const [from, to] = [timesOf(a.clip, was), timesOf(b.clip, is)];
     for (const part of Object.keys({ ...from, ...to }) as Part[]) {
       const moved = from[part] !== to[part];

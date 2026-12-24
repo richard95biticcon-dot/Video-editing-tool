@@ -9,12 +9,12 @@ import { clipEnd, insertClip, isFree, removeClip, untie, allClips, type ClipLoca
 import { alongside, knownMatch } from '../together';
 import type { Area, Asset, Clip, Track } from '../types';
 import { clone } from '../util';
-import { cutLinked, keepSound, onPicture, ownEffects, usualColor } from './cameraClips';
+import { cutLinked, keepSound, onPicture, ownEffects, usualColors } from './cameraClips';
 import { CommandError, type CommandContext } from './define';
 import { frameOthers } from './framing';
 import { joinUp } from './join';
 import { holdWords } from './seam';
-import { heardThere, shareFrame, type Row, type Shared } from './shareFrame';
+import { goingWith, shareFrame, type Row, type Shared } from './shareFrame';
 
 /** The shots that are seen at one time, from the first part of the frame to the last. One that has the frame for itself is alone. */
 export type Frame = ClipLocation[];
@@ -59,6 +59,8 @@ export function ranDuring(ctx: CommandContext, frame: Frame, camera: Asset, star
 
 /** The part of a frame between two of its frames, cut off from what comes before and after with everything that is linked to it. */
 export function cutOut(ctx: CommandContext, frame: Frame, [from, to]: readonly [number, number]): Frame {
+  // Those that nobody has named lie on tracks of their own.
+  for (const { track } of frame) ctx.assertEditable(track);
   const at = lowest(ctx, frame);
   if (to < clipEnd(at.clip)) cutLinked(ctx, at, to);
   if (from <= at.clip.start) return frame;
@@ -68,8 +70,25 @@ export function cutOut(ctx: CommandContext, frame: Frame, [from, to]: readonly [
   return frame.map((old) => rest.find((one) => one.track.id === old.track.id) ?? (old === at ? ctx.clip(right.id) : old));
 }
 
+interface Piece {
+  clip: Clip;
+  frame: Frame;
+}
+
+/** The pieces that can be on one track, the lowest frames first: of two that are there at the same time, one lies over the other with everything beside it. */
+function oneByOne(ctx: CommandContext, pieces: readonly Piece[]): Piece[][] {
+  const row = ({ frame }: Piece): number => { const { id } = lowest(ctx, frame).track; return ctx.seq.tracks.findIndex((t) => t.id === id); };
+  const rows: Piece[][] = [];
+  for (const piece of [...pieces].sort((a, b) => row(a) - row(b) || a.clip.start - b.clip.start)) {
+    const free = rows.find((those) => those.every(({ clip }) => clipEnd(clip) <= piece.clip.start || clip.start >= clipEnd(piece.clip)));
+    if (free) free.push(piece);
+    else rows.push([piece]);
+  }
+  return rows;
+}
+
 /** A track for pictures that lie right over others and below whatever covers those. */
-function laneOver(ctx: CommandContext, clips: readonly { clip: Clip; frame: Frame }[]): Track {
+function laneOver(ctx: CommandContext, clips: readonly Piece[]): Track {
   const { tracks } = ctx.seq;
   const rows = clips.map(({ clip, frame }) => {
     const own = new Set(frame.map((at) => at.clip.id));
@@ -86,8 +105,8 @@ function laneOver(ctx: CommandContext, clips: readonly { clip: Clip; frame: Fram
 }
 
 /** What a camera filmed during a shot, silent, in the colours that it has on this timeline. */
-function filmed(ctx: CommandContext, camera: Asset, beside: Clip): Clip | null {
-  const color = usualColor(ctx.seq, camera.id);
+function filmed(ctx: CommandContext, camera: Asset, beside: Clip, usual: ReturnType<typeof usualColors>): Clip | null {
+  const color = usual(camera.id);
   const like = ctx.seq.tracks.flatMap((t) => (t.kind === 'video' ? t.clips.filter((c) => c.assetId === camera.id) : []))
     .sort((a, b) => Math.abs(a.start - beside.start) - Math.abs(b.start - beside.start))[0];
   const plain = makeClip('video', { id: ctx.clipId(), name: camera.name, assetId: camera.id, start: beside.start, duration: 1, origin: ctx.actor, ...(color && { color }) });
@@ -199,22 +218,24 @@ export function showBeside(ctx: CommandContext, frames: readonly Frame[], camera
     return [clip.id, { aim: aimOf(clip, size, canvas), area: partOf(clip, size, canvas), small: split!.look?.layout === 'corner' && split!.look.shape === 'own' && i > 0 }] as const;
   })));
   if (without) for (const frame of all) leaveOut(ctx, frame, without, was);
+  const usual = usualColors(seq);
   for (const camera of cameras) {
     const pieces = all.flatMap((frame) => {
       if (frame.some(({ clip }) => clip.assetId === camera.id)) return [];
       if (frame.length >= MOST_AT_ONCE) throw new CommandError(`${frame.length} shots share the frame at ${ctx.at(frame[0]!.clip.start)} already.`, 'More would be too small to look at. Take one of them out first.');
       const at = filmedWith(ctx, frame, camera);
-      const clip = at && ranDuring(ctx, frame, camera) ? filmed(ctx, camera, at.clip) : null;
+      const clip = at && ranDuring(ctx, frame, camera) ? filmed(ctx, camera, at.clip, usual) : null;
       if (clip) return [{ clip, frame }];
       missing.set(camera.name, (missing.get(camera.name) ?? new Set()).add(frame[0]!.clip.name));
       return [];
     });
-    if (!pieces.length) continue;
-    const track = laneOver(ctx, pieces);
-    for (const { clip, frame } of pieces) {
-      clip.linkId = lowest(ctx, frame).clip.linkId ??= ctx.newId('lnk');
-      insertClip(track, clip);
-      frame.push(ctx.clip(clip.id));
+    for (const row of oneByOne(ctx, pieces)) {
+      const track = laneOver(ctx, row);
+      for (const { clip, frame } of row) {
+        clip.linkId = lowest(ctx, frame).clip.linkId ??= ctx.newId('lnk');
+        insertClip(track, clip);
+        frame.push(ctx.clip(clip.id));
+      }
     }
   }
   if (order) for (const frame of all) frame.sort((a, b) => order.indexOf(a.clip.assetId!) - order.indexOf(b.clip.assetId!));
@@ -241,7 +262,7 @@ export function showBeside(ctx: CommandContext, frames: readonly Frame[], camera
 
   hear?.(splits.flatMap((s) => s.shots.map((shot) => shot.clip)));
   const clips = () => splits.flatMap((s) => s.shots.map((shot) => shot.clip)).filter((clip) => seq.tracks.some((t) => t.clips.some((c) => c.id === clip.id)));
-  joinUp(ctx, seq, new Set(clips().flatMap((clip) => [clip.id, ...heardThere(ctx, seq, clip).map((s) => s.clip.id)])), true);
+  joinUp(ctx, seq, new Set(clips().flatMap((clip) => [clip.id, ...goingWith(ctx, seq, clip).map((s) => s.clip.id)])), true);
   const left = [...clips(), ...all.flatMap((frame, i) => (frame.length === 1 && frames[i]!.length > 1 ? [frame[0]!.clip] : []))];
   settle();
   const names = labelsAmong(project, seq, ctx.transcripts, seq.tracks.flatMap((t) => (t.kind === 'video' && ctx.canEdit(t) ? t.clips.filter((c) => c.text && left.some((l) => l.start <= c.start + c.duration / 2 && clipEnd(l) > c.start + c.duration / 2)) : [])));

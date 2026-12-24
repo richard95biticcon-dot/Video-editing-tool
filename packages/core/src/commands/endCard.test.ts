@@ -181,6 +181,29 @@ describe('one end card for many videos', () => {
     }
   });
 
+  it('does not stay for a voice that is switched off, and nothing of that goes on behind it', () => {
+    const { e, two } = pair();
+    e.run('activate_sequence', { sequenceId: two });
+    const { clipId } = e.run('add_clip', { assetId: 'ast_wide', at: 2, from: 2, to: 16, role: 'voice', part: 'sound' });
+    e.run('set_clip', { clipIds: [clipId], enabled: false });
+    expect(sequenceDuration(e.of(two))).toBe(480);
+    e.run('activate_sequence', { sequenceId: Object.keys(e.project.sequences).find((id) => e.of(id).name === 'One')! });
+    expect(e.share([two]).done).toMatchObject([{ seconds: 9 }]);
+    expect(sequenceDuration(e.of(two))).toBe(270);
+  });
+
+  it.each([1, 58, 89])('stays for a voice also when it was cut %i frames in', (frames) => {
+    const { e, one, two } = pair();
+    e.run('activate_sequence', { sequenceId: two });
+    e.run('add_clip', { assetId: 'ast_wide', at: 0, from: 0, to: 11, role: 'voice', part: 'sound' });
+    e.run('activate_sequence', { sequenceId: one });
+    e.run('split_clip', { clipIds: endCardClips(e.card(one)).map((c) => c.id), at: 6 + frames / FPS });
+    e.share([two]);
+    // Four tenths of a second after the last word. Only the last piece of each layer is longer for it.
+    expect(sequenceDuration(e.of(two))).toBe(342);
+    for (const track of e.of(two).tracks) track.clips.slice(1).forEach((clip, i) => expect(clip.start).toBeGreaterThanOrEqual(clipEnd(track.clips[i]!)));
+  });
+
   it('lasts as long as the first one, or until the voice has ended, with the music and the bar to its end', () => {
     const { e, one, two } = pair();
     e.run('activate_sequence', { sequenceId: two });
@@ -202,6 +225,59 @@ describe('one end card for many videos', () => {
     e.share([two], { from: one });
     expect(last('voice')).toBe(390);
     expect(ends()).toEqual([402, 402, 402, 402, 402]);
+  });
+
+  it('has nothing behind it when it is shorter than the old one, and says which title went with that', () => {
+    const { e, one, two } = pair({ seconds: 4 }, { seconds: 2 });
+    e.run('activate_sequence', { sequenceId: two });
+    const rain = e.run('add_clip', { assetId: 'ast_music', at: 0, from: 0, to: 9.5, role: 'sfx' }).clipId;
+    e.run('add_clip', { assetId: 'ast_music', at: 0, from: 0, to: 9, role: 'music' });
+    e.run('add_text', { text: 'Until *Sunday*', at: 5, duration: 4 });
+    const badge = e.run('add_text', { text: 'New', at: 1, duration: 8 }).clipId;
+    e.run('activate_sequence', { sequenceId: one });
+    e.share([two]);
+    expect(e.card(two)).toMatchObject({ seam: 180, end: 240 });
+    expect(sequenceDuration(e.of(two))).toBe(240);
+    expect(e.lastNotes).toEqual(['"Two": "Until Sunday" went on into the old card, and is gone with it.']);
+    expect(e.rest(two).filter((c) => c.kind !== 'video').map((c) => [c.name, clipEnd(c)])).toEqual([['Two is new', 90], ['New', 240], ['music.mp3', 240], ['music.mp3', 240]]);
+    expect(e.rest(two).map((c) => c.id)).toEqual(expect.arrayContaining([rain, badge]));
+  });
+
+  it('leaves the line in one piece that names who made the music, when it gets shorter', () => {
+    const { e, one, two } = pair({ seconds: 5 }, { seconds: 2 });
+    e.project = { ...e.project, assets: { ...e.project.assets, ast_music: { ...e.project.assets.ast_music!, rights: { source: 'ccMixter', author: 'Nia Roelofs', license: 'CC BY 3.0' } } } };
+    e.run('activate_sequence', { sequenceId: two });
+    const credit = e.run('add_text', { text: 'Music: Nia Roelofs', at: 8.5, duration: 2.5, y: 0.42 }).clipId;
+    e.run('activate_sequence', { sequenceId: one });
+    e.share([two]);
+    const { start, duration } = e.rest(two).find((c) => c.id === credit)!;
+    expect([start, duration]).toEqual([165, 75]);
+  });
+
+  it('takes nothing of the film with it when the card is given again', () => {
+    for (const behind of [true, false]) {
+      const e = new Videos();
+      const one = e.film('One');
+      if (behind) e.end({ seconds: 2 });
+      else for (const text of ['Free delivery', 'Shop now']) e.run('add_text', { text, at: 4.5, duration: 1.5, preset: text === 'Shop now' ? 'button' : 'headline', y: text === 'Shop now' ? 0.2 : 0 });
+      const two = e.film('Two', '9:16', 4);
+      // Its last shot is as short as the card.
+      e.run('add_clip', { assetId: 'ast_wide', from: 20, to: 22, mode: 'append', part: 'picture' });
+      const own = [
+        e.run('add_text', { text: 'Ends on Sunday', at: 4.8, duration: 1.2, y: -0.4 }).clipId,
+        e.run('add_clip', { assetId: 'ast_voice', at: 5.6, from: 0, to: 0.4, role: 'sfx' }).clipId,
+        e.of(two).tracks.find((t) => t.role === 'main')!.clips.at(-1)!.id,
+      ];
+      e.run('activate_sequence', { sequenceId: one });
+      for (let i = 0; i < 3; i++) e.share([two]);
+      const there = e.of(two).tracks.flatMap((t) => t.clips.map((c) => c.id));
+      expect(own.filter((id) => !there.includes(id)), behind ? 'behind the film' : 'over its end').toEqual([]);
+      expect(e.words(two)).toEqual(['Free delivery', 'Shop now']);
+      // What somebody adds to the card later is a part of it.
+      e.run('activate_sequence', { sequenceId: two });
+      e.run('add_text', { text: 'Only online', at: behind ? 6.2 : 4.6, duration: behind ? 1.8 : 1.4, y: 0.4 });
+      expect(e.words(two)).toContain('Only online');
+    }
   });
 
   it('says once where the music is not long enough, with the names', () => {

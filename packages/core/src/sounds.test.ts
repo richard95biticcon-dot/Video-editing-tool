@@ -27,6 +27,8 @@ describe('who speaks', () => {
   it('may be anybody in the shots of a video, until somebody has listened', () => {
     expect(on('main')).toEqual([true, false]);
     expect(on('main', { voiced: 0.8 })).toEqual([true, true]);
+    // One sentence in ten minutes.
+    expect(on('main', { voiced: 0.005, voicedMost: 0.1 })).toEqual([true, true]);
     expect(on('main', { hasTranscript: true })).toEqual([true, true]);
     // Wind and a street.
     expect(on('main', { voiced: 0 })).toEqual([false, false]);

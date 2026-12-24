@@ -14,7 +14,7 @@ import { alongside, knownMatch, noteShown, noteTogether, ranWith } from '../toge
 import type { Asset, Clip, Ran } from '../types';
 import { clone } from '../util';
 import { cutOut, filmedWith, framesOf, listed, lookFor, ranDuring, sayMissing, showBeside, showOnly, within } from './atOnce';
-import { cutLinked, keepSound, laneFor, onPicture, ownEffects, usualColor } from './cameraClips';
+import { cutLinked, keepSound, laneFor, onPicture, ownEffects, usualColors } from './cameraClips';
 import { command, CommandError, type CommandContext } from './define';
 import { frameOthers } from './framing';
 import { at } from './schemas';
@@ -72,6 +72,7 @@ export function filmSounds(ctx: CommandContext, clipIds: readonly string[]): { p
 function showOther(ctx: CommandContext, camera: Asset, clipIds: readonly string[], start = 0, end = Infinity): Shown {
   const shown: string[] = [];
   const [missing, full] = [new Set<string>(), new Set<string>()];
+  const usual = usualColors(ctx.seq);
   for (const id of clipIds) {
     const place = ctx.clip(id);
     let { clip } = place;
@@ -90,7 +91,7 @@ function showOther(ctx: CommandContext, camera: Asset, clipIds: readonly string[
     const frame = showInstead(ctx.project, ctx.seq, clip, true);
     if (clip.fit === 'cover' && standsAlone(clip, pictureSize(ctx.project, clip)!, ctx.seq)) full.add(clip.id);
     // Two cameras seldom see the same colours. What was done to those of this one stays with it, unless this very shot was treated in a way of its own.
-    const [mine, theirs] = [usualColor(ctx.seq, clip.assetId!, clip.id), usualColor(ctx.seq, camera.id)];
+    const [mine, theirs] = [usual(clip.assetId!, clip), usual(camera.id)];
     if (theirs && (!mine || JSON.stringify(mine) === JSON.stringify(clip.color))) clip.color = theirs;
     Object.assign(clip, { assetId: camera.id, name: camera.name, sourceIn, speed, preservePitch, ...(ramp ? { ramp } : {}) });
     onPicture(clip, camera);

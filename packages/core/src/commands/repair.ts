@@ -40,14 +40,16 @@ function playIn(clip: Clip, frames: number, fps: number): void {
 }
 
 /** Where a frame lies after a stretch of the timeline was made longer or shorter: spread inside it, moved along behind it. */
-const spread = (from: number, to: number, by: number) => (frame: number): number =>
+type Spread = (frame: number) => number;
+const spread = (from: number, to: number, by: number): Spread => (frame) =>
   frame <= from ? frame : frame >= to ? frame + by : from + Math.round(((frame - from) * (to - from + by)) / (to - from));
 
 /**
  * Makes a stretch of the timeline last longer or shorter without a cut and without a gap. `footage` plays slower or faster. Other
- * pictures show more or less of themselves, sounds keep their length, and everything behind the stretch moves along.
+ * pictures show more or less of themselves, sounds keep their length, and everything behind the stretch moves along. What reaches into it
+ * from beside it and is one of `beside` stays as it is.
  */
-function stretchTime(ctx: CommandContext, from: number, to: number, by: number, footage: ReadonlySet<string>): void {
+function stretchTime(ctx: CommandContext, from: number, to: number, by: number, footage: ReadonlySet<string>, beside: ReadonlySet<string> = new Set()): void {
   const { fps, seq } = ctx;
   const now = spread(from, to, by);
   const before = storyEnd(seq);
@@ -60,8 +62,8 @@ function stretchTime(ctx: CommandContext, from: number, to: number, by: number, 
     for (const clip of others) if (!begins.has(clip.id)) splitClip(track, clip, to, fps, ctx.clipId);
     for (const clip of [...track.clips]) {
       if (clipEnd(clip) <= from) continue;
-      if (begins.has(clip.id)) {
-        clip.start += by;
+      if (begins.has(clip.id) || beside.has(clip.id)) {
+        if (clip.start >= from) clip.start += by;
         continue;
       }
       const [start, length] = [now(clip.start), Math.max(1, now(clipEnd(clip)) - now(clip.start))];
@@ -187,9 +189,10 @@ export function recaption(ctx: CommandContext, old: ReadonlySet<string>, voiceId
 
 /**
  * Another recording of a whole line in the place of the one before, treated the same and at its own pace. What is seen with it lasts as long
- * as the new one, its captions follow, and everything behind it moves along. `clips` are all the pieces of the old one.
+ * as the new one, its captions follow, and everything behind it moves along. `clips` are all the pieces of the old one, and `beside` are shots
+ * that belong to the lines around it and keep their distance to its first and its last word. Gives where the frames of before are now.
  */
-export function recordAgain(ctx: CommandContext, { track, clips }: { track: Track; clips: readonly Clip[] }, asset: Asset, part: Range): void {
+export function recordAgain(ctx: CommandContext, { track, clips }: { track: Track; clips: readonly Clip[] }, asset: Asset, part: Range, beside?: ReadonlySet<string>): Spread {
   const clip = clips[0]!;
   const [from, to] = [clip.start, clipEnd(clips.at(-1)!)];
   const ids = new Set(clips.map((c) => c.id));
@@ -197,13 +200,14 @@ export function recordAgain(ctx: CommandContext, { track, clips }: { track: Trac
   const duration = Math.max(1, Math.round(((part.end - part.start) / clip.speed) * exactFps(ctx.fps)));
   const by = duration - (to - from);
   for (const id of ids) removeClip(track, id);
-  if (by) stretchTime(ctx, from, to, by, new Set());
+  if (by) stretchTime(ctx, from, to, by, new Set(), beside);
   const take = clip.takes?.find((t) => t.assetId === clip.assetId);
   if (take) Object.assign(take, { assetId: asset.id, at: part.start });
   Object.assign(clip, { assetId: asset.id, name: asset.name, sourceIn: part.start, duration });
   fitExtras(clip);
   insertClip(track, clip);
   recaption(ctx, old, clip.id, [from, to], by);
+  return spread(from, to, by);
 }
 
 const wordRef = z.object({ clipId: z.string(), assetId: z.string(), word: z.number().int().min(0).describe('Number of the word in the transcript of its file.') });

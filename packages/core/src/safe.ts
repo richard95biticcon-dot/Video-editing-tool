@@ -56,7 +56,10 @@ export function safeArea(seq: Shape, platforms: readonly string[] = [], posts = 
   const matching = placementsFor(seq, platforms);
   const chosen = seq.placement ? matching.filter((p) => p.id === seq.placement) : [];
   const wanted = matching.filter((p) => PLATFORMS.some((x) => platforms.includes(x.id) && x.placements.includes(p)));
-  const placements = chosen.length ? chosen : posts ? wanted.filter((p) => p.posts) : wanted.length ? wanted : matching.slice(0, 1);
+  // Upright, every app draws over a post as well. Where only its margins for ads are known, those count.
+  const known = wanted.filter((p) => p.posts);
+  const forPosts = known.length || aspectOf(seq.width, seq.height) !== '9:16' ? known : wanted;
+  const placements = chosen.length ? chosen : posts ? forPosts : wanted.length ? wanted : matching.slice(0, 1);
   if (!placements.length) return posts && matching.length ? { top: EDGE, bottom: EDGE, left: EDGE, right: EDGE, placements } : null;
   const most = (side: 'top' | 'bottom' | 'left' | 'right') =>
     Math.max(...placements.map((p) => ((posts && p.posts) || p.safe)[side] / (side === 'top' || side === 'bottom' ? p.height : p.width)));

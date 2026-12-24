@@ -8,7 +8,7 @@ import type { CommandContext } from './define';
 const DRAWN: ReadonlySet<ClipKind> = new Set(['text', 'shape', 'card', 'adjustment']);
 
 /** Frames by which a clip gets longer when something new comes in under it. Null when it is cut in two there, as footage and speech are. */
-function goesOn(ctx: CommandContext, track: Track, clip: Clip, length: number): number | null {
+export function goesOn(ctx: CommandContext, track: Track, clip: Clip, length: number): number | null {
   const { assets } = ctx.project;
   if (track.role === 'music') return Math.min(length, handles(clip, assets[clip.assetId ?? ''], ctx.fps).tail);
   // A short sound belongs to the moment it begins at, a background to all of the scene.

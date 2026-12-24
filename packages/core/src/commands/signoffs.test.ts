@@ -4,7 +4,7 @@ import { apart } from '../cards';
 import { makeAsset } from '../defaults';
 import { undo } from '../history';
 import { areaFor, captionHeight } from '../safe';
-import { clipEnd } from '../timeline';
+import { clipEnd, sequenceDuration } from '../timeline';
 import type { Clip } from '../types';
 import { SIGN_OFFS, wordsUnder } from './signoffs';
 import { Editor } from './testing';
@@ -69,12 +69,43 @@ describe('where a sign-off goes', () => {
     }
   });
 
+  it('covers a banner to its corners with a circle', () => {
+    for (const size of [[1500, 500], [1200, 300], [160, 600]] as const) {
+      const e = film([...size]);
+      const ground = named(e, e.run<Made>('add_sign_off', { way: 'circle' }), 'Background');
+      const { width, height } = roughBox(e.project, e.seq, ground)!;
+      expect(Math.min(width, height) * ground.keyframes['transform.scale']!.at(-1)!.v, String(size)).toBeGreaterThanOrEqual(Math.hypot(...size));
+    }
+  });
+
   it('stays until a voice has finished that goes on after the film', () => {
     const e = film();
     e.run('add_clip', { assetId: 'ast_voice', at: 3 });
     const made = e.run<Made>('add_sign_off', { way: 'calm' });
     expect(made.start).toBeCloseTo(5.5, 1);
     expect(made.end).toBeCloseTo(9.4, 1);
+  });
+
+  it.each(['the clip', 'the track', 'the group'])('does not wait for a voice that is switched off by %s', (by) => {
+    const e = film();
+    const { clipId } = e.run('add_clip', { assetId: 'ast_wide', at: 0, from: 0, to: 12, role: 'voice', part: 'sound' });
+    if (by === 'the clip') e.run('set_clip', { clipIds: [clipId], enabled: false });
+    else if (by === 'the track') e.run('set_track', { trackId: e.track('voice').id, muted: true });
+    else e.run('set_sound_group', { groupId: 'voice', muted: true });
+    const made = e.run<Made>('add_sign_off', { way: 'calm' });
+    expect(made.end - made.start).toBeCloseTo(3, 1);
+  });
+
+  it('shows its background until the last of it is gone, at every rate and length', () => {
+    for (const fps of [24, 25, 29.97]) for (const duration of [undefined, 3.5]) for (const long of [7.3, 8.02]) {
+      const e = new Editor();
+      e.run('set_sequence', { fps });
+      e.run('add_clip', { assetId: 'ast_wide', at: 0, duration: long });
+      e.run('add_clip', { assetId: 'ast_voice', at: long - 3 });
+      e.run('set_brand', { name: 'Halden', website: 'halden.co' });
+      const made = e.run<Made>('add_sign_off', { way: 'calm', ...(duration ? { duration } : {}) });
+      expect(new Set(made.clipIds.map((id) => clipEnd(e.clip(id)))).size, `${fps} ${duration} ${long}`).toBe(1);
+    }
   });
 
   it('is gone after one undo', () => {
@@ -259,5 +290,23 @@ describe('its sound', () => {
     expect(carried.notes).toEqual(['The music goes on under it.']);
     expect(music({}, 4).seconds).toBeCloseTo(4, 1);
     expect(music({ at: 2 }).seconds).toBeCloseTo(6, 1);
+  });
+
+  it('lets it end with the film again when somebody takes the logo away, but not with a title that goes', () => {
+    const e = film();
+    e.run('add_clip', { assetId: 'ast_music', at: 0, from: 0, to: 6 });
+    const music = () => clipEnd(e.track('music').clips[0]!);
+    const was = music();
+    const { clipIds } = e.run<Made>('add_sign_off', { way: 'calm' });
+    expect(music()).toBeGreaterThan(was);
+    e.run('delete_clips', { clipIds });
+    expect([music(), sequenceDuration(e.seq)]).toEqual([was, was]);
+    // One of two titles behind the film: the video still ends with the other one, whenever that is.
+    const [first, last] = [6, 8].map((at) => e.run('add_text', { text: `At ${at}`, at, duration: 2 }).clipId);
+    e.run('trim_clip', { clipId: e.track('music').clips[0]!.id, end: 10 });
+    e.run('delete_clips', { clipIds: [last] });
+    expect(music()).toBe(300);
+    e.run('delete_clips', { clipIds: [first] });
+    expect(music()).toBe(300);
   });
 });

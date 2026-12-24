@@ -58,11 +58,13 @@ export const swapCommands = [
       const stay = cutsStay && fits && suits;
       const places = [first, second].map(({ start, transitionIn, transitionOut }) => ({ start, transitionIn, transitionOut }));
       const none = { head: 0, tail: 0 };
+      // What belongs to both of them stays, for it cannot go with each.
+      const both = withPartners(ctx.seq, [first.id], false).has(second.id) ? withPartners(ctx.seq, [first.id, second.id], false) : new Set<string>();
       const between = apart || stay || first.duration === second.duration ? [] : one.track.clips.filter((c) => c.start > first.start && c.start < second.start);
       const moves = [
-        ...along(ctx, first, two.track, stay ? fits : none, stay ? second.start - first.start : clipEnd(second) - clipEnd(first)),
-        ...along(ctx, second, one.track, stay ? suits : none, first.start - second.start),
-        ...between.flatMap((clip) => along(ctx, clip, one.track, none, second.duration - first.duration)),
+        ...along(ctx, first, two.track, stay ? fits : none, stay ? second.start - first.start : clipEnd(second) - clipEnd(first), both),
+        ...along(ctx, second, one.track, stay ? suits : none, first.start - second.start, both),
+        ...between.flatMap((clip) => along(ctx, clip, one.track, none, second.duration - first.duration, both)),
       ];
 
       for (const { clip } of moves) for (const track of ctx.seq.tracks) removeClip(track, clip.id);
@@ -116,8 +118,8 @@ function onBeat(ctx: CommandContext, clips: readonly ClipLocation[]): boolean {
 }
 
 /** A clip on its way, and the sound that was taken off it, which stays in step with it. */
-const along = (ctx: CommandContext, clip: Clip, track: Track, shown: More, by: number): Move[] =>
-  [...withPartners(ctx.seq, [clip.id], false)].map((id) => {
+const along = (ctx: CommandContext, clip: Clip, track: Track, shown: More, by: number, stay: ReadonlySet<string>): Move[] =>
+  [...withPartners(ctx.seq, [clip.id], false)].filter((id) => id === clip.id || !stay.has(id)).map((id) => {
     const own = ctx.clip(id);
     if (own.clip.id === clip.id) return { ...shown, clip: own.clip, track, by: by + shown.head };
     const has = handles(own.clip, ctx.project.assets[own.clip.assetId ?? ''], ctx.fps);

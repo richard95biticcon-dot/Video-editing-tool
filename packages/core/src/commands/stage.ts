@@ -10,7 +10,7 @@ import { SEEN } from '../standing';
 import { mergeStyle } from '../textStyles';
 import { clipEnd, findClip } from '../timeline';
 import type { Asset, Clip, Project, Sequence, TextStyle, Tones, Track } from '../types';
-import { command, CommandContext, CommandError } from './define';
+import { command, CommandContext, CommandError, editableBy } from './define';
 import { at, clipIds } from './schemas';
 
 /** How much of the outline of a logo and of a product has to be told from what they stand on. A product is large, and has a shadow. */
@@ -165,6 +165,14 @@ export function holdSeats(project: Project, seq: Sequence, was: Pick<Sequence, '
   };
 }
 
+/** After things on a card were hidden or made larger or smaller as somebody had them: the others make room, where nobody has moved anything. */
+export function makeWay(project: Project, seq: Sequence, clipIds: ReadonlySet<string>): void {
+  const clips = seq.tracks.flatMap((t) => (t.kind === 'video' ? t.clips.filter((c) => c.seat && clipIds.has(c.id)) : []));
+  for (const shot of clips.length ? seatedShots(project, seq) : []) {
+    if (clips.some((c) => c.start < clipEnd(shot.ground) && clipEnd(c) > shot.ground.start)) seat(project, seq, shot);
+  }
+}
+
 const picturesOf = ({ product, logo }: Shot): string => `${product?.assetId} ${logo?.assetId}`;
 
 /** For a copy that gets other words and pictures than its original: call it before, and what comes back after. Shots that were arranged are arranged for those. */
@@ -182,16 +190,21 @@ export function watchSeats(ctx: CommandContext, seq: Sequence): () => void {
   };
 }
 
-/** Arranges shots again whose words, pictures, frame or captions an edit has changed. What somebody has placed by hand stays there. */
+/**
+ * Arranges shots again whose words, pictures, frame or captions an edit has changed. What somebody has placed by hand stays there, and so does all of
+ * a shot of which one part lies on a track that nobody may change.
+ */
 export function keepSeated(before: Project, after: Project, means: Pick<CommandContext, 'actor' | 'newId' | 'now'>): Project {
+  const canEdit = editableBy(means.actor);
   const due = Object.values(after.sequences).flatMap((seq) => {
     const old = before.sequences[seq.id];
     if (!old || old === seq || !seq.tracks.some((t) => t.clips.some((c) => c.seat))) return [];
     return seatedShots(after, seq).flatMap((shot) => {
       const ground = findClip(old, shot.ground.id)?.clip;
       const then = ground && shotAt(before, old, ground.start);
-      if (!then || needs(before, old, then) === needs(after, seq, shot)) return [];
-      return [{ id: seq.id, at: shot.ground.start, repaint: picturesOf(then) !== picturesOf(shot) }];
+      const open = (clip: Clip): boolean => canEdit(findClip(seq, clip.id)!.track);
+      if (!then || !shotParts(shot).every(open) || needs(before, old, then) === needs(after, seq, shot)) return [];
+      return [{ id: seq.id, at: shot.ground.start, repaint: open(shot.ground) && picturesOf(then) !== picturesOf(shot) }];
     });
   });
   if (!due.length) return after;

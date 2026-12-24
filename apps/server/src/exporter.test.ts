@@ -261,6 +261,21 @@ describe('a finished export', () => {
     }
   });
 
+  /** The kinds of notes at the beginning of an MP3, and what a comment says. */
+  function notesIn(mp3: Buffer): string[][] {
+    const found: string[][] = [];
+    const end = 10 + [21, 14, 7, 0].reduce((sum, by, i) => sum + (mp3[6 + i]! << by), 0);
+    for (let at = 10; at < end && mp3[at]; ) {
+      const [kind, length] = [mp3.toString('latin1', at, at + 4), mp3.readUInt32BE(at + 4)];
+      const data = mp3.subarray(at + 10, at + 10 + length);
+      found.push(kind === 'COMM' ? [kind, data.toString('latin1', 1, 4), ...data.toString('utf16le', 4).replaceAll('\ufeff', '').split('\0')] : [kind]);
+      at += 10 + length;
+    }
+    // Behind them comes nothing but sound.
+    expect(mp3[end]! === 0xff && (mp3[end + 1]! & 0xe0) === 0xe0).toBe(true);
+    return found;
+  }
+
   describe('an MP3 for a podcast', () => {
     const sounding: Wish = { format: 'mp3', codec: undefined, width: 0, height: 0, frames: 45, hasAudio: true };
     const art = () => new Uint8Array(readFileSync(make(join(dir, 'art.jpg'), '-f', 'lavfi', '-i', 'color=c=0x2060a0:s=300x300', '-frames:v', '1')));
@@ -275,6 +290,9 @@ describe('a finished export', () => {
       expect(inFolder('exports')).toEqual(['Ad.mp3']);
       const { streams, format, chapters: found } = await inspect<Found & { format: { tags: Record<string, string> }; chapters: { tags: { title: string } }[] }>(['-count_packets', '-show_streams', '-show_format', '-show_chapters', '-i', path]);
       expect(format.tags).toMatchObject({ title: 'Nine people, one oven', album: 'Night Shift', artist: 'Tom & Ruth', album_artist: 'Tom & Ruth', track: '12', disc: '2', genre: 'Podcast', comment: about });
+      // Players look for the comment that has no name. One with a name of its own is only for the program that wrote it.
+      expect(notesIn(readFileSync(path))).toEqual(expect.arrayContaining([['COMM', 'eng', '', about]]));
+      expect(notesIn(readFileSync(path)).map(([kind]) => kind)).not.toContain('TXXX');
       expect(streams).toMatchObject([{ codec_name: 'mp3', sample_rate: '48000' }, { codec_name: 'mjpeg', width: 300, height: 300, disposition: { attached_pic: 1 } }]);
       expect(Number(format.duration)).toBeCloseTo(1.5, 1);
       expect(found.map((c) => c.tags.title)).toEqual(chapters ? ['Hello', 'Goodbye'] : []);

@@ -3,7 +3,7 @@ import { authorIn, type Product, type ProofPoint } from '@cutroom/core';
 import { fillSlots, type Awareness } from '@cutroom/core/marketing';
 import { inBritish } from './english';
 import { crowdIn, isBritish, knownOf, makingIn, type Known } from './known';
-import { aboutMany, asDoubt, asOutcome, asPain, asPeople, asPrice, asRival, asSentence, countWords, isPlural, several, spokenName, thingIn } from './wording';
+import { aboutMany, asDoubt, asOutcome, asPain, asPeople, asPrice, asRival, asSentence, countWords, isPlural, several, spokenName, thingIn, toMe } from './wording';
 
 export type ProductKind = 'thing' | 'consumable' | 'software' | 'service';
 /** The slots of the marketing data that a product can answer. {time} and {number} mean something else in every line, see `lines.ts`. */
@@ -147,8 +147,14 @@ function agree(template: string, values: Partial<Record<string, string[]>>, turn
   return several(said('rivals')) ? text : text.replace('There are {rivals}', "There's {rivals}");
 }
 
+/** In a line in which somebody talks about themselves, the problem and the wish are theirs and not the viewer's: "I told everyone I'd fixed …". */
+function toldBy(template: string, values: Partial<Record<string, string[]>>): Partial<Record<string, string[]>> {
+  if (!/\b(?:I|my|me)\b/.test(template) || /\byou/i.test(template)) return values;
+  return { ...values, pain: values.pain?.map(toMe) ?? [], outcome: values.outcome?.map(toMe) ?? [] };
+}
+
 /** A template of the library as this shop would say it. */
-export const sayFor = (template: string, values: Partial<Record<string, string[]>>, facts: Facts, turn = 0): string | null => fill(agree(template, values, turn, facts), values, turn);
+export const sayFor = (template: string, values: Partial<Record<string, string[]>>, facts: Facts, turn = 0): string | null => fill(agree(template, values, turn, facts), toldBy(template, values), turn);
 
 /** Text for the screen. It may come in several versions, best first, split by " | ": the first whose facts are all known is used. */
 export function labelFor(template: string, values: Partial<Record<string, string[]>>, facts: Facts, turn = 0): string | null {

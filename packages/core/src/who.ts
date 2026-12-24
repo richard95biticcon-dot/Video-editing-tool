@@ -12,7 +12,7 @@ import type { Box } from './layout';
 import { STILL } from './motion';
 import { pictureOnCanvas, spotOnCanvas } from './picture';
 import { isNumbered, sameName } from './speakers';
-import { clipEnd, sourceTimeAt } from './timeline';
+import { clipAt, sourceTimeAt } from './timeline';
 import { ranWith, sameMoment } from './together';
 import { correctedWords, mergeRanges, type Range } from './transcripts';
 import type { Asset, FaceBox, FaceTrack, Project, Sequence, TranscriptWord } from './types';
@@ -516,7 +516,7 @@ export function shownAt(project: Known & Pick<Project, 'sequences'>, seq: Sequen
   const videos = seq.tracks.filter((t) => t.kind === 'video' && !t.hidden).reverse();
   return (frame) => {
     const [seen, over]: [Shown[], Box[]] = [[], []];
-    for (const whole of videos.flatMap((t) => t.clips.find((c) => c.enabled && c.start <= frame && clipEnd(c) > frame) ?? [])) {
+    for (const whole of videos.flatMap((t) => clipAt(t, frame) ?? []).filter((c) => c.enabled)) {
       const clip = clipAtFrame(whole, frame - whole.start);
       const box = roughBox(project, seq, clip);
       const asset = project.assets[whole.assetId ?? ''];

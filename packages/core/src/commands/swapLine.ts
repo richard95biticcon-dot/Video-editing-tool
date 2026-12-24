@@ -4,9 +4,10 @@ import { canReplace } from '../alternates';
 import { heardAs, keepLevel } from '../balance';
 import { piecesOf } from '../paper';
 import { showInstead } from '../splitScreen';
-import { clipEnd, findClip, insertClip, removeClip, withPartners, type ClipLocation } from '../timeline';
+import { clipEnd, findClip, fitExtras, handles, insertClip, removeClip, trimEdges, withPartners, type ClipLocation } from '../timeline';
 import { audibleClips } from '../transcripts';
-import type { Project, Sequence } from '../types';
+import type { Asset, Clip, Project, Sequence, Track } from '../types';
+import { clone } from '../util';
 import { command, CommandError, type CommandContext } from './define';
 import { recordAgain } from './repair';
 
@@ -26,6 +27,45 @@ function whoSpeaks(ctx: CommandContext, clipIds: readonly string[]): { said: Cli
   const [from, to] = [said[0]!.clip.start, clipEnd(said.at(-1)!.clip)];
   if (said[0]!.track.clips.some((c) => !ids.has(c.id) && c.start < to && clipEnd(c) > from)) throw new CommandError('Something else lies between these clips.', 'Choose clips that follow each other.');
   return { said, along: all.filter(({ clip }) => !ids.has(clip.id) && clip.start < to && clipEnd(clip) > from) };
+}
+
+/** Pictures of a line that follow each other: the first of them, from and to which frame they were seen, and the shots that touched them. */
+interface Seen {
+  picture: Clip;
+  track: Track;
+  start: number;
+  end: number;
+  before: Clip | undefined;
+  after: Clip | undefined;
+}
+
+function seenWith(along: readonly ClipLocation[]): Seen[] {
+  const runs: ClipLocation[][] = [];
+  for (const at of [...along].sort((a, b) => a.index - b.index)) {
+    const run = runs.find((r) => r[0]!.track === at.track && clipEnd(r.at(-1)!.clip) === at.clip.start);
+    if (run) run.push(at);
+    else runs.push([at]);
+  }
+  return runs.map((run) => {
+    const [{ clip: picture, track, index }] = run as [ClipLocation];
+    const [start, end] = [picture.start, clipEnd(run.at(-1)!.clip)];
+    const [before, after] = [track.clips[index - 1], track.clips[index + run.length]];
+    return { picture, track, start, end, before: before && clipEnd(before) === start ? before : undefined, after: after?.start === end ? after : undefined };
+  });
+}
+
+/** Shows the file of a new line where the old one was seen. Where it has no more, the shots beside it fill in. */
+function showWith(ctx: CommandContext, { picture, track, start, end, before, after }: Seen, line: Clip, asset: Asset, now: (frame: number) => number): void {
+  const shot = clone(line);
+  const room = (clip: Clip, of = ctx.project.assets[clip.assetId ?? '']) => handles(clip, of, ctx.fps);
+  const [first, last] = [Math.max(before ? clipEnd(before) : now(start), line.start - room(shot, asset).head), Math.min(after?.start ?? now(end), clipEnd(line) + room(shot, asset).tail)];
+  if (last <= first) return;
+  trimEdges(shot, first - line.start, last - clipEnd(line), ctx.fps);
+  Object.assign(picture, { assetId: asset.id, name: asset.name, start: first, duration: last - first, sourceIn: shot.sourceIn, speed: shot.speed });
+  fitExtras(picture);
+  insertClip(track, picture);
+  if (before) trimEdges(before, 0, Math.min(first - clipEnd(before), room(before).tail), ctx.fps);
+  if (after) trimEdges(after, -Math.min(after.start - last, room(after).head), 0, ctx.fps);
 }
 
 export const swapLineCommands = [
@@ -52,19 +92,18 @@ export const swapLineCommands = [
       const [{ clip, track }] = said as [ClipLocation];
       const was = heardAs(project.assets, { clip, track });
       const seats = [said[0]!, ...along].map((at) => showInstead(project, seq, at.clip));
-      const end = clipEnd(said.at(-1)!.clip);
-      const before = end - clip.start;
+      const [start, end] = [clip.start, clipEnd(said.at(-1)!.clip)];
+      const seen = seenWith(along);
+      // A shot that is seen a moment longer than its line, or sooner, is that with the new one as well.
+      const beside = new Set(seen.flatMap(({ before, after }) => [...(before && before.start < start ? [before.id] : []), ...(after && clipEnd(after) > end ? [after.id] : [])]));
       const [part] = piecesOf(project, ctx.transcripts, [{ id: assetId, assetId, start: first.start, end: last.end }], { maxPause: null, stumbles: false });
       for (const at of along) removeClip(at.track, at.clip.id);
-      recordAgain(ctx, { track, clips: said.map((at) => at.clip) }, asset, part!);
-      const partners = along.filter((at, i) => along.findIndex((other) => other.track === at.track) === i);
-      for (const at of partners) {
-        Object.assign(at.clip, { assetId, name: asset.name, start: clip.start, duration: clip.duration, sourceIn: clip.sourceIn, speed: clip.speed });
-        insertClip(at.track, at.clip);
-      }
+      const now = recordAgain(ctx, { track, clips: said.map((at) => at.clip) }, asset, part!, beside);
+      for (const run of seen) showWith(ctx, run, clip, asset, now);
       for (const seat of seats) seat();
-      keepLevel(project, seq, { clip, track }, was);
-      return { ...ctx.describe(clip.id), longerBy: ctx.seconds(clip.duration - before) };
+      const { lacks, note } = keepLevel(project, seq, { clip, track }, was);
+      if (lacks) ctx.note(note);
+      return { ...ctx.describe(clip.id), longerBy: ctx.seconds(clip.duration - (end - start)) };
     },
   }),
 ];

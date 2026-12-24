@@ -133,6 +133,8 @@ export interface Asset {
   silences?: [number, number][];
   /** The share of its seconds in which something has the pitch of a voice, 0 to 1. Wind, rain and traffic have none of it, speech has it nearly all the time, and music now and then. */
   voiced?: number;
+  /** The same for the half minute that has most of it, in which one sentence of a long recording is found. */
+  voicedMost?: number;
   /** Musical beat times in seconds. */
   beats?: number[];
   bpm?: number;
@@ -965,6 +967,8 @@ export interface Clip {
   line?: SpokenLine;
   /** Story beat, used by variants and Creative QA. */
   beat?: BeatRole;
+  /** It belongs to the film, although it is seen or heard at the same time as the end card that was put there. See commands/endCard.ts. */
+  ofFilm?: true;
   /** The column of a table whose picture takes this one's place, or whose colour a card or a shape gets, see fill_table. */
   column?: string;
   /** Only on a title: what was cut out of the picture below it, to stand in front of these words. See behind.ts. */

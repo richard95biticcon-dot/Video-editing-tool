@@ -49,8 +49,8 @@ export class Analyzer {
       progress(i / what.length, DOING[kind]);
       await this.pool.run(async () => {
         if (kind === 'silence') {
-          const { silences, voiced } = await listen();
-          Object.assign(found, { silences, voiced });
+          const { silences, voiced, voicedMost } = await listen();
+          Object.assign(found, { silences, voiced, voicedMost });
         } else if (kind === 'loudness') {
           const { loudness } = await listen();
           if (loudness === null) notes.push('It is silent from start to end.');
