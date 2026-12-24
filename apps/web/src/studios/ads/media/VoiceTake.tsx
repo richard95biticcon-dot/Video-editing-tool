@@ -2,7 +2,7 @@ import { voicePart, type Asset, type ModelInfo } from '@cutroom/core';
 import { Mic, Square, Upload, Volume2, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { ensureTranscripts } from '../../../ai/actions';
-import { FreeVoice, MakeButton, NeedsKey, PlayAsset, useModel, useVoices, VoicePicker } from '../../../kit';
+import { MakeButton, NeedsKey, PlayAsset, useModel, useVoices, VoicePicker } from '../../../kit';
 import { clock } from '../../../lib/format';
 import { spokenPart } from '../../../record';
 import { showError } from '../../../state/app';
@@ -26,7 +26,7 @@ export function VoiceTake({ card }: { card: Card }) {
   const words = card.vo.trim();
   const request = words && model ? voiceRequest(words, `${card.name}: ${words}`, model) : null;
   const free = asset?.ai?.provider === 'local';
-  const earlier = asset && model && !model.free && isEarlierVoice(asset, voiceNow(model));
+  const earlier = asset && model && isEarlierVoice(asset, voiceNow(model));
   const name = useVoiceName(model);
   // Out of a longer recording, only what is used of it is played and counted.
   const part = asset && asset.duration > 0 ? (isFilmed(card) ? { start: card.sourceIn, end: card.sourceOut ?? asset.duration } : voicePart(card, asset)) : null;
@@ -42,7 +42,7 @@ export function VoiceTake({ card }: { card: Card }) {
       {asset ? (
         <div className={css.take}>
           {asset.status === 'ready' && part ? <HearPart part={{ id: `voice ${card.id}`, asset, ...part }} /> : <PlayAsset asset={asset} />}
-          <span><b title={asset.name}>{asset.name}</b><small>{isFilmed(card) ? 'Spoken in the shot' : part ? [`${(part.end - part.start).toFixed(1)} s${part.start > 0 ? ` from ${clock(part.start)}` : ''}`, free ? 'this computer\'s voice, only for trying out' : earlier ? 'an earlier voice' : ''].filter(Boolean).join(', ') : 'Still being prepared'}</small></span>
+          <span><b title={asset.name}>{asset.name}</b><small>{isFilmed(card) ? 'Spoken in the shot' : part ? [`${(part.end - part.start).toFixed(1)} s${part.start > 0 ? ` from ${clock(part.start)}` : ''}`, free ? `${earlier && model.free ? 'another' : 'this computer\'s'} voice, only for trying out` : earlier ? 'an earlier voice' : ''].filter(Boolean).join(', ') : 'Still being prepared'}</small></span>
           <IconButton size="sm" label={isFilmed(card) ? 'Use only the picture of the shot' : 'Take the voice off'} icon={<X size={13} />} onClick={() => (isFilmed(card) ? setSpoken(card, asset, false) : setCard(card, { voAssetId: null }))} />
         </div>
       ) : <p className={css.quiet}>{words ? 'No voice yet. With one, the picture and the captions follow its timing.' : 'Write the spoken line first.'}</p>}
@@ -66,13 +66,12 @@ export function useVoiceName(model: ModelInfo | null): string {
   useAd();
   const voices = useVoices(model?.provider);
   const id = model && voiceIn(model);
-  return voices?.find((v) => v.id === id && (!v.labels.model || v.labels.model === model?.id))?.name ?? 'the chosen voice';
+  return voices?.find((v) => v.id === id && (!v.labels.model || v.labels.model === model?.id))?.name ?? (model?.free && !id ? 'this computer\'s voice' : 'the chosen voice');
 }
 
 /** Who speaks in the ads. Shows the voice a line would really get, also before one is chosen. */
 export function AdVoice({ model }: { model: ModelInfo }) {
   useAd();
-  if (model.free) return <FreeVoice />;
   return <VoicePicker provider={model.provider} modelId={model.id} value={voiceIn(model)} onChange={(v) => run('set_ad_settings', { voice: { provider: v.provider, voiceId: v.id } })} />;
 }
 

@@ -53,4 +53,9 @@ it('tells the lines that still have another voice', () => {
   expect(isEarlierVoice(said({ params: { voiceId: 'george', speed: 1.1 } }), now)).toBe(true);
   expect(isEarlierVoice(said({ capability: 'avatar' }), now)).toBe(false);
   expect(isEarlierVoice({}, now)).toBe(false);
+  // The voice of the computer is only for trying out. It follows a change of its own, and never replaces a real one.
+  const computer = { provider: 'local', voiceId: null, speed: 1 };
+  expect(isEarlierVoice(said({}), computer)).toBe(false);
+  expect(isEarlierVoice(said({ provider: 'local', params: { speed: 1 } }), computer)).toBe(false);
+  expect(isEarlierVoice(said({ provider: 'local', params: { speed: 1 } }), { ...computer, voiceId: 'Anna' })).toBe(true);
 });

@@ -54,6 +54,15 @@ describe('voices', () => {
     expect(own.every((v) => v.provider === 'elevenlabs' && v.id && v.name)).toBe(true);
   });
 
+  it('of this computer are there for whoever asks for them, and can be heard', async () => {
+    const own = await lab.api<Voice[]>('GET', '/ai/voices?provider=local');
+    expect(own.length).toBeGreaterThan(1);
+    const sounds = await Promise.all(own.slice(0, 2).map(async ({ previewUrl }) => Buffer.from(await (await lab.request('GET', previewUrl!.replace('/api', ''))).arrayBuffer())));
+    expect(sounds.every((wav) => wav.subarray(0, 4).toString() === 'RIFF' && wav.length > 50_000)).toBe(true);
+    expect(sounds[0]!.equals(sounds[1]!)).toBe(false);
+    await expect(lab.api('GET', '/ai/voices/sample?voice=nobody')).rejects.toMatchObject({ code: 'not_found' });
+  });
+
   it('can be copied from a recording, with the owner’s consent', async () => {
     const body = { projectId: lab.projectId, name: 'Ana', assetIds: [voice.id] };
     await expect(lab.api('POST', '/ai/voices', body)).rejects.toMatchObject({ code: 'invalid', message: expect.stringContaining('agrees') });

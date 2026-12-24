@@ -5,7 +5,8 @@ import { create } from 'zustand';
 import { estimate, make, modelsFor, useModels, type Made, type MakeOptions, type MakeRequest } from '../ai/generate';
 import { api, type ApiFailure } from '../lib/api';
 import { cx, list, money } from '../lib/format';
-import { openSettings, showError, useApp } from '../state/app';
+import { mac } from '../lib/platform';
+import { openSettings, showError, toast, useApp } from '../state/app';
 import { perProject, placeNow } from '../state/perProject';
 import { useProjectStore } from '../state/project';
 import { Button, Input, Popover, Row, Segmented, Select, SliderNumber, Spinner, TextArea, Tip, Toggle, type ButtonProps } from '../ui';
@@ -115,12 +116,18 @@ export function useVoices(provider?: ProviderId): Voice[] | null {
 /** After a voice was added. */
 export const reloadVoices = (): void => useVoiceLists.setState((s) => ({ round: s.round + 1 }));
 
+/** What reads for free as long as nobody has chosen a voice of this computer. */
+const FITTING: Voice = { id: '', provider: 'local', name: 'This computer\'s voice', about: 'One that knows the language', labels: {} };
+
 let player: HTMLAudioElement | null = null;
 
 /** Choose a voice by listening to it. */
 export function VoicePicker({ provider, modelId, value, onChange }: { provider?: ProviderId; modelId?: string; value: string | null; onChange: (voice: Voice) => void }) {
   // Some vendors have a set of voices per model, and refuse the others.
-  const voices = useVoices(provider)?.filter((v) => !modelId || !v.labels.model || v.labels.model === modelId) ?? null;
+  const found = useVoices(provider)?.filter((v) => !modelId || !v.labels.model || v.labels.model === modelId) ?? null;
+  const own = provider === 'local';
+  const voices = own && found ? [FITTING, ...found] : found;
+  const keyed = useModels('voiceover').some((m) => m.available && !m.free);
   const error = useVoiceLists((s) => s.error);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -136,12 +143,17 @@ export function VoicePicker({ provider, modelId, value, onChange }: { provider?:
     if (!again || !voice.previewUrl) return;
     player = new Audio(voice.previewUrl);
     player.onended = () => setPlaying(null);
-    player.play().catch(() => setPlaying(null));
+    player.play().catch((error: DOMException) => {
+      // Stopped by the next one.
+      if (error.name === 'AbortError') return;
+      setPlaying(null);
+      toast(`${voice.name} cannot be heard right now.`, { tone: 'error' });
+    });
     setPlaying(voice.id);
   };
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const shown = (voices ?? []).filter((v) => words.every((w) => `${v.name} ${v.about} ${Object.values(v.labels).join(' ')} ${v.languages?.join(' ') ?? ''}`.toLowerCase().includes(w)));
-  const current = voices?.find((v) => v.id === value);
+  const current = voices?.find((v) => v.id === (own ? (value ?? '') : value));
   const several = new Set(voices?.map((v) => v.provider)).size > 1;
   return (
     <Popover
@@ -151,16 +163,16 @@ export function VoicePicker({ provider, modelId, value, onChange }: { provider?:
         if (!next) stop();
       }}
       width={320}
-      trigger={<button type="button" className={css.voiceButton}><span>{current?.name ?? (value ? value : 'Choose a voice')}</span>{current && <small>{current.about}</small>}</button>}
+      trigger={<button type="button" className={css.voiceButton}><span>{current?.name ?? (value ? value : 'Choose a voice')}</span>{(current ?? (own && voices)) && <small>{current?.about ?? 'Not on this computer. Another one reads'}</small>}</button>}
     >
-      <div className={css.search}><Search size={14} /><Input placeholder="warm, British, male, 40s…" aria-label="Find a voice" value={query} onChange={(e) => setQuery(e.target.value)} autoFocus /></div>
+      <div className={css.search}><Search size={14} /><Input placeholder={own ? 'Name or language…' : 'warm, British, male, 40s…'} aria-label="Find a voice" value={query} onChange={(e) => setQuery(e.target.value)} autoFocus /></div>
       <div className={css.voices}>
         {!voices && !error && <Spinner />}
         {!voices && error && <p className={css.quiet}>{error}</p>}
         {voices && !shown.length && <p className={css.quiet}>{voices.length ? 'No voice sounds like that.' : <>No voices yet. They need a key, for example of ElevenLabs or OpenAI. <button type="button" onClick={() => openSettings('keys')}>Add a key</button></>}</p>}
         {shown.slice(0, 80).map((v) => (
-          <div key={`${v.provider}/${v.id}`} className={css.voice} data-on={v.id === value || undefined}>
-            <Tip label={v.previewUrl ? (playing === v.id ? 'Stop' : 'Listen') : 'This voice has no preview'}>
+          <div key={`${v.provider}/${v.id}`} className={css.voice} data-on={v === current || undefined}>
+            <Tip label={v.previewUrl ? (playing === v.id ? 'Stop' : 'Listen') : v === FITTING ? 'Which one reads depends on the words' : 'This voice has no preview'}>
               <button type="button" aria-label={`Listen to ${v.name}`} disabled={!v.previewUrl} onClick={() => listen(v)}>{playing === v.id ? <Pause size={13} /> : <Play size={13} />}</button>
             </Tip>
             <button type="button" onClick={() => { onChange(v); setOpen(false); stop(); }}>
@@ -170,18 +182,12 @@ export function VoicePicker({ provider, modelId, value, onChange }: { provider?:
           </div>
         ))}
       </div>
-    </Popover>
-  );
-}
-
-/** Stands where a voice is chosen as long as there is only the free one. */
-export function FreeVoice() {
-  return (
-    <Popover width={300} trigger={<button type="button" className={css.voiceButton}><span>This computer's voice</span><small>Free, for trying out</small></button>}>
-      <div className={css.freeVoice}>
-        <p>It says every line for free, so the timing is right from the start. It sounds like a machine: replace it before you publish.</p>
-        <NeedsKey capability="voiceover">Real voices need a key.</NeedsKey>
-      </div>
+      {own && (
+        <div className={css.ownVoices}>
+          <p>They say every line for free, so the timing is right from the start. They sound like a machine: replace them before you publish.{mac && ' Your Mac has better ones to add for free: in its settings, under Accessibility, open the menu "System voice" and choose "Manage Voices".'}</p>
+          {!keyed && <NeedsKey capability="voiceover">Real voices need a key.</NeedsKey>}
+        </div>
+      )}
     </Popover>
   );
 }

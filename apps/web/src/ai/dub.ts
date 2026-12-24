@@ -47,7 +47,10 @@ type Line = Pick<Laid['lines'][number], 'clipId' | 'speed' | 'late' | 'pictureId
 /** Whether a model can be told the language. The others find it out from the text, which goes wrong with a name or a number alone. */
 export const canBeTold = ({ params }: ModelInfo, language: string): boolean => params.find((p) => p.key === 'language')?.options?.some((o) => o.value === language) ?? false;
 
-/** The models that speak, the surest one for a language first. The computer's own voice only knows one language, so it comes last. */
+/** Whether somebody speaks a language without an accent. */
+export const isAtHomeIn = ({ languages }: Pick<Voice, 'languages'>, language: string): boolean => languages?.some((l) => l.split(/[-_]/)[0] === language.split(/[-_]/)[0]) ?? false;
+
+/** The models that speak, the surest one for a language first. The computer's own voice is only for trying out, so it comes last. */
 export function modelsToSpeak(models: readonly ModelInfo[], language: string, favourite?: string): ModelInfo[] {
   const rank = (m: ModelInfo) => (m.available ? 0 : 8) + (m.free ? 4 : 0) + (canBeTold(m, language) ? 0 : 2) - (m.id === favourite ? 3 : 0);
   return [...models].sort((a, b) => rank(a) - rank(b));
@@ -61,7 +64,7 @@ export function castVoices(project: Project, speakers: readonly string[], model:
   const setting = model.params.find((p) => p.key === 'voiceId');
   const params: Params = { ...fittingSettings(model), ...(canBeTold(model, language) ? { language } : {}) };
   const known = voices.filter((v) => v.provider === model.provider && (!v.labels.model || v.labels.model === model.id));
-  const native = known.filter((v) => v.languages?.some((l) => l.split(/[-_]/)[0] === language.split('-')[0]));
+  const native = known.filter((v) => isAtHomeIn(v, language));
   const offered = known.map((v) => v.id);
   const cast = new Map<string, string>();
   for (const speaker of setting ? speakers : []) {

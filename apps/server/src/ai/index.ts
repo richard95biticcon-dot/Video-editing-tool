@@ -120,6 +120,7 @@ export const createAi: CreateAi = async ({ config, events, jobs, media, clients 
     const [all, projectId] = [await voices.list(c.req.query('provider') as ProviderId | undefined), c.req.query('project')];
     return c.json(clients && projectId ? await clients.voicesFor(projectId, all) : all);
   });
+  app.get('/ai/voices/sample', async (c) => c.body(new Uint8Array(await voices.sample(c.req.query('voice') ?? '')), 200, { 'content-type': 'audio/wav', 'cache-control': 'private, max-age=3600' }));
   app.post('/ai/voices', async (c) => {
     const body = await readBody(c, CloneBody);
     const voice = await voices.clone(body);

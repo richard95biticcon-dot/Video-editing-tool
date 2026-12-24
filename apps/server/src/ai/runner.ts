@@ -5,7 +5,7 @@
  */
 import { readdir, rm, stat } from 'node:fs/promises';
 import { join as joinPath } from 'node:path';
-import { KEEPS_SOUND, lateness, wordsOfPart, type Asset, type AssetRole, type Capability, type Job, type Transcript, type TranscriptWord } from '@cutroom/core';
+import { KEEPS_SOUND, languageIn, lateness, wordsOfPart, type Asset, type AssetRole, type Capability, type Job, type Transcript, type TranscriptWord } from '@cutroom/core';
 import { ServerError, type JobContext, type Services } from '../contracts';
 import { toServerError } from '../errors';
 import { fromUs, type Ffmpeg } from '../ffmpeg';
@@ -15,10 +15,10 @@ import { findModel, vendorOf } from './catalog';
 import type { Connections } from './connections';
 import { VendorError } from './http';
 import { quietParts, readSamples } from './local/wav';
-import type { Ask, Made, Part, Vendor } from './model';
+import { languageOf, type Ask, type Made, type Part, type Vendor } from './model';
 import type { SpendLedger } from './spend';
 import { cutUp, join } from './transcribe';
-import { estimateWords, shorten } from './words';
+import { estimateWords, shorten, spokenText } from './words';
 import { inDoubt, isClosing, isUnderWay, openWork, startAfresh, type Work, type WorkState } from './work';
 
 export interface RunnerOptions {
@@ -252,7 +252,7 @@ export class Runner {
     const { model, prompt, inputs, params } = ask;
     if (model.capability === 'voiceover' || (model.script && !inputs.audio)) {
       const words = made.words ?? (await this.timeWords(prompt, await this.options.services.media.file(job.projectId, asset.id, 'original')));
-      return this.keepWords(job.projectId, { assetId: asset.id, language: made.language ?? 'und', provider: vendor.id, words });
+      return this.keepWords(job.projectId, { assetId: asset.id, language: made.language ?? languageOf(params) ?? languageIn(spokenText(prompt)) ?? 'und', provider: vendor.id, words });
     }
     const from = Number(params.from ?? 0);
     if (inputs.video && KEEPS_SOUND.has(model.capability) && asset.hasAudio) return this.sameWords(job.projectId, inputs.video, asset, from);

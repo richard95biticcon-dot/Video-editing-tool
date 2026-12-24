@@ -2,10 +2,10 @@
 import { findClip, languageName, type ModelInfo } from '@cutroom/core';
 import { Mic } from 'lucide-react';
 import { useState } from 'react';
-import { canBeTold } from '../../ai/dub';
+import { canBeTold, isAtHomeIn } from '../../ai/dub';
 import { useModels } from '../../ai/generate';
 import { speaksAs, spokenBy, type VoiceChoice } from '../../ai/repair';
-import { ModelSelect, NeedsKey, VoicePicker, useModel } from '../../kit';
+import { ModelSelect, NeedsKey, VoicePicker, useModel, useVoices } from '../../kit';
 import { toast } from '../../state/app';
 import { getProject, getSequence } from '../../state/project';
 import { Dialog, IconButton, Row, Segmented, Toggle } from '../../ui';
@@ -46,6 +46,7 @@ export function Options({ rows, draft, onChange, model, voices, captions, mouths
   const lip = useModel('lipsync', draft.mouths);
   const language = draft.language ? languageName(draft.language) : 'the new language';
   const speaks = draft.old !== 'stays';
+  const installed = useVoices('local');
   const choose = (speaker: string, voice: VoiceChoice) => onChange({ voices: { ...draft.voices, [speaker]: voice } });
   const recordings = copying === null ? [] : recordingsOf(rows, copying);
   const parts = Object.fromEntries(recordings.flatMap((id) => {
@@ -72,7 +73,7 @@ export function Options({ rows, draft, onChange, model, voices, captions, mouths
           {!model ? <NeedsKey capability="voiceover">New voices need a key.</NeedsKey> : (
             <>
               <Row label="Model"><ModelSelect capability="voiceover" value={model.id} onChange={(modelId) => onChange({ modelId, voices: {} })} /></Row>
-              {model.free && <p>This voice only speaks English. Take it to see how the timing works out.</p>}
+              {model.free && installed && <p>{!draft.language || installed.some((v) => isAtHomeIn(v, draft.language!)) ? 'The voices of this computer are for trying out how the timing works. Replace them before you publish.' : `No voice of this computer speaks ${language}, so the lines will sound wrong. Take it only to see how the timing works out.`}</p>}
               {!model.free && draft.language && !canBeTold(model, draft.language) && <p>This model hears from the text which language it is. Listen to short lines and names.</p>}
               {model.params.some((p) => p.key === 'voiceId') && Object.entries(voices).map(([speaker, voice]) => (
                 <Row key={speaker} label={speaker || 'Voice'}>

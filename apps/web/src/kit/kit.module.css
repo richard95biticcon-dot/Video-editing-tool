@@ -388,6 +388,9 @@
   flex: none;
   color: var(--text-2);
 }
+.voice > button:disabled {
+  opacity: 0.3;
+}
 .voice > button:last-child {
   flex: 1;
   display: grid;
@@ -463,11 +466,17 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.freeVoice {
+.ownVoices {
   display: grid;
-  gap: 12px;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
   line-height: 1.45;
   color: var(--text-2);
+}
+.ownVoices p {
+  text-wrap: pretty;
 }
 .price {
   margin-left: 2px;

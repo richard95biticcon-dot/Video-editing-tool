@@ -62,6 +62,17 @@ beforeEach(() => {
   }));
 });
 
+it('speaks for free only with a voice of this computer that knows the language', async () => {
+  useApp.setState({ models: [{ ...MODEL, id: 'local/scratch-voice', provider: 'local', free: true, price: null, params: [{ ...VOICE, default: '' }] }] });
+  const own = (id: string, languages: string[]): Voice => ({ ...voice(id, id, languages), provider: 'local' });
+  vi.spyOn(api, 'voices').mockResolvedValue([own('Samantha', ['en-US'])]);
+  await expect(call('translate_timeline', { language: 'de' }, hands)).rejects.toMatchObject({ code: 'no_key', message: 'Voices in German need a key. None that is installed on this computer speaks it.' });
+  vi.spyOn(api, 'voices').mockResolvedValue([own('Samantha', ['en-US']), own('Anna', ['de-DE'])]);
+  const { text } = await call('translate_timeline', { language: 'de' }, hands);
+  expect(text).toContain('Spoken by Anna');
+  expect((makeMany.mock.calls as [string, MakeRequest[]][])[0]![1][0]!.params).toMatchObject({ voiceId: 'Anna' });
+});
+
 describe('several versions of an ad in another language', () => {
   it('share what is said in all of them: it is translated and spoken once, for one price', async () => {
     const { text } = await call('translate_timeline', { language: 'de', sequenceIds: [first, second] }, hands);

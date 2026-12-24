@@ -592,7 +592,8 @@ export interface Voice {
   languages?: string[];
 }
 
-/** GET /api/ai/voices?provider=&project= -> Voice[]   for a project without the copied voices of other clients */
+/** GET /api/ai/voices?provider=&project= -> Voice[]   for a project without the copied voices of other clients. Those of the computer itself only when asked for */
+/** GET /api/ai/voices/sample?voice= -> a few words from one of this computer's voices, as a wav file */
 
 /** POST /api/ai/voices  CloneVoiceBody -> Voice */
 export interface CloneVoiceBody {

@@ -504,8 +504,7 @@ export function voiceOrders(ad: AdWorkspace, script: AdScript | null, model: Mod
   return {
     coming: all.filter(isBeingSpoken).length,
     missing: cards.filter((c) => !c.voAssetId).map(order),
-    // The free voice is only for trying out. It never takes the place of a real one.
-    old: model.free ? [] : cards.filter((c) => isEarlierVoice(assets[c.voAssetId ?? ''] ?? {}, now)).map(order).map((o) => ({ ...o, had: spokenBefore({ assets }, o.request) })),
+    old: cards.filter((c) => isEarlierVoice(assets[c.voAssetId ?? ''] ?? {}, now)).map(order).map((o) => ({ ...o, had: spokenBefore({ assets }, o.request) })),
   };
 }
 

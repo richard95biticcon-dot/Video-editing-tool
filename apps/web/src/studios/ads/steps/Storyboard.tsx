@@ -208,7 +208,8 @@ function Sound({ ad, script, seconds }: { ad: AdWorkspace; script: AdScript; sec
 /** Choosing a voice changes nothing about the lines that are spoken already, so it has to be said and offered. */
 function OldVoices({ lines, speaker }: { lines: Revoice[]; speaker: ModelInfo }) {
   const name = useVoiceName(speaker);
-  const free = useProject((p) => lines.every(({ card }) => p.assets[card.voAssetId!]?.ai?.provider === 'local'));
+  // Beside a real voice. Among those of the computer they are all alike.
+  const free = useProject((p) => !speaker.free && lines.every(({ card }) => p.assets[card.voAssetId!]?.ai?.provider === 'local'));
   const [one, left] = [lines.length === 1, lines.filter((l) => !l.had)];
   const Name = `${name[0]!.toUpperCase()}${name.slice(1)}`;
   return (

@@ -11,7 +11,7 @@ import { getProject, getSequence, useProjectStore } from '../../state/project';
 import { LANGUAGES } from '../../studios/clips/languages';
 import { ensureTranscripts } from '../actions';
 import { material } from '../claude';
-import { agreeOnDub, correctLines, howTheyFit, isHurried, layDub, matchMouths, speakLines, type Dub } from '../dub';
+import { agreeOnDub, correctLines, howTheyFit, isAtHomeIn, isHurried, layDub, matchMouths, speakLines, type Dub } from '../dub';
 import { fittingSettings } from '../fitting';
 import { modelsFor, pickModel, type MakeOptions } from '../generate';
 import { translate, withLimits } from '../translate';
@@ -47,9 +47,9 @@ async function choose(rows: readonly LineRow[], language: string, modelId: strin
 }
 
 /** What speaks here. Throws when nothing can that knows the language. */
-function speaking(draft: Draft, asked: boolean): ModelInfo {
+async function speaking(draft: Draft, asked: boolean): Promise<ModelInfo> {
   const model = modelFor(modelsFor('voiceover'), draft, useApp.getState().settings?.defaults.voiceover) ?? pickModel('voiceover');
-  if (model.free && draft.language !== 'en' && !asked) throw new ApiFailure('no_key', `Voices in ${languageName(draft.language!)} need a key. What is free here only speaks English.`, 'Say which service could be connected in settings (get_models). Without one, old "stays" still gives them captions and titles in the other language.', 401);
+  if (model.free && !asked && !(await api.voices(model.provider)).some((v) => isAtHomeIn(v, draft.language!))) throw new ApiFailure('no_key', `Voices in ${languageName(draft.language!)} need a key. None that is installed on this computer speaks it.`, 'Say which service could be connected in settings (get_models). Without one, old "stays" still gives them captions and titles in the other language.', 401);
   return model;
 }
 
@@ -82,7 +82,7 @@ function spokenBy({ voices, language, lines }: Dub, offered: readonly Voice[]): 
   const said = Object.entries(voices).flatMap(([speaker, { params }]) => {
     const voice = offered.find((v) => v.id === params.voiceId);
     if (!voice || !lines.some((line) => (line.speaker ?? '') === speaker)) return [];
-    const stranger = voice.languages?.length && !voice.languages.some((l) => l.split(/[-_]/)[0] === language.split(/[-_]/)[0]);
+    const stranger = voice.languages?.length && !isAtHomeIn(voice, language);
     return [`${speaker ? `${speaker}: ` : ''}${[voice.name, voice.about, stranger && `not at home in ${languageName(language)}, so perhaps with an accent`].filter(Boolean).join(', ')}`];
   });
   return said.length ? `Spoken by ${said.join('; ')}.` : '';
@@ -167,7 +167,7 @@ export const dubTools = [
         });
         if (!first) {
           first = draftOf(useDub.getState(), seq.id);
-          if (first.old !== 'stays' && all.some((row) => row.line)) model = speaking(first, Boolean(modelId));
+          if (first.old !== 'stays' && all.some((row) => row.line)) model = await speaking(first, Boolean(modelId));
         }
         await put(rows, seq.id, language, translation, notes !== undefined && notes !== before.wish, signal);
       }

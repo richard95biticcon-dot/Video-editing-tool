@@ -325,12 +325,13 @@ export const makingTools = [
 
   tool({
     name: 'get_voices',
-    description: 'Lists voices for voiceover, with what they sound like. Pass the id as params.voiceId, or save it for all ads with set_ad_settings.',
+    description: 'Lists voices for voiceover, with what they sound like. Pass the id as params.voiceId, or save it for all ads with set_ad_settings. Provider "local" lists those installed on this computer, which are free, sound like a machine and are only for trying out.',
     input: z.object({ query: z.string().max(100).optional().describe('e.g. "warm British woman".'), provider: z.enum(['elevenlabs', 'openai', 'google', 'heygen', 'hedra', 'local']).optional() }),
     title: ({ query }) => (query ? `Looking for a voice: ${short(query)}` : 'Going through the voices'),
     async run({ query = '', provider }) {
       const wanted = [...new Set(query.toLowerCase().split(/\s+/).filter(Boolean))];
-      const voices = (await api.voices(provider, getProject().id)).map((voice) => ({ voice, hits: wanted.filter((w) => voiceWords(voice).some((word) => word.startsWith(w))).length }));
+      const real = await api.voices(provider, getProject().id);
+      const voices = (real.length || provider ? real : await api.voices('local')).map((voice) => ({ voice, hits: wanted.filter((w) => voiceWords(voice).some((word) => word.startsWith(w))).length }));
       if (!voices.length) return 'There are no voices to choose from.';
       const most = Math.max(...voices.map((v) => v.hits));
       const { kind, ad } = getProject();

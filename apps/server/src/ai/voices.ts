@@ -1,7 +1,7 @@
 /** Who can speak: ready-made voices, copies of real ones, and presenters with a face. */
 import type { Asset, CloneVoiceBody, Presenter, ProviderId, Voice } from '@cutroom/core';
 import { randomUUID } from 'node:crypto';
-import { rm } from 'node:fs/promises';
+import { readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { z } from 'zod';
 import { ServerError, type Media } from '../contracts';
@@ -9,9 +9,12 @@ import { fromUs, type Ffmpeg } from '../ffmpeg';
 import { Cache } from './cache';
 import { VENDORS, vendorOf } from './catalog';
 import type { Connections } from './connections';
+import { findSpeaker, type Installed } from './local/speakers';
+import { speakLocally } from './local/speech';
 import type { Vendor } from './model';
 import { cloneVoice, elevenlabs } from './vendors/elevenlabs';
 import { heygen, listPresenters } from './vendors/heygen';
+import { local } from './vendors/local';
 
 /**
  * POST /api/ai/voices -> Voice. Makes a voice from recordings of one person. It costs a voice slot of the ElevenLabs plan
@@ -28,9 +31,12 @@ export const CloneBody = z.strictObject({
 }) satisfies z.ZodType<CloneVoiceBody>;
 
 const KEEP_MS = 10 * 60_000;
+/** One that was just installed should be there when somebody looks again. */
+const KEEP_OWN_MS = 30_000;
 /** Longer recordings make the upload slower and the copy no better. */
 const SAMPLE_SECONDS = 180;
 const SHORTEST = 10;
+const SAMPLE_MS = 20_000;
 
 /** Voices that belong to single models. `labels.model` says which, because one vendor can have several sets. */
 const named = ({ id: provider, models }: Vendor): Voice[] =>
@@ -51,20 +57,36 @@ export interface VoicesOptions {
 
 export class Voices {
   private readonly voices = new Cache<Voice[]>(KEEP_MS);
+  private readonly own = new Cache<Installed[]>(KEEP_OWN_MS);
   private readonly faces = new Cache<Presenter[]>(KEEP_MS);
 
   constructor(private readonly options: VoicesOptions) {}
 
-  /** Of one service, or of every one that is connected. One that does not answer is left out as long as others do. */
+  /** Of one service, or of every one that is connected. One that does not answer is left out as long as others do, and so are those of this computer, which are only for trying out. */
   async list(provider?: ProviderId): Promise<Voice[]> {
     const { connections } = this.options;
     if (provider) return this.of(vendorOf(provider) ?? unknownService(provider));
-    const speaking = VENDORS.filter((v) => connections.has(v.id));
+    const speaking = VENDORS.filter((v) => v !== local && connections.has(v.id));
     const found = await Promise.allSettled(speaking.map((v) => this.of(v)));
     const voices = found.flatMap((f) => (f.status === 'fulfilled' ? f.value : []));
     const failed = found.find((f) => f.status === 'rejected');
     if (!voices.length && failed) throw failed.reason;
     return voices;
+  }
+
+  /** What a voice of this computer sounds like, as a wav file. */
+  async sample(id: string): Promise<Buffer> {
+    const voice = (await this.installed()).find((v) => v.id === id);
+    if (!voice) throw new ServerError('not_found', 'This voice is not installed on this computer any more.', undefined, 404);
+    const temp = (ext: string) => join(this.options.tempDir, `hello-${randomUUID()}.${ext}`);
+    const path = temp('wav');
+    try {
+      // Every voice reads figures in its own language.
+      await speakLocally(this.options.ffmpeg, voice.hello ?? '1, 2, 3, 4, 5.', path, { speed: 1, voice: id, temp, signal: AbortSignal.timeout(SAMPLE_MS) });
+      return await readFile(path);
+    } finally {
+      await rm(path, { force: true });
+    }
   }
 
   /** Who can be named as `avatarId` for heygen/presenter. */
@@ -103,7 +125,12 @@ export class Voices {
     this.faces.forget(provider);
   }
 
+  private installed(): Promise<Installed[]> {
+    return this.own.get(local.id, async () => (await findSpeaker(this.options.ffmpeg))?.voices() ?? []);
+  }
+
   private async of(vendor: Vendor): Promise<Voice[]> {
+    if (vendor === local) return (await this.installed()).map(({ hello: _, ...voice }) => ({ ...voice, previewUrl: `/api/ai/voices/sample?${new URLSearchParams({ voice: voice.id })}` }));
     if (!vendor.voices) return named(vendor);
     const http = this.options.connections.open(vendor);
     return this.voices.get(vendor.id, () => vendor.voices!(http));

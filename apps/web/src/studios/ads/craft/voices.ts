@@ -62,6 +62,6 @@ export interface Speaking {
   speed: number;
 }
 
-/** Whether a line was made with another voice than this. What a person said, and what somebody says on camera, is nobody's earlier voice. */
+/** Whether a line was made with another voice than this. What a person said, and what somebody says on camera, is nobody's earlier voice. The computer's own is only for trying out and never takes the place of a real one. */
 export const isEarlierVoice = ({ ai }: Pick<Asset, 'ai'>, now: Speaking): boolean =>
-  ai?.capability === 'voiceover' && (ai.provider !== now.provider || String(ai.params?.voiceId ?? '') !== (now.voiceId ?? '') || Math.abs(Number(ai.params?.speed ?? 1) - now.speed) > 0.01);
+  ai?.capability === 'voiceover' && (now.provider !== 'local' || ai.provider === 'local') && (ai.provider !== now.provider || String(ai.params?.voiceId ?? '') !== (now.voiceId ?? '') || Math.abs(Number(ai.params?.speed ?? 1) - now.speed) > 0.01);

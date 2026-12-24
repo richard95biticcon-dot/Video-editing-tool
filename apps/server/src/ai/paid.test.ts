@@ -277,6 +277,12 @@ describe('what the library is told', () => {
     expect(words.every((w, i) => w.end > w.start && (i === 0 || w.start >= words[i - 1]!.end))).toBe(true);
   });
 
+  it('knows in which language a voiceover speaks', async () => {
+    const { asset } = await make1({ capability: 'voiceover', modelId: 'elevenlabs/eleven_v4', prompt: '[excited] Das ist die letzte Pfanne, die du je brauchst.' });
+    await lab.ready(asset.id);
+    expect((await lab.services.media.transcript(lab.projectId, asset.id))!.language).toBe('de');
+  });
+
   it('hands the words of the voice on to the film that speaks them, cut like the voice', async () => {
     await lab.services.media.setTranscript(lab.projectId, voice.id, { assetId: voice.id, language: 'en', provider: 'fal', words: [{ text: 'early', start: 0, end: 0.8 }, { text: 'across', start: 1.8, end: 2.4 }, { text: 'inside', start: 3, end: 3.5 }, { text: 'late', start: 5.2, end: 5.8 }] });
     const { asset, job } = await make1({ capability: 'avatar', modelId: 'hedra/avatar', inputs: { image: picture.id, audio: voice.id }, params: { from: 2, to: 5 }, approvedUsd: 1 });

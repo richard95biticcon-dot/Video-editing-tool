@@ -6,7 +6,7 @@ import { lessNoise, smoothMotion, steadyFootage } from '../local/repair';
 import { SOUNDS, makeSound, soundFor, type SoundName } from '../local/sounds';
 import { speakLocally } from '../local/speech';
 import { WavWriter } from '../local/wav';
-import { LANGUAGE, NOTHING, SEED, amount, line, oneOf, seconds, type Ask, type Model, type Vendor } from '../model';
+import { LANGUAGE, NOTHING, SEED, amount, languageOf, line, oneOf, seconds, type Ask, type Model, type Vendor } from '../model';
 
 const SOUND_NAMES = Object.entries(SOUNDS).map(([value, { label }]) => [value, label] as [string, string]);
 const WHATEVER_FITS: [string, string] = ['auto', 'From the description'];
@@ -81,11 +81,12 @@ export const local: Vendor = {
     },
     {
       ...base, id: 'local/scratch-voice', capability: 'voiceover', name: 'Scratch voice', tier: 'fast', isDefault: true, needsPrompt: true, inputs: NOTHING,
-      about: 'Placeholder: the robotic voice of your computer. Good for finding the timing of a cut for free, not for publishing. Caption times are estimated.',
-      params: [amount('speed', 'Speed', 1, 0.7, 1.5, 0.05)], limits: { prompt: 10_000 },
+      about: 'Placeholder: the voices that come with your computer. Good for finding the timing of a cut for free, not for publishing. Caption times are estimated.',
+      params: [line('voiceId', 'Voice', '', 'One that is installed on this computer. Empty is one that knows the language.'), amount('speed', 'Speed', 1, 0.7, 1.5, 0.05), LANGUAGE], limits: { prompt: 10_000 },
       async run(task) {
         const path = task.temp('wav');
-        const { words } = await speakLocally(task.ffmpeg, task.prompt, path, { speed: Number(task.params.speed), temp: task.temp, signal: task.signal });
+        const [voice, language] = [String(task.params.voiceId), languageOf(task.params)];
+        const { words } = await speakLocally(task.ffmpeg, task.prompt, path, { speed: Number(task.params.speed), temp: task.temp, signal: task.signal, voice, ...(language ? { language } : {}) });
         return { media: { path }, words };
       },
     },
