@@ -10,7 +10,7 @@ import { bytes, clock } from '../lib/format';
 import { HAND } from '../lib/hand';
 import { until } from '../lib/until';
 import { showError, toast, useApp } from '../state/app';
-import { getProject, useProjectStore } from '../state/project';
+import { getProject, useProject, useProjectStore } from '../state/project';
 import { cancelJob, dismissJob, retryJob, runTask, type Work } from '../state/tasks';
 import { openExport, useExport } from '../state/view';
 import { claim, isActive, letGo, oneByOne, othersOf } from './claims';
@@ -376,6 +376,13 @@ async function takeUp(jobId: string, byItself: boolean): Promise<string | null> 
     letGo(jobId);
     throw error;
   }
+}
+
+/** How many files of the open project are being made or wait for it, also in other windows. */
+export function useUnderWay(): number {
+  const projectId = useProject((p) => p.id);
+  const entries = useQueue((s) => s.entries);
+  return useApp(({ jobs }) => [...entries.filter((e) => e.projectId === projectId).map((e) => jobs[e.id]), ...othersOf(jobs, entries, projectId)].filter(isActive).length);
 }
 
 /** An export that is not a finished file yet, and what can be done about it. */

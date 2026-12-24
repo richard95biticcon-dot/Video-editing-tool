@@ -8,7 +8,7 @@ import { showError, toast, useApp } from '../state/app';
 import { getProject, run, useProject, useProjectStore } from '../state/project';
 import { openExport, useExport } from '../state/view';
 import { useDeleting } from './deleting';
-import { orderOf, pick, stopOf, weigh, type Picked, type Weight } from './page';
+import { inTurn, orderOf, pick, stopOf, weigh, type Picked, type Weight } from './page';
 import { showFiles, useExportPage } from './queue';
 
 interface Draft {
@@ -58,7 +58,8 @@ export function useProjectPages(): { found: ProjectPages | null; error: Error | 
   const [again, setAgain] = useState(0);
   useEffect(() => {
     let current = true;
-    api.pages(projectId).then((found) => current && setState({ found, error: null }), (error: Error) => current && setState((s) => ({ ...s, error })));
+    const show = (found: ProjectPages) => setState({ found: { ...found, videos: inTurn(found.videos, Object.keys(getProject().sequences)) }, error: null });
+    api.pages(projectId).then((found) => current && show(found), (error: Error) => current && setState((s) => ({ ...s, error })));
     return () => void (current = false);
   }, [projectId, finished, deleted, again]);
   return { ...state, reload: () => setAgain((n) => n + 1) };

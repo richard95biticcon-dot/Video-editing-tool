@@ -117,6 +117,18 @@ export function placesIn(then: Footprint, now: Pick<Sequence, 'tracks' | 'fps'>,
     return ends.length ? ends.reduce((a, b) => (Math.abs(b.edge - limit) < Math.abs(a.edge - limit) ? b : a)).at : null;
   };
 
+  /** With the first moment from a frame on that is still shown of what a clip had left then. */
+  const ahead = (t: Trace, frame: number): number | null => {
+    if (!t.of) return null;
+    const [limit, over] = [second(t, frame), second(t, end(t))];
+    const [low, high] = [Math.min(limit, over), Math.max(limit, over)];
+    const starts = (showing.get(t.of) ?? []).filter((c) => c.reversed === (t.reversed ?? false) && !isAnother(c, t, limit)).flatMap((c) => {
+      const [from, to] = [Math.max(low, c.sourceIn), Math.min(high, c.sourceIn + sourceSpan(c, now.fps))];
+      return to > from ? [{ late: c.reversed ? high - to : from - low, at: Math.round(positionOfSourceTime(c, c.reversed ? to : from, now.fps)) }] : [];
+    });
+    return starts.length ? starts.reduce((a, b) => (b.late < a.late ? b : a)).at : null;
+  };
+
   const story = storyIn(then).sort((a, b) => a.start - b.start);
   /** The cut that is left where a moment was taken out. */
   const seam = (frame: number): number => {
@@ -131,8 +143,8 @@ export function placesIn(then: Footprint, now: Pick<Sequence, 'tracks' | 'fps'>,
       const left = behind(t, before);
       if (left !== null) return left;
     }
-    for (const t of story.filter((c) => c.start > frame)) {
-      const at = find(t, t.start);
+    for (const t of story.filter((c) => end(c) > frame)) {
+      const at = (t.start > frame ? find(t, t.start) : null) ?? ahead(t, Math.max(frame, t.start));
       if (at !== null) return at;
     }
     return scaled(frame);

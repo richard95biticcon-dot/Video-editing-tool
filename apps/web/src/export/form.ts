@@ -17,6 +17,8 @@ interface Choice {
   preset: string;
   /** What was changed from the preset. */
   changes: Partial<ExportSettings>;
+  /** The same for the presets that are not in use: whoever takes the sound of a video and comes back finds the size they had chosen. */
+  left?: Record<string, Partial<ExportSettings>>;
   /** How files are named, with parts such as "{sequence}". Null: after the sequence. */
   pattern: string | null;
 }
@@ -24,9 +26,14 @@ interface Choice {
 /** Remembered, because most people export the same way every time. */
 export const useChoice = create<Choice>()(persist((): Choice => ({ preset: 'post', changes: {}, pattern: null }), { name: 'cutroom.export', version: 1 }));
 
+/** The one that is in use already stays as it is: the way back from another page of the window leads over it. */
 export function pickPreset(preset: string): void {
-  useChoice.setState({ preset, changes: {} });
+  useChoice.setState((s) => (s.preset === preset ? s : { preset, changes: s.left?.[preset] ?? {}, left: { ...s.left, [s.preset]: s.changes } }));
 }
+
+/** What somebody changed that is not the same in the preset anyway. */
+export const changedFrom = ({ settings }: Preset, changes: Partial<ExportSettings>): boolean =>
+  (Object.keys(changes) as (keyof ExportSettings)[]).some((key) => changes[key] !== undefined && changes[key] !== settings[key]);
 
 export interface OutFile {
   seq: Sequence;
@@ -51,6 +58,8 @@ export interface Form {
   chosen: string[];
   choose: (ids: string[]) => void;
   change: (fields: Partial<ExportSettings>) => void;
+  /** Back to what the preset says. Null while nothing is changed. */
+  putBack: (() => void) | null;
   /** Null: every file is called like its sequence. */
   name: string | null;
   rename: (name: string | null) => void;
@@ -108,6 +117,7 @@ export function useForm(wanted: string[] | undefined): Form {
       if (range !== undefined || at !== undefined) setNow((n) => ({ range: range ?? n.range, at: at ?? n.at }));
       if (Object.keys(rest).length) useChoice.setState((s) => ({ changes: { ...s.changes, ...rest } }));
     },
+    putBack: changedFrom(preset, changes) ? () => useChoice.setState({ changes: {} }) : null,
     // A name typed out is about these files. Only one that follows the video suits the next ones too.
     rename: (next) => {
       setTyped(next);

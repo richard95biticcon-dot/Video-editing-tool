@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Editor } from './commands/testing';
 import { contrast } from './contrast';
 import { emptyBrand, makeAsset, makeProject } from './defaults';
-import { behindWords, groundFor, inkFor, mostOf } from './legible';
+import { behindWords, groundFor, inkFor, logoOn, mostOf } from './legible';
 import { DEFAULT_TEXT_STYLE } from './textStyles';
 import { tonesOf } from './tones';
 import type { Asset, TextStyle, Tones } from './types';
@@ -50,6 +50,32 @@ describe('the colour behind a logo', () => {
   it('is the best there is for a logo in many colours', () => {
     const many = paint(60, (x, y) => (!disc(x, y, 24) ? NONE : x < 30 ? WHITE : NAVY));
     expect(['#fca311', '#14213d', '#ffffff']).toContain(ground(many, '#14213d'));
+  });
+});
+
+describe('the version of a logo for a card', () => {
+  const seen = (color: string, more: Partial<Tones> = {}): Tones => ({ colors: '', busy: '', rim: [{ color, share: 1 }], ...more });
+  const file = (id: string, color: string, more: Partial<Asset> = {}): Asset =>
+    makeAsset({ id, kind: 'image', name: `${id}.png`, role: 'logo', width: 1400, height: 520, tones: seen(color, { subject: { x: 0.1, y: 0.2, width: 0.8, height: 0.6 } }), ...more });
+  const on = (ground: string, ...files: Asset[]) => logoOn({ assets: Object.fromEntries(files.map((a) => [a.id, a])), brand: { ...emptyBrand(), logoAssetId: 'green' } }, ground)?.id;
+  const green = file('green', '#1f3a34');
+  const white = file('white', '#fefefe');
+
+  it('is the one of the brand kit as long as it can be seen', () => {
+    expect(on('#e8d9b5', white, green)).toBe('green');
+  });
+
+  it('is the other one of the library where the first would vanish', () => {
+    expect(on('#1f3a34', green, white)).toBe('white');
+    // Cut closer to the letters, it is still the same sign.
+    expect(on('#1f3a34', green, file('white', '#fefefe', { width: 1120, height: 312, tones: seen('#fefefe') }))).toBe('white');
+  });
+
+  it('is never the logo of somebody else, a picture of another kind, or one in a box of its own', () => {
+    for (const other of [
+      file('partner', '#ffffff', { width: 600, height: 600 }), file('photo', '#ffffff', { role: 'product' }), file('gone', '#ffffff', { status: 'offline' }),
+      file('boxed', '#ffffff', { tones: seen('#ffffff', { ground: '#ffffff' }) }),
+    ]) expect(on('#1f3a34', green, other), other.id).toBe('green');
   });
 });
 

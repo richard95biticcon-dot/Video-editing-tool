@@ -2,7 +2,7 @@
  * Shapes, and ready combinations of several clips. Each one is a function that only uses commands, so the same function
  * draws the card on a made-up project and puts the thing on the real timeline.
  */
-import { areaFor, brandStyle, DEFAULT_TEXT_STYLE, emptyBrand, mergeStyle, readableOn, refScale, titlePreset, titleSize, type BrandKit, type CommandInput, type CommandName, type CommandOutput, type Project, type Sequence, type SplitLayout, type StyleChanges } from '@cutroom/core';
+import { areaFor, brandStyle, DEFAULT_TEXT_STYLE, emptyBrand, groundFor, logoOn, mergeStyle, readableOn, refScale, titlePreset, titleSize, type BrandKit,type CommandInput, type CommandName, type CommandOutput, type Project, type Sequence, type SplitLayout, type StyleChanges } from '@cutroom/core';
 import { dealOf } from '../../../studios/ads/craft/known';
 
 export type Act = <N extends CommandName>(name: N, input: CommandInput<N>) => CommandOutput<N>;
@@ -59,11 +59,15 @@ export interface Element {
   prepare?: (at: number) => Promise<Element['build'] | null>;
 }
 
+const PLAIN = emptyBrand().colors;
+/** The brand's colour for whole cards. */
+export const cardColor = ({ colors }: Pick<BrandKit, 'colors'>): string => colors[1] ?? PLAIN[1]!;
+
 /** What an element is made to fit: the brand, the product, the shape of the video, and how far up and down the apps leave it free. */
 function given(project: Project) {
   const { brand, ad, sequences, activeSequenceId } = project;
-  const plain = emptyBrand().colors;
-  const [light = plain[0]!, dark = plain[1]!, accent = plain[2]!] = brand.colors;
+  const [light = PLAIN[0]!, , accent = PLAIN[2]!] = brand.colors;
+  const dark = cardColor(brand);
   const seq = sequences[activeSequenceId]!;
   const { width, height } = seq;
   const covered = areaFor(project, seq);
@@ -137,12 +141,14 @@ export const COMBINATIONS: Element[] = [
     id: 'end-card', name: 'End card', about: 'Your logo, one line and a button. For the last seconds.', seconds: 3, fills: true,
     build(act, spot, project) {
       const { brand, product, dark, top, bottom } = given(project);
-      const ink = readableOn(dark);
+      const logo = logoOn(project, dark);
+      const color = logo?.tones ? groundFor(logo.tones, dark, project) : dark;
+      const ink = readableOn(color);
       // In the middle of what the apps leave free, and closer together where that is little.
       const y = (place: number) => (top + bottom) / 2 + place * Math.min(1, (bottom - top) / 0.7);
-      const ids = [act('add_solid', { color: dark, at: spot.at, duration: spot.seconds, role: 'overlay' }).clipId];
-      if (brand.logoAssetId && project.assets[brand.logoAssetId]) {
-        const { clipId } = act('add_clip', { assetId: brand.logoAssetId, at: spot.at, duration: spot.seconds, role: 'overlay', fit: 'contain' });
+      const ids = [act('add_solid', { color, at: spot.at, duration: spot.seconds, role: 'overlay' }).clipId];
+      if (logo) {
+        const { clipId } = act('add_clip', { assetId: logo.id, at: spot.at, duration: spot.seconds, role: 'overlay', fit: 'contain' });
         act('set_clip', { clipIds: [clipId], scale: 0.4, y: y(-0.2) });
         ids.push(clipId);
       } else ids.push(write(act, brand, spot, 'headline', brand.name || product.name || 'Your brand', { y: y(-0.2), style: { size: 96, fill: ink, ...FLAT } }));

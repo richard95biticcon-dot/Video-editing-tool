@@ -6,7 +6,7 @@ import { scenesOf, speakers } from './floor';
 import { reframe } from './reframe';
 import { areaFor, captionHeight, keepSafe, runsAsAd, safeArea, type SafeArea } from './safe';
 import { clipEnd } from './timeline';
-import { audibleClips, correctedWords, lineFrom, respell, snapToSentences, withReaction, withSpelling, wordFinder } from './transcripts';
+import { audibleClips, correctedWords, lineFrom, respell, snapToSentences, timelineWords, withReaction, withSpelling, wordFinder } from './transcripts';
 import type { ClipCandidate, FaceBox, TranscriptWord } from './types';
 
 const words = (text: string, step = 0.4): TranscriptWord[] => text.split(' ').map((t, i) => ({ text: t, start: i * step, end: i * step + step * 0.8 }));
@@ -204,6 +204,31 @@ describe('captions', () => {
     e.run('add_captions', { preset: 'clean' });
     const captions = e.seq.tracks.find((t) => t.role === 'captions')!;
     expect(clipEnd(captions.clips.at(-1)!)).toBe(clipEnd(e.track('main').clips.at(-1)!));
+  });
+});
+
+describe('two recordings of one talk', () => {
+  /** A camera whose sound is on, and a recorder of its own under it. They heard the same people, a little apart, or two microphones heard one person each. */
+  const heard = (recorder: string, camera: string, late = 0.12) => {
+    const shifted = words(camera).map((w) => ({ ...w, start: w.start + late, end: w.end + late }));
+    const transcripts = { rec: { assetId: 'rec', language: 'en', provider: 'x', words: words(recorder) }, cam: { assetId: 'cam', language: 'en', provider: 'x', words: shifted } };
+    const e = new Editor({ transcripts });
+    const file = { duration: 20, hasAudio: true, hasTranscript: true, status: 'ready' as const };
+    e.project = { ...e.project, assets: { ...e.project.assets, rec: makeAsset({ ...file, id: 'rec', kind: 'audio', name: 'r.wav' }), cam: makeAsset({ ...file, id: 'cam', kind: 'video', name: 'c.mp4', width: 1920, height: 1080, fps: 30 }) } };
+    e.run('add_clip', { assetId: 'cam', at: 0, from: 0, to: 12 });
+    e.run('add_clip', { assetId: 'rec', role: 'voice', at: 0, from: 0, to: 12 });
+    return timelineWords(e.project, e.seq, transcripts);
+  };
+
+  it('say every word once, as the recorder has it, and what only the camera caught as well', () => {
+    const once = heard('we open at five Nobody sleeps much', 'we open at nine nobody sleeps much here');
+    expect(said(once)).toBe('we open at five Nobody sleeps much here');
+    expect(once.map((w) => w.assetId)).toEqual([...Array(7).fill('rec'), 'cam']);
+  });
+
+  it('keep every word of two people who talk at once', () => {
+    expect(heard('I never said that to him', 'well you did you know')).toHaveLength(11);
+    expect(heard('hello there', 'hello there')).toHaveLength(4);
   });
 });
 

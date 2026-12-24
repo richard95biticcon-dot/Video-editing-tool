@@ -15,6 +15,7 @@ import { CamerasHost } from './editor/cameras/CamerasDialog';
 import { CoverHost } from './editor/cover/CoverDialog';
 import { DubHost } from './editor/dub/DubDialog';
 import { MontageHost } from './editor/montage/MontageDialog';
+import { LineHost } from './editor/paper/LineDialog';
 import { PaperHost } from './editor/paper/PaperDialog';
 import { GoOverHost } from './editor/panels/captions/GoOver';
 import { ShorterHost } from './editor/shorter/ShorterDialog';
@@ -122,6 +123,7 @@ function ProjectPage({ id, mode }: { id: string; mode: Mode }) {
       <GoOverHost />
       <DubHost />
       <PaperHost />
+      <LineHost />
       <CamerasHost />
       <WhoHost />
       <CoverHost />

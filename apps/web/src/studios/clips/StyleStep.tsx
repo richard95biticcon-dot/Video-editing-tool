@@ -13,8 +13,8 @@ import { MusicChoice } from '../MusicChoice';
 import { AppButtons, APPS, type AppId } from './AppButtons';
 import { CameraPart, lookForCamera } from './CameraPart';
 import { BrandLine, CaptionLooks, handOn, handOnMusic, HeadlineLooks, type HeadlineEdit } from './looks';
-import { lengthOf } from './moments';
-import { findPeople, lookAt, makeClips, needsCamera, needsFaces, shortfalls, useProducing, type Preview } from './produce';
+import { playedOf, secondsIn, usedBy, useCut } from './cuts';
+import { findPeople, lookAt, makeClips, shortfalls, useProducing, withoutCamera, withoutPeople, type Preview } from './produce';
 import { Screen, ScreenBar, toggleScreen } from './Screen';
 import { goTo, setClips, useClips } from './state';
 import css from './style.module.css';
@@ -62,7 +62,8 @@ function Styled({ onStep, ...props }: StyledProps & { onStep: (by: 1 | -1) => vo
   const { moment, moments } = props;
   // Rebuilt from scratch on every change of the recipe, a moment later when a slider is being dragged.
   const { clip, assets, brand, fixes } = useDeferredValue(project);
-  const shown = useMemo(() => lookAt(project, transcripts, moment.id), [clip.recipe, moment, assets, brand, fixes, transcripts]);
+  const cut = useCut();
+  const shown = useMemo(() => lookAt(project, transcripts, moment.id), [clip.recipe, moment, cut, assets, brand, fixes, transcripts]);
   return (
     <div className={css.style}>
       <div className={css.recipe}>
@@ -95,10 +96,12 @@ function Recipe({ asset, moment, moments, seen }: StyledProps & { seen: Sequence
   const style = useMemo(() => captionsFor(recipe, brand), [recipe, brand]);
   const voices = useMainVoices(asset);
   const usualY = captionPreset(style.preset).y;
-  const onlySound = asset.kind === 'audio';
+  const cut = useCut();
+  const bare = useProject((p) => usedBy(p, moments).bare);
+  const onlySound = bare === moments.length;
   const choose = (next: ClipRecipe['layout']) => {
     set({ layout: next });
-    if (next === 'screen' && moments.some((m) => needsCamera(getProject(), m))) void lookForCamera(moments);
+    if (withoutCamera(getProject(), moments).length) void lookForCamera(moments);
   };
   const ready = (preset: string) => run('set_usual_captions', { where: ['clips'], preset });
   const restyle = (change: Partial<CaptionStyle>) => ({ where: ['clips'], style: change }) satisfies CommandInput<'set_usual_captions'>;
@@ -115,7 +118,8 @@ function Recipe({ asset, moment, moments, seen }: StyledProps & { seen: Sequence
           ))}
         </div>
       </Part>
-      {onlySound ? <SoundPicture recipe={recipe} /> : (
+      {bare > 0 && <SoundPicture recipe={recipe} all={onlySound} />}
+      {!onlySound && (
         <Part title="Framing">
           <div className={css.tiles} role="radiogroup" aria-label="Framing">
             {LAYOUTS.map((l) => (
@@ -128,7 +132,7 @@ function Recipe({ asset, moment, moments, seen }: StyledProps & { seen: Sequence
               Show both while they talk to each other<Switch label="Show both while they talk to each other" checked={both} onChange={(value) => set({ both: value })} />
             </label>
           )}
-          {layout === 'screen' ? <CameraPart asset={asset} moment={moment} moments={moments} recipe={recipe} /> : <People asset={asset} moments={moments} />}
+          {layout === 'screen' ? <CameraPart asset={asset} moment={moment} moments={moments} recipe={recipe} /> : <People moments={moments} />}
           {(layout === 'follow' || layout === 'split') && <WhoRow asset={asset} />}
         </Part>
       )}
@@ -152,7 +156,7 @@ function Recipe({ asset, moment, moments, seen }: StyledProps & { seen: Sequence
         )}
       </Part>
       <Part title="Music" about="Quietly under the voice, from the start of every clip to its end.">
-        <div className={css.music}><MusicChoice use="clip" value={recipe.musicAssetId ?? null} seconds={Math.max(...moments.map(lengthOf))} onChange={(musicAssetId) => set({ musicAssetId })} /></div>
+        <div className={css.music}><MusicChoice use="clip" value={recipe.musicAssetId ?? null} seconds={Math.max(...moments.map((m) => secondsIn(playedOf(m, cut?.assetId === m.assetId ? cut : null))))} onChange={(musicAssetId) => set({ musicAssetId })} /></div>
         <MusicOfOthers />
       </Part>
       <Part title="Cut out long pauses" on={removeSilences} onToggle={(value) => set({ removeSilences: value })} about="Laughs and cheers stay.">
@@ -192,14 +196,14 @@ function MusicOfOthers() {
 }
 
 /** What people look at while they listen to a recording that has no picture. */
-function SoundPicture({ recipe: { backdropAssetId = null, backdropColor, wave = true } }: { recipe: ClipRecipe }) {
+function SoundPicture({ recipe: { backdropAssetId = null, backdropColor, wave = true }, all }: { recipe: ClipRecipe; all: boolean }) {
   const brand = useProject((p) => p.brand);
   const ad = useProject((p) => p.ad);
   const picture = useProject((p) => p.assets[backdropAssetId ?? '']);
   const color = backdropColor ?? givenBy({ brand, ad }).ground;
   return (
     <>
-      <Part title="Background" about="This recording is only sound. Show a colour, or a picture such as the cover of your podcast.">
+      <Part title="Background" about={`${all ? 'There is only sound here' : 'Some of these moments are only sound'}. Show a colour, or a picture such as the cover of your podcast.`}>
         <AssetSlot label="Picture" hint="A cover is shown whole, a photo fills the frame" kinds={['image']} value={backdropAssetId} onChange={(id) => set({ backdropAssetId: id })} />
         {(!picture || picture.hasAlpha) && <ColorField label="Background colour" value={color} alpha={false} swatches={brand.colors} onChange={(hex) => liveEdit('backdrop', [{ name: 'set_clip_settings', input: { recipe: { backdropColor: hex } } }])} onDone={endLive} />}
       </Part>
@@ -242,9 +246,9 @@ function Framing({ layout }: { layout: ClipRecipe['layout'] }) {
   );
 }
 
-function People({ asset, moments }: { asset: Asset; moments: ClipCandidate[] }) {
-  const missing = useProject((p) => moments.some((m) => needsFaces(p, m)));
-  const job = useApp((s) => Object.values(s.jobs).find((j) => j.assetId === asset.id && j.kind === 'analyze' && (j.status === 'running' || j.status === 'queued') && j.provider === 'local'));
+function People({ moments }: { moments: ClipCandidate[] }) {
+  const missing = useProject((p) => withoutPeople(p, moments).map((f) => f.assetId).join(' '));
+  const job = useApp((s) => Object.values(s.jobs).find((j) => j.assetId && missing.split(' ').includes(j.assetId) && j.kind === 'analyze' && (j.status === 'running' || j.status === 'queued') && j.provider === 'local'));
   const [busy, setBusy] = useState(false);
   if (!missing) return null;
   return (
@@ -254,7 +258,7 @@ function People({ asset, moments }: { asset: Asset; moments: ClipCandidate[] }) 
       {job ? <Progress value={job.progress} tone="ai" /> : (
         <Button size="sm" busy={busy} onClick={() => {
           setBusy(true);
-          void findPeople(moments).catch(() => {}).finally(() => setBusy(false));
+          void findPeople(withoutPeople(getProject(), moments)).catch(() => {}).finally(() => setBusy(false));
         }}>Find people</Button>
       )}
     </div>

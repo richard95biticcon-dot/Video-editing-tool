@@ -27,6 +27,7 @@ export const CLIP_MENU: Known = {
   'Paste look: Border, shadow and letters': ['attributes style font corners outline stroke same copy', COPIED],
   'Paste look: Sound': ['attributes volume equalizer eq fade studio voice same copy', COPIED],
   Replace: ['swap change exchange switch other another different file media footage shot take picture sound', 'Select one video, picture, sound or colour card first.'],
+  'Another line': ['hook opening swap replace other different take sentence say said spoken recording best instead', HEARD],
   'Swap places': ['exchange switch trade two shots positions order reorder rearrange', 'Select two clips of the same kind first.'],
   'Line up by sound': ['sync synchronise synchronize external microphone recorder second camera multicam', 'Select the clips of two recordings of the same event first.'],
   'Camera and screen: Show both apart': ['facecam webcam stream gaming tutorial split large', SCREEN],

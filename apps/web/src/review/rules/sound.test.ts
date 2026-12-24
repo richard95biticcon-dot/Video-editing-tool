@@ -23,6 +23,23 @@ describe('sound', () => {
     expect(film.found('quiet')).toMatchObject([{ at: 3, severity: 'tip' }]);
   });
 
+  it('takes a silent card at the end for the ending it is, unless it goes on for long', () => {
+    const film = new Film('clip');
+    film.run('add_clip', { assetId: 'still', at: 0, duration: 8, role: 'main' });
+    film.run('add_clip', { assetId: 'music', at: 0, duration: 5 });
+    // The picture alone goes on: somebody forgot it there.
+    expect(film.found('quiet')).toMatchObject([{ at: 5, title: 'The sound drops out' }]);
+    const clipId = film.run('add_text', { text: 'Hear the whole episode', at: 5, duration: 3 }).clipId as string;
+    expect(film.found('quiet')).toEqual([]);
+    // Words that were there before are no ending.
+    film.run('trim_clip', { clipId, start: 2 });
+    expect(film.found('quiet')).toMatchObject([{ title: 'The sound drops out' }]);
+    film.run('trim_clip', { clipId, start: 5 });
+    film.run('add_clip', { assetId: 'still', at: 8, duration: 5, role: 'main' });
+    film.run('trim_clip', { clipId, end: 13 });
+    expect(film.found('quiet')).toMatchObject([{ at: 5, title: 'The ending is silent for long', detail: 'There is no sound for the last 8 seconds. Make the ending shorter, or let music run under it.' }]);
+  });
+
   it('knows how loud feeds play', () => {
     const film = Film.finished();
     film.run('set_sequence', { loudness: -24 });

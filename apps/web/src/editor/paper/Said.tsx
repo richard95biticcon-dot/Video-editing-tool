@@ -25,7 +25,7 @@ interface SaidProps {
   onForget: (assetId: string) => void;
 }
 
-const keyOf = (line: Take): string => `${line.assetId}:${line.words[0]!.index}`;
+export const keyOf = (line: Take): string => `${line.assetId}:${line.words[0]!.index}`;
 
 /** The scripts of the recordings, line by line. A click uses a line or takes it off again, two correct it; marked words are used on their own. */
 export function Said({ scripts, paper, colors, after, reading, notice, onWrite, onRecordings, onForget }: SaidProps) {
@@ -63,7 +63,7 @@ export function Said({ scripts, paper, colors, after, reading, notice, onWrite, 
     else if (row && event.detail === 2) {
       // The first of the two clicks has used the line or taken it off, which nobody meant.
       if (clicked.current?.id === row.dataset.line && clicked.current!.paper !== paper) undo();
-      setFixing({ id: row.dataset.line!, ...(mark ? { mark } : {}) });
+      setFixing({ id: row.dataset.line!, mark });
     }
   };
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
@@ -148,7 +148,7 @@ const Line = memo(function Line({ id, line, marks, why, speaker, color, fixing, 
 });
 
 /** The words that are marked in the list, line by line. */
-function markedIn(list: HTMLElement, lines: ReadonlyMap<string, Take>): { entry: Entry; start: number; end: number }[] {
+export function markedIn(list: HTMLElement, lines: ReadonlyMap<string, Take>): { entry: Entry; start: number; end: number }[] {
   const marked = window.getSelection();
   if (!marked?.rangeCount || marked.isCollapsed) return [];
   const range = marked.getRangeAt(0);

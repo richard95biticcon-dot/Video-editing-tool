@@ -37,6 +37,14 @@ describe('chapters follow what is said in them', () => {
     expect(marks()).toBe('A 0, B 15, C 30');
   });
 
+  it('also when that is in the middle of a later shot', () => {
+    e.run('split_clip', { at: 24 });
+    e.run('split_clip', { at: 30 });
+    e.run('split_clip', { at: 36 });
+    cut([0, 32], [46, 60]);
+    expect(marks()).toBe('B 0, C 8');
+  });
+
   it('and go when nothing is left of them', () => {
     cut([19, 40.2]);
     expect(marks()).toBe('A 0, C 19');

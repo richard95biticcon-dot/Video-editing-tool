@@ -2,7 +2,7 @@
 import { z } from 'zod';
 import { retimeWords, wordsText } from '../captions';
 import { changeCard, rewriteCard } from '../cards';
-import { fieldKey, fieldsOf, pictureNamed, readRow, spokenValues, writeLines, writeRow } from '../fill';
+import { colorNamed, fieldKey, fieldsOf, isPainted, pictureLike, pictureNamed, readRow, spokenValues, writeLines, writeRow } from '../fill';
 import { picturesOn } from '../readyScenes';
 import { allClips, findClip } from '../timeline';
 import type { Clip, Sequence } from '../types';
@@ -78,8 +78,11 @@ export function fillSequence(ctx: CommandContext, seq: Sequence, values: Readonl
     return marked(clip).map((piece) => ({ clip, scene, piece, column: piece.column! }));
   });
   for (const { clip, scene, piece, column } of pictures) {
+    const { assets } = ctx.project;
     const value = row.get(fieldKey(column)) ?? '';
-    const asset = pictureNamed(ctx.project.assets, value);
+    const [shown, named] = [assets[piece.assetId ?? ''], pictureNamed(assets, value)];
+    const asset = named && pictureLike(assets, shown, named);
+    if (asset && shown?.hasAlpha && !asset.hasAlpha) gaps.push(`shows "${asset.name}" with its background, because nobody has cut it out yet`);
     if (!value) lacks([column], 'the picture of the original stays');
     else if (!asset) throw new CommandError(`There is no picture "${value}" in the library.`, 'Add it first, or leave the cell empty to keep the picture of the original. The file behind a web address has to be in the library too, see import_from_web.');
     else if (scene) swapOnScene(ctx, clip, scene, findClip(scene, piece.id)!.clip, asset);
@@ -88,6 +91,15 @@ export function fillSequence(ctx: CommandContext, seq: Sequence, values: Readonl
       delete clip.takes;
       invoke(ctx, replaceMedia, { clipIds: [clip.id], assetId: asset.id });
     }
+  }
+  for (const clip of seq.tracks.flatMap((t) => t.clips)) {
+    if (!clip.column || !isPainted(clip)) continue;
+    const value = row.get(fieldKey(clip.column)) ?? '';
+    const color = colorNamed(value);
+    if (!value) lacks([clip.column], 'the colour of the original stays');
+    else if (!color) throw new CommandError(`"${value}" is not a colour.`, 'Write it like #c9973f, or leave the cell empty to keep the colour of the original.');
+    else if (clip.shape) clip.shape.fill = color;
+    else clip.fill = color;
   }
   for (const post of Object.values(seq.posts ?? {})) {
     for (const key of ['title', 'text'] as const) {
@@ -104,8 +116,8 @@ export function fillSequence(ctx: CommandContext, seq: Sequence, values: Readonl
 
 export const fillCommands = [
   command({
-    name: 'set_column', title: 'Picture from a table', group: 'clip',
-    description: 'Marks pictures or videos that fill_table swaps for each row, by the name of the column that holds the file names. The clip of a scene stands for the pictures on it. null takes the mark off. Texts get theirs with set_text, as pattern.',
+    name: 'set_column', title: 'Picture or colour from a table', group: 'clip',
+    description: 'Marks what fill_table changes for each row, by the name of a column. For pictures and videos that is the column with the file names, for colour cards and shapes one with colours such as #c9973f. In the place of a picture without a background goes the cut-out of the new one, once there is one. The clip of a scene stands for the pictures on it. null takes the mark off. Texts get theirs with set_text, as pattern.',
     input: z.object({ clipIds, column: z.string().trim().min(1).max(60).nullable() }),
     run(ctx, input) {
       const at = (id: string, clip: Clip) => picturesOn(ctx.project, clip).some((piece) => piece.id === id);
@@ -113,9 +125,9 @@ export const fillCommands = [
         // One piece of a scene is found through the clip that lies on the timeline.
         const on = allClips(ctx.seq).find(({ clip }) => clip.id !== id && at(id, clip))?.clip.id;
         const { clip } = ctx.clip(on ?? id);
-        const pictures = picturesOn(ctx.project, clip).filter((piece) => !on || piece.id === id);
-        if (!pictures.length) throw new CommandError(`"${clip.name}" is not a picture or video.`, clip.text ? 'Give the text a pattern instead, e.g. "Only {price}", with set_text.' : 'Choose a clip that shows a picture.');
-        for (const piece of pictures) {
+        const pieces = isPainted(clip) ? [clip] : picturesOn(ctx.project, clip).filter((piece) => !on || piece.id === id);
+        if (!pieces.length) throw new CommandError(`"${clip.name}" is not a picture or video.`, clip.text ? 'Give the text a pattern instead, e.g. "Only {price}", with set_text.' : 'Choose a clip that shows a picture or a colour.');
+        for (const piece of pieces) {
           if (input.column === null) delete piece.column;
           else piece.column = input.column;
         }
@@ -126,7 +138,7 @@ export const fillCommands = [
 
   command({
     name: 'fill_table', title: 'Fill from a table', group: 'sequence',
-    description: 'Makes one copy of a timeline for every row of a table: an ad for each product, price, city or person. First say with set_text what the texts become, with fields in curly brackets: pattern "Only {price}" where the original goes on showing "Only $79". Mark the pictures that change with set_column. What is spoken stays the same in all of them. The original stays as it is, and update_versions brings later changes of it into the copies.',
+    description: 'Makes one copy of a timeline for every row of a table: an ad for each product, price, city or person. First say with set_text what the texts become, with fields in curly brackets: pattern "Only {price}" where the original goes on showing "Only $79". Mark the pictures and colours that change with set_column. What is spoken stays the same in all of them. The original stays as it is, and update_versions brings later changes of it into the copies.',
     input: z.object({
       sequenceId: z.string().optional().describe('The original. Left out: the open one.'),
       rows: z.array(z.record(z.string().max(200), z.union([z.string().max(5000), z.number()]))).min(1).describe('The rows by the names of their columns, e.g. { "Name": "Halden 28", "Price": "$79", "Photo": "halden-28.jpg" }. At most 60. A picture is a media id or a file name in the library.'),

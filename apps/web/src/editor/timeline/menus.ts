@@ -28,6 +28,8 @@ import { askNext } from '../inspector/NextShot';
 import { typeSpeed } from '../inspector/typeInto';
 import { musicEntries } from '../musicFit';
 import { addCaption } from '../panels/captions/add';
+import { askLine } from '../paper/LineDialog';
+import { isSpoken } from '../paper/swap';
 import { studioEntries } from '../studioVoice';
 import { addChapter, addMarker, canPaste, copiedLook, copy, cut, duplicate, extendToPlayhead, freeze, group, markRange, nest, paste, pasteAttributes, remove, selectForward, split, swap, toggleEnabled, toggleMuted, ungroup } from '../actions';
 import { meant, pickedWith } from '../pairs';
@@ -110,6 +112,7 @@ export function clipEntries(clip: Clip, track: Track, ids: string[]): MenuEntry[
     { label: 'Cut', shortcut: 'edit.cut', run: cut },
     { label: 'Duplicate', shortcut: 'edit.duplicate', run: duplicate },
     isReplaceable(clip) && { label: 'Replace…', run: () => void askReplacement([clip.id, ...ids.filter((id) => id !== clip.id)]) },
+    isSpoken(project, getSequence(), ids) && { label: 'Another line…', run: () => askLine(ids) },
     !copied || ids.includes(copied.id) ? { label: 'Paste look', shortcut: 'edit.paste-look', disabled: true, why: 'Copy another clip first.', run() {} } : { label: 'Paste look', items: [
       { label: 'All of it', shortcut: 'edit.paste-look', run: () => pasteAttributes() }, 'line',
       ...LOOK.map(([label, what]) => ({ label, run: () => pasteAttributes(what) })),

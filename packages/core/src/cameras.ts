@@ -3,6 +3,7 @@
  * All times are seconds on the clock that the recordings share.
  */
 import { speakers } from './floor';
+import { GLIMPSE } from './glimpses';
 import { byteToPeak, type Peaks } from './peaks';
 import { exactFps } from './time';
 import type { Range } from './transcripts';
@@ -105,17 +106,37 @@ export function turnsByMicrophone(microphones: readonly { who: string; level: Fl
 
 /** Seconds between two looks at the mouths of all cameras. */
 const LOOK = 0.2;
+/** Seconds that a mouth goes on moving when somebody talks. A smile is over before that. And how much of it there has to be to know how they talk. */
+const [TALKS, KNOWN] = [2, 3];
+/** How far a mouth moves on average while its person talks, and up to where it is only the trembling of the picture. */
+const [CLEARLY, STILL] = [0.2, 0.01];
 
-/** Whose mouth moves, from cameras that show one person each. */
+/** How many times further each mouth would have to move to be seen as clearly as others. 1 for those that are, and for people who only listen. */
+const faintness = (moves: readonly number[][]): number[] => moves.map((row) => {
+  const own: number[] = [];
+  for (let i = 0, from = 0; i <= row.length; i++) {
+    // While nobody's moves more.
+    if (i < row.length && row[i]! > STILL && moves.every((other) => other[i]! <= row[i]!)) continue;
+    if ((i - from) * LOOK >= TALKS) own.push(...row.slice(from, i));
+    from = i + 1;
+  }
+  return own.length * LOOK < KNOWN ? 1 : Math.max(1, CLEARLY / own.sort((a, b) => a - b)[own.length >> 1]!);
+});
+
+/**
+ * Whose mouth moves, from cameras that show one person each. Every mouth is measured by how far it moves while it talks, because under a beard, or with
+ * somebody who mumbles, that is a quarter of what others do.
+ */
 export function turnsByMouths(cameras: readonly { who: string; faces: FaceTrack; at: number; pace: number }[], { start, end }: Range): Speaking[] {
-  const samples = Array.from({ length: Math.max(0, Math.ceil((end - start) / LOOK)) }, (_, i) => ({
-    cut: false,
-    // Told apart by where they sit, so everybody gets a place of their own.
-    boxes: cameras.map(({ faces, at, pace }, seat): FaceBox => {
-      const boxes = faces.samples[Math.round((start + i * LOOK - at) / pace / faces.interval)] ?? [];
-      return { x: seat, y: 0, w: 1, h: 1, talk: Math.max(0, ...boxes.map((b) => b.talk ?? 0)) };
-    }),
-  }));
+  const looks = Array.from({ length: Math.max(0, Math.ceil((end - start) / LOOK)) }, (_, i) => start + i * LOOK);
+  const moves = cameras.map(({ faces, at, pace }) => {
+    const talk = looks.map((second) => Math.max(0, ...(faces.samples[Math.round((second - at) / pace / faces.interval)] ?? []).map((b) => b.talk ?? 0)));
+    // Between two syllables it is closed, so what counts is the second around each look.
+    return talk.map((_, i) => talk.slice(Math.max(0, i - 2), i + 3).reduce((sum, v, _k, all) => sum + v / all.length, 0));
+  });
+  const more = faintness(moves);
+  // Told apart by where they sit, so everybody gets a place of their own.
+  const samples = looks.map((_, i) => ({ cut: false, boxes: moves.map((row, seat): FaceBox => ({ x: seat, y: 0, w: 1, h: 1, talk: row[i]! * more[seat]! })) }));
   const who = speakers(samples, LOOK);
   return joined(who.flatMap((seat, i) => (seat === null ? [] : [{ who: cameras[seat]!.who, start: start + i * LOOK, end: start + (i + 1) * LOOK }])));
 }
@@ -173,10 +194,13 @@ const merged = (shots: Shot[]): Shot[] => shots.reduce<Shot[]>((out, shot) => {
   return out;
 }, []);
 
-export function decideShots(views: readonly View[], turns: readonly Speaking[], range: Range, { shortest, wideEvery }: Rhythm, calm: (range: Range) => number): Shot[] {
+/** `jumps` are the moments, in order, at which a part of the talk is missing. */
+export function decideShots(views: readonly View[], turns: readonly Speaking[], range: Range, { shortest, wideEvery }: Rhythm, calm: (range: Range) => number, jumps: readonly number[] = []): Shot[] {
   const viewOf = (assetId: string): View => views.find((v) => v.assetId === assetId)!;
   const wides = views.filter((v) => v.wide);
   const said = turns.filter((t) => lasts(t) >= REMARK);
+  // A cut in the talk is the best moment for another camera.
+  const rest = (room: Range): number => jumps.find((at) => at >= room.start && at <= room.end) ?? calm(room);
 
   // Who is to be seen from one moment to the next. A view that did not run all of the time is replaced where it is missing.
   const edges = [...new Set([range.start, range.end, ...said.map((t) => t.start), ...views.flatMap((v) => [v.start, v.end])])].filter((e) => e >= range.start && e <= range.end).sort((a, b) => a - b);
@@ -220,10 +244,42 @@ export function decideShots(views: readonly View[], turns: readonly Speaking[], 
     const [before, after] = [shots[i - 1]!, shots[i]!];
     const [a, b] = [viewOf(before.assetId), viewOf(after.assetId)];
     const room = { start: Math.max(before.start + shortest, after.start - 0.6, b.start), end: Math.min(after.end - shortest, after.start + 0.1, a.end) };
-    if (Math.abs(before.end - after.start) < 0.001 && room.end > room.start) before.end = after.start = calm(room);
+    if (Math.abs(before.end - after.start) < 0.001 && room.end > room.start) before.end = after.start = rest(room);
   }
 
-  return wideEvery > 0 ? withWideViews(shots, wides, Math.max(WIDE, shortest), shortest, wideEvery, calm) : shots;
+  // The closest other picture of whoever says most of it, or that of everybody.
+  const instead = (assetId: string, part: Range): string | undefined => {
+    const share = (t: Range) => Math.min(t.end, part.end) - Math.max(t.start, part.start);
+    const most = turns.reduce<Speaking | null>((best, t) => (share(t) > (best ? share(best) : 0) ? t : best), null);
+    const there = views.filter((v) => v.assetId !== assetId && covers(v, part) && (v.wide || (most && v.who.includes(most.who))));
+    return there.sort((a, b) => Number(a.wide) - Number(b.wide) || a.who.length - b.who.length)[0]?.assetId;
+  };
+  if (jumps.length) shots = withoutJumps(shots, jumps, shortest, instead, rest);
+
+  return wideEvery > 0 ? withWideViews(shots, wides, Math.max(WIDE, shortest), shortest, wideEvery, rest) : shots;
+}
+
+/** Where a part of the talk is missing and the same camera goes on, whoever speaks jumps. Another picture hides that, and makes way again after a while. */
+function withoutJumps(shots: readonly Shot[], jumps: readonly number[], shortest: number, instead: (assetId: string, part: Range) => string | undefined, calm: (range: Range) => number): Shot[] {
+  const out: Shot[] = [];
+  const show = (assetId: string, part: Range): void => {
+    const last = out.at(-1);
+    if (last?.assetId === assetId && last.end === part.start) last.end = part.end;
+    else out.push({ assetId, ...part });
+  };
+  for (const { assetId, start: from, end: to } of shots) {
+    const places = [from, ...jumps.filter((at) => at > from && at < to), to];
+    for (const [i, start] of places.slice(0, -1).entries()) {
+      const [end, last] = [places[i + 1]!, out.at(-1)];
+      // Right after a change of camera nobody has seen yet how they sat before.
+      const goesOn = jumps.includes(start) && last?.assetId === assetId && last.end === start && lasts(last) >= GLIMPSE;
+      const other = goesOn && end - start >= REMARK ? instead(assetId, { start, end }) : undefined;
+      const back = !other ? start : end - start < WIDE + shortest ? end : calm({ start: start + WIDE - 1, end: start + WIDE });
+      if (other) show(other, { start, end: back });
+      if (back < end) show(assetId, { start: back, end });
+    }
+  }
+  return out;
 }
 
 /** Shows everybody at the beginning and every now and then, inside shots that are long enough for it. */

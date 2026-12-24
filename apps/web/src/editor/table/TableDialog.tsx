@@ -1,17 +1,18 @@
 /** Makes one timeline for every row of a table, and shows the first ones filled in before anything is made. */
-import { fieldKey, fieldsOf, hasField, picturesOn, spokenValues, textsOn, type Clip, type Project, type Sequence } from '@cutroom/core';
+import { exactFps, fieldKey, fieldsOf, hasField, isColor, isPainted, paintOf, picturesOn, spokenValues, textsOn, type Clip, type Project, type Sequence } from '@cutroom/core';
 import { Check, ChevronLeft, ChevronRight, FileSpreadsheet, ImagePlus, TriangleAlert } from 'lucide-react';
 import { useDeferredValue, useMemo, useRef, useState, type ReactNode } from 'react';
 import { create } from 'zustand';
+import { removeBackground } from '../../ai/actions';
 import { TakeTable, Thumb, useTableDrop } from '../../kit';
-import { list, plural } from '../../lib/format';
+import { clock, list, plural } from '../../lib/format';
 import { readTable, type Table } from '../../lib/table';
 import { showError, toast } from '../../state/app';
 import { endLive, getProject, liveEdit, run, runEdits, runTogether, useProject, type Edit } from '../../state/project';
 import { importFromWeb, pickAndImport, PICTURE_TYPES, reportImport } from '../../state/uploads';
 import { openExport } from '../../state/view';
 import { Button, Dialog, Field, IconButton, Input, Select, Spinner, TextArea } from '../../ui';
-import { bestFrame, columnsOf, fillRow, matchFields, missingPictures, rowNames, type Filled, type Match } from './rows';
+import { bestFrame, colorColumns, columnsOf, fillRow, matchFields, missingPictures, rowNames, uncutPictures, type Filled, type Match } from './rows';
 import { columnsSeen } from './seen';
 import css from './table.module.css';
 import { useStill, type Paper } from './useStill';
@@ -124,6 +125,8 @@ function Fill({ seq, table }: { seq: Sequence; table: Table }) {
     [ready, project, original, table, start, matches, pattern],
   );
   const missing = useMemo(() => missingPictures(project, table.rows, matches), [project, table, matches]);
+  const uncut = useMemo(() => uncutPictures(project, original, table.rows, matches), [project, original, table, matches]);
+  const [cutting, setCutting] = useState(false);
   const on = (row: Filled) => row.paper !== null && !row.there !== changed.has(row.index);
   const chosen = rows.filter(on);
   const possible = rows.filter((r) => r.paper);
@@ -144,6 +147,16 @@ function Fill({ seq, table }: { seq: Sequence; table: Table }) {
     setLoading(null);
     const failed = results.filter((r) => r.status === 'rejected');
     if (failed.length) showError(failed[0]!.reason, `${plural(failed.length, 'picture')} could not be loaded.`);
+  };
+  const cutOut = async () => {
+    setCutting(true);
+    try {
+      // One after the other. Whoever says no to the price of one means all of them.
+      for (const { id } of uncut) if (!(await removeBackground(id))) break;
+    } catch (error) {
+      showError(error, 'That could not be cut out.');
+    }
+    setCutting(false);
   };
   const make = () => {
     let ids: string[] = [];
@@ -174,11 +187,13 @@ function Fill({ seq, table }: { seq: Sequence; table: Table }) {
           <Columns matches={matches} columns={table.columns} onChoose={(field, column) => setByHand({ ...byHand, [fieldKey(field)]: column })} />
           <Texts seq={seq} columns={table.columns} onLook={setLook} />
           <Pictures seq={seq} columns={table.columns} matches={matches} onLook={setLook} />
+          <Colors seq={seq} columns={colorColumns(table.columns, table.rows)} matches={matches} onLook={setLook} />
           <Field label={`Name of each ${kind}`} hint="A column in curly brackets is filled in here too.">{(id) => <Input id={id} value={name} maxLength={200} placeholder={`${seq.name} · {${(fields.find((f) => f.kind === 'text') ?? fields[0])?.name ?? 'Name'}}`} onChange={(e) => setName(e.target.value)} />}</Field>
         </div>
         <div className={css.out}>
           {missing.files.length > 0 && <Notice action={<Button size="sm" icon={<ImagePlus size={13} />} onClick={() => void pickAndImport({ role: 'product', accept: `${PICTURE_TYPES},video/*` }).catch(reportImport)}>Add</Button>}><b>{plural(missing.files.length, 'picture')} not in the library:</b> {missing.files.slice(0, 3).join(', ')}{missing.files.length > 3 ? ` and ${missing.files.length - 3} more` : ''}.</Notice>}
           {missing.addresses.length > 0 && <Notice action={<Button size="sm" busy={loading !== null} onClick={() => void load()}>{loading === null ? 'Load' : `${loading} of ${Math.min(MOST, missing.addresses.length)}`}</Button>}><b>{plural(missing.addresses.length, 'picture is', 'pictures are')} on the web.</b> Load {missing.addresses.length === 1 ? 'it' : 'them'} into the library first.</Notice>}
+          {uncut.length > 0 && <Notice action={<Button size="sm" busy={cutting} disabled={cutting} onClick={() => void cutOut()}>Cut out</Button>}><b>{plural(uncut.length, 'picture still has its', 'pictures still have their')} background,</b> and the one in "{seq.name}" has none: {list(uncut.slice(0, 4).map((a) => a.name))}{uncut.length > 4 ? ` and ${uncut.length - 4} more` : ''}.</Notice>}
           {!ready ? (
             <p className={css.none}>{open.length ? `Choose a column for {${open[0]!.field.name}} on the left to see the rows filled in.` : 'Click into a text on the left and choose a column for it, or choose one for a picture. The first rows show up here.'}</p>
           ) : (
@@ -328,6 +343,32 @@ function Pictures({ seq, columns, matches, onLook }: { seq: Sequence; columns: s
             <span title={assets[id]!.name}>{assets[id]!.name}</span>
             <Select label={`Column for ${assets[id]!.name}`} value={value} placeholder={column ? `"${column}" is not there` : 'Choose'} options={options} onChange={(v) => {
               run('set_column', { clipIds: same.map((c) => c.id), column: v === NONE ? null : v });
+              onLook(v === NONE ? null : v);
+            }} />
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
+/** Cards and shapes, for a table that has a column of colours. Nothing is chosen for anybody: the green behind the logo often is that of a product as well. */
+function Colors({ seq, columns, matches, onLook }: { seq: Sequence; columns: string[]; matches: Match[]; onLook: (field: string | null) => void }) {
+  const painted = clipsOf(seq).filter((c) => isPainted(c) && isColor(paintOf(c)));
+  if (!painted.some((c) => columns.length || c.column)) return null;
+  const options = [{ value: NONE, label: 'Stays the same' }, ...columns.map((c) => ({ value: c, label: c }))];
+  return (
+    <section className={css.part}>
+      <h3>Colours</h3>
+      {painted.map(({ id, name, start, column, ...clip }) => {
+        const what = `${clip.shape ? 'Shape' : 'Colour card'} from ${clock(start / exactFps(seq.fps))}`;
+        const value = column ? (matches.find((m) => m.field.kind === 'color' && fieldKey(m.field.name) === fieldKey(column))?.column ?? null) : NONE;
+        return (
+          <div key={id} className={css.picture}>
+            <i className={css.swatch} style={{ background: clip.shape?.fill ?? clip.fill }} />
+            <span title={name}>{what}</span>
+            <Select label={`Column for ${what}`} value={value} placeholder={column ? `"${column}" is not there` : 'Choose'} options={options} onChange={(v) => {
+              run('set_column', { clipIds: [id], column: v === NONE ? null : v });
               onLook(v === NONE ? null : v);
             }} />
           </div>

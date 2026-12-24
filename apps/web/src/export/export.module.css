@@ -225,10 +225,17 @@
 .name {
   grid-column: 1 / -1;
 }
-.name > p {
-  margin-left: 96px;
+.name > ul {
+  max-height: 68px;
+  margin: 3px 0 0 96px;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
   color: var(--text-3);
   font-size: 11px;
+  line-height: 17px;
+}
+.name li {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

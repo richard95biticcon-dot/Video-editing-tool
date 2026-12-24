@@ -1,5 +1,5 @@
 /** What people do to a moment, as undoable edits. */
-import { lineFrom, numbered, type ClipCandidate } from '@cutroom/core';
+import { numbered, saidFor, type ClipCandidate } from '@cutroom/core';
 import { toast } from '../../state/app';
 import { endLive, getProject, liveEdit, run, runTogether, useProjectStore, type RunOptions } from '../../state/project';
 import { headlinesFrom, judge, titleFrom, type Judgement } from './finder';
@@ -14,8 +14,7 @@ const LEAST = 1;
 /** What the rules say about a moment with these ends, if it was them that judged it. What Claude wrote is thinned out by the edit itself. */
 function judged({ assetId, origin, scores }: ClipCandidate, times: Times, lines: Line[]): Partial<Judgement> {
   if (origin === 'ai' || !Object.keys(scores).length) return {};
-  const said = useProjectStore.getState().transcripts[assetId];
-  return judge(lines, times, said && lineFrom(getProject(), said, times.start)) ?? {};
+  return judge(lines, times, saidFor(getProject(), assetId, useProjectStore.getState().transcripts)?.line(times.start)) ?? {};
 }
 
 /** Moves one end while it is being dragged. Call `endLive` when it is let go. */

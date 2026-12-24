@@ -141,11 +141,13 @@ export function frameOthers(ctx: CommandContext, clips: readonly Clip[], full: R
   const { seq } = ctx;
   const words = timelineWords(ctx.project, seq, ctx.transcripts);
   const [rests, heard] = [restsBetween(ctx, words), voicesAt(ctx, words)];
+  const casts = new Map<string, Who>();
   return clips.filter((clip) => {
     const asset = ctx.asset(clip.assetId!);
     const known = facesKnown(asset, [clipSource(clip, ctx.fps)]);
     if (!full.has(clip.id)) return !known && showsPart(clip, asset, seq);
-    const who = whoIsIn(ctx.project, asset.id, ctx.transcripts);
+    const who = casts.get(asset.id) ?? whoIsIn(ctx.project, asset.id, ctx.transcripts);
+    casts.set(asset.id, who);
     const scenes = known ? scenesOf([clip], asset, ctx.fps, { names: who.names, calm: calmly(ctx, [clip], rests), ...(heard ? { heard } : {}) }) : [];
     const seen = scenes.some((s) => s.seen.some(({ faces }) => faces.length));
     return !follow(clip, asset, seq, seen ? scenes : usually(who, clip, words, ctx.fps), clip.transform.scale) && !known && showsPart(clip, asset, seq);

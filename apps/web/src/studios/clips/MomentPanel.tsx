@@ -1,4 +1,4 @@
-import { headlineOf, listenerFirst, movedSince, type Asset, type ClipCandidate, type Sequence, type TranscriptWord } from '@cutroom/core';
+import { headlineOf, listenerFirst, movedSince, type Asset, type ClipCandidate, type Range, type Sequence, type TranscriptWord } from '@cutroom/core';
 import { CLIP_CRITERIA } from '@cutroom/core/marketing';
 import { Check, ChevronLeft, ChevronRight, CircleAlert, CopyPlus, Ellipsis, Merge, Pause, Play, RefreshCw, ScanFace, Scissors, Sparkles, StepForward, Trash2, TriangleAlert, Undo2, WandSparkles, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -10,13 +10,14 @@ import { endCoalescing, endLive, liveEdit, run, useProject } from '../../state/p
 import { Button, IconButton, Input, Menu, Segmented, Tip, type ButtonProps } from '../../ui';
 import { openTimeline } from '../visit';
 import { askAgain } from './Again';
+import { endOf, goneOf, playedOf, secondsIn, useCutOf, type CutView } from './cuts';
 import { decide, duplicate, following, join, openOn, remove, setEdge, split } from './edits';
 import { findMoments, searchCost, useSearch } from './find';
 import { openingsFrom } from './finder';
 import { ideasPrice, otherHeadlines, otherOpenings, useIdeas } from './ideas';
 import css from './moment.module.css';
 import { useClaude } from './MomentList';
-import { lengthOf, linesIn, rangesOf, stepEdge, stretchOf, wholeLines, type Line } from './moments';
+import { linesIn, rangesOf, stepEdge, stretchOf, wholeLines, type Line } from './moments';
 import { playStage, seekStage, toggleStage, useStage } from './playback';
 import { useProducing } from './produce';
 import { RunningWords, SourcePlayer } from './SourcePlayer';
@@ -34,12 +35,13 @@ interface Props {
 const useClip = ({ sequenceId }: ClipCandidate): Sequence | undefined => useProject((p) => p.sequences[sequenceId ?? '']);
 
 export function MomentPanel({ asset, moment, words, lines }: Props) {
-  const ranges = useMemo(() => rangesOf(moment), [moment]);
+  const cut = useCutOf(asset);
+  const ranges = useMemo(() => playedOf(moment, cut), [moment, cut]);
   const listener = useListener(asset, moment, words);
   const clip = useClip(moment);
   const box = useRef<HTMLElement>(null);
   useEffect(() => {
-    seekStage(rangesOf(moment)[0]!.start);
+    seekStage(ranges[0]!.start);
     box.current!.scrollTop = 0;
   }, [moment.id]);
   return (
@@ -49,7 +51,8 @@ export function MomentPanel({ asset, moment, words, lines }: Props) {
       <div className={css.screen}><SourcePlayer asset={asset} ranges={ranges} /></div>
       {lines.length > 0 && <RunningWords lines={lines} words={words} />}
       <Strip key={`strip ${moment.id}`} asset={asset} moment={moment} words={words} lines={lines} />
-      <Transport moment={moment} />
+      <Transport moment={moment} ranges={ranges} />
+      {cut && <CutOut moment={moment} cut={cut} />}
       {lines.length > 0 ? <Ends moment={moment} words={words} lines={lines} listener={listener} /> : <Here moment={moment} />}
       <div className={css.details}>
         <div>
@@ -120,15 +123,26 @@ function AlreadyMade({ moment, sequenceId }: { moment: ClipCandidate; sequenceId
   );
 }
 
-function Transport({ moment }: { moment: ClipCandidate }) {
+/** What is missing of a moment on the finished cut that clips are taken from. */
+function CutOut({ moment, cut }: { moment: ClipCandidate; cut: CutView }) {
+  const gone = goneOf(moment, cut);
+  if (!gone) return null;
+  return (
+    <p className={css.gone}>
+      <Scissors size={13} /> {gone.mostly ? `Most of this was cut out of "${cut.seq.name}", so its clip shows the recording itself.` : `${plural(Math.round(gone.seconds), 'second')} of this ${Math.round(gone.seconds) === 1 ? 'was' : 'were'} cut out of "${cut.seq.name}" and ${Math.round(gone.seconds) === 1 ? 'stays' : 'stay'} out.`}
+    </p>
+  );
+}
+
+function Transport({ moment, ranges }: { moment: ClipCandidate; ranges: Range[] }) {
   const playing = useStage((s) => s.playing);
   const { minSeconds, maxSeconds } = useProject((p) => p.clip.recipe);
-  const seconds = lengthOf(moment);
+  const seconds = secondsIn(ranges);
   const odd = seconds > maxSeconds * 1.02 ? `Longer than the ${maxSeconds} seconds you asked for.` : seconds < minSeconds * 0.98 ? `Shorter than the ${minSeconds} seconds you asked for.` : '';
   return (
     <div className={css.transport}>
-      <IconButton label={playing ? 'Pause' : 'Play the moment'} shortcut="edit.play" variant="secondary" icon={playing ? <Pause size={14} fill="currentColor" /> : <Play size={14} fill="currentColor" />} onClick={() => toggleStage(rangesOf(moment))} />
-      <Tip label="Play the last four seconds"><Button variant="ghost" icon={<StepForward size={14} />} onClick={() => playStage([{ start: Math.max(moment.start, moment.end - 4), end: moment.end }])}>Hear the end</Button></Tip>
+      <IconButton label={playing ? 'Pause' : 'Play the moment'} shortcut="edit.play" variant="secondary" icon={playing ? <Pause size={14} fill="currentColor" /> : <Play size={14} fill="currentColor" />} onClick={() => toggleStage(ranges)} />
+      <Tip label="Play the last four seconds"><Button variant="ghost" icon={<StepForward size={14} />} onClick={() => playStage(endOf(ranges, 4))}>Hear the end</Button></Tip>
       <span className={css.push} />
       <span className={css.times}>{placeText(moment.start)} to {placeText(moment.end)}</span>
       <Tip label={odd || 'Before pauses and filler words are cut out'}><b className={css.length} data-odd={odd ? true : undefined}>{seconds.toFixed(1)} s</b></Tip>
@@ -153,16 +167,17 @@ interface Listener {
   all: string;
 }
 
-/** Whose face goes with the first words when it is not that of whoever says them. The marks go by the words alone. */
+/** Whose face goes with the first words when it is not that of whoever says them. The marks go by the words alone. A finished cut has its own cameras for that. */
 function useListener(asset: Asset, moment: ClipCandidate, words: TranscriptWord[]): Listener | null {
   const who = useWho(asset.id);
+  const onCut = !!useCutOf(asset);
   const { start, end } = rangesOf(moment)[0]!;
   return useMemo(() => {
-    const first = listenerFirst(who, words, { start, end });
+    const first = onCut ? null : listenerFirst(who, words, { start, end });
     if (!first) return null;
     const seen = `${list(first.seen)} ${first.seen.length > 1 ? 'are' : 'is'}`;
     return { short: `${seen} seen`, all: `${seen} in the picture for the first ${(first.until - start).toFixed(1)} s, while ${first.speaks} speaks. Start later, or lay another picture over it in the timeline.` };
-  }, [who, words, start, end]);
+  }, [who, onCut, words, start, end]);
 }
 
 /** The first and last line, as far as they are in the clip, and buttons to take in or give up one more. */

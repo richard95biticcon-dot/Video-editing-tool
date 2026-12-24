@@ -32,6 +32,10 @@ export function refusesLesson(list: readonly Lesson[], text: string, except?: st
 /** The list with this one on it. One with the same id is replaced and stays where it is. */
 export const withLesson = (list: readonly Lesson[], lesson: Lesson): Lesson[] => (list.some((l) => l.id === lesson.id) ? list.map((l) => (l.id === lesson.id ? lesson : l)) : [...list, lesson]);
 
+/** The list with all of these on it that can be learned. `known` holds what counts already, wherever it is kept, so that nothing is on it twice. */
+export const withLessons = (list: readonly Lesson[], texts: readonly string[], known: readonly Lesson[], made: (text: string) => Lesson): Lesson[] =>
+  texts.reduce<Lesson[]>((all, text) => (refusesLesson([...known.filter((l) => !all.includes(l)), ...all], text) ? all : [...all, made(text)]), [...list]);
+
 /** As the start of a request to Claude. Empty when there is nothing to say. */
 export function describeLessons(lessons: readonly Lesson[]): string {
   if (!lessons.length) return '';

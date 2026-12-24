@@ -17,9 +17,8 @@ const project = (width: number, height: number): Project => {
 };
 
 /** What an element for the offer is made of, on a timeline of this shape. */
-function made(id: string, offer: string, width: number, height: number) {
-  let now = project(width, height);
-  now = { ...now, ad: { ...now.ad, product: { ...now.ad.product, offer, price: '$3.49' } } };
+function made(id: string, offer: string, width: number, height: number, from = project(width, height)) {
+  let now: Project = { ...from, ad: { ...from.ad, product: { ...from.ad.product, offer, price: '$3.49' } } };
   const act: Act = <N extends CommandName>(name: N, input: CommandInput<N>) => {
     const result = runCommand(now, name, input);
     now = result.project;
@@ -28,8 +27,20 @@ function made(id: string, offer: string, width: number, height: number) {
   const ids = COMBINATIONS.find((e) => e.id === id)!.build(act, { at: 0, seconds: 3 }, now, []);
   const seq = now.sequences.seq!;
   const clips = ids.map((one) => seq.tracks.flatMap((t) => t.clips).find((c) => c.id === one)!);
-  return { texts: clips.flatMap((c) => c.text?.text ?? []), boxes: clips.map((c) => roughBox(now, seq, c)!) };
+  return { clips, texts: clips.flatMap((c) => c.text?.text ?? []), boxes: clips.map((c) => roughBox(now, seq, c)!) };
 }
+
+it('closes with a logo that can be told from its card', () => {
+  const logo = (id: string, color: string) => makeAsset({ id, kind: 'image', name: id, role: 'logo', width: 1400, height: 520, hasAlpha: true, tones: { colors: '', busy: '', rim: [{ color, share: 1 }] } });
+  const closing = (...logos: ReturnType<typeof logo>[]) => {
+    const plain = project(1080, 1080);
+    const { clips } = made('end-card', '', 1080, 1080, { ...plain, assets: Object.fromEntries(logos.map((l) => [l.id, l])), brand: { ...plain.brand, colors: ['#e8d9b5', '#1f3a34', '#d8562a'], logoAssetId: 'green' } });
+    return { card: clips[0]!.fill, logo: clips[1]!.assetId, ink: clips[2]!.text!.style.fill };
+  };
+  expect(closing(logo('green', '#1f3a34'), logo('white', '#fefefe'))).toEqual({ card: '#1f3a34', logo: 'white', ink: '#ffffff' });
+  // There is only the green one, so the card is in the brand's other colour.
+  expect(closing(logo('green', '#1f3a34'))).toEqual({ card: '#e8d9b5', logo: 'green', ink: expect.stringMatching(/^#1|^#0/) });
+});
 
 it('promises nothing that the offer does not say', () => {
   expect(made('offer', 'Free shipping on the first pack until 31 January', 1080, 1920).texts).toEqual(['Free shipping on the first pack', 'Until 31 January']);

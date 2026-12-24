@@ -465,7 +465,7 @@ export function saidDuring(project: Known, assetId: string, transcripts: Transcr
 
 const partsOf = (name: string): string[] => name.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((part) => part.length > 1);
 /** Whose name is in the name of a file, when it is that of one person: "B-cam Tom.mp4". */
-function namedIn(file: string, people: readonly string[]): string | null {
+export function namedIn(file: string, people: readonly string[]): string | null {
   const parts = new Set(partsOf(file));
   const [one, another] = people.filter((name) => !isNumbered(name) && partsOf(name).some((part) => parts.has(part)));
   return one && !another ? one : null;

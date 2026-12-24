@@ -1,6 +1,7 @@
 /** Cutting by the script: lines from the recordings put in order, a first cut from raw footage, and takes that were said twice. */
 import { z } from 'zod';
 import { heardOnce } from '../alternates';
+import { camerasBeside, withoutCameras } from '../besides';
 import { ASPECTS, makeSequence, numbered } from '../defaults';
 import { shotStarts, withoutGlimpses } from '../glimpses';
 import { cutaways, cutOf, fitted, goodStart, linesIn, onCuts, piecesOf, repeatsIn, STUMBLE, type Placed } from '../paper';
@@ -8,9 +9,12 @@ import { placementsFor } from '../safe';
 import { inOrder, judgeTakes } from '../takes';
 import { exactFps } from '../time';
 import { clipEnd, findClip, sequenceDuration } from '../timeline';
+import { knownMatch } from '../together';
 import { correctedWords, subtractRanges, timelineWords, wordFinder } from '../transcripts';
 import type { Asset, PaperLine, Project, Sequence } from '../types';
+import { saidDuring } from '../who';
 import { saidLines } from '../wording';
+import { cameraCommands, filmSounds } from './cameras';
 import { command, CommandError, invoke, type CommandContext } from './define';
 import { cutTime, editCommands } from './edit';
 import { rateFor, sizeFor } from './firstShot';
@@ -18,7 +22,7 @@ import { graphicsCommands } from './graphics';
 import { aspect, conformFps } from './structure';
 
 const run = (ctx: CommandContext, name: string, input: Record<string, unknown>): Record<string, unknown> => {
-  const def = [...editCommands, ...graphicsCommands].find((c) => c.name === name)!;
+  const def = [...editCommands, ...graphicsCommands, ...cameraCommands].find((c) => c.name === name)!;
   const notes = ctx.notes.length;
   const result = invoke(ctx, def as never, input as never) as Record<string, unknown>;
   ctx.notes.length = notes;
@@ -46,10 +50,14 @@ type Shape = Pick<Sequence, 'width' | 'height' | 'fps'>;
  * wide does not become upright by itself. An ad keeps the shape it is made in, because that is where it runs, and so do voices without a picture.
  * `recorded` says which of the two it is.
  */
-export function paperShape(project: Pick<Project, 'assets' | 'kind'>, lines: readonly PaperLine[], open: Shape): Shape & { recorded: boolean } {
+export function paperShape(project: Pick<Project, 'assets' | 'kind' | 'together'>, lines: readonly PaperLine[], open: Shape): Shape & { recorded: boolean } {
   const heard = new Map<string, number>();
   for (const { assetId, start, end, out } of lines) if (out === undefined) heard.set(assetId, (heard.get(assetId) ?? 0) + end - start);
-  const filmed = [...heard].flatMap(([id, seconds]) => { const asset = project.assets[id]; return asset?.kind === 'video' && asset.width && asset.height ? [{ asset, seconds }] : []; });
+  const filmed = [...heard].flatMap(([id, seconds]) => {
+    // A sound recorder comes with the pictures of the cameras that ran beside it.
+    const films = [id, ...camerasBeside(project, id).map((r) => r.assetId)].flatMap((film) => project.assets[film] ?? []).filter((a) => a.kind === 'video' && a.width && a.height);
+    return films.length ? [{ asset: films.reduce((a, b) => (b.width * b.height > a.width * a.height ? b : a)), seconds }] : [];
+  });
   if (project.kind === 'ad' || !filmed.length) return { width: open.width, height: open.height, fps: open.fps, recorded: false };
   const { asset } = filmed.reduce((a, b) => (b.seconds > a.seconds ? b : a));
   return { ...sizeFor(asset), fps: rateFor(asset) ?? open.fps, recorded: true };
@@ -77,7 +85,10 @@ function build(ctx: CommandContext, input: z.output<typeof options>, name: strin
   const { project } = ctx;
   const lines = (project.paper ?? []).filter((l) => l.out === undefined && project.assets[l.assetId]);
   if (!lines.length) throw new CommandError('No lines are chosen yet.', ctx.actor === 'ai' ? 'Put lines on the list with set_paper_cut, or let first_cut choose them.' : 'Choose lines on the left, or press "Suggest a first cut".');
-  const footage = [...new Set([...input.footage, ...lines.flatMap((l) => l.over ?? [])])].map((id) => ctx.asset(id));
+  // Cameras that ran beside a recording are seen in step with its lines, not laid over them from anywhere.
+  const cameras = new Set(lines.flatMap((l) => camerasBeside(project, l.assetId).map((r) => r.assetId)));
+  const inStep = (line: PaperLine): boolean => line.over !== undefined && knownMatch(project, line.assetId, line.over) !== null;
+  const footage = [...new Set([...input.footage.filter((id) => !cameras.has(id)), ...lines.flatMap((l) => (l.over && !inStep(l) ? [l.over] : []))])].map((id) => ctx.asset(id));
   const wrong = footage.find((a) => (a.kind !== 'video' && a.kind !== 'image') || (a.kind === 'video' && !a.duration));
   if (wrong) throw new CommandError(`"${wrong.name}" has no picture to show over the lines.`, 'Choose videos or pictures.');
   const pieces = piecesOf(project, ctx.transcripts, lines, input);
@@ -85,11 +96,13 @@ function build(ctx: CommandContext, input: z.output<typeof options>, name: strin
   const rate = exactFps(seq.fps);
   const spots = new Map<string, { start: number; end: number }>();
   let at = 0;
+  const sounds: string[] = [];
   for (const piece of pieces) {
     const asset = project.assets[piece.assetId]!;
     // Every piece names its place, because picture and voice recordings take turns on different tracks.
     const { clipId } = run(ctx, 'add_clip', { assetId: asset.id, at: at / rate, from: piece.start, to: Math.min(piece.end, asset.duration || piece.end), role: asset.kind === 'video' ? 'main' : 'voice', mode: 'overwrite', fit: 'cover' });
     const { clip } = findClip(seq, String(clipId))!;
+    if (asset.kind === 'audio') sounds.push(clip.id);
     for (const id of piece.lines) {
       const spot = spots.get(id);
       if (spot) spot.end = clipEnd(clip) / rate;
@@ -97,13 +110,18 @@ function build(ctx: CommandContext, input: z.output<typeof options>, name: strin
     }
     at = clipEnd(clip);
   }
+  const { middle } = filmSounds(ctx, sounds);
   // A piece can carry several lines, and each begins where its first word is heard.
   const find = new Map([...new Set(lines.map((l) => l.assetId))].map((id) => [id, wordFinder(correctedWords(project, id, ctx.transcripts[id]?.words ?? []))]));
   const laid = seq.tracks.flatMap((t) => t.clips.map((c) => ({ assetId: c.assetId, kind: c.kind, start: c.start / rate, end: clipEnd(c) / rate, sourceIn: c.sourceIn })));
   const placed: Placed[] = [];
   for (const line of lines) {
     const spot = spots.get(line.id);
-    if (spot) placed.push({ ...within(laid, line, spot), words: find.get(line.assetId)!(line), ...(line.over ? { over: line.over } : {}) });
+    if (!spot) continue;
+    const place = within(laid, line, spot);
+    const beside = inStep(line);
+    placed.push({ ...place, words: find.get(line.assetId)!(line), ...(line.over && !beside ? { over: line.over } : {}) });
+    if (beside && laid.some((c) => c.kind === 'video' && c.start < place.end && c.end > place.start)) run(ctx, 'show_camera', { assetId: line.over, from: place.start, to: place.end });
   }
   const pictures = laid.filter((c) => c.kind !== 'audio');
   const dark = subtractRanges([{ start: 0, end: at / rate }], pictures);
@@ -114,6 +132,10 @@ function build(ctx: CommandContext, input: z.output<typeof options>, name: strin
     const [first, end] = [Math.round(from * rate), Math.round((from + seconds) * rate)];
     run(ctx, 'add_clip', { assetId, at: first / rate, duration: (end - first) / rate, role: pictures.length ? 'broll' : 'main', mode: 'overwrite', fit: 'cover', ...(asset.kind === 'video' ? { part: 'picture', from: goodStart(asset, seconds) } : { motion: { id: 'push-in' } }) });
   }
+  const ai = ctx.actor === 'ai';
+  const nameless = [...new Set(lines.map((l) => l.assetId))].find((id) => camerasBeside(project, id).length > 1 && !saidDuring(project, id, ctx.transcripts).some((w) => w.speaker));
+  if (nameless) ctx.note(`Nobody has said yet who speaks in "${project.assets[nameless]!.name}", so one camera is shown all the time. ${ai ? 'Find out with tell_voices_apart' : 'Say it under "Speakers" in the script'}, then make this again.`);
+  if (middle.length) ctx.note(`Nobody has looked yet for faces in ${middle.length === 1 ? 'one of these shots, so it shows' : `${middle.length} of these shots, so they show`} the middle of the picture. ${ai ? 'analyze_media with "people" looks for them, auto_reframe then moves the picture' : '"Follow people" in the inspector moves the picture'} to whoever speaks.`);
   if (input.captions && lines.some((l) => ctx.transcripts[l.assetId]?.words.length)) run(ctx, 'add_captions', {});
   const spare = footage.filter((a) => !over.some((c) => c.assetId === a.id));
   if (spare.length) ctx.note(`${spare.length === 1 ? `"${spare[0]!.name}" was` : `${spare.length} files were`} left out, because the cut is too short for more footage. To show ${spare.length === 1 ? 'it' : 'one'} anyway, choose it for a line in the cut on paper.`);
@@ -145,7 +167,7 @@ export const paperCommands = [
         from: z.number().int().min(0).optional().describe('First word.'),
         to: z.number().int().min(0).optional().describe('Last word, inclusive.'),
         out: z.string().max(120).nullable().optional().describe('Leaves the line out but keeps it on the list, with this reason. null takes it back in.'),
-        over: z.string().nullable().optional().describe('Media id of a video or picture to show over this line.'),
+        over: z.string().nullable().optional().describe('Media id of a video or picture to show over this line. A camera lined up with the recording is shown in step with it.'),
       })).max(3000),
     }),
     run(ctx, input) {
@@ -174,7 +196,7 @@ export const paperCommands = [
 
   command({
     name: 'build_paper_cut', title: 'Build the paper cut', group: 'clips',
-    description: 'Turns the cut on paper into a timeline: the chosen lines one after another, without long pauses and stumbles, and other footage over the longer stretches. It becomes a new sequence, or fills the open one when that is empty, and has the shape and the frame rate of the recording. Everything in it is an ordinary clip.',
+    description: 'Turns the cut on paper into a timeline: the chosen lines one after another, without long pauses and stumbles, and other footage over the longer stretches. It becomes a new sequence, or fills the open one when that is empty, and has the shape and the frame rate of the recording. Lines of a sound recorder show what the cameras lined up with it filmed, cut to whoever speaks. Everything in it is an ordinary clip.',
     input: options,
     run: (ctx, input) => build(ctx, input, 'Paper cut'),
   }),
@@ -188,7 +210,7 @@ export const paperCommands = [
       build: z.boolean().default(true),
     }),
     run(ctx, { assetIds, seconds, build: make, ...input }) {
-      const assets = heardOnce(ctx.project.assets, [...new Set(assetIds)].map((id) => ctx.asset(id)));
+      const assets = withoutCameras(ctx.project, heardOnce(ctx.project.assets, [...new Set(assetIds)].map((id) => ctx.asset(id))), (id) => Boolean(ctx.transcripts[id]));
       const spoken = assets.filter((a) => talks(ctx, a));
       const rest = assets.filter((a) => !spoken.includes(a) && (a.kind === 'image' || (a.kind === 'video' && a.duration > 0)));
       const unread = assets.filter((a) => a.hasAudio && !ctx.transcripts[a.id] && a.kind !== 'image');

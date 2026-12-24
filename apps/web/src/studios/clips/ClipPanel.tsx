@@ -6,6 +6,7 @@ import { CLIP_CTAS, getCta } from '@cutroom/core/marketing';
 import { Captions, Copy, MoreHorizontal, Paintbrush, RefreshCw, ScanFace, SlidersHorizontal, SquarePen, TextSearch, Trash2, Upload, X } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
 import { captionTimeline } from '../../ai/actions';
+import { filmOfMany, filmsOn } from '../../ai/who';
 import { GetTimelineWords } from '../../editor/panels/transcript/GetTimelineWords';
 import { useHeard } from '../../editor/panels/transcript/heard';
 import { placeText } from '../../editor/panels/transcript/text';
@@ -24,7 +25,7 @@ import { openTimeline } from '../visit';
 import { askAgain } from './Again';
 import { ClipWords } from './ClipWords';
 import { CaptionLooks, handOn, HeadlineLooks, type HeadlineEdit } from './looks';
-import { madeClips, type Made } from './made';
+import { isBare, madeClips, type Made } from './made';
 import css from './review.module.css';
 import { beginning } from './sampleWords';
 import { goTo, setClips, useClips, type Tab } from './state';
@@ -38,13 +39,14 @@ export function openInEditor(sequenceId: string): void {
 export function ClipPanel({ seq, made }: { seq: Sequence; made: Made }) {
   const tab = useClips((s) => s.tab);
   const asset = useProject((p) => p.assets[made.moment.assetId]);
+  const cut = useProject((p) => p.sequences[made.sequence.built?.clip?.cut ?? '']?.name);
   const { open } = useReview(seq.id);
   const urgent = open.filter((f) => f.severity !== 'tip').length;
   return (
     <aside className={css.panel} aria-label="This clip">
       <header>
         <input aria-label="Name of the clip" value={seq.name} maxLength={200} onChange={(e) => e.target.value.trim() && liveEdit(`name ${seq.id}`, [{ name: 'set_sequence', input: { sequenceId: seq.id, name: e.target.value } }])} onBlur={endLive} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
-        <p>From {placeText(made.moment.start)}{asset ? ` in ${asset.name.replace(/\.[^.]+$/, '')}` : ''}</p>
+        <p>{cut ? `Out of "${cut}", from` : 'From'} {placeText(made.moment.start)}{asset ? ` in ${asset.name.replace(/\.[^.]+$/, '')}` : ''}</p>
         <div>
           <Button size="sm" icon={<SquarePen size={13} />} onClick={() => openInEditor(seq.id)}>Open in the editor</Button>
           <Button size="sm" icon={<Upload size={13} />} onClick={() => openExport([seq.id])}>Export</Button>
@@ -91,15 +93,15 @@ function entries(seq: Sequence, made: Made): MenuEntry[] {
   ];
 }
 
-function Look({ seq, made: { moment, sequence, versions } }: { seq: Sequence; made: Made }) {
+function Look({ seq, made }: { seq: Sequence; made: Made }) {
+  const { moment, sequence, versions } = made;
   const [busy, setBusy] = useState(false);
   const project = useProject((p) => p);
   const headline = headlineOf(seq);
   const ending = allClips(seq).find(({ clip }) => clip.text && clip.beat === 'cta')?.clip;
   const track = seq.tracks.find((t) => t.role === 'captions' && t.clips.length);
-  // There is nothing else to look at while a recording that is only sound plays.
   const source = project.assets[moment.assetId];
-  const onlySound = source?.kind === 'audio';
+  const onlySound = isBare(project, made);
   const voices = useMainVoices(source);
   const { missing } = useHeard();
   const write = () => {
@@ -119,7 +121,7 @@ function Look({ seq, made: { moment, sequence, versions } }: { seq: Sequence; ma
       {voices.length > 1 && !onlySound && (
         <Part title="Who is on screen">
           <p className={css.hint}>Is somebody shown who does not speak? Say once who is who, and every clip of this recording goes by it.</p>
-          <Button size="sm" icon={<ScanFace size={13} />} onClick={() => openWho(moment.assetId)}>Who is who</Button>
+          <Button size="sm" icon={<ScanFace size={13} />} onClick={() => openWho(filmOfMany(filmsOn(seq)) ?? moment.assetId)}>Who is who</Button>
         </Part>
       )}
       <Part title="Ending" side={ending && <IconButton size="sm" label="Take the ending off" icon={<X size={13} />} onClick={() => run('set_ending', { text: null })} />}>

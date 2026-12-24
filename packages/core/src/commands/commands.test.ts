@@ -390,13 +390,24 @@ describe('putting something else in a clip', () => {
     e.run('add_assets', { assets: ['ast_slow', 'ast_quick'].map((id) => ({ ...e.project.assets.ast_voice!, id, name: id })) });
     const { clipId } = e.run('add_clip', { assetId: 'ast_voice', to: 2.5, role: 'voice' });
     const swap = (assetId: string, actor: 'ai' | 'human') => { e.run('replace_media', { clipIds: [clipId], assetId }, { actor }); return e.lastNotes; };
-    expect(swap('ast_slow', 'human')).toEqual(['"ast_slow" is longer than its place, so its end is not heard: "weeks". Make the clip longer.']);
+    expect(swap('ast_slow', 'human')).toEqual(['"ast_slow" is longer than its place, so its end is not heard: "weeks". "Another line…" in the menu of the clip gives a line the time it needs, and its captions.']);
     swap('ast_voice', 'human');
     e.run('add_captions', {});
-    expect(swap('ast_quick', 'ai')).toEqual(['The captions there still run with the recording before. respeak does this better for a line, and renew_ads with only "voices" for an ad.']);
+    expect(swap('ast_quick', 'ai')[0]).toMatch(/^The captions there still run with the recording before\. swap_line does this better for a line that was recorded, respeak/);
     // Who shows only a part of a recording wants no more of it.
     e.run('trim_clip', { clipId, to: 1 });
     expect(swap('ast_slow', 'human').join(' ')).not.toContain('not heard');
+  });
+
+  it('says the same of a shot in which somebody speaks, once there are captions of it', () => {
+    const spoken = (assetId: string, pace: number) => ({ assetId, language: 'en', provider: 'test', words: 'It works in two weeks.'.split(' ').map((text, i) => ({ text, start: i * pace, end: (i + 0.9) * pace })) });
+    const e = new Editor({ transcripts: { ast_tall: spoken('ast_tall', 0.5), ast_wide: spoken('ast_wide', 0.8) } });
+    const { clipId } = e.run('add_clip', { assetId: 'ast_tall', to: 2.5 });
+    const swap = (assetId: string) => { e.run('replace_media', { clipIds: [clipId], assetId }); return e.lastNotes.join(' '); };
+    expect(swap('ast_wide')).toBe('');
+    swap('ast_tall');
+    e.run('add_captions', {});
+    expect(swap('ast_wide')).toContain('its end is not heard: "weeks". The captions there still run with the recording before. "Another line…"');
   });
 
   it('tells the AI which words nobody can read on the new picture', () => {

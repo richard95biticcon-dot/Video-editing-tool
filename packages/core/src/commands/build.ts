@@ -15,6 +15,7 @@ import { contrast, readableOn } from '../contrast';
 import { ASPECTS, makeSequence } from '../defaults';
 import { clipSource, facesKnown, momentRanges, momentsToMake, MOST_CLIPS } from '../faces';
 import { spokenSeconds, spokenShot, voicePart } from '../filmed';
+import { cutInUse, heardOn, momentOn } from '../fromCut';
 import { jumpsOn } from '../jumps';
 import { refScale } from '../layout';
 import { CAMERA_SCREEN, turned } from '../pieces';
@@ -26,7 +27,7 @@ import { clearHeight, seatCaptions } from '../captionSeat';
 import { shotAt, shotParts } from '../stage';
 import { exactFps } from '../time';
 import { clipEnd, findClip, sequenceDuration } from '../timeline';
-import { speakingSeconds } from '../transcripts';
+import { audibleClips, speakingSeconds } from '../transcripts';
 import type { AdHook, AdScript, Asset, CardContent, Clip, ClipRecipe, ScriptBeat, Sequence } from '../types';
 import { freeName, nextVersion } from '../versions';
 import { changeBed, layMusic } from './bed';
@@ -38,8 +39,9 @@ import { framingCommands } from './framing';
 import { captionTrack, graphicsCommands, styleCaptions, textHeight } from './graphics';
 import { addHeadline, placeHeadline } from './headline';
 import { lookCommands } from './look';
+import { takeOut } from './passage';
 import { pieceCommands } from './pieces';
-import { smartCommands } from './smart';
+import { fillsFrame, smartCommands, talkingShots } from './smart';
 import { DIMMED, placeSound } from './soundPicture';
 import { speedCommands } from './speed';
 import { arrange, captionsTrack, inkCaptions, inkTitles } from './stage';
@@ -431,6 +433,7 @@ export const buildCommands = [
       const { recipe } = studio;
       const built = [];
       const wanted = momentsToMake(ctx.project, input.candidateIds);
+      const cut = cutInUse(ctx.project);
       if (!wanted.length) throw new CommandError('There is no moment left that is no clip yet.', ctx.actor === 'ai' ? 'Suggest more with add_candidates, or name the moments that should get another version of their clip.' : 'Find or mark another moment first.');
       for (const id of wanted) {
         const candidate = studio.candidates.find((c) => c.id === id);
@@ -438,20 +441,26 @@ export const buildCommands = [
         const asset = ctx.asset(candidate.assetId);
         const before = ctx.project.sequences[candidate.sequenceId ?? ''];
         // The dots of a title that goes on would look like a file name cut off.
-        const seq = openSequence(ctx, before ? freeName(ctx.project, before.name) : candidate.title.replace(/…$/, '') || 'Clip', recipe.aspect);
+        const name = before ? freeName(ctx.project, before.name) : candidate.title.replace(/…$/, '') || 'Clip';
+        const places = cut && momentOn(ctx.project, cut.seq, candidate);
+        if (cut && !places && heardOn(ctx.project, cut.seq).some((h) => h.assetId === asset.id)) ctx.note(`"${candidate.title}": most of it was cut out of "${cut.seq.name}", so the clip shows the recording itself.`);
+        const seq = places ? takeOut(ctx, cut.seq, places, name, recipe.aspect) : openSequence(ctx, name, recipe.aspect);
         // The clip there was stays beside it, as another version.
         if (before && !before.madeFrom) before.madeFrom = seq.id;
         candidate.sequenceId = seq.id;
-        const ranges = momentRanges(candidate, asset.scenes);
-        const onlySound = asset.kind === 'audio';
-        const clips = ranges.map(({ start, end }, i) => {
+        const shots = () => seq.tracks.filter((t) => t.role === 'main').flatMap((t) => t.clips.filter((c) => c.kind === 'video' || c.kind === 'image'));
+        const onlySound = places ? !shots().length : asset.kind === 'audio';
+        const clips = places ? shots() : momentRanges(candidate, asset.scenes).map(({ start, end }, i) => {
           const clip = clipOf(ctx, run(ctx, 'add_clip', { assetId: asset.id, from: Math.max(0, start), to: Math.min(asset.duration, end), ...(onlySound ? { role: 'voice' } : { role: 'main', fit: 'cover' }), ...(i ? { mode: 'append' } : { at: 0, mode: 'overwrite' }) }));
           Object.assign(clip.audio, { compress: 0.35, even: true });
           return clip;
         });
+        // What was laid on the cut speaks as well, such as a recording that was put in.
+        const sounds = places ? [...new Set(audibleClips(ctx.project, seq).map((heard) => heard.asset))] : [asset];
+        const spoken = sounds.some((a) => ctx.transcripts[a.id]?.words.length);
 
         let layout = onlySound ? 'fill' : recipe.layout;
-        if (layout === 'screen' && !asset.inset) {
+        if (layout === 'screen' && !clips.every((c) => ctx.project.assets[c.assetId!]?.inset)) {
           ctx.note(`"${candidate.title}": it is not known where the camera picture is in this recording, so all of it is shown.`);
           layout = 'blur';
         }
@@ -462,19 +471,22 @@ export const buildCommands = [
             if (layout === 'blur') clip.backdrop = { type: 'blur', color: '#000000', blur: 70, dim: 0.3 };
           }
         }
-        const heard = ctx.transcripts[asset.id] || asset.silences;
-        if (heard && (recipe.removeSilences || recipe.removeFillers)) run(ctx, 'tighten_speech', { maxPause: recipe.removeSilences ? recipe.silenceSeconds : null, fillers: recipe.removeFillers && Boolean(ctx.transcripts[asset.id]) });
+        const heard = sounds.some((a) => ctx.transcripts[a.id] || a.silences);
+        if (heard && (recipe.removeSilences || recipe.removeFillers)) run(ctx, 'tighten_speech', { maxPause: recipe.removeSilences ? recipe.silenceSeconds : null, fillers: recipe.removeFillers && sounds.some((a) => ctx.transcripts[a.id]) });
         const people = layout === 'follow' || layout === 'split';
-        if (recipe.punchIns && layout !== 'screen' && asset.hasAudio && asset.kind === 'video') run(ctx, 'punch_ins', { splitSentences: Boolean(ctx.transcripts[asset.id]), strength: people || layout === 'fill' ? 0.8 : 0.5 });
+        if (recipe.punchIns && layout !== 'screen' && talkingShots(ctx).some(({ clip }) => fillsFrame(ctx, clip))) run(ctx, 'punch_ins', { splitSentences: sounds.some((a) => ctx.transcripts[a.id]), strength: people || layout === 'fill' ? 0.8 : 0.5 });
         let seconds = sequenceDuration(seq) / exactFps(seq.fps);
         // There is nothing else to look at in a clip that is only sound.
         const headline = recipe.headline && candidate.headline.trim() ? addHeadline(ctx, candidate.headline, { ...recipe.headlineLook, ...(onlySound ? { seconds: null } : {}) }) : null;
         // After the headline, because it says when there is no room for two people.
-        if (people && asset.kind === 'video') {
-          if (facesKnown(asset, ranges)) {
+        const films = people ? shots().filter((c) => c.kind === 'video') : [];
+        if (films.length) {
+          const known = films.filter((c) => facesKnown(ctx.project.assets[c.assetId!]!, [clipSource(c, seq.fps)]));
+          if (known.length) {
             const { together } = run(ctx, 'auto_reframe', { both: layout === 'split' ? 'always' : recipe.both !== false });
             if (layout === 'split' && !together) ctx.note(`"${candidate.title}": two people are never in the picture together, so whoever speaks fills the frame.`);
-          } else ctx.note(`"${candidate.title}": nobody has looked for faces in this part of the video yet, so the crop is centred.${ctx.actor === 'ai' ? ' Use analyze_media with "people", then auto_reframe.' : ''}`);
+          }
+          if (known.length < films.length) ctx.note(`"${candidate.title}": nobody has looked for faces in ${known.length ? 'some of its shots' : 'this part of the video'} yet, so the crop is centred${known.length ? ' there' : ''}.${ctx.actor === 'ai' ? ' Use analyze_media with "people", then auto_reframe.' : ''}`);
         }
         // Last, because a crop that follows somebody moves the picture as well.
         if (recipe.smoothJumps && seq.tracks.some((t) => jumpsOn(t, ctx.project.assets, seq.fps).length)) run(ctx, 'smooth_jumps', {});
@@ -482,14 +494,14 @@ export const buildCommands = [
         else if (headline) placeHeadline(ctx, headline, recipe.headlineLook?.y);
         if (recipe.progressBar) run(ctx, 'add_shape', { shape: 'progress', at: 0, duration: seconds, y: 0.496, width: 1, height: 0.008, fill: ctx.project.brand.colors[2] ?? '#d7f64a' });
         if (recipe.captions) {
-          if (ctx.transcripts[asset.id]?.words.length) {
+          if (spoken) {
             const track = captionTrack(ctx);
             styleCaptions(ctx, track, recipe);
             run(ctx, 'add_captions', {});
             if (recipe.speakerColors) colorBySpeaker(ctx, track, true);
             seatCaptions(ctx.project, seq);
           } else ctx.note(`"${candidate.title}": no transcript, so no captions.`);
-        }
+        } else for (const track of seq.tracks) if (track.role === 'captions') track.clips = track.clips.filter((c) => !c.caption);
         // Behind everything else, so that zooms, captions and cuts all keep their places in what is said.
         if (recipe.pace && Math.abs(recipe.pace - 1) > 1e-3) {
           run(ctx, 'set_pace', { by: recipe.pace });
@@ -497,7 +509,7 @@ export const buildCommands = [
         }
         if (recipe.musicAssetId) changeBed(ctx, ctx.project.assets[recipe.musicAssetId]);
         startClosed(seq);
-        seq.built = { clip: { moment: momentMark(candidate), work: [] } };
+        seq.built = { clip: { moment: momentMark(candidate), work: [], ...(places ? { cut: cut.seq.id } : {}) } };
         candidate.status = 'made';
         built.push({ candidateId: id, sequenceId: seq.id, name: seq.name, seconds: Math.round(seconds * 100) / 100 });
       }

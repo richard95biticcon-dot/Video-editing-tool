@@ -160,7 +160,8 @@ const isSeen = (faces: readonly (string | undefined)[], name: string): boolean |
 
 /**
  * When the label of a person stands there: the first time they speak for long enough to read it while they are in the picture, and no longer than they
- * are. Where nobody knows who is in the picture, the first time they speak for long enough. Never on the picture of somebody else. Seconds.
+ * are. Where nobody knows who is in the picture, the first time they speak for long enough, and for somebody who is only seen while others speak the
+ * first time they are seen. Never on the picture of somebody else. Seconds.
  */
 function labelTime(words: readonly { speaker?: string; start: number; end: number }[], name: string, length: number, total: number, isThere: (second: number) => boolean | null): { start: number; end: number } | null {
   const turns: { start: number; end: number }[] = [];
@@ -176,8 +177,8 @@ function labelTime(words: readonly { speaker?: string; start: number; end: numbe
     return { from, end: Math.min(total, Math.max(end, from + READ)) };
   });
   const least = Math.min(READ, length) - 1e-6;
-  const firstWhere = (fits: (second: number) => boolean) => {
-    for (const place of places) {
+  const firstWhere = (fits: (second: number) => boolean, among = places) => {
+    for (const place of among) {
       for (let { from } = place; from + least <= place.end;) {
         const last = Math.min(place.end, from + length);
         let to = from;
@@ -188,7 +189,8 @@ function labelTime(words: readonly { speaker?: string; start: number; end: numbe
     }
     return null;
   };
-  return firstWhere((second) => isThere(second) === true) ?? firstWhere((second) => isThere(second) !== false);
+  const seen = (second: number) => isThere(second) === true;
+  return firstWhere(seen) ?? firstWhere((second) => isThere(second) !== false) ?? firstWhere(seen, [{ from: AFTER, end: total }]);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -338,7 +340,7 @@ export const wordCommands = [
         const time = labelTime(words, name, input.seconds, ctx.seconds(sequenceDuration(ctx.seq)), isThere);
         if (!time) {
           const others = words.some((w) => w.speaker === name && isThere((w.start + w.end) / 2) === false);
-          ctx.note(`${name} got no label: they are never in the picture for long enough while they speak.${others ? ` If that is wrong, say whose face is whose ${ctx.actor === 'ai' ? 'with set_face' : 'in "Who is who"'}.` : ''}`);
+          ctx.note(`${name} got no label: they are never in the picture for long enough.${others ? ` If that is wrong, say whose face is whose ${ctx.actor === 'ai' ? 'with set_face' : 'in "Who is who"'}.` : ''}`);
           continue;
         }
         const person = personOf(ctx, name);

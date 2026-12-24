@@ -223,7 +223,7 @@ function tellVoice(ctx: CommandContext, seq: Sequence, clip: Clip, asset: Asset,
   const stale = Boolean(ctx.transcripts[asset.id]?.words.length) && wordsOver(seq, clip, seq.fps).some((w) => before && w.ref?.startsWith(`${before.id}:`));
   if (!end && !stale) return;
   const wrong = [end ? `"${asset.name}" is longer than its place, so its end is not heard: "${end.replace(/\p{P}+$/u, '')}".` : '', stale ? 'The captions there still run with the recording before.' : ''];
-  const way = ctx.actor === 'ai' ? 'respeak does this better for a line, and renew_ads with only "voices" for an ad.' : [end ? 'Make the clip longer.' : '', stale ? 'Make them again under Captions.' : ''].filter(Boolean).join(' ');
+  const way = ctx.actor === 'ai' ? 'swap_line does this better for a line that was recorded, respeak for one that is spoken anew, and renew_ads with only "voices" for an ad.' : '"Another line…" in the menu of the clip gives a line the time it needs, and its captions.';
   ctx.note([...wrong, way].filter(Boolean).join(' '));
 }
 
@@ -242,7 +242,8 @@ function inItsPlace(ctx: CommandContext, id: string, gone: ReadonlySet<string>):
 function replaceIn(ctx: CommandContext, seq: Sequence, { clip, track }: ClipLocation, asset: Asset, from: number): void {
   const before = ctx.project.assets[clip.assetId ?? ''];
   const seat = showInstead(ctx.project, seq, clip);
-  const whole = track.role === 'voice' && !unheardAfter(ctx, seq, clip);
+  const speaks = track.role === 'voice' || (!clip.audio.muted && wordsOver(seq, clip, seq.fps).some((w) => w.ref?.startsWith(`${clip.assetId}:`)));
+  const whole = speaks && !unheardAfter(ctx, seq, clip);
   const sound = track.kind === 'audio';
   if (!canReplace(asset, sound)) throw new CommandError(sound ? `"${asset.name}" has no sound.` : `"${asset.name}" cannot be seen, and "${track.name}" is a track for pictures.`);
   const kind = sound ? 'audio' : asset.kind === 'image' ? 'image' : 'video';

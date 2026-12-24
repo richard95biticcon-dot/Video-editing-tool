@@ -1,5 +1,5 @@
 /** Which columns a pattern shows already. Most people design the first version with the words and the picture of one of their rows. */
-import { pictureNamed, type Project } from '@cutroom/core';
+import { isSamePicture, pictureNamed, type Project } from '@cutroom/core';
 import type { Table } from '../../lib/table';
 
 export interface Seen {
@@ -21,12 +21,21 @@ const NAMES = /(^|\s)(product|item|article|name|title|produkt|artikel|bezeichnun
 const PRICES = /(^|\s)(price|preis|verkaufspreis|prix|precio|prezzo|preço|prijs|pris|cena)$/iu;
 const PRICE = /\p{Sc}\s?\d[\d.,]*\d|\p{Sc}\s?\d|\d[\d.,]*\s?\p{Sc}/gu;
 
+const literally = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+const [BEFORE, AFTER] = ['(?<![\\p{L}\\p{N}]|\\d[.,])', '(?![\\p{L}\\p{N}]|[.,]\\d)'];
+/** How a value stands in a text as a whole. */
+function standing(value: string): string {
+  const literal = literally(value);
+  const [, before = '', amount, after = ''] = /^(\p{Sc}\s?)?(\d[\d.,]*[.,]\d\d)(\s?\p{Sc})?$/u.exec(value) ?? [];
+  // With its cents an amount is one also without the currency: "3.49 a can" for "$3.49". Beside another currency it is another price.
+  if (amount) return before || after ? `(?<!\\p{Sc}\\s?)${BEFORE}(?:${literally(before)})?${literally(amount)}(?:${literally(after)})?${AFTER}(?!\\s?\\p{Sc})` : `${BEFORE}${literal}${AFTER}`;
+  // Any other bare number can be anything. Beside a currency or a percent sign it is what the column says.
+  return /^[\d.,\s]+$/.test(value) ? `(?<=\\p{Sc}\\s?)${literal}${AFTER}|${BEFORE}${literal}(?=\\s?[%\\p{Sc}])` : `${BEFORE}${literal}${AFTER}`;
+}
+
 /** A text with a column wherever a value stands in it as a whole: "€39" in "Only €39", and not in "€39.50". */
 function withColumn(text: string, value: string, column: string): string {
-  const literal = value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
-  const [before, after] = ['(?<![\\p{L}\\p{N}]|\\d[.,])', '(?![\\p{L}\\p{N}]|[.,]\\d)'];
-  // A bare number can be anything. Beside a currency or a percent sign it is what the column says.
-  const there = new RegExp(/^[\d.,\s]+$/.test(value) ? `(?<=\\p{Sc}\\s?)${literal}${after}|${before}${literal}(?=\\s?[%\\p{Sc}])` : `${before}${literal}${after}`, 'giu');
+  const there = new RegExp(standing(value), 'giu');
   return text.split(/(\{[^{}\n]{1,60}\})/).map((part) => (isField.test(part) ? part : part.replace(there, (found) => (capitals(found) && !capitals(value) ? found : `{${column}}`)))).join('');
 }
 
@@ -50,7 +59,8 @@ export function columnsSeen(lines: readonly { id: string; text: string }[], pict
       return filled === text ? [] : [[id, filled]];
     }));
     const pictures = new Map(pictureIds.flatMap((id) => {
-      const column = values.find(({ value }) => pictureNamed(assets, value)?.id === id)?.column;
+      // Mostly the pattern shows what was cut out of the photo that the table names.
+      const column = values.find(({ value }) => [pictureNamed(assets, value)].some((named) => named && isSamePicture(assets, named, assets[id]!)))?.column;
       return column ? [[id, column]] : [];
     }));
     const used = telling.filter((column) => [...pictures.values()].includes(column) || [...texts.values()].some((text) => text.includes(`{${column}}`)));

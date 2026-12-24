@@ -1,13 +1,15 @@
 /** The two studios' working documents: what is being sold, the angles, hooks and scripts, and the clip candidates. */
+import { isDraft, original } from 'immer';
 import { z } from 'zod';
 import { beatTimes, totalSeconds } from '../beatTimes';
 import { CAPTION_PRESETS } from '../captions';
 import { ASPECTS } from '../defaults';
 import { isSpokenInShot } from '../filmed';
+import { cutInUse, heardOn, saidFor, type Spoken } from '../fromCut';
 import { totalScore } from '../marketing/clips';
 import { reviewOf } from '../reviews';
-import { correctedWords, lineFrom, snapToSentences } from '../transcripts';
-import type { AdHook, AdScript, ClipCandidate, Project, ProofPoint, ScriptBeat, Transcript } from '../types';
+import { correctedWords, snapToSentences } from '../transcripts';
+import type { AdHook, AdScript, ClipCandidate, Project, ProofPoint, ScriptBeat } from '../types';
 import { listenerFirst, whoIsIn } from '../who';
 import { finishedClips } from './clipLook';
 import { command, CommandError, type CommandContext } from './define';
@@ -149,13 +151,13 @@ const merge = (target: object, fields: Record<string, unknown>) => {
 const ABOUT = { start: ['hook', 'standalone'], end: ['payoff'] };
 
 /** Before the ends of a moment move: what is said about it is about the words it began and ended with, so where others take their place that goes. */
-function follow(project: Project, c: ClipCandidate, to: Partial<Pick<ClipCandidate, 'start' | 'end'>>, said: Transcript): void {
+function follow(c: ClipCandidate, to: Partial<Pick<ClipCandidate, 'start' | 'end'>>, said: Spoken): void {
   const moved = (['start', 'end'] as const).filter((edge) => {
     const [from, until] = [Math.min(c[edge], to[edge] ?? c[edge]), Math.max(c[edge], to[edge] ?? c[edge])];
     return said.words.some((w) => (w.start + w.end) / 2 > from && (w.start + w.end) / 2 < until);
   });
   if (to.start !== undefined && to.start !== c.start) {
-    c.hookLine = lineFrom(project, said, to.start).slice(0, 500) || c.hookLine;
+    c.hookLine = said.line(to.start).slice(0, 500) || c.hookLine;
     // It would be heard twice in a row.
     if (c.opening && Math.abs(c.opening.start - to.start) < 0.05) c.opening = null;
   }
@@ -165,13 +167,17 @@ function follow(project: Project, c: ClipCandidate, to: Partial<Pick<ClipCandida
   c.warnings = [...new Set([...moved.map((edge) => `Its ${edge} was moved after this was written.`), ...c.warnings])].slice(0, 8);
 }
 
+/** What is said in a recording, read off the project as it was before the edit: these edits change moments, not words, and a draft is slow to read. */
+const saidIn = ({ project, transcripts }: CommandContext, assetId: string): Spoken | undefined => saidFor(isDraft(project) ? original(project)! : project, assetId, transcripts);
+
 /**
  * The AI chooses by the words and does not see whose face goes with the first ones, so the answer to it says so. It is no note, because a note pops up
  * when the studio lets the AI look for moments, and people have it beside the moment.
  */
 function firstFace(ctx: CommandContext, assetId: string): (moment: ClipCandidate) => { opensOn?: string } {
   const said = ctx.transcripts[assetId];
-  if (ctx.actor !== 'ai' || !said) return () => ({});
+  // On a finished cut another camera may be on.
+  if (ctx.actor !== 'ai' || !said || cutInUse(ctx.project)?.assetId === assetId) return () => ({});
   const [who, words] = [whoIsIn(ctx.project, assetId, ctx.transcripts), correctedWords(ctx.project, assetId, said.words)];
   return ({ start, end, opening }) => {
     const first = listenerFirst(who, words, opening ?? { start, end });
@@ -363,7 +369,9 @@ export const studioCommands = [
     name: 'set_clip_settings', title: 'Clip settings', group: 'clips',
     description: 'Chooses the long recording to clip from, a video or only sound, and the recipe applied to every clip made from it.',
     input: z.object({
-      step: z.enum(['source', 'moments', 'style', 'review']), sourceAssetId: z.string().nullable(), topic: text(1000),
+      step: z.enum(['source', 'moments', 'style', 'review']), sourceAssetId: z.string().nullable(),
+      fromCut: z.string().nullable().describe('A timeline that is a finished cut of it, such as an episode with several cameras: clips show what is on it, and what was cut out stays out. null: the recording as it is.'),
+      topic: text(1000),
       recipe: z.object({
         aspect: z.enum(['9:16', '1:1', '4:5', '16:9']), layout: z.enum(['follow', 'fill', 'blur', 'split', 'letterbox', 'screen']).describe('follow: whoever speaks fills the frame. split: two people above each other in every shot that shows both, and whoever is filmed alone fills the frame. screen: for a screen, game or slides with a small camera picture in it; the camera large above the screen. find_camera_picture has to know the recording first.'),
         both: z.boolean().describe('For the layout "follow": while two people talk at once or take quick turns, both are shown, one above the other. On unless it is false.'),
@@ -380,11 +388,22 @@ export const studioCommands = [
       }).partial(),
     }).partial(),
     run(ctx, { recipe, ...v }) {
+      const { clip: studio } = ctx.project;
       if (v.sourceAssetId) ctx.asset(v.sourceAssetId);
+      const cut = v.fromCut ? ctx.sequence(v.fromCut) : ctx.project.sequences[studio.fromCut ?? ''];
+      if (cut && v.fromCut !== null) {
+        const heard = heardOn(ctx.project, cut).map((h) => h.assetId);
+        if (v.fromCut && !heard.length) throw new CommandError(`Nobody is heard on "${cut.name}".`, 'Choose a timeline on which a recording is played.');
+        // Another recording was chosen, or another cut: both have to be about the same.
+        if (v.fromCut && !heard.includes(v.sourceAssetId ?? studio.sourceAssetId ?? '')) v.sourceAssetId = heard[0]!;
+        else if (!v.fromCut && v.sourceAssetId && !heard.includes(v.sourceAssetId)) delete studio.fromCut;
+      }
       const image = recipe?.backdropAssetId ? ctx.asset(recipe.backdropAssetId) : null;
       if (image && image.kind !== 'image') throw new CommandError(`"${image.name}" is not a picture.`, 'Choose an image to show with the sound.');
       const music = recipe?.musicAssetId ? ctx.asset(recipe.musicAssetId) : null;
       if (music && music.kind !== 'audio') throw new CommandError(`"${music.name}" is not a piece of music.`, 'Choose a sound file.');
+      // Whether a recording is shown as it is was said about the one there was.
+      if (v.sourceAssetId && v.sourceAssetId !== studio.sourceAssetId && v.fromCut === undefined && studio.fromCut === null) delete studio.fromCut;
       merge(ctx.project.clip, v);
       const { recipe: own } = ctx.project.clip;
       if (recipe) merge(own, { ...recipe, ...(recipe.camera ? { camera: { ...own.camera, ...recipe.camera } } : {}), ...(recipe.headlineLook ? { headlineLook: changeHeadline(ctx, own.headlineLook ?? {}, recipe.headlineLook) } : {}) });
@@ -411,14 +430,14 @@ export const studioCommands = [
       const asset = ctx.asset(input.assetId);
       const { clip } = ctx.project;
       if (input.replace) clip.candidates = clip.candidates.filter((c) => c.status === 'kept' || c.status === 'made');
+      const said = saidIn(ctx, asset.id);
       const added = input.candidates.flatMap((c) => {
         // Whoever suggested the times read them off a transcript, and rarely to the tenth of a second.
-        const said = ctx.transcripts[asset.id];
         const rough = said ? snapToSentences(said.words, c.start, c.end, said.reactions) : c;
         const start = Math.max(0, rough.start);
         const end = Math.min(asset.duration || rough.end, rough.end);
         if (end - start < 1) { ctx.note(`Skipped "${c.title}": shorter than a second.`); return []; }
-        const hookLine = c.hookLine || (said ? lineFrom(ctx.project, said, start).slice(0, 500) : '');
+        const hookLine = c.hookLine || (said?.line(start).slice(0, 500) ?? '');
         return [{ ...c, start, end, hookLine, id: ctx.newId('cnd'), assetId: asset.id, status: 'suggested' as const, sequenceId: null, origin: ctx.actor }];
       });
       clip.candidates.push(...added);
@@ -442,8 +461,8 @@ export const studioCommands = [
       const { duration = 0 } = ctx.project.assets[c.assetId] ?? {};
       if (v.end && duration) v.end = Math.min(v.end, duration);
       if ((v.end ?? c.end) <= (v.start ?? c.start)) throw new CommandError('The end must be after the start.');
-      const said = ctx.transcripts[c.assetId];
-      if (said) follow(ctx.project, c, v, said);
+      const said = v.start === undefined && v.end === undefined ? undefined : saidIn(ctx, c.assetId);
+      if (said) follow(c, v, said);
       const { headline } = v;
       if (headline?.trim()) for (const { id } of finishedClips(ctx.project, c)) within(ctx, id, () => followMoment(ctx, c.headline, headline));
       merge(c, v);

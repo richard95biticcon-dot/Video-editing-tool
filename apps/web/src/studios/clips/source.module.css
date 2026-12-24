@@ -33,6 +33,9 @@
   overflow: hidden auto;
   padding: 0 4px 8px;
 }
+.heading {
+  padding: 14px 6px 6px;
+}
 .files > footer {
   border-top: 1px solid var(--line);
 }

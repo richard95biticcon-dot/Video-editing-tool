@@ -2,25 +2,17 @@
 import { endingOf, type Asset } from '@cutroom/core';
 import { create } from 'zustand';
 import { attach } from '../ai/chat/text';
-import { ApiFailure, mediaUrl } from '../lib/api';
 import { picturesIn, readDoc, type Written } from '../lib/docs';
 import { plural } from '../lib/format';
 import { toast } from '../state/app';
 import { perProject } from '../state/perProject';
 import { importFiles } from '../state/uploads';
 import { askCopilot, showInLibrary } from '../state/view';
+import { bytesOf } from './bytes';
 
 export const useOpenDocument = create<{ assetId: string | null }>(() => ({ assetId: null }));
 perProject(useOpenDocument);
 export const openDocument = (assetId: string | null): void => useOpenDocument.setState({ assetId });
-
-/** Read anew each time: a document that is only linked may have been written on since, and even a long one takes less than a second. */
-export async function bytesOf(asset: Asset, signal?: AbortSignal): Promise<Uint8Array<ArrayBuffer>> {
-  const address = asset.status === 'ready' ? mediaUrl(asset, 'original') : null;
-  const response = address ? await fetch(address, signal ? { signal } : {}).catch((error: Error) => (error.name === 'AbortError' ? Promise.reject(error) : null)) : null;
-  if (!response?.ok) throw new ApiFailure('not_found', `"${asset.name}" is not there.`, asset.error ?? 'It may have been moved or deleted. Add it again.', response?.status ?? 0);
-  return new Uint8Array(await response.arrayBuffer());
-}
 
 export const wordsOf = async (asset: Asset, signal?: AbortSignal): Promise<Written> => readDoc(await bytesOf(asset, signal), asset.name, endingOf(asset));
 

@@ -1,5 +1,5 @@
 /** What can be exported, and the sums around it: size, stretch, file name, and how large the file will be. Nothing here touches the page. */
-import { ASPECTS, aspectOf, chaptersOf, ENDS_SENTENCE, exactFps, footprintOf, fpsRational, runCommand, secondsToFrames, sequenceDuration, SOUND_GROUPS, soundGroup, subtitleCues, toSrt, toVtt, type AiShare, type Cue, type ExportRequest, type Project, type Sequence, type Settings, type SoundGroup, type TimelineFormat, type Track, type Transcripts } from '@cutroom/core';
+import { ASPECTS, aspectOf, chaptersOf, ENDS_SENTENCE, exactFps, footprintOf, fpsRational, inShape, runCommand, secondsToFrames, sequenceDuration, SOUND_GROUPS, soundGroup, subtitleCues, toSrt, toVtt, type AiShare, type Cue, type ExportRequest, type Project, type Sequence, type Settings, type SoundGroup, type TimelineFormat, type Track, type Transcripts } from '@cutroom/core';
 import { differences } from '../lib/names';
 import { aiShare } from '../review/made';
 
@@ -282,6 +282,18 @@ const SHAPES = new RegExp(`(?<!\\d)(?:${Object.keys(ASPECTS).join('|')})(?!\\d)`
 const legal = (name: string): string =>
   name.replace(SHAPES, (shape) => shape.replace(':', 'x')).replace(/["?*<>]+/g, '').replace(/\s*[:|/\\]+\s+/g, ' - ').replace(/[:|/\\]+/g, '-').replace(/\s+/g, ' ').replace(/^[.\s-]+|[.\s]+$/g, '');
 
+const signsIn = (pattern: string): string[] => (/\s/.test(pattern.trim()) ? [] : (pattern.replace(/\{\w+\}/g, '').match(/[_-]/g) ?? []));
+/** What stands between the parts of a pattern. */
+export const jointOf = (pattern: string): string => signsIn(pattern)[0] ?? ' ';
+/** In a scheme such as BRSK_JAN_{sequence}_v1 the parts are told apart by its signs, so what fills one of them has to stay in one piece. */
+const fit = (pattern: string, part: string): string => (signsIn(pattern).length > 1 ? legal(part).replace(/[\s·-]+/g, '-') : part);
+
+/** The name for a pattern that says the shape itself: "B 4:5" is only "B" then. */
+function withoutShape(name: string, shape: string): string {
+  const rest = inShape(name, shape, '');
+  return rest === name ? name : rest.replace(/[\s_·.,()-]+$/, '') || name;
+}
+
 /** The server cuts off what is longer, a little further on. */
 const MOST_BYTES = 150;
 const bytes = (text: string): number => new TextEncoder().encode(text).length;
@@ -298,14 +310,15 @@ function within(name: string): string {
 /** Fills in "{sequence} {date}". A part that a video does not have goes together with the sign in front of it. */
 export function fileName(wish: string, { project, seq, settings, index, count, now }: NameFacts): string {
   const { width, height } = sizeOf(seq, settings.side);
+  const shape = aspectOf(seq.width, seq.height);
+  // The hook and the angle say nothing about a video that is no ad.
+  const pattern = !seq.variant && isPattern(wish) && !wish.includes('{sequence}') ? '{sequence}' : wish;
   const parts: Record<string, string> & Record<NamePart, string> = {
-    sequence: seq.name, project: project.name, shape: aspectOf(seq.width, seq.height).replace(':', 'x'), size: `${width}x${height}`,
+    sequence: pattern.includes('{shape}') ? withoutShape(seq.name, shape) : seq.name, project: project.name, shape: shape.replace(':', 'x'), size: `${width}x${height}`,
     date: [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-'), number: String(index).padStart(String(count).length, '0'),
     ...adParts(project, seq),
   };
-  // The hook and the angle say nothing about a video that is no ad.
-  const pattern = !seq.variant && isPattern(wish) && !wish.includes('{sequence}') ? '{sequence}' : wish;
-  const name = pattern.replace(/([\s_·.,-]*)\{(\w+)\}/g, (whole, sign: string, part: string) => (parts[part] === undefined ? whole : parts[part] && `${sign}${parts[part]}`));
+  const name = pattern.replace(/([\s_·.,-]*)\{(\w+)\}/g, (whole, sign: string, part: string) => (parts[part] === undefined ? whole : parts[part] && `${sign}${fit(pattern, parts[part])}`));
   return within(legal(pattern.startsWith('{') ? name.replace(/^[\s_·.,-]+/, '') : name)) || 'Untitled';
 }
 
@@ -313,14 +326,15 @@ export function fileName(wish: string, { project, seq, settings, index, count, n
 export function fileNames(pattern: string, sequences: readonly Sequence[], facts: Pick<NameFacts, 'project' | 'settings' | 'now'>): string[] {
   const wishes = sequences.map((seq, i) => fileName(pattern, { ...facts, seq, index: i + 1, count: sequences.length }));
   const taken = new Map<string, number>();
+  const joint = jointOf(pattern);
   return wishes.map((wish, i) => {
     const same = wishes.flatMap((w, n) => (w.toLowerCase() === wish.toLowerCase() ? [n] : []));
-    const own = differences(same.map((n) => sequences[n]!.name)).map(legal);
+    const own = differences(same.map((n) => sequences[n]!.name)).map((text) => fit(pattern, legal(text)));
     const telling = new Set(own).size > 1 && own.every((text) => text.length <= 40);
-    const name = telling ? `${wish} ${own[same.indexOf(i)]!}`.trim() : wish;
+    const name = telling ? [wish, own[same.indexOf(i)]].filter(Boolean).join(joint) : wish;
     const times = (taken.get(name.toLowerCase()) ?? 0) + 1;
     taken.set(name.toLowerCase(), times);
-    return times > 1 ? `${name} ${times}` : name;
+    return times > 1 ? `${name}${joint}${times}` : name;
   });
 }
 

@@ -17,6 +17,22 @@ const NOT_SPEECH: ReadonlySet<string> = new Set(['broll', 'product', 'cutout', '
 export const mayTalk = (asset: Asset): boolean => (asset.kind === 'video' || asset.kind === 'audio') && asset.hasAudio && (Boolean(asset.hasTranscript) || !NOT_SPEECH.has(asset.role ?? ''));
 export const hasPicture = (asset: Asset): boolean => asset.kind === 'image' || (asset.kind === 'video' && asset.duration > 0);
 
+/**
+ * These recordings and the others in their folders that have been read. The takes of one shoot belong together, also those of which nothing is on the
+ * timeline that is open.
+ */
+export function withTheirFolders(assets: Project['assets'], ids: readonly string[]): string[] {
+  const folders = new Set(ids.flatMap((id) => (assets[id] ? [assets[id].binId] : [])));
+  return [...new Set([...ids, ...Object.values(assets).filter((a) => folders.has(a.binId) && a.hasTranscript && mayTalk(a)).map((a) => a.id)])];
+}
+
+/** Whether an edit was about the list or a word in it. Undo must not reach past it, to things that the window with the list covers. */
+export const isAboutList = (patches: readonly { path: readonly (string | number)[] }[] | undefined): boolean => Boolean(patches?.length) && patches!.every(({ path }) => {
+  const [part] = path;
+  // A corrected word is corrected on the captions as well.
+  return part === 'paper' || part === 'updatedAt' || part === 'fixes' || (part === 'sequences' && (path.includes('caption') || (path.at(-1) === 'name' && patches!.some((p) => p.path[0] === 'fixes'))));
+});
+
 export function scriptOf(project: Project, assetId: string, transcripts: Transcripts): Script | null {
   const asset = project.assets[assetId];
   if (!asset) return null;
@@ -155,6 +171,8 @@ export interface Row {
   number: number;
   /** The words, and which of them are heard. Empty when the transcript has none there any more. */
   runs: Run[];
+  /** The numbers of its first and last word in the transcript. */
+  said?: { from: number; to: number };
   /** Only where somebody else goes on. */
   speaker?: string;
   /** What is heard of it. */
@@ -175,7 +193,8 @@ export function rowsOf(paper: readonly PaperLine[], scripts: readonly Script[], 
     const { speaker } = mine[0] ?? {};
     const changes = speaker !== undefined && speaker !== speaking;
     speaking = speaker;
-    return { line, number: ++number, runs: runsOf(mine, marksOf(mine, stretches)), ...(changes ? { speaker } : {}), seconds: stretches.reduce((sum, h) => sum + h.end - h.start, 0) };
+    const said = mine.length ? { said: { from: mine[0]!.index, to: mine.at(-1)!.index } } : {};
+    return { line, number: ++number, runs: runsOf(mine, marksOf(mine, stretches)), ...said, ...(changes ? { speaker } : {}), seconds: stretches.reduce((sum, h) => sum + h.end - h.start, 0) };
   });
 }
 

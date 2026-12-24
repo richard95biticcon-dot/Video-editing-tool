@@ -55,6 +55,22 @@ describe('decideShots', () => {
     expect(seen(decideShots(late.slice(0, 2), talk(['Anna', 0, 30]), { start: 0, end: 30 }, plain, middle))).toEqual(['ben', 'anna']);
   });
 
+  it('hides with another camera that a part of the talk is missing, for a while', () => {
+    const cut = (jumps: number[], turns = talk(['Anna', 0, 40]), views = VIEWS, rhythm = plain) => decideShots(views, turns, { start: 0, end: 40 }, rhythm, middle, jumps).map((s) => [s.assetId, s.start]);
+    expect(cut([10])).toEqual([['anna', 0], ['all', 10], ['anna', 13.5]]);
+    // Lines that are short change the picture at each of them. What lasts less than a second is too short for one of its own.
+    expect(cut([10, 13, 16, 19])).toEqual([['anna', 0], ['all', 10], ['anna', 13], ['all', 16], ['anna', 19]]);
+    expect(cut([10, 10.6])).toEqual([['anna', 0], ['all', 10.6], ['anna', 14.1]]);
+    // Somebody else begins there, so nothing goes on that could jump.
+    expect(cut([10], talk(['Anna', 0, 10], ['Ben', 10, 40]))).toEqual([['anna', 0], ['ben', 10]]);
+    // Everybody is in the picture: whoever speaks comes closer. Where nobody has a camera of their own, it stays.
+    expect(cut([10], talk(['Anna', 0, 40]), [VIEWS[2]!, view('late', ['Anna'], { start: 10 })])).toEqual([['all', 0], ['late', 10]]);
+    expect(cut([10], talk(['Cleo', 0, 40]))).toEqual([['all', 0]]);
+    expect(cut([10], undefined, VIEWS.slice(0, 2))).toEqual([['anna', 0]]);
+    // It counts as the wide view that comes now and then.
+    expect(cut([20], undefined, undefined, { shortest: 2, wideEvery: 15 }).map(([, at]) => at)).toEqual([0, 4.5, 20, 23.5]);
+  });
+
   it('never leaves a gap and never hurries, whatever is said', () => {
     for (let seed = 1; seed <= 200; seed++) {
       const random = seeded(seed);
@@ -110,6 +126,22 @@ describe('who speaks', () => {
     const heard = turnsByMouths([{ who: 'left', faces: track(0, 10, 0), at: 0, pace: 1 }, { who: 'right', faces: track(10, 30, 3), at: 3, pace: 1 }], { start: 0, end: 25 });
     expect(heard.map((t) => t.who)).toEqual(['left', 'right']);
     expect(Math.abs(heard[1]!.start - 10)).toBeLessThan(1);
+  });
+
+  it('by a mouth under a beard as well, and never by a smile', () => {
+    const turns: [number, number, string][] = [[0, 14, 'Ben'], [14, 30, 'Anna'], [30, 34, 'Ben'], [34, 58, 'Anna'], [58, 64, 'Ben'], [64, 100, 'Anna']];
+    const random = seeded(7);
+    // While somebody talks their mouth opens and closes, Ben's by a quarter of Anna's. Cleo listens, trembles and smiles now and then.
+    const moves = (who: string, reach: number) => ({
+      interval: 0.2, samples: Array.from({ length: 500 }, (_, i) => {
+        const [talks, smiles] = [turns.some(([from, to, name]) => name === who && i * 0.2 >= from && i * 0.2 < to), i % 100 < 6 && who === 'Cleo'];
+        return [{ x: 0.5, y: 0.5, w: 0.2, h: 0.3, talk: talks ? random() * reach : smiles ? 0.12 : random() * 0.02 }];
+      }),
+    });
+    const cameras = [['Anna', 0.3], ['Ben', 0.075], ['Cleo', 0]] as const;
+    const heard = turnsByMouths(cameras.map(([who, reach]) => ({ who, faces: moves(who, reach), at: 0, pace: 1 })), { start: 0, end: 100 });
+    expect(heard.map((t) => t.who)).toEqual(turns.map(([, , who]) => who));
+    heard.forEach((t, i) => expect(Math.abs(t.start - turns[i]![0])).toBeLessThan(1));
   });
 });
 

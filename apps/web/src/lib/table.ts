@@ -37,6 +37,9 @@ export function readTable(text: string): Table {
 /** The endings of files that can hold a table, for choosing one. */
 export const TABLES = '.csv,.tsv,.txt,.xlsx,text/csv';
 
+/** Whether a document is a table. A plain text can hold one, but mostly it is a letter. */
+export const isTable = (name: string): boolean => /\.(csv|tsv|xlsx)$/i.test(name);
+
 export const isBook = (bytes: Uint8Array): boolean => bytes[0] === 0x50 && bytes[1] === 0x4b;
 
 /** The text of a file, for an Excel file what a CSV file of it would hold. */

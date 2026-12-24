@@ -1,6 +1,6 @@
 import { fieldsOf, findClip, makeAsset, makeProject, READY_SCENES, runCommand, type Project } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
-import { bestFrame, columnsOf, fillRow, matchFields, missingPictures, rowNames } from './rows';
+import { bestFrame, colorColumns, columnsOf, fillRow, matchFields, missingPictures, rowNames, uncutPictures } from './rows';
 
 /** An ad with "Only {price}", the name of the product from 1 to 3 s, and a picture that comes from the column "Photo". */
 function ad(): Project {
@@ -81,6 +81,24 @@ describe('a row on paper', () => {
   it('lists the pictures that have to be loaded first', () => {
     const rows = [{ Photo: 'halden-24.jpg' }, { Photo: 'x.jpg' }, { Photo: 'x.jpg' }, { Photo: '' }, { Photo: 'https://shop.com/28.jpg' }];
     expect(missingPictures(project, rows, matches)).toEqual({ files: ['x.jpg'], addresses: ['https://shop.com/28.jpg'] });
+  });
+
+  it('lists the photos that would bring their background along', () => {
+    const rows = [{ Photo: 'halden-24.jpg' }, { Photo: 'halden-24' }, { Photo: 'pan.png' }, { Photo: 'x.jpg' }];
+    // The pattern shows a photo itself.
+    expect(uncutPictures(project, seq, rows, matches)).toEqual([]);
+    const made = { provider: 'local', model: 'local/flat-background', capability: 'remove-background', prompt: '', costUsd: 0 };
+    const free = (id: string, of: string) => makeAsset({ id, kind: 'image', name: `${id}.png`, width: 800, height: 800, hasAlpha: true, ai: { ...made, sourceAssetIds: [of] } });
+    const assets = { ...project.assets, pan_free: free('pan_free', 'ast_pan') };
+    const { project: shown } = runCommand({ ...project, assets }, 'replace_media', { clipIds: seq.tracks.flatMap((t) => t.clips).filter((c) => c.kind === 'image').map((c) => c.id), assetId: 'pan_free' });
+    expect(uncutPictures(shown, seqOf(shown), rows, matches).map((a) => a.id)).toEqual(['ast_24']);
+    const done = { ...shown, assets: { ...assets, free_24: free('free_24', 'ast_24') } };
+    expect(uncutPictures(done, seqOf(done), rows, matches)).toEqual([]);
+  });
+
+  it('knows a column of colours by all its cells', () => {
+    const rows = [{ Colour: '#1F3A34', Code: '123456', Note: '#fff' }, { Colour: '#c93', Code: '', Note: 'white' }, { Colour: '', Code: '', Note: '' }];
+    expect(colorColumns(['Colour', 'Code', 'Note', 'Nothing'], rows)).toEqual(['Colour']);
   });
 
   it('is looked at where most of what the table fills can be seen', () => {

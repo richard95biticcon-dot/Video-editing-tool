@@ -1,7 +1,7 @@
 import { readCells } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
 import { pastedSheet, readSheet } from '../lib/table';
-import { likeFirst, naming, newRows, patternOf, pausedFor, tooLong, type How, type NewAd } from './pattern';
+import { likeFirst, naming, newRows, patternOf, pausedFor, retagged, tooLong, type How, type NewAd } from './pattern';
 
 const META = [
   ['Campaign ID', 'Campaign Name', 'Campaign Status', 'Ad Set ID', 'Ad Set Run Status', 'Ad Set Name', 'Ad Set Daily Budget', 'Ad ID', 'Ad Status', 'Preview Link', 'Ad Name', 'Title', 'Body', 'Link', 'URL Tags', 'Video Thumbnail URL', 'Video ID', 'Video File Name', 'Call to Action'],
@@ -52,7 +52,7 @@ describe('a new row', () => {
   it('has the campaign, budget and button of the pattern, and its own name, texts and video', () => {
     expect(filled(META)).toEqual({
       'Campaign ID': 'cg:1', 'Campaign Name': 'Bottles', 'Campaign Status': 'ACTIVE', 'Ad Set ID': 'c:2', 'Ad Set Run Status': 'ACTIVE', 'Ad Set Name': 'Women 25-44', 'Ad Set Daily Budget': '25',
-      'Ad ID': '', 'Ad Status': 'PAUSED', 'Preview Link': '', 'Ad Name': 'Halden H2 · 9:16', Title: 'Fits every bag', Body: 'Carry it anywhere.', Link: 'https://halden.example', 'URL Tags': 'utm_content=halden+h1',
+      'Ad ID': '', 'Ad Status': 'PAUSED', 'Preview Link': '', 'Ad Name': 'Halden H2 · 9:16', Title: 'Fits every bag', Body: 'Carry it anywhere.', Link: 'https://halden.example', 'URL Tags': 'utm_content=halden+h2+%C2%B7+9%3A16',
       'Video Thumbnail URL': '', 'Video ID': '', 'Video File Name': 'Halden H2 9x16.mp4', 'Call to Action': 'SHOP_NOW',
     });
   });
@@ -75,11 +75,25 @@ describe('a new row', () => {
 
   it('names what else holds the name of the old ad, and what is too long', () => {
     const tagged = (tags: string) => naming(patternOf(META), META[1]!.map((cell, i) => (META[0]![i] === 'URL Tags' ? tags : cell)));
-    expect(['utm_content=halden+h1', 'c=Halden%20H1%209%3A16', 'x=halden_h1&y=100%'].map(tagged)).toEqual([['URL Tags'], ['URL Tags'], ['URL Tags']]);
-    expect(tagged('utm_content=halden+h12')).toEqual([]);
+    expect(['utm_content=halden+h1', 'c=Halden%20H1%209%3A16', 'x=halden_h1&y=100%'].map(tagged)).toEqual([1, 2, 3].map(() => ({ changed: ['URL Tags'], left: [] })));
+    expect(tagged('utm_content=halden+h12')).toEqual({ changed: [], left: [] });
+    // It may be the address of a page, or a note.
+    expect(tagged('Halden H1, first round').left).toEqual(['URL Tags']);
     const place = { id: 'facebook', name: 'Meta ads', title: 10, most: 100, fields: { title: 'Headline', text: 'Primary text' } };
     expect(tooLong(AD, place)).toEqual(['Headline is 4 letters longer than the 10 there is room for']);
     expect(tooLong(AD, undefined)).toEqual([]);
+  });
+
+  it('counts the visits of the new ad under its own name, written as the old one was', () => {
+    const now = (cell: string, name = 'Halden H2') => retagged(cell, 'Halden H1', name);
+    expect(now('utm_source=fb&utm_content=Halden+H1&utm_term=x')).toBe('utm_source=fb&utm_content=Halden+H2&utm_term=x');
+    expect(now('c=Halden%20H1%209%3A16')).toBe('c=Halden%20H2%209%3A16');
+    expect(now('x=halden_h1&y=100%')).toBe('x=halden_h2&y=100%');
+    expect(now('utm_content=Halden+H1', 'HAL_JAN_B_9x16_v2')).toBe('utm_content=HAL_JAN_B_9x16_v2');
+    // The page that the ad leads to stays where it is.
+    expect(now('https://halden.example/halden-h1?utm_content=halden-h1')).toBe('https://halden.example/halden-h1?utm_content=halden-h2');
+    for (const other of ['https://halden.example/halden-h1', 'utm_content=halden+h12', 'utm_content={{ad.name}}', 'Halden H1', '']) expect(now(other)).toBeNull();
+    expect(retagged('utm_content=Gr%C3%B6%C3%9Fe', 'Größe', 'Farbe')).toBe('utm_content=Farbe');
   });
 
   it('pauses in the letters of the account, and leaves words alone that it does not know', () => {

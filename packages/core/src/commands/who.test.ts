@@ -177,11 +177,21 @@ describe('name labels', () => {
   it('never stand on the picture of somebody else', () => {
     const e = asked();
     expect(labelled(e)).toEqual([['Tom', 0.4]]);
-    expect(e.lastNotes).toEqual(['Maya got no label: they are never in the picture for long enough while they speak. If that is wrong, say whose face is whose in "Who is who".']);
+    expect(e.lastNotes).toEqual(['Maya got no label: they are never in the picture for long enough. If that is wrong, say whose face is whose in "Who is who".']);
     // Nor on that of a person who only listens.
     const other = asked();
     say(other, null, { at: 25, x: 0.59, y: 0.45 });
     expect(labelled(other)).toEqual([]);
+  });
+
+  it('come with the first picture of somebody who is only seen while others speak', () => {
+    const e = asked();
+    e.run('set_speaker', { words: [{ assetId: 'ast_talk', from: 60, to: 79 }], name: 'Tom' });
+    e.run('add_clip', { assetId: 'ast_talk', from: 30, to: 40, mode: 'append', fit: 'cover' });
+    say(e, 'Tom', { at: 25, x: 0.59, y: 0.45 });
+    say(e, 'Maya', { at: 35, x: 0.43, y: 0.45 });
+    expect(labelled(e)).toEqual([['Tom', 0.4], ['Maya', 10.2]]);
+    expect(e.lastNotes).toEqual([]);
   });
 
   it('come where nobody knows who is seen rather than where others are', () => {
@@ -202,7 +212,7 @@ describe('name labels', () => {
     e.project = { ...e.project, assets: { ...e.project.assets, ast_talk: { ...e.project.assets.ast_talk!, faces: undefined } } };
     add(e, 20, 30);
     expect(labelled(e)).toEqual([['Tom', 0.4]]);
-    expect(e.lastNotes).toEqual(['Maya got no label: they are never in the picture for long enough while they speak.']);
+    expect(e.lastNotes).toEqual(['Maya got no label: they are never in the picture for long enough.']);
   });
 });
 

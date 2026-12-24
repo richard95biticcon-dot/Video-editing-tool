@@ -1,7 +1,7 @@
 /** Reading a product page, a brief, or text pasted from one, and showing what it says before anything is used. */
 import { emptyBrand, fontsOf, type Asset, type ProductPage } from '@cutroom/core';
 import { create } from 'zustand';
-import { refuses, teach } from '../../brandkit/lessons';
+import { refuses, teachAll } from '../../brandkit/lessons';
 import { brandOfShop, newToKit, type ShopBrand } from '../../brandkit/shop';
 import { giveToCopilot, picturesOf, wordsOf } from '../../documents/store';
 import { api, type ApiFailure } from '../../lib/api';
@@ -187,16 +187,18 @@ export async function takeFound(answers: Answers): Promise<void> {
   const avoid = agreed('avoid');
   const kit = { ...(shop?.on ? shop.kit : {}), ...(tone ? { tone } : {}), ...(avoid.length ? { avoid: [...getProject().brand.avoid, ...avoid] } : {}) };
   const hooks = agreed('hook').map((verbal) => ({ verbal }));
+  let taught = Promise.resolve();
   runTogether('Take over what was read', (o) => {
     if (next.name && isUnnamed()) run('rename_project', { name: next.name }, o);
     if (Object.keys(next).length) run('set_product', next, o);
     if (Object.keys(kit).length) run('set_brand', kit, o);
     if (shop?.on && shop.captions) run('set_usual_captions', { where: ['brand'], preset: shop.captions.preset, style: shop.captions.style }, o);
     if (hooks.length) run('add_hooks', { hooks }, o);
+    taught = teachAll(agreed('rule'), o);
   });
   const [pattern] = agreed('names');
   if (pattern) useChoice.setState({ pattern });
-  for (const rule of agreed('rule')) if (!refuses(rule)) await teach(rule).catch(showError);
+  await taught.catch(showError);
   const wanted = pictures.filter((p) => p.on);
   closeReading();
   if (!wanted.length) {

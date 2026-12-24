@@ -8,7 +8,7 @@ import type { Asset, Clip, ClipCandidate, FaceTrack, Project } from './types';
 export const clipSource = (clip: Clip, fps: number): Range => ({ start: clip.sourceIn, end: clip.sourceIn + sourceSpan(clip, fps) });
 
 /** A stretch with some seconds before and after it, but nothing of another shot that would only flash up there. */
-const withRoom = ({ start, end }: Range, before: number, after: number, scenes: readonly number[]): Range => ({
+export const withRoom = ({ start, end }: Range, before: number, after: number, scenes: readonly number[]): Range => ({
   start: scenes.findLast((at) => at > start - before && at <= start + SLIP) ?? start - before,
   end: scenes.find((at) => at >= end - SLIP && at < end + after) ?? end + after,
 });

@@ -1,7 +1,6 @@
 import { aspectOf, exactFps, sequenceDuration, type ClipCandidate, type Sequence } from '@cutroom/core';
 import { Clapperboard } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { Thumb } from '../../kit';
 import { clock, plural } from '../../lib/format';
 import { listen } from '../../lib/shortcuts';
 import { ReviewSummary } from '../../review';
@@ -10,6 +9,7 @@ import { Button, Empty, Segmented } from '../../ui';
 import { openTimeline, useVisit } from '../visit';
 import { AppButtons, APPS, type AppId } from './AppButtons';
 import { ClipPanel, openInEditor } from './ClipPanel';
+import { PictureAt } from './Film';
 import { madeClips } from './made';
 import { usePicture } from './pictures';
 import css from './review.module.css';
@@ -76,7 +76,7 @@ function Card({ number, moment, seq, open }: { number: number; moment: ClipCandi
   const picture = usePicture(seq);
   return (
     <button type="button" className={css.card} aria-current={open || undefined} onClick={() => openTimeline(seq.id)}>
-      <span className={css.picture}>{picture ? <img src={picture} alt="" /> : asset && <Thumb asset={asset} at={moment.start + 1} scrub={false} badge={false} />}</span>
+      <span className={css.picture}>{picture ? <img src={picture} alt="" /> : asset && <PictureAt asset={asset} at={moment.start + 1} />}</span>
       <span className={css.about}>
         <b title={seq.name}>{number}. {seq.name}</b>
         <small>{clock(secondsOf(seq))}, {aspectOf(seq.width, seq.height)}</small>

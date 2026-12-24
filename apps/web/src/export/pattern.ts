@@ -114,13 +114,38 @@ export interface How {
   link: string;
 }
 
+/** The name of the ad that is copied. A name as short as "H1" stands in anything, so nothing is looked for then. */
+const oldName = ({ parts }: Pattern, like: readonly string[] | null): string => (parts.name !== null && plain(like?.[parts.name]).length > 4 ? like![parts.name]! : '');
+
+/**
+ * Puts the new name where the tags that count visits hold the old one, written in the same way: "halden+h1" becomes "halden+h2". Of an address only what
+ * stands behind its "?" counts, because the rest is a page that exists. Null when it is not in there.
+ */
+export function retagged(cell: string, old: string, name: string): string | null {
+  const from = /^https?:/i.test(cell) ? cell.indexOf('?') + 1 || cell.length : 0;
+  const words = old.match(/[\p{L}\p{N}]+/gu);
+  if (!words || !/^\S*=\S*$/.test(cell.slice(from))) return null;
+  const there = new RegExp(`(?<=^|[^\\p{L}\\p{N}]|%[\\da-f]{2})${words.map((w) => `(?:${w}|${encodeURIComponent(w)})`).join('((?:%[\\da-f]{2}|[^\\p{L}\\p{N}&=])+)')}(?![\\p{L}\\p{N}])`, 'giu');
+  const tags = cell.slice(from).replace(there, (was: string, joint: unknown) => {
+    const next = was === was.toLowerCase() && old !== old.toLowerCase() ? name.toLowerCase() : name;
+    return encodeURIComponent(next).replaceAll('%20', words.length > 1 && /^[+_-]$/.test(String(joint)) ? String(joint) : '%20');
+  });
+  return tags === cell.slice(from) ? null : cell.slice(0, from) + tags;
+}
+
 /** What each new row says that differs from the row it is a copy of. A text that is missing stays the one of the pattern. */
-export function newRows({ parts, own, campaign, group, status }: Pattern, like: readonly string[] | null, { into, link, paused, ...names }: How, ads: readonly NewAd[]): Map<number, string>[] {
+export function newRows(pattern: Pattern, like: readonly string[] | null, { into, link, paused, ...names }: How, ads: readonly NewAd[]): Map<number, string>[] {
+  const { parts, own, campaign, group, status } = pattern;
   const ending = !like || parts.video === null || !like[parts.video] || /\.\w{2,4}$/.test(like[parts.video]!);
   const stop = status !== null && paused ? pausedFor(like?.[status]) : null;
+  const old = oldName(pattern, like);
   return ads.map((ad) => {
     const cells = new Map<number, string>();
     const put = (column: number | null, text: string) => void (column !== null && cells.set(column, text));
+    for (const [column, cell] of like?.entries() ?? []) {
+      const tags = old && retagged(cell, old, ad.name);
+      if (tags) put(column, tags);
+    }
     for (const column of own) if (like?.[column]) put(column, '');
     if (into !== 'same') {
       put(group.id, '');
@@ -141,12 +166,13 @@ export function newRows({ parts, own, campaign, group, status }: Pattern, like: 
   });
 }
 
-/** Other columns in which the old ad is named, such as what is added to the address to count visits. */
-export function naming({ columns, parts, own }: Pattern, like: readonly string[] | null): string[] {
-  const name = plain(parts.name === null ? '' : like?.[parts.name]);
-  // A name as short as "H1" stands in anything.
-  if (name.length < 5) return [];
-  return columns.filter((_, i) => i !== parts.name && i !== parts.video && !own.includes(i) && ` ${plain(unescaped(like![i]))} `.includes(` ${name} `));
+/** Other columns in which the old ad is named: those where each new row says the name of its own ad, and those that a person has to look at. */
+export function naming(pattern: Pattern, like: readonly string[] | null): { changed: string[]; left: string[] } {
+  const { columns, parts, own } = pattern;
+  const name = oldName(pattern, like);
+  const named = name ? columns.flatMap((_, i) => (i !== parts.name && i !== parts.video && !own.includes(i) && ` ${plain(unescaped(like![i]))} `.includes(` ${plain(name)} `) ? [i] : [])) : [];
+  const changes = (i: number) => retagged(like![i]!, name, 'another') !== null;
+  return { changed: named.filter(changes).map((i) => columns[i]!), left: named.filter((i) => !changes(i)).map((i) => columns[i]!) };
 }
 
 /** "Winter%20H1" and "Winter+H1" as they were typed. */

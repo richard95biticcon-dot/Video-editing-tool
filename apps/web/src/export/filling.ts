@@ -88,8 +88,8 @@ export interface AccountForm extends Omit<Filling, 'picks' | 'place'> {
   toggle: (jobId: string) => void;
   /** What the new campaign or ad set is called when nobody names it. */
   usualName: string;
-  /** Columns that still hold the name of the old ad. */
-  naming: string[];
+  /** Columns with the name of the old ad: where the new one takes its place, and where it stays. */
+  naming: ReturnType<typeof naming>;
   /** Why it cannot be saved yet. */
   stop: string | null;
   start: () => void;
@@ -116,7 +116,7 @@ export function useAccountForm(videos: readonly PageChoice[] | undefined): Accou
     ...state, take, change, place, rows, chosen, start, usualName: project.name,
     setPart: (part, column) => brought && change({ brought: { ...brought, pattern: { ...brought.pattern, parts: { ...brought.pattern.parts, [part]: column } } } }),
     toggle: (jobId) => change({ picks: picks.includes(jobId) ? picks.filter((id) => id !== jobId) : [...picks, jobId] }),
-    naming: brought ? naming(brought.pattern, copied) : [],
+    naming: brought ? naming(brought.pattern, copied) : { changed: [], left: [] },
     stop: !brought ? 'Bring the sheet of your ad account first.' : brought.pattern.parts.name === null ? 'Choose the column with the name of the ad.' : !chosen.length ? 'Tick at least one video.' : null,
   };
 }

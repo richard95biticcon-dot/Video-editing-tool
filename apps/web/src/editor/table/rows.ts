@@ -1,5 +1,5 @@
 /** What a table does to a timeline, row by row, before anything is made. Everything here works on copies. */
-import { clipEnd, CommandError, fieldKey, isAddress, pictureNamed, runCommand, type Clip, type Field, type Project, type Sequence } from '@cutroom/core';
+import { clipEnd, CommandError, fieldKey, isAddress, isColor, pictureLike, pictureNamed, picturesOn, runCommand, type Asset, type Clip, type Field, type Project, type Sequence } from '@cutroom/core';
 import { shortNames } from '../../lib/names';
 
 type Cells = Record<string, string>;
@@ -68,6 +68,19 @@ export function missingPictures({ assets }: Pick<Project, 'assets'>, rows: reado
   const missing = [...new Set(wanted)].filter((value) => value && !pictureNamed(assets, value));
   return { files: missing.filter((v) => !isAddress(v)), addresses: missing.filter(isAddress) };
 }
+
+/** Photos of the table that would bring their background along, where the pattern shows something that was cut out. */
+export function uncutPictures({ assets, sequences }: Pick<Project, 'assets' | 'sequences'>, seq: Sequence, rows: readonly Cells[], matches: readonly Match[]): Asset[] {
+  const free = seq.tracks.flatMap((t) => t.clips).flatMap((clip) => picturesOn({ sequences }, clip)).filter((c) => c.column && assets[c.assetId ?? '']?.hasAlpha);
+  const wanted = free.flatMap(({ assetId, column }) => {
+    const from = matches.find(({ field }) => field.kind === 'picture' && fieldKey(field.name) === fieldKey(column!))?.column;
+    return from ? rows.flatMap((r) => [pictureNamed(assets, r[from] ?? '')].flatMap((named) => (named ? [pictureLike(assets, assets[assetId!], named)] : []))) : [];
+  });
+  return [...new Set(wanted)].filter((a) => !a.hasAlpha);
+}
+
+/** Columns that hold nothing but colours. */
+export const colorColumns = (columns: readonly string[], rows: readonly Cells[]): string[] => columns.filter((c) => rows.some((r) => r[c]) && rows.every((r) => !r[c] || isColor(r[c])));
 
 /** The frame that shows the most of what the table fills: the middle of a clip, when nothing moves in or out. On a scene one thing comes after the other, and all of it is there later. */
 export function bestFrame({ tracks }: Pick<Sequence, 'tracks'>, fields: readonly Field[]): number {

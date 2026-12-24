@@ -16,7 +16,7 @@ export interface Stretch {
 }
 
 /** Opened, and which letters are marked in it: those of the word that was clicked twice. */
-export type Fixing = { mark?: readonly [number, number] } | null;
+export type Fixing = { mark?: readonly [number, number] | undefined } | null;
 
 /** The pencil beside a line, and the line to write over. */
 export function Fix({ line, fixing, onFixing, className }: { line: Stretch; fixing: Fixing; onFixing: (fixing: Fixing) => void; className?: string | undefined }) {

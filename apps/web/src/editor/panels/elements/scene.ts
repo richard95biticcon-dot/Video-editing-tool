@@ -5,24 +5,30 @@ import { bottle, person, place } from '../samples';
 import { RATE, sceneOf, stillAsset, type Still } from '../stage';
 import type { Act, Element } from './build';
 
+export interface Logo { asset: Asset; still: OffscreenCanvas }
+
 export interface Look {
   brand: BrandKit;
   product: Product;
   width: number;
   height: number;
-  logo: OffscreenCanvas | null;
+  logo: Logo | null;
+  /** Its other version, for cards on which the first cannot be seen. */
+  other: Logo | null;
   /** The project's own fonts, which the brand may use. */
   fonts: Record<string, Asset>;
 }
 
 const PAGE = '#efece4';
 
-export function elementScene(element: Element, { brand, product, width, height, logo, fonts }: Look, over: 'picture' | 'nothing'): Shown {
-  const stills: Record<string, Still> = { before: place(), after: person(), product: bottle(), ...(logo ? { logo } : {}) };
+export function elementScene(element: Element, { brand, product, width, height, logo, other, fonts }: Look, over: 'picture' | 'nothing'): Shown {
+  const logos = [logo, other].filter((one) => one !== null);
+  const stills: Record<string, Still> = { before: place(), after: person(), product: bottle(), ...Object.fromEntries(logos.map(({ asset, still }) => [asset.id, still])) };
   const made = sceneOf([], stills, { sequence: { width, height, background: element.page ? PAGE : (element.ground ?? '#1b1c20') } });
   const voice = makeAsset({ id: 'voice', kind: 'audio', name: 'voice', duration: element.seconds, hasAudio: true });
-  const assets = { ...fonts, voice, ...Object.fromEntries(Object.entries(stills).map(([id, still]) => [id, { ...stillAsset(id, still), hasAlpha: id === 'product' }])) };
-  let project: Project = { ...made.project, assets, brand: { ...brand, logoAssetId: logo ? 'logo' : null }, ad: { ...made.project.ad, product: { ...product, imageAssetIds: ['product'] } } };
+  const drawn = Object.entries(stills).map(([id, still]): [string, Asset] => [id, { ...stillAsset(id, still), hasAlpha: id === 'product' }]);
+  const assets = { ...fonts, voice, ...Object.fromEntries([...drawn, ...logos.map(({ asset }): [string, Asset] => [asset.id, asset])]) };
+  let project: Project = { ...made.project, assets, brand: { ...brand, logoAssetId: logo?.asset.id ?? null }, ad: { ...made.project.ad, product: { ...product, imageAssetIds: ['product'] } } };
   const act: Act = <N extends CommandName>(name: N, input: CommandInput<N>) => {
     const result = runCommand(project, name, input);
     project = result.project;

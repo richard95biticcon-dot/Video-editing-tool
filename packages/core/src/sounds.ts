@@ -28,6 +28,9 @@ export function talks(track: Pick<Track, 'role'>, asset: Asset | undefined): boo
   return track.role === 'voice' || track.role === 'main';
 }
 
+/** Music or an effect, and nobody has found words in it: nothing that could be worth listening through. */
+export const isBacking = ({ role, hasTranscript }: Pick<Asset, 'role' | 'hasTranscript'>): boolean => (role === 'music' || role === 'sfx') && !hasTranscript;
+
 export const SOUND_GROUPS = ['voice', 'music', 'effects'] as const;
 export type SoundGroup = (typeof SOUND_GROUPS)[number];
 

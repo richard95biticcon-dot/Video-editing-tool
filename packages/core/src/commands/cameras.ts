@@ -4,6 +4,7 @@ import type { Match } from '../align';
 import { frameLike } from '../cameras';
 import { isKeptClosed } from '../closed';
 import { makeClip, makeSequence, numbered } from '../defaults';
+import { shotsBeside } from '../besides';
 import { GLIMPSE } from '../glimpses';
 import { pictureSize, showInstead, standsAlone } from '../splitScreen';
 import { exactFps } from '../time';
@@ -82,6 +83,37 @@ function keepSound(ctx: CommandContext, clip: Clip): void {
 }
 
 const listed = (names: string[]): string => (names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : (names[0] ?? ''));
+
+/**
+ * Gives pieces of a sound recorder the pictures of the cameras that ran beside it: whoever speaks, shot after shot on the main track, each linked to its
+ * piece of the sound. Other sounds stay without one. `middle` are the pictures that show their middle, because nobody has looked for faces in them yet.
+ */
+export function filmSounds(ctx: CommandContext, clipIds: readonly string[]): { pictures: Clip[]; middle: Clip[] } {
+  const rate = exactFps(ctx.fps);
+  const main = ctx.seq.tracks.find((t) => t.role === 'main')!;
+  const played = clipIds.map((id) => ctx.clip(id).clip).map((c) => ({ assetId: c.assetId!, from: c.sourceIn, start: c.start / rate, end: clipEnd(c) / rate }));
+  const shots = shotsBeside(ctx.project, ctx.transcripts, played).map(({ assetId, start, end }) => ({ camera: ctx.asset(assetId), start: Math.round(start * rate), end: Math.round(end * rate) }));
+  const laid: string[] = [];
+  for (const id of clipIds) {
+    const { clip, track } = ctx.clip(id);
+    let sound: Clip | null = clip;
+    for (const { camera, start, end } of shots) {
+      if (!sound || end <= sound.start || start >= clipEnd(sound)) continue;
+      const rest: Clip | null = splitClip(track, sound, end, ctx.fps, ctx.clipId);
+      const like = makeClip('video', { id: ctx.clipId(), name: camera.name, assetId: camera.id, start: sound.start, duration: 1, origin: ctx.actor });
+      const picture = alongside(sound, like, knownMatch(ctx.project, sound.assetId!, camera.id)!, camera.duration, ctx.fps);
+      if (picture) {
+        picture.audio.muted = true;
+        picture.linkId = sound.linkId = ctx.newId('lnk');
+        insertClip(main, onPicture(picture, camera));
+        laid.push(picture.id);
+      }
+      sound = rest;
+    }
+  }
+  const pictures = laid.map((id) => ctx.clip(id).clip);
+  return { pictures, middle: frameOthers(ctx, pictures, new Set(laid)) };
+}
 
 export const cameraCommands = [
   command({

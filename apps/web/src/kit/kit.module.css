@@ -516,6 +516,18 @@
   font-weight: 600;
   color: var(--text);
 }
+.own {
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.own button {
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .table textarea {
   width: 100%;
   font-family: var(--mono);

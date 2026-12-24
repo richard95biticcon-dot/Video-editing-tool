@@ -1,4 +1,5 @@
-/** Filling a timeline from a table: the {fields} in its texts, the pictures that change, and what a row puts in their place. */
+/** Filling a timeline from a table: the {fields} in its texts, the pictures and colours that change, and what a row puts in their place. */
+import { originOf } from './alternates';
 import { wordsText } from './captions';
 import { cardTexts } from './cards';
 import { picturesOn, textsOn } from './readyScenes';
@@ -14,9 +15,20 @@ const namesIn = (text: string): string[] => [...text.matchAll(FIELD)].map((m) =>
 export interface Field {
   /** As it is written in the original. */
   name: string;
-  kind: 'text' | 'picture';
+  kind: 'text' | 'picture' | 'color';
   /** The clips it stands in. None when only the name or the text for the post uses it. */
   clipIds: string[];
+}
+
+/** A colour card or a shape, which can get another colour in every copy. */
+export const isPainted = ({ kind }: Pick<Clip, 'kind'>): boolean => kind === 'solid' || kind === 'shape';
+export const paintOf = (clip: Clip): string => clip.shape?.fill ?? clip.fill ?? '';
+/** Whether a cell can only mean a colour. Without its # it could be the number of an article. */
+export const isColor = (value: string): boolean => /^#(?:[\da-f]{3}){1,2}$/i.test(value.trim());
+/** The colour of a cell that is known to hold one, also without its #. Null when it is none. */
+export function colorNamed(value: string): string | null {
+  const [, digits] = /^#?((?:[\da-f]{3}){1,2})$/i.exec(value.trim()) ?? [];
+  return digits ? `#${digits.length === 3 ? digits.replace(/./g, '$&$&') : digits}`.toLowerCase() : null;
 }
 
 export const hasField = (text: string): boolean => namesIn(text).length > 0;
@@ -61,7 +73,8 @@ export function fieldsOf(seq: Sequence, project?: Pick<Project, 'sequences'>): F
   for (const clip of clips) {
     const onScene = project ? textsOn(project, clip).map((t) => t.text) : [];
     for (const text of [...textsOf(clip), ...onScene]) for (const name of namesIn(text)) add(name, 'text', clip.id);
-    for (const { column } of project ? picturesOn(project, clip) : [clip]) if (column) add(column, 'picture', clip.id);
+    if (isPainted(clip) && clip.column) add(clip.column, 'color', clip.id);
+    else for (const { column } of project ? picturesOn(project, clip) : [clip]) if (column) add(column, 'picture', clip.id);
   }
   for (const text of [seq.name, ...Object.values(seq.posts ?? {}).flatMap((p) => [p.title, p.text])]) for (const name of namesIn(text)) add(name, 'text');
   return [...fields.values()];
@@ -102,4 +115,17 @@ export function pictureNamed(assets: Project['assets'], value: string): Asset | 
   if (byId || isAddress(wanted) || !wanted) return byId;
   const file = wanted.split(/[\\/]/).at(-1)!.toLowerCase();
   return all.find((a) => a.name.toLowerCase() === file) ?? all.find((a) => stem(a.name) === stem(file));
+}
+
+/** Whether two files show the same picture, one of them perhaps cut out or sharpened. */
+export const isSamePicture = (assets: Project['assets'], a: Asset, b: Asset): boolean => originOf(assets, a).id === originOf(assets, b).id;
+
+/**
+ * What goes in the place of a picture. Where that one stands free, without a ground of its own, the new one has to as well: a table names the photo
+ * from the shoot, and what was cut out of it lies beside it. Of several the newest counts. Without one it is the photo as it is.
+ */
+export function pictureLike(assets: Project['assets'], shown: Asset | undefined, wanted: Asset): Asset {
+  if (!shown?.hasAlpha || wanted.hasAlpha) return wanted;
+  const free = Object.values(assets).filter((a) => a.hasAlpha && a.kind === wanted.kind && a.status === 'ready' && isSamePicture(assets, a, wanted));
+  return free.sort((a, b) => b.createdAt - a.createdAt)[0] ?? wanted;
 }

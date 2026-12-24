@@ -1,10 +1,11 @@
 /** What this studio shows, and the one search that can be running. None of it belongs to the project. */
-import { correctedWords, type Asset, type ClipCandidate, type ClipWorkspace, type Project } from '@cutroom/core';
+import { correctedWords, ENOUGH_ON_CUT, isBacking, saidFor, saidLines, saidOnCut, sentences, shareOn, type Asset, type ClipCandidate, type ClipWorkspace, type Project, type TranscriptWord } from '@cutroom/core';
 import { useMemo } from 'react';
 import { create } from 'zustand';
 import type { SpokenWord } from '../../editor/panels/transcript/text';
 import { loadPeaks, usePeaks } from '../../lib/media';
 import { getProject, run, useProject, useProjectStore } from '../../state/project';
+import { cutNow, useCutOf } from './cuts';
 import { linesOf, type Line } from './moments';
 
 export type Step = ClipWorkspace['step'];
@@ -39,23 +40,30 @@ export function showTab(tab: Tab): void {
   goTo('review');
 }
 
-/** Long recordings, and sound-only ones: a podcast without a picture still makes clips. */
-export const canClip = (asset: Asset): boolean => (asset.kind === 'video' || asset.kind === 'audio') && asset.hasAudio;
+/** Long recordings, and sound-only ones: a podcast without a picture still makes clips. The music under a video does not. */
+export const canClip = (asset: Asset): boolean => (asset.kind === 'video' || asset.kind === 'audio') && asset.hasAudio && !isBacking(asset);
 
-/** The recording being worked on: the one that was picked, else the longest one there is. */
-export function sourceOf({ clip, assets }: Pick<Project, 'clip' | 'assets'>): Asset | undefined {
+/** The recording being worked on: the one that was picked, else that of a finished cut, else the longest one there is. */
+export function sourceOf(project: Pick<Project, 'clip' | 'assets' | 'sequences'>): Asset | undefined {
+  const { clip, assets } = project;
   const picked = clip.sourceAssetId ? assets[clip.sourceAssetId] : undefined;
-  return picked ?? Object.values(assets).filter(canClip).sort((a, b) => b.duration - a.duration)[0];
+  return picked ?? assets[cutNow(project)?.assetId ?? ''] ?? Object.values(assets).filter(canClip).sort((a, b) => b.duration - a.duration)[0];
 }
 export const useSource = (): Asset | undefined => useProject(sourceOf);
 
-/** The recording as numbered lines. Loudness is left out when the waveform cannot be read. */
+/** The recording as numbered lines, or what is left of it on the cut that clips are taken from. Loudness is left out when the waveform cannot be read. */
 export async function readLines(assetId: string): Promise<Line[]> {
   const project = getProject();
-  const said = useProjectStore.getState().transcripts[assetId];
+  const { transcripts } = useProjectStore.getState();
   const waveform = project.assets[assetId]?.files.peaks;
-  return said ? linesOf(project, said, waveform ? await loadPeaks(waveform).catch(() => null) : null) : [];
+  const peaks = waveform ? await loadPeaks(waveform).catch(() => null) : null;
+  if (cutNow(project)?.assetId !== assetId) return transcripts[assetId] ? linesOf(project, transcripts[assetId], peaks) : [];
+  const said = saidFor(project, assetId, transcripts);
+  return said ? saidLines(sentences([...said.words]), said.reactions, loudnessFor(assetId, said.words) ? peaks : null) : [];
 }
+
+/** How loud a line is can be told from the recording it was said into, and not from one that heard it from afar. */
+const loudnessFor = (assetId: string, words: readonly TranscriptWord[]): boolean => (words as SpokenWord[]).every((w) => w.assetId === assetId);
 
 /** What a project says about its transcripts: corrected words, spellings, and who speaks. */
 function useCorrections(): Pick<Project, 'fixes' | 'brand' | 'people' | 'voices'> {
@@ -68,16 +76,28 @@ function useCorrections(): Pick<Project, 'fixes' | 'brand' | 'people' | 'voices'
 
 export function useLines(asset: Asset | undefined): Line[] | null {
   const said = useProjectStore((s) => (asset ? s.transcripts[asset.id] : undefined));
-  const corrections = useCorrections();
+  const words = useSpoken(asset);
+  const cut = useCutOf(asset);
   const peaks = usePeaks(asset);
-  return useMemo(() => (said ? linesOf(corrections, said, peaks) : null), [said, corrections, peaks]);
+  return useMemo(() => {
+    if (!asset || !said || !words) return null;
+    const reactions = cut ? said.reactions?.filter((r) => shareOn(cut.played, r) >= ENOUGH_ON_CUT) : said.reactions;
+    return saidLines(sentences(words), reactions, loudnessFor(asset.id, words) ? peaks : null);
+  }, [asset?.id, said, words, cut, peaks]);
 }
 
-/** What is said in the recording, as corrected in this project. Null while it has no transcript. */
+/** What is said in the recording, as corrected in this project, or what is left of it on the cut that clips are taken from. Null while it has no transcript. */
 export function useSpoken(asset: Asset | undefined): SpokenWord[] | null {
-  const words = useProjectStore((s) => (asset ? s.transcripts[asset.id]?.words : undefined));
+  const transcripts = useProjectStore((s) => s.transcripts);
+  const said = asset && transcripts[asset.id]?.words;
   const corrections = useCorrections();
-  return useMemo(() => (asset && words ? correctedWords(corrections, asset.id, words).map((w) => ({ ...w, assetId: asset.id })) : null), [asset?.id, words, corrections]);
+  const assets = useProject((p) => p.assets);
+  const cut = useCutOf(asset);
+  // Only with a cut do other files matter: everybody can have a microphone of their own there.
+  return useMemo(() => {
+    if (!asset || !said) return null;
+    return cut ? saidOnCut({ ...corrections, assets }, cut, transcripts) : correctedWords(corrections, asset.id, said).map((w) => ({ ...w, assetId: asset.id }));
+  }, [asset?.id, said, corrections, cut, cut && transcripts]);
 }
 
 const RANK: Record<Sort, (a: ClipCandidate, b: ClipCandidate) => number> = {

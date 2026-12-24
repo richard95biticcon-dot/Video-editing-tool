@@ -1,7 +1,7 @@
 /** Lets the copilot read documents of the library: briefs, scripts, brand guides, reviews and tables. */
 import { endingOf, type Asset } from '@cutroom/core';
 import { z } from 'zod';
-import { bytesOf } from '../../documents/store';
+import { bytesOf } from '../../documents/bytes';
 import { ApiFailure } from '../../lib/api';
 import { readDoc } from '../../lib/docs';
 import { bytes as size, plural } from '../../lib/format';

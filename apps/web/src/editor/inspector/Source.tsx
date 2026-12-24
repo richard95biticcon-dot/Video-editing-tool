@@ -1,6 +1,6 @@
 /** The file behind a clip: what it is, which part is used, and what it may be used for. */
 import { exactFps, momentIn, roundOf, sourceSpan, type Asset, type Clip, type MediaRights } from '@cutroom/core';
-import { Columns2, ExternalLink, FolderSearch, Plus, Replace } from 'lucide-react';
+import { Columns2, ExternalLink, FolderSearch, MessageSquareQuote, Plus, Replace } from 'lucide-react';
 import { useState } from 'react';
 import { bytes, clock } from '../../lib/format';
 import { endLive, liveEdit, run, useProject, useSequence } from '../../state/project';
@@ -10,6 +10,8 @@ import { takesKnown } from '../../takes/entries';
 import { openTakesOf } from '../../takes/store';
 import { canStand } from '../../takes/which';
 import { Button, IconButton, Input } from '../../ui';
+import { askLine } from '../paper/LineDialog';
+import { mayTalk } from '../paper/lines';
 import { askReplacement } from '../replace';
 import { assetOf } from './clips';
 import { Actions, Line, SliderRow, ToggleRow, plain } from './fields';
@@ -49,6 +51,7 @@ function File({ clip, asset, facts }: { clip: Clip; asset: Asset; facts: string 
       <Part words="replace swap media relink compare takes versions side by side">
         <Actions>
           <Button size="sm" icon={<Replace size={13} />} title="Puts other media in this place and keeps everything else" onClick={() => void askReplacement([clip.id])}>Replace…</Button>
+          {!clip.audio.muted && mayTalk(asset) && <Button size="sm" icon={<MessageSquareQuote size={13} />} title="Another line from the recordings, at its own length and with its captions" onClick={() => askLine([clip.id])}>Another line…</Button>}
           {clip.kind !== 'audio' && canStand(asset) && <Button size="sm" icon={<Columns2 size={13} />} title="Side by side, playing together. The one you keep goes into this clip." onClick={() => openTakesOf(asset, clip.id)}>{takes > 1 ? `Compare ${takes} takes` : 'Compare with…'}</Button>}
           {!clip.takes && <Button size="sm" icon={<Plus size={13} />} title="Other versions of this shot that stay with the clip. One key goes from one to the next." onClick={() => void addTakes(clip.id)}>Add a take…</Button>}
         </Actions>

@@ -46,7 +46,8 @@ describe('what the server is asked for', () => {
     expect(request(f)).not.toHaveProperty('chapters');
     f.run('add_marker', { at: 2, name: 'Eleven pounds', kind: 'chapter' });
     f.run('add_marker', { at: 6, name: 'The lease', kind: 'chapter' });
-    expect(request(f).chapters).toEqual([{ start: 0, title: 'Intro' }, { start: 2, title: 'Eleven pounds' }, { start: 6, title: 'The lease' }]);
+    // What comes before the first one is too short for a chapter of its own.
+    expect(request(f).chapters).toEqual([{ start: 0, title: 'Eleven pounds' }, { start: 6, title: 'The lease' }]);
     f.run('set_range', { in: 4, out: 9 });
     // Another frame rate for the file changes no time.
     for (const wish of [{}, { fps: 60 }, { format: 'mp3' }] as const) expect(request(f, { ...wish, range: 'marked' }).chapters).toEqual([{ start: 0, title: 'Eleven pounds' }, { start: 2, title: 'The lease' }]);
@@ -187,6 +188,23 @@ describe('file names', () => {
     expect(name('Before/after | 10:30 11:15')).toBe('Before-after - 10-30 11-15');
   });
 
+  it('follow a scheme: the shape once, and nothing in it that takes a part of it to pieces', () => {
+    const f = film();
+    const facts = { project: f.project, settings: DEFAULTS, now: new Date(2026, 5, 9) };
+    const seq = (called: string, width: number, height: number) => ({ ...f.seq, id: called, name: called, width, height });
+    const client = [seq('A', 1080, 1920), seq('B 4:5', 1080, 1350), seq('C_4x5', 1080, 1350), seq('D Original', 1080, 1080), seq('D · Orange (1:1)', 1080, 1080)];
+    expect(fileNames('BRSK_JAN_{sequence}_{shape}_v1', client, facts)).toEqual(['BRSK_JAN_A_9x16_v1', 'BRSK_JAN_B_4x5_v1', 'BRSK_JAN_C_4x5_v1', 'BRSK_JAN_D-Original_1x1_v1', 'BRSK_JAN_D-Orange_1x1_v1']);
+    // The shape stays where the pattern does not say it, or where nothing else is left of the name.
+    expect(fileNames('BRSK_JAN_{sequence}_v1', client.slice(1, 3), facts)).toEqual(['BRSK_JAN_B-4x5_v1', 'BRSK_JAN_C_4x5_v1']);
+    expect(fileNames('{sequence}_{shape}', [seq('9:16', 1080, 1920)], facts)).toEqual(['9x16_9x16']);
+    // What tells two apart is joined on like the rest.
+    const flavours = ['D · Original', 'D · Orange', 'D · Blood orange'].map((called) => seq(called, 1080, 1080));
+    expect(fileNames('BRSK_JAN_{shape}', flavours, facts)).toEqual(['BRSK_JAN_1x1_Original', 'BRSK_JAN_1x1_Orange', 'BRSK_JAN_1x1_Blood-orange']);
+    expect(fileNames('BRSK_JAN_{shape}', [flavours[0]!, flavours[0]!], facts)).toEqual(['BRSK_JAN_1x1', 'BRSK_JAN_1x1_2']);
+    // Words with one sign behind them are no scheme.
+    expect(fileNames('{sequence}_v2', client.slice(3, 4), facts)).toEqual(['D Original_v2']);
+  });
+
   it('drops what a video does not have, with the sign in front of it', () => {
     expect(name('{date}_{number}_{shape}')).toBe('2026-06-09_1_9x16');
     // The hook and the angle say nothing about a video that is no ad.
@@ -208,7 +226,7 @@ describe('file names of ads', () => {
 
   it('say the product, the angle, the hook and the shape', () => {
     expect(names('{sequence}')).toEqual(['H1 · 9x16', 'H1 · 1x1', 'H2 · 9x16', 'H2 · 1x1'].map((end) => `Halden pan · Why does it stick · ${end}`));
-    expect(names('{angle}_{hook}_{shape}_{date}')[2]).toBe('Why does it stick_H2_9x16_2026-06-09');
+    expect(names('{angle}_{hook}_{shape}_{date}')[2]).toBe('Why-does-it-stick_H2_9x16_2026-06-09');
     expect(names('{hook} {line}_{shape}').filter((n) => n.endsWith('9x16'))).toEqual(['H1 Your pan is lying to you_9x16', 'H2 Which one of these four pans would you cook an egg in_9x16']);
     expect(names('{script} {hook}', build([]))).toEqual(['PAS H0 9x16', 'PAS H0 1x1']);
   });
@@ -319,6 +337,8 @@ describe('presets', () => {
     expect(printLimits(presetOf('linkedin').limits!)).toBe('4:5, 1:1 or 16:9, up to 30:00, up to 500 MB');
     expect(printLimits(presetOf('x').limits!)).toBe('any shape, up to 2:20, up to 512 MB');
     expect(printLimits(presetOf('youtube').limits!)).toBe('16:9, up to 12 hours, up to 256 GB');
+    // Theirs is 241 minutes.
+    expect(printLimits(presetOf('meta').limits!)).toContain('up to 4 hours,');
   });
 
   it('offer the nearest shape a platform takes', () => {

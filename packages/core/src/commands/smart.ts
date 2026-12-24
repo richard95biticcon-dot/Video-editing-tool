@@ -13,6 +13,17 @@ import type { Clip, Track } from '../types';
 import { command, CommandError, inSteps, type CommandContext } from './define';
 import { cutTime } from './edit';
 
+/** Shots of somebody who talks: films with their own sound, and cameras whose sound comes from a recorder that is tied to them. */
+export function talkingShots(ctx: CommandContext): { clip: Clip; track: Track }[] {
+  const heard = audibleClips(ctx.project, ctx.seq);
+  const own = new Set(heard.map((h) => h.clip.id));
+  const beside = new Set(heard.flatMap(({ clip, track }) => (track.kind === 'audio' && clip.linkId ? clip.linkId : [])));
+  return ctx.editableTracks().flatMap((track) => track.clips.flatMap((clip) => (clip.kind === 'video' && clip.enabled && (own.has(clip.id) || beside.has(clip.linkId ?? '')) ? [{ clip, track }] : [])));
+}
+
+/** A picture that shares the frame with another one would grow over it. */
+export const fillsFrame = (ctx: CommandContext, clip: Clip): boolean => seenWith(ctx.seq, clip).length < 2;
+
 /** Cuts words out of the open timeline, wherever they are heard on it, with the silence beside them. */
 function cutSaid(ctx: CommandContext, words: readonly Said[]): { words: number; cuts: number; removedSeconds: number; cut: string[]; timelines?: { sequenceId: string; name: string; removedSeconds: number }[] } {
   const spoken = timelineWords(ctx.project, ctx.seq, ctx.transcripts);
@@ -68,11 +79,10 @@ export const smartCommands = [
 
   inSteps({
     name: 'cut_words', title: 'Cut words', group: 'edit',
-    description: 'Removes spoken words, sentences or whole parts from the edit wherever they are heard, with the silence beside them, and closes up. This is editing by transcript: give the media id and the first and last word numbers shown by get_transcript. Prefer it over delete_ranges for speech, because the cuts land exactly between words. The headline of a clip stays at its start. To bring words back, make the clip beside the cut longer with trim_clip. ' +
-      'With `everywhere` they also go from every other timeline that has them, such as the clips of an episode or the versions of an ad, and one line also where it comes from another recording of that moment: for something that must not be said any more.',
+    description: 'Removes spoken words, sentences or whole parts wherever they are heard, with the silence beside them, and closes up. Give the media id and the first and last word numbers shown by get_transcript. Better than delete_ranges for speech: the cuts land exactly between words. The headline of a clip stays at its start. To bring words back, make the clip beside the cut longer with trim_clip.',
     input: z.object({
       words: z.array(z.object({ assetId: z.string(), from: z.number().int().min(0), to: z.number().int().min(0).describe('Last word to remove, inclusive.') })).min(1).max(500),
-      everywhere: z.boolean().default(false),
+      everywhere: z.boolean().default(false).describe('From every timeline, for something that must not be said any more.'),
     }),
     steps(step, { words, everywhere }) {
       if (!everywhere) return step.edit((ctx) => cutSaid(ctx, words));
@@ -94,13 +104,15 @@ export const smartCommands = [
     description: 'Alternates a slightly tighter crop from one talking-head cut to the next, which hides jump cuts and keeps a static shot alive. With splitSentences it also cuts at sentence starts to create the changes.',
     input: z.object({ clipIds: z.array(z.string()).optional(), strength: z.number().min(0.2).max(2).default(1), splitSentences: z.boolean().default(false), minSeconds: z.number().min(0.5).max(20).default(2.5) }),
     run(ctx, input) {
-      const speaking = audibleClips(ctx.project, ctx.seq).filter(({ clip, track }) => clip.kind === 'video' && ctx.canEdit(track) && (!input.clipIds || input.clipIds.includes(clip.id)));
-      // A picture that shares the frame with another one would grow over it.
-      const targets = speaking.filter(({ clip }) => seenWith(ctx.seq, clip).length < 2);
+      const speaking = talkingShots(ctx).filter(({ clip }) => !input.clipIds || input.clipIds.includes(clip.id));
+      const targets = speaking.filter(({ clip }) => fillsFrame(ctx, clip));
       if (!targets.length) throw new CommandError(speaking.length ? 'Every talking clip here is one of two pictures at once, or of more.' : 'No talking video clips found.', speaking.length ? 'Punch-ins are for clips that fill the frame by themselves.' : 'Punch-ins need video clips with audible sound.');
       if (input.splitSentences) {
         const wanted = new Set(targets.map((t) => t.clip.id));
-        const starts = sentences(timelineWords(ctx.project, ctx.seq, ctx.transcripts).filter((w) => wanted.has(w.clipId))).map((s) => s.start);
+        const links = new Set(targets.flatMap((t) => t.clip.linkId ?? []));
+        const voices = ctx.editableTracks().filter((t) => t.kind === 'audio');
+        const says = new Set([...wanted, ...voices.flatMap((t) => t.clips.flatMap((c) => (links.has(c.linkId ?? '') ? c.id : [])))]);
+        const starts = sentences(timelineWords(ctx.project, ctx.seq, ctx.transcripts).filter((w) => says.has(w.clipId))).map((s) => s.start);
         const gap = ctx.frames(input.minSeconds);
         const shots = shotStarts(ctx.project, ctx.seq);
         for (const track of new Set(targets.map((t) => t.track))) {
@@ -111,13 +123,16 @@ export const smartCommands = [
             const frame = shots.find((at) => Math.abs(at - said) < ctx.frames(GLIMPSE)) ?? said;
             const clip = track.clips.find((c) => frame > c.start && frame < clipEnd(c));
             if (!clip || !(wanted.has(clip.id)) || frame - Math.max(last, clip.start) < gap || clipEnd(clip) - frame < gap / 2) continue;
+            const { linkId } = clip;
             const right = splitClip(track, clip, frame, ctx.fps, ctx.clipId)!;
             wanted.add(right.id);
+            // Its sound is cut with it, so that every piece keeps its own.
+            for (const t of linkId ? voices : []) for (const sound of t.clips.filter((c) => c.linkId === linkId)) splitClip(t, sound, frame, ctx.fps, ctx.clipId);
             last = frame;
           }
         }
         targets.length = 0;
-        for (const track of ctx.editableTracks()) for (const clip of track.clips) if (wanted.has(clip.id)) targets.push({ clip, track, asset: ctx.project.assets[clip.assetId!]! });
+        for (const track of ctx.editableTracks()) for (const clip of track.clips) if (wanted.has(clip.id)) targets.push({ clip, track });
       }
       let changed = 0;
       // Along each track by itself: a cutaway with sound in between must not break the rhythm.

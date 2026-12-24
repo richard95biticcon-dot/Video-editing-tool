@@ -1,6 +1,6 @@
 /** A page to show to someone: which finished exports go in, as they are or small, and what stands above them. */
 import { aspectOf, PAGE_VIDEOS, type PageChoice } from '@cutroom/core';
-import { CircleAlert, Film } from 'lucide-react';
+import { CircleAlert } from 'lucide-react';
 import { useState } from 'react';
 import { ago, bytes, clock } from '../lib/format';
 import { Button, Empty, Field, Input, Select, Spinner, TextArea } from '../ui';
@@ -9,6 +9,7 @@ import { Look } from './Look';
 import { Notice } from './Notice';
 import { pick, type Picked } from './page';
 import type { PageForm } from './showing';
+import { MoreToCome, NoVideoYet } from './UnderWay';
 
 const AT_ONCE = 12;
 const allSmall = (picks: Picked[]) => ({ picks: picks.map((p) => ({ ...p, small: true })) });
@@ -22,7 +23,7 @@ export function ClientPage({ form, onExport }: { form: PageForm; onExport: () =>
       : <div className={css.waiting}><Spinner size={18} /></div>;
   }
   const { videos } = found;
-  if (!videos.length) return <Empty icon={<Film size={22} />} title="No finished video yet" actions={<Button variant="primary" onClick={onExport}>Export a video</Button>}>A page to show to someone holds finished videos. Export one, then come back here.</Empty>;
+  if (!videos.length) return <NoVideoYet order="Export a video" onExport={onExport}>A page to show to someone holds finished videos. Export one, then come back here.</NoVideoYet>;
   const toggle = (choice: PageChoice) => change({ picks: picks.some((p) => p.jobId === choice.jobId) ? picks.filter((p) => p.jobId !== choice.jobId) : [...picks, pick(choice)] });
   const shrink = weight.light !== null && <Button size="sm" onClick={() => change(allSmall(picks))}>Take small copies, up to {bytes(weight.light)}</Button>;
   return (
@@ -45,6 +46,7 @@ export function ClientPage({ form, onExport }: { form: PageForm; onExport: () =>
           })}
         </ul>
         {videos.length > shown && <button type="button" className={css.more} onClick={() => setShown(shown + AT_ONCE)}>Show {Math.min(AT_ONCE, videos.length - shown)} more</button>}
+        <MoreToCome />
       </section>
       {weight.tooLarge ? <Notice action={shrink}>With these videos the page would have {bytes(weight.bytes)}. That is too much to open on a phone, and for many browsers. {!shrink && 'Make two pages of it, or leave some out.'}</Notice>
         : weight.heavy && <Notice quiet action={shrink}>Many mail programs refuse files of this size. Send it in a chat or through a shared folder instead.</Notice>}

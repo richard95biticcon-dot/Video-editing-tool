@@ -44,6 +44,23 @@ describe('folders', () => {
   });
 });
 
+describe('the newest first', () => {
+  const minute = 60_000;
+  const made = { provider: 'local', model: 'local/flat-background', capability: 'remove-background', prompt: '', costUsd: 0 };
+  const project = library();
+  project.assets = Object.fromEntries([
+    file('ast_logo', { name: 'logo.png', createdAt: minute }),
+    // Four takes added together, ready in any order.
+    file('ast_10', { name: 'IMG_10.MOV', createdAt: 5 * minute + 100 }), file('ast_9', { name: 'IMG_9.MOV', createdAt: 5 * minute + 900 }), file('ast_11', { name: 'IMG_11.MOV', createdAt: 5 * minute + 14_000 }), file('ast_8', { name: 'IMG_8.MOV', createdAt: 5 * minute + 30_000 }),
+    file('ast_cut_a', { name: 'a cutout.png', createdAt: 9 * minute, ai: made }), file('ast_cut_b', { name: 'b cutout.png', createdAt: 9 * minute + 3000, ai: made }),
+  ].map((a) => [a.id, a]));
+
+  it('keeps by name what came in together, and one after the other what was made', () => {
+    expect(look(project, { sort: 'newest' }).files).toEqual(['ast_cut_b', 'ast_cut_a', 'ast_8', 'ast_9', 'ast_10', 'ast_11', 'ast_logo']);
+    expect(look(project, { sort: 'oldest' }).files).toEqual(['ast_logo', 'ast_8', 'ast_9', 'ast_10', 'ast_11', 'ast_cut_a', 'ast_cut_b']);
+  });
+});
+
 describe('the order of filming', () => {
   const trip = (): Project => {
     const project = library();

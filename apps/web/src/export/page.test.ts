@@ -1,6 +1,6 @@
 import { PAGE_LIMIT, type PageChoice } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
-import { orderOf, pick, stopOf, weigh } from './page';
+import { inTurn, orderOf, pick, stopOf, weigh } from './page';
 
 const MB = 1e6;
 const choice = (jobId: string, sizeBytes: number, more: Partial<PageChoice> = {}): PageChoice => ({
@@ -10,6 +10,21 @@ const stop = (choices: PageChoice[], small: boolean, title = 'First round') => {
   const picks = choices.map((c) => ({ ...pick(c), small }));
   return stopOf(orderOf(choices, picks, title, ''), weigh(choices, picks));
 };
+
+describe('the videos to choose from', () => {
+  const minute = 60_000;
+  const at = (jobId: string, sequenceId: string, minutes: number) => choice(jobId, MB, { sequenceId, at: minutes * minute });
+
+  it('begin with the last export, and in it lie like the timelines', () => {
+    const first = [at('A1', 'a', 10), at('B1', 'b', 12), at('C1', 'c', 15)];
+    const second = [at('B2', 'b', 100), at('A2', 'a', 103), at('gone', 'x', 104), at('C2', 'c', 111)];
+    expect(inTurn([...first, ...second].reverse(), ['a', 'b', 'c']).map((c) => c.jobId)).toEqual(['A2', 'B2', 'C2', 'gone', 'A1', 'B1', 'C1']);
+  });
+
+  it('have the newer of two files of one timeline in front', () => {
+    expect(inTurn([at('A2', 'a', 14), at('B', 'b', 12), at('A1', 'a', 10)], ['a', 'b']).map((c) => c.jobId)).toEqual(['A2', 'A1', 'B']);
+  });
+});
 
 describe('a page to show to someone', () => {
   it('takes light files as they are, and small copies of heavy ones and of what does not play everywhere', () => {

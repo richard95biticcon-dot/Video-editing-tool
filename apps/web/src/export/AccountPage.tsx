@@ -1,10 +1,10 @@
 /** New ads for an ad account: finished videos put into a sheet that the account made, for the person to import there. */
 import type { ProjectPages } from '@cutroom/core';
-import { CircleAlert, FileSpreadsheet, Film, FolderOpen } from 'lucide-react';
+import { CircleAlert, FileSpreadsheet, FolderOpen } from 'lucide-react';
 import { useState } from 'react';
 import { ClaudeButton, TakeTable } from '../kit';
 import { api } from '../lib/api';
-import { ago, clock, plural } from '../lib/format';
+import { ago, clock, list, plural } from '../lib/format';
 import { showError } from '../state/app';
 import { openPostingForAds } from '../posting/store';
 import { useProject } from '../state/project';
@@ -17,6 +17,7 @@ import type { AccountForm, Row as AdRow } from './filling';
 import { Look } from './Look';
 import { Notice } from './Notice';
 import { PARTS, pausedFor, type Into, type Part } from './pattern';
+import { MoreToCome, NoVideoYet } from './UnderWay';
 
 const AT_ONCE = 12;
 
@@ -26,7 +27,7 @@ export function AccountPage({ form, found, error, reload, onExport }: { form: Ac
       ? <Empty icon={<CircleAlert size={22} />} title="The list of your exports did not load" actions={<Button onClick={reload}>Try again</Button>}>{error.message}</Empty>
       : <div className={css.waiting}><Spinner size={18} /></div>;
   }
-  if (!found.videos.length) return <Empty icon={<Film size={22} />} title="No finished video yet" actions={<Button variant="primary" onClick={onExport}>Export the ads</Button>}>The sheet says which file belongs to which ad. Export the ads, then come back here.</Empty>;
+  if (!found.videos.length) return <NoVideoYet order="Export the ads" onExport={onExport}>The sheet says which file belongs to which ad. Export the ads, then come back here.</NoVideoYet>;
   return (
     <>
       <div className={css.head}>
@@ -87,7 +88,8 @@ function Fill({ form }: { form: AccountForm }) {
       </section>
       {like === null && <Notice>There is no ad in this sheet to copy, so only names, texts, addresses and videos are filled in. Campaign, audience, budget and button are left to you. Export an ad from the account instead, and they come along.</Notice>}
       {like !== null && parts.video !== null && !sheet.rows[like]![parts.video] && <Notice>The ad that is copied has no video in its row. Take one with a video: ads with a picture are set up differently.</Notice>}
-      {naming.length > 0 && <Notice>{naming.join(', ')} still {naming.length > 1 ? 'hold' : 'holds'} the name of the old ad. Change it in the sheet or in the account, or its visits are counted together with those of the new ones.</Notice>}
+      {naming.changed.length > 0 && <Notice quiet>{list(naming.changed)} {naming.changed.length > 1 ? 'name' : 'names'} the old ad. In each new row stands the name of the new one, so that its visits are counted on their own.</Notice>}
+      {naming.left.length > 0 && <Notice>{list(naming.left)} still {naming.left.length > 1 ? 'hold' : 'holds'} the name of the old ad. Look whether that is right for the new ones, and change it in the sheet or in the account if not.</Notice>}
       <NoText chosen={chosen} place={AD_PLACES.find((p) => p.id === place?.id)} copied={like !== null} />
       <Ads form={form} />
       <Next form={form} emptied={emptied} />
@@ -174,6 +176,7 @@ function Ads({ form: { rows, chosen, change, toggle } }: { form: AccountForm }) 
         ))}
       </ul>
       {rows.length > shown && <button type="button" className={css.more} onClick={() => setShown(shown + AT_ONCE)}>Show {Math.min(AT_ONCE, rows.length - shown)} more</button>}
+      <MoreToCome />
     </section>
   );
 }

@@ -130,7 +130,7 @@ export function ReadDialog() {
               <div>How much do they know already?<StageScale value={awareness} onChange={setAwareness} /></div>
             </section>
           )}
-          <section>
+          {(pictures.length > 0 || !ad.product.imageAssetIds.length) && <section>
             <h3>Pictures{pictures.length > 0 && <span>{shots} of {pictures.length}</span>}</h3>
             {pictures.length ? (
               <div className={css.pictures}>
@@ -142,7 +142,7 @@ export function ReadDialog() {
                 ))}
               </div>
             ) : <p className={css.note}>{page.url && !called ? 'The page gave no pictures. Save one from it and drop it on the product page.' : 'There are none in it. Drop some on the product page afterwards.'}</p>}
-          </section>
+          </section>}
         </div>
       </div>
     </Dialog>

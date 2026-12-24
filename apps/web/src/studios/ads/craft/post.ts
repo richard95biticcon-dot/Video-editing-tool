@@ -1,5 +1,5 @@
 /** The text beside an ad, for each place it runs, put together from what is known about the product. */
-import { fieldKey, fieldsOf, pictureNamed, readRow, writeLines, type Project, type Sequence } from '@cutroom/core';
+import { fieldKey, fieldsOf, isColor, pictureNamed, readRow, writeLines, type Project, type Sequence } from '@cutroom/core';
 import { checkCompliance } from '@cutroom/core/marketing';
 import type { PostPlace } from '../../../kit';
 import type { Facts } from './facts';
@@ -117,7 +117,7 @@ export function batchesOf({ ad, assets, sequences }: Pick<Project, 'ad' | 'asset
   for (const { hookId, scriptId, sequenceId } of ad.variants) {
     const seq = sequences[sequenceId];
     if (!seq || !sequenceIds.includes(sequenceId)) continue;
-    const columns = seq.row ? Object.keys(seq.row).filter((name) => !pictureNamed(assets, seq.row![name]!)) : fieldsOf(seq, { sequences }).flatMap((f) => (f.kind === 'text' ? [f.name] : []));
+    const columns = seq.row ? Object.entries(seq.row).flatMap(([name, value]) => (pictureNamed(assets, value) || isColor(value) ? [] : [name])) : fieldsOf(seq, { sequences }).flatMap((f) => (f.kind === 'text' ? [f.name] : []));
     const key = `${scriptId} ${columns.length > 0}`;
     const batch = batches.get(key) ?? { scriptId, hooks: [], columns: [], ads: [] };
     batches.set(key, batch);

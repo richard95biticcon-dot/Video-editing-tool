@@ -1,4 +1,4 @@
-import { ASPECTS, heardLines, heardOnce, piecesOf, type CommandInput, type HistoryEntry, type PaperLine } from '@cutroom/core';
+import { ASPECTS, heardLines, heardOnce, piecesOf, withoutCameras, type CommandInput, type PaperLine } from '@cutroom/core';
 import { KeyRound, ListChecks, Sparkles, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { create } from 'zustand';
@@ -16,7 +16,7 @@ import { byName } from '../panels/media/listing';
 import { voicesIn } from '../panels/transcript/voices';
 import { chooseLines, choosePrice, lettersIn } from './choose';
 import { Cut } from './Cut';
-import { hasPicture, isUsed, keepRows, mayTalk, rowsOf, scriptOf, usualShape, whatCame, type Entry, type Row } from './lines';
+import { hasPicture, isAboutList, isUsed, keepRows, mayTalk, rowsOf, scriptOf, usualShape, whatCame, withTheirFolders, type Entry, type Row } from './lines';
 import { hear, stopHearing } from './listening';
 import css from './paper.module.css';
 import { Said } from './Said';
@@ -43,19 +43,22 @@ const chosenFor = new Map<string, typeof USUAL>();
 /** Which files are recordings of people, and which are pictures to lay over them. */
 function tellApart(ids: string[]): { recordings: string[]; footage: string[] } {
   const { assets } = getProject();
-  const files = heardOnce(assets, ids.flatMap((id) => assets[id] ?? [])).sort(byName);
+  const files = withoutCameras(getProject(), heardOnce(assets, ids.flatMap((id) => assets[id] ?? [])), (id) => Boolean(assets[id]?.hasTranscript)).sort(byName);
   return { recordings: files.filter(mayTalk).map((a) => a.id), footage: files.filter((a) => !mayTalk(a) && hasPicture(a)).map((a) => a.id) };
 }
 
-/** What there is to choose from when nobody named files: whoever is heard on the timeline, or before there is one, every recording that has been read. */
-function atHand(): string[] {
-  const heard = spokenAssets();
-  const { assets } = getProject();
-  return heard.length ? heard : heardOnce(assets, Object.values(assets)).flatMap((a) => (a.hasTranscript && mayTalk(a) ? a.id : []));
-}
+/** The files that were there when the window was closed, for every project: whoever looks at the cut and comes back wants to choose from the same. */
+const shownFor = new Map<string, string[]>();
 
-/** Whether the last edit was about the list. Undo must not reach past it, to things that this window covers. */
-const aboutPaper = (patches: HistoryEntry['patches'] | undefined): boolean => Boolean(patches?.length) && patches!.every(({ path }) => path[0] === 'paper' || path[0] === 'updatedAt');
+/**
+ * What there is to choose from when nobody named files: what was there the last time, whoever is heard on the timeline or is on the list, and the
+ * other takes in their folders. Before there is any of that, every recording that has been read.
+ */
+function atHand(): string[] {
+  const { id, assets, paper = [] } = getProject();
+  const heard = [...new Set([...spokenAssets(), ...paper.map((l) => l.assetId)])];
+  return heard.length ? [...new Set([...(shownFor.get(id) ?? []), ...withTheirFolders(assets, heard)])] : heardOnce(assets, Object.values(assets)).flatMap((a) => (a.hasTranscript && mayTalk(a) ? a.id : []));
+}
 
 function PaperDialog({ ids }: { ids: string[] }) {
   const project = useProject((p) => p);
@@ -142,8 +145,9 @@ function PaperDialog({ ids }: { ids: string[] }) {
     stop.current?.abort();
     stopHearing();
   }, []);
-  const back = aboutPaper(history.past.at(-1)?.patches);
-  const forth = aboutPaper(history.future[0]?.patches);
+  useEffect(() => void shownFor.set(project.id, [...files.recordings, ...files.footage]), [files]);
+  const back = isAboutList(history.past.at(-1)?.patches);
+  const forth = isAboutList(history.future[0]?.patches);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       // Text fields undo their own typing, and a window on top of this one has nothing to do with the list.

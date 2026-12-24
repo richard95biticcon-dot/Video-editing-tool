@@ -19,12 +19,13 @@ import { printLimits, printShapes, shapeFor, type Limits } from './presets';
 import { lostIn } from './run';
 
 export function NewExport({ form, onClose }: { form: Form; onClose: () => void }) {
-  const { preset, format: { part }, files } = form;
+  const { preset, format: { part }, files, putBack } = form;
   return (
     <>
       <div className={css.head}>
         <h3>{preset.name}</h3>
         <p>{preset.about}{preset.limits && ` Made for ${printLimits(preset.limits)}.`}</p>
+        {putBack && <p>You changed some of its settings. <Button size="sm" variant="ghost" onClick={putBack}>Put them back</Button></p>}
       </div>
       <Which form={form} />
       <Options form={form} />

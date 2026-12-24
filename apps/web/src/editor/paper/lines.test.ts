@@ -1,6 +1,6 @@
 import { makeAsset, makeProject, makeSequence, type Asset, type PaperLine, type ProjectKind } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
-import { fatesOf, keepRows, marksOf, mayTalk, newEntry, rowsOf, runsOf, scriptOf, textOfLine, usualShape, weave, whatCame, whyNot, withMoved, withNew, withRest, withWords, wordsTouched, type Script } from './lines';
+import { fatesOf, isAboutList, keepRows, marksOf, mayTalk, newEntry, rowsOf, runsOf, scriptOf, textOfLine, usualShape, weave, whatCame, whyNot, withMoved, withNew, withRest, withTheirFolders, withWords, wordsTouched, type Script } from './lines';
 
 const asset = makeAsset({ id: 'talk', kind: 'video', name: 'talk.mp4', duration: 60, hasAudio: true });
 const words = 'It took years. Then, one day, it was done. Nobody knew.'.split(' ').map((text, i) => ({ text, start: i, end: i + 0.8 }));
@@ -12,6 +12,22 @@ it('takes footage and music for what they are, unless somebody had them transcri
   expect(mayTalk({ ...asset, role: 'broll' })).toBe(false);
   expect(mayTalk({ ...asset, role: 'broll', hasTranscript: true })).toBe(true);
   expect(mayTalk({ ...asset, hasAudio: false })).toBe(false);
+});
+
+it('offers the other takes of a shoot as well, from the folder of one that is used', () => {
+  const take = (id: string, more: Partial<Asset> = {}): [string, Asset] => [id, { ...asset, id, binId: 'lena', hasTranscript: true, ...more }];
+  const assets = Object.fromEntries([take('one'), take('two'), take('unread', { hasTranscript: false }), take('other', { binId: 'max' }), take('song', { role: 'music', hasTranscript: false })]);
+  expect(withTheirFolders(assets, ['one'])).toEqual(['one', 'two']);
+  expect(withTheirFolders(assets, ['gone'])).toEqual(['gone']);
+});
+
+it('takes back a word that was corrected in the list, but nothing that the list covers', () => {
+  const step = (...paths: (string | number)[][]) => paths.map((path) => ({ path }));
+  expect(isAboutList(step(['paper'], ['updatedAt']))).toBe(true);
+  expect(isAboutList(step(['fixes', 'talk:3'], ['sequences', 's', 'tracks', 1, 'clips', 0, 'caption'], ['sequences', 's', 'tracks', 1, 'clips', 0, 'name']))).toBe(true);
+  expect(isAboutList(step(['sequences', 's', 'name']))).toBe(false);
+  expect(isAboutList(step(['fixes', 'talk:3'], ['sequences', 's', 'tracks', 1, 'clips', 0, 'duration']))).toBe(false);
+  expect(isAboutList(undefined)).toBe(false);
 });
 
 describe('what was said', () => {

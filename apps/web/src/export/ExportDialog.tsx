@@ -7,7 +7,7 @@ import { openSettings, useApp } from '../state/app';
 import { useProject } from '../state/project';
 import { Button, Tip } from '../ui';
 import { AccountPage, StartAccount } from './AccountPage';
-import { othersOf } from './claims';
+import { isActive } from './claims';
 import { ClientPage, StartPage } from './ClientPage';
 import css from './export.module.css';
 import { Files, FolderLine } from './Files';
@@ -15,7 +15,7 @@ import { useAccountForm } from './filling';
 import { pickPreset, useForm, type Form } from './form';
 import { NewExport, ToLookAt } from './NewExport';
 import { PRESETS } from './presets';
-import { startExports, useExportPage, useKept, useQueue } from './queue';
+import { startExports, useExportPage, useKept, useUnderWay } from './queue';
 import { kindOf } from './settings';
 import { usePageForm } from './showing';
 
@@ -82,8 +82,8 @@ function ExportWindow({ onClose, wanted }: { onClose: () => void; wanted: string
 
 function FilesEntry({ on, onClick }: { on: boolean; onClick: () => void }) {
   const projectId = useProject((p) => p.id);
-  const entries = useQueue((s) => s.entries);
-  const running = useApp(({ jobs }) => [...entries.filter((e) => e.projectId === projectId).map((e) => jobs[e.id]), ...othersOf(jobs, entries, projectId), ...Object.values(jobs).filter((j) => j.kind === 'page' && j.projectId === projectId)].filter((j) => j?.status === 'queued' || j?.status === 'running').length);
+  const pages = useApp(({ jobs }) => Object.values(jobs).filter((j) => j.kind === 'page' && j.projectId === projectId && isActive(j)).length);
+  const running = useUnderWay() + pages;
   return (
     <button type="button" aria-current={on || undefined} onClick={onClick}>
       <FolderOutput size={14} />

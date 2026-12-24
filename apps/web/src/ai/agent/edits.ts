@@ -9,7 +9,8 @@ import { ApiFailure } from '../../lib/api';
 import { getProject, getSequence } from '../../state/project';
 import { combinationsOf } from '../../studios/ads/craft/due';
 import { awaitWords, locatePeople } from '../../studios/ads/flow';
-import { findCameras, findPeople, needsCamera, needsFaces } from '../../studios/clips/produce';
+import { usedBy } from '../../studios/clips/cuts';
+import { findCameras, findPeople, withoutPeople } from '../../studios/clips/produce';
 import { awaitTranscripts, ensureBeats } from '../actions';
 import { material, plainly } from '../claude';
 import { ensureOther, ensureSubjects } from '../framing';
@@ -125,13 +126,12 @@ const BEFORE: Before = {
 /** The words, levels, shots and faces of these moments. A moment that was moved reaches into a part that nobody has looked at. */
 async function readMoments(which: (moment: ClipCandidate) => boolean, signal: AbortSignal): Promise<void> {
   const chosen = getProject().clip.candidates.filter(which);
-  const assetIds = [...new Set(chosen.map((c) => c.assetId))];
-  await awaitTranscripts(assetIds, signal);
-  await ensureLevels(assetIds, signal);
-  await ensureShots(assetIds, signal);
-  const unseen = chosen.filter((moment) => needsFaces(getProject(), moment));
-  if (unseen.length) await findPeople(unseen, signal);
-  if (chosen.some((moment) => needsCamera(getProject(), moment))) await findCameras(chosen, signal);
+  const { films, sounds } = usedBy(getProject(), chosen);
+  await awaitTranscripts(sounds, signal);
+  await ensureLevels(sounds, signal);
+  await ensureShots(films.map((f) => f.assetId), signal);
+  await findPeople(withoutPeople(getProject(), chosen), signal);
+  await findCameras(chosen, signal);
 }
 
 /** Where the studio goes on after what the button of a step does, so that the person sees the results. */

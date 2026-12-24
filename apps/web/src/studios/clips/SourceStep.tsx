@@ -1,20 +1,21 @@
-import type { Asset, Feed } from '@cutroom/core';
+import { cutsOf, exactFps, heardOn, sequenceDuration, shotsOn, type Asset, type Cut, type Feed } from '@cutroom/core';
 import { Link, Pause, Play, Upload, Video } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { addLines, isLink } from '../../editor/panels/media/actions';
 import { Episodes } from '../../editor/panels/media/Episodes';
 import { isRunning, useLastTry } from '../../editor/panels/transcript/Listening';
 import { Thumb, useDrop } from '../../kit';
-import { bytes, cx, plural } from '../../lib/format';
+import { bytes, clock, cx, plural } from '../../lib/format';
 import { openRecorder } from '../../record';
 import { showError, toast } from '../../state/app';
 import { getProject, run, useProject } from '../../state/project';
 import { pickAndImport, RECORDING_TYPES, reportImport } from '../../state/uploads';
-import { Button, Empty, IconButton, Input, Popover } from '../../ui';
+import { Button, Empty, IconButton, Input, Popover, Row, Select } from '../../ui';
+import { cutNow, useCut, useCutOf } from './cuts';
 import { Overview } from './Overview';
 import { seekStage, toggleStage, useStage } from './playback';
 import { RunningWords, SourcePlayer, StageTime } from './SourcePlayer';
-import { AboutCard, WordsCard } from './SourceWords';
+import { AboutCard, GetWords, WordsCard } from './SourceWords';
 import css from './source.module.css';
 import { canClip, goTo, setClips, sourceOf, useLines, useSource, useSpoken } from './state';
 import { SpeakersCard } from './WhoSpeaks';
@@ -25,9 +26,18 @@ const LONG = 60;
 const wordless = (source: Asset | undefined): string | undefined => (source && !source.hasTranscript ? source.id : undefined);
 
 function use(assetId: string): void {
-  if (getProject().clip.sourceAssetId === assetId) return;
-  run('set_clip_settings', { sourceAssetId: assetId });
+  const project = getProject();
+  if (project.clip.sourceAssetId === assetId && !cutNow(project)) return;
+  // Whoever picks a recording while there is a finished cut of it means the recording.
+  const isCut = cutsOf(project).some(({ seq }) => heardOn(project, seq).some((h) => h.assetId === assetId));
+  run('set_clip_settings', { sourceAssetId: assetId, ...(isCut ? { fromCut: null } : {}) });
   seekStage(0);
+  setClips({ chosen: null });
+}
+function takeCut({ seq, assetId }: Cut): void {
+  if (cutNow(getProject())?.seq.id === seq.id) return;
+  run('set_clip_settings', { fromCut: seq.id, sourceAssetId: assetId });
+  seekStage(cutNow(getProject())?.toPlay[0]?.start ?? 0);
   setClips({ chosen: null });
 }
 const recordOne = (): void => void openRecorder({ title: 'Record', kept: ({ files }) => use((files.camera ?? files.screen)!.id) });
@@ -47,8 +57,11 @@ function Recordings({ onFeed }: { onFeed: (feed: Feed) => void }) {
   const assets = useProject((p) => p.assets);
   const [showAll, setShowAll] = useState(false);
   const source = useSource();
+  const cut = useCut();
+  const sequences = useProject((p) => p.sequences);
+  const cuts = useMemo(() => cutsOf(getProject()), [assets, sequences]);
   const files = useMemo(() => Object.values(assets).filter((a) => canClip(a) || (a.duration === 0 && (a.kind === 'video' || a.kind === 'audio'))).sort((a, b) => b.duration - a.duration || b.createdAt - a.createdAt), [assets]);
-  // Everything too short to hold several clips: b-roll, music, voiceovers.
+  // Everything too short to hold several clips: b-roll, voiceovers.
   const long = files.filter((a) => a.id === source?.id || a.duration >= LONG || (a.duration === 0 && a.status !== 'error'));
   const shown = showAll ? files : long;
   const { over, target } = useDrop({ kinds: ['video', 'audio'], onAssets: ([id]) => id && use(id), wordsFor: wordless(source) });
@@ -68,9 +81,11 @@ function Recordings({ onFeed }: { onFeed: (feed: Feed) => void }) {
   return (
     <div className={css.source}>
       <section className={cx(css.files, over && css.over)} aria-label="Recordings" {...target}>
-        <header><h2>Recordings</h2></header>
+        <header><h2>{cuts.length ? 'Finished cuts' : 'Recordings'}</h2></header>
         <ul>
-          {shown.map((a) => <li key={a.id}><File asset={a} on={a.id === source?.id} /></li>)}
+          {cuts.map((c) => <li key={c.seq.id}><CutFile cut={c} on={c.seq.id === cut?.seq.id} /></li>)}
+          {cuts.length > 0 && <li className={css.heading}><h2>Recordings as they are</h2></li>}
+          {shown.map((a) => <li key={a.id}><File asset={a} on={!cut && a.id === source?.id} /></li>)}
           {files.length > long.length && <li><button type="button" className={css.more} aria-expanded={showAll} onClick={() => setShowAll(!showAll)}>{showAll ? 'Hide shorter files' : plural(files.length - long.length, 'shorter file')}</button></li>}
         </ul>
         <footer><Button icon={<Upload size={14} />} onClick={upload}>Upload</Button><LinkButton onFeed={onFeed} /><IconButton variant="secondary" label="Record camera or screen" icon={<Video size={14} />} onClick={recordOne} /></footer>
@@ -88,6 +103,19 @@ function File({ asset, on }: { asset: Asset; on: boolean }) {
     <button type="button" className={css.file} aria-current={on || undefined} onClick={() => use(asset.id)}>
       <Thumb asset={asset} scrub={false} className={css.thumb} />
       <span><strong title={asset.name}>{asset.name}</strong><small>{state}</small></span>
+    </button>
+  );
+}
+
+/** A timeline on which somebody has cut a recording already: clips of it have its cameras, its sound and its titles. */
+function CutFile({ cut, on }: { cut: Cut; on: boolean }) {
+  const { seq } = cut;
+  const assets = useProject((p) => p.assets);
+  const [first] = useMemo(() => shotsOn({ assets }, cut), [assets, cut]);
+  return (
+    <button type="button" className={css.file} aria-current={on || undefined} title="Clips of a finished cut have its cameras, its sound and its titles, and what was cut out stays out" onClick={() => takeCut(cut)}>
+      <Thumb asset={assets[first?.assetId ?? cut.assetId]!} {...(first ? { at: first.at + 1 } : {})} badge={false} scrub={false} className={css.thumb} />
+      <span><strong title={seq.name}>{seq.name}</strong><small>Your cut, {clock(sequenceDuration(seq) / exactFps(seq.fps))}</small></span>
     </button>
   );
 }
@@ -140,16 +168,25 @@ function Recording({ asset }: { asset: Asset }) {
   const words = useSpoken(asset);
   const lines = useLines(asset);
   const playing = useStage((s) => s.playing);
-  const facts = [asset.height ? `${asset.width}×${asset.height}` : 'Sound only', asset.sizeBytes ? bytes(asset.sizeBytes) : '', asset.linkedPath ? 'linked' : ''].filter(Boolean).join(', ');
+  const cut = useCutOf(asset);
+  const assets = useProject((p) => p.assets);
+  // Everybody can have a microphone of their own, and whoever nobody has listened to yet is missing from the words.
+  const unheard = cut ? heardOn({ assets }, cut.seq).flatMap(({ assetId }) => (assetId !== asset.id && assets[assetId] && !assets[assetId].hasTranscript ? assets[assetId] : [])) : [];
+  const facts = cut ? `As it is on "${cut.seq.name}". What was cut out there stays out.` : [asset.height ? `${asset.width}×${asset.height}` : 'Sound only', asset.sizeBytes ? bytes(asset.sizeBytes) : '', asset.linkedPath ? 'linked' : ''].filter(Boolean).join(', ');
   return (
     <>
       <section className={css.main} aria-label={asset.name}>
         <div className={css.screen}><SourcePlayer asset={asset} /></div>
         <div className={css.controls}>
-          <IconButton label={playing ? 'Pause' : 'Play'} variant="secondary" icon={playing ? <Pause size={14} fill="currentColor" /> : <Play size={14} fill="currentColor" />} onClick={() => toggleStage()} />
+          <IconButton label={playing ? 'Pause' : 'Play'} variant="secondary" icon={playing ? <Pause size={14} fill="currentColor" /> : <Play size={14} fill="currentColor" />} onClick={() => toggleStage(cut?.toPlay)} />
           <StageTime of={asset.duration} />
-          <h2 title={asset.linkedPath ?? asset.name}>{facts}</h2>
+          <h2 title={cut ? facts : asset.linkedPath ?? asset.name}>{facts}</h2>
         </div>
+        {cut && cut.others.length > 0 && (
+          <Row label="Moments out of">
+            <Select label="Moments out of" value={asset.id} options={[asset.id, ...cut.others].map((id) => ({ value: id, label: assets[id]?.name ?? '' }))} onChange={(id) => run('set_clip_settings', { fromCut: cut.seq.id, sourceAssetId: id })} />
+          </Row>
+        )}
         <Overview asset={asset} />
         <div className={css.now}>
           {lines && words ? <RunningWords lines={lines} words={words} />
@@ -158,6 +195,12 @@ function Recording({ asset }: { asset: Asset }) {
       </section>
       <aside className={css.side}>
         <WordsCard asset={asset} words={words} />
+        {unheard.map((a) => (
+          <section key={a.id} className={css.card}>
+            <header><h3>{a.name} is heard there as well</h3></header>
+            <GetWords asset={a} />
+          </section>
+        ))}
         {words && words.length > 0 && <SpeakersCard asset={asset} words={words} />}
         <AboutCard />
       </aside>

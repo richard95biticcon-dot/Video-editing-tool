@@ -1,5 +1,5 @@
 /** Elements as cards. Each is drawn by the engine, in the brand of the project and in the shape of its video. */
-import type { Asset } from '@cutroom/core';
+import { logoOn, type Asset } from '@cutroom/core';
 import { loadFonts } from '@cutroom/engine';
 import { useEffect, useMemo, useState } from 'react';
 import { mediaUrl } from '../../../lib/api';
@@ -8,8 +8,8 @@ import type { Shown } from '../effects/scenes';
 import { LivePicture } from '../LivePicture';
 import { Card, Cards } from '../parts';
 import { add, drag } from './apply';
-import type { Element } from './build';
-import { elementScene, type Look } from './scene';
+import { cardColor, type Element } from './build';
+import { elementScene, type Logo, type Look } from './scene';
 
 interface ElementCardsProps {
   all: Element[];
@@ -60,12 +60,21 @@ export function useLook(): Look {
   const product = useProject((p) => p.ad.product);
   const width = useSequence((s) => s.width);
   const height = useSequence((s) => s.height);
-  const logo = usePicture(useProject((p) => (p.brand.logoAssetId ? p.assets[p.brand.logoAssetId] : undefined)));
+  const own = useProject((p) => p.assets[p.brand.logoAssetId ?? '']);
+  const onCard = useProject((p) => logoOn(p, cardColor(p.brand)));
+  const logo = useLogo(own);
+  const other = useLogo(onCard === own ? undefined : onCard);
   const assets = useProject((p) => p.assets);
   // Media comes and goes all the time; only a change of the fonts is a reason to draw everything again.
   const key = Object.values(assets).filter((a) => a.kind === 'font').map((a) => a.id).join();
   const fonts = useMemo(() => Object.fromEntries(key.split(',').filter(Boolean).map((id) => [id, assets[id]!])), [key]);
-  return useMemo(() => ({ brand, product, width, height, logo, fonts }), [brand, product, width, height, logo, fonts]);
+  return useMemo(() => ({ brand, product, width, height, logo, other, fonts }), [brand, product, width, height, logo, other, fonts]);
+}
+
+/** Null until its picture is there. */
+function useLogo(asset: Asset | undefined): Logo | null {
+  const still = usePicture(asset);
+  return useMemo(() => (asset && still ? { asset, still } : null), [asset, still]);
 }
 
 const SIDE = 640;

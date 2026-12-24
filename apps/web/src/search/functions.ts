@@ -23,6 +23,7 @@ import { tidyUp } from '../editor/panels/media/actions';
 import { hasLayers } from '../editor/panels/media/layers/work';
 import { setMedia, useMedia } from '../editor/panels/media/store';
 import { openPaper } from '../editor/paper/PaperDialog';
+import { markedPart } from '../editor/passage';
 import { EDITOR_SHORTCUTS, APP_SHORTCUTS } from '../editor/shortcuts';
 import { showWhole } from '../editor/shape';
 import { openShorter } from '../editor/shorter/ShorterDialog';
@@ -154,9 +155,10 @@ function trackEntries(): Entry[] {
   return under('Track', Layers, rows.map((row) => ({ ...row, label: `Track: ${row.label.split(': ').map(small).join(' ')}` })));
 }
 
+const OWN_VIDEO = 'passage section part extract excerpt subclip range between in and out points separate own video new sequence teaser';
 const TIMELINE_WORDS: [RegExp, string][] = [
   [/^New sequence/, 'create timeline vertical square wide landscape portrait'], [/^Copy into another shape: 16/, 'duplicate resize aspect ratio reformat version youtube landscape tv'], [/^Copy into another shape: 9/, 'duplicate resize aspect ratio reformat version tiktok reels shorts stories'], [/^Copy into another shape/, 'duplicate resize aspect ratio reformat version instagram feed'], [/^Duplicate/, 'copy sequence version'],
-  [/^Shorter/, 'cutdown cut down 30 15 6 second seconds make it shorter shorten trim length'], [/^Put another/, 'nest nested compound combine join merge timelines intro outro end card insert sequence'], [/^(Another language|Lines in)/, 'translate dub dubbing localise localize foreign say again correct'], [/^Fill from a table/, 'excel csv spreadsheet price list catalogue products batch data template variables fields'], [/^Texts for the post/, 'post text caption description title hashtags primary text headline ad copy copywriting write social tiktok instagram youtube facebook meta linkedin what to write beside the video'], [/^Update/, 'versions variants bring changes'], [/^What changed/, 'compare difference diff before after earlier version versions side by side wipe take back revert what did i change'], [/^Delete/, 'remove sequence'],
+  [/^Shorter/, 'cutdown cut down 30 15 6 second seconds make it shorter shorten trim length'], [/^Put another/, 'nest nested compound combine join merge timelines intro outro end card insert sequence'], [/^(Another language|Lines in)/, 'translate dub dubbing localise localize foreign say again correct'], [/^Fill from a table/, 'excel csv spreadsheet price list catalogue products batch data template variables fields'], [/^Texts for the post/, 'post text caption description title hashtags primary text headline ad copy copywriting write social tiktok instagram youtube facebook meta linkedin what to write beside the video'], [/^Update/, 'versions variants bring changes'], [/^Marked part/, OWN_VIDEO], [/^What changed/, 'compare difference diff before after earlier version versions side by side wipe take back revert what did i change'], [/^Delete/, 'remove sequence'],
 ];
 
 function timelineMenu(): Entry[] {
@@ -167,6 +169,7 @@ function timelineMenu(): Entry[] {
   }));
   return under('Timeline', ListVideo, [
     ...own,
+    ...(markedPart() ? [] : [{ id: 'timeline.passage', label: 'Marked part as its own video', words: OWN_VIDEO, blocked: 'Mark where it begins and ends on the timeline first, or select its words in the script.', run: () => {} }]),
     { id: 'track.gaps', label: 'Close every gap on the main track', words: 'remove spaces black holes ripple', blocked: !gaps && 'The main track has no gaps.', run: () => void run('close_gaps', { trackId: main!.id }) },
     { id: 'track.video', label: 'Add a video track', words: 'layer new', icon: Layers, run: () => void run('add_track', { kind: 'video' }) },
     { id: 'track.audio', label: 'Add an audio track', words: 'layer new sound', icon: Layers, run: () => void run('add_track', { kind: 'audio' }) },
@@ -209,7 +212,7 @@ function talkOf(mode: Mode): string | undefined {
   const seq = getSequence();
   const used = [...targets().map((id) => findClip(seq, id)?.clip.assetId), ...seq.tracks.flatMap((t) => t.clips.map((c) => c.assetId))];
   const order = mode === 'clips' ? [sourceAssetId, ...used] : [...used, sourceAssetId];
-  return [...new Set([...order, ...Object.keys(assets)])].find((id): id is string => !!id && assets[id]?.kind === 'video' && !!assets[id].hasTranscript && severalSpeak(id));
+  return [...new Set([...order, ...Object.keys(assets)])].find((id): id is string => !!id && assets[id]?.kind === 'video' && severalSpeak(id));
 }
 
 /** The recording that a transcript with another name is meant for: the source in the Clips studio, else the only one that is heard here, or that has no words yet. */

@@ -110,8 +110,9 @@ function Closings({ look, query }: Pick<ShownProps, 'look' | 'query'>) {
   const sound = useElements((s) => s.sound);
   const shown = useDeferredValue(line);
   const logo = useMemo(() => {
-    const { width = 0, height = 0 } = look.logo ?? {};
-    return look.logo && tonesOf({ data: look.logo.getContext('2d')!.getImageData(0, 0, width, height).data, width, height });
+    if (!look.logo) return null;
+    const { width, height } = look.logo.still;
+    return tonesOf({ data: look.logo.still.getContext('2d')!.getImageData(0, 0, width, height).data, width, height });
   }, [look.logo]);
   const all = useMemo(() => find(query, signOffs({ line: shown, sound }, logo)), [query, shown, sound, logo]);
   return all.length > 0 && (

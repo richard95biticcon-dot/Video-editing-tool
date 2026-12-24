@@ -1,6 +1,6 @@
 /** Lets the copilot read how the ads did. The app judges, so that Claude and the person see the same verdict. */
 import { z } from 'zod';
-import { bytesOf } from '../../documents/store';
+import { bytesOf } from '../../documents/bytes';
 import { ApiFailure } from '../../lib/api';
 import { readTextFile } from '../../lib/table';
 import { getProject } from '../../state/project';

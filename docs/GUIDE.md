@@ -41,6 +41,20 @@ Changed something in step 1 to 5? The ads that are out of date say so, and one b
 3. **Style.** The shape, how the people are framed, the captions. **Make clips** makes all kept moments in that look.
 4. **Clips.** Look at each one, give it a headline, change words, make it in another shape. **Export all** writes them.
 
+Have you cut the recording already? Then the clips come out of your cut: with its cameras and its sound, and what you cut out stays out. **Source** shows it under
+**Finished cuts**, above the recordings as they are.
+
+## An episode with several cameras
+
+1. Import everything: the film of each camera, and the file of a recorder when the sound was recorded by itself.
+2. Press Ctrl+K (Cmd+K), type "several cameras" and choose **One cut from several cameras**. The recordings are lined up by what is heard in them. **Their voice**
+   writes down what is said and tells the voices apart, free, on your computer. When everybody had a microphone with a file of its own, **Their microphone** is surer.
+3. Listen to each voice, write down who it is, and say whom each camera shows. Then press **Line up and cut**. It makes an ordinary timeline that shows whoever
+   is speaking. Right-click a shot to take another camera there.
+4. In the **Script** panel, **Clean up** takes out pauses, "um" and lines that were said twice. Select words and press Delete to cut them out of the video. When the same words
+   are in other videos of the project, the message offers to cut them out there as well.
+5. For short clips, go on in the **Clips** studio. For one passage, select its words in the **Script** panel, right-click them and choose **Make its own video**.
+
 ## Editing by hand
 
 **Open in the editor** is on every ad and every clip. Nothing is lost by it, and the way back is one click.

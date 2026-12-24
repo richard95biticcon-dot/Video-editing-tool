@@ -5,6 +5,7 @@ import { whoSpeaks } from './speakers';
 import { exactFps } from './time';
 import { clipEnd, heardTracks, positionOfSourceTime, sourceSpan } from './timeline';
 import type { Asset, Clip, Project, Sequence, Spelling, Track, Transcript, TranscriptWord } from './types';
+import { firstAbove } from './util';
 
 export interface TimelineWord extends TranscriptWord {
   /** `start` and `end` are timeline seconds here. */
@@ -95,8 +96,8 @@ export function withReaction(end: number, reactions: readonly Range[] = []): num
 const SHIFT = 4;
 
 /** Moves a rough start and end to where sentences begin and finish, with the laugh after the last one, so nothing opens or stops in the middle of a thought. */
-export function snapToSentences(words: TranscriptWord[], start: number, end: number, reactions: readonly Range[] = []): Range {
-  const all = sentences(words);
+export function snapToSentences(words: readonly TranscriptWord[], start: number, end: number, reactions: readonly Range[] = []): Range {
+  const all = sentences([...words]);
   const near = (value: number, edges: number[]): number => {
     const best = edges.reduce((a, b) => (Math.abs(b - value) < Math.abs(a - value) ? b : a), Infinity);
     return Math.abs(best - value) <= SHIFT ? best : value;
@@ -106,12 +107,16 @@ export function snapToSentences(words: TranscriptWord[], start: number, end: num
   return to > from ? { start: from, end: to } : { start, end };
 }
 
-/** What is said from a place in a recording on to the end of that sentence, as corrected in the project. */
-export function lineFrom(project: Pick<Project, 'fixes' | 'brand' | 'people' | 'voices'>, { assetId, words }: Pick<Transcript, 'assetId' | 'words'>, at: number): string {
+/** What is said from a second on to the end of that sentence. `read` gets the few words it takes, because a drag asks many times a second. */
+export function lineOf(words: readonly TranscriptWord[], at: number, read: (some: TranscriptWord[], first: number) => TranscriptWord[] = (some) => some): string {
   const first = words.findIndex((w) => (w.start + w.end) / 2 >= at);
-  // No sentence is longer than this, and a drag asks many times a second.
-  return first < 0 ? '' : sentences(correctedWords(project, assetId, words.slice(first, first + 60), first))[0]?.text ?? '';
+  // No sentence is longer than this.
+  return first < 0 ? '' : sentences(read(words.slice(first, first + 60), first))[0]?.text ?? '';
 }
+
+/** The same for a recording, as corrected in the project. */
+export const lineFrom = (project: Pick<Project, 'fixes' | 'brand' | 'people' | 'voices'>, { assetId, words }: Pick<Transcript, 'assetId' | 'words'>, at: number): string =>
+  lineOf(words, at, (some, first) => correctedWords(project, assetId, some, first));
 
 const MUSICAL: ReadonlySet<string> = new Set(['music', 'sfx']);
 
@@ -165,10 +170,41 @@ export function clipReader(project: Pick<Project, 'fixes' | 'brand' | 'people' |
   };
 }
 
+/** Seconds that may lie between the same word on two recordings of one talk: they are lined up to a tenth, and nobody writes down the times more exactly. */
+const APART = 0.4;
+/** Of what two recordings have at the same moments, so much is the same word when both heard the same people, and from so many words on it can be told. */
+const [SHARED, TELLING] = [0.5, 3];
+
+/**
+ * Two recordings of one talk that are both heard, such as a camera and a recorder, or two microphones in one room, say every word twice. It is taken from
+ * the one that caught the most, and from the other what only that one has. Two people who talk at once say different words, and keep all of them.
+ */
+function saidOnce(words: TimelineWord[], beside: ReadonlySet<string>): TimelineWord[] {
+  const files = new Map<string, TimelineWord[]>();
+  for (const word of words) {
+    const said = files.get(word.assetId);
+    if (said) said.push(word);
+    else files.set(word.assetId, [word]);
+  }
+  if (files.size < 2) return words;
+  // A recorder is nearer to whoever speaks than a camera, so it wins where both caught about as much.
+  const worth = (said: TimelineWord[]): number => said.length * (beside.has(said[0]!.clipId) ? 1.2 : 1);
+  const [first, ...others] = [...files.values()].sort((a, b) => worth(b) - worth(a));
+  return others.reduce((kept, said) => {
+    const starts = kept.map((w) => w.start);
+    const near = said.map(({ start }) => kept.slice(firstAbove(starts, start - APART), firstAbove(starts, start + APART)));
+    const met = near.filter((n) => n.length).length;
+    const same = said.filter((word, i) => near[i]!.length && near[i]!.some((n) => bare(n.text) === bare(word.text))).length;
+    return [...kept, ...(met >= TELLING && same >= met * SHARED ? said.filter((_, i) => !near[i]!.length) : said)].sort((a, b) => a.start - b.start);
+  }, first!);
+}
+
 /** Every spoken word on the sequence in timeline seconds, in the order it is heard. */
 export function timelineWords(project: Pick<Project, 'assets' | 'fixes' | 'brand' | 'people' | 'voices'>, seq: Sequence, transcripts: Transcripts, trackIds?: string[]): TimelineWord[] {
   const read = clipReader(project, seq.fps, transcripts);
-  return audibleClips(project, seq, trackIds).flatMap(({ clip }) => read(clip)).sort((a, b) => a.start - b.start);
+  const heard = audibleClips(project, seq, trackIds);
+  const words = heard.flatMap(({ clip }) => read(clip)).sort((a, b) => a.start - b.start);
+  return saidOnce(words, new Set(heard.flatMap(({ clip, track }) => (track.kind === 'audio' ? clip.id : []))));
 }
 
 export function mergeRanges(ranges: Range[], gap = 0): Range[] {

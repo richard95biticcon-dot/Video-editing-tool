@@ -9,7 +9,7 @@ import { applyMap, invertMap, pictureOnCanvas } from './picture';
 import { captionBand } from './safe';
 import { clipEnd } from './timeline';
 import { tonesIn } from './tones';
-import type { Clip, Project, Sequence, TextStyle, Tones, Track } from './types';
+import type { Asset, Clip, Project, Sequence, TextStyle, Tones, Track } from './types';
 
 type Media = Pick<Project, 'assets' | 'sequences'>;
 
@@ -188,6 +188,23 @@ export const showsOn = ({ rim = [] }: Pick<Tones, 'rim'>, ground: string): numbe
   const all = rim.reduce((sum, { share }) => sum + share, 0);
   return all ? rim.reduce((sum, { color, share }) => sum + (contrast(color, ground) >= CLEAR ? share : 0), 0) / all : 1;
 };
+
+/** How long the sign itself is for its height, whatever margin its file has. */
+const proportion = ({ width, height, tones }: Asset): number => (width * (tones?.subject?.width ?? 1)) / (height * (tones?.subject?.height ?? 1));
+/** Two versions of one logo are exported at the same proportions, give or take a pixel. */
+const SAME = 0.03;
+
+/**
+ * The brand's logo for a card of this colour. Most brands have a light and a dark version of it, and only one of them is in the brand kit: when that one
+ * cannot be told from the card, the other is taken from the library. When none can, it is the brand's own, and the card needs another colour.
+ */
+export function logoOn({ assets, brand }: Pick<Project, 'assets' | 'brand'>, ground: string): Asset | undefined {
+  const own = assets[brand.logoAssetId ?? ''];
+  const shows = ({ tones }: Asset): boolean => !!tones && !tones.ground && showsOn(tones, ground) >= ENOUGH;
+  if (!own?.tones || own.tones.ground || shows(own)) return own;
+  const version = (a: Asset): boolean => a.kind === 'image' && a.role === 'logo' && a.status === 'ready' && Math.abs(proportion(a) / proportion(own) - 1) < SAME;
+  return Object.values(assets).find((a) => version(a) && shows(a)) ?? own;
+}
 
 /** The wanted colour if the logo shows on it, else the first of the brand's own that does, else black or white. */
 export function groundFor(logo: Pick<Tones, 'ground' | 'rim'>, wanted: string, project: Pick<Project, 'brand' | 'ad'>): string {

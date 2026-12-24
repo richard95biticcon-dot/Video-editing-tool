@@ -6,9 +6,11 @@ import { clock, plural } from '../../lib/format';
 import { dragPointer } from '../../lib/pointer';
 import { redo, undo, useProject } from '../../state/project';
 import { Button, Empty, IconButton, Menu, Tip } from '../../ui';
+import { Fix, type Fixing } from './Fix';
 import { asTheyAre, hasPicture, isUsed, withChange, withMoved, type Entry, type Row } from './lines';
 import { stopHearing, useHearing } from './listening';
 import css from './paper.module.css';
+import { markIn } from './Said';
 
 interface CutProps {
   paper: PaperLine[];
@@ -164,16 +166,19 @@ interface UsedProps {
   does: Does;
 }
 
-const Used = memo(function Used({ row: { line, number, runs, seconds, speaker }, color, chosen, landing, lifted, does }: UsedProps) {
+const Used = memo(function Used({ row: { line, number, runs, said, seconds, speaker }, color, chosen, landing, lifted, does }: UsedProps) {
   const over = useProject((p) => (line.over ? p.assets[line.over] : undefined));
   const playing = useHearing((s) => s.id === line.id);
+  const [fixing, setFixing] = useState<Fixing>(null);
+  const words = useRef<HTMLParagraphElement>(null);
   return (
     <li data-id={line.id} data-chosen={chosen || undefined} data-landing={landing} data-lifted={lifted} data-playing={playing || undefined}>
       <button type="button" className={css.grip} aria-label={`Line ${number}: drag it, or move it with the arrow keys`} title="Drag it, or move it with the arrow keys" onPointerDown={(e) => does.lift(line.id, e)} onKeyDown={(e) => does.step(line.id, e)}><span>{number}</span><GripVertical size={13} /></button>
-      <div role="button" tabIndex={0} aria-pressed={chosen} onClick={() => does.choose(line.id)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); does.choose(line.id); } }}>
+      <div role="button" tabIndex={0} aria-pressed={chosen} onClick={() => does.choose(line.id)} onDoubleClick={() => said && setFixing({ mark: markIn(words.current!) })} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); does.choose(line.id); } }}>
         {speaker && <b style={{ '--c': color } as CSSProperties}>{speaker}</b>}
-        <p>{runs.length ? runs.map(({ text, on }, i) => <Fragment key={i}>{i > 0 && ' '}{on ? text : <s>{text}</s>}</Fragment>) : 'The words of this line are not in the transcript any more.'}</p>
+        <p ref={words}>{runs.length ? runs.map(({ text, on }, i) => <Fragment key={i}>{i > 0 && ' '}{on ? text : <s>{text}</s>}</Fragment>) : 'The words of this line are not in the transcript any more.'}</p>
       </div>
+      {said ? <Fix className={css.faint} line={{ assetId: line.assetId, ...said }} fixing={fixing} onFixing={setFixing} /> : <span />}
       {over ? (
         <Menu align="end" trigger={<button type="button" className={css.over} aria-label={`${over.name} is shown over it`} title={`"${over.name}" is shown over it`}><Thumb asset={over} scrub={false} badge={false} /></button>} entries={[{ heading: over.name }, { label: 'Another file…', run: () => does.show(line.id) }, { label: 'Nothing over it', run: () => does.bare(line.id) }]} />
       ) : <IconButton size="sm" className={css.faint} label="Show other footage over this line" icon={<ImagePlus size={13} />} onClick={() => does.show(line.id)} />}

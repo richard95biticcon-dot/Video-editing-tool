@@ -97,7 +97,9 @@ export function playStage(ranges: Range[] | null = null): void {
   start();
 }
 
-/** Space: stops, goes on inside the stretches that were playing, or starts them over when they had ended. */
+export const holds = (r: Range, time: number): boolean => time >= r.start - 0.05 && time < r.end - 0.1;
+
+/** Space: stops, goes on in the stretches that were playing or with the next of them, or starts them over when they had ended. */
 export function toggleStage(ranges: Range[] | null = null): void {
   if (!video) return;
   if (!video.paused) {
@@ -109,12 +111,17 @@ export function toggleStage(ranges: Range[] | null = null): void {
     start();
     return;
   }
-  const { time } = get();
-  // A teaser is part of the moment as well, so the last stretch that holds this time is the one to go on in.
-  const part = ranges.findLastIndex((r) => time >= r.start - 0.05 && time < r.end - 0.1);
-  if (part < 0 || time <= ranges[ranges.length - 1]!.start + 0.05) playStage(ranges);
-  else {
-    set({ ranges, part });
-    start();
+  const { time, ranges: on, part: was } = get();
+  const same = on?.length === ranges.length && on.every((r, i) => r.start === ranges[i]!.start && r.end === ranges[i]!.end);
+  // A teaser is part of the moment as well. Whoever clicked on a place in it means the moment.
+  const part = same && holds(ranges[was]!, time) ? was : Math.abs(time - ranges[0]!.start) < 0.05 ? 0 : ranges.findLastIndex((r) => holds(r, time));
+  // What lies between two stretches was cut out.
+  const next = ranges.findIndex((r, i) => i > 0 && time < r.start && time >= ranges[i - 1]!.end - 0.1);
+  if (part < 0 && next < 0) return playStage(ranges);
+  set({ ranges, part: part < 0 ? next : part });
+  if (part < 0) {
+    set({ time: ranges[next]!.start });
+    video.currentTime = ranges[next]!.start;
   }
+  start();
 }

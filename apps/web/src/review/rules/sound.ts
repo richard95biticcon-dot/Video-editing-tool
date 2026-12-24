@@ -16,15 +16,26 @@ const USUAL = { voice: -18, music: -12 };
 const levelOf = (p: Heard): number => (p.loudness ?? (isMusic(p) ? USUAL.music : USUAL.voice)) + p.clip.audio.volume + p.gain;
 const louder = ({ clip }: Heard, by: number): Edit => ({ name: 'set_audio', input: { clipIds: [clip.id], volume: Math.min(12, Math.max(-60, half(clip.audio.volume + by))) } });
 
+/** Seconds that the card at the end may be without a sound. */
+const QUIET_ENDING = 6;
+/** Whether words come up together with a silence and stay until the video is over: that is how it ends, and no hole in it. */
+const isEnding = ({ shown, end, seconds }: Context, quiet: { start: number; end: number }): boolean =>
+  quiet.end >= end && shown.some(({ clip }) => clip.text && Math.abs(seconds(clip.start - quiet.start)) < 0.5 && seconds(end - clipEnd(clip)) < 0.5);
+
 const silent: Rule = (c) => {
   if (!c.heard.length && !c.uses.some((use) => use.heard)) {
     const loud = PLATFORMS.filter((p) => p.sound === 'on' && c.platforms.includes(p.id)).map(appName);
     const must = c.short && loud.length > 0;
     return [{ id: 'silent', severity: must ? 'problem' : 'tip', area: 'sound', title: 'The video has no sound', detail: must ? `On ${listed(loud)} people have the sound on. Add a voice, music, or both.` : 'Add a voice or music, unless it is meant to be silent.', at: 0 }];
   }
-  return subtractRanges([{ start: 0, end: c.end }], c.uses.filter((use) => use.heard).map(({ outer }) => ({ start: outer.start, end: clipEnd(outer) })))
-    .filter((r) => c.seconds(r.end - r.start) >= 0.8)
-    .map((r) => ({ id: `quiet:${r.start}`, severity: 'tip', area: 'sound', title: 'The sound drops out', at: c.seconds(r.start), detail: `There is no sound at all for ${lasts(c.seconds(r.end - r.start))}. Even a quiet bed of music hides such a hole.` }));
+  return subtractRanges([{ start: 0, end: c.end }], c.uses.filter((use) => use.heard).map(({ outer }) => ({ start: outer.start, end: clipEnd(outer) }))).flatMap((r): Finding[] => {
+    const seconds = c.seconds(r.end - r.start);
+    const ending = isEnding(c, r);
+    if (seconds < (ending ? QUIET_ENDING : 0.8)) return [];
+    const [title, detail] = ending ? ['The ending is silent for long', `There is no sound for the last ${lasts(seconds)}. Make the ending shorter, or let music run under it.`]
+      : ['The sound drops out', `There is no sound at all for ${lasts(seconds)}. Even a quiet bed of music hides such a hole.`];
+    return [{ id: `quiet:${r.start}`, severity: 'tip', area: 'sound', title, at: c.seconds(r.start), detail }];
+  });
 };
 
 const target: Rule = ({ seq, fix }) => {

@@ -8,12 +8,13 @@ import { openSettings } from '../../state/app';
 import { run, useProject } from '../../state/project';
 import { Button, Empty, NumberField, Row, Segmented } from '../../ui';
 import { ByHand } from './ByHand';
+import { endOf, playedOf, secondsToRead, useCutOf } from './cuts';
 import { decide, setEdge } from './edits';
 import { findMoments, searchCost, useSearch, type Finder } from './find';
 import { usualCount } from './finder';
 import { MomentList, useClaude } from './MomentList';
 import { MomentPanel } from './MomentPanel';
-import { placesOf, rangesOf, snapTo, type Line } from './moments';
+import { placesOf, snapTo, type Line } from './moments';
 import { MomentWords } from './MomentWords';
 import { playStage, seekStage, toggleStage, useStage } from './playback';
 import source from './source.module.css';
@@ -38,6 +39,7 @@ function Moments({ asset, words, lines }: { asset: Asset; words: SpokenWord[]; l
   const heard = lines.length > 0;
   const candidates = useProject((p) => p.clip.candidates);
   const { chosen, show, sort } = useClips();
+  const cut = useCutOf(asset);
   const searching = useSearch((s) => s.now?.assetId === asset.id);
   const all = useMemo(() => candidates.filter((c) => c.assetId === asset.id), [candidates, asset.id]);
   const shown = useMemo(() => listed(all, asset.id, show, sort), [all, asset.id, show, sort]);
@@ -57,7 +59,7 @@ function Moments({ asset, words, lines }: { asset: Asset; words: SpokenWord[]; l
     const edge = (side: 'start' | 'end') => moment && setEdge(moment.id, side, snapTo(placesOf(words, lines), side, useStage.getState().time), lines);
     const open = (work: (id: string) => void) => () => moment && work(moment.id);
     const table: Shortcut[] = [
-      { id: 'edit.play', run: () => toggleStage(moment ? rangesOf(moment) : null) },
+      { id: 'edit.play', run: () => toggleStage(moment ? playedOf(moment, cut) : cut && cut.toPlay) },
       { id: 'moments.keep', run: open((id) => decide(id, 'kept')) },
       { id: 'moments.reject', run: open((id) => decide(id, 'rejected')) },
       { id: 'moments.previous', run: () => step(-1) },
@@ -66,10 +68,10 @@ function Moments({ asset, words, lines }: { asset: Asset; words: SpokenWord[]; l
       { id: 'moments.on', run: () => seekStage(Math.min(asset.duration, useStage.getState().time + 1)) },
       { id: 'moments.start', run: () => edge('start') },
       { id: 'moments.end', run: () => edge('end') },
-      { id: 'moments.hear-end', run: () => moment && playStage([{ start: Math.max(moment.start, moment.end - 4), end: moment.end }]) },
+      { id: 'moments.hear-end', run: () => moment && playStage(endOf(playedOf(moment, cut), 4)) },
     ];
     return listen(table);
-  }, [shown, moment, words, lines, asset.duration]);
+  }, [shown, moment, cut, words, lines, asset.duration]);
 
   const none = !all.length && !searching;
   return (
@@ -103,7 +105,9 @@ const LENGTHS = [{ value: '15-35', label: '15–35 s', title: 'Quick: one strong
 function Start({ asset, lines }: { asset: Asset; lines: Line[] }) {
   const claude = useClaude();
   const [by, setBy] = useState<Finder>(claude ? 'claude' : 'local');
-  const [count, setCount] = useState(() => usualCount(asset.duration));
+  const cut = useCutOf(asset);
+  const seconds = secondsToRead(asset, cut);
+  const [count, setCount] = useState(() => usualCount(seconds));
   const { minSeconds, maxSeconds } = useProject((p) => p.clip.recipe);
   const topic = useProject((p) => p.clip.topic);
   useEffect(() => setBy(claude ? 'claude' : 'local'), [claude]);
@@ -115,7 +119,7 @@ function Start({ asset, lines }: { asset: Asset; lines: Line[] }) {
     <div className={css.gate}>
       <section>
         <h2>Find the best moments</h2>
-        <p>{plural(words, 'word')} in {clock(asset.duration)}{topic ? '' : <>. <button type="button" className={css.link} onClick={() => goTo('source')}>Say what it is about</button> for better results</>}.</p>
+        <p>{plural(words, 'word')} in {clock(seconds)}{cut ? <>, out of "{cut.seq.name}"</> : ''}{topic ? '' : <>. <button type="button" className={css.link} onClick={() => goTo('source')}>Say what it is about</button> for better results</>}.</p>
         <Segmented<Finder>
           label="Who looks"
           className={css.who}

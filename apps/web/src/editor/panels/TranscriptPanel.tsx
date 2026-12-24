@@ -1,4 +1,4 @@
-import { chapterTitle, clipEnd, coveredWords, cutOf, exactFps, fillerRanges, pauseRanges, repeatsIn, timelineReactions, type Project, type Range } from '@cutroom/core';
+import { chapterTitle, clipEnd, coveredWords, cutOf, cutsOf, exactFps, fillerRanges, pauseRanges, repeatsIn, timelineReactions, type Project, type Range } from '@cutroom/core';
 import { Ellipsis, Eraser, ListOrdered, Play, TextSelect, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { cleanly, useShots } from '../../ai/shots';
@@ -257,9 +257,12 @@ function clipIdea(words: SpokenWord[], span: Span): void {
   const source = sourceOf(words, span);
   const heard = source && useProjectStore.getState().transcripts[source.assetId];
   if (!source || !heard) return;
-  mark(source.assetId, source.start, source.end, textOf(words, span), linesOf(getProject(), heard));
+  const project = getProject();
+  // Its clip looks like the video that the words were chosen in, if that is a whole cut and not a clip itself.
+  const cut = cutsOf(project).find((c) => c.seq.id === project.activeSequenceId);
+  mark(source.assetId, source.start, source.end, textOf(words, span), linesOf(project, heard));
   toast('Kept as an idea for a clip.', { tone: 'ok', action: { label: 'Open the Clips studio', run: () => {
-    run('set_clip_settings', { step: 'moments', sourceAssetId: source.assetId });
+    run('set_clip_settings', { step: 'moments', sourceAssetId: source.assetId, ...(cut ? { fromCut: cut.seq.id } : {}) });
     go(projectPath(getProject().id, 'clips'));
   } } });
 }

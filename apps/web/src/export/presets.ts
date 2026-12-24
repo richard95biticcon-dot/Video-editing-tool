@@ -63,7 +63,7 @@ export const printShapes = (shapes: string[]): string => (shapes.length > 1 ? `$
 
 /** "9:16, 4:5 or 1:1, up to 10:00, up to 500 MB" */
 export function printLimits({ shapes, seconds, megabytes }: Limits): string {
-  return [shapes ? printShapes(shapes) : 'any shape', seconds && `up to ${seconds < 7200 ? clock(seconds) : `${seconds / 3600} hours`}`, megabytes && `up to ${megabytes < 1000 ? `${megabytes} MB` : `${Math.round(megabytes / 1024)} GB`}`].filter(Boolean).join(', ');
+  return [shapes ? printShapes(shapes) : 'any shape', seconds && `up to ${seconds < 7200 ? clock(seconds) : `${Math.round(seconds / 360) / 10} hours`}`, megabytes && `up to ${megabytes < 1000 ? `${megabytes} MB` : `${Math.round(megabytes / 1024)} GB`}`].filter(Boolean).join(', ');
 }
 
 /** The shape to offer when a platform does not take the one a sequence has: the closest it does take. */

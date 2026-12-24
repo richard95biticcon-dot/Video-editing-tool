@@ -17,9 +17,13 @@ const SLIP = 0.03;
 export const momentMark = ({ start, end, opening }: Pick<ClipCandidate, 'start' | 'end' | 'opening'>): string =>
   [...(opening ? [opening] : []), { start, end }].map((r) => `${r.start.toFixed(2)}-${r.end.toFixed(2)}`).join(' ');
 
+/** The story of a clip: where the recording is shown and played. One from a finished cut has all the cameras and voices that were there. */
+const storyIn = (seq: Sequence, assetId: string): Clip[] =>
+  seq.tracks.filter((t) => t.role === 'main' || t.role === 'voice').flatMap((t) => t.clips.filter((c) => (seq.built?.clip?.cut ? !!c.assetId : c.assetId === assetId)));
+
 /** The clips that show or play the recording: the story itself, and the second picture that is linked to it where two share the frame. */
 export function recordingIn(seq: Sequence, assetId: string): Clip[] {
-  const story = seq.tracks.filter((t) => t.role === 'main' || t.role === 'voice').flatMap((t) => t.clips.filter((c) => c.assetId === assetId));
+  const story = storyIn(seq, assetId);
   const links = new Set(story.flatMap((c) => c.linkId ?? []));
   return [...story, ...allClips(seq).flatMap(({ clip }) => (clip.assetId === assetId && links.has(clip.linkId ?? '') && !story.includes(clip) ? [clip] : []))];
 }
@@ -27,9 +31,8 @@ export function recordingIn(seq: Sequence, assetId: string): Clip[] {
 /** What is played, one stretch after the other. Where a clip was only split it goes on, so that is one stretch. */
 function stretchesOf(seq: Sequence, assetId: string): { start: number; end: number; how: string }[] {
   const out: { start: number; end: number; how: string }[] = [];
-  for (const clip of seq.tracks.filter((t) => t.role === 'main' || t.role === 'voice').flatMap((t) => t.clips)) {
-    if (clip.assetId !== assetId) continue;
-    const [{ start, end }, how, last] = [clipSource(clip, seq.fps), JSON.stringify([clip.enabled, clip.speed, clip.reversed, clip.ramp]), out.at(-1)];
+  for (const clip of storyIn(seq, assetId)) {
+    const [{ start, end }, how, last] = [clipSource(clip, seq.fps), JSON.stringify([clip.enabled, clip.speed, clip.reversed, clip.ramp, clip.assetId]), out.at(-1)];
     if (last?.how === how && Math.abs(last.end - start) < SLIP) last.end = end;
     else out.push({ start, end, how });
   }

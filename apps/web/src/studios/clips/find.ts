@@ -6,6 +6,7 @@ import { ApiFailure } from '../../lib/api';
 import { plural } from '../../lib/format';
 import { showError, toast, useApp } from '../../state/app';
 import { gestureActive, getProject, run, useProjectStore, type RunOptions } from '../../state/project';
+import { cutNow, secondsToRead } from './cuts';
 import { findLocally, usualCount } from './finder';
 import { fromPicked, partsOf, replaces, stretchOf, type Found, type Line } from './moments';
 import { FIND_SYSTEM, findPrompt, findSchema, readPicked, type Search } from './prompts';
@@ -44,6 +45,11 @@ interface Searching {
 }
 export const useSearch = create<{ now: Searching | null }>(() => ({ now: null }));
 
+/** How many are looked for when nobody said a number. */
+const usual = (assetId: string): number => {
+  const project = getProject();
+  return usualCount(secondsToRead(project.assets[assetId]!, cutNow(project)));
+};
 const mine = (assetId: string): ClipCandidate[] => getProject().clip.candidates.filter((c) => c.assetId === assetId);
 
 let turn = 0;
@@ -93,7 +99,7 @@ async function askClaude(assetId: string, lines: Line[], look: Look, signal: Abo
   const { clip, assets, brand } = getProject();
   const parts = partsOf(lines);
   const words = lines.reduce((n, l) => n + l.words, 0);
-  const count = look.count ?? usualCount(assets[assetId]!.duration);
+  const count = look.count ?? usual(assetId);
   const { minSeconds, maxSeconds } = clip.recipe;
   const taken = mine(assetId).flatMap((c) => stretchOf(lines, c) ?? []);
   const inside = look.like && stretchOf(lines, look.like);
@@ -155,7 +161,7 @@ export async function findMoments(assetId: string, look: Look): Promise<void> {
       const { minSeconds, maxSeconds } = getProject().clip.recipe;
       const subject = look.subject ?? (look.like ? textOfMoment(lines, look.like) : undefined);
       // Asks for more than are wanted, because those already on the list are found again.
-      const count = look.count ?? usualCount(getProject().assets[assetId]!.duration);
+      const count = look.count ?? usual(assetId);
       const found = findLocally(lines, { minSeconds, maxSeconds, count: count + mine(assetId).length, ...(subject ? { about: subject } : {}) });
       const fresh = found.filter((f) => replaces(f, mine(assetId)));
       add(fresh.slice(0, count));

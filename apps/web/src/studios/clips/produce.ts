@@ -1,5 +1,5 @@
 /** From kept moments to finished clips: fetches what is missing, then builds. */
-import { facesKnown, momentRanges, runCommand, type ClipCandidate, type CommandOutput, type Project, type Transcripts } from '@cutroom/core';
+import { facesKnown, runCommand, type ClipCandidate, type CommandOutput, type Project, type Shown, type Transcripts } from '@cutroom/core';
 import { create } from 'zustand';
 import { ensureFaces, ensureTranscripts } from '../../ai/actions';
 import { findCamera } from '../../ai/inset';
@@ -9,41 +9,39 @@ import { plural } from '../../lib/format';
 import { showError, toast } from '../../state/app';
 import { getProject, run } from '../../state/project';
 import { openTimeline } from '../visit';
+import { usedBy } from './cuts';
 import type { Look } from './Screen';
 import { goTo } from './state';
 
 /** What is being done right now, in words, and a way to stop it. */
 export const useProducing = create<{ now: { doing: string; stop: () => void } | null }>(() => ({ now: null }));
 
-/** Following a face needs to know where the faces are in this moment. */
-export function needsFaces({ clip, assets }: Pick<Project, 'clip' | 'assets'>, moment: ClipCandidate): boolean {
-  const asset = assets[moment.assetId];
-  return (clip.recipe.layout === 'follow' || clip.recipe.layout === 'split') && asset?.kind === 'video' && !facesKnown(asset, momentRanges(moment));
+type Known = Pick<Project, 'clip' | 'assets' | 'sequences'>;
+
+/** The films of these moments in which nobody has looked for faces yet, although the picture is to follow them. */
+export function withoutPeople(project: Known, moments: readonly ClipCandidate[]): Shown[] {
+  const { layout } = project.clip.recipe;
+  return layout === 'follow' || layout === 'split' ? usedBy(project, moments).films.filter((f) => !facesKnown(project.assets[f.assetId]!, f.ranges)) : [];
 }
 
-/** Showing camera and screen apart needs to know where the small camera picture is. */
-export function needsCamera({ clip, assets }: Pick<Project, 'clip' | 'assets'>, moment: ClipCandidate): boolean {
-  const asset = assets[moment.assetId];
-  return clip.recipe.layout === 'screen' && asset?.kind === 'video' && !asset.inset;
-}
+/** Those of which nobody knows where the small camera picture is, although camera and screen are to be shown apart. */
+export const withoutCamera = (project: Known, moments: readonly ClipCandidate[]): Shown[] =>
+  (project.clip.recipe.layout === 'screen' ? usedBy(project, moments).films.filter((f) => !project.assets[f.assetId]!.inset) : []);
 
-/** Looks for the camera picture in the recordings of these moments. False when one of them does not seem to have any. */
-export async function findCameras(moments: ClipCandidate[], signal?: AbortSignal): Promise<boolean> {
+/** Looks for the camera picture in the films of these moments. False when one of them does not seem to have any. */
+export async function findCameras(moments: readonly ClipCandidate[], signal?: AbortSignal): Promise<boolean> {
   let all = true;
-  for (const assetId of new Set(moments.filter((m) => needsCamera(getProject(), m)).map((m) => m.assetId))) {
-    const parts = moments.filter((m) => m.assetId === assetId).flatMap((m) => momentRanges(m));
-    all = (await findCamera(assetId, { parts, ...(signal ? { signal } : {}) })) !== null && all;
-  }
+  for (const { assetId, ranges } of withoutCamera(getProject(), moments)) all = (await findCamera(assetId, { parts: ranges, ...(signal ? { signal } : {}) })) !== null && all;
   return all;
 }
 
 /** What could not be done, out of the notes of `build_clips`: those begin with the name of the clip. The others only say what was done. */
 export const shortfalls = (notes: string[]): string[] => [...new Set(notes.flatMap((note) => /^".*?": (.+)$/s.exec(note)?.[1]?.replace(/^./, (c) => c.toUpperCase()) ?? []))];
 
-/** Locates people in these moments. False when that did not work, which the task list has announced. */
-export async function findPeople(moments: ClipCandidate[], signal?: AbortSignal): Promise<boolean> {
+/** Locates people in these films. False when that did not work, which the task list has announced. */
+export async function findPeople(films: readonly Shown[], signal?: AbortSignal): Promise<boolean> {
   try {
-    await ensureFaces(moments.map((m) => m.assetId), signal, (id) => moments.filter((m) => m.assetId === id).flatMap((m) => momentRanges(m)));
+    await ensureFaces(films.map((f) => f.assetId), signal, (id) => films.find((f) => f.assetId === id)!.ranges);
     return true;
   } catch (error) {
     if ((error as Error).name === 'AbortError') throw error;
@@ -57,7 +55,8 @@ async function produce(chosen: ClipCandidate[], cut: () => { done: string; notes
   const control = new AbortController();
   const say = (doing: string) => useProducing.setState({ now: { doing, stop: () => control.abort() } });
   const projectId = getProject().id;
-  const assetIds = [...new Set(chosen.map((c) => c.assetId))];
+  const { films, sounds } = usedBy(getProject(), chosen);
+  const seen = films.map((f) => f.assetId);
   say('Getting ready');
   try {
     const { recipe } = getProject().clip;
@@ -65,7 +64,7 @@ async function produce(chosen: ClipCandidate[], cut: () => { done: string; notes
     if (recipe.captions || recipe.removeFillers) {
       say('Listening to the recording');
       try {
-        if (!(await ensureTranscripts(assetIds, { signal: control.signal, quiet: 'also failures' }))) return;
+        if (!(await ensureTranscripts(sounds, { signal: control.signal, quiet: 'also failures' }))) return;
       } catch (error) {
         control.signal.throwIfAborted();
         // The clips are worth having without words, too. They can be made again once there are some.
@@ -73,17 +72,17 @@ async function produce(chosen: ClipCandidate[], cut: () => { done: string; notes
       }
     }
     say('Finding loud and quiet passages');
-    await ensureLevels(assetIds, control.signal);
-    if (assetIds.some((id) => getProject().assets[id]?.hasVideo && !getProject().assets[id]!.scenes)) {
+    await ensureLevels(sounds, control.signal);
+    if (seen.some((id) => getProject().assets[id]?.hasVideo && !getProject().assets[id]!.scenes)) {
       say('Finding where the camera changes');
-      await ensureShots(assetIds, control.signal);
+      await ensureShots(seen, control.signal);
     }
-    const unseen = chosen.filter((moment) => needsFaces(getProject(), moment));
+    const unseen = withoutPeople(getProject(), chosen);
     if (unseen.length) {
       say('Finding people in the picture');
       await findPeople(unseen, control.signal);
     }
-    if (chosen.some((moment) => needsCamera(getProject(), moment))) {
+    if (withoutCamera(getProject(), chosen).length) {
       say('Finding the camera picture');
       await findCameras(chosen, control.signal);
     }

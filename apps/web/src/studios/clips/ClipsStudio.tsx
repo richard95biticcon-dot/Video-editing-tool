@@ -8,6 +8,7 @@ import { getProject, useProject } from '../../state/project';
 import { openExport } from '../../state/view';
 import { Button } from '../../ui';
 import { AskAgain } from './Again';
+import { secondsToRead, useCut } from './cuts';
 import { findMoments, useSearch } from './find';
 import { useClaude } from './MomentList';
 import { madeClips } from './made';
@@ -21,9 +22,10 @@ import css from './studio.module.css';
 export function ClipsStudio() {
   const step = useProject((p) => p.clip.step);
   const source = useSource();
-  const spoken = source?.hasTranscript ? [source.id] : [];
-  useShots(spoken);
-  useLevels(spoken);
+  const cut = useCut();
+  const heard = source?.hasTranscript ? [source.id] : [];
+  useShots(cut && source?.hasTranscript ? [...new Set(cut.shots.map((s) => s.assetId))] : heard);
+  useLevels(heard);
   useEffect(watchLevels, []);
   usePeopleKnown(source, useSpoken(source));
   return (
@@ -43,6 +45,7 @@ const count = (n: number, word: string): string => (n ? `${n} ${word}` : '');
 /** The four steps, free to jump between, each with where it stands. */
 function Path({ step }: { step: Step }) {
   const source = useSource();
+  const cut = useCut();
   const candidates = useProject((p) => p.clip.candidates);
   const { aspect, layout } = useProject((p) => p.clip.recipe);
   const found = candidates.filter((c) => c.assetId === source?.id && c.status !== 'rejected');
@@ -52,9 +55,9 @@ function Path({ step }: { step: Step }) {
   const made = clips.length;
   const files = clips.flatMap((m) => [m.sequence.id, ...m.versions.map((v) => v.id)]);
   const steps: { id: Step; label: string; state: string; done: boolean }[] = [
-    { id: 'source', label: 'Source', state: source ? `${source.name.replace(/\.[^.]+$/, '')}, ${clock(source.duration)}` : 'Pick a long video', done: !!source?.hasTranscript },
+    { id: 'source', label: 'Source', state: source ? `${cut ? cut.seq.name : source.name.replace(/\.[^.]+$/, '')}, ${clock(secondsToRead(source, cut))}` : 'Pick a long video', done: !!source?.hasTranscript },
     { id: 'moments', label: 'Moments', state: [count(found.length, 'found'), count(kept, 'kept')].filter(Boolean).join(', ') || 'What is worth posting', done: kept + made > 0 },
-    { id: 'style', label: 'Style', state: `${aspect}, ${source?.kind === 'audio' ? 'sound only' : LAYOUT[layout]}`, done: made > 0 },
+    { id: 'style', label: 'Style', state: `${aspect}, ${source?.kind === 'audio' && !cut?.shots.length ? 'sound only' : LAYOUT[layout]}`, done: made > 0 },
     { id: 'review', label: 'Clips', state: [count(made, 'made'), files.length > made && plural(files.length - made, 'more version')].filter(Boolean).join(', ') || 'Finished clips', done: false },
   ];
   return (

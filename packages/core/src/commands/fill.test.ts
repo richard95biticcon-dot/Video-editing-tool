@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fieldsOf, isAddress, patternAfter, pictureNamed, spokenValues } from '../fill';
+import { colorNamed, fieldsOf, isAddress, isColor, paintOf, patternAfter, pictureLike, pictureNamed, spokenValues } from '../fill';
 import { undo } from '../history';
 import { checkSequence } from '../timeline';
 import type { Sequence } from '../types';
@@ -233,10 +233,49 @@ describe('pictures', () => {
     expect(pictureNamed(e.project.assets, url)?.id).toBe('ast_b');
   });
 
+  it('come without their background where the pattern shows one without, as soon as somebody has cut them out', () => {
+    const { e, picture } = template();
+    const { ast_still: still, ast_a: photo } = e.project.assets;
+    const cutOf = (id: string, of: string, createdAt = 1) => ({ ...still!, id, name: `${id}.png`, hasAlpha: true, createdAt, ai: { provider: 'local', model: 'local/flat-background', capability: 'remove-background', prompt: '', costUsd: 0, sourceAssetIds: [of] } });
+    e.run('add_assets', { assets: [cutOf('free_still', 'ast_still')] });
+    e.run('replace_media', { clipIds: [picture], assetId: 'free_still' });
+    const fill = (value: string) => e.run<Made>('fill_table', { rows: [{ Name: 'Halden', Photo: value }] , columns: { price: '' } }).sequences[0]!;
+    // Nobody has cut it out, so the ad says what is wrong with it.
+    const before = fill('halden-28.jpg');
+    expect(pictures(e.project.sequences[before.sequenceId]!)).toEqual(['ast_a']);
+    expect(before.gaps!.join()).toContain('shows "halden-28.jpg" with its background');
+    e.run('add_assets', { assets: [cutOf('free_a_old', 'ast_a', 1), cutOf('free_a', 'ast_a', 2)] });
+    const after = fill('halden-28.jpg');
+    expect(pictures(e.project.sequences[after.sequenceId]!)).toEqual(['free_a']);
+    expect(after.gaps?.join() ?? '').not.toContain('background');
+    // A photo in the pattern gets photos.
+    expect(pictureLike(e.project.assets, still, photo!).id).toBe('ast_a');
+  });
+
   it('can only be marked where there is one', () => {
     const { e, name, picture } = template();
     expect(() => e.run('set_column', { clipIds: [name], column: 'Photo' })).toThrow(/is not a picture or video/);
     e.run('set_column', { clipIds: [picture], column: null });
     expect(e.clip(picture).column).toBeUndefined();
+  });
+});
+
+describe('colours of a table', () => {
+  it('go onto cards and shapes, and what is no colour stops it', () => {
+    const { e } = template();
+    const card = e.run('add_solid', { color: '#1f3a34', at: 0, duration: 4, role: 'overlay' }).clipId;
+    const box = e.run('add_shape', { shape: 'rect', at: 0, duration: 4, fill: '#1f3a34' }).clipId;
+    e.run('set_column', { clipIds: [card, box], column: 'Colour' });
+    expect(fieldsOf(e.seq, e.project).find((f) => f.name === 'Colour')).toEqual({ name: 'Colour', kind: 'color', clipIds: [card, box] });
+    const fill = (Colour: string) => e.run<Made>('fill_table', { rows: [{ Name: 'Vanilla', Colour }], columns: { price: '', photo: '' } }).sequences[0]!;
+    const painted = (id: string) => e.project.sequences[id]!.tracks.flatMap((t) => t.clips).filter((c) => c.column === 'Colour').map(paintOf);
+    expect(painted(fill('#C9973F').sequenceId)).toEqual(['#c9973f', '#c9973f']);
+    expect(painted(fill('c93').sequenceId)).toEqual(['#cc9933', '#cc9933']);
+    const empty = fill('');
+    expect(painted(empty.sequenceId)).toEqual(['#1f3a34', '#1f3a34']);
+    expect(empty.gaps!.join()).toContain('has no Colour, so the colour of the original stays');
+    expect(() => fill('vanilla')).toThrow('"vanilla" is not a colour.');
+    // The number of an article is not taken for one on its own.
+    expect([isColor('#C9973F'), isColor('#c93'), isColor('123456'), colorNamed('123456')]).toEqual([true, true, false, '#123456']);
   });
 });

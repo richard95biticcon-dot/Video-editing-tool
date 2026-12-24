@@ -2,15 +2,17 @@ import type { Asset, ClipCandidate } from '@cutroom/core';
 import { ArrowDownWideNarrow, Check, ChevronDown, Cpu, RotateCcw, ScanText, Sparkles, Triangle, TriangleAlert } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { placeText } from '../../editor/panels/transcript/text';
-import { Thumb, useClaudePrice } from '../../kit';
+import { useClaudePrice } from '../../kit';
 import { cx, plural } from '../../lib/format';
 import { withKeys } from '../../lib/shortcuts';
 import { hasKey, openSettings, useApp } from '../../state/app';
 import { Button, Empty, IconButton, Input, Menu, Progress, Segmented, Tip, type MenuEntry } from '../../ui';
+import { playedOf, secondsIn, secondsToRead, useCut, useCutOf } from './cuts';
+import { PictureAt } from './Film';
 import { findMoments, searchCost, useSearch, type Finder, type Look } from './find';
 import { usualCount } from './finder';
 import css from './list.module.css';
-import { lengthOf, type Line } from './moments';
+import type { Line } from './moments';
 import { setClips, SHOWS, useClips, type Show, type Sort } from './state';
 
 const SORTS: { id: Sort; label: string }[] = [{ id: 'score', label: 'Best first' }, { id: 'time', label: 'As they come in the recording' }, { id: 'length', label: 'Shortest first' }];
@@ -23,11 +25,12 @@ export function MomentList({ asset, all, shown, lines }: { asset: Asset; all: Cl
   const { show, sort, chosen } = useClips();
   const now = useSearch((s) => (s.now?.assetId === asset.id ? s.now : null));
   const claude = useClaude();
+  const cut = useCut();
   const [subject, setSubject] = useState('');
   const count = (which: Show) => all.filter(SHOWS[which]).length;
   const look = (more: Partial<Look> = {}) => void findMoments(asset.id, { by: best(), ...more });
   const heard = lines.length > 0;
-  const price = useClaudePrice(() => (claude && heard ? searchCost(lines, usualCount(asset.duration)) : 0));
+  const price = useClaudePrice(() => (claude && heard ? searchCost(lines, usualCount(secondsToRead(asset, cut))) : 0));
 
   return (
     <section className={css.list} aria-label="Moments">
@@ -99,6 +102,7 @@ function finderEntries(claude: boolean, price: string, look: (more: Partial<Look
 
 function Card({ moment, asset, chosen }: { moment: ClipCandidate; asset: Asset; chosen: boolean }) {
   const { id, status, title, hookLine, headline, score, warnings, origin, opening } = moment;
+  const cut = useCutOf(asset);
   const box = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (chosen) box.current?.scrollIntoView({ block: 'nearest' });
@@ -106,8 +110,8 @@ function Card({ moment, asset, chosen }: { moment: ClipCandidate; asset: Asset; 
   return (
     <button ref={box} type="button" className={cx(css.card, chosen && css.chosen)} data-status={status} aria-current={chosen || undefined} onClick={() => setClips({ chosen: id })}>
       <span className={css.picture}>
-        <Thumb asset={asset} at={(opening?.start ?? moment.start) + 0.6} scrub={false} badge={false} className={css.thumb} />
-        <small>{Math.round(lengthOf(moment))} s</small>
+        <PictureAt asset={asset} at={(opening?.start ?? moment.start) + 0.6} className={css.thumb} />
+        <small>{Math.round(secondsIn(playedOf(moment, cut)))} s</small>
         {(status === 'kept' || status === 'made') && <i><Check size={11} strokeWidth={3} /></i>}
       </span>
       <span className={css.words}>

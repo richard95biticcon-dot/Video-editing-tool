@@ -2,7 +2,7 @@
  * What the AI buttons all over the app do: fetch whatever is missing (a transcript, a face track, a cutout), then run the
  * edit that needed it. The copilot has the same abilities as tools.
  */
-import { addFaces, allClips, audibleClips, clipSource, exactFps, findClip, momentRanges, unseen, type AnalysisKind, type Asset, type Clip, type CommandInput, type Job, type Range } from '@cutroom/core';
+import { addFaces, allClips, audibleClips, clipSource, cutInUse, exactFps, findClip, momentShows, unseen, type AnalysisKind, type Asset, type Clip, type CommandInput, type Job, type Range } from '@cutroom/core';
 import { api, ApiFailure } from '../lib/api';
 import { plural } from '../lib/format';
 import { findFaces } from '../local';
@@ -114,11 +114,12 @@ export async function ensureFaces(assetIds: string[], signal?: AbortSignal, need
 
 /** The parts of a recording that are on the open sequence or in a moment that may become a clip. */
 function inUse(assetId: string): Range[] {
-  const { clip } = getProject();
+  const project = getProject();
   const seq = getSequence();
+  const cut = cutInUse(project);
   return [
     ...allClips(seq).filter((c) => c.clip.assetId === assetId && c.clip.kind === 'video').map((c) => clipSource(c.clip, seq.fps)),
-    ...clip.candidates.filter((c) => c.assetId === assetId && c.status !== 'rejected').flatMap((c) => momentRanges(c)),
+    ...project.clip.candidates.filter((c) => c.status !== 'rejected').flatMap((c) => momentShows(project, c, cut).films.filter((f) => f.assetId === assetId).flatMap((f) => f.ranges)),
   ];
 }
 

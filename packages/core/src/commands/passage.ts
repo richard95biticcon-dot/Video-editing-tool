@@ -53,6 +53,46 @@ function nameOf(ctx: CommandContext, seq: Sequence, [first]: readonly Range[]): 
   return chapterTitle(said) || `${seq.name} from ${clockTime(first!.start)}`;
 }
 
+/** A copy of a timeline for a part of it, opened, without what was said and written about the whole. */
+function openCopy(ctx: CommandContext, source: Sequence): Sequence {
+  const copy = copySequence(source, ctx.newId, ctx.now);
+  for (const key of ['asShot', 'built', 'cover', 'madeFrom', 'posts', 'row', 'variant', 'verdicts'] as const) delete copy[key];
+  Object.assign(copy, { inPoint: null, outPoint: null });
+  // What is locked would stay where it is while everything else moves up.
+  for (const track of copy.tracks) Object.assign(track, { locked: false, aiLocked: false });
+  ctx.project.sequences[copy.id] = copy;
+  ctx.project.activeSequenceId = copy.id;
+  return ctx.project.sequences[copy.id]!;
+}
+
+function dropHeadline(seq: Sequence, before = Infinity): void {
+  const headline = headlineOf(seq);
+  if (headline && headline.start < before) removeClip(findClip(seq, headline.id)!.track, headline.id);
+}
+
+/**
+ * Takes stretches of a timeline out for a clip, one list after the other, such as a teaser and then the whole moment, and opens it. The headline and
+ * the chapters stay behind: a clip has its own.
+ */
+export function takeOut(ctx: CommandContext, source: Sequence, parts: readonly Range[][], name: string, shape: string): Sequence {
+  const [first, ...rest] = parts.map((ranges) => {
+    const seq = openCopy(ctx, source);
+    dropHeadline(seq);
+    seq.markers = [];
+    keepTime(ctx, ranges);
+    return seq;
+  });
+  for (const seq of rest) {
+    const at = sequenceDuration(first!);
+    seq.tracks.forEach((track, i) => first!.tracks[i]!.clips.push(...track.clips.map((clip) => ({ ...clip, start: clip.start + at }))));
+    delete ctx.project.sequences[seq.id];
+  }
+  first!.name = name;
+  ctx.project.activeSequenceId = first!.id;
+  invoke(ctx, setSequence, { aspect: shape });
+  return ctx.seq;
+}
+
 export const passageCommands = [
   command({
     name: 'keep_ranges', title: 'Keep only this', group: 'edit',
@@ -77,15 +117,11 @@ export const passageCommands = [
       const { id, name } = step.edit((ctx) => {
         const source = ctx.sequence(input.sequenceId);
         const held = heldIn(ctx, source, input.ranges);
-        const copy = copySequence(source, ctx.newId, ctx.now);
-        // What was said and written about the whole is not about this part of it.
-        for (const key of ['asShot', 'built', 'cover', 'madeFrom', 'posts', 'row', 'variant', 'verdicts'] as const) delete copy[key];
-        Object.assign(copy, { name: freeName(ctx.project, input.name ?? nameOf(ctx, source, held)), inPoint: null, outPoint: null });
-        const headline = headlineOf(copy);
-        if (headline && headline.start < Math.round(held[0]!.start * exactFps(copy.fps))) removeClip(findClip(copy, headline.id)!.track, headline.id);
-        ctx.project.sequences[copy.id] = copy;
-        ctx.project.activeSequenceId = copy.id;
-        return copy;
+        const name = freeName(ctx.project, input.name ?? nameOf(ctx, source, held));
+        const copy = openCopy(ctx, source);
+        copy.name = name;
+        dropHeadline(copy, Math.round(held[0]!.start * exactFps(copy.fps)));
+        return { id: copy.id, name };
       });
       const { seconds } = step.edit((ctx) => keepTime(ctx, input.ranges));
       step.edit((ctx) => {

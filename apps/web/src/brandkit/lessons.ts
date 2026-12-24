@@ -2,9 +2,9 @@
  * The list of what the brand has learned. In a project for a client it is kept with the client, so that every project for them knows it. Without
  * one it is in the brand kit of the project.
  */
-import { describeLessons, lessonsOf, makeId, refusesLesson, sameLesson, withLesson, type Lesson } from '@cutroom/core';
+import { describeLessons, lessonsOf, makeId, refusesLesson, sameLesson, withLesson, withLessons, type Lesson } from '@cutroom/core';
 import { api, ApiFailure } from '../lib/api';
-import { getProject, run, useProjectStore } from '../state/project';
+import { getProject, run, useProjectStore, type RunOptions } from '../state/project';
 
 export type Keeper = 'client' | 'kit';
 
@@ -22,9 +22,9 @@ export const useHolds = (text: string): boolean => useProjectStore(({ project, c
 /** At the start of every request to Claude. */
 export const houseRules = (): string => describeLessons(lessonsNow());
 
-async function write(keeper: Keeper, learned: Lesson[]): Promise<void> {
+async function write(keeper: Keeper, learned: Lesson[], options?: RunOptions): Promise<void> {
   if (keeper === 'kit') {
-    run('set_learned', { learned });
+    run('set_learned', { learned }, options);
     return;
   }
   const changed = await api.changeClient(useProjectStore.getState().client!.id, { learned });
@@ -45,6 +45,14 @@ export async function teach(text: string, instead?: string): Promise<void> {
   if (refused) throw new ApiFailure('invalid', refused, undefined, 422);
   const keeper = old?.keeper ?? keeperNow();
   await write(keeper, withLesson(listOf(keeper), { id: old?.lesson.id ?? makeId('les'), text: text.trim(), at: Date.now() }));
+}
+
+/** Puts several on it in one go, and leaves out what it cannot take. In a project that keeps them itself this belongs to the edits of `options`. */
+export async function teachAll(texts: readonly string[], options?: RunOptions): Promise<void> {
+  const keeper = keeperNow();
+  const before = listOf(keeper);
+  const learned = withLessons(before, texts, lessonsNow(), (text) => ({ id: makeId('les'), text: text.trim(), at: Date.now() }));
+  if (learned.length > before.length) await write(keeper, learned, options);
 }
 
 /** Other words for one of them. This is also how somebody agrees to one that came with a file. */

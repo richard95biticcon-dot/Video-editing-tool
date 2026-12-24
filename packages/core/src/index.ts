@@ -54,7 +54,7 @@ export { lossesOf, momentOf, movedSince, type Losses } from './commands/renewCli
 export { sizeFor as frameFor } from './commands/firstShot';
 export { cutOffShots } from './commands/whole';
 export { lineAt as seamAt, seams } from './seams';
-export { behindAt, behindWords, enoughFor, groundFor, inkFor, mostOf, ownGround, showsOn, type Behind, type Ink } from './legible';
+export { behindAt, behindWords, enoughFor, groundFor, inkFor, logoOn, mostOf, ownGround, showsOn, type Behind, type Ink } from './legible';
 export { samePicture, withoutTwins } from './photos';
 export * from './safe';
 export * from './transcripts';
@@ -69,9 +69,11 @@ export * from './strong';
 export { answerTo, closing, isReply, lineEnd, readLines, saidLines, unnamed, wordWeight, WORDING, type Reading, type SaidLine } from './wording';
 export { judgeTakes, type Judged, type Take } from './takes';
 export { saidOn, type Said, type SaidOn } from './elsewhere';
+export { cutInUse, cutsOf, ENOUGH as ENOUGH_ON_CUT, heardOn, momentOn, momentShows, saidFor, saidOnCut, shareOn, shotsOn, type Cut, type CutShot, type CutWord, type Shown, type Spoken } from './fromCut';
 export { onVoice } from './onVoice';
 export { cutOf, heardLines, linesIn, NO_ROOM, piecesOf, repeatsIn, type Piece } from './paper';
 export { paperShape } from './commands/paper';
+export { saidBy } from './commands/swapLine';
 export { AS_WRITTEN, findTakes, mayHoldTakes, type LineTake, type ScriptLine } from './recorded';
 export * from './dub';
 export { flawIn, framesOf, guessFlaw, mendFor, playMend, positionOf, quietStretch, runsOn, sentenceAround, spokenAnew, spokenPart, type Flaw, type Mend, type WordRef } from './repair';
@@ -133,6 +135,7 @@ export { basisOf, clearOf, picturesOn, READY_SCENES, readyScene, sceneParts, sce
 export { sceneElement, type SceneElement } from './commands/scenes';
 export { lateness, matchRecordings, type Match, type Recording } from './align';
 export { alongside, knownMatch, ranWith, sameMoment } from './together';
+export { withoutCameras } from './besides';
 export * from './cameras';
 export * from './mark';
 export * from './notes';

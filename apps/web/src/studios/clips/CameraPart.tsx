@@ -5,9 +5,10 @@ import { useState } from 'react';
 import { create } from 'zustand';
 import { AreaPicker } from '../../kit';
 import { showError } from '../../state/app';
-import { endLive, liveEdit, run, useProject } from '../../state/project';
+import { endLive, getProject, liveEdit, run, useProject } from '../../state/project';
 import { Button, Progress, Segmented, SliderNumber } from '../../ui';
-import { findCameras, needsCamera } from './produce';
+import { usedBy, usePictureAt } from './cuts';
+import { findCameras, withoutCamera } from './produce';
 import css from './style.module.css';
 
 type Shared = Omit<CameraScreen, 'show' | 'focus'>;
@@ -20,7 +21,7 @@ const useSearching = create<{ busy: boolean; missed: string[] }>(() => ({ busy: 
 
 export async function lookForCamera(moments: ClipCandidate[]): Promise<void> {
   if (useSearching.getState().busy) return;
-  const ids = [...new Set(moments.map((m) => m.assetId))];
+  const ids = usedBy(getProject(), moments).films.map((f) => f.assetId);
   useSearching.setState((s) => ({ busy: true, missed: s.missed.filter((id) => !ids.includes(id)) }));
   try {
     if (!(await findCameras(moments))) useSearching.setState((s) => ({ missed: [...s.missed, ...ids] }));
@@ -31,9 +32,10 @@ export async function lookForCamera(moments: ClipCandidate[]): Promise<void> {
   }
 }
 
-export function CameraPart({ asset, moment, moments, recipe }: { asset: Asset; moment: ClipCandidate; moments: ClipCandidate[]; recipe: ClipRecipe }) {
+export function CameraPart({ asset: recording, moment, moments, recipe }: { asset: Asset; moment: ClipCandidate; moments: ClipCandidate[]; recipe: ClipRecipe }) {
   const { busy, missed } = useSearching();
-  const missing = useProject((p) => moments.some((m) => needsCamera(p, m)));
+  const { asset, at } = usePictureAt(recording)((moment.start + moment.end) / 2);
+  const missing = useProject((p) => withoutCamera(p, moments).length > 0);
   // The recording changes with the moment on screen, the frame only when somebody looks at another one.
   const [byHand, setByHand] = useState('');
   const look = turned({ ...CAMERA_SCREEN, ...recipe.camera }, ASPECTS[recipe.aspect]!);
@@ -55,7 +57,7 @@ export function CameraPart({ asset, moment, moments, recipe }: { asset: Asset; m
     <>
       {asset.inset || byHand === asset.id ? (
         <>
-          <AreaPicker asset={asset} at={(moment.start + moment.end) / 2} what="the camera picture" value={asset.inset ?? CORNER} onChange={mark} onDone={endLive} />
+          <AreaPicker asset={asset} at={at} what="the camera picture" value={asset.inset ?? CORNER} onChange={mark} onDone={endLive} />
           <div className={css.choice}>
             <p className={css.note}>{asset.inset ? 'The box belongs around the camera picture, inside its border.' : 'Put the box around the camera picture, inside its border.'}</p>
             <Button size="sm" title="Takes the box off this recording" onClick={takeOff}>There is none</Button>

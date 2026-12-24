@@ -1,4 +1,4 @@
-import { allClips, audibleClips, type Asset, type Project, type Sequence } from '@cutroom/core';
+import { allClips, audibleClips, cutInUse, type Asset, type Project, type Sequence } from '@cutroom/core';
 
 export interface Starter {
   label: string;
@@ -39,7 +39,7 @@ export function starters(project: Project): Starter[] {
   }
   if (project.kind === 'clip') {
     const { sourceAssetId, candidates } = project.clip;
-    if (!sourceAssetId) return [go('How does this work?', 'How do I turn a long recording into clips here?')];
+    if (!sourceAssetId && !cutInUse(project)) return [go('How does this work?', 'How do I turn a long recording into clips here?')];
     if (!candidates.length) return [go('Find the best moments', 'Read the whole recording and suggest the best moments for short clips, strongest first.'), begin('Look for one topic', 'Find every moment where they talk about ')];
     return [go('Build the best three', 'Build the three strongest suggested moments as clips.'), go('Better opening lines', 'For each suggested moment, find a stronger line to open on, or write an on-screen hook.'), go('Judge the open clip', 'Watch the open clip and tell me where people would scroll away and why. Do not change anything yet.')];
   }

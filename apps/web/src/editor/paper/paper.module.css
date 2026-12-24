@@ -165,7 +165,7 @@
 /* What was said */
 .scroll [data-line] {
   display: grid;
-  grid-template-columns: 38px minmax(0, 1fr) 14px;
+  grid-template-columns: 38px minmax(0, 1fr) 24px 14px;
   gap: 6px;
   align-items: start;
   padding: 0 6px 0 0;
@@ -174,7 +174,7 @@
   content-visibility: auto;
   contain-intrinsic-size: auto 30px;
 }
-.scroll [data-line] > button {
+.scroll [data-line] > button:first-child {
   display: grid;
   place-items: center;
   height: 30px;
@@ -183,19 +183,19 @@
   font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
-.scroll [data-line] > button > svg {
+.scroll [data-line] > button:first-child > svg {
   display: none;
 }
-.scroll [data-line] > button > svg:only-child,
-.scroll [data-line]:hover > button > svg,
-.scroll [data-line] > button:focus-visible > svg {
+.scroll [data-line] > button:first-child > svg:only-child,
+.scroll [data-line]:hover > button:first-child > svg,
+.scroll [data-line] > button:first-child:focus-visible > svg {
   display: block;
 }
 .scroll [data-line]:hover > button > time,
 .scroll [data-line] > button:focus-visible > time {
   display: none;
 }
-.scroll [data-line] > button:hover {
+.scroll [data-line] > button:first-child:hover {
   color: var(--text);
 }
 .scroll [data-line] > div {
@@ -253,11 +253,26 @@
   background: var(--c);
 }
 
+/* The lines on their own, to choose one for a clip. */
+.pick {
+  height: min(480px, calc(100vh - 300px));
+  min-height: 220px;
+}
+.pick .scroll [data-line] {
+  grid-template-columns: 38px minmax(0, 1fr) 40px;
+}
+.pick [data-line] > small {
+  font-size: 11px;
+  line-height: 30px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
 /* The cut */
 .scroll [data-id] {
   position: relative;
   display: grid;
-  grid-template-columns: 30px minmax(0, 1fr) 40px 38px 24px;
+  grid-template-columns: 30px minmax(0, 1fr) 24px 40px 38px 24px;
   gap: 6px;
   align-items: start;
   margin: 0 6px;
@@ -299,8 +314,24 @@
   opacity: 0;
 }
 .scroll [data-id]:hover .faint,
-.faint:focus-visible {
+.scroll [data-line]:hover .faint,
+.faint:focus-visible,
+.faint[data-state='open'] {
   opacity: 1;
+}
+/* A line to write over. */
+.fix {
+  display: grid;
+  gap: 8px;
+}
+.fix footer {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.fix small {
+  flex: 1;
+  color: var(--text-3);
 }
 .grip {
   display: grid;

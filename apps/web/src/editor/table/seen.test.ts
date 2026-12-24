@@ -38,6 +38,20 @@ describe('columns that a pattern shows already', () => {
     expect(seen(['Only €39', '39 people'], [], bare)?.texts).toEqual({ 0: 'Only €{Price}' });
   });
 
+  it('are found by an amount without its currency, and in the picture that was cut out of the photo in the table', () => {
+    const cans = {
+      columns: ['Flavour', 'Price can', 'Price pack of 4', 'Picture', 'Shop'],
+      rows: [
+        { Flavour: 'Original', 'Price can': '$3.49', 'Price pack of 4': '$12.90', Picture: 'front.jpg', Shop: 'brisk.example' },
+        { Flavour: 'Orange', 'Price can': '$3.79', 'Price pack of 4': '$13.90', Picture: 'kids.jpg', Shop: 'brisk.example' },
+      ],
+    };
+    const made = { provider: 'local', model: 'local/flat-background', capability: 'remove-background', prompt: '', costUsd: 0, sourceAssetIds: ['front.jpg'] };
+    const free = makeAsset({ id: 'free', kind: 'image', name: 'front cutout.png', width: 800, height: 800, hasAlpha: true, ai: made });
+    const found = columnsSeen(lines('3.49 a can\n12.90 for a pack of four', '13.490 sold, €3.49 or 3.49 €'), ['free', 'logo.png'], cans, { ...assets, free });
+    expect(found).toMatchObject({ row: 0, texts: new Map([['0', '{Price can} a can\n{Price pack of 4} for a pack of four']]), pictures: new Map([['free', 'Picture']]) });
+  });
+
   it('are found by their names when the table is about other things', () => {
     const pattern = ['Fig candle', 'Only £28', 'Fig candle, £28', '60 in a batch'];
     expect(seen(pattern, [], table, 'Fig candle')).toEqual({ row: null, texts: { 0: '{Product}', 1: 'Only {Price}', 2: '{Product}, {Price}' }, pictures: {} });

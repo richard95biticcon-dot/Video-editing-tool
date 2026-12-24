@@ -1,5 +1,6 @@
 /** What the library shows: which files, in which order, in which folder, and where each one is used. */
 import { LABEL_COLORS, byFilming, cardPictures, isMadeByAi, type Asset, type AssetKind, type AssetRole, type Bin, type Clip, type LabelColor, type MediaFilter, type Project, type SavedSearch } from '@cutroom/core';
+import { inRuns } from '../../../lib/batches';
 import { matches } from '../match';
 
 export const KINDS: Record<AssetKind, string> = { video: 'Video', image: 'Picture', audio: 'Sound', lut: 'Colour table', font: 'Font', document: 'Document' };
@@ -39,9 +40,7 @@ export const byName = (a: { name: string }, b: { name: string }): number => a.na
 const KIND_ORDER = Object.keys(KINDS);
 /** Files without a colour come last. */
 const labelOrder = ({ label }: Asset): number => (label ? LABEL_COLORS.indexOf(label) : LABEL_COLORS.length);
-const ORDER: Record<SortKey, (a: Asset, b: Asset) => number> = {
-  newest: (a, b) => b.createdAt - a.createdAt || byName(a, b),
-  oldest: (a, b) => a.createdAt - b.createdAt || byName(a, b),
+const ORDER: Record<Exclude<SortKey, 'newest' | 'oldest'>, (a: Asset, b: Asset) => number> = {
   filmed: (a, b) => byFilming(a, b) || byName(a, b),
   name: byName,
   length: (a, b) => b.duration - a.duration || byName(a, b),
@@ -49,6 +48,13 @@ const ORDER: Record<SortKey, (a: Asset, b: Asset) => number> = {
   kind: (a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || byName(a, b),
   label: (a, b) => labelOrder(a) - labelOrder(b) || byName(a, b),
 };
+
+/** The longest pause in milliseconds between two files that came in together. */
+const TOGETHER = 20_000;
+/** Many files that are added at once are ready in any order, so among themselves they go by name. What was made one after the other keeps its place. */
+const byArrival = (files: Asset[], way: 1 | -1): Asset[] =>
+  inRuns(files.sort((a, b) => way * (a.createdAt - b.createdAt)), (a, b) => !isMadeByAi(a) && !isMadeByAi(b) && Math.abs(a.createdAt - b.createdAt) <= TOGETHER).flatMap((run) => run.sort(byName));
+const inOrder = (files: Asset[], sort: SortKey): Asset[] => (sort === 'newest' ? byArrival(files, -1) : sort === 'oldest' ? byArrival(files, 1) : files.sort(ORDER[sort]));
 
 type Bins = Record<string, Bin>;
 
@@ -108,7 +114,7 @@ export function listLibrary({ assets, bins }: Pick<Project, 'assets' | 'bins'>, 
     return matches(query.trim(), a.name, a.tags.join(' '), a.description, a.role && ROLES[a.role], a.ai?.prompt, a.subclips?.map((part) => part.name).join(' '));
   });
   const folders = !deep ? childBins(bins, binId) : filtered(filters) ? [] : Object.values(bins).filter((b) => b.id !== binId && (!inside || inside.has(b.id)) && matches(query.trim(), b.name)).sort(byName);
-  return { bins: folders, assets: files.sort(ORDER[sort]), deep };
+  return { bins: folders, assets: inOrder(files, sort), deep };
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

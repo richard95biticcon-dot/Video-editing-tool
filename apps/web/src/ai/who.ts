@@ -54,6 +54,9 @@ export async function ensureWho(assetIds: readonly string[], signal?: AbortSigna
   await Promise.all(unknown.map((id) => lookForPeople(id, signal).catch((error: Error) => { if (error.name === 'AbortError') throw error; })));
 }
 
+/** Of several films the one to point at faces in: not a camera that shows one person all the time, about which there is nothing to say. */
+export const filmOfMany = (assetIds: readonly string[]): string | undefined => assetIds.find((id) => !whoNow(id).always) ?? assetIds[0];
+
 export const filmsOn = (seq: Sequence): string[] => [...new Set(allClips(seq).flatMap(({ clip }) => (clip.kind === 'video' && clip.assetId ? [clip.assetId] : [])))];
 
 /** Puts name labels on the open timeline once it is known who is in the picture when: a name on the face of somebody else is worse than none. */

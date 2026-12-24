@@ -32,12 +32,17 @@ const ADDED = {
 const sortOf = (clip: Clip, { kind, role }: Track): keyof typeof ADDED =>
   (kind === 'audio' ? (role === 'music' || role === 'voice' ? role : 'sound') : clip.text ? 'title' : clip.assetId || clip.sequenceId ? 'picture' : 'graphic');
 
+const thing = ({ kind, assetId, sequenceId, text, card }: Clip): string => JSON.stringify([kind, assetId, sequenceId, text?.text, card?.template]);
+
 /** What lies on a clip that the app never puts there by itself, such as music, counted by kind and with the first names. */
-function addedTo({ clip: { recipe } }: Project, seq: Sequence, { assetId }: ClipCandidate): string[] {
+function addedTo({ clip: { recipe }, sequences }: Project, seq: Sequence, { assetId }: ClipCandidate): string[] {
   const own = new Set([headlineOf(seq), ...endingsOf(seq), ...recordingIn(seq, assetId), ...bedOf(seq)]);
+  // What came along from the cut comes along again.
+  const cut = sequences[seq.built?.clip?.cut ?? ''];
+  const along = new Set(cut ? allClips(cut).map(({ clip }) => thing(clip)) : []);
   // A recording that is only sound has a background and a wave.
   const onlySound = seq.tracks.some((t) => t.role === 'voice' && t.clips.some((c) => c.assetId === assetId));
-  const made = (clip: Clip, track: Track) => own.has(clip) || clip.caption || clip.shape?.shape === 'progress' || (onlySound && (clip.card?.template === 'wave' || (track.role === 'main' && (!clip.assetId || clip.assetId === recipe.backdropAssetId))));
+  const made = (clip: Clip, track: Track) => own.has(clip) || along.has(thing(clip)) || clip.caption || clip.shape?.shape === 'progress' || (onlySound && (clip.card?.template === 'wave' || (track.role === 'main' && (!clip.assetId || clip.assetId === recipe.backdropAssetId))));
   const found = allClips(seq).flatMap(({ clip, track }) => (made(clip, track) ? [] : [{ sort: sortOf(clip, track), name: (clip.text?.text ?? clip.name).replace(/\*/g, '').replace(/\s+/g, ' ').trim() }]));
   const markers = seq.markers.filter((m) => !m.feedback).length;
   return [

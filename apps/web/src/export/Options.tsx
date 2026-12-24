@@ -8,7 +8,7 @@ import { Button, IconButton, Input, Menu, Row, Segmented, Select, Toggle, type S
 import { Cover } from './Cover';
 import css from './export.module.css';
 import type { Form, OutFile } from './form';
-import { AD_PARTS, FORMATS, FRAME_RATES, NAME_PARTS, SIDES, fits, formatOf, hasCaptions, sizeOf, takesFile, unavailable, type ExportSettings, type FormatId } from './settings';
+import { AD_PARTS, FORMATS, FRAME_RATES, NAME_PARTS, SIDES, fits, formatOf, hasCaptions, jointOf, sizeOf, takesFile, unavailable, type ExportSettings, type FormatId } from './settings';
 
 const QUALITY: Record<ExportSettings['quality'], string> = { draft: 'Draft', standard: 'Standard', high: 'High' };
 const PRORES: Record<ExportSettings['quality'], string> = { draft: 'LT', standard: '422', high: '422 HQ' };
@@ -157,7 +157,7 @@ function Name({ form: { files, format, name, rename } }: { form: Form }) {
     const text = name ?? '{sequence}';
     const [start, end] = name === null ? [text.length, text.length] : [input.current?.selectionStart ?? text.length, input.current?.selectionEnd ?? text.length];
     const before = text.slice(0, start);
-    set(`${before}${/[^\s_-]$/.test(before) ? ' ' : ''}{${part}}${text.slice(end)}`);
+    set(`${before}${/[^\s_-]$/.test(before) ? jointOf(text) : ''}{${part}}${text.slice(end)}`);
   };
   const names = files.map((f) => `${f.name}.${format.ext}`);
   return (
@@ -166,7 +166,7 @@ function Name({ form: { files, format, name, rename } }: { form: Form }) {
         <Input ref={input} aria-label="File name" value={value} onChange={(e) => set(e.target.value)} />
         <Menu align="end" trigger={<Button icon={<Plus size={13} />}>Insert</Button>} entries={Object.entries({ ...NAME_PARTS, ...(files.some((f) => f.seq.variant) ? AD_PARTS : {}) }).map(([part, label]) => ({ label, run: () => insert(part) }))} />
       </Row>
-      {names.length > 0 && (names.length > 1 || value !== files[0]!.name) && <p title={names.join('\n')}>{names.slice(0, 2).join(', ')}{names.length > 2 && ` and ${names.length - 2} more`}</p>}
+      {names.length > 0 && (names.length > 1 || value !== files[0]!.name) && <ul aria-label="What the files are called">{names.map((n) => <li key={n} title={n}>{n}</li>)}</ul>}
     </div>
   );
 }

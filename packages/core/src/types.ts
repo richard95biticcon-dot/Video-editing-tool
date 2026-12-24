@@ -961,7 +961,7 @@ export interface Clip {
   line?: SpokenLine;
   /** Story beat, used by variants and Creative QA. */
   beat?: BeatRole;
-  /** The column of a table whose picture takes this one's place, see fill_table. */
+  /** The column of a table whose picture takes this one's place, or whose colour a card or a shape gets, see fill_table. */
   column?: string;
   /** Only on a title: what was cut out of the picture below it, to stand in front of these words. See behind.ts. */
   behind?: CutOut[];
@@ -1117,7 +1117,7 @@ export interface Built {
   handed?: true;
   from?: BuiltFrom;
   /** Only on a clip that was cut from a recording: the part of it that it shows, and what somebody has changed since. See clipWork.ts. */
-  clip?: { moment: string; work: ClipWork[] };
+  clip?: { moment: string; work: ClipWork[]; /** The finished cut it was taken from. */ cut?: string };
 }
 
 /** What can be somebody's work on a clip that the app has made. What they have added is seen on the timeline. */
@@ -1553,6 +1553,8 @@ export interface ClipRecipe extends CaptionChoice {
 export interface ClipWorkspace {
   step: 'source' | 'moments' | 'style' | 'review';
   sourceAssetId: string | null;
+  /** The timeline that clips are taken from, or null for the recording as it is. Absent: nobody has chosen yet. See fromCut.ts. */
+  fromCut?: string | null;
   topic: string;
   candidates: ClipCandidate[];
   recipe: ClipRecipe;

@@ -11,7 +11,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 
 | Group | Built | Partly | Not yet | Left out |
 | - | -: | -: | -: | -: |
-| [Media and ingest](#media-and-ingest) | 26 | 2 | 1 | 3 |
+| [Media and ingest](#media-and-ingest) | 27 | 2 | 1 | 3 |
 | [Timeline editing](#timeline-editing) | 40 | 0 | 0 | 0 |
 | [Trimming](#trimming) | 17 | 0 | 0 | 0 |
 | [Speed and time](#speed-and-time) | 10 | 0 | 0 | 0 |
@@ -23,12 +23,12 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | [Titles and graphics](#titles-and-graphics) | 24 | 0 | 0 | 0 |
 | [Captions](#captions) | 17 | 0 | 0 | 0 |
 | [Audio](#audio) | 27 | 2 | 0 | 3 |
-| [AI assist](#ai-assist) | 33 | 0 | 1 | 0 |
+| [AI assist](#ai-assist) | 34 | 0 | 1 | 0 |
 | [Generative](#generative) | 19 | 1 | 0 | 0 |
 | [Export and delivery](#export-and-delivery) | 17 | 2 | 2 | 1 |
 | [Project and workflow](#project-and-workflow) | 15 | 1 | 4 | 0 |
 | [Shortcuts](#shortcuts) | 9 | 0 | 0 | 0 |
-| **All 358** | **327** | **10** | **8** | **13** |
+| **All 360** | **329** | **10** | **8** | **13** |
 
 ## Media and ingest
 
@@ -59,6 +59,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Waveforms, thumbnails, hover scrub | See sound and picture at a glance | Move over a tile to skim it |  | must | Built |
 | Sync separate sound to picture | Lines up a lapel mic or second camera by waveform | Select the clips, right-click, Line up by sound. It says how sure it is, and moves nothing that does not fit | `line_up_recordings` | should | Built |
 | Source viewer with in and out, subclips | Pick the good part before it reaches the timeline | Double-click a file. In and out points; Insert, Overwrite, On top, At the end; Ctrl+U saves the marked part under a name | `save_subclip` | must | Built |
+| A passage as a video of its own | Part of a timeline becomes a new one, in any shape | Select words in the script, or mark a part of the timeline: Make its own video | `copy_passage`, `keep_ranges` | should | Built |
 | Stock library | Footage, music, images | Free stock tab: video and pictures from Pexels and Pixabay with your keys (both are free), music and sounds from Openverse without one | `search_stock`, `import_stock`; finds stock for a line of the script | should | Built |
 | Record camera, screen, voice | Capture inside the app | The camera button beside Import: camera, screen or both, with microphone and prompter. Takes are saved every second. In the storyboard: Film the script | `open_recorder`, `add_recording`; camera and microphone stay off until the person clicks | should | Built |
 | Remote multi-guest recording | Studio-quality remote interviews | A separate product; import its files instead |  | - | Left out |
@@ -354,6 +355,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Cost estimate and spending cap | Know the price before the click | Price before every paid step, also on each button behind which Claude writes; a monthly limit | Asks with the exact price | must | Built |
 | Protect tracks from AI | Hands-off zones | Track menu | Protected tracks are refused | must | Built |
 | Find the moments in a long video | An hour in, short clips out | Clips studio; or mark them yourself on the whole recording, also without any words | Claude reads the transcript; free rules without a key. A moment ends after the laugh, not before it | must | Built |
+| Clips out of a finished cut | An episode cut from several cameras is the source, with its pictures, its sound and without what was cut out | Clips studio, Source, Finished cuts. It plays the recorder's sound with the cameras in step | `set_clip_settings` (`fromCut`), `build_clips` | should | Built |
 | Find clips by prompt | "Every time she mentions price" | A box for what to look for | Same | should | Built |
 | Ranking with reasons | Why this clip, and what is weak | Score and reasons on each moment, judged again when you move its start or end | Same | should | Built |
 | Make a clip again | A changed moment or another style reaches the finished clip | "Make again" in the Clips studio. When somebody has worked on the clip it names what would be lost, and offers to make a new one beside it | `renew_clips`, `build_clips` | should | Built |

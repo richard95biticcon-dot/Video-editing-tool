@@ -1,6 +1,6 @@
 /** Tools that look things up: the timeline, single clips, the library, what was said, the studios and the marketing library. */
 import {
-  LABEL_COLORS, audibleClips, briefly, changesIn, correctedWords, derivedFrom, describeAsset, describeBrand, describeClip, describeLibrary, describeProduct, describeSequence, describeSpoken, describeTranscript, exactFps, findClip,
+  LABEL_COLORS, audibleClips, briefly, changesIn, correctedWords, cutInUse, derivedFrom, describeAsset, describeBrand, describeClip, describeLibrary, describeProduct, describeSequence, describeSpoken, describeTranscript, exactFps, findClip,
   holdsWork, quote,
   type ClipCandidate, type Project,
 } from '@cutroom/core';
@@ -66,8 +66,10 @@ function describeNeeds(project: Project): string[] {
 export function describeStudio(project: Project): string {
   const { ad, clip } = project;
   if (project.kind === 'clip') {
+    const cut = cutInUse(project);
     return [
-      `Step: ${clip.step}. Source: ${clip.sourceAssetId ?? 'none yet'}.${clip.topic ? ` Looking for: ${clip.topic}.` : ''}`,
+      `Step: ${clip.step}. Source: ${cut?.assetId ?? clip.sourceAssetId ?? 'none yet'}.${clip.topic ? ` Looking for: ${clip.topic}.` : ''}`,
+      ...(cut ? [`Clips are taken from the finished cut ${cut.seq.id} "${cut.seq.name}": with its cameras, sound and titles, and without what was cut out there. To cut them from the recording itself, set fromCut to null.`] : []),
       `Recipe: ${JSON.stringify(clip.recipe)}`,
       ...describeBrand(project),
       clip.candidates.length ? `Moments, best first:\n${clip.candidates.map(candidateLine).join('\n')}` : 'No moments suggested yet.',

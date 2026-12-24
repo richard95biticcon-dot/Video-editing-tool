@@ -1,0 +1,44 @@
+import { makeAsset, makeProject, runCommand, type Asset, type Project } from '@cutroom/core';
+import { expect, it } from 'vitest';
+import { isSpoken, lastsFor, longerBy, otherTakes, saidNow, stretchTo } from './swap';
+
+const film = (id: string, more: Partial<Asset> = {}): Asset => makeAsset({ id, kind: 'video', name: `${id}.mov`, duration: 20, width: 1080, height: 1920, fps: 30, hasAudio: true, hasTranscript: true, status: 'ready', binId: 'lena', ...more });
+const said = (assetId: string, text: string) => ({ assetId, language: 'en', provider: 'test', words: text.split(' ').map((word, i) => ({ text: word, start: 1 + i * 0.5, end: 1.4 + i * 0.5 })) });
+const transcripts = { one: said('one', 'I drink four coffees. Every day.'), two: said('two', 'My barista hates this can.') };
+
+function withClip(assetId: string, more: Asset[] = []): { project: Project; clipId: string } {
+  const project = makeProject('Test', 'edit');
+  const assets = Object.fromEntries([film('two'), film('one'), film('kitchen', { role: 'broll', hasTranscript: false }), ...more].map((a) => [a.id, a]));
+  const made = runCommand({ ...project, assets }, 'add_clip', { assetId, from: 0.9, to: 3.1 }, { transcripts });
+  return { project: made.project, clipId: (made.output as { clipId: string }).clipId };
+}
+const open = (project: Project) => project.sequences[project.activeSequenceId]!;
+
+it('knows what is said in a clip now, and that nobody speaks in footage', () => {
+  const { project, clipId } = withClip('one');
+  const now = saidNow(project, open(project), transcripts, [clipId])!;
+  expect(now.text).toBe('I drink four coffees.');
+  expect([...now.words]).toEqual([0, 1, 2, 3]);
+  expect(now.seconds).toBeCloseTo(2.2, 1);
+  expect(isSpoken(project, open(project), [clipId])).toBe(true);
+  const other = withClip('kitchen');
+  expect(isSpoken(other.project, open(other.project), [other.clipId])).toBe(false);
+});
+
+it('offers the other takes of the same folder first, and names those nobody has read', () => {
+  const { project } = withClip('one', [film('alone', { binId: 'max' }), film('three', { hasTranscript: false }), film('far', { binId: 'max', hasTranscript: false })]);
+  const { read, unread } = otherTakes(project.assets, 'one');
+  expect(read.map((a) => a.id)).toEqual(['one', 'two', 'alone']);
+  expect(unread.map((a) => a.id)).toEqual(['three']);
+});
+
+it('takes several lines of one recording, and says how long they last', () => {
+  const [first, second] = [{ assetId: 'one', from: 0, to: 3 }, { assetId: 'one', from: 4, to: 5 }];
+  expect(stretchTo(second, first)).toEqual({ assetId: 'one', from: 0, to: 5 });
+  expect(stretchTo({ assetId: 'two', from: 0, to: 4 }, first)).toEqual(first);
+  const { project } = withClip('one');
+  // From the first word to the last, a breath before and a longer one behind.
+  expect(lastsFor(project, transcripts, first, 1)).toBeCloseTo(1.9 + 0.08 + 0.1, 5);
+  expect(lastsFor(project, transcripts, first, 2)).toBeCloseTo(1.04, 5);
+  expect([longerBy(3.4, 2.5), longerBy(2, 2.52), longerBy(2.51, 2.5)]).toEqual(['0.9 s longer', '0.5 s shorter', 'as long as before']);
+});
