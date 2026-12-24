@@ -45,7 +45,7 @@ function OfTheShow() {
 function OfTheEpisode({ seq: { id: sequenceId, name, episode = {}, posts = {} } }: { seq: Sequence }) {
   const { title, text } = posts.podcast ?? { title: '', text: '' };
   const change = (key: string, input: { episode: Sequence['episode'] | { number: null } | { season: null } } | { posts: Sequence['posts'] }) => liveEdit(`episode ${sequenceId} ${key}`, [{ name: 'set_sequence', input: { sequenceId, ...input } }]);
-  const count = (key: 'number' | 'season', typed: string) => change(key, { episode: { [key]: Number(typed.replace(/\D/g, '').slice(0, 3)) || null } as { number: null } });
+  const count = (key: 'number' | 'season', typed: string) => change(key, { episode: { [key]: Number(typed.replace(/\D/g, '').slice(0, key === 'number' ? 5 : 3)) || null } as { number: null } });
   const field = (key: 'number' | 'season', label: string) => <Input className={css.count} aria-label={label} inputMode="numeric" value={episode[key] ?? ''} placeholder="–" onChange={(e) => count(key, e.target.value)} onBlur={endLive} />;
   return (
     <div>

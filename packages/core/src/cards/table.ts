@@ -2,6 +2,7 @@
 import { aspectOf } from '../defaults';
 import { refScale, type Size } from '../layout';
 import type { CardContent, Clip } from '../types';
+import { countWords, lengthInLetters } from '../unspaced';
 import { CardFields, readable, type CardField, type Given } from './fields';
 import { chartTrouble, linesOf, partsOf } from './figures';
 import { CHAT_SHAPE, chartBuilt, chatArrives, chatMessages, chatSeconds, priceLands, searchOpens, searchSeconds, searchTyped } from './moments';
@@ -70,9 +71,9 @@ const chart = (kind: Parameters<typeof chartTrouble>[1], start: string, hint: st
 // ---------------------------------------------------------------------------------------------------------------------
 // Sizes and times
 
-const rows = (text: string, size: number, width: number): number => text.split('\n').reduce((n, line) => n + Math.max(1, Math.ceil((line.length * size * 0.54) / width)), 0);
+const rows = (text: string, size: number, width: number): number => text.split('\n').reduce((n, line) => n + Math.max(1, Math.ceil((lengthInLetters(line) * size * 0.54) / width)), 0);
 /** People read about three words a second, and need a moment to notice that there is something to read. */
-const reading = (...texts: string[]): number => 1 + texts.join(' ').split(/\s+/).filter(Boolean).length / 3;
+const reading = (...texts: string[]): number => 1 + countWords(texts.join(' ')) / 3;
 const between = (low: number, seconds: number, high: number): number => Math.round(Math.min(high, Math.max(low, seconds)) * 2) / 2;
 /** Charts are read while they build themselves up, and stay for a moment once they have. */
 const charted = (card: CardFields): number => between(3, Math.max(chartBuilt(card) + 1.5, reading(...['title', 'data', 'label', 'value', 'text', 'note'].map((key) => card.text(key)))), 12);

@@ -3,6 +3,7 @@
  * graphic like the others, so all that works on a graphic works on a sticker. packages/engine draws them (raster/stickers).
  */
 import type { CardContent, CardValue } from '../types';
+import { countWords, lengthInLetters } from '../unspaced';
 import { readable, startOf, type CardField, type CardFields, type Given } from './fields';
 import type { CardTemplate } from './table';
 
@@ -167,14 +168,14 @@ export const WIDEST = 900;
 /** About how wide a sticker is that goes around its words, in its own units. */
 function around({ width, hug }: Sticker, card: CardFields): number {
   if (!hug) return width;
-  const longest = Math.max(1, ...card.text('words').split('\n').map((line) => [...line].length));
+  const longest = Math.max(1, ...card.text('words').split('\n').map(lengthInLetters));
   return Math.min(hug.most ?? WIDEST, Math.max(hug.least, hug.pad + longest * hug.size * 0.58));
 }
 
 export const STICKER_TEMPLATES: readonly CardTemplate[] = STICKERS.map((sticker) => ({
   id: ID + sticker.id, name: sticker.name, use: sticker.about, title: 'words', fields: fieldsOf(sticker), width: sticker.width, y: sticker.group === 'buttons' ? 0.2 : -0.1, motionIn: 'pop', lifted: true,
   // A sign is understood at once. Words want to be read.
-  seconds: (card) => (sticker.says === undefined ? 0 : Math.max(1, 0.5 + `${card.text('small')} ${card.text('words')}`.trim().split(/\s+/).length / 3)),
+  seconds: (card) => (sticker.says === undefined ? 0 : Math.max(1, 0.5 + countWords(`${card.text('small')} ${card.text('words')}`) / 3)),
   height: (_card, width) => (width * sticker.height) / sticker.width,
   wide: (card, width) => (width * around(sticker, card)) / sticker.width,
   under: (card) => (sticker.says === undefined || !sticker.ink ? '' : sticker.paper ? PAPER : card.text('color')),

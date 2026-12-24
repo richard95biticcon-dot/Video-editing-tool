@@ -35,3 +35,13 @@ it('goes by what is set until somebody looks elsewhere, also back at everything'
   expect(only.placement).toBe('yt-shorts');
   lookAsSet();
 });
+
+it('shows one app alone, also of a video that keeps clear of another', () => {
+  const also = { ...seq, clearOf: ['meta'] };
+  expect(covered(also)!.placements.length).toBeGreaterThan(covered()!.placements.length);
+  lookAt({ placement: 'yt-shorts' });
+  expect(covered(also)!.placements.map((p) => p.id)).toEqual(['yt-shorts']);
+  lookAt({ placement: 'all' });
+  expect(covered(also)!.bottom).toBeGreaterThan(covered()!.bottom);
+  lookAsSet();
+});

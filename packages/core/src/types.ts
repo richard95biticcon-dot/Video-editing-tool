@@ -1192,6 +1192,8 @@ export interface Sequence {
   variant?: VariantTag;
   /** Placement id (platforms.ts) whose safe zone is shown and checked. */
   placement?: string;
+  /** Platforms whose buttons are kept clear of besides those the video is for, because it goes there as well. */
+  clearOf?: string[];
   /** Set when somebody said so. Left out, it goes by what the project is for: see runsAsAd in safe.ts. */
   runsAs?: 'ad' | 'post';
   /** What to write beside the video when it is posted, by platform: "tiktok", "instagram", "youtube", "podcast"… */

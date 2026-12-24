@@ -132,10 +132,11 @@ function Script({ project, words, missing }: { project: Project; words: SpokenWo
     const short = span.to - span.from < 20;
     const said = words.slice(span.from, span.to + 1);
     const silenced = said.every((_, i) => bleeped.some((b) => b.from === span.from + i));
-    const everywhere = videosSaying(refsOf(words, span));
+    const { names: everywhere, locked } = videosSaying(refsOf(words, span));
+    const free = everywhere.length - locked;
     return [
       { label: 'Cut out', shortcut: 'del', tone: 'danger', run: () => cut(span) },
-      everywhere.length > 1 && { label: `Cut out of all ${everywhere.length} videos`, tone: 'danger', run: () => cutEverywhere(refsOf(words, span)) && pick(null) },
+      free > 1 && { label: `Cut out of ${locked ? '' : 'all '}${free} videos`, tone: 'danger', run: () => cutEverywhere(refsOf(words, span)) && pick(null) },
       { label: 'Keep only this', run: () => keepOnly(words, span, clips) && pick(null) },
       { label: 'Make its own video', items: ownVideoEntries(() => [passageOf(words, span, clips)], () => chapterTitle(textOf(words, { from: span.from, to: Math.min(span.from + 24, span.to) })), () => pick(null)) },
       { label: 'Correct the text…', shortcut: 'enter', run: () => view.current?.correct(span) },

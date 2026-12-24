@@ -2,6 +2,7 @@
 import { isSpokenInShot } from './filmed';
 import { speakingSeconds } from './transcripts';
 import type { AdHook, ScriptBeat } from './types';
+import { countWords } from './unspaced';
 
 /** A script without a line that is spoken or recorded, but with words in the picture. */
 export const isSilent = ({ beats }: { beats: readonly Pick<ScriptBeat, 'vo' | 'overlay' | 'voAssetId'>[] }): boolean =>
@@ -12,7 +13,7 @@ const [NOTICE, A_WORD] = [0.8, 0.35];
 
 /** Seconds it takes to notice words in a picture and read them. */
 export function readingSeconds(text: string): number {
-  const words = text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+  const words = countWords(text);
   return words ? Math.max(2, NOTICE + words * A_WORD) : 0;
 }
 

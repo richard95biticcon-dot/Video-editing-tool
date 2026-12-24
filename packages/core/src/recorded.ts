@@ -2,11 +2,12 @@
  * Which recordings say the lines of a script. Found by the words alone, so that it works on this computer and for free. One long file in which every
  * line is said three times is as good as a file for every take.
  */
-import { isFiller, UNSPACED } from './captions';
+import { isFiller } from './captions';
 import type { Transcripts } from './commands/define';
 import { essence, restartsIn, type TakeWord } from './takes';
 import { correctedWords, sentences } from './transcripts';
 import type { Asset, Project, TranscriptWord } from './types';
+import { UNSPACED } from './unspaced';
 
 export interface ScriptLine {
   id: string;

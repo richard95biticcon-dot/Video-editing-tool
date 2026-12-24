@@ -43,11 +43,26 @@ const usualAds = ({ ad: { platforms } }: Pick<Project, 'ad'>): string[] => {
 };
 const chosenOf = (project: Project, seq: Sequence, { posts, ads }: Chosen): { all: PostPlace[]; ids: string[] } => (runsAsAd(project, seq) ? { all: AD_PLACES, ids: ads ?? usualAds(project) } : { all: PLACES, ids: posts });
 
+interface Shown {
+  places: PostPlace[];
+  others: PostPlace[];
+}
+
+/** The chosen places, and the one that the window was opened for: that is there as long as the window is, also when nobody has chosen it (`guest`). */
+export function shownPlaces(project: Project, seq: Sequence, chosen: Chosen, openedFor: string | null): Shown & { guest: string | null } {
+  const { all, ids } = chosenOf(project, seq, chosen);
+  const isThere = ({ id }: PostPlace) => id === openedFor || ids.includes(id);
+  return { places: all.filter(isThere), others: all.filter((p) => !isThere(p)), guest: openedFor && !ids.includes(openedFor) ? openedFor : null };
+}
+
 /** The places this video gets a text for, those it could get one for as well, and how to change that. */
-export function usePlaces(project: Project, seq: Sequence): { places: PostPlace[]; others: PostPlace[]; choose: (ids: string[]) => void } {
-  const { all, ids } = chosenOf(project, seq, useChosen());
-  const key = runsAsAd(project, seq) ? 'ads' : 'posts';
-  return { places: all.filter((p) => ids.includes(p.id)), others: all.filter((p) => !ids.includes(p.id)), choose: (next) => useChosen.setState({ [key]: next }) };
+export function usePlaces(project: Project, seq: Sequence): Shown & { choose: (ids: string[]) => void } {
+  const { places, others, guest } = shownPlaces(project, seq, useChosen(), usePosting((s) => s.place));
+  const choose = (next: string[]) => {
+    if (guest && !next.includes(guest)) usePosting.setState({ place: null });
+    useChosen.setState({ [runsAsAd(project, seq) ? 'ads' : 'posts']: next.filter((id) => id !== guest) });
+  };
+  return { places, others, choose };
 }
 
 export function placesFor(seq: Sequence): PostPlace[] {

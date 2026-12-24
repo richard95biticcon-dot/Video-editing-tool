@@ -7,7 +7,7 @@ vi.hoisted(() => {
 vi.mock('../lib/events', () => ({ onServerEvent() {}, tellServer() {}, connect() {} }));
 
 const { api } = await import('../lib/api');
-const { closeProject, getProject, openProject, redoHere, run, undo, undoGroup, undoHere, undoTo, useProjectStore } = await import('./project');
+const { beforeLive, closeProject, endLive, getProject, liveEdit, openProject, redoHere, run, undo, undoGroup, undoHere, undoTo, useProjectStore } = await import('./project');
 const { toast, useApp } = await import('./app');
 
 const project: Project = makeProject('Spring', 'clip');
@@ -145,4 +145,23 @@ describe('going back to a line of the list', () => {
     expect(texts(second)).toEqual([]);
     expect(undoGroup('ai1')).toBe(false);
   });
+});
+
+it('works a live edit out from the project as it was when that began, until it rests', () => {
+  vi.useFakeTimers();
+  vi.stubGlobal('document', { hidden: false, addEventListener() {}, querySelector: () => null });
+  add('three', first);
+  const before = getProject();
+  const name = (text: string) => liveEdit('name', [{ name: 'set_sequence', input: { name: text } }]);
+  expect(beforeLive('name')).toBe(before);
+  name('A');
+  expect(beforeLive('name')).toBe(before);
+  expect(beforeLive('length')).not.toBe(before);
+  vi.advanceTimersByTime(1000);
+  expect(beforeLive('name').sequences[first]!.name).toBe('A');
+  name('B');
+  endLive();
+  expect(beforeLive('name')).toBe(getProject());
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
 });

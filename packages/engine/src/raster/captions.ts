@@ -2,8 +2,8 @@
  * Lays out captions and paints their words as separate tiles, so words can light up, pop and slide without being
  * painted again on every frame.
  */
-import { displayWord, displayWords, type CaptionStyle, type CaptionWord } from '@cutroom/core';
-import { layoutText, spaced, widestWord, type Layout, type Token, type Word } from './layout';
+import { displayWord, displayWords, spaced, type CaptionStyle, type CaptionWord } from '@cutroom/core';
+import { layoutText, widestWord, type Layout, type Token, type Word } from './layout';
 import { drawWords, sheet, type Ink } from './text';
 
 /** Words shown together. */

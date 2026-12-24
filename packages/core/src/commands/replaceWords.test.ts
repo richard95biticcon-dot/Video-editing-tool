@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { changesIn, holdsWork } from '../built';
 import { undo } from '../history';
+import { findClip } from '../timeline';
 import { newsFor } from '../versions';
 import { writtenPlaces, type WrittenPlace } from '../written';
 import { Editor } from './testing';
@@ -180,6 +181,26 @@ describe('writing it anew', () => {
     expect(e.seq.cover).toBeDefined();
     expect(e.seq.cover!.title).toBeUndefined();
     expect(e.project.ad.product).toMatchObject({ offer: '', benefits: ['No sugar'] });
+  });
+
+  it('leaves no black where a card with nothing else on it stood between two shots', () => {
+    for (const closed of [false, true]) {
+      const e = new Editor();
+      e.run('keep_closed_up', { on: closed });
+      e.run('add_clip', { assetId: 'ast_wide', at: 0, to: 4 });
+      e.run('add_text', { text: 'Sale', at: 4, duration: 3, trackId: e.track('main').id });
+      e.run('add_clip', { assetId: 'ast_wide', at: 7, from: 10, to: 14 });
+      const over = e.run<{ clipId: string }>('add_text', { text: 'Sale', at: 8, duration: 2 }).clipId;
+      const after = e.run<{ clipId: string }>('add_text', { text: 'Only today', at: 8.5, duration: 1 }).clipId;
+      const row = () => e.layout('main').map(([start, end]) => [start, end]);
+      const before = row();
+      expect(before).toHaveLength(3);
+      e.run('replace_words', { find: 'sale', replace: '', everywhere: true });
+      expect(row(), String(closed)).toEqual([[0, 120], [120, 240]]);
+      expect(e.lastNotes).toEqual(['2 titles said nothing else and are gone.']);
+      expect(findClip(e.seq, over)).toBeNull();
+      expect(e.clip(after).start).toBe(165);
+    }
   });
 
   it('takes the voice off a line that has other words, and leaves an ad up to date that got them from the plan', () => {

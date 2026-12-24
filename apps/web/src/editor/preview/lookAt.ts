@@ -25,6 +25,8 @@ export function lookAt(change: LookAt): void {
 export const lookAsSet = (): void => useLookAt.setState({}, true);
 
 /** The timeline as it would be if it ran where somebody looks. */
-export function seenAs({ placement: set, ...seq }: Sequence, { placement = set, runsAs }: LookAt): Sequence {
-  return { ...seq, ...(placement && placement !== 'all' ? { placement } : {}), ...(runsAs ? { runsAs } : {}) };
+export function seenAs({ placement: set, clearOf, ...seq }: Sequence, { placement = set, runsAs }: LookAt): Sequence {
+  const one = placement !== undefined && placement !== 'all';
+  // Whoever looks at one app wants to see what that one covers, and no other.
+  return { ...seq, ...(one ? { placement } : {}), ...(clearOf && (!one || placement === set) ? { clearOf } : {}), ...(runsAs ? { runsAs } : {}) };
 }

@@ -1,6 +1,7 @@
 /** Which columns a pattern shows already. Most people design the first version with the words and the picture of one of their rows. */
 import { isSamePicture, pictureNamed, type Project } from '@cutroom/core';
 import type { Table } from '../../lib/table';
+import { besideColumns, numberIn, pricesIn } from './amounts';
 
 export interface Seen {
   /** The row that it shows, from 0. Null when it shows none of them as it is. */
@@ -9,11 +10,12 @@ export interface Seen {
   texts: Map<string, string>;
   /** The column of each picture, by its file. */
   pictures: Map<string, string>;
+  /** The amount that was only guessed to be the price, and the text it stood in. */
+  guessed?: { value: string; text: string; column: string };
 }
 
 /** Rows further down are not looked at: nobody designs with number 201. */
 const MOST = 200;
-const isField = /^\{[^{}\n]{1,60}\}$/;
 const capitals = (text: string): boolean => /\p{L}/u.test(text) && text === text.toUpperCase();
 
 /** What the columns for names and prices are called in the tables of shops. The last word of a longer name says it: "Variant Price". */
@@ -24,7 +26,9 @@ const PRICES = /(^|\s)(price|preis|verkaufspreis|prix|precio|prezzo|preço|prijs
 const PICTURES = /(^|[\s_-])(photo|picture|image|img|bild|foto|abbildung|imagen|immagine|imagem|afbeelding|zdjęcie)(s|er)?([\s_-](src|url|link|file|name))?$/iu;
 /** Words that somebody still has to write, such as "[Price]". */
 const BLANK = /\[([^\][{}\n]{2,40})\]/g;
-const PRICE = /\p{Sc}\s?\d[\d.,]*\d|\p{Sc}\s?\d|\d[\d.,]*\s?\p{Sc}/gu;
+
+/** So many words beside an amount are still about the amount: "Now only", "Today for". */
+const FEW = 3;
 
 const literally = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
 const [BEFORE, AFTER] = ['(?<![\\p{L}\\p{N}]|\\d[.,])', '(?![\\p{L}\\p{N}]|[.,]\\d)'];
@@ -38,10 +42,10 @@ function standing(value: string): string {
   return /^[\d.,\s]+$/.test(value) ? `(?<=\\p{Sc}\\s?)${literal}${AFTER}|${BEFORE}${literal}(?=\\s?[%\\p{Sc}])` : `${BEFORE}${literal}${AFTER}`;
 }
 
-/** A text with a column wherever a value stands in it as a whole: "€39" in "Only €39", and not in "€39.50". */
+/** A text with a column wherever a value stands in it as a whole: "€39" in "Only €39", and not in "€39.50". A price never takes the place of what one saves. */
 function withColumn(text: string, value: string, column: string): string {
   const there = new RegExp(standing(value), 'giu');
-  return text.split(/(\{[^{}\n]{1,60}\})/).map((part) => (isField.test(part) ? part : part.replace(there, (found) => (capitals(found) && !capitals(value) ? found : `{${column}}`)))).join('');
+  return besideColumns(text, PRICES.test(column.trim()), (part) => part.replace(there, (found) => (capitals(found) && !capitals(value) ? found : `{${column}}`)));
 }
 
 type Value = { column: string; value: string };
@@ -75,21 +79,26 @@ export function columnsSeen(
     if (used.length > most.length) [best, most] = [{ row, texts, pictures }, used];
   });
 
-  const [price = '', ...others] = new Set(lines.flatMap(({ text }) => text.match(PRICE) ?? []));
   const called = (what: RegExp, among = telling): string | undefined => among.filter((c) => what.test(c.trim())).sort((a, b) => a.length - b.length)[0];
   const priced = called(PRICES);
   // Beside bare numbers, as a shop exports them, the pattern keeps its currency.
   const bare = priced !== undefined && rows.every((r) => /^[\d.,\s]*$/.test(r[priced] ?? ''));
+  const amounts = lines.flatMap(({ text }) => pricesIn(text).map((amount) => ({ ...amount, text })));
+  const now = best.row === null || priced === undefined ? undefined : rows[best.row]![priced];
+  // Where the row of this product says another price, a longer text can be about another thing.
+  const fits = amounts.every(({ value, before, words }) => !before && (now === undefined || numberIn(value) === numberIn(now) || words <= FEW));
+  // With two prices in it nobody knows which one is meant.
+  const price = fits && new Set(amounts.map((a) => a.value)).size === 1 ? amounts[0]! : null;
   const guesses = [
     { column: called(NAMES), value: product.trim() },
-    // With two prices in it nobody knows which one is meant.
-    { column: priced, value: others.length ? '' : bare ? price.replace(/[\p{Sc}\s]/gu, '') : price },
+    { column: priced, value: price ? (bare ? price.value.replace(/[\p{Sc}\s]/gu, '') : price.value) : '' },
   ].filter((g): g is Value => g.column !== undefined && g.value !== '' && !most.includes(g.column));
+  const isGuessed = price && guesses.some((g) => g.column === priced);
   for (const { id, text } of lines) {
-    const now = best.texts.get(id) ?? text;
-    const filled = filledIn(now, guesses);
+    const before = best.texts.get(id) ?? text;
+    const filled = filledIn(before, guesses);
     // A row that says something else there is not what the pattern shows.
-    if (filled !== now) best = { ...best, row: null, texts: new Map([...best.texts, [id, filled]]) };
+    if (filled !== before) best = { ...best, row: null, texts: new Map([...best.texts, [id, filled]]), ...(isGuessed && { guessed: { value: price.value, text: price.text, column: priced! } }) };
   }
 
   /** A blank asks for the column that is called the same, or that is what the blank is about. */

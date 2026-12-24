@@ -1,6 +1,6 @@
 /** Everything the rules ask about a sequence, worked out once. */
 import {
-  DEFAULT_CAPTION_PRESET, SILENCE_DB, areaFor, captionPreset, cardPictures, clipEnd, exactFps, frameOfSourceTime, fromMoment, gainOf, heardTracks, lessonsOf, platformsFor, playedLoudness, positionOfSourceTime, runsAsAd, safeArea, sequenceDuration, surelyTalks, talks, timelineWords,
+  DEFAULT_CAPTION_PRESET, SILENCE_DB, areaFor, areaOn, captionPreset, cardPictures, clipEnd, exactFps, frameOfSourceTime, fromMoment, gainOf, heardTracks, isWithin, lessonsOf, platformsFor, playedLoudness, positionOfSourceTime, runsAsAd, sequenceDuration, surelyTalks, talks, timelineWords,
   visibleTracks,
   type Asset, type CaptionStyle, type Clip, type Lesson, type Project, type SafeArea, type Sequence, type TimelineWord, type Track, type Transcripts,
 } from '@cutroom/core';
@@ -89,6 +89,9 @@ export function usesOf(project: Project, seq: Sequence, depth = 0): Use[] {
   }));
 }
 
+/** Edits that look for a place which the buttons of the apps leave free. */
+const PLACING = new Set(['add_captions', 'place_captions', 'add_text', 'arrange_shot', 'fill_scene']);
+
 export function readContext(whole: Project, seq: Sequence, transcripts: Transcripts, now: number, lessons: readonly Lesson[] = lessonsOf(whole.brand, null), runsOn?: string): Context {
   const project = runsOn ? { ...whole, ad: { ...whole.ad, platforms: [runsOn] } } : whole;
   const rate = exactFps(seq.fps);
@@ -97,7 +100,9 @@ export function readContext(whole: Project, seq: Sequence, transcripts: Transcri
   // On Meta a file for ads is one, whatever it was made as.
   const ad = runsOn === 'meta' || runsAsAd(project, seq);
   const platforms = runsOn ? [runsOn] : platformsFor(project, seq);
-  const area = runsOn ? safeArea(seq, platforms, !ad) : areaFor(project, seq);
+  const area = runsOn ? areaOn(seq, runsOn, !ad) : areaFor(project, seq);
+  // What is put somewhere from now on keeps clear of this platform too.
+  const heading: Edit[] = runsOn && !isWithin(areaFor(whole, seq), area) ? [{ name: 'set_sequence', input: { clearOf: [...(seq.clearOf ?? []), runsOn] } }] : [];
   return {
     project, seq, transcripts, now, lessons, rate, uses, platforms, ad,
     end: sequenceDuration(seq),
@@ -111,7 +116,8 @@ export function readContext(whole: Project, seq: Sequence, transcripts: Transcri
     frameOf: (clip, sourceSeconds) => frameOfSourceTime(clip, sourceSeconds, seq.fps),
     fix: (label, edits, tracks = []) => {
       if (!edits.length || tracks.some((t) => t.locked)) return {};
-      return { fix: { label, edits: seq.id === project.activeSequenceId ? edits : [{ name: 'activate_sequence', input: { sequenceId: seq.id } }, ...edits] } };
+      const all = edits.some(({ name }) => PLACING.has(name)) ? [...heading, ...edits] : edits;
+      return { fix: { label, edits: seq.id === project.activeSequenceId ? all : [{ name: 'activate_sequence', input: { sequenceId: seq.id } }, ...all] } };
     },
   };
 }

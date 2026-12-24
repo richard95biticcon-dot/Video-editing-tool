@@ -9,6 +9,7 @@ import { DEFAULT_TEXT_STYLE } from './textStyles';
 import { exactFps } from './time';
 import { allClips, clipEnd, sequenceDuration } from './timeline';
 import type { Asset, CaptionStyle, Clip, Project, SceneOrigin, Sequence, TextStyle, Track } from './types';
+import { countWords } from './unspaced';
 
 export type SceneLook = NonNullable<SceneOrigin['look']>;
 type Edges = NonNullable<SceneOrigin['clear']>;
@@ -130,9 +131,8 @@ class Desk {
   ground = (name: string, fill: string, more: More = {}): SceneInput => this.shape(name, 'rect', { x: 0, y: 0, width: this.frame.width * 1.02, height: this.frame.height * 1.02 }, { fill, in: this.first ? null : { id: 'fade', seconds: 0.3 }, ...more });
 }
 
-const wordCount = (text: string): number => text.split(/\s+/).filter(Boolean).length;
 /** Seconds to read something at ease. */
-const reading = (text: string): number => 0.5 + 0.26 * wordCount(text);
+const reading = (text: string): number => 0.5 + 0.26 * countWords(text);
 const tenth = (seconds: number): number => Math.ceil(seconds * 10) / 10;
 const label = (color: string, padX: number, padY: number, radius = 0) => ({ mode: 'block' as const, color, padX, padY, radius });
 const bracketed = (what: string, max: number) => (given: string | undefined): string => (given && given.length <= max ? given : `[${what}]`);
@@ -185,7 +185,7 @@ const QUOTE: ReadyScene = {
     const letters: Letters = { size: d.tall ? 96 : 88, ...d.heading(800), fill: d.onDark, lineHeight: 1.16 };
     const { height } = d.measure(quote, room, letters);
     const from = middle - (above + height + below) / 2 + above;
-    const spoken = Math.min(5, Math.max(0.6, wordCount(quote) * 0.24));
+    const spoken = Math.min(5, Math.max(0.6, countWords(quote) * 0.24));
     const foot = from + height + 62;
     return {
       seconds: tenth(0.4 + spoken + 1 + (who ? reading(who) : 0.4)),
@@ -418,7 +418,7 @@ const CHAPTER: ReadyScene = {
       elements: [
         ...(d.first ? [d.ground('Background', d.look.dark)] : [{ ...sweep('Panel', d.spice, 0), until: 0.7 }, sweep('Background', d.look.dark, 0.12)]),
         ...d.words('Number', number, { x: x - 6, y, width: right - x, height: 400 }, { size: large, ...d.heading(900), fill: d.spice, lineHeight: 0.94, tracking: -30 }, { pin: 'bottom-left', at: covered, in: { id: 'slide-up', seconds: 0.4 } }),
-        ...d.words('Title', title, { x, y, ...room }, letters, { pin: 'top-left', at: covered + 0.14, in: { id: 'words', seconds: Math.min(1.2, 0.14 * wordCount(title) + 0.1) } }),
+        ...d.words('Title', title, { x, y, ...room }, letters, { pin: 'top-left', at: covered + 0.14, in: { id: 'words', seconds: Math.min(1.2, 0.14 * countWords(title) + 0.1) } }),
       ],
     };
   },

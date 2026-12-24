@@ -101,7 +101,8 @@ export function quietPlace(stack: HTMLElement, now: Place | null, last: Pressed 
     if (above.cost + PRESS <= best.cost) best = above;
   }
   const from = now && Math.round((now.left - start) / STEP);
-  const stays = now && from !== null && costsOf(now.high).slice(from, from + wide).reduce((a, b) => a + b, 0) - best.cost < WORTH_IT;
+  // The window may have become narrower since.
+  const stays = now && from !== null && now.left <= furthest && costsOf(now.high).slice(from, from + wide).reduce((a, b) => a + b, 0) - best.cost < WORTH_IT;
   delete stack.dataset.aside;
   return stays ? now : { left: Math.max(EDGE, start + best.at * STEP), high: best.high };
 }

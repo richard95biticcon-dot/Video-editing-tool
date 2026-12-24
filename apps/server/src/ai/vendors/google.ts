@@ -1,5 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import type { Voice } from '@cutroom/core';
+import { secondsToSay, type Voice } from '@cutroom/core';
 import { ServerError, type PreparedFile } from '../../contracts';
 import { fromUs } from '../../ffmpeg';
 import { parse, vendorUrl, type VendorHttp } from '../http';
@@ -217,7 +217,6 @@ export const geminiScript = (script: string): string => withoutDirections(SOUNDS
 /** Google announced twice the price from this day on. */
 const NEW_SPEECH_PRICE = Date.UTC(2027, 0, 1);
 const speechRate = (): number => (Date.now() < NEW_SPEECH_PRICE ? 0.0135 : 0.027);
-const CHARACTERS_PER_MINUTE = 900;
 
 async function speak(task: Task): Promise<Made> {
   const { http, prompt, params, ffmpeg, signal } = task;
@@ -358,7 +357,7 @@ export const google: Vendor = {
       id: 'google/gemini-3.8-flash-tts', provider: 'google', capability: 'voiceover', name: 'Gemini 3.8 Speech', tier: 'standard', isDefault: true, needsPrompt: true, inputs: NOTHING,
       about: 'Lively voices for about a cent a minute. Describe the delivery in your own words, and add <laugh> or <short pause> in the text. Caption times are estimated.',
       params: [line('voiceId', 'Voice', 'Kore', 'Kore, Puck, Zephyr or any other Gemini voice.'), line('style', 'Delivery', '', 'For example “confident, quick, a little playful”.')],
-      price: { unit: 'minute', usd: 0.0135, note: 'twice as much from 1 January 2027' }, rate: speechRate, units: ({ prompt }) => prompt.length / CHARACTERS_PER_MINUTE, limits: { prompt: 20_000 }, run: speak,
+      price: { unit: 'minute', usd: 0.0135, note: 'twice as much from 1 January 2027' }, rate: speechRate, units: ({ prompt }) => secondsToSay(prompt) / 60, limits: { prompt: 20_000 }, run: speak,
     },
     transcriber,
     {

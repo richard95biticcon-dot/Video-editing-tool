@@ -5,9 +5,10 @@ import { clipSize, croppedBox, layerBox, refScale, type Box, type Size } from '.
 import { STILL } from './motion';
 import { clipEnd } from './timeline';
 import type { Clip, Project, Sequence, TextContent, TextStyle, Track } from './types';
+import { UNSPACED, withoutSpaces } from './unspaced';
 
 /** How wide letters are in a bold and rather wide font, as fractions of their size. */
-const LETTERS: [which: RegExp, width: number][] = [[/[\sijl.,:;'’|!I]/, 0.3], [/[frt()1-]/, 0.42], [/[mwMW@%]/, 1], [/[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]|\p{Extended_Pictographic}/u, 1.05], [/\p{Lu}/u, 0.75]];
+const LETTERS: [which: RegExp, width: number][] = [[/\p{M}/u, 0], [/[\sijl.,:;'’|!I]/, 0.3], [/[frt()1-]/, 0.42], [/[mwMW@%]/, 1], [/[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]|\p{Extended_Pictographic}/u, 1.05], [/\p{Lu}/u, 0.75]];
 
 /** About how wide a line of text is. */
 export const lineWidth = (line: string, size: number): number => [...line].reduce((sum, letter) => sum + (LETTERS.find(([which]) => which.test(letter))?.[1] ?? 0.63), 0) * size;
@@ -19,6 +20,8 @@ const FONTS: Record<string, [small: number, capitals: number]> = {
 };
 /** Any other font. */
 const OTHER: [small: number, capitals: number] = [1, 0.97];
+/** Letters and signs that none of these fonts has. The computer draws them with one of its own, which is as wide in every title. */
+const FOREIGN = new RegExp(`${UNSPACED.source}|[\u3000-\u303f\uac00-\ud7af\uff00-\uffef]|\\p{Extended_Pictographic}`, 'u');
 
 /** About how much of its size a letter takes in running text, spaces counted. A little more than was measured, so that a full line hardly ever has to be set smaller. */
 export function letterWidth({ font, uppercase, tracking }: Pick<TextStyle, 'font' | 'uppercase' | 'tracking'>): number {
@@ -34,22 +37,25 @@ function broken({ text, style, width }: TextContent, canvas: Size, size: number)
   const wrap = (width * canvas.width) / refScale(canvas);
   const [small, capitals] = FONTS[style.font] ?? OTHER;
   const wide = (part: string) => {
-    const large = [...part].filter((letter) => /\p{Lu}/u.test(letter)).join('');
-    return lineWidth(part, size) * small + lineWidth(large, size) * (capitals - small) + ([...part].length * style.tracking * size) / 1000;
+    const only = (which: RegExp) => lineWidth([...part].filter((letter) => which.test(letter)).join(''), size);
+    return lineWidth(part, size) * small + only(/\p{Lu}/u) * (capitals - small) + only(FOREIGN) * (1 - small) + ([...part].length * style.tracking * size) / 1000;
   };
   const lines: number[] = [];
   let word = 0;
   for (const line of (style.uppercase ? text.toUpperCase() : text).replace(/\*/g, '').split('\n')) {
     lines.push(0);
     for (const part of line.split(/\s+/).filter(Boolean)) {
-      const own = wide(part);
-      word = Math.max(word, own);
-      const before = lines.at(-1)!;
-      if (!before) lines[lines.length - 1] = own;
-      else if (before + wide(' ') + own <= wrap) lines[lines.length - 1] = before + wide(' ') + own;
-      else lines.push(own);
-      // One that is wider than a whole line is cut into pieces.
-      for (let rest = lines.at(-1)! - wrap; rest > 0; rest -= wrap) lines.splice(-1, 1, wrap, rest);
+      let gap = wide(' ');
+      for (const own of withoutSpaces(part).map(wide)) {
+        word = Math.max(word, own);
+        const before = lines.at(-1)!;
+        if (!before) lines[lines.length - 1] = own;
+        else if (before + gap + own <= wrap) lines[lines.length - 1] = before + gap + own;
+        else lines.push(own);
+        // One that is wider than a whole line is cut into pieces.
+        for (let rest = lines.at(-1)! - wrap; rest > 0; rest -= wrap) lines.splice(-1, 1, wrap, rest);
+        gap = 0;
+      }
     }
   }
   return { lines, word, wrap };

@@ -1,4 +1,5 @@
 import type { CaptionAnimation, CaptionStyle, CaptionWord, TranscriptWord } from './types';
+import { countWords, withoutSpaces } from './unspaced';
 import { clone, partWell } from './util';
 
 const base: CaptionStyle = {
@@ -272,23 +273,14 @@ export const displayWords = (texts: readonly string[], uppercase: boolean): stri
 });
 export const displayWord = (text: string, uppercase: boolean): string => displayWords([text], uppercase)[0]!;
 
-/** Scripts written without spaces between words: Chinese, Japanese, Thai, Lao, Khmer, Burmese. */
-export const UNSPACED = /[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]/;
-
-/** Splits a stretch of such a script into words; everything else stays whole, with its punctuation. */
-export function withoutSpaces(chunk: string): string[] {
-  if (!UNSPACED.test(chunk)) return [chunk];
-  const out: string[] = [];
-  for (const { segment, isWordLike } of new Intl.Segmenter(undefined, { granularity: 'word' }).segment(chunk)) {
-    // Punctuation belongs to the word before it, as in every other language.
-    if (isWordLike || !out.length) out.push(segment);
-    else out[out.length - 1] += segment;
-  }
-  return out;
-}
-
 export function wordsText(words: readonly Pick<CaptionWord, 'text'>[]): string {
   return words.map((w) => w.text.trim()).join(' ');
+}
+
+/** What was typed, word by word. Where nothing stands between the words of a language, those that were there `before` stay as they are. */
+function typedWords(text: string, before: readonly { text: string }[]): string[] {
+  const known = new Set(before.map((w) => w.text));
+  return text.split(/\s+/).filter(Boolean).flatMap((part) => (known.has(part) ? [part] : withoutSpaces(part)));
 }
 
 const retyped = (word: CaptionWord, text: string): CaptionWord => {
@@ -361,7 +353,7 @@ function spread(old: CaptionWord[], texts: string[], span: Span): CaptionWord[] 
  * is for all of them, when it is more than the old words took: what is new at the ends uses it.
  */
 export function retimeWords(oldWords: CaptionWord[], text: string, within?: Span): CaptionWord[] {
-  const next = text.split(/\s+/).filter(Boolean);
+  const next = typedWords(text, oldWords);
   if (!next.length) return [];
   const last = oldWords.length;
   const own = { start: oldWords[0]?.start ?? 0, end: oldWords[last - 1]?.end ?? next.length * 0.3 };
@@ -386,8 +378,8 @@ const SPARE = 0.5;
 /** Seconds by which times may differ that are the same: captions begin and end on frames. */
 const SAME = 0.05;
 
-/** Seconds that so many words take to be read, and that a caption stays at least. */
-export const readingTime = (words: number): number => Math.max(1, words * 0.4);
+/** Seconds that these words take to be read, and that a caption stays at least. */
+export const readingTime = (text: string): number => Math.max(1, countWords(text) * 0.4);
 
 /** The words of a caption of `length` seconds one after the other over all of it, each for as long as it takes to say it. */
 export function fillCaption(words: CaptionWord[], length: number): CaptionWord[] {
@@ -404,7 +396,7 @@ export const fillsCaption = (words: CaptionWord[], length: number): boolean =>
  * was made longer by. Words that nobody says have no times: they fill the caption.
  */
 export function rewordCaption(words: CaptionWord[], text: string, length: number): CaptionWord[] {
-  const next = text.split(/\s+/).filter(Boolean);
+  const next = typedWords(text, words);
   const kept = words.length - changesOf(words, next).reduce((n, { from, to }) => n + to - from, 0);
   if (!words.some((w) => w.ref) && (kept * 2 < next.length || fillsCaption(words, length))) return fillCaption(retimeWords(words, text), length);
   const [first, last] = [words[0]?.start ?? 0, words.at(-1)?.end ?? length];
@@ -423,7 +415,7 @@ const bareWord = (text: string): string => text.toLowerCase().replace(/[^\p{L}\p
 
 /** A text typed anew, told word by word. Words that are still there keep their place, also with another comma or capital, so that they keep their times. */
 export function typedAnew(words: readonly { text: string }[], text: string): Typed {
-  const next = text.split(/\s+/).filter(Boolean);
+  const next = typedWords(text, words);
   const places: string[] = [];
   const between = new Map<number, string>();
   let same = 0;

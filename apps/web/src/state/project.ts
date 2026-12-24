@@ -279,6 +279,9 @@ function rest(): void {
   else endLive();
 }
 
+/** The project as it was before a live edit that has not come to rest yet, or as it is. What is worked out from that stays the same all along the drag. */
+export const beforeLive = (key: string): Project => (gesture && liveKey === key ? gesture.base : getProject());
+
 export function endLive(): void {
   if (liveKey) finishGesture();
 }

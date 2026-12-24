@@ -18,7 +18,7 @@ export interface SafeArea {
 /** What stays free where nothing covers a post: the outer edge, which some screens cut off. */
 const EDGE = 0.05;
 
-type Shape = Pick<Sequence, 'width' | 'height' | 'placement'>;
+type Shape = Pick<Sequence, 'width' | 'height' | 'placement' | 'clearOf'>;
 
 /** Every placement that takes this shape of video, best match first. */
 export function placementsFor(seq: Shape, platforms: readonly string[] = []): Placement[] {
@@ -52,7 +52,24 @@ export const platformsFor = (project: Pick<Project, 'kind' | 'ad' | 'clip'>, seq
  * The chosen placement's margins, or, when none is chosen, the strictest margins among the platforms the video is for:
  * one file usually runs in several places. Null when no platform uses this shape.
  */
-export function safeArea(seq: Shape, platforms: readonly string[] = [], posts = false): SafeArea | null {
+export const safeArea = (seq: Shape, platforms: readonly string[] = [], posts = false): SafeArea | null =>
+  (seq.clearOf ?? []).map((id) => areaOn(seq, id, posts)).reduce(strictest, marginsOf(seq, platforms, posts));
+
+/** What one platform leaves visible, whatever else the video is for. A file for Meta is for ads, whatever it was made as. */
+export function areaOn({ width, height, placement }: Shape, platform: string, posts: boolean): SafeArea | null {
+  const chosen = PLATFORMS.find((p) => p.id === platform)?.placements.some((p) => p.id === placement);
+  return marginsOf({ width, height, ...(placement && chosen ? { placement } : {}) }, [platform], posts && platform !== 'meta');
+}
+
+const strictest = (a: SafeArea | null, b: SafeArea | null): SafeArea | null => (a && b
+  ? { top: Math.max(a.top, b.top), bottom: Math.max(a.bottom, b.bottom), left: Math.max(a.left, b.left), right: Math.max(a.right, b.right), placements: [...new Set([...a.placements, ...b.placements])] }
+  : a ?? b);
+
+/** Whether what keeps clear of the one is clear of the other as well. */
+export const isWithin = (inner: SafeArea | null, outer: SafeArea | null): boolean =>
+  !outer || (!!inner && (['top', 'bottom', 'left', 'right'] as const).every((side) => inner[side] >= outer[side]));
+
+function marginsOf(seq: Shape, platforms: readonly string[], posts: boolean): SafeArea | null {
   const matching = placementsFor(seq, platforms);
   const chosen = seq.placement ? matching.filter((p) => p.id === seq.placement) : [];
   const wanted = matching.filter((p) => PLATFORMS.some((x) => platforms.includes(x.id) && x.placements.includes(p)));

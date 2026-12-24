@@ -254,7 +254,8 @@ function moveCut(e: Down, clip: Clip, side: 'start' | 'end', rolling: boolean): 
     }
     const { delta, at } = snapped([cut.at], moved(x), points, event.shiftKey);
     const ripple = way === end && useView.getState().rippleTrim !== command(event);
-    const along = company && lone ? { with: [] } : names ? { with: names } : {};
+    // Only those that share this edge: there may be thousands of others among what is selected.
+    const along = company && lone ? { with: [] } : names ? { with: others } : {};
     if (way === end) updateGesture('trim_clip', { clipId: clip.id, [side === 'start' ? 'startBy' : 'endBy']: secondsOf(delta), ripple: ripple ? 'all' : 'none', ...along });
     else updateGestureMany([trimEdit(cut, way, delta, seq.fps, false)]);
 

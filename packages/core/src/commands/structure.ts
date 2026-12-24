@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { handedOn } from '../built';
 import { seatCaptions } from '../captionSeat';
 import { ASPECTS, aspectOf, makeSequence } from '../defaults';
+import { PLATFORMS } from '../marketing/platforms';
 import { forgetRemarks, remarksOf } from '../notes';
 import { areaFor, captionsCovered, placementsFor } from '../safe';
 import { captionsOf } from '../seams';
@@ -113,12 +114,12 @@ export function addCopy(ctx: CommandContext, source: Sequence, copy: Sequence): 
 /** Puts a timeline that was just made in the place of an older one, and takes over what belongs to that place: its name and tag, the texts for the post, its cover, and what people have said about it. */
 export function takePlace(ctx: CommandContext, next: Sequence, old: Sequence): Sequence {
   const { sequences, ad } = ctx.project;
-  const { id, name, createdAt, markers, madeFrom, variant, placement, runsAs, posts, episode, verdicts, cover } = clone(old);
+  const { id, name, createdAt, markers, madeFrom, variant, placement, clearOf, runsAs, posts, episode, verdicts, cover } = clone(old);
   delete sequences[next.id];
   ad.variants = ad.variants.filter((v) => v.sequenceId !== next.id);
   sequences[id] = {
     ...next, id, name, createdAt, markers: [...next.markers.filter((m) => !m.feedback), ...markers.filter((m) => m.feedback)].sort((a, b) => a.at - b.at),
-    ...(madeFrom ? { madeFrom } : {}), ...(variant ? { variant } : {}), ...(placement ? { placement } : {}), ...(runsAs ? { runsAs } : {}), ...(posts ? { posts } : {}), ...(episode ? { episode } : {}), ...(verdicts ? { verdicts } : {}), ...(cover ? { cover } : {}),
+    ...(madeFrom ? { madeFrom } : {}), ...(variant ? { variant } : {}), ...(placement ? { placement } : {}), ...(clearOf ? { clearOf } : {}), ...(runsAs ? { runsAs } : {}), ...(posts ? { posts } : {}), ...(episode ? { episode } : {}), ...(verdicts ? { verdicts } : {}), ...(cover ? { cover } : {}),
   };
   ctx.copied.add(id);
   return sequences[id];
@@ -304,6 +305,7 @@ export const structureCommands = [
       loudness: z.number().min(-30).max(-6).optional().describe('LUFS; -14 suits social platforms.'),
       masterVolume: z.number().min(-60).max(12).optional(),
       placement: z.string().nullable().optional().describe('Placement id, e.g. from the platform list.'),
+      clearOf: z.array(z.string()).max(12).optional().describe('Platforms whose buttons it keeps clear of besides those it is for anyway, such as pinterest.'),
       runsAs: z.enum(['ad', 'post']).nullable().optional().describe('Whether it runs as an ad or as a normal post. The apps cover more of an ad: a longer text and a button. null goes by the project.'),
       posts: z.record(z.string().max(40), z.object({ title: z.string().max(200).default(''), text: z.string().max(5000).default('') })).optional().describe('What to write beside the video when it is posted, by platform: tiktok, instagram, youtube, linkedin, x, facebook (for Meta ads too: title is the headline, text the primary text), snapchat (title is the brand, text the headline), pinterest, podcast (the name of the episode and its show notes). Platforms you leave out keep theirs. Give all ads of one script the same texts. The person copies them beside the exported file.'),
       episode: z.object({ number: z.number().int().min(1).max(99_999).nullable(), season: z.number().int().min(1).max(999).nullable() }).partial().optional().describe('Of a podcast.'),
@@ -332,9 +334,15 @@ export const structureCommands = [
         if (!placementsFor(seq).some((p) => p.id === input.placement)) throw new CommandError(`"${input.placement}" does not take ${aspectOf(seq.width, seq.height)} video.`, `Placements for this shape: ${placementsFor(seq).map((p) => `${p.id} (${p.name})`).join(', ') || 'none'}.`);
         seq.placement = input.placement;
       }
+      if (input.clearOf) {
+        const strange = input.clearOf.find((id) => !PLATFORMS.some((p) => p.id === id));
+        if (strange) throw new CommandError(`There is no platform "${strange}".`, `The platforms are ${PLATFORMS.map((p) => p.id).join(', ')}.`);
+        seq.clearOf = [...new Set(input.clearOf)];
+        if (!seq.clearOf.length) delete seq.clearOf;
+      }
       if (input.runsAs === null) delete seq.runsAs;
       else if (input.runsAs) seq.runsAs = input.runsAs;
-      if (input.runsAs !== undefined) seatCaptions(ctx.project, seq);
+      if (input.runsAs !== undefined || input.clearOf) seatCaptions(ctx.project, seq);
       const captions = input.placement || input.runsAs ? captionsOf(seq) : undefined;
       if (captions && captionsCovered(captions.captionStyle!, seq, areaFor(ctx.project, seq))) {
         ctx.note(`The app would cover the captions there. ${ctx.actor === 'ai' ? 'place_captions moves them' : '"Put them in the clear" in the Captions panel, under Style, moves them'}.`);

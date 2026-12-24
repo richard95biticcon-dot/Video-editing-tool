@@ -51,6 +51,30 @@ describe('one platform', () => {
     }
   });
 
+  it('has captions put where its own buttons are not, for good', () => {
+    for (const kind of ['clip', 'ad'] as const) for (const runsOn of ['meta', 'pinterest', 'snapchat', 'youtube', 'tiktok']) {
+      const film = Film.finished(kind);
+      film.run('set_ad_settings', { platforms: ['tiktok'] });
+      film.run('set_caption_style', { style: { y: 0.4 } } as never);
+      const covered = () => titlesFor(film, runsOn).find((f) => f.id.startsWith('captions-covered'));
+      for (const { name, input } of covered()!.fix!.edits) film.run(name, input as never);
+      expect(covered(), `${runsOn} ${kind}`).toBeUndefined();
+      expect(titlesFor(film).some((f) => f.id.startsWith('captions-covered')), `${runsOn} ${kind}`).toBe(false);
+      // Only what covers more than the apps that the video is for anyway has to be remembered.
+      expect(film.seq.clearOf, `${runsOn} ${kind}`).toEqual((kind === 'clip' ? ['meta', 'pinterest'] : ['meta', 'pinterest', 'youtube']).includes(runsOn) ? [runsOn] : undefined);
+      // Captions that are made anew find a place there as well.
+      film.run('add_captions', {});
+      expect(covered(), `${runsOn} ${kind} again`).toBeUndefined();
+    }
+  });
+
+  it('leaves out of its fixes what has nothing to do with a place', () => {
+    const film = Film.finished('clip');
+    film.run('set_sequence', { loudness: -30 });
+    const quiet = titlesFor(film, 'pinterest').find((f) => f.fix?.edits.some((e) => 'loudness' in (e.input as object)))!;
+    expect(quiet.fix!.edits.some((e) => 'clearOf' in (e.input as object))).toBe(false);
+  });
+
   it('makes an ad of what goes to Meta as one', () => {
     const film = plain(20);
     expect(titlesFor(film, 'instagram').some((f) => f.id === 'no-cta')).toBe(false);

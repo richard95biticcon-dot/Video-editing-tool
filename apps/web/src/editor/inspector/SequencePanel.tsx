@@ -1,14 +1,16 @@
 /** The open sequence, for when nothing is selected: its frame and sound, its markers and versions, and jobs for all of it. */
 import { ASPECTS, clipEnd, exactFps, placeName, placementsFor, platformsFor, runsAsAd, sequenceDuration, tempoOf, versionsOf, type CommandInput, type Marker, type Sequence } from '@cutroom/core';
+import { PLATFORMS } from '@cutroom/core/marketing';
 import { Clapperboard, Copy, Flag, Grid2x2Check, MoreHorizontal, Trash2, X } from 'lucide-react';
 import { useMemo } from 'react';
 import { openCompare } from '../../compare/store';
 import { copyChaptersOf, postsOf } from '../../export/posts';
-import { clock, plural } from '../../lib/format';
+import { clock, list, plural } from '../../lib/format';
 import { levelOptions } from '../../lib/loudness';
 import { inOrder, shortNames } from '../../lib/names';
 import { withKeys } from '../../lib/shortcuts';
 import { openPosting } from '../../posting/store';
+import { appName } from '../../review/context';
 import { getSequence, liveEdit, run, setFocus, useProject, useSequence } from '../../state/project';
 import { seek } from '../../state/transport';
 import { setView, useView } from '../../state/view';
@@ -84,6 +86,8 @@ const SHAPES = Object.keys(ASPECTS).map((value) => ({ value, label: value, ...(S
 
 const USES = [{ value: 'post', label: 'A post' }, { value: 'ad', label: 'An ad' }];
 
+const appOf = (id: string): string => appName(PLATFORMS.find((p) => p.id === id) ?? { name: id });
+
 const shapeOf = ({ width, height }: Pick<Sequence, 'width' | 'height'>): string | null => Object.entries(ASPECTS).find(([, a]) => a.width * height === a.height * width)?.[0] ?? null;
 
 /** Where a video runs. Somebody may have looked at another app before. */
@@ -121,6 +125,12 @@ function FrameSection({ seq }: { seq: Sequence }) {
           setView({ safeZones: !safeZones });
         }} />
       </SelectRow>
+      {!!seq.clearOf?.length && (
+        <Part words="safe zone platform margins buttons">
+          <p className={css.note}>It keeps clear of the buttons of {list(seq.clearOf.map(appOf))} as well, because it was checked for that.</p>
+          <div className={css.actions}><Button size="sm" title="What stands somewhere stays there" onClick={() => void run('set_sequence', { clearOf: [] })}>Only the usual apps</Button></div>
+        </Part>
+      )}
       <ChoiceRow label="Runs as" words="ad post organic boosted safe zone" title="Apps cover more of an ad: a longer text and a button" options={USES} property={plain<string>(ad ? 'ad' : 'post', (use) => setPlace({ runsAs: use as 'ad' | 'post' }), settled)} />
       <Part words="shape size"><p className={css.note}>Everything keeps its place in the frame when the shape changes. Footage that fills the frame is cropped again.</p></Part>
       <CutOffPart seq={seq} />

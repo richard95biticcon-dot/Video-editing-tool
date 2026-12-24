@@ -1,5 +1,5 @@
 /** Words between *asterisks* have the accent colour. Here they are found as they read, and what comes in their place leaves the stars in pairs. */
-import { UNSPACED } from './captions';
+import { UNSPACED } from './unspaced';
 
 /** As the letters are drawn, see raster/layout.ts in the engine: a star without a partner is a star. */
 const PAIR = /\*(?=\S)([^*]*[^*\s])\*/g;

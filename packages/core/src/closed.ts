@@ -2,9 +2,11 @@
  * What follows an edit of the main track. What lies over footage that moved goes along with that footage. Once a sequence keeps its main track closed
  * up, that holds after every edit, whoever made it, and the main track closes as well.
  */
+import type { Transcripts } from './commands/define';
 import { allClips, clipEnd, closeGap, consumed, handles, insertClip, positionOfSourceTime, removeClip, sortTrack, sourceSpan, trimHead, trimTail } from './timeline';
 import { exactFps } from './time';
-import type { Asset, Clip, Sequence, Track } from './types';
+import { clipsHeard } from './transcripts';
+import type { Asset, Clip, Project, Sequence, Track } from './types';
 
 export const mainTrack = (seq: Pick<Sequence, 'tracks'>): Track | undefined => seq.tracks.find((t) => t.role === 'main');
 
@@ -34,6 +36,19 @@ export function follow(track: Track, from: number, change: number): void {
 
 /** The tracks an insert makes room on. Beside a main track that is kept closed, only those that receive something. */
 export const openedBy = (seq: Sequence, receiving: readonly Track[], all: Track[]): Track[] => (seq.closedUp ? all.filter((t) => receiving.includes(t)) : all);
+
+/**
+ * The track on account of which time cannot close up behind this frame: nothing may be changed there, and it holds the film or somebody who speaks.
+ * Captions, titles and whatever else moves up would leave them.
+ */
+export function holdsBack(project: Pick<Project, 'assets'>, seq: Sequence, from: number, transcripts: Transcripts, canEdit: (track: Track) => boolean): Track | undefined {
+  const fixed = seq.tracks.filter((t) => !canEdit(t) && t.clips.some((c) => clipEnd(c) > from));
+  if (!fixed.length) return undefined;
+  const speaking = clipsHeard(project, seq, transcripts).map(({ clip }) => clip);
+  const [ids, links] = [new Set(speaking.map((c) => c.id)), new Set(speaking.flatMap((c) => c.linkId ?? []))];
+  const main = mainTrack(seq);
+  return fixed.find((t) => t.id === main?.id || t.clips.some((c) => clipEnd(c) > from && (ids.has(c.id) || links.has(c.linkId ?? ''))));
+}
 
 /** The cut on a track, its start or its end, that lies nearest to a frame. */
 export function nearestCut(track: Pick<Track, 'clips'>, frame: number): number {

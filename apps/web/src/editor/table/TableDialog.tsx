@@ -13,7 +13,7 @@ import { importFromWeb, pickAndImport, PICTURE_TYPES, reportImport } from '../..
 import { openExport } from '../../state/view';
 import { Button, Dialog, Field, IconButton, Input, Select, Spinner, TextArea } from '../../ui';
 import { bestFrame, colorColumns, columnsOf, fillRow, matchFields, missingPictures, rowNames, uncutPictures, type Filled, type Match } from './rows';
-import { columnsSeen } from './seen';
+import { columnsSeen, type Seen } from './seen';
 import css from './table.module.css';
 import { useStill, type Paper } from './useStill';
 
@@ -26,8 +26,9 @@ interface Open {
   nth: number;
   /** The row that the pattern shows, when its columns were put in from that. */
   shows: number | null;
+  guessed: Seen['guessed'] | null;
 }
-const useTable = create<Open>(() => ({ sequenceId: null, projectId: '', table: null, file: '', nth: 0, shows: null }));
+const useTable = create<Open>(() => ({ sequenceId: null, projectId: '', table: null, file: '', nth: 0, shows: null, guessed: null }));
 
 /** Asks for a table and fills this timeline from it. A table that was read stays until the project is closed. */
 export function openTable(sequenceId: string): void {
@@ -45,13 +46,16 @@ const close = () => useTable.setState({ sequenceId: null });
 
 function take(text: string, file: string): boolean {
   const table = readTable(text);
-  if (table.rows.length) useTable.setState(({ sequenceId, nth }) => ({ table, file, nth: nth + 1, shows: putColumns(getProject().sequences[sequenceId ?? ''], table) }));
+  if (table.rows.length) {
+    const seen = putColumns(getProject().sequences[useTable.getState().sequenceId ?? ''], table);
+    useTable.setState(({ nth }) => ({ table, file, nth: nth + 1, shows: seen?.row ?? null, guessed: seen?.guessed ?? null }));
+  }
   else toast(table.columns.length ? 'That is only one row.' : 'There is nothing in it.', { tone: 'error', detail: 'The first row names the columns, such as Name and Price. Every row below becomes one version.' });
   return table.rows.length > 0;
 }
 
-/** Puts the columns into a pattern that has none yet, where it shows what one of the rows says or what the columns are called. Returns the row that it shows. */
-function putColumns(seq: Sequence | undefined, table: Table): number | null {
+/** Puts the columns into a pattern that has none yet, where it shows what one of the rows says or what the columns are called. */
+function putColumns(seq: Sequence | undefined, table: Table): Seen | null {
   const project = getProject();
   if (!seq || fieldsOf(seq, project).length) return null;
   const lines = linesOf(project, seq);
@@ -64,7 +68,7 @@ function putColumns(seq: Sequence | undefined, table: Table): number | null {
     ...lines.flatMap((line) => (seen.texts.has(line.id) ? [line.edit(seen.texts.get(line.id)!, line.own)] : [])),
     ...[...seen.pictures].map(([id, column]): Edit => ({ name: 'set_column', input: { clipIds: clips.filter((c) => c.assetId === id).map((c) => c.id), column } })),
   ];
-  return runEdits('Columns from the table', edits) ? seen.row : null;
+  return runEdits('Columns from the table', edits) ? seen : null;
 }
 
 export function TableHost() {
@@ -104,7 +108,7 @@ function Take({ seq }: { seq: Sequence }) {
 // What goes where, and what comes out
 
 function Fill({ seq, table }: { seq: Sequence; table: Table }) {
-  const { file, shows } = useTable();
+  const { file, shows, guessed } = useTable();
   // Trying every row takes a moment, so typing does not wait for it.
   const project = useDeferredValue(useProject((p) => p));
   const [byHand, setByHand] = useState<Record<string, string>>({});
@@ -186,6 +190,7 @@ function Fill({ seq, table }: { seq: Sequence; table: Table }) {
             <Button size="sm" onClick={() => useTable.setState({ table: null, file: '' })}>Other table</Button>
           </div>
           {shows !== null && fields.length > 0 && <p className={css.shows}>"{seq.name}" shows row {shows + 1}, so its columns are in place already. Change what is wrong.</p>}
+          {guessed && fields.some((f) => f.name === guessed.column) && <p className={css.shows}>"{guessed.value}" in "{guessed.text.replace(/\s+/g, ' ').slice(0, 80)}" became the column {guessed.column}. If it is another amount, write it there again.</p>}
           <Columns matches={matches} columns={table.columns} onChoose={(field, column) => setByHand({ ...byHand, [fieldKey(field)]: column })} />
           <Texts seq={seq} columns={table.columns} onLook={setLook} />
           <Pictures seq={seq} columns={table.columns} matches={matches} onLook={setLook} />

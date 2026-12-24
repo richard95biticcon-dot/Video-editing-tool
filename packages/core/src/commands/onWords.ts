@@ -46,13 +46,15 @@ const TOGETHER = 0.3;
 const HOLD = 0.35;
 const NEAR = 1e-3;
 
+/** Nobody understands what is said backwards, nor on a frozen picture. */
 function voicesOf(project: Project, seq: Sequence): Voice[][] {
   const heard = new Set(audibleClips(project, seq).map(({ clip }) => clip.id));
   const origins = new Map<string, { id: string; at: number }>();
   return seq.tracks.map(({ clips }) => clips.flatMap((clip): Voice[] => {
-    if (clip.kind === 'sequence') return clip.speed && clip.sequenceId ? [{ clip, of: clip.sequenceId, at: 0, heard: clip.enabled && !clip.audio.muted }] : [];
+    if (!clip.speed || clip.reversed) return [];
+    if (clip.kind === 'sequence') return clip.sequenceId ? [{ clip, of: clip.sequenceId, at: 0, heard: clip.enabled && !clip.audio.muted }] : [];
     const asset = clip.assetId ? project.assets[clip.assetId] : undefined;
-    if (!asset?.hasAudio || !clip.speed) return [];
+    if (!asset?.hasAudio) return [];
     if (!origins.has(asset.id)) origins.set(asset.id, originOf(project.assets, asset));
     const { id, at } = origins.get(asset.id)!;
     return [{ clip, of: id, at, heard: heard.has(clip.id) }];
@@ -85,6 +87,8 @@ class Keeper {
   private readonly nowVoices: Voice[];
   private readonly now: Map<string, Voice>;
   private readonly known: Set<string>;
+  /** Those of them that said something. */
+  private readonly spoke: Set<string>;
   private readonly film: Footage | null;
   private readonly origins = new Map<string, string>();
   readonly changed: { was: Voice; now: Voice }[] = [];
@@ -101,13 +105,14 @@ class Keeper {
     this.nowVoices = voicesOf(after, seq).flat();
     this.now = new Map(this.nowVoices.map((v) => [v.clip.id, v]));
     this.known = new Set(old.tracks.flatMap((t) => t.clips.map((c) => c.id)));
+    this.spoke = new Set(this.voices.map((v) => v.clip.id));
     for (const was of this.voices) {
       const now = this.now.get(was.clip.id);
       if (now && !sameTiming(was.clip, now.clip)) this.changed.push({ was, now });
     }
     const main = along ? mainTrack(seq) : undefined;
     this.film = main ? footageOf(old, main.clips, !seq.closedUp) : null;
-    this.needed = this.film !== null || this.changed.length > 0 || this.voices.some((v) => !this.now.has(v.clip.id)) || this.nowVoices.some((v) => !this.known.has(v.clip.id));
+    this.needed = this.film !== null || this.changed.length > 0 || this.voices.some((v) => !this.now.has(v.clip.id)) || this.nowVoices.some((v) => !this.spoke.has(v.clip.id));
   }
 
   private originOf(assetId: string): string {
@@ -263,7 +268,7 @@ class Keeper {
     }
     for (const now of added ? this.nowVoices : []) {
       const [heard, on] = [transcripts[now.clip.assetId ?? '']?.words, this.shownOn.get(now.of)];
-      if (!heard || !on || !now.heard || this.known.has(now.clip.id)) continue;
+      if (!heard || !on || !now.heard || this.spoke.has(now.clip.id)) continue;
       // The second half of a clip that was cut in two says what the whole one said before, and that has its captions.
       const lost = this.voices.filter((v) => v.of === now.of && !this.stillSays(v));
       const words = readNew(now.clip).filter(({ index }) => !lost.some((v) => {

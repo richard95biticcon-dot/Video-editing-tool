@@ -1,5 +1,5 @@
 /** Cutting a finished video down to a set length: what it is made of, and what is left when some of it goes. */
-import { allClips, beatFrames, cardTexts, clipEnd, exactFps, mainTrack, mergeRanges, offBeat, secondAt, sentences, sequenceDuration, subtractRanges, timelineWords, visibleTracks, type Project, type Range, type Sequence, type Transcripts } from '@cutroom/core';
+import { allClips, beatFrames, cardTexts, clipEnd, countWords, exactFps, mainTrack, mergeRanges, offBeat, secondAt, sentences, sequenceDuration, subtractRanges, timelineWords, visibleTracks, type Project, type Range, type Sequence, type Transcripts } from '@cutroom/core';
 import type { BeatRole } from '@cutroom/core/marketing';
 
 /** A line somebody says, or a stretch in which nobody speaks. Times are seconds on the timeline. */
@@ -110,7 +110,7 @@ function weight(part: Part, i: number, all: Part[]): number {
   const asks = (part.said || part.titled) && ASKS.test(part.text);
   if (i === all.length - 1) return asks || !part.said ? 92 : 58;
   if (!part.said && livesFromShots(all)) return 45 + (asks ? 18 : 0) + (part.titled ? 6 : 0);
-  const words = part.text.split(/\s+/).length;
+  const words = countWords(part.text);
   return 40 + (asks ? 18 : 0) + (/\d/.test(part.text) ? 12 : 0) + (/\byou(r|'re)?\b/i.test(part.text) ? 5 : 0) + (part.said ? 0 : -14)
     + (words >= 5 && words <= 20 ? 5 : words < 4 ? -14 : 0) + (LEANS.test(part.text) ? -9 : 0);
 }

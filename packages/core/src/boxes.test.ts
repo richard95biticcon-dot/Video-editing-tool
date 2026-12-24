@@ -17,6 +17,16 @@ it('gives a turned box the room it takes upright', () => {
   expect(upright(box(0, 0, -100, 100, 45)).width).toBeCloseTo(141.4, 1);
 });
 
+it('breaks a name without spaces between its words, as it is drawn', () => {
+  const title = (text: string, size: number, font = 'Montserrat') => ({ text, width: 0.8, room: { size, height: 0.3 }, style: { ...DEFAULT_TEXT_STYLE, font, size } });
+  const frame = { width: 1080, height: 1920 };
+  const pan = title('哈尔登不粘煎锅二十八厘米适用于电磁炉燃气灶和陶瓷炉', 92);
+  expect(wordsFit(pan, frame)).toBe(true);
+  expect(sizeInRoom(pan, frame)).toBe(92);
+  // The letters come from a font of the computer, so a narrow font makes them no narrower. Eight of them go on a line.
+  for (const font of ['Montserrat', 'Bebas Neue']) expect(Math.round(titleSize({ text: { ...pan, style: { ...pan.style, font } } }, frame).height / (92 * pan.style.lineHeight)), font).toBe(4);
+});
+
 it('takes narrow letters for narrow and wide ones for wide', () => {
   // What a browser measures in Montserrat Bold, at a size of 1.
   const measured = { 'Knives for people who cook': 14.5, 'Your brand': 5.76, 'halden.example': 8.37, 'SAVE 30% TODAY': 9.14, illicit: 2.53, women: 3.95, 'Three things that changed': 13.99 };

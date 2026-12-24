@@ -2,7 +2,7 @@
  * Decides where every word of a title or caption goes. Works in reference pixels and measures at one fixed size, so
  * lines break in the same places in a small preview and in a 4K export.
  */
-import type { TextStyle } from '@cutroom/core';
+import { UNSPACED, withoutSpaces, type TextStyle } from '@cutroom/core';
 import { cssFont } from './fonts';
 
 /** Part of a word in one colour. */
@@ -66,15 +66,9 @@ export function prepare(ctx: OffscreenCanvasRenderingContext2D, style: TextStyle
   ctx.textBaseline = 'alphabetic';
 }
 
-const segments = (text: string, by: 'grapheme' | 'word'): string[] => [...new Intl.Segmenter(undefined, { granularity: by }).segment(text)].map((s) => s.segment);
-export const letters = (text: string): string[] => segments(text, 'grapheme');
+export const letters = (text: string): string[] => [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)].map((s) => s.segment);
 
-/** Scripts written without spaces between words. */
-const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}]/u;
 const RIGHT_TO_LEFT = /[\p{Script=Hebrew}\p{Script=Arabic}]/u;
-
-/** Whether two words that follow each other are set with a space between them. */
-export const spaced = (before: string, after: string): boolean => !(UNSPACED.test(before.slice(-1)) && UNSPACED.test(after.slice(0, 1)));
 
 /** *Stars* around words mark the accent. A star on its own, as in "5* hotel" or "*Terms apply", is just a star. */
 export function tokenize(text: string, uppercase: boolean): Token[] {
@@ -103,7 +97,7 @@ export function tokenize(text: string, uppercase: boolean): Token[] {
       open = null;
       gap = true;
     } else if (UNSPACED.test(part)) {
-      for (const word of segments(part, 'word')) {
+      for (const word of withoutSpaces(part)) {
         // Closing punctuation must not start a line.
         if (/[\p{L}\p{N}]/u.test(word)) open = null;
         add(word);

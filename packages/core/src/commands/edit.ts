@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { canReplace, isFootage, isReplaceable, soundsOf, soundWithin, spareTake } from '../alternates';
 import { backgroundLevel, UNMEASURED } from '../ambience';
 import { heardAs, isMixed, joinVoices, keepLevel, turned } from '../balance';
-import { follow, goAlong, isKeptClosed, mainTrack, nearestCut, reorder } from '../closed';
+import { follow, goAlong, holdsBack, isKeptClosed, mainTrack, nearestCut, reorder } from '../closed';
 import { makeClip, makeSequence, makeTrack } from '../defaults';
 import { sharedEdges } from '../edges';
 import { clipAtFrame } from '../evaluate';
@@ -406,7 +406,14 @@ export function cutTime(ctx: CommandContext, ranges: { start: number; end: numbe
     else merged.push([...r]);
   }
   if (!merged.length) throw new CommandError('None of the ranges has any length.', 'Each range needs end greater than start by at least one frame.');
-  const tracks = ctx.editableTracks().filter((t) => includeMusic || t.role !== 'music');
+  const moves = (t: Track) => includeMusic || t.role !== 'music';
+  const tracks = ctx.editableTracks().filter(moves);
+  const from = merged[0]![0];
+  const held = close && holdsBack(ctx.project, ctx.seq, from, ctx.transcripts, (t) => ctx.canEdit(t));
+  if (held) ctx.assertEditable(held);
+  const isConcerned = (c: Clip) => (close ? clipEnd(c) > from : merged.some(([start, end]) => c.start < end && clipEnd(c) > start));
+  const stays = ctx.seq.tracks.filter((t) => moves(t) && !ctx.canEdit(t) && t.clips.some(isConcerned)).map((t) => `"${t.name}"`);
+  if (stays.length) ctx.note(`${stays.join(' and ')} ${stays.length > 1 ? 'are' : 'is'} locked${ctx.actor === 'ai' ? ' or protected from AI edits' : ''}, so everything there stays as it was.`);
   if (close) {
     const putBack = holdHeadline(ctx, merged);
     extractRanges(tracks, merged, ctx.fps, ctx.clipId);

@@ -149,6 +149,17 @@ describe('captions', () => {
     expect(pages(e)).toEqual(before);
   });
 
+  it('go while their shot runs backwards, and are there again when it is turned round once more', () => {
+    const { e, ids } = speech();
+    const before = pages(e);
+    const second = before.slice(4, 8);
+    e.run('set_speed', { clipId: ids[1], reversed: true });
+    expect(pages(e)).toEqual(before.filter((page) => !second.includes(page)));
+    expect(wrong(e)).toEqual([]);
+    e.run('set_speed', { clipId: ids[1], reversed: false });
+    expect(pages(e)).toEqual(before);
+  });
+
   it('do not appear over a shot that speaks without them', () => {
     const { e, ids } = speech();
     e.run('delete_clips', { clipIds: captions(e).filter((c) => c.start >= 540).map((c) => c.id) });

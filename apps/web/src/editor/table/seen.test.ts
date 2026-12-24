@@ -65,6 +65,20 @@ describe('columns that a pattern shows already', () => {
     expect(seen(['Halden 24', 'Only €45'], [], table, 'Halden 24')).toEqual({ row: null, texts: { 0: '{Product}', 1: 'Only {Price}' }, pictures: {} });
   });
 
+  it('are never what one saves, what has to be ordered or what something else costs', () => {
+    const pan = ['Halden 24', 'Save €10 today', 'Free delivery over €50'];
+    expect(seen(pan)?.texts).toEqual({ 0: '{Product}' });
+    expect(seen(pan, [], table, 'Other')?.texts).toEqual({ 0: '{Product}' });
+    // The row costs as much as one saves on another day.
+    expect(seen(['Halden 24', 'Save €39 on a set', 'Now €39'])?.texts).toEqual({ 0: '{Product}', 2: 'Now {Price}' });
+    // The price beside them is still found, and what was taken for it is told.
+    const found = columnsSeen(lines('Fig candle', 'Now €28', 'Free delivery over €50'), [], table, assets, { product: 'Fig candle' });
+    expect(found).toMatchObject({ row: null, texts: new Map([['0', '{Product}'], ['1', 'Now {Price}']]), guessed: { value: '€28', text: 'Now €28', column: 'Price' } });
+    // The row of this product says what it costs, so a sentence with another amount is about another thing.
+    expect(seen(['Halden 24', 'The lid with a wooden knob costs €12'])?.texts).toEqual({ 0: '{Product}' });
+    expect(columnsSeen(lines('Halden 24', 'Only €39'), [], table, assets)?.guessed).toBeUndefined();
+  });
+
   it('take the blanks that are left in a ready ad, by their own name or by what they are about', () => {
     const ready = ['[Product]', '[Price]', '[Product]', '[Line]!', '[Until Sunday]'];
     expect(seen(ready, ['front.jpg', 'logo.png'])).toEqual({ row: null, texts: { 0: '{Product}', 1: '{Price}', 2: '{Product}', 3: '{Line}!' }, pictures: { 'front.jpg': 'Photo' } });

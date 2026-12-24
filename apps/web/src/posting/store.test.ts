@@ -8,7 +8,7 @@ vi.hoisted(() => {
 vi.mock('../lib/events', () => ({ onServerEvent() {}, tellServer() {}, connect() {} }));
 
 const { getProject, getSequence, run, undo, useProjectStore } = await import('../state/project');
-const { closePosting, openPosting, openPostingFor, placesFor, usePosting } = await import('./store');
+const { closePosting, openPosting, openPostingFor, placesFor, shownPlaces, usePosting } = await import('./store');
 const { addChapters, chaptersToAdd } = await import('./writing');
 const { PLACES } = await import('./drafts');
 
@@ -33,6 +33,18 @@ it('opens the texts at the place that asked for one, and gives the video a text 
   expect(usePosting.getState()).toEqual({ sequenceId: id, place: null });
   undo();
   expect(asAd()).toBe(true);
+});
+
+it('shows the place it was opened for, also when nobody has chosen that', () => {
+  run('set_sequence', { runsAs: 'post' });
+  const shown = (openedFor: string | null) => {
+    const { places, others, guest } = shownPlaces(getProject(), getSequence(), { posts: ['tiktok', 'youtube'] }, openedFor);
+    expect(places.length + others.length).toBe(PLACES.length);
+    return [places.map((p) => p.id), guest];
+  };
+  expect(shown(null)).toEqual([['tiktok', 'youtube'], null]);
+  expect(shown('linkedin')).toEqual([['tiktok', 'youtube', 'linkedin'], 'linkedin']);
+  expect(shown('youtube')).toEqual([['tiktok', 'youtube'], null]);
 });
 
 it('offers the chapters for the show notes of a podcast until they stand there, and for nothing where a list says nothing', () => {

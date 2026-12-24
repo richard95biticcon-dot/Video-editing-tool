@@ -1,6 +1,6 @@
 /** A caption written by hand: for a line that nobody wrote down, or where nobody speaks. */
 import { z } from 'zod';
-import { fillCaption, readingTime } from '../captions';
+import { readingTime, rewordCaption } from '../captions';
 import { seatCaptions } from '../captionSeat';
 import { makeClip } from '../defaults';
 import { framesToSeconds } from '../time';
@@ -37,13 +37,12 @@ export const captionByHandCommands = [
       const followed = track.clips.some((c) => c.start > start);
       const room = captionRoom(ctx, track, start);
       if (room < ctx.frames(ROOM)) throw new CommandError(`${followed ? 'The next caption comes' : 'The video ends'} right after ${ctx.at(start)}, so nobody could read this one.`, 'Go to a moment with more room.');
-      const words = text.split(/\s+/);
-      const wanted = ctx.frames(duration ?? readingTime(words.length));
+      const wanted = ctx.frames(duration ?? readingTime(text));
       const length = Math.min(wanted, room);
       if (duration !== undefined && length < wanted) ctx.note(`It ends at ${ctx.at(start + length)}, ${followed ? 'where the next caption begins' : 'with the video'}.`);
       const clip = makeClip('caption', {
         id: ctx.clipId(), name: text, start, duration: length, origin: ctx.actor,
-        caption: { words: fillCaption(words.map((word) => ({ text: word, start: 0, end: 0 })), framesToSeconds(length, ctx.fps)), style: {}, byHand: true },
+        caption: { words: rewordCaption([], text, framesToSeconds(length, ctx.fps)), style: {}, byHand: true },
       });
       insertClip(track, clip);
       seatCaptions(ctx.project, ctx.seq);

@@ -4,7 +4,7 @@ import { makeAsset, makeClip, makeProject, makeSequence } from './defaults';
 import { Editor } from './commands/testing';
 import { scenesOf, speakers } from './floor';
 import { reframe } from './reframe';
-import { areaFor, captionHeight, keepSafe, runsAsAd, safeArea, type SafeArea } from './safe';
+import { areaFor, areaOn, captionHeight, isWithin, keepSafe, runsAsAd, safeArea, type SafeArea } from './safe';
 import { clipEnd } from './timeline';
 import { audibleClips, correctedWords, lineFrom, respell, snapToSentences, timelineWords, withReaction, withSpelling, wordFinder } from './transcripts';
 import type { ClipCandidate, FaceBox, TranscriptWord } from './types';
@@ -145,6 +145,20 @@ describe('safe areas', () => {
     expect(safeArea({ ...seq, height: 1350 }, ['meta'], true)!.placements).toEqual([]);
     // Nothing lies over a wide video while it plays.
     expect(safeArea({ ...seq, width: 1920, height: 1080 }, ['youtube'], true)).toEqual({ top: 0.05, bottom: 0.05, left: 0.05, right: 0.05, placements: [] });
+  });
+  it('keeps clear of another platform as well, once a video goes there', () => {
+    const [usual, also] = [['instagram', 'tiktok', 'youtube'], { ...seq, clearOf: ['meta'] }];
+    const [before, after, meta] = [safeArea(seq, usual, true)!, safeArea(also, usual, true)!, areaOn(seq, 'meta', true)!];
+    expect(meta).toEqual(safeArea(seq, ['meta']));
+    expect(isWithin(before, meta)).toBe(false);
+    expect(isWithin(after, meta) && isWithin(after, before)).toBe(true);
+    expect(after.placements).toEqual([...before.placements, ...meta.placements]);
+    // Also where one place was chosen, and where no app covers a post.
+    expect(safeArea({ ...also, placement: 'meta-stories' }, usual)!.bottom).toBeCloseTo(384 / 1920);
+    expect(safeArea({ ...also, placement: 'tiktok-spark' }, usual, true)!.bottom).toBeCloseTo(672 / 1920);
+    expect(safeArea({ ...seq, clearOf: ['snapchat'], width: 1920, height: 1080 }, usual, true)!.top).toBe(0.05);
+    // A place that was chosen on one platform says nothing about another.
+    expect(areaOn({ ...seq, placement: 'tiktok-spark' }, 'meta', true)).toEqual(meta);
   });
   it('knows an ad from a post', () => {
     const [ads, clips] = [makeProject('Ads', 'ad'), makeProject('Clips', 'clip')];

@@ -109,6 +109,15 @@ describe('find_numbers', () => {
   });
 });
 
+describe('sign_off', () => {
+  it('names what closes the video, also when that is left to the app', () => {
+    expect([titleOf('sign_off', { way: 'calm' }), titleOf('sign_off', { way: 'calm', arrives: 'cover' })]).toEqual([expect.stringMatching(/^Ending with the logo: /), expect.stringMatching(/^Ending with the cover: /)]);
+    run('add_assets', { assets: [makeAsset({ id: 'ast_cover', kind: 'image', name: 'cover.png', width: 1400, height: 1400 })], bins: [] });
+    run('set_brand', { show: { name: 'Night Shift', by: 'Mara', artAssetId: 'ast_cover' } });
+    expect(titleOf('sign_off', { way: 'calm' })).toMatch(/^Ending with the cover: /);
+  });
+});
+
 describe('when to look at what builds itself up', () => {
   it('waits until everything of a stage has arrived', () => {
     expect(stagesOf([0, 5], 5)).toEqual([0.3, 4.7]);

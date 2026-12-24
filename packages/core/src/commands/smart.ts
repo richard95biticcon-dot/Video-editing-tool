@@ -10,7 +10,7 @@ import { clipEnd, handles, sourceTimeAt, splitClip, trimHead, trimTail } from '.
 import { makeTransition } from '../transitions';
 import { audibleClips, clipsHeard, fillerRanges, mergeRanges, pausesOn, sentences, timelineWords, withPause } from '../transcripts';
 import type { Clip, Track } from '../types';
-import { command, CommandError, inSteps, type CommandContext } from './define';
+import { command, CommandError, editableBy, inSteps, type CommandContext } from './define';
 import { cutTime } from './edit';
 
 /** Shots of somebody who talks: films with their own sound, and cameras whose sound comes from a recorder that is tied to them. */
@@ -121,8 +121,13 @@ export const smartCommands = [
     steps(step, { words, everywhere }) {
       if (!everywhere) return step.edit((ctx) => cutSaid(ctx, words));
       const open = step.project.activeSequenceId;
-      const found = saidOn(step.project, words, step.transcripts).sort((a, b) => +(b.seq.id === open) - +(a.seq.id === open));
-      if (!found.length) throw new CommandError('Those words are not on any timeline.', 'They were cut out before.');
+      const all = saidOn(step.project, words, step.transcripts, editableBy(step.actor)).sort((a, b) => +(b.seq.id === open) - +(a.seq.id === open));
+      if (!all.length) throw new CommandError('Those words are not on any timeline.', 'They were cut out before.');
+      const found = all.filter((place) => !place.held);
+      const kept = all.flatMap(({ seq, held }) => (held ? `"${seq.name}"` : []));
+      const locked = step.actor === 'ai' ? 'locked or protected from AI edits' : 'locked';
+      if (!found.length) throw new CommandError(`They are said on tracks that are ${locked}.`, `Unlock "${all[0]!.held!}"${kept.length > 1 ? ' and the tracks like it' : ''} in ${kept.slice(0, 5).join(', ')} first.`);
+      if (kept.length) step.notes.push(`Still said in ${kept.length > 5 ? `${kept.length} videos` : kept.join(' and ')}, on a track that is ${locked}.`);
       const cuts = found.map((place) => step.edit((ctx) => {
         ctx.project.activeSequenceId = place.seq.id;
         return { sequenceId: place.seq.id, name: place.seq.name, ...cutSaid(ctx, place.words) };

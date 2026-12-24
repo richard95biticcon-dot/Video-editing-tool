@@ -104,6 +104,9 @@ it('counts what is said, not what is written', () => {
   expect(spokenWords('It costs $79')).toBe(5);
   expect(spokenWords('2,140 reviews')).toBe(6);
   expect(secondsToSay('One two three. Four five six.')).toBe(2.2);
+  // Where no spaces stand between words, the signs are counted, and a number among them is said as well.
+  expect([spokenWords('这款煎锅用了三年依然不粘'), spokenWords('只要10秒钟就能擦干净')]).toEqual([6, 7]);
+  expect(secondsToSay('这款煎锅不粘。用了三年。')).toBe(1.9);
 });
 
 it('builds -ing forms', () => {

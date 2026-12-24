@@ -3,9 +3,11 @@
  * back a sentence takes it back in all of them.
  */
 import type { Transcripts } from './commands/define';
+import { holdsBack } from './closed';
 import { common, essence } from './takes';
+import { exactFps } from './time';
 import { audibleClips, clipReader, type TimelineWord } from './transcripts';
-import type { Project, Sequence } from './types';
+import type { Project, Sequence, Track } from './types';
 
 /** Words of a recording by their numbers in its transcript, the last one included. */
 export interface Said {
@@ -18,6 +20,8 @@ export interface SaidOn {
   seq: Sequence;
   /** These, or the same line out of another recording or another take. */
   words: Said[];
+  /** The name of the track on account of which they cannot be cut out there. */
+  held?: string;
 }
 
 /** Shorter lines, such as "Yes, I do.", are said more than once and mean something else each time. */
@@ -51,7 +55,7 @@ function stretches(assetId: string, numbers: ReadonlySet<number>): Said[] {
 }
 
 /** The timelines on which these words can be heard. */
-export function saidOn(project: Project, said: readonly Said[], transcripts: Transcripts): SaidOn[] {
+export function saidOn(project: Project, said: readonly Said[], transcripts: Transcripts, canEdit = (track: Track): boolean => !track.locked): SaidOn[] {
   const line = said.length === 1 ? essence((transcripts[said[0]!.assetId]?.words ?? []).slice(said[0]!.from, said[0]!.to + 1)) : [];
   // One for each frame rate, because a long transcript takes a moment to be looked through.
   const readers = new Map<number, ReturnType<typeof clipReader>>();
@@ -61,9 +65,15 @@ export function saidOn(project: Project, said: readonly Said[], transcripts: Tra
     const read = readers.get(seq.fps)!;
     const words = audibleClips(project, seq).flatMap(({ clip }) => read(clip)).sort((a, b) => a.start - b.start);
     const found = new Map<string, Set<number>>();
-    const add = ({ assetId, index }: TimelineWord) => found.set(assetId, (found.get(assetId) ?? new Set()).add(index));
+    let first = Infinity;
+    const add = ({ assetId, index, start }: TimelineWord) => {
+      found.set(assetId, (found.get(assetId) ?? new Set()).add(index));
+      first = Math.min(first, start);
+    };
     for (const word of words) if (said.some((s) => s.assetId === word.assetId && word.index >= s.from && word.index <= s.to)) add(word);
     if (line.length >= LEAST) for (const { from, to } of placesOf(line, words.flatMap((w, at) => essence([w]).map((text) => ({ text, at }))))) words.slice(from, to + 1).forEach(add);
-    return found.size ? [{ seq, words: [...found].flatMap(([assetId, numbers]) => stretches(assetId, numbers)) }] : [];
+    if (!found.size) return [];
+    const held = holdsBack(project, seq, Math.floor(first * exactFps(seq.fps)), transcripts, canEdit);
+    return [{ seq, words: [...found].flatMap(([assetId, numbers]) => stretches(assetId, numbers)), ...(held && { held: held.name }) }];
   });
 }

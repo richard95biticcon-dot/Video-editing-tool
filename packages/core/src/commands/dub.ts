@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { volumeOf } from '../balance';
 import { hasResults } from '../built';
 import { busesOf, busOf } from '../buses';
-import { retimeWords, withoutSpaces } from '../captions';
+import { retimeWords } from '../captions';
 import { makeClip } from '../defaults';
 import { languageName, linesToDub, paceFor, spokenLines } from '../dub';
 import { putAgain } from '../putByHand';
@@ -73,7 +73,7 @@ function forgetMouths(ctx: CommandContext, voice: Asset, jobIds: readonly string
 }
 
 /** The text of a line as words spread over the time in which the original is said. */
-const spread = (text: string, start: number, end: number): TranscriptWord[] => retimeWords([{ text: '', start, end }], text.split(/\s+/).flatMap(withoutSpaces).join(' '));
+const spread = (text: string, start: number, end: number): TranscriptWord[] => retimeWords([{ text: '', start, end }], text);
 
 /** The translation whose place a new one takes. It has to be one of the same video into the same language, and nobody may have paid to show it. */
 function olderOne(ctx: CommandContext, source: Sequence, language: string, id: string): Sequence {

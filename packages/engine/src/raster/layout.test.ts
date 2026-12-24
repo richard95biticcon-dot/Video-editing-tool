@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { breakLines, spaced, tokenize } from './layout';
+import { breakLines, tokenize } from './layout';
 
 /** "word" or "[word]" when it is in the accent colour, with "/" where a new line is forced. */
 const read = (text: string, uppercase = false) => tokenize(text, uppercase).map((t) => (t.breaks ? '/' : '') + t.pieces.map((p) => (p.accent ? `[${p.text}]` : p.text)).join('')).join(' ');
@@ -33,7 +33,6 @@ describe('tokenize', () => {
     expect(words.length).toBeGreaterThan(2);
     expect(words.every((w) => !w.gap)).toBe(true);
     expect(words[words.length - 1]!.pieces.map((p) => p.text).join('')).not.toBe('。');
-    expect([spaced('hello', 'you'), spaced('朝', 'の'), spaced('朝', 'serum')]).toEqual([true, false, true]);
   });
 });
 

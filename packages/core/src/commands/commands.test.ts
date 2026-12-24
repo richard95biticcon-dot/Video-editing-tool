@@ -549,7 +549,9 @@ describe('safety', () => {
     e.run('set_track', { trackId: e.track('main').id, aiLocked: true });
     expect(() => e.run('delete_clips', { clipIds: [a.clipId] }, { actor: 'ai' })).toThrow(/protected from AI/);
     expect(() => e.run('set_track', { trackId: e.track('main').id, aiLocked: false }, { actor: 'ai' })).toThrow(/protected/);
-    e.run('delete_ranges', { ranges: [{ start: 0, end: 1 }] }, { actor: 'ai' });
+    expect(() => e.run('delete_ranges', { ranges: [{ start: 0, end: 1 }] }, { actor: 'ai' })).toThrow(/protected from AI/);
+    e.run('delete_ranges', { ranges: [{ start: 0, end: 1 }], close: false }, { actor: 'ai' });
+    expect(e.lastNotes).toEqual(['"Main" is locked or protected from AI edits, so everything there stays as it was.']);
     expect(e.layout('main')).toEqual([[0, 120]]);
     e.run('delete_clips', { clipIds: [a.clipId] });
     expect(e.layout('main')).toEqual([]);

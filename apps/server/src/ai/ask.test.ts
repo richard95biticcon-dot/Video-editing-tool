@@ -97,6 +97,9 @@ describe('a request', () => {
     expect(await say({ inputs: { audio: 'voice' }, params: { from: 3, to: 9 } })).toBeCloseTo((6 / 60) * 3);
     expect(await say({ inputs: { audio: 'voice' } })).toBeCloseTo((12 / 60) * 3);
     expect(await say({ prompt: 'It never sticks, not even eggs.' })).toBeGreaterThan(0);
+    // One sentence costs about the same in a language that leaves no spaces between its words.
+    const [english, chinese] = [await say({ prompt: 'This pan needs no oil and still looks new after ten years of eggs every morning.' }), await say({ prompt: '这款煎锅无需放油，每天早上煎鸡蛋，用了十年看起来依然像新的一样。' })];
+    expect(chinese! / english!).toBeCloseTo(1, 0);
   });
 
   it.each<[string, object, number]>([

@@ -32,6 +32,7 @@ import { exactFps } from '../time';
 import { clipEnd, findClip, sequenceDuration } from '../timeline';
 import { audibleClips, speakingSeconds } from '../transcripts';
 import type { AdHook, AdScript, Asset, CardContent, Clip, ClipRecipe, ScriptBeat, Sequence } from '../types';
+import { withoutSpaces } from '../unspaced';
 import { freeName, nextVersion } from '../versions';
 import { changeBed, layMusic } from './bed';
 import { brandStyle } from './brandStyle';
@@ -239,7 +240,7 @@ interface Unheard {
 
 /** The words of such a line at the times at which they are about said. */
 function aboutWhen({ text, ...span }: Unheard): SpokenWord[] {
-  const texts = text.split(/\s+/).filter(Boolean);
+  const texts = text.split(/\s+/).filter(Boolean).flatMap(withoutSpaces);
   return wordTimes(texts, span).map((time, i) => ({ text: texts[i]!, ...time }));
 }
 

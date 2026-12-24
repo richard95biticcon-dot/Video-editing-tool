@@ -1,4 +1,4 @@
-import type { Presenter, Voice } from '@cutroom/core';
+import { countWords, type Presenter, type Voice } from '@cutroom/core';
 import { ServerError, type PreparedFile } from '../../contracts';
 import { parse, vendorUrl, type VendorHttp } from '../http';
 import { LANGUAGE, NOTHING, RANGE, amount, aspect, flag, languageOf, line, oneOf, resolution, type Ask, type Made, type Model, type Task, type Vendor } from '../model';
@@ -240,7 +240,7 @@ export const heygen: Vendor = {
       about: 'One of HeyGen’s ready-made presenters reads your script, no photo needed. Give it a voiceover instead of a text to use another voice.',
       params: [line('avatarId', 'Presenter', '', 'Id of a presenter from your HeyGen account or its public list.'), line('voiceId', 'Voice', '', 'Id of a HeyGen voice. Empty means the presenter’s own.'), aspect('9:16', SHAPES), resolution('1080p', ['1080p', '2k']), flag('calm', 'Calmer gestures', false), ...RANGE],
       price: { unit: 'minute', usd: 3, note: 'at 1080p; presenters made for the older Avatar IV cost $4.83' }, rate: perMinute('heygen-avatar-6-turbo'), limits: { prompt: 5000, length: SCENE },
-      units: ({ prompt, inputs, length }) => (inputs.audio ? length / 60 : prompt.split(/\s+/).length / WORDS_PER_MINUTE),
+      units: ({ prompt, inputs, length }) => (inputs.audio ? length / 60 : countWords(prompt) / WORDS_PER_MINUTE),
       check({ prompt, params, inputs }) {
         if (!params.avatarId) throw new ServerError('invalid', 'No presenter was picked.', 'Pick one of HeyGen’s presenters first.', 422);
         if (!prompt && !inputs.audio) throw new ServerError('invalid', 'There is nothing to say.', 'Write a script or pick a voiceover.', 422);

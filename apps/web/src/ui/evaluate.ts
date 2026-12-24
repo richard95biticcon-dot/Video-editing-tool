@@ -27,3 +27,9 @@ export function evaluate(text: string): number | null {
   const value = sum();
   return i >= tokens.length && Number.isFinite(value) ? value : null;
 }
+
+/** What the arrow keys and a drag count from. Where several things disagree there is no number to go by, until somebody has typed one. */
+export function countFrom(value: number | null, typed: string | null, scale = 1): number | null {
+  const own = value === null && typed ? evaluate(typed) : null;
+  return own === null ? value : own / scale;
+}

@@ -3,13 +3,14 @@
  * on in a player wants whole lines that stay for long enough to be read, so the same words are laid out again, the way subtitlers do it.
  */
 import { coveredWords, shownWords } from './bleep';
-import { breakCost, ENDS_SENTENCE, untangled, UNSPACED, type Said } from './captions';
+import { breakCost, ENDS_SENTENCE, untangled, type Said } from './captions';
 import type { Transcripts } from './commands/define';
 import type { Cue } from './subtitles';
 import { exactFps } from './time';
 import { clipEnd, sequenceDuration, sourceSpan } from './timeline';
 import { audibleClips, timelineWords, type Range } from './transcripts';
 import type { Clip, Project, Sequence } from './types';
+import { lengthInLetters, spaced } from './unspaced';
 import { partWell } from './util';
 
 /** Letters in a line. There are two lines at the most. */
@@ -23,13 +24,9 @@ const [HOLD, GAP, STILL] = [0.3, 0.08, 0.5];
 /** Seconds. Words that begin this much before others are over are said at the same time. */
 const AT_ONCE = 0.15;
 
-/** Scripts without spaces, with the signs between their words. Those of East Asia are twice as wide as other letters. */
-const TIGHT = new RegExp(`${UNSPACED.source}|[\u3000-\u303f\uff00-\uffef]`);
-const WIDE = /[\u3000-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef]/g;
-const widthOf = (text: string): number => text.length + (text.match(WIDE)?.length ?? 0);
 const written = (words: readonly Said[]): string => words.reduce((line, { text }) => {
   const next = text.trim();
-  return line + (line && next && !(TIGHT.test(line.at(-1)!) && TIGHT.test(next[0]!)) ? ' ' : '') + next;
+  return line + (line && next && spaced(line, next) ? ' ' : '') + next;
 }, '');
 
 /** The words in one line or two, or null when they do not fit. Two people get a line each. */
@@ -37,14 +34,14 @@ function set(words: readonly Said[]): string | null {
   const turn = words.findIndex((w, i) => i > 0 && w.speaker !== words[i - 1]!.speaker);
   if (turn > 0) {
     const lines = [words.slice(0, turn), words.slice(turn)].map((part) => `- ${written(part)}`);
-    return words.slice(turn).every((w) => w.speaker === words[turn]!.speaker) && lines.every((l) => widthOf(l) <= LINE) ? lines.join('\n') : null;
+    return words.slice(turn).every((w) => w.speaker === words[turn]!.speaker) && lines.every((l) => lengthInLetters(l) <= LINE) ? lines.join('\n') : null;
   }
   const whole = written(words);
-  if (widthOf(whole) <= LINE || words.length === 1) return whole;
+  if (lengthInLetters(whole) <= LINE || words.length === 1) return whole;
   let best: { lines: string[]; price: number } | null = null;
   for (let at = 1; at < words.length; at++) {
     const lines = [written(words.slice(0, at)), written(words.slice(at))];
-    const [first, second] = lines.map(widthOf) as [number, number];
+    const [first, second] = lines.map(lengthInLetters) as [number, number];
     if (first > LINE || second > LINE) continue;
     // Two lines of about one length are read at a glance, and the lower one may be the longer one.
     const price = breakCost(words[at - 1]!, words[at]!) + (Math.abs(first - second) / LINE) * 2 + (first > second ? 0.2 : 0);
@@ -56,7 +53,7 @@ function set(words: readonly Said[]): string | null {
 /** What speaks against these words as one subtitle that has `room` seconds until the next one. */
 function priceOf(words: readonly Said[], text: string, room: number): number {
   const shown = Math.min(room - GAP, LONGEST);
-  const hurried = Math.max(0, widthOf(text) / Math.max(shown, 0.1) - PACE);
+  const hurried = Math.max(0, lengthInLetters(text) / Math.max(shown, 0.1) - PACE);
   return words.reduce((sum, word, i) => {
     const before = words[i - 1];
     if (!before) return sum;
@@ -87,7 +84,7 @@ export function subtitleLines(words: readonly Said[], until = Infinity): Cue[] {
     const next = pages[i + 1]?.[0]!.start;
     // One that comes too quickly after another waits for a moment.
     const start = Math.max(free, page[0]!.start);
-    const wanted = Math.min(start + LONGEST, Math.max(over + HOLD, start + SHORTEST, start + widthOf(text) / PACE));
+    const wanted = Math.min(start + LONGEST, Math.max(over + HOLD, start + SHORTEST, start + lengthInLetters(text) / PACE));
     const limit = next === undefined ? until : Math.max(roomUntil(over, next) - GAP, start + SHORTEST);
     const end = limit - wanted < STILL && limit - start <= LONGEST ? limit : Math.min(wanted, limit);
     free = end + GAP;
@@ -110,7 +107,7 @@ const LINES = 24;
 /** Captions that came out of a file, or that somebody wrote as lines, stay divided as they are. Pages of a few words that follow a voice do not. */
 function areLines(clips: readonly Clip[]): boolean {
   if (clips.some((c) => c.caption!.words.some((w) => w.ref))) return false;
-  const lengths = clips.map((c) => widthOf(written(c.caption!.words))).sort((a, b) => a - b);
+  const lengths = clips.map((c) => lengthInLetters(written(c.caption!.words))).sort((a, b) => a - b);
   return lengths[lengths.length >> 1]! >= LINES;
 }
 

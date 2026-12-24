@@ -126,7 +126,7 @@ It looks designed when what belongs together shares an edge (pin "left" or "top-
       duration: z.number().min(1.5).max(15).default(3).describe('Seconds. It stays longer when a voice goes on over it.'),
     }),
     changes: true,
-    title: ({ way, arrives }) => `Ending with the ${arrives ?? 'logo'}: ${SIGN_OFFS.find((s) => s.id === way)!.name}`,
+    title: ({ way, arrives = arrivalFor(getProject(), getSequence()) }) => `Ending with the ${arrives}: ${SIGN_OFFS.find((s) => s.id === way)!.name}`,
     async run({ arrives = arrivalFor(getProject(), getSequence()), sound, ground, ...rest }, { how, signal }) {
       const parts = await partsFor(rest.way, { arrives, sound, ground });
       const { output, notes } = edit('add_sign_off', { ...rest, arrives, ...parts }, { ...how, strict: true });

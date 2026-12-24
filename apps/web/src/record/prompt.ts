@@ -1,10 +1,12 @@
 /** The words of a prompter: how they are divided into lines, and how far they have moved. Positions in the text are counted in words. */
+import { countWords } from '@cutroom/core';
 
-const count = (line: string): number => line.split(/\s+/).filter(Boolean).length;
+/** Between two sentences. Chinese and Japanese leave no space there. */
+const SENTENCE = /(?<=[.!?…]["'”’)\]]*)\s+(?=["'“‘(\[¿¡]*[\p{Lu}\d])|(?<=[。！？][」』”’）]*)(?![。！？」』”’）])/u;
 
 /** Every sentence and every line break begins a new line, so that the eye finds its place again. */
 export function linesOf(text: string): string[] {
-  const parts = text.split(/\n+/).flatMap((block) => block.split(/(?<=[.!?…]["'”’)\]]*)\s+(?=["'“‘(\[¿¡]*[\p{Lu}\d])/u)).map((part) => part.trim()).filter(Boolean);
+  const parts = text.split(/\n+/).flatMap((block) => block.split(SENTENCE)).map((part) => part.trim()).filter(Boolean);
   const lines: string[] = [];
   for (const part of parts) {
     const before = lines.at(-1);
@@ -18,7 +20,7 @@ export function linesOf(text: string): string[] {
 /** How many words come before each line. The last number is all of them. */
 export function startsOf(lines: string[]): number[] {
   const starts = [0];
-  for (const line of lines) starts.push(starts.at(-1)! + count(line));
+  for (const line of lines) starts.push(starts.at(-1)! + Math.max(1, countWords(line)));
   return starts;
 }
 
@@ -45,4 +47,4 @@ export function step(starts: number[], read: number, by: 1 | -1): number {
 }
 
 /** Seconds it takes to say all of it at so many words a minute. */
-export const secondsToSay = (text: string, pace: number): number => (count(text) / pace) * 60;
+export const secondsToSay = (text: string, pace: number): number => (countWords(text) / pace) * 60;

@@ -281,13 +281,13 @@ function startOf(ctx: CommandContext, follows: string | undefined, preset: strin
 export function reword(ctx: CommandContext, clip: Clip, text: string, heard = true, voiced = voicedCaptions(ctx.project, ctx.seq, ctx.transcripts)): void {
   const caption = clip.caption!;
   // One that was written by hand is as long as its words take to be read, until somebody gives it another length.
-  const usual = (words: number) => Math.min(ctx.frames(readingTime(words)), captionRoom(ctx, ctx.clip(clip.id).track, clip.start));
-  const asLong = caption.byHand && clip.duration === usual(caption.words.length);
+  const usual = (words: string) => Math.min(ctx.frames(readingTime(words)), captionRoom(ctx, ctx.clip(clip.id).track, clip.start));
+  const asLong = caption.byHand && clip.duration === usual(wordsText(caption.words));
   if (!voiced(clip)) {
     if (caption.words.some((w) => w.ref)) caption.byHand = true;
     caption.words = caption.words.map(({ ref: _, moved: __, ...word }) => word);
   } else if (heard) Object.assign(ctx.project.fixes, captionFixes(caption.words, text));
-  if (asLong) clip.duration = usual(text.split(/\s+/).filter(Boolean).length);
+  if (asLong) clip.duration = usual(text);
   caption.words = rewordCaption(caption.words, text, framesToSeconds(clip.duration, ctx.fps));
   clip.name = text;
 }

@@ -28,6 +28,15 @@ it('appears away from where somebody pressed last, and then stays where it is', 
   expect(quietPlace(stack, corner, { x: 900, y: 560 })).toBe(corner);
 });
 
+it('comes back into the window when that has become narrower', () => {
+  vi.stubGlobal('document', { elementFromPoint: () => null, querySelector: () => null });
+  vi.stubGlobal('window', { innerWidth: 1440, innerHeight: 600 });
+  const wide = quietPlace(stack, null);
+  expect(wide.left).toBe(1440 - 16 - 340);
+  vi.stubGlobal('window', { innerWidth: 960, innerHeight: 600 });
+  expect(quietPlace(stack, wide)).toEqual({ left: 960 - 16 - 340, high: false });
+});
+
 it('knows the clips of the timeline by where they are, and asks only about what lies on it', () => {
   vi.stubGlobal('window', { innerWidth: 1000, innerHeight: 600 });
   const asked: number[] = [];

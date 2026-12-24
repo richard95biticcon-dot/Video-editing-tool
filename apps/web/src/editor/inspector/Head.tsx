@@ -5,7 +5,7 @@ import { AudioLines, Blend, Captions, Clapperboard, Eye, EyeOff, Image, MessageS
 import type { ReactNode } from 'react';
 import { Thumb } from '../../kit';
 import { plural } from '../../lib/format';
-import { endLive, getProject, liveEdit, run, useProject, useSequence } from '../../state/project';
+import { activeSequence, beforeLive, endLive, liveEdit, run, useProject, useSequence } from '../../state/project';
 import { askCopilot, useView } from '../../state/view';
 import { IconButton, Input, Menu, NumberField, Tag, type MenuEntry } from '../../ui';
 import type { Meant } from '../pairs';
@@ -105,7 +105,12 @@ function Length({ clips }: { clips: Clip[] }) {
   const fps = useSequence((s) => exactFps(s.fps));
   const frames = lengthOf(clips);
   const title = clips.length < 2 ? 'How long it is there. Type another length.' : endTogether(clips) ? 'They end together. Type how long the longest of them is there.' : 'Type how long each of them is there.';
-  const change = (seconds: number) => liveEdit(`length ${clips.map((c) => c.id).join()}`, lengthEdits(getProject(), clips, seconds, useView.getState().rippleTrim));
+  const change = (seconds: number) => {
+    const key = `length ${clips.map((c) => c.id).join()}`;
+    // One of them may have stopped at its neighbour a moment ago. They are still meant to end together.
+    const project = beforeLive(key);
+    liveEdit(key, lengthEdits(project, clips.flatMap((c) => findClip(activeSequence(project), c.id)?.clip ?? []), seconds, useView.getState().rippleTrim));
+  };
   return (
     <span className={css.length} title={title}>
       <NumberField inline value={frames === null ? null : frames / fps} min={0.02} max={36_000} step={0.1} digits={2} unit="s" label="Length" onChange={change} onDone={endLive} />

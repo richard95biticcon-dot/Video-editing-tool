@@ -2,7 +2,7 @@ import { Pipette, X } from 'lucide-react';
 import { Slider as RSlider } from 'radix-ui';
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { cx } from '../lib/format';
-import { evaluate } from './evaluate';
+import { countFrom, evaluate } from './evaluate';
 import { Popover, Tip } from './overlay';
 import css from './inputs.module.css';
 
@@ -62,16 +62,15 @@ export function NumberField({ value, onChange, onDone, label, min = -Infinity, m
   const drag = (e: ReactPointerEvent) => {
     if (disabled || document.activeElement === input.current || e.button !== 0) return;
     e.preventDefault();
-    const start = value ?? 0;
     const x = e.clientX;
     let moved = false;
     const target = e.currentTarget as HTMLElement;
     target.setPointerCapture(e.pointerId);
     const move = (ev: PointerEvent) => {
       const dx = ev.clientX - x;
-      if (!moved && Math.abs(dx) < 3) return;
+      if (value === null || (!moved && Math.abs(dx) < 3)) return;
       moved = true;
-      emit(start + dx * step * (ev.shiftKey ? 10 : ev.altKey ? 0.1 : 1));
+      emit(value + dx * step * (ev.shiftKey ? 10 : ev.altKey ? 0.1 : 1));
     };
     const up = () => {
       target.removeEventListener('pointermove', move);
@@ -111,9 +110,12 @@ export function NumberField({ value, onChange, onDone, label, min = -Infinity, m
             requestAnimationFrame(() => input.current?.blur());
           } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
             e.preventDefault();
-            const next = clamp((value ?? 0) + (e.key === 'ArrowUp' ? 1 : -1) * step * (e.shiftKey ? 10 : e.altKey ? 0.1 : 1), min, max);
-            onChange(next);
-            setDraft(String(Number((next * scale).toFixed(places))));
+            const from = countFrom(value, draft, scale);
+            if (from !== null) {
+              const next = clamp(from + (e.key === 'ArrowUp' ? 1 : -1) * step * (e.shiftKey ? 10 : e.altKey ? 0.1 : 1), min, max);
+              onChange(next);
+              setDraft(String(Number((next * scale).toFixed(places))));
+            }
           }
           e.stopPropagation();
         }}

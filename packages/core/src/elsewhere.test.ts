@@ -3,6 +3,7 @@ import { Editor } from './commands/testing';
 import { makeAsset } from './defaults';
 import { saidOn } from './elsewhere';
 import { undo } from './history';
+import { findClip } from './timeline';
 import type { Transcript } from './types';
 
 /** A line every five seconds, and half a second for each word. */
@@ -51,6 +52,46 @@ describe('a sentence that must not be said any more', () => {
     const { project } = undo(e.project, e.history)!;
     e.project = project;
     expect([lines(episode), lines(teaser)]).toEqual(before);
+  });
+
+  it('stays in a video whose film or voice may not be changed, which is told, and nothing there moves away from it', () => {
+    const teaser = timeline('Teaser', 'recorder', 0, 20);
+    e.run('add_captions', {});
+    e.run('add_text', { text: 'People', at: 11, duration: 2 });
+    e.run('set_track', { trackId: e.track('main').id, locked: true });
+    const episode = timeline('Episode', 'recorder', 0, 20);
+    const before = e.project.sequences[teaser]!;
+    expect(saidOn(e.project, [MOTHER], transcripts).map(({ seq, held }) => [seq.name, held])).toEqual([['Teaser', 'Main'], ['Episode', undefined]]);
+    const { timelines } = e.run<{ timelines: { name: string }[] }>('cut_words', { words: [MOTHER], everywhere: true });
+    expect([timelines.map((t) => t.name), e.lastNotes]).toEqual([['Episode'], ['Still said in "Teaser", on a track that is locked.']]);
+    expect(e.project.sequences[teaser]).toEqual(before);
+    expect(lines(episode)).toHaveLength(2);
+
+    // The open one is refused as well, also when somebody only tidies up or marks a time.
+    e.run('activate_sequence', { sequenceId: teaser });
+    for (const [name, input] of [['cut_words', { words: [MOTHER] }], ['tighten_speech', {}], ['delete_ranges', { ranges: [{ start: 5, end: 9 }] }], ['keep_ranges', { ranges: [{ start: 5, end: 9 }] }]] as const) {
+      expect(() => e.run(name, input), name).toThrow('Track "Main" is locked.');
+    }
+    expect(() => e.run('cut_words', { words: [MOTHER], everywhere: true })).toThrow('They are said on tracks that are locked.');
+    expect(e.project.sequences[teaser]).toEqual(before);
+  });
+
+  it('is refused for a voice that is locked, and only told for a title that stays where it was', () => {
+    timeline('Ad', 'recorder', 0, 20);
+    const voice = e.run<{ clipId: string }>('detach_audio', { clipId: e.track('main').clips[0]!.id }).clipId;
+    e.run('link_clips', { clipIds: [voice], action: 'unlink' });
+    const { track } = findClip(e.seq, voice)!;
+    e.run('set_track', { trackId: track.id, locked: true });
+    expect(() => e.run('delete_ranges', { ranges: [{ start: 5, end: 9 }] })).toThrow(`Track "${track.name}" is locked.`);
+    // Behind everything that is said nothing has to stay together.
+    e.run('add_clip', { assetId: 'ast_tall', at: 20 });
+    e.run('delete_ranges', { ranges: [{ start: 22, end: 23 }] });
+    e.run('set_track', { trackId: track.id, locked: false });
+    const title = e.run<{ clipId: string }>('add_text', { text: 'People', at: 11, duration: 2 }).clipId;
+    e.run('set_track', { trackId: findClip(e.seq, title)!.track.id, locked: true });
+    e.run('cut_words', { words: [MOTHER] });
+    expect(e.lastNotes).toEqual([`"${findClip(e.seq, title)!.track.name}" is locked, so everything there stays as it was.`]);
+    expect(e.clip(title).start).toBe(330);
   });
 
   it('goes only from the open one unless all are meant', () => {

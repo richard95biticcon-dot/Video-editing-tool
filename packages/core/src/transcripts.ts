@@ -7,6 +7,7 @@ import { speaksIn } from './sounds';
 import { exactFps } from './time';
 import { clipEnd, goesOnWith, heardTracks, positionOfSourceTime, sourceSpan } from './timeline';
 import type { Asset, Clip, Project, Sequence, Spelling, Track, Transcript, TranscriptWord } from './types';
+import { countWords } from './unspaced';
 import { firstAbove } from './util';
 
 export interface TimelineWord extends TranscriptWord {
@@ -241,12 +242,21 @@ export function mergeRanges(ranges: Range[], gap = 0): Range[] {
   return out;
 }
 
+/** What is left of these stretches without the others. In order they are gone through once: an hour of talk has thousands of words. */
 export function subtractRanges(from: Range[], remove: Range[]): Range[] {
-  let left = mergeRanges(from);
-  for (const r of remove) {
-    left = left.flatMap((l) => (r.end <= l.start || r.start >= l.end ? [l] : [{ start: l.start, end: r.start }, { start: r.end, end: l.end }].filter((x) => x.end > x.start)));
+  const [left, holes]: Range[][] = [[], mergeRanges(remove)];
+  let first = 0;
+  for (const { start, end } of mergeRanges(from)) {
+    while (first < holes!.length && holes![first]!.end <= start) first++;
+    let at = start;
+    for (let i = first; i < holes!.length && holes![i]!.start < end; i++) {
+      const hole = holes![i]!;
+      if (hole.start > at) left!.push({ start: at, end: hole.start });
+      at = Math.max(at, hole.end);
+    }
+    if (at < end) left!.push({ start: at, end });
   }
-  return left;
+  return left!;
 }
 
 /** Seconds of the source during which someone is speaking. Uses the transcript when there is one, else the measured silence. */
@@ -356,7 +366,7 @@ export function fillerRanges(words: TimelineWord[]): Range[] {
 }
 
 /** How long it takes to say this. Voices in ads run at 2.2 to 2.8 words a second. */
-export const speakingSeconds = (text: string, speed = 1): number => (text.trim() ? Math.max(0.6, text.trim().split(/\s+/).length / 2.6 / speed) : 0);
+export const speakingSeconds = (text: string, speed = 1): number => (text.trim() ? Math.max(0.6, countWords(text) / 2.6 / speed) : 0);
 
 export interface Sentence<W extends TranscriptWord = TranscriptWord> {
   text: string;

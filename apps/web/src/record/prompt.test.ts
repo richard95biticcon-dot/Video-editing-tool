@@ -11,6 +11,10 @@ describe('the lines of a prompter', () => {
   it('keep the letters of any language', () => {
     expect(linesOf('Das ist neu. Äpfel kleben nicht. ¿Quieres verlo? ¡Mira!')).toEqual(['Das ist neu.', 'Äpfel kleben nicht.', '¿Quieres verlo?', '¡Mira!']);
   });
+  it('are found where a language leaves no space between sentences', () => {
+    expect(linesOf('这口锅不粘。三年了！「真的吗？」是的。')).toEqual(['这口锅不粘。', '三年了！', '「真的吗？」', '是的。']);
+    expect(startsOf(['这口锅真的不粘。', '…'])).toEqual([0, 4, 5]);
+  });
   it('are none for an empty text', () => {
     expect(linesOf(' \n ')).toEqual([]);
     expect(offsetAt(startsOf([]), [0], 5)).toBe(0);

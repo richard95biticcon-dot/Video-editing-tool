@@ -1,4 +1,4 @@
-import { headlineOf, listenerFirst, movedSince, type Asset, type ClipCandidate, type Range, type Sequence, type TranscriptWord } from '@cutroom/core';
+import { countWords, headlineOf, listenerFirst, movedSince, type Asset, type ClipCandidate, type Range, type Sequence, type TranscriptWord } from '@cutroom/core';
 import { CLIP_CRITERIA } from '@cutroom/core/marketing';
 import { Check, ChevronLeft, ChevronRight, CircleAlert, CopyPlus, Ellipsis, Merge, Pause, Play, RefreshCw, ScanFace, Scissors, StepForward, Trash2, TriangleAlert, Undo2, WandSparkles, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -226,7 +226,7 @@ function HeadlineEditor({ moment, lines }: { moment: ClipCandidate; lines: Line[
   const { id, headline } = moment;
   const ideas = useIdeas((s) => s.headlines[id]);
   const busy = useIdeas((s) => !!s.busy[`headlines ${id}`]);
-  const count = headline.trim().split(/\s+/).filter(Boolean).length;
+  const count = countWords(headline);
   const clip = useClip(moment);
   const shown = clip && headlineOf(clip)?.text?.text === headline;
   return (

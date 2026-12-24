@@ -3,6 +3,7 @@
  * are written around fixed grammatical shapes ("If you're dealing with {pain}"), and nobody fills in a form with grammar
  * in mind. A value that cannot be bent into the right shape comes back as null and is left out, never forced in.
  */
+import { countWords, UNSPACED } from '@cutroom/core';
 
 const tidy = (text: string): string => text.replace(/\s+/g, ' ').replace(/^["“”'‘]+|["“”]+$/g, '').replace(/[.;,:!]+$/, '').trim();
 const firstWord = (text: string): string => /^[\w'’-]+/.exec(text)?.[0] ?? '';
@@ -344,20 +345,21 @@ export const PACE = { narrator: 2.5, creator: 3, ceiling: 3.3 } as const;
 
 /** How many words this is when read aloud. "$79" is three words, "2,140" is five. */
 export function spokenWords(text: string): number {
-  return text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).reduce((sum, word) => {
+  // "10cm" is said like "10", but where no spaces stand between words, there are others around the number.
+  return text.split(/\s+/).reduce((sum, word) => {
     const digits = word.replace(/\D/g, '').length;
-    if (!digits) return sum + 1;
-    return sum + ([1, 2, 4, 5, 6, 8][digits - 1] ?? digits) + (/[$€£%]/.test(word) ? 1 : 0) + (/\d[.]\d/.test(word) ? 1 : 0);
+    if (!digits) return sum + countWords(word);
+    return sum + (UNSPACED.test(word) ? countWords(word.replace(/[\d.,]+/g, '')) : 0) + ([1, 2, 4, 5, 6, 8][digits - 1] ?? digits) + (/[$€£%]/.test(word) ? 1 : 0) + (/\d[.]\d/.test(word) ? 1 : 0);
   }, 0);
 }
 
 /** Seconds it takes to say, with the breath between sentences. */
 export function secondsToSay(text: string, pace: number = PACE.creator): number {
-  const breaths = (text.trim().match(/[.!?…]["”’']?\s/g) ?? []).length;
+  const breaths = (text.trim().match(/[.!?…]["”’']?\s|[。！？](?=.)/g) ?? []).length;
   return Math.round((spokenWords(text) / pace + breaths * 0.2) * 10) / 10;
 }
 
-export const countWords = (text: string): number => text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+export { countWords };
 
 const SMALL = new Set(("a an and are as at be been but by can did do does don't every for from get go got had has have he her his how i i'm i've if in is it it's its just like me my no not of on one or our out she so than that that's the their them then there there's these "
   + "they this to too up us was we were what when which who will with would you your you're").split(' '));

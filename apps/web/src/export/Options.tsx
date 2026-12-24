@@ -43,7 +43,7 @@ export function Options({ form }: { form: Form }) {
             <Shape form={form} />
           </Row>
         )}
-        {part === 'sound' && <Row label="Loudness"><Select label="Loudness" value={String(settings.loudness)} onChange={(v) => change({ loudness: v === 'null' ? null : Number(v) })} options={levels(files)} /></Row>}
+        {part === 'sound' && <Row label="Loudness"><Select label="Loudness" value={files.length && files.every((f) => f.seq.loudness === settings.loudness) ? 'null' : String(settings.loudness)} onChange={(v) => change({ loudness: v === 'null' ? null : Number(v) })} options={levels(files)} /></Row>}
         {format.id === 'mp3' && settings.sound !== 'apart' && <Row label="Podcast"><Toggle label="An episode" about="Podcast apps read the title, the show and the cover from the file." checked={settings.episode} onChange={(episode) => change({ episode })} /></Row>}
         {part === 'video' && <Row label="Frame rate">{format.id === 'gif' ? <Every form={form} /> : <Select label="Frame rate" value={String(settings.fps)} onChange={(v) => change({ fps: v === 'null' ? null : Number(v) })} options={rates(files)} />}</Row>}
       </div>

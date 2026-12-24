@@ -3,11 +3,14 @@ import { z } from 'zod';
 import { swapper, unstarred } from '../accents';
 import { retimeWords, wordsText } from '../captions';
 import { changeCard, rewriteCard } from '../cards';
+import { mainTrack } from '../closed';
 import { withSpelling } from '../transcripts';
 import type { Project } from '../types';
 import { writtenBeside, writtenPlaces, type WrittenPlace } from '../written';
-import { CommandError, editableBy, inSteps, type CommandContext, type Steps } from './define';
+import { CommandError, editableBy, inSteps, invoke, type CommandContext, type Steps } from './define';
+import { editCommands } from './edit';
 import { onScenes, retitle } from './graphics';
+import { named } from './pile';
 import { reworded } from './studio';
 
 interface Wording {
@@ -17,8 +20,10 @@ interface Wording {
   titles: boolean;
 }
 
-/** On the open timeline, or on these of its clips. Returns how often it stood there. */
-function replaceHere(ctx: CommandContext, { find, replace, captions, titles }: Wording, only?: ReadonlySet<string>): number {
+const deleteClips = named(editCommands, 'delete_clips');
+
+/** On the open timeline, or on these of its clips. Returns how often it stood there, and how many titles are gone because they said nothing else. */
+function replaceHere(ctx: CommandContext, { find, replace, captions, titles }: Wording, only?: ReadonlySet<string>): { count: number; gone: number } {
   let count = 0;
   const swap = swapper(find, replace, () => count++);
   // The words of captions are coloured one by one, without stars.
@@ -49,15 +54,22 @@ function replaceHere(ctx: CommandContext, { find, replace, captions, titles }: W
       }
     }
   }
-  if (silent.size) for (const track of ctx.editableTracks()) track.clips = track.clips.filter((c) => !silent.has(c.id));
+  const empty = ctx.editableTracks().flatMap((track) => track.clips.filter((c) => silent.has(c.id)).map(({ id, text, linkId, groupId }) => ({ id, title: !!text, card: track.id === mainTrack(ctx.seq)?.id && !linkId && !groupId })));
+  // A card between two shots would leave black behind.
+  const cards = empty.flatMap(({ id, card }) => (card ? [id] : []));
+  if (cards.length) invoke(ctx, deleteClips, { clipIds: cards, ripple: 'all' });
+  if (empty.length > cards.length) for (const track of ctx.editableTracks()) track.clips = track.clips.filter((c) => !silent.has(c.id));
   const { row } = ctx.seq;
   // What a table put here is put here again when the original has changed.
   if (count && row) ctx.seq.row = Object.fromEntries(Object.entries(row).map(([field, value]) => [field, swapper(unstarred(find), unstarred(replace))(value)]));
-  return count;
+  return { count, gone: empty.filter((e) => e.title).length };
 }
 
+const goneNote = (titles: number): string => (titles > 1 ? `${titles} titles said nothing else and are gone.` : 'A title said nothing else and is gone.');
+
 function replaceOpen(ctx: CommandContext, wording: Wording, remember: boolean): number {
-  const count = replaceHere(ctx, wording);
+  const { count, gone } = replaceHere(ctx, wording);
+  if (gone) ctx.note(goneNote(gone));
   if (count || remember) return count;
   const { find, captions, titles } = wording;
   const says = titles && ctx.actor === 'ai' ? ctx.seq.tracks.flatMap((t) => t.clips.flatMap((c) => c.text?.text ?? [])) : [];
@@ -101,10 +113,14 @@ function replaceAll(step: Steps, wording: Wording, only: readonly string[] | und
   if (!wanted.length && !remember) throw whyNowhere(step, wording, all);
   const clips = new Map<string, Set<string>>();
   for (const { sequenceId, clipId } of wanted) if (sequenceId && clipId) clips.set(sequenceId, (clips.get(sequenceId) ?? new Set()).add(clipId));
+  let titlesGone = 0;
   const timelines = [...clips].map(([sequenceId, ids]) => step.edit((ctx) => {
     ctx.project.activeSequenceId = sequenceId;
-    return { sequenceId, name: ctx.seq.name, replaced: replaceHere(ctx, wording, ids) };
+    const { count: replaced, gone } = replaceHere(ctx, wording, ids);
+    titlesGone += gone;
+    return { sequenceId, name: ctx.seq.name, replaced };
   }));
+  if (titlesGone) step.notes.push(goneNote(titlesGone));
   const beside = new Set(wanted.filter((p) => !p.clipId).map((p) => p.id));
   const { written, silent } = step.edit((ctx) => {
     ctx.project.activeSequenceId = open;

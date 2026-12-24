@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { Editor } from './commands/testing';
+import { Editor, seeded } from './commands/testing';
 import { undo } from './history';
 import { carryWords } from './sameSound';
-import { pauseRanges, pausesOn } from './transcripts';
+import { mergeRanges, pauseRanges, pausesOn, subtractRanges, type Range } from './transcripts';
 import type { Transcript } from './types';
 
 const said = (list: [string, number, number][]): Transcript['words'] => list.map(([text, start, end]) => ({ text, start, end }));
@@ -91,4 +91,18 @@ describe('a pause that is meant', () => {
     expect(carryWords(project as never, e.options.transcripts!, before, take as never)).not.toBeNull();
     expect(project.pauses['ast_clean']).toEqual(e.project.pauses!['ast_wide']);
   });
+});
+
+it('leaves what lies between the stretches that are taken out, however many there are and in whatever order they come', () => {
+  expect(subtractRanges([{ start: 4, end: 10 }, { start: 0, end: 3 }], [{ start: 9, end: 12 }, { start: 1.5, end: 5 }, { start: 1, end: 2 }])).toEqual([{ start: 0, end: 1 }, { start: 5, end: 9 }]);
+  const luck = seeded(7);
+  const some = (count: number): Range[] => Array.from({ length: count }, () => { const start = Math.floor(luck() * 60); return { start, end: start + 1 + Math.floor(luck() * 6) }; });
+  const seconds = (ranges: readonly Range[]) => Array.from({ length: 70 }, (_, s) => s).filter((s) => ranges.some((r) => r.start <= s && r.end > s));
+  for (let i = 0; i < 300; i++) {
+    const [from, remove] = [some(1 + i % 8), some(i % 11)];
+    const gone = new Set(seconds(remove));
+    const left = subtractRanges(from, remove);
+    expect(seconds(left)).toEqual(seconds(from).filter((s) => !gone.has(s)));
+    expect(left).toEqual(mergeRanges(left));
+  }
 });
