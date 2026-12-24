@@ -1,12 +1,13 @@
 /** Captions: there when someone speaks, in step with the voice, and readable. */
 import {
-  captionHeight, captionPlace, captionsCovered, captionsInTheWay, cardTexts, clipEnd, contrast, keepSafe, mergeRanges, readableOn, subtractRanges, type Asset, type CaptionStyle, type Clip, type Track,
+  captionHeight, captionPlace, captionsCovered, captionsInTheWay, cardTexts, clipEnd, contrast, keepSafe, mergeRanges, readableOn, subtractRanges, wordsText, type Asset, type CaptionStyle, type Clip, type Track,
 } from '@cutroom/core';
 import { plural } from '../../lib/format';
 import { atEdge, drawnThere } from '../clear';
 import { captionStyleOf, isSpeech, isVoice, tracksOf, type Context, type Placed, type Rule } from '../context';
 import type { Finding } from '../finding';
 import { lasts, listed, quote } from '../say';
+import { blankIn } from './titles';
 
 const captions = (c: Context): Placed[] => c.shown.filter(({ clip }) => clip.caption);
 
@@ -115,6 +116,12 @@ const unsure: Rule = (c) => {
   }];
 };
 
+/** A caption that was put there by hand and still waits for its words. */
+const unwritten: Rule = (c) => captions(c).filter(({ clip }) => blankIn(wordsText(clip.caption!.words))).map(({ clip }): Finding => ({
+  id: `unwritten:${clip.id}`, severity: 'problem', area: 'text', title: 'A caption still waits for its words', at: c.seconds(clip.start), clipIds: [clip.id],
+  detail: `It shows ${quote(wordsText(clip.caption!.words))}. Write what is said there, or delete the caption.`,
+}));
+
 const LEGIBLE = 3;
 /** Reference pixels. */
 const SMALL = { problem: 30, tip: 40 };
@@ -153,4 +160,4 @@ const contrasts: Rule = (c) => looks(c, (style) => clash(style) !== null, (clips
   };
 });
 
-export const captionRules: Rule[] = [missing, covered, onFaces, outOfStep, unsure, tooSmall, contrasts];
+export const captionRules: Rule[] = [missing, covered, onFaces, outOfStep, unwritten, unsure, tooSmall, contrasts];

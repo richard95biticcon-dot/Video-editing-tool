@@ -8,6 +8,7 @@ import { openCompare } from '../../compare/store';
 import { actionOf } from '../../keys/catalog';
 import { clock } from '../../lib/format';
 import { inOrder, shortNames } from '../../lib/names';
+import { openPosting } from '../../posting/store';
 import { getProject, getSequence, run, select, useProject, useProjectStore, useSequence } from '../../state/project';
 import { currentFrame } from '../../state/transport';
 import { setView, useView, type Tool } from '../../state/view';
@@ -99,6 +100,7 @@ export function sequenceEntries(): MenuEntry[] {
     { label: 'Shorter version', run: openShorter },
     { label: dubLabel(seq), run: () => openDub() },
     { label: 'Fill from a table', run: () => openTable(seq.id) },
+    { label: 'Texts for the post', run: () => openPosting(seq.id) },
     inside.length > 0 && { label: 'Put another one in here', items: inside.slice(0, 30).map((s) => ({ label: s.name, run: () => putIn(s.id) })) },
     all.length > 1 && { label: updateLabel(others), run: () => openVersions(seq.id) },
     { label: 'What changed', run: () => openCompare() },

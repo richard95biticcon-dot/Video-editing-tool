@@ -26,6 +26,7 @@ import { AssetPicker } from './kit';
 import { MacroWindows } from './macros';
 import { CutOutHost } from './local/cutout';
 import { NotesHost } from './notes/Arrivals';
+import { usePosting } from './posting/store';
 import { RecordHost } from './record';
 import { ShelfWindows } from './shelf';
 import { ErrorBoundary } from './shell/ErrorBoundary';
@@ -40,6 +41,7 @@ import css from './shell/shell.module.css';
 const AdsStudio = lazy(() => import('./studios/ads/AdsStudio').then((m) => ({ default: m.AdsStudio })));
 const ClipsStudio = lazy(() => import('./studios/clips/ClipsStudio').then((m) => ({ default: m.ClipsStudio })));
 const HelpDialog = lazy(() => import('./help/HelpDialog').then((m) => ({ default: m.HelpDialog })));
+const PostingHost = lazy(() => import('./posting/PostingDialog').then((m) => ({ default: m.PostingHost })));
 const SettingsDialog = lazy(() => import('./settings/SettingsDialog').then((m) => ({ default: m.SettingsDialog })));
 
 export function App() {
@@ -82,6 +84,7 @@ function ProjectPage({ id, mode }: { id: string; mode: Mode }) {
   const error = useProjectStore((s) => s.error);
   const name = useProjectStore((s) => s.project?.name);
   const open = useProjectStore((s) => s.project?.id === id);
+  const posting = usePosting((s) => s.sequenceId !== null);
 
   useLayoutEffect(() => useProjectStore.setState({ inEditor: mode === 'edit' }), [mode]);
   useEffect(() => {
@@ -123,6 +126,7 @@ function ProjectPage({ id, mode }: { id: string; mode: Mode }) {
       <WhoHost />
       <CoverHost />
       <VersionsHost />
+      {posting && <Suspense><PostingHost /></Suspense>}
       <TableHost />
       <CutOutHost />
       <CastingHost />

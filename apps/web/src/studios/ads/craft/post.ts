@@ -30,7 +30,7 @@ const present = <T>(list: (T | '' | null | undefined | false)[]): T[] => list.fi
 const from = <T>(list: T[], turn: number): T[] => list.map((_, i) => list[(i + turn) % list.length]!);
 
 /** As many of the parts as fit, in this order. One that is too long is left out for a shorter one after it. */
-const upTo = (parts: string[], most: number, between = ' '): string => parts.reduce((text, part) => (text && text.length + between.length + part.length > most ? text : !text && part.length > most ? '' : [text, part].filter(Boolean).join(between)), '');
+export const upTo = (parts: string[], most: number, between = ' '): string => parts.reduce((text, part) => (text && text.length + between.length + part.length > most ? text : !text && part.length > most ? '' : [text, part].filter(Boolean).join(between)), '');
 
 /** "It heats evenly." as a headline has it: "Heats evenly". */
 const short = (benefit: string): string => upper(bare(benefit).replace(/^(?:It's|It|You get|You)\s+/, ''));

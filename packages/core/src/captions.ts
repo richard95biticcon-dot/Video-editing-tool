@@ -316,11 +316,12 @@ function changesOf(oldWords: readonly { text: string }[], next: readonly string[
   return out;
 }
 
-/** Words typed in between two others need time from a neighbour. */
-function withRoom(changes: Change[], last: number): Change[] {
+/** Words typed in between two others need time from a neighbour. At the ends of a caption there may be `free` time for them. */
+function withRoom(changes: Change[], last: number, free: { before: boolean; after: boolean }): Change[] {
   const out: Change[] = [];
   for (const { from, to, at, until } of changes) {
-    const change = from < to ? { from, to, at, until } : from > 0 ? { from: from - 1, to, at: at - 1, until } : { from, to: Math.min(last, to + 1), at, until: until + Math.min(last, 1) };
+    const fits = from < to || (from === 0 && free.before) || (from === last && free.after);
+    const change = fits ? { from, to, at, until } : from > 0 ? { from: from - 1, to, at: at - 1, until } : { from, to: Math.min(last, to + 1), at, until: until + Math.min(last, 1) };
     const before = out.at(-1);
     // Both sides of one word at the start asked for the time of that word.
     if (before && change.from < before.to) Object.assign(before, { to: Math.max(before.to, change.to), until: change.until });
@@ -329,9 +330,10 @@ function withRoom(changes: Change[], last: number): Change[] {
   return out;
 }
 
-/** New words over the time of old ones, longer ones for longer. */
-function spread(old: CaptionWord[], texts: string[]): CaptionWord[] {
-  const [start, end] = [old[0]?.start ?? 0, old.at(-1)?.end ?? texts.length * 0.3];
+interface Span { start: number; end: number }
+
+/** New words over a stretch of time, longer ones for longer. */
+function spread(old: CaptionWord[], texts: string[], { start, end }: Span): CaptionWord[] {
   const weights = texts.map((t) => t.length + 2);
   const total = weights.reduce((a, b) => a + b, 0) || 1;
   let at = start;
@@ -347,18 +349,56 @@ function spread(old: CaptionWord[], texts: string[]): CaptionWord[] {
   });
 }
 
-/** Spreads edited text over the old timing, so retyping a caption does not lose its sync. Untouched words keep theirs exactly. */
-export function retimeWords(oldWords: CaptionWord[], text: string): CaptionWord[] {
+/**
+ * Spreads edited text over the old timing, so retyping a caption does not lose its sync. Untouched words keep theirs exactly. `within` is the time there
+ * is for all of them, when it is more than the old words took: what is new at the ends uses it.
+ */
+export function retimeWords(oldWords: CaptionWord[], text: string, within?: Span): CaptionWord[] {
   const next = text.split(/\s+/).filter(Boolean);
   if (!next.length) return [];
+  const last = oldWords.length;
+  const own = { start: oldWords[0]?.start ?? 0, end: oldWords[last - 1]?.end ?? next.length * 0.3 };
+  const { start, end } = within ?? own;
+  const free = { before: start < own.start, after: end > own.end };
   const out: CaptionWord[] = [];
   let done = 0;
-  for (const { from, to, at, until } of withRoom(changesOf(oldWords, next), oldWords.length)) {
+  for (const { from, to, at, until } of withRoom(changesOf(oldWords, next), last, free)) {
     const [old, texts] = [oldWords.slice(from, to), next.slice(at, until)];
-    out.push(...oldWords.slice(done, from), ...(old.length === texts.length ? texts.map((t, i) => retyped(old[i]!, t)) : spread(old, texts)));
+    const time = { start: from === 0 ? start : (old[0]?.start ?? own.end), end: to === last ? end : (old.at(-1)?.end ?? own.start) };
+    const longer = (from === 0 && free.before) || (to === last && free.after);
+    out.push(...oldWords.slice(done, from));
+    if (old.length !== texts.length || (longer && texts.length > 1)) out.push(...spread(old, texts, time));
+    else out.push(...texts.map((t, i) => ({ ...retyped(old[i]!, t), ...(longer ? time : {}) })));
     done = to;
   }
   return [...out, ...oldWords.slice(done)];
+}
+
+/** Seconds. A caption stays for a moment after its words. With more time than this before or after them, somebody has made it longer. */
+const SPARE = 0.5;
+/** Seconds by which times may differ that are the same: captions begin and end on frames. */
+const SAME = 0.05;
+
+/** The words of a caption of `length` seconds one after the other over all of it, each for as long as it takes to say it. */
+export function fillCaption(words: CaptionWord[], length: number): CaptionWord[] {
+  const times = spread([], words.map((w) => w.text), { start: 0, end: length });
+  return words.map((word, i) => ({ ...word, start: times[i]!.start, end: times[i]!.end }));
+}
+
+/** Whether nobody says these words, and nobody gave them times of their own either: they go along when their caption gets longer. */
+export const fillsCaption = (words: CaptionWord[], length: number): boolean =>
+  !words.some((w) => w.ref) && fillCaption(words, length).every((w, i) => Math.abs(w.start - words[i]!.start) < SAME && Math.abs(w.end - words[i]!.end) < SAME);
+
+/**
+ * Another wording for a caption of `length` seconds. Words that stay keep their times, and others take the time of those they replace, with what the caption
+ * was made longer by. Words that nobody says have no times: they fill the caption.
+ */
+export function rewordCaption(words: CaptionWord[], text: string, length: number): CaptionWord[] {
+  const next = text.split(/\s+/).filter(Boolean);
+  const kept = words.length - changesOf(words, next).reduce((n, { from, to }) => n + to - from, 0);
+  if (!words.some((w) => w.ref) && (kept * 2 < next.length || fillsCaption(words, length))) return fillCaption(retimeWords(words, text), length);
+  const [first, last] = [words[0]?.start ?? 0, words.at(-1)?.end ?? length];
+  return retimeWords(words, text, { start: first > SPARE ? 0 : first, end: length - last > SPARE ? length : last });
 }
 
 /**
@@ -377,6 +417,30 @@ export function captionFixes(oldWords: CaptionWord[], text: string): Record<stri
       const last = i === to - from - 1;
       out[word.ref] = i >= after.length ? '' : last ? after.slice(i).join(' ') : after[i]!;
     });
+  }
+  return out;
+}
+
+/** A caption after corrections of the transcript, both by the `ref` of a word. Where somebody has written something else than what `was` there, it stays. */
+export function correctCaption(words: readonly CaptionWord[], next: ReadonlyMap<string, string>, was: ReadonlyMap<string, string>): CaptionWord[] {
+  const out: CaptionWord[] = [];
+  for (let i = 0; i < words.length; i++) {
+    const word = words[i]!;
+    const [text, before] = [next.get(word.ref ?? ''), was.get(word.ref ?? '')];
+    // Words added by hand belong to the one before them, and to its correction.
+    const added = words.slice(i + 1).findIndex((w) => w.ref);
+    const until = added < 0 ? words.length : i + 1 + added;
+    const reads = (upTo: number) => before === undefined || bare(wordsText(words.slice(i, upTo))) === bare(before);
+    if (text === undefined || !(reads(i + 1) || reads(until))) {
+      out.push(word);
+      continue;
+    }
+    const { unsure: _, ...rest } = word;
+    const { end } = words[reads(i + 1) ? i : until - 1]!;
+    const last = out.at(-1);
+    if (text) out.push({ ...rest, text, end });
+    else if (last) out[out.length - 1] = { ...last, end };
+    if (!reads(i + 1)) i = until - 1;
   }
   return out;
 }

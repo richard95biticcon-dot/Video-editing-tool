@@ -4,7 +4,7 @@ import { swapper, unstarred } from '../accents';
 import { sizeInRoom, widthForWords } from '../boxes';
 import { clearPlace, takenBy } from '../clearPlace';
 import { brandedCaptions, captionChoice, captionsFor, chooseCaptions, followBrand, pickedOut } from '../captionLook';
-import { CAPTION_PRESETS, captionFixes, captionPreset, goWithPicture, inkOn, pageWords, retimeWords, wordsText } from '../captions';
+import { CAPTION_PRESETS, captionFixes, captionPreset, correctCaption, goWithPicture, inkOn, pageWords, retimeWords, rewordCaption, wordsText } from '../captions';
 import { changeCard, rewriteCard } from '../cards';
 import { contrast } from '../contrast';
 import { makeClip } from '../defaults';
@@ -23,9 +23,10 @@ import { DEFAULT_TEXT_STYLE, TITLE_PRESETS, mergeStyle, titlePreset, type StyleC
 import { framesToSeconds } from '../time';
 import { clearRange, clipEnd, insertClip, removeClip } from '../timeline';
 import { titleStyles } from '../titleStyles';
-import { timelineWords, type TimelineWord } from '../transcripts';
+import { correctedWords, timelineWords, type TimelineWord } from '../transcripts';
 import type { CaptionChoice, CaptionContent, CaptionStyle, CaptionWord, Clip, ShapeContent, TextStyle, TitleStyle, Track, TranscriptWord } from '../types';
 import { clone } from '../util';
+import { fileOf, voicedCaptions } from '../voiced';
 import { command, CommandError, type CommandContext } from './define';
 import { putClip } from './edit';
 import { at, beat, captionStyle, clipIds, hex, motionIn, motionLoop, stroke, textStyle, toEnd } from './schemas';
@@ -71,7 +72,7 @@ function heightOf(shape: (typeof PLAIN)[number], width: number, frame: { width: 
 }
 
 const preset = z.enum(TITLE_PRESETS.map((p) => p.id) as [string, ...string[]]);
-const captionPresetId = z.enum(CAPTION_PRESETS.map((p) => p.id) as [string, ...string[]]);
+export const captionPresetId = z.enum(CAPTION_PRESETS.map((p) => p.id) as [string, ...string[]]);
 const presetList = TITLE_PRESETS.map((p) => `${p.id} (${p.group.toLowerCase()}, e.g. "${p.sample.replace(/\n/g, ' / ')}")`).join('; ');
 const captionList = CAPTION_PRESETS.map((p) => `${p.id}: ${p.use}`).join('; ');
 
@@ -199,6 +200,13 @@ export function layCaptions(ctx: CommandContext, track: Track, words: SpokenWord
   });
 }
 
+/** Whether known words are said while a caption is shown. Where none are, what somebody has written is the only one who knows, and it outlives new captions. */
+function isSpoken(words: readonly SpokenWord[], clip: Clip, fps: number): boolean {
+  const [from, to] = [clip.start / fps, clipEnd(clip) / fps];
+  const said = words.reduce((sum, w) => sum + Math.max(0, Math.min(w.end, to) - Math.max(w.start, from)), 0);
+  return said > (to - from) * 0.25;
+}
+
 /** The words that are there on pages of another length. Whatever somebody decided about single ones goes along. */
 function layAgain(ctx: CommandContext, track: Track): void {
   const { clips } = track;
@@ -252,10 +260,15 @@ function startOf(ctx: CommandContext, follows: string | undefined, preset: strin
   return { ...rest, in: start ? { id: start } : undefined, out: end ? { id: end } : undefined, loop: loop ? { id: loop } : undefined };
 }
 
-/** Another wording for a caption. What was `heard` wrong is remembered; what is only written shorter leaves the transcript as it is. */
-export function reword(ctx: CommandContext, clip: Clip, text: string, heard = true): void {
-  if (heard) Object.assign(ctx.project.fixes, captionFixes(clip.caption!.words, text));
-  clip.caption!.words = retimeWords(clip.caption!.words, text);
+/**
+ * Another wording for a caption. What was `heard` wrong is remembered; what is only written shorter leaves the transcript as it is. A copy that stands
+ * somewhere else says nothing about what was heard. From then on it belongs to nobody's words, or the next correction of those would change it.
+ */
+export function reword(ctx: CommandContext, clip: Clip, text: string, heard = true, voiced = voicedCaptions(ctx.project, ctx.seq, ctx.transcripts)): void {
+  const caption = clip.caption!;
+  if (!voiced(clip)) caption.words = caption.words.map(({ ref: _, moved: __, ...word }) => word);
+  else if (heard) Object.assign(ctx.project.fixes, captionFixes(caption.words, text));
+  caption.words = rewordCaption(caption.words, text, framesToSeconds(clip.duration, ctx.fps));
   clip.name = text;
 }
 
@@ -459,9 +472,14 @@ export const graphicsCommands = [
       const style = styleCaptions(ctx, track, input.preset);
       if (input.maxWords) style.maxWords = input.maxWords;
       const { timed, giveBack } = keepWords(track);
+      const byHand = track.clips.filter((c) => !c.caption?.words.some((w) => w.ref) && !isSpoken(words, c, ctx.fps));
       track.clips = [];
       const ids = layCaptions(ctx, track, timed(words), style.maxWords);
       giveBack();
+      for (const clip of byHand) {
+        clearRange(track, clip.start, clipEnd(clip), ctx.fps, ctx.clipId);
+        insertClip(track, clip);
+      }
       if (input.emphasize?.length) {
         const wanted = new Set(input.emphasize.flatMap((w) => w.toLowerCase().split(/\s+/)).map((w) => w.replace(/[^\p{L}\p{N}%$€£]/gu, '')).filter(Boolean));
         for (const clip of track.clips) for (const word of clip.caption!.words) if (wanted.has(word.text.toLowerCase().replace(/[^\p{L}\p{N}%$€£]/gu, ''))) word.emphasis = true;
@@ -659,6 +677,7 @@ export const graphicsCommands = [
     run(ctx, { words }) {
       const { fixes, sequences } = ctx.project;
       const next = new Map(words.map((w) => [`${ctx.asset(w.assetId).id}:${w.index}`, w.text.trim()]));
+      const was = new Map([...new Set([...next.keys()].map(fileOf))].flatMap((id) => correctedWords(ctx.project, id, ctx.transcripts[id]?.words ?? []).map((w) => [`${id}:${w.index}`, w.text] as const)));
       for (const [key, text] of next) {
         const at = key.lastIndexOf(':');
         const heard = ctx.transcripts[key.slice(0, at)]?.words[Number(key.slice(at + 1))]?.text;
@@ -669,14 +688,7 @@ export const graphicsCommands = [
         if (!ctx.canEdit(track)) continue;
         for (const clip of [...track.clips]) {
           if (!clip.caption?.words.some((w) => w.ref && next.has(w.ref))) continue;
-          const fixed: CaptionWord[] = [];
-          for (const { unsure, ...word } of clip.caption.words) {
-            const text = word.ref ? next.get(word.ref) : undefined;
-            const before = fixed[fixed.length - 1];
-            if (text === undefined) fixed.push({ ...word, ...(unsure ? { unsure } : {}) });
-            else if (text) fixed.push({ ...word, text });
-            else if (before) before.end = word.end;
-          }
+          const fixed = correctCaption(clip.caption.words, next, was);
           if (fixed.length) Object.assign(clip, { name: wordsText(fixed), caption: { ...clip.caption, words: fixed } });
           else removeClip(track, clip.id);
         }

@@ -14,6 +14,7 @@ import { renameShown } from '../together';
 import { correctedWords, timelineWords } from '../transcripts';
 import type { Clip, Person, Project, Track, TranscriptWord } from '../types';
 import { clone } from '../util';
+import { voicedCaptions } from '../voiced';
 import { shownAt } from '../who';
 import { command, CommandError, invoke, type CommandContext } from './define';
 import { graphicsCommands, reword } from './graphics';
@@ -462,10 +463,11 @@ export const wordCommands = [
     run(ctx, input) {
       const changed = new Set<string>();
       const missed: string[] = [];
+      const voiced = voicedCaptions(ctx.project, ctx.seq, ctx.transcripts);
       for (const { clipId, text, heard, strong, emoji } of input.captions) {
         const clip = captionOf(ctx, clipId);
         const before = JSON.stringify(clip.caption!.words);
-        if (text !== undefined) reword(ctx, clip, text, heard ?? true);
+        if (text !== undefined) reword(ctx, clip, text, heard ?? true, voiced);
         const { words } = clip.caption!;
         if (strong) {
           const wanted = strong.flatMap((s) => s.split(/\s+/)).map(bareWord).filter(Boolean);

@@ -85,6 +85,10 @@ It uses the same tools as you, you watch every step, and one **Undo** takes back
 **Export** runs a check first: words under the buttons of the app, captions nobody can read, claims without proof, music without a licence, a missing note that AI made something.
 What it finds can be opened and put right from the list. Then look at the file once on your phone, with the sound off, and once with it on.
 
+What stands beside the video is written under **Texts for the post**, in the menu of the timeline's name: a text for every app, for clips, ads and whole episodes. With a
+Claude key they are written, without one they are put together from what the video says. When the timeline has chapters, **Add the chapters** puts them under the
+text for YouTube.
+
 ## When something is stuck
 
 - **Tasks** at the top says what is running and what went wrong, with a button to try again.

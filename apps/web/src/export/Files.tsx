@@ -1,11 +1,12 @@
 /** The files of this project: being made, failed, and done. */
 import type { Chapter, Job, Project, ProjectPages, Sequence, SharedPage } from '@cutroom/core';
-import { ArrowUpToLine, Check, CircleAlert, Copy, Download, Ellipsis, ExternalLink, FileText, Film, FolderOpen, Image, Inbox, MessageSquareShare, MessageSquareText, Play, RotateCw, Table2, Trash2, X } from 'lucide-react';
+import { ArrowUpToLine, Check, CircleAlert, Copy, Download, Ellipsis, ExternalLink, FileText, Film, FolderOpen, Image, Inbox, MessageSquareShare, MessageSquareText, PenLine, Play, RotateCw, Table2, Trash2, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { api } from '../lib/api';
 import { ago, bytes, clock, plural } from '../lib/format';
 import { mac, SHOW_FILE } from '../lib/platform';
 import { openArrivals } from '../notes/store';
+import { openPosting } from '../posting/store';
 import { auditRecord } from '../review';
 import { showError, toast, useApp } from '../state/app';
 import { useProject } from '../state/project';
@@ -71,6 +72,8 @@ function List({ pages, there, files, error, reload }: { pages: ProjectPages | nu
     ...(pages?.made ?? []).map((job) => ({ at: job.updatedAt, row: <ReadyPage key={job.id} job={job} page={pages!.pages[job.id]} folder={folder} there={there} /> })),
   ].sort((a, b) => b.at - a.at);
   const written = useMemo(() => [...new Map(done.flatMap((f) => (f.seq && postsOf(f.seq).length ? [[f.seq.id, { file: f, posts: postsOf(f.seq) }] as const] : []))).values()], [done]);
+  // A video without a word beside it is rarely meant that way.
+  const silent = useMemo(() => [...new Set(done.flatMap((f) => (f.seq && VIDEOS.includes(endingOf(f.fileName)) && !postsOf(f.seq).length ? [f.seq] : [])))], [done]);
 
   if (!open.length && !others.length && !making.length && !rows.length) {
     if (error) return <Empty icon={<CircleAlert size={22} />} title="The list of your exports did not load" actions={<Button onClick={reload}>Try again</Button>}>{error.message}</Empty>;
@@ -99,6 +102,12 @@ function List({ pages, there, files, error, reload }: { pages: ProjectPages | nu
         <div className={css.together}>
           <p>{plural(written.length, 'video')} here come with a text for the post.</p>
           <Button size="sm" icon={<FileText size={13} />} onClick={() => save(new Blob([written.map(({ file, posts }) => `${file.fileName}\n\n${printPosts(posts)}`).join('\n\n\n')], { type: 'text/plain' }), `${project.name} posts.txt`)}>Save them as one file</Button>
+        </div>
+      )}
+      {silent.length > 0 && (
+        <div className={css.together}>
+          <p>{silent.length === 1 ? `"${silent[0]!.name}" has no text for the post yet.` : `${silent.length} videos here have no text for the post yet.`}</p>
+          <Button size="sm" icon={<PenLine size={13} />} onClick={() => openPosting(silent[0]!.id)}>Write {silent.length > 1 ? 'them' : 'it'}</Button>
         </div>
       )}
       {rows.slice(0, shown).map(({ row }) => row)}
@@ -219,6 +228,7 @@ function deletions(there: OnDisk[], jobId: string, at: number): MenuEntry[] {
   ];
 }
 
+const VIDEOS = ['mp4', 'webm', 'mov'];
 const PLAYABLE = ['mp4', 'webm', 'mov', 'gif', 'jpg', 'png', 'mp3', 'wav'];
 
 function Ready({ file, canShow, there }: { file: Finished; canShow: boolean; there: OnDisk[] }) {
@@ -259,6 +269,7 @@ function Ready({ file, canShow, there }: { file: Finished; canShow: boolean; the
         path ? { label: 'Copy where the file is', icon: <Copy size={14} />, run: () => void copy(path, 'The path of the file is copied.') } : null,
         file.subtitles ? { label: 'Save the captions (.srt)', icon: <FileText size={14} />, run: () => fetchAndSave(file.subtitles!, `${stem}.srt`) } : null,
         facts.cover ? { label: 'Save the cover (.jpg)', icon: <Image size={14} />, run: () => fetchAndSave(`/api/exports/${file.key}/cover`, `${stem}.jpg`) } : null,
+        seq ? { label: postsOf(seq).length ? 'Change the texts for the post' : 'Write a text for the post', icon: <PenLine size={14} />, run: () => openPosting(seq.id) } : null,
         seq ? { label: 'Save a record of AI and sources', icon: <FileText size={14} />, run: record } : null,
         file.entry ? 'line' : null,
         file.entry ? { label: 'Remove from this list', icon: <X size={14} />, run: () => void forget(file.entry!) } : null,

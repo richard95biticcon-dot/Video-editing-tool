@@ -27,6 +27,7 @@ import { changeEntries, voiceEntries } from '../inspector/doors';
 import { askNext } from '../inspector/NextShot';
 import { typeSpeed } from '../inspector/typeInto';
 import { musicEntries } from '../musicFit';
+import { addCaption } from '../panels/captions/add';
 import { studioEntries } from '../studioVoice';
 import { addChapter, addMarker, canPaste, copiedLook, copy, cut, duplicate, extendToPlayhead, freeze, group, markRange, nest, paste, pasteAttributes, remove, selectForward, split, swap, toggleEnabled, toggleMuted, ungroup } from '../actions';
 import { meant, pickedWith } from '../pairs';
@@ -170,6 +171,7 @@ function gapMenu(track: Track | undefined, frame: number): MenuEntry[] {
   const slot = track && gapAt(track, frame);
   const source = track && partFor(track);
   return [
+    track?.role === 'captions' && { label: 'Write a caption here', disabled: track.locked, why: 'This track is locked.', run: () => void addCaption(secondsOf(frame)) },
     { label: 'Paste here', shortcut: 'edit.paste', disabled: !canPaste(), why: 'Copy a clip first.', run: () => {
       seek(frame);
       paste();

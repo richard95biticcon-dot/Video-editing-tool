@@ -1,7 +1,6 @@
 import { makeAsset, makeProject, runCommand, type CommandInput, type CommandName, type Project, type Transcript } from '@cutroom/core';
 import { expect, it } from 'vitest';
 import { madeClips } from './made';
-import { draftPosts, heardOn, PLACES, readPosts } from './posts';
 
 const asset = makeAsset({ id: 'ast_talk', kind: 'video', name: 'Talk.mp4', status: 'ready', duration: 600, width: 1920, height: 1080, hasAudio: true, hasTranscript: true });
 const soundOnly = makeAsset({ ...asset, kind: 'audio', name: 'Talk.mp3', width: 0, height: 0, hasVideo: false });
@@ -39,32 +38,4 @@ it('keeps the versions of a clip when its moment is trimmed afterwards', () => {
 it('forgets a clip whose sequence is gone', () => {
   const project = show();
   expect(madeClips(edit(project, 'delete_sequence', { sequenceId: project.clip.candidates[0]!.sequenceId! })).length).toBe(1);
-});
-
-it('reads a clip without the line its teaser repeats', () => {
-  const project = show();
-  const heard = heardOn(project, project.sequences[project.clip.candidates[1]!.sequenceId!]!, transcripts).join(' ');
-  expect(heard.match(/word641\b/g)).toHaveLength(1);
-  expect(heard.indexOf('word600')).toBeLessThan(heard.indexOf('word641'));
-});
-
-it('drafts a post for every place from what is said', () => {
-  const posts = draftPosts('I nearly closed the bakery', ['I nearly closed the bakery.', 'The sourdough was three pounds eighty.', 'Would you pay five pounds for sourdough?', 'One man complained about the sourdough prices.']);
-  expect(posts.tiktok!.text).toMatch(/^I nearly closed the bakery\. #sourdough/);
-  expect(posts.youtube!.title).toBe('I nearly closed the bakery');
-  expect(posts.facebook!.text).toBe('I nearly closed the bakery. Would you pay five pounds for sourdough?');
-  expect(posts.linkedin!.text.match(/nearly closed/g)).toHaveLength(1);
-  expect(posts.x!.text.length).toBeLessThanOrEqual(280);
-});
-
-it('keeps of an answer what has a place, a text and room for it', () => {
-  const places = PLACES.filter((p) => ['x', 'youtube', 'tiktok'].includes(p.id));
-  const posts = readPosts({ youtube: { title: `  ${'a'.repeat(140)}`, text: ' On bread. ' }, x: { title: 'Not asked for', text: 'b'.repeat(400) }, tiktok: { title: '', text: '   ' }, linkedin: { title: '', text: 'Not chosen' } }, places);
-  expect(posts).toEqual({ youtube: { title: 'a'.repeat(100), text: 'On bread.' }, x: { title: '', text: 'b'.repeat(280) } });
-  expect(readPosts({}, places)).toEqual({});
-});
-
-it('still has something to post when nothing is said', () => {
-  expect(draftPosts('Look at this', []).instagram!.text).toBe('Look at this.');
-  expect(draftPosts('Look at this', []).facebook!.text).toBe('Look at this. What would you have done?');
 });

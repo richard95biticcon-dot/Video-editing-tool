@@ -355,25 +355,7 @@
 }
 
 .posts {
-  display: grid;
-  gap: 14px;
-  justify-items: start;
   padding: 14px 16px 20px;
-}
-.all {
-  margin-top: -8px;
-}
-.hint {
-  margin-top: -6px;
-  color: var(--text-3);
-}
-.hint button {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.hint button:hover {
-  color: var(--text);
 }
 
 @container studio (max-width: 1080px) {

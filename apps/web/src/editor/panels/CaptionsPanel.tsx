@@ -1,14 +1,15 @@
 import {
   areaFor, captionChoice, captionPlace, captionPreset, captionsCovered, captionsInTheWay, colorsSpoken, parseSubtitles, speakersTake, subtitleCues, toSrt, toVtt, wordsText, wornCaptions, type CaptionStyle, type Project, type Sequence, type ShelfItemOf, type Track,
 } from '@cutroom/core';
-import { Captions, Ellipsis, FileDown, FileUp } from 'lucide-react';
-import { useMemo, useRef, useState } from 'react';
+import { Captions, Ellipsis, FileDown, FileUp, Plus } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { plural } from '../../lib/format';
 import { applyCaptionStyle, captionsIn, useShelf, wearsCaptions, YourCaptions } from '../../shelf';
 import { toast } from '../../state/app';
 import { activeSequence, endLive, getProject, getSequence, liveEdit, run, runTogether, undo, useProject, useProjectStore, useSequence, type RunOptions } from '../../state/project';
 import { Button, ColorField, IconButton, Menu, Row, SliderNumber } from '../../ui';
 import { openDub } from '../dub/work';
+import { addCaption, useNewCaption } from './captions/add';
 import css from './captions/captions.module.css';
 import { CaptionList } from './captions/CaptionList';
 import { BySpeaker, GoesBySpeaker } from './captions/BySpeaker';
@@ -65,6 +66,8 @@ export function CaptionsPanel() {
   const track = useSequence(captionTrack);
   const [tab, setTab] = useState<'list' | 'style'>('list');
   const files = useImport();
+  const waiting = useNewCaption((s) => s.id);
+  useEffect(() => { if (waiting) setTab('list'); }, [waiting]);
   if (!track?.clips.length) return <Begin />;
   const again = () => run('add_captions', { ...(track.captionStyle ? { maxWords: track.captionStyle.maxWords } : {}) });
   const usual = () => {
@@ -135,6 +138,7 @@ function Begin() {
             : <Button variant="primary" block icon={<Captions size={14} />} disabled={!assets.length || loading} title={assets.length ? undefined : 'Put a video with speech on the timeline first'} onClick={write}>Write captions</Button>}
           {!assets.length && <p className={css.note}>Nobody speaks on the timeline yet. Put a video with speech on it, or import a subtitle file.</p>}
           <Button block variant="ghost" icon={<FileUp size={14} />} onClick={files.open}>Import .srt or .vtt</Button>
+          <Button block variant="ghost" icon={<Plus size={14} />} title="One caption at the playhead, with your own words" onClick={() => void addCaption(undefined, { preset: preset ?? undefined, own })}>Write one by hand</Button>
           {assets.length > 0 && !missing.length && !loading && <Button block variant="ghost" icon={<FileDown size={14} />} title="What is said, in whole lines, to go beside the video. Nothing is written into the picture" onClick={() => save('srt')}>Save only an .srt file</Button>}
           {files.input}
         </Section>

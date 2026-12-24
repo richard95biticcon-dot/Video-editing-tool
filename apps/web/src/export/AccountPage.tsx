@@ -6,6 +6,7 @@ import { ClaudeButton, TakeTable } from '../kit';
 import { api } from '../lib/api';
 import { ago, clock, plural } from '../lib/format';
 import { showError } from '../state/app';
+import { openPostingForAds } from '../posting/store';
 import { useProject } from '../state/project';
 import { AD_PLACES } from '../studios/ads/craft/post';
 import { postsPrice, writePosts } from '../studios/ads/posts';
@@ -87,7 +88,7 @@ function Fill({ form }: { form: AccountForm }) {
       {like === null && <Notice>There is no ad in this sheet to copy, so only names, texts, addresses and videos are filled in. Campaign, audience, budget and button are left to you. Export an ad from the account instead, and they come along.</Notice>}
       {like !== null && parts.video !== null && !sheet.rows[like]![parts.video] && <Notice>The ad that is copied has no video in its row. Take one with a video: ads with a picture are set up differently.</Notice>}
       {naming.length > 0 && <Notice>{naming.join(', ')} still {naming.length > 1 ? 'hold' : 'holds'} the name of the old ad. Change it in the sheet or in the account, or its visits are counted together with those of the new ones.</Notice>}
-      <NoText chosen={chosen} place={place?.name} copied={like !== null} />
+      <NoText chosen={chosen} place={AD_PLACES.find((p) => p.id === place?.id)} copied={like !== null} />
       <Ads form={form} />
       <Next form={form} emptied={emptied} />
     </>
@@ -131,18 +132,19 @@ function Column({ form: { brought, setPart }, part }: { form: AccountForm; part:
   );
 }
 
-function NoText({ chosen, place, copied }: { chosen: AdRow[]; place: string | undefined; copied: boolean }) {
+function NoText({ chosen, place, copied }: { chosen: AdRow[]; place: (typeof AD_PLACES)[number] | undefined; copied: boolean }) {
   const project = useProject((p) => p);
   const claude = useClaude();
   const without = chosen.filter((r) => !r.ad.text);
   if (!without.length || !place) return null;
-  const ids = without.map((r) => r.choice.sequenceId).filter((id) => project.ad.variants.some((v) => v.sequenceId === id));
-  const runsThere = project.ad.platforms.some((id) => AD_PLACES.some((p) => p.name === place && p.runsOn === id));
+  const all = [...new Set(without.map((r) => r.choice.sequenceId))].filter((id) => project.sequences[id]);
+  const ids = all.filter((id) => project.ad.variants.some((v) => v.sequenceId === id));
   const many = without.length > 1;
-  const action = ids.length > 0 && runsThere && (claude
+  // Those from the Ads studio get their texts by script, where the ads run. Any other place, and ads made by hand, have theirs in a window.
+  const action = all.length > 0 && (ids.length < all.length || !project.ad.platforms.includes(place.runsOn) ? <Button size="sm" onClick={() => openPostingForAds(all, place.id)}>Write {many ? 'them' : 'it'}</Button> : claude
     ? <ClaudeButton size="sm" cost={() => postsPrice(ids)} onClick={() => void writePosts(ids)}>Write {many ? 'them' : 'it'}</ClaudeButton>
     : <Button size="sm" onClick={() => void writePosts(ids)}>Draft {many ? 'them' : 'it'}</Button>);
-  return <Notice quiet action={action}>{plural(without.length, 'ad')} {many ? 'have' : 'has'} no text of {many ? 'their' : 'its'} own for {place}. {copied ? 'The text of the ad that is copied stays, which keeps a test of openings fair.' : 'The column stays empty.'}</Notice>;
+  return <Notice quiet action={action}>{plural(without.length, 'ad')} {many ? 'have' : 'has'} no text of {many ? 'their' : 'its'} own for {place.name}. {copied ? 'The text of the ad that is copied stays, which keeps a test of openings fair.' : 'The column stays empty.'}</Notice>;
 }
 
 function Ads({ form: { rows, chosen, change, toggle } }: { form: AccountForm }) {

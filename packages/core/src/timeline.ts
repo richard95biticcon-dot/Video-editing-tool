@@ -5,7 +5,7 @@
  *  - positions are whole frames
  */
 import { busOf } from './buses';
-import { wordsText } from './captions';
+import { fillCaption, fillsCaption, wordsText } from './captions';
 import { travels } from './motion';
 import { makeTransition } from './transitions';
 import { exactFps, secondsToFrames } from './time';
@@ -292,6 +292,14 @@ export function trimTail(clip: Clip, delta: number, fps: number): void {
   fitExtras(clip);
 }
 
+/** Moves both edges, the left one like `trimHead` and the right one like `trimTail`. Words of a caption that nobody says go along with its length. */
+export function trimEdges(clip: Clip, head: number, tail: number, fps: number): void {
+  const typed = clip.caption && fillsCaption(clip.caption.words, clip.duration / exactFps(fps));
+  trimHead(clip, head, fps);
+  trimTail(clip, tail, fps);
+  if (typed) clip.caption!.words = fillCaption(clip.caption!.words, clip.duration / exactFps(fps));
+}
+
 /** What an edit has cut: the links of the right-hand parts, with those that they had. An edit makes all of its ids with one function. */
 const cuts = new WeakMap<() => string, { edit: string; was: Map<string, string> }>();
 
@@ -415,8 +423,8 @@ export function clearRange(track: Track, start: number, end: number, fps: number
       right = splitClip(track, clip, end, fps, newId)!;
       trimTail(clip, start - clipEnd(clip), fps);
       delete right.transitionIn;
-    } else if (clip.start < start) trimTail(clip, start - clipEnd(clip), fps);
-    else trimHead(clip, end - clip.start, fps);
+    } else if (clip.start < start) trimEdges(clip, 0, start - clipEnd(clip), fps);
+    else trimEdges(clip, end - clip.start, 0, fps);
     for (const part of [clip, right]) {
       if (!part?.caption) continue;
       if (part.caption.words.length) part.name = wordsText(part.caption.words);

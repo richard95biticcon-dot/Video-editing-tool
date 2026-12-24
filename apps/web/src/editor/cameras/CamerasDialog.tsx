@@ -168,7 +168,7 @@ function CamerasDialog({ ids: given }: { ids: string[] }) {
           <span className={css.seconds}><NumberField label="Shortest shot" value={shortest} min={1} max={20} step={0.5} unit="s" onChange={setShortest} /></span>
         </Row>
         <Row label="Everybody"><Segmented label="How often everybody is shown" value={wide} options={WIDE} onChange={setWide} /></Row>
-        {frame && <Row label="Frame"><span className={css.about}>{frame.width} × {frame.height}{frame.fps ? `, ${frame.fps} fps` : ''}, like the cameras. "Copy into another shape" makes an upright one of it later.</span></Row>}
+        {frame && <Row label="Frame"><span className={css.about}>{frame.width} × {frame.height}{frame.fps ? `, ${frame.fps} fps` : ''}, like the cameras. Copy it into another shape later.</span></Row>}
       </section>
       {failed && <p ref={wrong} className={css.wrong} role="alert"><CircleAlert size={14} /><span><b>{failed.message}</b> {failed.hint}</span></p>}
     </Dialog>

@@ -9,6 +9,7 @@ import { hasSound } from '../editor/pairs';
 import { PANELS } from '../editor/panels';
 import { setAudio } from '../editor/panels/audio/store';
 import { openDub } from '../editor/dub/work';
+import { addCaption } from '../editor/panels/captions/add';
 import { openGoOver } from '../editor/panels/captions/GoOver';
 import { captionTrack } from '../editor/panels/captions/lines';
 import { save as saveCaptions } from '../editor/panels/CaptionsPanel';
@@ -76,6 +77,7 @@ export function captions(): Entry[] {
     run(name, { clear });
   };
   return under('Captions', Captions, [
+    { id: 'caption.write', label: 'Write a caption by hand', detail: 'One caption at the playhead with your own words, for a line that was missed or where nobody speaks.', words: 'add caption new caption insert subtitle manual own words type missing line', run: () => void addCaption() },
     { id: 'caption.over', label: 'Go over the captions with Claude', detail: 'Suggests what was misheard, strong words, emoji and shorter wording.', words: 'proofread correct spelling typos keywords highlight emphasis shorten condense check subtitles', ai: true, blocked: none, run: openGoOver },
     { id: 'caption.strong', label: 'Pick out strong words in the captions', words: 'keywords highlight emphasis accent colour color important numbers', blocked: none, run: dress('pick_out_words', false) },
     { id: 'caption.no-strong', label: 'Let no word of the captions stand out', words: 'keywords highlight emphasis remove clear', blocked: none || (!strong && 'No word stands out.'), run: dress('pick_out_words', true) },

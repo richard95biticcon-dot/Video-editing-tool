@@ -1,12 +1,13 @@
 import { clipEnd, exactFps, shownWords, wordsText, type Bleep, type Clip, type Track } from '@cutroom/core';
-import { Merge, Trash2 } from 'lucide-react';
+import { Merge, Plus, Trash2 } from 'lucide-react';
 import { memo, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { clock, plural } from '../../../lib/format';
 import { toast } from '../../../state/app';
 import { endLive, getSequence, liveEdit, redo, resetGesture, run, select, undo, useProject, useProjectStore, useSequence } from '../../../state/project';
 import { seek, useTransport } from '../../../state/transport';
-import { IconButton, NumberField, TextArea } from '../../../ui';
+import { Button, IconButton, NumberField, TextArea } from '../../../ui';
 import { lastAtOrBelow } from '../transcript/text';
+import { addCaption, useNewCaption } from './add';
 import css from './captions.module.css';
 import { EmojiPick } from './EmojiPick';
 
@@ -22,7 +23,12 @@ export function CaptionList({ track }: { track: Track }) {
   });
   const list = useRef<HTMLOListElement>(null);
   /** The caption whose text should get the keyboard once it is open. Selecting one on the timeline must not steal it. */
-  const typing = useRef<{ id: string; at: 'start' | 'end' } | null>(null);
+  const typing = useRef<{ id: string; at: Focus } | null>(null);
+  const waiting = useNewCaption((s) => s.id);
+  if (waiting) typing.current = { id: waiting, at: 'all' };
+  useEffect(() => {
+    if (waiting && waiting === open) useNewCaption.setState({ id: null });
+  }, [waiting, open]);
   useEffect(() => {
     list.current?.querySelector(`[data-id="${open ?? now}"]`)?.scrollIntoView({ block: 'nearest' });
   }, [open, now]);
@@ -35,7 +41,10 @@ export function CaptionList({ track }: { track: Track }) {
   };
   return (
     <>
-      <p className={css.count}>{plural(clips.length, 'caption')}. Enter splits one at the cursor, an emptied one is taken out.</p>
+      <div className={css.count}>
+        <p>{plural(clips.length, 'caption')}. Enter splits one at the cursor, an emptied one is taken out.</p>
+        <Button size="sm" icon={<Plus size={13} />} title="A caption with your own words at the playhead, for a line that was missed" onClick={() => void addCaption()}>Write one</Button>
+      </div>
       <ol ref={list} className={css.list}>
         {clips.map((clip, i) => clip.id === open
           ? <Open key={clip.id} clip={clip} previous={clips[i - 1]} next={clips[i + 1]} fps={fps} focus={typing.current?.id === clip.id ? typing.current.at : null} onShow={show} />
@@ -56,15 +65,18 @@ const Line = memo(function Line({ clip, fps, bleep, on, onOpen }: { clip: Clip; 
   );
 }, (a, b) => a.clip === b.clip && a.on === b.on && a.fps === b.fps && a.bleep === b.bleep);
 
-function Open({ clip, previous, next, fps, focus, onShow }: { clip: Clip; previous: Clip | undefined; next: Clip | undefined; fps: number; focus: 'start' | 'end' | null; onShow: (clip: Clip | undefined, at?: 'start' | 'end') => void }) {
+/** Where the cursor goes in a caption that is opened. In a new one the words are there to be typed over. */
+type Focus = 'start' | 'end' | 'all';
+
+function Open({ clip, previous, next, fps, focus, onShow }: { clip: Clip; previous: Clip | undefined; next: Clip | undefined; fps: number; focus: Focus | null; onShow: (clip: Clip | undefined, at?: 'start' | 'end') => void }) {
   const text = wordsText(clip.caption!.words);
   const [draft, setDraft] = useState<string | null>(null);
   const box = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
     if (!focus || !box.current) return;
     box.current.focus({ preventScroll: true });
-    const at = focus === 'end' ? box.current.value.length : 0;
-    box.current.setSelectionRange(at, at);
+    const { length } = box.current.value;
+    box.current.setSelectionRange(focus === 'end' ? length : 0, focus === 'start' ? 0 : length);
   }, [clip.id]);
   const emptied = draft !== null && !draft.trim();
   const write = (value: string) => {

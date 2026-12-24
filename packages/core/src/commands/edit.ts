@@ -20,7 +20,7 @@ import { carryWords, wordsOver } from '../sameSound';
 import { copyOf, exchange, ownShot, seenWith, sharers, showInstead } from '../splitScreen';
 import {
   allClips, clampSpeed, clearRange, clipEnd, closeGap, consumed, extractRanges, filledPart, findClip, framesTo, freeTrack, handles, insertClip, isFree,
-  momentIn, openGap, removeClip, roundOf, secondsIn, sortTrack, sourceSpan, sourceTimeAt, splitClip, trackAccepts, trimHead, trimTail, untie, withPartners, type ClipLocation,
+  momentIn, openGap, removeClip, roundOf, secondsIn, sortTrack, sourceSpan, sourceTimeAt, splitClip, trackAccepts, trimEdges, trimHead, trimTail, untie, withPartners, type ClipLocation,
 } from '../timeline';
 import { soundRole } from '../sounds';
 import { exactFps } from '../time';
@@ -598,8 +598,7 @@ export const editCommands = [
               continue;
             }
             const later = clip === last.clip ? tail : Math.min(0, end + tail - clipEnd(clip));
-            trimHead(clip, clip === first.clip ? head : Math.max(0, from - clip.start), ctx.fps);
-            trimTail(clip, later, ctx.fps);
+            trimEdges(clip, clip === first.clip ? head : Math.max(0, from - clip.start), later, ctx.fps);
             if (!stands) clip.start -= head;
           }
           if (mode !== 'none' && growth < 0) follow(track, end, growth, mode === 'row');
@@ -725,8 +724,8 @@ export const editCommands = [
       if (delta !== wanted) ctx.note('Stopped at the end of the available media.');
       const at = clip.start;
       for (const { left, right } of cuts) {
-        trimTail(left, delta, ctx.fps);
-        trimHead(right, delta, ctx.fps);
+        trimEdges(left, 0, delta, ctx.fps);
+        trimEdges(right, delta, 0, ctx.fps);
       }
       if (!input.alone) {
         const done = cuts.flatMap(({ left, right }) => [left.id, right.id]);

@@ -40,6 +40,16 @@ describe('captions', () => {
     expect(film.found('no-captions')).toMatchObject([{ severity: 'tip' }]);
   });
 
+  it('asks for the words of one that was put there by hand and never written', () => {
+    const film = Film.finished();
+    const [first] = film.track('captions').clips;
+    film.run('delete_clips', { clipIds: [first!.id] });
+    const { clipId } = film.run('add_caption', { text: '[What is said here]', at: first!.start / 30 });
+    expect(film.found('unwritten')).toMatchObject([{ severity: 'problem', clipIds: [clipId] }]);
+    film.run('edit_caption', { clipId: clipId as string, text: 'I do not know what to say.' });
+    expect(film.found('unwritten')).toEqual([]);
+  });
+
   it('shows hidden ones again', () => {
     const film = Film.finished();
     film.run('set_track', { trackId: film.track('captions').id, hidden: true });

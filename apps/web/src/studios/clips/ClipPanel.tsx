@@ -13,6 +13,7 @@ import type { Voice } from '../../editor/panels/transcript/voices';
 import { openWho } from '../../editor/who/WhoDialog';
 import { CaptionSample, TextSample } from '../../kit';
 import { go, projectPath } from '../../lib/router';
+import { PostTexts } from '../../posting/PostTexts';
 import { ReviewList, useReview } from '../../review';
 import { applyCaptionStyle, setHeadline } from '../../shelf';
 import { showError, toast } from '../../state/app';
@@ -23,8 +24,7 @@ import { openTimeline } from '../visit';
 import { askAgain } from './Again';
 import { ClipWords } from './ClipWords';
 import { CaptionLooks, handOn, HeadlineLooks, type HeadlineEdit } from './looks';
-import type { Made } from './made';
-import { PostTexts } from './PostTexts';
+import { madeClips, type Made } from './made';
 import css from './review.module.css';
 import { beginning } from './sampleWords';
 import { goTo, setClips, useClips, type Tab } from './state';
@@ -57,12 +57,19 @@ export function ClipPanel({ seq, made }: { seq: Sequence; made: Made }) {
       {tab === 'words' ? <ClipWords /> : (
         <div className={css.scroll}>
           {tab === 'look' && <Look seq={seq} made={made} />}
-          {tab === 'post' && <PostTexts seq={seq} />}
+          {tab === 'post' && <Posts seq={seq} />}
           {tab === 'check' && <div className={css.check}><ReviewList sequenceId={seq.id} /></div>}
         </div>
       )}
     </aside>
   );
+}
+
+function Posts({ seq }: { seq: Sequence }) {
+  const candidates = useProject((p) => p.clip.candidates);
+  const sequences = useProject((p) => p.sequences);
+  const all = useMemo(() => madeClips(getProject()).map((m) => m.sequence), [candidates, sequences]);
+  return <div className={css.posts}><PostTexts seq={seq} all={all} what="clips" /></div>;
 }
 
 function entries(seq: Sequence, made: Made): MenuEntry[] {

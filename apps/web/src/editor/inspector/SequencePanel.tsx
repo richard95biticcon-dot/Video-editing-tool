@@ -3,10 +3,11 @@ import { ASPECTS, clipEnd, exactFps, placeName, placementsFor, platformsFor, run
 import { Clapperboard, Copy, Flag, Grid2x2Check, MoreHorizontal, Trash2, X } from 'lucide-react';
 import { useMemo } from 'react';
 import { openCompare } from '../../compare/store';
-import { copyChaptersOf } from '../../export/posts';
+import { copyChaptersOf, postsOf } from '../../export/posts';
 import { clock, plural } from '../../lib/format';
 import { inOrder, shortNames } from '../../lib/names';
 import { withKeys } from '../../lib/shortcuts';
+import { openPosting } from '../../posting/store';
 import { getSequence, liveEdit, run, setFocus, useProject, useSequence } from '../../state/project';
 import { seek } from '../../state/transport';
 import { setView, useView } from '../../state/view';
@@ -46,6 +47,7 @@ export function SequencePanel() {
       <RangeSection seq={seq} />
       <NotesSection />
       <MarkerSection markers={seq.markers} fps={exactFps(seq.fps)} />
+      <PostsSection seq={seq} />
       <VersionSection seq={seq} />
     </>
   );
@@ -220,6 +222,19 @@ function MarkerSection({ markers, fps }: { markers: Marker[]; fps: number }) {
           {sorted.some((m) => m.kind === 'chapter') && <Button size="sm" title="Copies their times and names, to paste into the text under the video" onClick={() => copyChaptersOf(getSequence())}>Copy chapters</Button>}
           {sorted.length > 1 && <Button size="sm" variant="ghost" onClick={() => run('remove_markers', {})}>Delete all</Button>}
         </div>
+      </Part>
+    </Section>
+  );
+}
+
+/** What stands beside the video where it is posted. */
+function PostsSection({ seq }: { seq: Sequence }) {
+  const texts = postsOf(seq);
+  return (
+    <Section id="seq.posts" title="Texts for the post" words="caption description title hashtags primary text headline copy" summary={texts.length || undefined}>
+      {texts.map(({ id, name, title, text }) => <Part key={id} words={name}><p className={css.told}><b>{name}</b><span title={text}>{title || text}</span></p></Part>)}
+      <Part words="write change">
+        <div className={css.actions}><Button size="sm" title="What stands beside this video when it is posted or runs as an ad, for every app" onClick={() => openPosting(seq.id)}>{texts.length ? 'Change them' : 'Write them'}</Button></div>
       </Part>
     </Section>
   );

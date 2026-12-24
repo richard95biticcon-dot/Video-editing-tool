@@ -33,7 +33,7 @@ export { paceOf, rhythmOf, shotCuts, type OnBeat, type Pace } from './pace';
 export { bestStretches, MONTAGE_PACES, planMontage, pulsesOn, type MontageCut, type MontagePace, type MontageShot, type Pulse } from './montage';
 export { tempoOf } from './tempo';
 export { tonesIn, tonesOf } from './tones';
-export { beatsOf, readBeats, repeated, rolesOfLines, type BeatMark, type Film, type FilmBeat } from './borrowed';
+export { asksForIt, beatsOf, readBeats, repeated, rolesOfLines, type BeatMark, type Film, type FilmBeat } from './borrowed';
 export { beatTimes, lineTime, totalSeconds, type BeatTime } from './beatTimes';
 export * from './evaluate';
 export { frameKey, sectionsOf, type Section } from './sections';
