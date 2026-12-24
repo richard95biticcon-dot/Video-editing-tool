@@ -1,6 +1,7 @@
 /** Does the file suit the places it is meant for? */
 import { ASPECTS, aspectOf, clipEnd, placementsFor, timelinesOf } from '@cutroom/core';
 import { PLATFORMS, type Placement, type Platform } from '@cutroom/core/marketing';
+import { claimsIn, numberIn } from '../../lib/amounts';
 import { clock } from '../../lib/format';
 import type { Edit } from '../../state/project';
 import { appName, type Context, type Rule } from '../context';
@@ -96,15 +97,14 @@ const callToAction: Rule = (c) => {
   }];
 };
 
-const PRICE = /[$€£]\s?\d+(?:[.,]\d+)*/g;
-const amount = (price: string): number => Number(price.replace(/[^\d.,]/g, '').replace(/[.,](?=\d{3}(?!\d))/g, '').replace(',', '.'));
-
 const prices: Rule = (c) => {
   const { product } = c.project.ad;
-  if (!c.ad || !product.price.match(PRICE)) return [];
-  const known = [product.price, product.offer, product.description, ...product.proof.map((p) => p.text)].flatMap((text) => text.match(PRICE) ?? []).map(amount);
+  if (!c.ad || !claimsIn(product.price).length) return [];
+  // A version from a table is about the product of its row, which can hold a bare "24".
+  const row = Object.values(c.seq.row ?? {}).flatMap((value) => value.match(/\d[\d.,]*/g) ?? []);
+  const known = [...[product.price, product.offer, product.description, ...product.proof.map((p) => p.text)].flatMap(claimsIn), ...row].map(numberIn);
   return onScreenText(c).flatMap(({ clip, text }): Finding[] => {
-    const wrong = (text.match(PRICE) ?? []).find((price) => !known.includes(amount(price)));
+    const wrong = claimsIn(text).find((price) => !known.includes(numberIn(price)));
     return wrong ? [{ id: `price:${clip.id}`, severity: 'tip', area: 'claims', title: 'A price that is not in the product details', at: c.seconds(clip.start), clipIds: [clip.id], detail: `The screen says ${wrong}, the product details say ${product.price}${product.offer ? ` and "${product.offer}"` : ''}. Ads are rejected when the price differs from the page they lead to.` }] : [];
   });
 };

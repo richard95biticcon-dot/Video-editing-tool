@@ -12,7 +12,7 @@ export const signOffs = ({ arrives, line, sound }: Closing, logo: Tones | null =
   const build = (parts: (project: Project) => SignOffParts): Element['build'] => (act, { at, seconds, last }, project) =>
     act('add_sign_off', { way: id, duration: seconds, line, ...(arrives ? { arrives } : {}), ...(last ? {} : { at }), ...parts(project) }).clipIds;
   return {
-    id: `sign-off ${id}`, name, about, words: `sign-off sign off at the end ${words}`, seconds: 3, last: true, rest: TELLING[id],
+    id: `sign-off ${id}`, name, about: arrives === 'cover' ? about.replace('logo', 'cover') : about, words: `sign-off sign off at the end ${words}`, seconds: 3, last: true, rest: TELLING[id],
     build: build((project) => (logo ? { ground: groundFor(logo, signOffGround(id, project), project) } : {})),
     prepare: async () => {
       const { partsFor } = await import('../../../ai/signoff');

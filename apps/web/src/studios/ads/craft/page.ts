@@ -1,5 +1,6 @@
 /** Reads a shop page without AI: what can be recognised by its shape. Everything found is shown for the person to confirm. */
 import type { ProductPage, ProofPoint } from '@cutroom/core';
+import { pricesIn } from '../../../lib/amounts';
 import { lastOrdersIn } from './known';
 import { asOutcome, asPain, asPrice, asRival, countWords, lower, overlap, sameLine, spokenName, upper } from './wording';
 
@@ -40,8 +41,15 @@ export function asLink(typed: string): string | null {
   }
 }
 
+/** What a thing costs, as a note says it: "£28" in "Was £38, now £28. Save £10", and in "28 pounds". */
+export function priceIn(text: string): string {
+  const prices = pricesIn(text);
+  const pounds = /\b(\d+(?:\.\d\d)?) (?:pounds|quid)\b/i.exec(text)?.[1];
+  return (prices.find((p) => !p.before) ?? prices[0])?.value ?? (pounds ? `£${pounds}` : '');
+}
+
 const GUARANTEE = /\b(?:returns?|refunds?|money.back|guarantee[ds]?|warranty|free trial|risk.free|send it back|\d+ (?:nights?|days?) to try|arrives? (?:broken|damaged))\b/i;
-/** "£28 or three for £72" holds an offer: "Three for £72". In a note it is often "three for 72". */
+/** "£28 or three for £72" holds an offer: "Three for £72". In a note it is often "three for 72", which gets the currency of the price. */
 const SEVERAL = /\b(?:\d{1,2}|two|three|four|five|six|ten) for (?:only |just )?[$€£]?\s?\d+(?:[.,]\d{2})?(?!\d|\s?(?:seconds?|minutes?|hours?|days?|nights?|weeks?|months?|years?|people|persons?)\b)/i;
 const SENT = /\b(?:sent|ships?|shipped|dispatched|delivered|delivery|posted)\b.*\b(?:days?|hours?|tomorrow)\b/i;
 const OFFER = /\b(?:\d+\s?% off|save (?:[$€£]\s?)?\d+|half price|buy \w+,? get \w+|free (?:\w+ )?(?:shipping|delivery) (?:on|over|with|until|this)|use code \w+|code [A-Z0-9]{4,}|today only|ends (?:on )?\w+|black friday|while (?:stocks?|supplies) last)\b/i;
@@ -132,8 +140,10 @@ export function readPage(page: ProductPage): Found {
   const all = claims(`${text}\n${page.description}`).filter((c) => overlap(c, name) < 0.99 && !reviews.some((r) => sameLine(r) === sameLine(c)) && ![name, page.description].some((t) => sameLine(t) === sameLine(c)));
   const guarantee = all.filter((c) => GUARANTEE.test(c)).slice(0, 2);
   const isOffer = (c: string) => !guarantee.includes(c) && (SEVERAL.test(c) || OFFER.test(c));
-  const [offer = '', ...others] = all.filter(isOffer).map((c) => upper(SEVERAL.exec(c)?.[0] ?? c));
   const price = asPrice(page.price) ?? page.price.trim();
+  const [front, back] = [/^\p{Sc}/u, /\s?\p{Sc}$/u].map((sign) => sign.exec(price)?.[0] ?? '');
+  const inFull = (several: string) => (/\p{Sc}/u.test(several) ? several : several.replace(/\d+(?:[.,]\d{2})?$/, (n) => `${front}${n}${front ? '' : back}`));
+  const [offer = '', ...others] = all.filter(isOffer).map((c) => upper(SEVERAL.test(c) ? inFull(SEVERAL.exec(c)![0]) : c));
   const last = lastOrdersIn(all.filter((c) => !isOffer(c)));
   const rest = all.filter((c) => !guarantee.includes(c) && !isOffer(c) && !last?.said.includes(c) && !/^[$€£]?\s?\d+(?:[.,]\d+)?\s?[$€£]?$/.test(c) && !RATING.test(c) && !saysPrice(c, price));
   const features = [...rest.filter((c) => MEASURE.test(c) || MADE.test(c) || SENT.test(c)), ...others].slice(0, 8);

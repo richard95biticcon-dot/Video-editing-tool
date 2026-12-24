@@ -1,7 +1,7 @@
 /** Which columns a pattern shows already. Most people design the first version with the words and the picture of one of their rows. */
 import { isSamePicture, pictureNamed, type Project } from '@cutroom/core';
+import { besideColumns, numberIn, pricesIn } from '../../lib/amounts';
 import type { Table } from '../../lib/table';
-import { besideColumns, numberIn, pricesIn } from './amounts';
 
 export interface Seen {
   /** The row that it shows, from 0. Null when it shows none of them as it is. */

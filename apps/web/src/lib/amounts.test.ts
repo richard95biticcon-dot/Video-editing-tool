@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { besideColumns, numberIn, pricesIn } from './amounts';
+import { besideColumns, claimsIn, numberIn, pricesIn } from './amounts';
 
 const prices = (text: string): string[] => pricesIn(text).map((a) => (a.before ? `before ${a.value}` : a.value));
 
@@ -17,6 +17,12 @@ it('knows the price of a product by the words beside an amount', () => {
   expect(prices('Now $59 instead of $79')).toEqual(['before $59', 'before $79']);
   expect(prices('Was $79\nNow $59')).toEqual(['before $79', '$59']);
   expect(prices('39 people, 4.9 stars')).toEqual([]);
+});
+
+it('leaves out what has to be ordered, and nothing else that is said about money', () => {
+  expect(claimsIn('Only £24 today, free delivery over £40')).toEqual(['£24']);
+  expect(claimsIn('Save *$10* today\nWas 79 €, now 59 €')).toEqual(['$10', '79 €', '59 €']);
+  for (const text of ['Free shipping on orders of $50', 'A pan under $60', 'Versandkostenfrei ab 50 €', 'Envío gratis desde 50 €', 'Shipping $4.95']) expect(claimsIn(text), text).toEqual([]);
 });
 
 it('changes a text beside its columns, and for a price only where one can be', () => {

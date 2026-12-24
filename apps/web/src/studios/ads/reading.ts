@@ -14,7 +14,7 @@ import { getProject, importAssets, run, runTogether, undo } from '../../state/pr
 import { importFiles } from '../../state/uploads';
 import type { FoundRule } from './craft/brief';
 import { alreadyThere, factsFrom, SINGLE, withFacts, type Answers, type FoundFact, type FoundPeople } from './craft/found';
-import { asLink, quotesIn, readPage } from './craft/page';
+import { asLink, priceIn, quotesIn, readPage } from './craft/page';
 import { readTogether, type PapersRead } from './craft/papers';
 import { sortFiles } from './craft/sort';
 import { sameLine } from './craft/wording';
@@ -94,11 +94,10 @@ export async function readLink(typed: string): Promise<void> {
 export function readText(text: string, over: Partial<Reading> = {}): void {
   const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
   const { product } = getAd();
-  const pounds = /\b(\d+(?:\.\d\d)?) (?:pounds|quid)\b/i.exec(text)?.[1];
   show({
     // The first line of a note goes on after the name: "Fig & Cedar, 220 g, 28 pounds."
     url: product.url, title: product.name || (lines[0] ?? '').split(/,\s|\.\s|\s[|–—]\s/)[0]!, description: lines.find((l) => l.split(' ').length > 8 && !/["“]/.test(l)) ?? '', brand: '',
-    price: /[$€£]\s?\d[\d.,]*/.exec(text)?.[0] ?? (product.price || (pounds ? `£${pounds}` : '')), images: [],
+    price: priceIn(text) || product.price, images: [],
     rating: /\d[.,]\d\s*(?:\/|out of|stars?|★)?.{0,20}?\(?[\d.,]+\s*(?:reviews|ratings)\)?/i.exec(text)?.[0] ?? '', ...quotesIn(lines.join('\n')), text: lines.join('\n').slice(0, 20_000),
   }, over);
 }

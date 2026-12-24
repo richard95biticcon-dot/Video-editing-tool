@@ -1,6 +1,7 @@
 /** What a table does to a timeline, row by row, before anything is made. Everything here works on copies. */
-import { clipEnd, CommandError, fieldKey, isAddress, isColor, pictureLike, pictureNamed, picturesOn, runCommand, type Asset, type Clip, type Field, type Project, type Sequence } from '@cutroom/core';
+import { clipEnd, CommandError, fieldKey, hasField, isAddress, isColor, pictureLike, pictureNamed, picturesOn, runCommand, type Asset, type Clip, type Field, type Project, type Sequence } from '@cutroom/core';
 import { shortNames } from '../../lib/names';
+import type { Table } from '../../lib/table';
 
 type Cells = Record<string, string>;
 
@@ -20,6 +21,20 @@ export function matchFields(fields: readonly Field[], columns: readonly string[]
     const near = columns.filter((c) => fieldKey(c).includes(key) || key.includes(fieldKey(c)));
     return { field, column: same ?? (near.length === 1 && key.length > 2 && fieldKey(near[0]!).length > 2 ? near[0]! : null) };
   });
+}
+
+/** Whether the pattern has a column of this table in it already. Those of a table that was there before say nothing about this one. */
+export const isAbout = (fields: readonly Field[], columns: readonly string[]): boolean => matchFields(fields, columns, {}).some(({ column }) => column !== null);
+
+/**
+ * What the versions are called when nobody says it: by the text that comes first, or, where rows have the same there or only a number, by the first
+ * column that tells them apart. Null when none does, or when the name of the pattern has a column in it.
+ */
+export function usualName(pattern: string, matches: readonly Match[], { columns, rows }: Table): string | null {
+  const tells = (column: string) => /^[^{}\n]{1,60}$/.test(column) && rows.every((r) => /\p{L}/u.test(r[column] ?? '') && !isAddress(r[column]!) && !isColor(r[column]!)) && new Set(rows.map((r) => r[column])).size === rows.length;
+  const first = (matches.find((m) => m.field.kind === 'text') ?? matches[0])?.column;
+  const column = [...(first ? [first] : []), ...columns].find(tells);
+  return column && !hasField(pattern) ? `${pattern} · {${column}}` : null;
 }
 
 /** Rows by what is their own. Usually they are called after the pattern, with their product behind it. */

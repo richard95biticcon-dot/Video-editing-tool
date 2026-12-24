@@ -12,7 +12,7 @@ import { endLive, getProject, liveEdit, run, runEdits, runTogether, useProject, 
 import { importFromWeb, pickAndImport, PICTURE_TYPES, reportImport } from '../../state/uploads';
 import { openExport } from '../../state/view';
 import { Button, Dialog, Field, IconButton, Input, Select, Spinner, TextArea } from '../../ui';
-import { bestFrame, colorColumns, columnsOf, fillRow, matchFields, missingPictures, rowNames, uncutPictures, type Filled, type Match } from './rows';
+import { bestFrame, colorColumns, columnsOf, fillRow, isAbout, matchFields, missingPictures, rowNames, uncutPictures, usualName, type Filled, type Match } from './rows';
 import { columnsSeen, type Seen } from './seen';
 import css from './table.module.css';
 import { useStill, type Paper } from './useStill';
@@ -54,11 +54,12 @@ function take(text: string, file: string): boolean {
   return table.rows.length > 0;
 }
 
-/** Puts the columns into a pattern that has none yet, where it shows what one of the rows says or what the columns are called. */
+/** Puts the columns into a pattern that has none of them yet, where it shows what one of the rows says or what the columns are called. */
 function putColumns(seq: Sequence | undefined, table: Table): Seen | null {
   const project = getProject();
-  if (!seq || fieldsOf(seq, project).length) return null;
-  const lines = linesOf(project, seq);
+  if (!seq || isAbout(fieldsOf(seq, project), table.columns)) return null;
+  // Its own words, also where a column of another table stands in for them.
+  const lines = linesOf(project, seq).map((line) => ({ ...line, text: line.own }));
   const clips = picturesIn(project, seq);
   const ids = [...new Set(clips.map((c) => c.assetId!))];
   const { callIt, name } = project.ad.product;
@@ -126,9 +127,10 @@ function Fill({ seq, table }: { seq: Sequence; table: Table }) {
   const matches = useMemo(() => matchFields(fields, table.columns, byHand), [fields, table, byHand]);
   const open = matches.filter((m) => m.column === null);
   const ready = fields.length > 0 && !open.length;
+  const usual = useMemo(() => usualName(original.name, matches, table), [original.name, matches, table]);
   const rows = useMemo(
-    () => (ready ? table.rows.slice(start, start + MOST).map((cells, i) => fillRow(project, original, cells, start + i, matches, pattern)) : []),
-    [ready, project, original, table, start, matches, pattern],
+    () => (ready ? table.rows.slice(start, start + MOST).map((cells, i) => fillRow(project, original, cells, start + i, matches, pattern.trim() || (usual ?? ''))) : []),
+    [ready, project, original, table, start, matches, pattern, usual],
   );
   const missing = useMemo(() => missingPictures(project, table.rows, matches), [project, table, matches]);
   const uncut = useMemo(() => uncutPictures(project, original, table.rows, matches), [project, original, table, matches]);
@@ -143,6 +145,9 @@ function Fill({ seq, table }: { seq: Sequence; table: Table }) {
   const places = fields.filter((f) => f.clipIds.length);
   const short = new Map([...rows.map((r) => [r.index, r.name] as const), ...rowNames(original.name, possible.map((r) => r.name)).map((n, i) => [possible[i]!.index, n] as const)]);
   const kind = kindOf(seq);
+  const { callIt, name: product } = project.ad.product;
+  /** The product is said to be the same in every version, though the table has more to say. */
+  const stays = table.columns.some((c) => !matches.some((m) => m.column === c)) ? [product, callIt].find((n) => n.trim() && linesOf(project, original).some((l) => l.text.includes(n.trim()))) : undefined;
 
   const load = async () => {
     setLoading(0);
@@ -165,9 +170,10 @@ function Fill({ seq, table }: { seq: Sequence; table: Table }) {
     setCutting(false);
   };
   const make = () => {
+    const called = name.trim() || usual;
     let ids: string[] = [];
     const done = runTogether('Fill from a table', (how) => {
-      const { output } = run('fill_table', { sequenceId: seq.id, rows: chosen.map((r) => table.rows[r.index]!), columns: columnsOf(matches), ...(name.trim() ? { name: name.trim() } : {}) }, how);
+      const { output } = run('fill_table', { sequenceId: seq.id, rows: chosen.map((r) => table.rows[r.index]!), columns: columnsOf(matches), ...(called ? { name: called } : {}) }, how);
       ids = output.sequences.map((s) => s.sequenceId);
     });
     if (!done) return;
@@ -192,10 +198,10 @@ function Fill({ seq, table }: { seq: Sequence; table: Table }) {
           {shows !== null && fields.length > 0 && <p className={css.shows}>"{seq.name}" shows row {shows + 1}, so its columns are in place already. Change what is wrong.</p>}
           {guessed && fields.some((f) => f.name === guessed.column) && <p className={css.shows}>"{guessed.value}" in "{guessed.text.replace(/\s+/g, ' ').slice(0, 80)}" became the column {guessed.column}. If it is another amount, write it there again.</p>}
           <Columns matches={matches} columns={table.columns} onChoose={(field, column) => setByHand({ ...byHand, [fieldKey(field)]: column })} />
-          <Texts seq={seq} columns={table.columns} onLook={setLook} />
+          <Texts seq={seq} columns={table.columns} stays={fields.length ? stays : undefined} onLook={setLook} />
           <Pictures seq={seq} columns={table.columns} matches={matches} onLook={setLook} />
           <Colors seq={seq} columns={colorColumns(table.columns, table.rows)} matches={matches} onLook={setLook} />
-          <Field label={`Name of each ${kind}`} hint="A column in curly brackets is filled in here too.">{(id) => <Input id={id} value={name} maxLength={200} placeholder={`${seq.name} · {${(fields.find((f) => f.kind === 'text') ?? fields[0])?.name ?? 'Name'}}`} onChange={(e) => setName(e.target.value)} />}</Field>
+          <Field label={`Name of each ${kind}`} hint="A column in curly brackets is filled in here too.">{(id) => <Input id={id} value={name} maxLength={200} placeholder={usual ?? `${seq.name} · {${(fields.find((f) => f.kind === 'text') ?? fields[0])?.name ?? 'Name'}}`} onChange={(e) => setName(e.target.value)} />}</Field>
         </div>
         <div className={css.out}>
           {missing.files.length > 0 && <Notice action={<Button size="sm" icon={<ImagePlus size={13} />} onClick={() => void pickAndImport({ role: 'product', accept: `${PICTURE_TYPES},video/*` }).catch(reportImport)}>Add</Button>}><b>{plural(missing.files.length, 'picture')} not in the library:</b> {missing.files.slice(0, 3).join(', ')}{missing.files.length > 3 ? ` and ${missing.files.length - 3} more` : ''}.</Notice>}
@@ -280,7 +286,7 @@ const linesOf = (project: Project, seq: Sequence): Line[] => clipsOf(seq).flatMa
   return written.map(({ key, text }) => ({ id: `${clip.id} ${key}`, label: `${clip.name}: ${key}`, text, own: text, edit: (words) => ({ name: 'fill_scene', input: { clipId: clip.id, words: { [key]: words } } }) }));
 });
 
-function Texts({ seq, columns, onLook }: { seq: Sequence; columns: string[]; onLook: (field: string | null) => void }) {
+function Texts({ seq, columns, stays, onLook }: { seq: Sequence; columns: string[]; stays: string | undefined; onLook: (field: string | null) => void }) {
   const project = useProject((p) => p);
   const lines = linesOf(project, seq);
   /** The one that was clicked into last. Its columns stay when it is left, else everything below them would move away from under the pointer. */
@@ -292,6 +298,7 @@ function Texts({ seq, columns, onLook }: { seq: Sequence; columns: string[]; onL
     <section className={css.part}>
       <h3>Texts</h3>
       {lines.map((line) => <TextLine key={line.id} line={line} on={open === line.id} columns={columns.filter((c) => /^[^{}\n]{1,60}$/.test(c))} onOpen={() => setOpen(line.id)} onLook={onLook} />)}
+      {stays && <p>"{stays}" stays in every one of them. If it should change too, click into that text and choose its column.</p>}
       {said.length > 0 ? <Notice action={null}>The voice says {list(said)}, and it will say so in every one of them. Take that line out there, or give it another voice.</Notice>
         : spoken && <p>The voice says the same in all of them, so no price or name should be in what it says.</p>}
     </section>

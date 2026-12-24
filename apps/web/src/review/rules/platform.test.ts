@@ -185,4 +185,26 @@ describe('ads', () => {
     expect(film.found('price')).toMatchObject([{ at: 8, severity: 'tip' }]);
     expect(film.found('price')[0]!.detail).toContain('The screen says $879');
   });
+
+  it('may say from what sum on the delivery is free, and a wrong price is seen in every way of writing', () => {
+    const film = plain(20, 'ad');
+    film.run('set_product', { price: '59 €' });
+    film.run('add_text', { text: 'Nur €59.\nVersandkostenfrei ab 80 €', at: 3, duration: 3 });
+    expect(film.found('price')).toEqual([]);
+    film.run('add_text', { text: 'Jetzt 49,00 €', at: 8, duration: 3 });
+    expect(film.found('price')).toMatchObject([{ at: 8 }]);
+  });
+
+  it('show the price of its row in a version from a table', () => {
+    const film = plain(20, 'ad');
+    film.run('set_product', { price: '$59' });
+    const { clipId } = film.run('add_text', { text: 'Only $59', at: 3, duration: 3 }) as { clipId: string };
+    film.run('add_text', { text: 'Before: $89', at: 8, duration: 3 });
+    film.run('set_text', { clipIds: [clipId], text: 'Only $59', pattern: 'Only ${Price}' });
+    const { sequences } = film.run('fill_table', { rows: [{ Name: 'Halden 28', Price: '79' }, { Name: 'Halden 32', Price: '89' }] }) as { sequences: { sequenceId: string }[] };
+    film.run('activate_sequence', { sequenceId: sequences[0]!.sequenceId });
+    expect(film.found('price')).toMatchObject([{ at: 8 }]);
+    film.run('activate_sequence', { sequenceId: sequences[1]!.sequenceId });
+    expect(film.found('price')).toEqual([]);
+  });
 });

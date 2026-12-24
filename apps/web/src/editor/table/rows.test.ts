@@ -1,6 +1,6 @@
 import { fieldsOf, findClip, makeAsset, makeProject, READY_SCENES, runCommand, type Project } from '@cutroom/core';
 import { describe, expect, it } from 'vitest';
-import { bestFrame, colorColumns, columnsOf, fillRow, matchFields, missingPictures, rowNames, uncutPictures } from './rows';
+import { bestFrame, colorColumns, columnsOf, fillRow, isAbout, matchFields, missingPictures, rowNames, uncutPictures, usualName } from './rows';
 
 /** An ad with "Only {price}", the name of the product from 1 to 3 s, and a picture that comes from the column "Photo". */
 function ad(): Project {
@@ -36,6 +36,28 @@ describe('columns', () => {
   it('are handed over by field, and only those that are known', () => {
     expect(columnsOf(matchFields(fields, ['Name', 'Price (USD)'], { photo: '' }))).toEqual({ Photo: '', name: 'Name', price: 'Price (USD)' });
     expect(columnsOf(matchFields(fields, ['Name'], {}))).toEqual({ name: 'Name' });
+  });
+
+  it('of another table say nothing about this one', () => {
+    expect(isAbout(fields, ['Name', 'What it is'])).toBe(true);
+    expect(isAbout(fields, ['Candle', 'On the shelf'])).toBe(false);
+    expect(isAbout([], ['Name'])).toBe(false);
+  });
+});
+
+describe('the names of the versions', () => {
+  const rows = [{ Candle: 'Fig', Price: '£28', Photo: 'fig.jpg', Shop: 'amber' }, { Candle: 'Sage', Price: '£28', Photo: 'sage.jpg', Shop: 'amber' }];
+  const table = { columns: ['Shop', 'Price', 'Candle', 'Photo'], rows };
+  const field = (name: string, column: string | null, kind: 'text' | 'picture' = 'text') => ({ field: { name, kind, clipIds: [] }, column });
+
+  it('say what tells the rows apart, also where only the price is in the picture', () => {
+    expect(usualName('Square', [field('Price', 'Price')], table)).toBe('Square · {Candle}');
+    expect(usualName('Square', [field('photo', 'Photo', 'picture'), field('name', 'Candle')], table)).toBe('Square · {Candle}');
+  });
+
+  it('are left to the edit where nothing does, or the pattern says it itself', () => {
+    expect(usualName('Square', [field('Price', 'Price')], { ...table, columns: ['Shop', 'Price'] })).toBeNull();
+    expect(usualName('{Candle} square', [field('Price', 'Price')], table)).toBeNull();
   });
 });
 

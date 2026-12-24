@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { asLink, claims, quotesIn, readPage, rivalsIn } from './page';
+import { asLink, claims, priceIn, quotesIn, readPage, rivalsIn } from './page';
 
 const page = {
   url: 'https://www.halden.example/pan', title: 'Halden 26 cm carbon steel pan | Halden', brand: 'Halden', price: '$79.00', images: [], rating: '4.8 (2,140 reviews)',
@@ -48,8 +48,15 @@ it('reads a note that somebody typed for themselves', () => {
   const text = 'Fig & Cedar, 220 g, 28 pounds. Three for 72. Free UK shipping over 40. Soy wax, cotton wick, burns 50 hours.\nReviews: "My whole flat smells like a cabin" (Priya), "Third order. That says it" (Tom)';
   const quotes = quotesIn(text);
   expect(quotes).toEqual({ reviews: ['My whole flat smells like a cabin', 'Third order. That says it'], reviewers: { 'My whole flat smells like a cabin': 'Priya', 'Third order. That says it': 'Tom' } });
-  expect(readPage({ url: '', title: 'Fig & Cedar', brand: '', price: '£28', images: [], rating: '', description: '', ...quotes, text })).toMatchObject({ offer: 'Three for 72', benefits: [], features: ['Soy wax, cotton wick, burns 50 hours', 'Free UK shipping over 40'], proof: [{ text: 'My whole flat smells like a cabin' }, { text: 'Third order. That says it' }] });
+  expect(readPage({ url: '', title: 'Fig & Cedar', brand: '', price: '£28', images: [], rating: '', description: '', ...quotes, text })).toMatchObject({ offer: 'Three for £72', benefits: [], features: ['Soy wax, cotton wick, burns 50 hours', 'Free UK shipping over 40'], proof: [{ text: 'My whole flat smells like a cabin' }, { text: 'Third order. That says it' }] });
+  const offer = (price: string, said: string) => readPage({ url: '', title: 'Fig & Cedar', brand: '', price, images: [], rating: '', description: '', ...quotes, text: said }).offer;
+  expect([offer('28 €', 'Three for 72.'), offer('£28', 'Three for only £72.'), offer('', 'Three for 72.')]).toEqual(['Three for 72 €', 'Three for only £72', 'Three for 72']);
   expect(quotesIn('“Best pan ever” — Ana B., Leeds\n"No name here at all"\nHe said "hello there" once. The button says "Shop now" (Blue).')).toEqual({ reviews: ['Best pan ever', '"No name here at all"'], reviewers: { 'Best pan ever': 'Ana B.' } });
+});
+
+it('finds the price in a note beside other amounts, in every way of writing', () => {
+  expect(['Fig & Cedar, 220 g, 28 pounds. Three for 72.', 'Save £10 today. Fig & Cedar, £28, free delivery over £40', 'Was £38, now £28', '£28 instead of £38', 'Feige & Zeder, 1.299,00 €', 'Burns 50 hours'].map(priceIn))
+    .toEqual(['£28', '£28', '£28', '£28', '1.299,00 €', '']);
 });
 
 it('finds the last day to order, and does not take it for something the product does', () => {
