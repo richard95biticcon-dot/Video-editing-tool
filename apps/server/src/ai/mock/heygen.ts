@@ -96,6 +96,7 @@ export function heygen(host: Host): StandIn {
       const [code, word, words] = ERRORS[no.trouble];
       return { status: code, body: { error: { code: word, message: no.message || words, param: no.field || null, doc_url: null } } };
     },
+    takes: (path) => ({ '/v3/videos': Film, '/v3/lipsyncs': Lips, '/v3/background-removals': CutOut, '/v3/voices/speech': Speech })[path],
     routes: [
       { on: 'GET', path: /^\/v3\/users\/me$/, answer: () => ({ body: { data: { email: 'someone@example.com', wallet: { currency: 'usd', remaining_balance: 23.4 }, subscription: null } } }) },
       {

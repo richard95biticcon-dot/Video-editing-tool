@@ -5,7 +5,7 @@ import { ServerError, type Services } from '../contracts';
 import { toApiError } from '../errors';
 import { Lock } from '../files';
 import { hasSyntheticPerson, quote, readAsk, rightsOf, type Quote, type Reading } from './ask';
-import { CAPABILITIES, describe, listModels, pickModel, vendorOf } from './catalog';
+import { CAPABILITIES, describe, listModels, pickModel, vendorOf, type Troubled } from './catalog';
 import type { Connections } from './connections';
 import type { Ask, Model } from './model';
 import type { SettingsStore } from './settings';
@@ -129,6 +129,7 @@ export interface GeneratorOptions {
   connections: Connections;
   spend: SpendLedger;
   settings: SettingsStore;
+  troubled: Troubled;
 }
 
 export class Generator {
@@ -137,13 +138,14 @@ export class Generator {
   constructor(private readonly options: GeneratorOptions) {}
 
   models(capability?: Capability): ModelInfo[] {
-    return listModels(this.options.connections.has, capability);
+    return listModels(this.options.connections.has, capability, this.options.troubled);
   }
 
   async estimate(request: EstimateRequest): Promise<Estimate> {
     const model = await this.pick(request);
     const { reading, price } = await this.read(model, request);
-    const estimate = { model: describe(model, this.options.connections.has), usd: price.usd, explain: [price.explain, ...reading.notes].join(' ') };
+    const described = describe(model, this.options.connections.has, this.options.troubled);
+    const estimate = { model: described, usd: price.usd, explain: [described.trouble, price.explain, ...reading.notes].filter(Boolean).join(' ') };
     try {
       this.allow(model, price);
       return estimate;
@@ -167,8 +169,8 @@ export class Generator {
 
   private async pick(request: GenerateRequest): Promise<Model> {
     const { capability, modelId } = request;
-    const { connections, settings } = this.options;
-    return pickModel(capability, modelId, settings.value.defaults[capability], connections.has, modelId ? 0 : await this.secondsIn(request));
+    const { connections, settings, troubled } = this.options;
+    return pickModel(capability, modelId, settings.value.defaults[capability], connections.has, modelId ? 0 : await this.secondsIn(request), troubled);
   }
 
   /** How much of a recording goes in. */

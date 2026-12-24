@@ -1,6 +1,6 @@
 /** What the stand-ins are built from: requests, answers, strict checks, and work that takes a while. */
 import { randomBytes } from 'node:crypto';
-import type { z } from 'zod';
+import { z } from 'zod';
 import type { Studio } from './media';
 
 export interface Call {
@@ -46,6 +46,8 @@ export interface Route {
   paid?: 'now' | 'later';
   /** An address that was signed for one file. The key must not be sent there. */
   signed?: boolean;
+  /** Answers anybody, also without a key. */
+  open?: boolean;
   answer(call: Call): Promise<Answer> | Answer;
 }
 
@@ -54,8 +56,15 @@ export interface StandIn {
   key(call: Call): string | null;
   /** The vendor's own way to say no. */
   say(no: No): Answer;
+  /** What a paid request to this address has to look like. Files in a form count as words. */
+  takes?(path: string, body: Record<string, unknown>): z.ZodType | undefined;
   routes: Route[];
 }
+
+/** The way services publish the form of a request. Rules between two settings do not show there. */
+export const published = (schema: z.ZodType): object => z.toJSONSchema(schema, { target: 'openapi-3.0', unrepresentable: 'any' });
+/** With the files that go along. */
+export const withFiles = (schema: z.ZodObject, files: string[]): z.ZodObject => schema.extend(Object.fromEntries(files.map((name) => [name, z.string()])));
 
 export interface Host {
   /** Address of the stand-in server. */

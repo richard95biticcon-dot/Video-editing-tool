@@ -16,4 +16,9 @@ export class Connections {
     const key = this.keys.get(vendor.id);
     return new VendorHttp({ site: vendor, ...vendor.connect(key ?? ''), redact: (text) => this.keys.redact(text), judged: (good) => this.keys.judged(vendor.id, key, good), signal });
   }
+
+  /** For what a service tells everybody. No key goes along. */
+  visit(vendor: Vendor): VendorHttp {
+    return new VendorHttp({ site: vendor, bases: vendor.connect('').bases, headers: {}, redact: (text) => this.keys.redact(text) });
+  }
 }

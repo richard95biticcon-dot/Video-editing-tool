@@ -16,7 +16,7 @@ type Fields = Record<string, unknown>;
 // The queue
 
 const REST = () => vendorUrl('fal', 'https://rest.fal.ai', '/rest');
-const API = () => vendorUrl('fal', 'https://api.fal.ai/v1', '/api');
+export const API = () => vendorUrl('fal', 'https://api.fal.ai/v1', '/api');
 
 const SINGLE_UPLOAD = 90 * 1024 ** 2;
 const PART = 10 * 1024 ** 2;

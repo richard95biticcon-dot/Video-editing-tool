@@ -1,7 +1,8 @@
 /** ElevenLabs: speech with the time of every letter, transcription, sounds, music, voices and lip-sync. */
 import { readFile } from 'node:fs/promises';
 import { z } from 'zod';
-import { No, Queue, check, newId, readForm, readJson, type Answer, type Call, type Host, type StandIn } from './kit';
+import { No, Queue, check, newId, published, readForm, readJson, withFiles, type Answer, type Call, type Host, type StandIn } from './kit';
+import { matching } from '../published/schema';
 import { heard, spoken, type Said } from './media';
 
 const text = z.string().min(1);
@@ -22,7 +23,28 @@ const Listening = z.strictObject({
 });
 
 const Changing = z.strictObject({ model_id: z.literal('eleven_voice_changer_v2'), voice_settings: z.string().optional(), seed: z.string().regex(/^\d+$/).optional(), remove_background_noise: yes.optional() });
+const Lips = z.strictObject({ model_id: z.literal('eleven_lipsync_v1') });
+const Isolating = z.strictObject({ file_format: z.string().optional() });
 const Settings = z.strictObject({ stability: part.optional(), similarity_boost: part.optional(), style: part.optional(), use_speaker_boost: z.boolean().optional() });
+
+/** By the address as it is published. Those with files take a form. */
+const REQUESTS: Record<string, { fields: z.ZodObject; files?: string[] }> = {
+  '/v1/text-to-speech/{voice_id}': { fields: Speech },
+  '/v1/text-to-speech/{voice_id}/with-timestamps': { fields: Speech },
+  '/v1/sound-generation': { fields: Sound },
+  '/v1/music': { fields: Music },
+  '/v1/speech-to-text': { fields: Listening, files: ['file'] },
+  '/v1/audio-isolation': { fields: Isolating, files: ['audio'] },
+  '/v1/voice-changer/{voice_id}': { fields: Changing, files: ['audio'] },
+  '/v1/lipsync': { fields: Lips, files: ['video_file', 'audio_file'] },
+};
+/** The published description says yes and no where a form can only say it in words. */
+const asDescribed = (schema: object): object => JSON.parse(JSON.stringify(schema).replaceAll('{"type":"string","enum":["true","false"]}', '{"type":"boolean"}')) as object;
+const DESCRIPTION = {
+  openapi: '3.1.0',
+  paths: Object.fromEntries(Object.entries(REQUESTS).map(([path, { files }], i) => [path, { post: { requestBody: { content: { [files ? 'multipart/form-data' : 'application/json']: { schema: { $ref: `#/components/schemas/Body_${i}` } } } } } }])),
+  components: { schemas: Object.fromEntries(Object.values(REQUESTS).map(({ fields, files = [] }, i) => [`Body_${i}`, asDescribed(published(withFiles(fields, files)))])) },
+};
 
 const VOICES = [
   { voice_id: 'EXAVITQu4vr4xnSDxMaL', name: 'Sarah', category: 'premade', description: 'Young adult woman with a confident and warm tone.', labels: { accent: 'american', age: 'young', gender: 'female', use_case: 'entertainment_tv', descriptive: 'professional' } },
@@ -99,7 +121,13 @@ export function elevenlabs(host: Host): StandIn {
       if (no.trouble === 'input' && no.field) return { status: 422, body: { detail: [{ loc: ['body', ...no.field.split('.')], msg: no.message, type: 'value_error' }] } };
       return { status, body: { detail: { status: code, message: no.message || words } } };
     },
+    takes(path) {
+      const [, request] = Object.entries(REQUESTS).find(([template]) => matching(template).test(path)) ?? [];
+      return request && withFiles(request.fields, request.files ?? []);
+    },
     routes: [
+      { on: 'GET', path: /^\/openapi\.json$/, open: true, answer: () => ({ body: DESCRIPTION }) },
+      { on: 'GET', path: /^\/v1\/models$/, answer: () => ({ body: Speech.shape.model_id.options.map((id) => ({ model_id: id, name: id, can_do_text_to_speech: true, languages: [{ language_id: 'en', name: 'English' }] })) }) },
       { on: 'GET', path: /^\/v1\/user\/subscription$/, answer: () => ({ body: { tier: 'creator', character_count: 18_340, character_limit: 100_000, status: 'active' } }) },
       {
         on: 'GET', path: /^\/v2\/voices$/,
@@ -153,7 +181,7 @@ export function elevenlabs(host: Host): StandIn {
           return audio(await studio.music(input.prompt, input.music_length_ms / 1000));
         },
       },
-      { on: 'POST', path: /^\/v1\/audio-isolation$/, paid: 'now', answer: async (call) => audio(await studio.convert(await store(call, z.strictObject({ file_format: z.string().optional() }), 'audio'), 'mp3', ['-af', 'highpass=f=90'])) },
+      { on: 'POST', path: /^\/v1\/audio-isolation$/, paid: 'now', answer: async (call) => audio(await studio.convert(await store(call, Isolating, 'audio'), 'mp3', ['-af', 'highpass=f=90'])) },
       {
         on: 'POST', path: /^\/v1\/voice-changer\/([^/]+)$/, paid: 'now',
         async answer(call) {
@@ -177,7 +205,7 @@ export function elevenlabs(host: Host): StandIn {
       {
         on: 'POST', path: /^\/v1\/lipsync$/, paid: 'later',
         async answer(call) {
-          const { files } = readForm(call, z.strictObject({ model_id: z.literal('eleven_lipsync_v1') }), ['video_file', 'audio_file']);
+          const { files } = readForm(call, Lips, ['video_file', 'audio_file']);
           const path = (name: string) => files.find((f) => f.name === name)!;
           const [film, voice] = await Promise.all([path('video_file'), path('audio_file')].map((f) => host.keep(f.data, f.type)));
           return { status: 202, body: { lipsync_id: queue.start(call, () => studio.refilm(film!, { voice })) } };

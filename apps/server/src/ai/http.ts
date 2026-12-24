@@ -104,9 +104,13 @@ export class VendorError extends ServerError {
   }
 }
 
+/** Those that publish what their models take, see published/. */
+const PUBLISHING: ReadonlySet<SiteId> = new Set<SiteId>(['fal', 'elevenlabs', 'google', 'openai', 'hedra']);
+
 /** One short sentence about what happened, the vendor's own words, and what to do next. */
 export function vendorError(site: VendorSite, trouble: Trouble, said: string, status?: number): VendorError {
-  const { name, dashboard } = site;
+  const { id, name, dashboard } = site;
+  const compare = PUBLISHING.has(id);
   const quote = said ? ` ${name} said: “${said.length > 300 ? `${said.slice(0, 299)}…` : said}”` : '';
   const error = (...rest: ConstructorParameters<typeof ServerError>) => new VendorError(trouble, ...rest);
   switch (trouble) {
@@ -122,9 +126,9 @@ export function vendorError(site: VendorSite, trouble: Trouble, said: string, st
       if (/quota|limit/i.test(said)) return error('busy', `${name} takes no more requests from your account at the moment.${quote}`, `Nothing was made. Wait a minute and try again. If it says the same again, look at the limits of your plan at ${dashboard}.`, 503);
       return error('busy', `${name} is too busy right now.${quote}`, 'Nothing was made. Wait a minute and try again.', 503);
     case 'gone':
-      return error('vendor', `${name} could not find this model or file. It may have been retired.${quote}`, 'Pick another model.', 502);
+      return error('vendor', `${name} could not find this model or file. It may have been retired.${quote}`, `Pick another model.${compare ? ` Settings, Models compares all of them with what ${name} publishes today, for free.` : ''}`, 502);
     case 'input':
-      return error('vendor', `${name} did not accept these settings or this file.${quote}`, 'Change what it complains about and try again.', 422);
+      return error('vendor', `${name} did not accept these settings or this file.${quote}`, `Change what it complains about and try again.${compare ? ` If that is not it, ${name} may have changed what it takes. Settings, Models compares that for free.` : ''}`, 422);
     default:
       return error('vendor', `${name} answered with an error${status ? ` (${status})` : ''}.${quote}`, 'Try again in a minute. If it keeps happening, pick another model.', 502);
   }

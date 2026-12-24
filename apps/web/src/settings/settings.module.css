@@ -129,6 +129,14 @@
 .answer[data-level='close'] svg {
   color: var(--warn);
 }
+.answer button {
+  margin-left: 6px;
+  color: var(--text-2);
+  text-decoration: underline;
+}
+.answer button:hover {
+  color: var(--text);
+}
 
 /* Models */
 .missing {
@@ -180,6 +188,63 @@
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
+.compare {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.compare > span {
+  margin-left: auto;
+}
+.services {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.services > li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: 4px 9px;
+  padding: 8px 12px;
+  color: var(--text-2);
+}
+.services > li + li {
+  border-top: 1px solid var(--line);
+}
+.services svg {
+  margin-top: 2px;
+  color: var(--text-3);
+}
+.services [data-state='fine'] > svg {
+  color: var(--ok);
+}
+.services [data-state='look'] > svg {
+  color: var(--warn);
+}
+.services [data-state='refused'] > svg {
+  color: var(--danger);
+}
+.services b {
+  margin-right: 4px;
+  color: var(--text);
+  font-weight: 600;
+}
+.services ul,
+.services > li > button {
+  grid-column: 2;
+  justify-self: start;
+}
+.services ul > li {
+  padding: 3px 0;
+  text-wrap: pretty;
+}
+.services ul span {
+  margin-right: 6px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-3);
+  font-size: 11px;
+}
 .jobs {
   display: grid;
   gap: 4px;
@@ -200,6 +265,9 @@
 .job small {
   color: var(--text-3);
   font-size: 11.5px;
+}
+.job small[data-instead] {
+  color: var(--warn);
 }
 
 /* Spending */

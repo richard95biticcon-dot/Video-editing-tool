@@ -1,11 +1,12 @@
 /** Which model does what when nobody picks one. */
 import { CLAUDE_MODELS, type Capability, type ModelInfo } from '@cutroom/core';
-import { KeyRound } from 'lucide-react';
+import { KeyRound, TriangleAlert } from 'lucide-react';
 import { CAPABILITY_NAMES, needsClick, useModels } from '../ai/generate';
 import { priceTag } from '../kit';
 import { useApp } from '../state/app';
 import { Button, Row, Segmented, Select } from '../ui';
 import { change } from './change';
+import { Published } from './Published';
 import css from './settings.module.css';
 import type { PageProps } from './SettingsDialog';
 import { companyName } from './sums';
@@ -46,6 +47,7 @@ export function Models({ go }: PageProps) {
           <span className={css.note}>{EFFORT[copilotEffort]}</span>
         </Row>
       </section>
+      <Published />
       <section>
         <h4>Everything else</h4>
         <p>What is used when nobody picks a model. You can still choose another one each time.</p>
@@ -69,11 +71,12 @@ function Job({ capability, addKey }: { capability: Capability; addKey: () => voi
   const ready = models.filter((m) => m.available);
   const locked = models.filter((m) => !m.available);
   const favourite = ready.find((m) => m.id === chosen);
-  const current = favourite ?? ready[0];
+  // A favourite that its service would refuse does not run by itself.
+  const current = ready[0];
   if (!models.length) return null;
   const name = CAPABILITY_NAMES[capability];
   const needs = [...new Set(models.map((m) => companyName(m.provider, providers)))].join(' or ');
-  const about = (m: ModelInfo) => `${m.about.replace(/\.$/, '')}. ${companyName(m.provider, providers)}, ${priceTag(m).toLowerCase()}.`;
+  const about = (m: ModelInfo) => `${m.trouble ? `${m.trouble} ` : ''}${m.about.replace(/\.$/, '')}. ${companyName(m.provider, providers)}, ${priceTag(m).toLowerCase()}.`;
   return (
     <div className={css.job}>
       <span title={name}>{name}</span>
@@ -85,11 +88,11 @@ function Job({ capability, addKey }: { capability: Capability; addKey: () => voi
         onChange={(id) => (locked.some((m) => m.id === id) ? addKey() : void change({ defaults: { [capability]: id === AUTOMATIC ? '' : id } }))}
         options={[
           ...(current ? [{ value: AUTOMATIC, label: favourite ? 'Automatic' : `Automatic: ${current.name}`, about: 'The best one you have a key for, also when better ones come out.' }] : []),
-          ...ready.map((m) => ({ value: m.id, label: m.name, about: about(m) })),
+          ...ready.map((m) => ({ value: m.id, label: m.name, about: about(m), ...(m.trouble && { icon: <TriangleAlert size={13} /> }) })),
           ...locked.map((m) => ({ value: m.id, label: m.name, about: about(m), group: 'Choose one to add its key', icon: <KeyRound size={13} /> })),
         ]}
       />
-      <small>{current && priceTag(current)}</small>
+      {favourite?.trouble && current !== favourite ? <small data-instead title={`${favourite.trouble} So ${current!.name} is used instead.`}>{current!.name} is used</small> : <small>{current && priceTag(current)}</small>}
     </div>
   );
 }

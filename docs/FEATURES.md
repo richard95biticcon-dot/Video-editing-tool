@@ -23,12 +23,12 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | [Titles and graphics](#titles-and-graphics) | 24 | 0 | 0 | 0 |
 | [Captions](#captions) | 17 | 0 | 0 | 0 |
 | [Audio](#audio) | 27 | 2 | 0 | 3 |
-| [AI assist](#ai-assist) | 32 | 0 | 1 | 0 |
+| [AI assist](#ai-assist) | 33 | 0 | 1 | 0 |
 | [Generative](#generative) | 19 | 1 | 0 | 0 |
 | [Export and delivery](#export-and-delivery) | 17 | 2 | 2 | 1 |
 | [Project and workflow](#project-and-workflow) | 15 | 1 | 4 | 0 |
 | [Shortcuts](#shortcuts) | 9 | 0 | 0 | 0 |
-| **All 356** | **325** | **9** | **9** | **13** |
+| **All 357** | **326** | **9** | **9** | **13** |
 
 ## Media and ingest
 
@@ -377,6 +377,7 @@ What Premiere Pro, DaVinci Resolve and the CapCut kind of app can do, group by g
 | Batch operations | The same change over many clips | Select many, change once; combine as one undo | `edit_sequences` for many timelines at once | should | Built |
 | Outside agents over MCP | Claude or ChatGPT can drive the editor | Settings, Other assistants: switch it on, copy one command | All tools of the copilot, for Claude Code, the Claude app and anything else that starts a local MCP server | should | Built |
 | Own API keys and model choice | Pay providers directly | Settings, Keys; a default per job |  | must | Built |
+| Checking the paid models before paying | Services rename settings and retire models at short notice | Settings, Models, "Compare now": all that could be sent for each model, with every setting, against what its service publishes today. Free, and nothing is started. A model that would be refused is no longer picked by itself, and the list of what does not fit can be handed to Claude Code | `check_models` | should | Built |
 | Learn from ad results | Feeds performance numbers back | Ads, Results: drop the exported table, CSV or Excel. It says which opening won, how sure that is, and what to test next | `read_ad_results` | should | Built |
 | Brand memory | Remembers preferences and corrections | Brand kit: tone, words, notes, and "What it has learned": rules out of your corrections, each one asked for first | `remember_for_brand`; read in every request | should | Built |
 

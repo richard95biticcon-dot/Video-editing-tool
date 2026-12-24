@@ -1,6 +1,6 @@
 /**
- * The AI half of the server: keys, settings and spend, the models and what is made with them, voices, stock footage,
- * product pages and the way to Claude. Addresses and payloads are described in @cutroom/core api.ts.
+ * The AI half of the server: keys, settings and spend, the models and what is made with them, whether their services still
+ * take them so, voices, stock footage, product pages and the way to Claude. Addresses and payloads are described in @cutroom/core api.ts.
  */
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -20,6 +20,7 @@ import { VendorError } from './http';
 import { KeyStore } from './keys';
 import type { Provider, Vendor } from './model';
 import { readProductPage } from './productPage';
+import { ModelCheckup } from './published';
 import { Runner } from './runner';
 import { Patch, SettingsStore } from './settings';
 import { SpendLedger } from './spend';
@@ -29,6 +30,7 @@ import { CloneBody, Voices } from './voices';
 
 const KeyBody = z.strictObject({ key: z.string().max(10_000).nullable() });
 const PageBody = z.strictObject({ url: z.string().max(4000) });
+const CheckBody = z.strictObject({ provider: z.string().max(40).optional() });
 const SHOWN_CHARGES = 200;
 
 const isUnfinished = ({ status }: Job): boolean => status === 'queued' || status === 'running';
@@ -50,8 +52,9 @@ export const createAi: CreateAi = async ({ config, events, jobs, media, clients 
 
   keys.onVerdict = () => events.publish({ type: 'settings' });
   const connections = new Connections(keys);
+  const checkup = await ModelCheckup.open(config.dataDir, connections);
   const services = { config, events, jobs, media };
-  const generator = new Generator({ services, connections, spend, settings });
+  const generator = new Generator({ services, connections, spend, settings, troubled: checkup.trouble });
   const runner = new Runner({ services, ffmpeg, connections, spend, tempDir });
   const voices = new Voices({ connections, media, ffmpeg, tempDir });
   const stock = new Stock(connections, media);
@@ -103,6 +106,14 @@ export const createAi: CreateAi = async ({ config, events, jobs, media, clients 
   app.get('/spend', (c) => c.json({ ...spend.summary(), entries: spend.newest(SHOWN_CHARGES) }));
 
   app.get('/ai/models', (c) => c.json(generator.models(z.enum(CAPABILITIES).optional().parse(c.req.query('capability')))));
+  app.get('/ai/models/check', (c) => c.json(checkup.last));
+  app.post('/ai/models/check', async (c) => {
+    const { provider } = await readBody(c, CheckBody);
+    const found = await checkup.run(provider === undefined ? undefined : card(provider).id);
+    // A model that its service would refuse is not picked by itself any more.
+    events.publish({ type: 'settings' });
+    return c.json(found);
+  });
   app.post('/ai/estimate', async (c) => c.json(await generator.estimate(await readBody(c, Question))));
   app.post('/ai/generate', async (c) => c.json(await generator.generate(await readBody(c, Request))));
   app.get('/ai/voices', async (c) => {

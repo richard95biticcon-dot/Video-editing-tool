@@ -1,5 +1,5 @@
 import type { Capability, ModelInfo, ModelParam, Presenter, ProviderId, Voice } from '@cutroom/core';
-import { KeyRound, Pause, Play, Search, Sparkles } from 'lucide-react';
+import { KeyRound, Pause, Play, Search, Sparkles, TriangleAlert } from 'lucide-react';
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { create } from 'zustand';
 import { estimate, make, modelsFor, useModels, type Made, type MakeOptions, type MakeRequest } from '../ai/generate';
@@ -42,7 +42,7 @@ export function ModelSelect({ capability, value, onChange, id, fits = () => true
   const models = useModels(capability).filter(fits);
   const ready = models.filter((m) => m.available);
   const locked = models.filter((m) => !m.available);
-  const about = (m: ModelInfo) => `${m.about.replace(/\.$/, '')}. ${wholePrice(m)}.`;
+  const about = (m: ModelInfo) => `${m.trouble ? `${m.trouble} ` : ''}${m.about.replace(/\.$/, '')}. ${wholePrice(m)}.`;
   return (
     <Select
       label="Model"
@@ -51,7 +51,7 @@ export function ModelSelect({ capability, value, onChange, id, fits = () => true
       placeholder="Needs a key"
       onChange={(modelId) => (locked.some((m) => m.id === modelId) ? openSettings('keys') : onChange(modelId))}
       options={[
-        ...ready.map((m) => ({ value: m.id, label: m.name, about: about(m) })),
+        ...ready.map((m) => ({ value: m.id, label: m.name, about: about(m), ...(m.trouble && { icon: <TriangleAlert size={13} /> }) })),
         ...locked.map((m) => ({ value: m.id, label: m.name, about: `${about(m)} Needs a key for ${providerName(m.provider)}.`, group: 'Choose one to add its key', icon: <KeyRound size={13} /> })),
       ]}
     />

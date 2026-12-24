@@ -27,9 +27,9 @@ export const CAPABILITY_NAMES: Record<Capability, string> = {
 // ---------------------------------------------------------------------------------------------------------------------
 // Models
 
-/** Best first: the person's favourite, then the default that has a key, then the rest that can run, then those that need a key. */
+/** Best first: the person's favourite, then the default that has a key, then the rest that can run, then those that their service would refuse, then those that need a key. */
 function ranked(models: ModelInfo[], capability: Capability, favourite: string | undefined): ModelInfo[] {
-  const rank = (m: ModelInfo) => (m.available ? 0 : 100) + (m.id === favourite ? -10 : 0) + (m.isDefault ? 0 : 1) + (m.free ? 2 : 0);
+  const rank = (m: ModelInfo) => (m.available ? 0 : 100) + (m.trouble ? 50 : 0) + (m.id === favourite ? -10 : 0) + (m.isDefault ? 0 : 1) + (m.free ? 2 : 0);
   return models.filter((m) => m.capability === capability).sort((a, b) => rank(a) - rank(b));
 }
 

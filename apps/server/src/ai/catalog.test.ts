@@ -100,6 +100,18 @@ describe('picking a model', () => {
     expect(pickModel('remove-background', undefined, undefined, only()).id).toBe('fal/bria-cutout');
   });
 
+  it('takes one that its service would refuse only when nothing else is left or somebody names it', () => {
+    const gone = (...ids: string[]) => (id: string) => (ids.includes(id) ? 'fal.ai no longer offers this model.' : undefined);
+    const pick = (wanted?: string, favourite?: string, ...ids: string[]) => pickModel('text-to-video', wanted, favourite, only('fal'), 0, gone(...ids)).id;
+    expect(pick()).toBe('fal/kling-v4-text-to-video');
+    const next = pick(undefined, undefined, 'fal/kling-v4-text-to-video');
+    expect(next).not.toBe('fal/kling-v4-text-to-video');
+    expect(pick(undefined, 'fal/kling-v4-text-to-video', 'fal/kling-v4-text-to-video')).toBe(next);
+    expect(pick('fal/kling-v4-text-to-video', undefined, 'fal/kling-v4-text-to-video')).toBe('fal/kling-v4-text-to-video');
+    expect(pick(undefined, undefined, ...MODELS.map((m) => m.id))).toBe('fal/kling-v4-text-to-video');
+    expect(listModels(only('fal'), 'text-to-video', gone(next)).filter((m) => m.trouble).map((m) => m.id)).toEqual([next]);
+  });
+
   it('explains a model that does not fit', () => {
     expect(() => pickModel('music', 'elevenlabs/eleven_v4', undefined, everything)).toThrow('Eleven v4 cannot do this.');
     expect(() => pickModel('music', 'suno/v9', undefined, everything)).toThrow('There is no model called “suno/v9”.');

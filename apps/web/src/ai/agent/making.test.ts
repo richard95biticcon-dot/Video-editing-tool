@@ -67,6 +67,21 @@ describe('what Claude is told can be made', () => {
     keys(true);
     expect(describeAbilities()).not.toContain('stock');
   });
+
+  it('names a model last that its service would refuse, and says why', async () => {
+    useApp.setState({ models: [{ ...model('fal/best', 'music'), isDefault: true, trouble: 'fal.ai no longer offers this model.' }, model('fal/other', 'music')] });
+    const [first, second] = (await say('get_models', { capability: 'music' })).split('\n');
+    expect(first).toMatch(/^fal\/other: /);
+    expect(second).toContain('WOULD FAIL: fal.ai no longer offers this model.');
+  });
+
+  it('can compare the models with what a service publishes, and takes the answer for what it is', async () => {
+    const finding = { modelId: 'fal/best', name: 'Best', level: 'refused' as const, when: ['Resolution: 4k'], text: 'fal.ai does not take "4k" for "resolution".', where: { path: '/best' } };
+    const check = vi.spyOn(api, 'checkModels').mockResolvedValue({ at: 1, services: [{ id: 'fal', name: 'fal.ai', depth: 'whole', models: 45, requests: 400, findings: [finding] }, { id: 'heygen', name: 'HeyGen', depth: 'nothing', models: 0, requests: 0, note: 'It publishes nothing that could be compared.', findings: [] }] });
+    expect(await say('check_models', {})).toBe('<material source="what the services publish">\nfal.ai: Of 45 models, 1 would be refused with some settings.\n- fal/best with Resolution: 4k: fal.ai does not take "4k" for "resolution".\nHeyGen: It publishes nothing that could be compared.\n</material>');
+    expect(await say('check_models', { provider: 'fal' })).not.toContain('HeyGen');
+    expect(check).toHaveBeenLastCalledWith('fal');
+  });
 });
 
 describe('something for a hook', () => {

@@ -288,7 +288,9 @@ function places(mode: Mode): Entry[] {
   const designs = Object.values(getProject().assets).filter(hasLayers);
   const apart = 'photoshop psd layers layered design designer separate split extract product cut out';
   return [
-    ...under('Settings', Settings2, PAGES.map(([page, label, words, icon]) => ({ id: `settings.${page}`, label: `Settings: ${label}`, words: `preferences options ${words}`, icon, run: () => openSettings(page) }))),
+    ...under('Settings', Settings2, PAGES.map(([page, label, words, icon]) => ({ id: `settings.${page}`, label: `Settings: ${label}`, words: `preferences options ${words}`, icon, run: () => openSettings(page) })).concat({
+      id: 'settings.compare', label: 'Check the paid models before you pay', words: 'compare models services publish today still work retired deprecated changed price settings schema up to date free test keys', icon: ListChecks, run: () => openSettings('models'),
+    })),
     ...under('Go to', AppWindow, [
       ...(mode === 'edit' ? [] : [{ id: 'go.edit', label: 'Editor', words: 'timeline full manual edit', run: () => on('edit', () => {}) }]),
       ...ADS.map(([step, label, words]): Row => ({ id: `ads.${step}`, label: `Ads studio: ${label}`, words: `step advert campaign ${words}`, icon: Megaphone, run: () => on('ads', () => void (getProject().ad.step !== step && run('set_ad_settings', { step }))) })),

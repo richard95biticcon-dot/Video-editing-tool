@@ -498,9 +498,48 @@ export interface ModelInfo {
   free?: boolean;
   /** Runs inside the browser instead of through POST /api/ai/generate; the app uploads the result as a normal file. */
   inBrowser?: boolean;
+  /** Its service would refuse it as things stand, by the last ModelCheck. It is only used when somebody chooses it. */
+  trouble?: string;
 }
 
 /** GET /api/ai/models?capability= -> ModelInfo[] */
+
+/** Something that Cutroom would send for a model and that does not fit what its service publishes. */
+export interface ModelFinding {
+  modelId: string;
+  name: string;
+  /** "refused": the service would turn the request down, or the result could not be read. "look": it runs, but not as meant. */
+  level: 'refused' | 'look';
+  /** The choices with which it happens, in the words of the app: "Resolution: 4k". Empty when it happens with the usual ones too. */
+  when: string[];
+  text: string;
+  /** For whoever mends it: the address, the field in the request, and what was sent and is wanted there. */
+  where: { path: string; field?: string; sent?: string; wanted?: string };
+}
+
+export interface ServiceCheck {
+  id: ProviderId;
+  name: string;
+  /** "names": the service only says which models it has, not what they take. "nothing": it says nothing at all, or not without a key. */
+  depth: 'whole' | 'names' | 'nothing';
+  /** How many models were compared, and in how many ways of asking for something. */
+  models: number;
+  requests: number;
+  /** Why not everything could be compared. */
+  note?: string;
+  findings: ModelFinding[];
+}
+
+export interface ModelCheck {
+  at: number;
+  services: ServiceCheck[];
+}
+
+/**
+ * Compares what Cutroom would send with what the services publish today. It costs nothing and starts nothing.
+ * GET /api/ai/models/check -> ModelCheck | null, the last one
+ * POST /api/ai/models/check { provider?: ProviderId } -> ModelCheck, asked anew, for all services or for one
+ */
 
 export interface GenerateRequest {
   projectId: string;

@@ -5,15 +5,18 @@ import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { api, type ApiFailure } from '../lib/api';
 import { useApp } from '../state/app';
 import { Button, Input, Tag } from '../ui';
+import { verdict } from './findings';
 import css from './settings.module.css';
+import type { PageProps } from './SettingsDialog';
 import { inWords } from './words';
 
 const FIRST: ProviderId[] = ['anthropic', 'fal'];
 const USEFUL: ProviderId[] = ['elevenlabs', 'pexels'];
 
-export function Keys() {
+export function Keys({ go }: PageProps) {
   const providers = useApp((s) => s.settings!.providers);
-  const pick = (ids: ProviderId[]) => ids.flatMap((id) => providers.find((p) => p.id === id) ?? []);
+  const row = (p: ProviderStatus) => <Vendor key={p.id} provider={p} showModels={() => go('models')} />;
+  const pick = (ids: ProviderId[]) => ids.flatMap((id) => providers.find((p) => p.id === id) ?? []).map(row);
   const rest = providers.filter((p) => !FIRST.includes(p.id) && !USEFUL.includes(p.id));
   return (
     <div className={css.page}>
@@ -21,18 +24,18 @@ export function Keys() {
       <Free />
       <Group title="Start with these two" about="Claude writes, plans and edits. fal.ai makes videos, pictures, voices and music, all with one key.">{pick(FIRST)}</Group>
       <Group title="Good to have" about="More natural voices, transcripts that know who speaks, and free stock footage.">{pick(USEFUL)}</Group>
-      <Group title="If you already have an account">{rest}</Group>
+      <Group title="If you already have an account">{rest.map(row)}</Group>
     </div>
   );
 }
 
-function Group({ title, about, children }: { title: string; about?: string; children: ProviderStatus[] }) {
+function Group({ title, about, children }: { title: string; about?: string; children: ReactNode[] }) {
   if (!children.length) return null;
   return (
     <section>
       <h4>{title}</h4>
       {about && <p>{about}</p>}
-      <ul className={css.vendors}>{children.map((p) => <Vendor key={p.id} provider={p} />)}</ul>
+      <ul className={css.vendors}>{children}</ul>
     </section>
   );
 }
@@ -56,9 +59,10 @@ function Free() {
   );
 }
 
-type Answer = { ok: boolean; message: string };
+/** `fits`: whether its models take what would be sent, and `doubt` whether one of them does not. */
+type Answer = { ok: boolean; message: string; fits?: string; doubt?: boolean };
 
-function Vendor({ provider: { id, name, unlocks, keyUrl, keyHint, hasKey, source, last4, refused = false } }: { provider: ProviderStatus }) {
+function Vendor({ provider: { id, name, unlocks, keyUrl, keyHint, hasKey, source, last4, refused = false }, showModels }: { provider: ProviderStatus; showModels: () => void }) {
   const [step, setStep] = useState<'typing' | 'removing' | null>(null);
   const [busy, setBusy] = useState<'save' | 'test' | 'remove' | null>(null);
   const [key, setKey] = useState('');
@@ -77,9 +81,20 @@ function Vendor({ provider: { id, name, unlocks, keyUrl, keyHint, hasKey, source
     return settings;
   };
   const test = () => during('test', () => api.testKey(id));
+  /** A new key is the moment to see whether its models still take what would be sent. It is free, and nothing is said when it cannot be known. */
+  const compare = async (answer: Answer) => {
+    if (!useApp.getState().models?.some((m) => m.provider === id)) return;
+    const service = (await api.checkModels(id).catch(() => null))?.services.find((s) => s.id === id);
+    if (service && service.depth !== 'nothing') setAnswer((now) => (now === answer ? { ...answer, fits: verdict(service), doubt: service.findings.length > 0 } : now));
+  };
   const save = (event: FormEvent) => {
     event.preventDefault();
-    if (key.trim()) void during('save', async () => (await store(key), api.testKey(id)));
+    if (key.trim()) void during('save', async () => {
+      await store(key);
+      const tested: Answer = await api.testKey(id);
+      if (tested.ok) void compare(tested);
+      return tested;
+    });
   };
   return (
     <li data-connected={(hasKey && !refused) || undefined}>
@@ -119,7 +134,7 @@ function Vendor({ provider: { id, name, unlocks, keyUrl, keyHint, hasKey, source
           <Button variant="ghost" onClick={() => setStep(null)}>Keep it</Button>
         </div>
       )}
-      {answer && <p className={css.answer} data-ok={answer.ok || undefined} role="status">{answer.ok ? <CircleCheck size={14} /> : <CircleAlert size={14} />}{answer.message}</p>}
+      {answer && <p className={css.answer} data-ok={answer.ok || undefined} role="status">{answer.ok ? <CircleCheck size={14} /> : <CircleAlert size={14} />}<span>{[answer.message, answer.fits].filter(Boolean).join(' ')}{answer.doubt && <button type="button" onClick={showModels}>Show which</button>}</span></p>}
     </li>
   );
 }

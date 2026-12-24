@@ -3,6 +3,7 @@ import { bestStretches, bringsVoice, castOf, changesIn, describeAsset, findClip,
 import { z } from 'zod';
 import { api, ApiFailure } from '../../lib/api';
 import { list, plural } from '../../lib/format';
+import { verdict, whenOf } from '../../settings/findings';
 import { jobDone, useApp } from '../../state/app';
 import { getProject, getSequence, importAssets, settleJob, useProjectStore } from '../../state/project';
 import { importFromWeb, PodcastFound, whenUsable } from '../../state/uploads';
@@ -64,7 +65,7 @@ function paramLine(p: ModelParam): string {
 function modelLine(m: ModelInfo): string {
   const price = m.free ? 'free' : m.price ? `$${m.price.usd} per ${m.price.unit}` : 'price not published';
   const inputs = [...m.inputs.required.map((i) => `${i} (required)`), ...m.inputs.optional];
-  return `${m.id}${m.available ? '' : ' NEEDS A KEY'}: ${m.name}, ${price}. ${m.about.replace(/\.?$/, '.')}${m.needsPrompt ? ' Takes a prompt.' : ''}${inputs.length ? ` Inputs: ${inputs.join(', ')}${m.inputs.maxReferences ? ` (up to ${m.inputs.maxReferences} references)` : ''}.` : ''}${m.params.length ? ` Settings: ${m.params.map(paramLine).join('; ')}.` : ''}`;
+  return `${m.id}${m.available ? '' : ' NEEDS A KEY'}: ${m.name}, ${price}. ${m.trouble ? `WOULD FAIL: ${m.trouble} ` : ''}${m.about.replace(/\.?$/, '.')}${m.needsPrompt ? ' Takes a prompt.' : ''}${inputs.length ? ` Inputs: ${inputs.join(', ')}${m.inputs.maxReferences ? ` (up to ${m.inputs.maxReferences} references)` : ''}.` : ''}${m.params.length ? ` Settings: ${m.params.map(paramLine).join('; ')}.` : ''}`;
 }
 
 /** What a voice is described with, word for word: "male" must not find a female one. */
@@ -308,6 +309,18 @@ export const makingTools = [
     input: z.object({ capability }),
     title: ({ capability }) => `Comparing models: ${CAPABILITY_NAMES[capability].toLowerCase()}`,
     run: ({ capability }) => modelsFor(capability).map(modelLine).join('\n') || 'No model can do this yet.',
+  }),
+
+  tool({
+    name: 'check_models',
+    description: 'Compares everything the app would send to the paid services with what each of them publishes today: models that are gone, settings they no longer take, prices that changed. Free, and it starts nothing. Use it when a service refused a request as wrong or did not know a model, or before a large order. Settings, Models shows the same to the person.',
+    input: z.object({ provider: z.enum(['fal', 'elevenlabs', 'google', 'openai', 'heygen', 'hedra']).optional().describe('Only this service. Left out: all of them.') }),
+    title: () => 'Comparing the models with what their services publish',
+    async run({ provider }) {
+      const { services } = await api.checkModels(provider);
+      const lines = services.filter((s) => !provider || s.id === provider).flatMap((s) => [`${s.name}: ${verdict(s)}`, ...s.findings.map((f) => `- ${f.modelId}${f.when.length ? ` with ${whenOf(f)}` : ''}: ${f.text}`)]);
+      return material('what the services publish', lines.join('\n'));
+    },
   }),
 
   tool({

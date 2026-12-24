@@ -16,7 +16,7 @@ Read on 2026-12-22. **Nothing here was tested with a live call.** This session's
 - Everything was read on 2026-12-22. [TYPES] and [OAS] are older snapshots, dated above.
 - Each model has a **Source** line naming what I read for it. "Page not read" means fal's page for that endpoint never came up in my searches, so its schema comes from the type file. Use the link to check it.
 - Example responses are built from the output types with made-up values. I did not capture them from fal.
-- **Before the first paid run**, fetch the live schema of each endpoint you ship and compare it with these tables. No key is needed for this [WEB]: `GET https://api.fal.ai/v1/models?endpoint_id=<id>&expand=openapi-3.0`
+- **Before the first paid run**, fetch the live schema of each endpoint you ship and compare it with these tables. No key is needed for this [WEB]: `GET https://api.fal.ai/v1/models?endpoint_id=<id>&expand=openapi-3.0`. The app does this for every model and every setting: Settings, Models, "Compare now" (`apps/server/src/ai/published`).
 
 ## Rules that prevent most adapter bugs
 

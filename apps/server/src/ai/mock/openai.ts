@@ -1,7 +1,7 @@
 /** OpenAI: pictures, which come back as text inside the answer, and Whisper. */
 import { readFile } from 'node:fs/promises';
 import { z } from 'zod';
-import { No, readForm, readJson, type Call, type Host, type StandIn } from './kit';
+import { No, readForm, readJson, withFiles, type Call, type Host, type StandIn } from './kit';
 import { heard } from './media';
 
 const Size = z.string().refine((size) => {
@@ -55,8 +55,9 @@ export function openai(host: Host): StandIn {
       const [status, type, code, words] = ERRORS[no.trouble];
       return { status, body: { error: { message: no.message || words, type, param: no.field || null, code } } };
     },
+    takes: (path) => ({ '/images/generations': Picture, '/images/edits': Edit, '/audio/transcriptions': withFiles(Listening, ['file']) })[path],
     routes: [
-      { on: 'GET', path: /^\/models$/, answer: () => ({ body: { object: 'list', data: Picture.shape.model.options.map((id) => ({ id, object: 'model', created: 1_797_000_000, owned_by: 'openai' })) } }) },
+      { on: 'GET', path: /^\/models$/, answer: () => ({ body: { object: 'list', data: [...Picture.shape.model.options, 'whisper-1'].map((id) => ({ id, object: 'model', created: 1_797_000_000, owned_by: 'openai' })) } }) },
       { on: 'POST', path: /^\/images\/generations$/, paid: 'now', answer: (call) => picture(readJson(call, Picture)) },
       {
         on: 'POST', path: /^\/images\/edits$/, paid: 'now',

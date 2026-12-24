@@ -7,7 +7,7 @@ import { stat } from 'node:fs/promises';
 import { basename } from 'node:path';
 import { z } from 'zod';
 import { asScribe } from './elevenlabs';
-import { No, Queue, check, newId, readJson, type Answer, type Call, type Host, type StandIn } from './kit';
+import { No, Queue, check, newId, published, readJson, type Answer, type Call, type Host, type StandIn } from './kit';
 import { frame, heard, lines, spoken, type Size } from './media';
 
 /** A file among the results. Its address is made when the result is fetched. */
@@ -270,7 +270,10 @@ function endpoints({ studio }: Host): Record<string, Endpoint> {
         prompt: text, output_format: z.literal('url'), ...safe,
         voice_setting: z.strictObject({ voice_id: text, speed: between(0.5, 2), vol: between(0, 10), pitch: z.int().min(-12).max(12), emotion: z.enum(['happy', 'sad', 'angry', 'fearful', 'disgusted', 'surprised', 'neutral']) }),
         audio_setting: z.strictObject({ format: z.enum(['mp3', 'pcm', 'flac']), sample_rate: z.literal([8000, 16000, 22050, 24000, 32000, 44100]), bitrate: z.literal([32000, 64000, 128000, 256000]), channel: z.literal([1, 2]) }),
-        language_boost: z.enum(['English', 'Spanish', 'French', 'German', 'Italian', 'Portuguese', 'Dutch', 'Polish']).optional(),
+        language_boost: z.enum([
+          'Chinese', 'Chinese,Yue', 'English', 'Arabic', 'Russian', 'Spanish', 'French', 'Portuguese', 'German', 'Turkish', 'Dutch', 'Ukrainian', 'Vietnamese', 'Indonesian', 'Japanese', 'Italian', 'Korean', 'Thai', 'Polish', 'Romanian', 'Greek',
+          'Czech', 'Finnish', 'Hindi', 'Bulgarian', 'Danish', 'Hebrew', 'Malay', 'Slovak', 'Swedish', 'Croatian', 'Hungarian', 'Norwegian', 'Slovenian', 'Catalan', 'Nynorsk', 'Afrikaans', 'auto',
+        ]).optional(),
       }),
       async (i) => {
         const { path, seconds } = await studio.speech(spoken(i.prompt), 'mp3', i.voice_setting.speed);
@@ -359,6 +362,17 @@ export function fal(host: Host): StandIn {
     return { request_id: id, response_url: base, status_url: `${base}/status`, cancel_url: `${base}/cancel` };
   };
   const wrongName = (): Answer => ({ status: 405, body: { detail: 'Method Not Allowed' } });
+  /** A small OpenAPI document for one model. */
+  const description = (name: string, { input }: Endpoint) => ({
+    openapi: '3.0.4',
+    info: { title: `Queue OpenAPI for ${name}`, version: '1.0.0' },
+    components: { schemas: { Input: published(input), Output: { type: 'object', properties: Object.fromEntries(['video', 'image', 'images', 'audio', 'stems', 'words'].map((field) => [field, {}])) } } },
+    paths: {
+      [`/${name}/requests/{request_id}/status`]: { get: { responses: { 200: { content: { 'application/json': { schema: { type: 'object', properties: { status: { type: 'string' } } } } } } } } },
+      [`/${name}`]: { post: { requestBody: { required: true, content: { 'application/json': { schema: { $ref: '#/components/schemas/Input' } } } } } },
+      [`/${name}/requests/{request_id}`]: { get: { responses: { 200: { content: { 'application/json': { schema: { $ref: '#/components/schemas/Output' } } } } } } },
+    },
+  });
 
   return {
     key: ({ headers }) => /^Key (\S+)$/.exec(headers.get('authorization') ?? '')?.[1] ?? null,
@@ -367,7 +381,17 @@ export function fal(host: Host): StandIn {
       const [status, detail] = ERRORS[no.trouble];
       return { status, body: { detail: no.message || detail } };
     },
+    takes: (path) => known[path.slice(1)]?.input,
     routes: [
+      {
+        on: 'GET', path: /^\/api\/models$/, open: true,
+        answer({ query }) {
+          const ids = query.getAll('endpoint_id');
+          if (ids.length > 50) throw new No('input', 'At most 50 endpoint ids', 'endpoint_id');
+          const models = ids.flatMap((id) => (known[id] ? [{ endpoint_id: id, metadata: { display_name: id, status: 'active' }, ...(query.get('expand') === 'openapi-3.0' && { openapi: description(id, known[id]) }) }] : []));
+          return { body: { models, next_cursor: null, has_more: false } };
+        },
+      },
       { on: 'POST', path: /^\/rest\/storage\/upload\/(?:initiate|initiate-multipart)$/, answer: upload },
       {
         on: 'PUT', path: /^\/put\/(\w+)$/, signed: true,
@@ -396,7 +420,7 @@ export function fal(host: Host): StandIn {
           return { body: {} };
         },
       },
-      { on: 'GET', path: /^\/api\/models\/pricing$/, answer: ({ query }) => ({ body: { prices: [{ endpoint_id: query.get('endpoint_id'), unit_price: 0.005, unit: 'megapixels', currency: 'USD' }], has_more: false, next_cursor: null } }) },
+      { on: 'GET', path: /^\/api\/models\/pricing$/, answer: ({ query }) => ({ body: { prices: query.getAll('endpoint_id').map((id) => ({ endpoint_id: id, unit_price: id === 'fal-ai/z-image/turbo' ? 0.005 : 1, unit: id === 'fal-ai/z-image/turbo' ? 'megapixels' : 'units', currency: 'USD' })), has_more: false, next_cursor: null } }) },
       {
         on: 'POST', path: /^\/queue\/(.+)$/, paid: 'later',
         answer(call) {

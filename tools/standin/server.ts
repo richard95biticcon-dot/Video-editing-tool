@@ -156,6 +156,23 @@ const MODELS: core.ModelInfo[] = [
   m('fal/bria-video-eraser-points', 'erase-from-video', 'Bria Eraser, by a click', 'The same with a click on the thing in the first picture', { unit: 'second', usd: 0.14 }, { tier: 'best', needsPrompt: false, inputs: { required: ['video'], optional: [] }, params: [{ key: 'points', label: 'Where', type: 'text', default: '' }], limits: { length: [0, 4.95] } }),
   m('fal/kling-v4-erase', 'erase-from-video', 'Kling 4 Edit', 'For everything longer than 5 seconds. Draws the whole picture anew', { unit: 'second', usd: 0.282 }, { tier: 'best', inputs: { required: ['video'], optional: [] }, params: [quality], limits: { length: [3, 30] } }),
 ];
+/** One service of each kind: something refused, all well, only names, nothing. */
+const compared = (): core.ModelCheck => {
+  const service = (id: core.ProviderId, name: string, depth: core.ServiceCheck['depth'], models: number, note?: string, findings: core.ModelFinding[] = []): core.ServiceCheck => ({ id, name, depth, models, requests: models * 9, ...(note && { note }), findings });
+  const found = (modelId: string, name: string, level: 'refused' | 'look', when: string[], text: string, where: Partial<core.ModelFinding['where']> = {}): core.ModelFinding => ({ modelId, name, level, when, text, where: { path: `/${modelId}`, ...where } });
+  return { at: Date.now(), services: [
+    service('fal', 'fal.ai', 'whole', 45, undefined, [
+      found('fal/kling-v4', 'Kling 4', 'refused', ['Resolution: 4k'], 'fal.ai does not take "4k" for "resolution". It takes 720p, 1080p.', { field: 'resolution', sent: '"4k"', wanted: '720p, 1080p' }),
+      found('fal/birefnet', 'BiRefNet', 'refused', [], 'fal.ai no longer offers this model.'),
+      found('fal/flux-2', 'FLUX 2', 'look', ['Shape: 4:5', 'Shape: 2:3', 'Shape: 21:9', 'With a reference picture'], 'fal.ai does not know "aspect" and passes over it, so this does nothing.', { field: 'aspect' }),
+      found('fal/sync-lipsync', 'Sync lipsync', 'look', [], 'fal.ai asks $4 per minute now, and Cutroom reckons with $3.'),
+      found('fal/avatar-6', 'Avatar 6', 'look', [], 'fal.ai calls this model outdated and may switch it off soon.'),
+    ]),
+    service('elevenlabs', 'ElevenLabs', 'whole', 9), service('google', 'Google Gemini', 'names', 9, 'It only says which models it has, not what they take.'),
+    service('openai', 'OpenAI', 'nothing', 0, 'It answers this only to somebody with a key.'), service('heygen', 'HeyGen', 'nothing', 0, 'It publishes nothing that could be compared.'), service('hedra', 'Hedra', 'whole', 5),
+  ] };
+};
+let lastCheck: core.ModelCheck | null = null;
 const priceOf = (r: core.GenerateRequest) => {
   const model = MODELS.find((x) => x.id === r.modelId)!;
   const p = model.price;
@@ -342,7 +359,11 @@ const server = createServer((req, res) => {
     // Not in the real server: plays an assistant that calls one tool in the page.
     if (route === 'outside/play') { publish({ type: 'outside-call', callId: `call${Date.now()}`, client: 'Claude Code', ...JSON.parse(body) }); return json({}); }
     if (route === 'spend') return json({ ...spend, entries: Array.from({ length: 12 }, (_, i) => ({ id: `e${i}`, at: Date.now() - i * 5e6, projectId: 'prj_edit', provider: (['fal', 'anthropic', 'elevenlabs'] as const)[i % 3], modelId: ['fal/kling-v4', 'claude-opus-5-6', 'elevenlabs/eleven_v4'][i % 3], purpose: ['text-to-video', 'copilot', 'voiceover'][i % 3], usd: [1.18, 0.06, 0.03][i % 3], exact: i % 3 !== 0 })) });
-    if (route === 'ai/models') return json(MODELS);
+    if (route === 'ai/models') return json(MODELS.map((x) => { const trouble = lastCheck?.services.flatMap((s) => s.findings).find((f) => f.modelId === x.id && f.level === 'refused' && !f.when.length)?.text; return { ...x, ...(trouble && { trouble }) }; }));
+    if (route === 'ai/models/check') {
+      if (req.method === 'POST') { await new Promise((done) => setTimeout(done, 700)); lastCheck = compared(); publish({ type: 'settings' }); }
+      return json(lastCheck);
+    }
     if (route === 'ai/voices') return json([['v1', 'Sarah', 'warm American woman, 30s'], ['v2', 'George', 'calm British man, 50s'], ['v3', 'Mina', 'bright Korean-American woman, 20s'], ['v4', 'Dom', 'dry New York man, 40s']].map(([id, name, about]) => ({ id, provider: 'elevenlabs', name, about, labels: {}, previewUrl: '/media/voice.mp3' })));
     if (route === 'ai/avatars') return json([['a1', 'Nadia', 'Woman, 30s, in a kitchen'], ['a2', 'Tom', 'Man, 40s, at a desk'], ['a3', 'Ruth', 'Woman, 60s, in a garden']].map(([id, name, about]): core.Presenter => ({ id: id!, name: name!, about: about!, orientation: 'portrait', voiceId: null, previewUrl: '/media/person.poster.jpg' })));
     if (route === 'ai/estimate') return json(priceOf(JSON.parse(body)));

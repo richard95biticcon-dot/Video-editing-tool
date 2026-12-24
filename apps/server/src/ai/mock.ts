@@ -36,6 +36,7 @@ import { extname, join } from 'node:path';
 import { buffer } from 'node:stream/consumers';
 import { setTimeout as wait } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
+import type { z } from 'zod';
 import { Ffmpeg } from '../ffmpeg';
 import { findTools } from '../locate';
 import { claude, type Reply } from './mock/claude';
@@ -86,6 +87,8 @@ export interface Mock {
   host: string;
   /** Every request to a vendor, oldest first. */
   seen: Seen[];
+  /** What a vendor expects of a paid request, for checking one without sending it. */
+  takes(vendor: string, path: string, body: Record<string, unknown>): z.ZodType | undefined;
   /** Makes the next requests that fit go wrong, until the returned function is called. `match` is compared with `Seen.what`. */
   fail(match: RegExp, how: Fault, times?: number): () => void;
   close(): Promise<void>;
@@ -149,7 +152,7 @@ export async function startMock({ port = 0, delayMs = 0, side = 180, replies = [
     const route = standIn.routes.find((r) => r.on === call.method && r.path.test(call.path));
     if (!route) return { answer: no('gone', `There is nothing at ${what}.`) };
     const key = standIn.key(call);
-    if (route.signed ? key : !key || key.includes('bad')) return { answer: route.signed ? no('plan', 'This address is signed. The key must not be sent here.') : no('key') };
+    if (!route.open && (route.signed ? key : !key || key.includes('bad'))) return { answer: route.signed ? no('plan', 'This address is signed. The key must not be sent here.') : no('key') };
     const rule = rules.find((r) => r.times > 0 && r.match.test(what));
     if (rule) rule.times--;
     const fault = rule?.how ?? (key?.includes('busy') ? 'busy' : route.paid && key?.includes('broke') ? 'credit' : route.paid ? (BY_WORD[call.word] ?? (route.paid === 'now' && /^(refused|fail)$/.test(call.word) ? 'refused' : undefined)) : undefined);
@@ -196,6 +199,7 @@ export async function startMock({ port = 0, delayMs = 0, side = 180, replies = [
     url,
     host: address,
     seen,
+    takes: (vendor, path, body) => vendors[vendor]?.takes?.(path, body),
     fail(match, how, times = 1) {
       const rule = { match, how, times };
       rules.push(rule);

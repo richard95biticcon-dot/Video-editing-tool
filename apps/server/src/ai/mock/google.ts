@@ -43,6 +43,9 @@ const Listening = z.strictObject({
   }),
 });
 const Song = z.strictObject({ model: z.literal('lyria-4'), input: z.string().min(1), response_format: z.strictObject({ type: z.literal('audio') }) });
+const REQUESTS: Record<string, z.ZodType> = {
+  'gemini-nano-banana-3': Picture, 'gemini-omni-1.2-flash': Film, 'gemini-3.8-flash-tts': Speech, 'gemini-3.8-flash-lite-tts': Speech, 'gemini-transcribe-1': Listening, 'lyria-4': Song,
+};
 
 const VOICES = [
   { id: 'Kore', display_name: 'Kore', description: 'Firm and clear', gender: 'female', language_code: 'en-US' },
@@ -171,8 +174,9 @@ export function google(host: Host): StandIn {
       const [code, status, words] = ERRORS[no.trouble];
       return { status: code, body: { error: { code, message: [no.field, no.message || words].filter(Boolean).join(': '), status } } };
     },
+    takes: (_, { model }) => REQUESTS[String(model)],
     routes: [
-      { on: 'GET', path: /^\/v1beta\/models$/, answer: () => ({ body: { models: [{ name: 'models/gemini-nano-banana-3', displayName: 'Nano Banana 3' }] } }) },
+      { on: 'GET', path: /^\/v1beta\/models$/, answer: () => ({ body: { models: Object.keys(REQUESTS).map((name) => ({ name: `models/${name}`, displayName: name })) } }) },
       { on: 'GET', path: /^\/v1beta\/voices$/, answer: () => ({ body: { voices: VOICES } }) },
       { on: 'POST', path: /^\/v1beta\/interactions$/, paid: 'now', answer: async (call) => ({ body: await interact(call) }) },
       {

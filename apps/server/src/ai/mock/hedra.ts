@@ -1,6 +1,6 @@
 /** Hedra: one form for all its models. It takes only files that were uploaded to it, and times in milliseconds. */
 import { z } from 'zod';
-import { No, Queue, Repeats, check, newId, readForm, readJson, type Call, type Host, type StandIn } from './kit';
+import { No, Queue, Repeats, check, newId, published, readForm, readJson, type Call, type Host, type StandIn } from './kit';
 import { frame, lines } from './media';
 
 const File = z.strictObject({ source: z.literal('url'), url: z.url() });
@@ -94,7 +94,19 @@ export function hedra(host: Host): StandIn {
       const { status, error } = problem(no);
       return { status, body: { error, trace_id: newId(8) } };
     },
+    takes(path) {
+      const input = MODELS[path.replace('/models/', '') as Name] as z.ZodType | undefined;
+      return input && z.strictObject({ input });
+    },
     routes: [
+      {
+        on: 'GET', path: /^\/models\/([\w.-]+)$/,
+        answer({ found: [name = ''] }) {
+          const input = MODELS[name as Name] as z.ZodType | undefined;
+          if (!input) throw new No('gone', `Model ${name} was not found.`);
+          return { body: { id: name, modality: 'video', name, description: null, price_description: null, input_schema: published(input) } };
+        },
+      },
       { on: 'GET', path: /^\/balance$/, answer: () => ({ body: { balance: 12.5, currency: 'USD' } }) },
       {
         on: 'POST', path: /^\/files$/,

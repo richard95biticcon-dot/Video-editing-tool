@@ -21,6 +21,7 @@ import {
   type LayersOfFile,
   type LookBody,
   type MediaFile,
+  type ModelCheck,
   type ModelInfo,
   type OpenProject,
   type OutsideStatus,
@@ -201,6 +202,8 @@ export const api = {
   dismissJob: (id: string) => call<unknown>('DELETE', `/api/jobs/${id}`),
 
   models: () => call<ModelInfo[]>('GET', '/api/ai/models'),
+  modelCheck: () => call<ModelCheck | null>('GET', '/api/ai/models/check'),
+  checkModels: (provider?: ProviderId) => call<ModelCheck>('POST', '/api/ai/models/check', provider ? { provider } : {}),
   estimate: (body: EstimateRequest) => call<Estimate>('POST', '/api/ai/estimate', body),
   generate: (body: GenerateRequest) => call<GenerateResponse>('POST', '/api/ai/generate', body),
   /** With a project, without the voices that were copied for another client. */

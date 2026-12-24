@@ -20,6 +20,8 @@ export class NoAnswer extends Error {}
 export interface Body {
   type: string;
   size: number;
+  /** What a form was made from, for whoever wants to know what is in it without reading files. */
+  fields?: FormField[];
   read(): AsyncIterable<Uint8Array> | Iterable<Uint8Array>;
 }
 
@@ -73,6 +75,7 @@ export async function form(fields: FormField[]): Promise<Body> {
   const end = Buffer.from(`--${boundary}--\r\n`);
   return {
     type: `multipart/form-data; boundary=${boundary}`,
+    fields,
     size: parts.reduce((sum, part) => sum + part.head.length + (part.path ? part.size + newline.length : 0), end.length),
     async *read() {
       for (const part of parts) {
