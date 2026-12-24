@@ -114,6 +114,17 @@ describe('after something was cut out', () => {
     expect(main().map((c) => c.assetId)).toEqual(['left', 'left']);
   });
 
+  it('offers it at a line of the same camera that is said earlier in the talk', () => {
+    without(10, 14);
+    run('move_clips', { clipIds: [main()[1]!.id], to: 0, mode: 'insert' });
+    const cut = main()[1]!.start / 30;
+    useApp.setState({ toasts: [] });
+    offerCamera(cut, cut + 2, 'The picture jumps at the new line.');
+    expect(told().map((t) => t.title)).toEqual(['The picture jumps at the new line.']);
+    told()[0]!.action!.run();
+    expect(main().map((c) => c.assetId)).toEqual(['left', 'right', 'left']);
+  });
+
   it('says nothing of a breath, of the beginning, or where the picture changes anyway', () => {
     without(10, 10.6);
     expect(told()).toEqual([]);

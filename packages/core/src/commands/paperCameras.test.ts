@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { withoutCameras } from '../besides';
+import { jumpsToHide, withoutCameras } from '../besides';
 import { makeAsset } from '../defaults';
 import { clipEnd, sequenceDuration, sourceTimeAt } from '../timeline';
 import type { Clip, FaceTrack, Transcript, TranscriptWord } from '../types';
@@ -178,6 +178,19 @@ describe('jumps where the same camera goes on', () => {
     talk([38, 38.5]);
     expect(() => cover()).toThrow('No jumps were found');
     expect(cover({ missing: 0.3 })).toMatchObject({ hidden: 1 });
+  });
+
+  it('stay where the talk goes back, unless these clips are meant', () => {
+    talk([38, 41]);
+    e.run('move_clips', { clipIds: [shots()[1]!.id], to: 0, mode: 'insert' });
+    expect(shots().map((c) => Math.round(moment(c, c.start)))).toEqual([41, 35]);
+    expect(() => cover()).toThrow('No jumps were found');
+    expect(jumpsToHide(e.project, e.seq, e.options.transcripts!)).toEqual([]);
+    const [jump] = jumpsToHide(e.project, e.seq, e.options.transcripts!, true);
+    expect(jump!.missing).toBeCloseTo(-15, 1);
+    expect(cover({ clipIds: shots().map((c) => c.id) })).toMatchObject({ hidden: 1, left: 0 });
+    expect(shown()).toEqual(['ruth', 'wide']);
+    expectInStep();
   });
 
   it('lose the glide that hid them before, and only those between the clips that were meant', () => {

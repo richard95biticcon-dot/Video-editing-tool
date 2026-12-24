@@ -6,12 +6,12 @@ import { isKeptClosed } from '../closed';
 import { makeClip, makeSequence, numbered } from '../defaults';
 import { shotsBeside, standIns, STAYS } from '../besides';
 import { seatCaptions } from '../captionSeat';
-import { jumpsOn, MOVED, smoothable } from '../jumps';
+import { jumpsOn, MOVED, smoothable, type Jump } from '../jumps';
 import { MOST_AT_ONCE, pictureSize, showInstead, splitOf, standsAlone } from '../splitScreen';
 import { exactFps } from '../time';
 import { clipEnd, insertClip, positionOfSourceTime, removeClip, sourceSpan, splitClip, trimHead, withPartners } from '../timeline';
 import { alongside, knownMatch, noteShown, noteTogether, ranWith } from '../together';
-import type { Asset, Clip, Ran } from '../types';
+import type { Asset, Clip, Ran, Track } from '../types';
 import { clone } from '../util';
 import { cutOut, filmedWith, framesOf, listed, lookFor, ranDuring, sayMissing, showBeside, showOnly, within } from './atOnce';
 import { cutLinked, keepSound, laneFor, onPicture, ownEffects, usualColors } from './cameraClips';
@@ -352,13 +352,14 @@ export const cameraCommands = [
     name: 'cover_jumps', title: 'Hide the jumps with another camera', group: 'edit',
     description: 'Where a part of a talk was cut out and the same camera goes on, shows another camera that ran at that moment for a few seconds, so that nobody sees the jump: the closest other picture of whoever speaks there, or that of everybody. Finds the jumps by itself; sound and timing stay as they are. For recordings that were lined up by their sound. Where only one camera ran, smooth_jumps or punch_ins hide jumps.',
     input: z.object({
-      clipIds: z.array(z.string()).optional().describe('Only the jumps between these clips. Omit for the whole timeline.'),
+      clipIds: z.array(z.string()).optional().describe('Only the jumps between these clips, also where the talk goes back. Omit for the whole timeline.'),
       seconds: z.number().min(2).max(30).default(STAYS).describe('How long the other camera stays. It keeps the rest of a shot of which hardly anything would be left.'),
       missing: z.number().min(0.1).max(3600).default(MOVED).describe('Seconds of the recording that have to be missing. After less, such as a filler word, people still sit as they did.'),
     }),
     run(ctx, input) {
       const { assets } = ctx.project;
-      const jumps = ctx.editableTracks().filter((t) => t.kind === 'video').flatMap((t) => smoothable(jumpsOn(t, assets, ctx.fps, Infinity))).filter(({ from, to, missing }) => missing >= input.missing && (!input.clipIds || (input.clipIds.includes(from.id) && input.clipIds.includes(to.id))));
+      const jumpsIn = (track: Track): Jump[] => jumpsOn(track, assets, ctx.fps, Infinity, !!input.clipIds);
+      const jumps = ctx.editableTracks().filter((t) => t.kind === 'video').flatMap((t) => smoothable(jumpsIn(t))).filter(({ from, to, missing }) => Math.abs(missing) >= input.missing && (!input.clipIds || (input.clipIds.includes(from.id) && input.clipIds.includes(to.id))));
       if (!jumps.length) throw new CommandError('No jumps were found.', 'A jump is where something was cut out of a recording and the same camera goes on.');
       const standIn = standIns(ctx.project, ctx.transcripts, ctx.fps);
       const shown: string[] = [];
@@ -366,7 +367,7 @@ export const cameraCommands = [
       for (const { to: { id } } of jumps) {
         const { clip, track } = ctx.clip(id);
         // Another camera in the shot before may have hidden this one too.
-        const other = jumpsOn(track, assets, ctx.fps, Infinity).some((j) => j.to.id === id) && standIn(clip, input.seconds);
+        const other = jumpsIn(track).some((j) => j.to.id === id) && standIn(clip, input.seconds);
         if (!other) continue;
         delete clip.transitionIn;
         const done = showOther(ctx, ctx.asset(other.assetId), [id], 0, other.until === undefined ? Infinity : Math.round(positionOfSourceTime(clip, other.until, ctx.fps)));
@@ -374,7 +375,7 @@ export const cameraCommands = [
         middle.push(...done.middle);
       }
       if (!shown.length) throw new CommandError('No other camera shows whoever speaks at these jumps.', ctx.actor === 'ai' ? 'line_up_recordings puts recordings of the same talk beside each other. smooth_jumps hides jumps with one camera.' : 'Line the recordings up by their sound first. With one camera, "Smooth the jumps" glides across.');
-      const left = jumps.filter(({ to: { id } }) => jumpsOn(ctx.clip(id).track, assets, ctx.fps, Infinity).some((j) => j.to.id === id)).length;
+      const left = jumps.filter(({ to: { id } }) => jumpsIn(ctx.clip(id).track).some((j) => j.to.id === id)).length;
       if (left && ctx.actor === 'ai') ctx.note(`${left} of the jumps stayed, because no other camera shows whoever speaks there, or the shot is too short.`);
       lookFor(ctx, middle);
       return { hidden: jumps.length - left, left, clipIds: shown, ...(middle.length ? { inTheMiddle: middle } : {}) };

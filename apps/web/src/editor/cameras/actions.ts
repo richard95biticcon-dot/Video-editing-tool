@@ -104,7 +104,7 @@ export function offerCamera(from: number, to = from, title = 'The picture jumps 
   const seq = getSequence();
   const [first, last] = [from, to].map((second) => Math.round(second * exactFps(seq.fps))) as [number, number];
   const tracks = seq.tracks.filter((t) => !t.locked).map((t) => ({ ...t, clips: t.clips.filter((c) => c.start <= last + 1 && clipEnd(c) >= first - 1) }));
-  const jumps = jumpsToHide(getProject(), { ...seq, tracks }, useProjectStore.getState().transcripts).filter(({ hidden }) => !hidden);
+  const jumps = jumpsToHide(getProject(), { ...seq, tracks }, useProjectStore.getState().transcripts, true).filter(({ hidden }) => !hidden);
   if (!jumps.length) return;
   const clipIds = jumps.flatMap(({ from, to }) => [from.id, to.id]);
   toast(title, { tone: 'info', life: 12_000, detail: 'Another camera ran at that moment.', action: { label: 'Show the other camera', run: () => coverJumps({ clipIds }) } });

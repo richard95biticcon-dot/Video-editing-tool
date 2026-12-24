@@ -101,10 +101,10 @@ export function standIns(project: Known, transcripts: Transcripts, fps: number):
   };
 }
 
-/** The jumps that another camera can hide: so much was cut out that people sit differently, and another one shows whoever goes on speaking. */
-export function jumpsToHide(project: Known, seq: Sequence, transcripts: Transcripts): Jump[] {
+/** The jumps that another camera can hide: so much was cut out that people sit differently, and another one shows whoever goes on speaking. `back` as in `jumpsOn`. */
+export function jumpsToHide(project: Known, seq: Sequence, transcripts: Transcripts, back = false): Jump[] {
   const standIn = standIns(project, transcripts, seq.fps);
-  return seq.tracks.filter((t) => t.kind === 'video' && !t.hidden).flatMap((t) => smoothable(jumpsOn(t, project.assets, seq.fps, Infinity))).filter(({ to, missing }) => missing >= MOVED && standIn(to));
+  return seq.tracks.filter((t) => t.kind === 'video' && !t.hidden).flatMap((t) => smoothable(jumpsOn(t, project.assets, seq.fps, Infinity, back))).filter(({ to, missing }) => Math.abs(missing) >= MOVED && standIn(to));
 }
 
 /** Which camera is seen while pieces of such recordings are heard, in seconds of the timeline. Nothing where none of them ran. */
