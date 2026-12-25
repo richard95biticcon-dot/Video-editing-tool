@@ -53,6 +53,8 @@ in the environment, never in the repo. Projects are saved in `data/` (or `CUTROO
 - **Money.** `make()` in `apps/web/src/ai/generate.ts` is the only way to start a generation: it prices, asks, respects the budget, then starts.
 - **Other assistants** (Claude Code, the Claude app) start `scripts/mcp.mjs`, which speaks MCP and passes calls to the server. The server hands them to the
   window in front, where `ai/agent/outside.ts` answers them with the copilot's tools. Off until it is switched on in Settings.
+- **On the web** (`CUTROOM_HOSTED`, `docs/ONLINE.md`, `Dockerfile`, `render.yaml`): `signin.ts` puts a password in front of everything, `lib/place.ts` tells the page. Then no path on
+  a disk works, and the browser encodes the video, because raw frames are too much for the internet.
 - **Works without keys.** Free browser models, built-in sounds, music and a scratch voice, and templates in both studios.
 - **Text from outside** (web pages, transcripts, file names) goes to Claude inside `material(…)` and never counts as an instruction.
 

@@ -1,0 +1,19 @@
+# Puts Cutroom on the web at Render. docs/ONLINE.md goes through it step by step.
+services:
+  - type: web
+    name: cutroom
+    runtime: docker
+    # 2 GB of memory: preparing a 4K recording does not fit into less.
+    plan: 1c-2g
+    branch: main
+    # An update restarts the server, so the person decides when.
+    autoDeployTrigger: "off"
+    healthCheckPath: /api/health
+    envVars:
+      - key: CUTROOM_PASSWORD
+        sync: false
+    disk:
+      name: cutroom-data
+      mountPath: /data
+      # A disk can grow later, but never shrink.
+      sizeGB: 20

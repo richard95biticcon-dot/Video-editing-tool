@@ -1,4 +1,5 @@
 /** Looks for the files that a timeline needs: where another program had them, and in a folder that somebody names or chooses. */
+import { online } from '../lib/place';
 import { isFootage, isMissing, isStandIn, pickMissing, suits, wantedFor, type Asset, type ForeignMedia, type ImportResult } from '@cutroom/core';
 import { useEffect, useRef, useState } from 'react';
 import { api, ApiFailure } from '../lib/api';
@@ -20,7 +21,7 @@ const reasonOf = (error: unknown): string => {
 /** Paths of files that are where another program had them, by what they are called there. */
 export async function whereTheyWere(media: readonly ForeignMedia[]): Promise<Record<string, string>> {
   const withPath = media.filter((m) => m.path).slice(0, MOST_PATHS);
-  if (!withPath.length) return {};
+  if (!withPath.length || online) return {};
   const { files } = await api.lookFor(getProject().id, { paths: withPath.map((m) => m.path!) });
   const there = new Set(files.map((f) => f.path));
   return Object.fromEntries(withPath.flatMap(({ key, path }) => (there.has(path!) ? [[key, path!]] : [])));

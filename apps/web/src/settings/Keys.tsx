@@ -1,4 +1,5 @@
 /** One row for every company whose models can be used, with the way to a key and back. */
+import { online } from '../lib/place';
 import type { Capability, ProviderId, ProviderStatus, Settings } from '@cutroom/core';
 import { CircleAlert, CircleCheck, ExternalLink, KeyRound } from 'lucide-react';
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
@@ -20,7 +21,7 @@ export function Keys({ go }: PageProps) {
   const rest = providers.filter((p) => !FIRST.includes(p.id) && !USEFUL.includes(p.id));
   return (
     <div className={css.page}>
-      <p className={css.lead}>Keys stay on this computer, in a file that only you can read. Each one is sent to its own company and to nobody else, and that company bills you directly.</p>
+      <p className={css.lead}>{online ? 'Keys stay on the server of your Cutroom and work on every computer where you sign in. They are never shown again, not even to you.' : 'Keys stay on this computer, in a file that only you can read.'} Each one is sent to its own company and to nobody else, and that company bills you directly.</p>
       <Free />
       <Group title="Start with these two" about="Claude writes, plans and edits. fal.ai makes videos, pictures, voices and music, all with one key.">{pick(FIRST)}</Group>
       <Group title="Good to have" about="More natural voices, transcripts that know who speaks, and free stock footage.">{pick(USEFUL)}</Group>
@@ -129,7 +130,7 @@ function Vendor({ provider: { id, name, unlocks, keyUrl, keyHint, hasKey, source
       )}
       {step === 'removing' && (
         <div className={css.typing}>
-          <span>Remove the key for {name} from this computer? To use it again you have to paste it again.</span>
+          <span>Remove the key for {name}{online ? '' : ' from this computer'}? To use it again you have to paste it again.</span>
           <Button variant="danger" busy={busy === 'remove'} onClick={() => void during('remove', async () => (await store(null), null))}>Remove</Button>
           <Button variant="ghost" onClick={() => setStep(null)}>Keep it</Button>
         </div>

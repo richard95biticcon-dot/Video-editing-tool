@@ -1,4 +1,5 @@
 /** What the app can do: keys, tools, menus, the AI, settings and the pages of the studios. What lies in the panels is in panels.ts. */
+import { online } from '../lib/place';
 import { audibleClips, chaptersOf, clipEnd, clipsThatDiffer, cutOffShots, entrances, findClip, finishedClips, FOLLOWS, mainTrack, momentOf, openRemarks, sequenceDuration, tempoOf, wasHeard } from '@cutroom/core';
 import { AppWindow, ArrowRight, AudioLines, BadgeDollarSign, BookmarkPlus, Bot, CalendarClock, Captions, ChartColumn, CircleHelp, Clapperboard, Columns2, Command, Copy, FileInput, FileOutput, FileSearch, FileText, Flag, FolderInput, Gauge, GraduationCap, History, Home, ImageUp, Import, Inbox, KeyRound, Keyboard, Layers, LayoutTemplate, Link, ListChecks, ListRestart, ListVideo, Maximize, Megaphone, MessageSquareShare, MessageSquareText, MousePointerClick, Music, Paintbrush, Palette, PanelLeft, PanelsTopLeft, PenLine, Podcast, RefreshCw, Scissors, Settings2, Sparkles, Tags, Type, Users, Video, type LucideIcon } from 'lucide-react';
 import { speakToCopilot } from '../ai/chat/voice';
@@ -259,7 +260,7 @@ const ai = (mode: Mode): Entry[] => [
 
 const PAGES: [SettingsPage, string, string, LucideIcon][] = [
   ['keys', 'API keys', 'connect vendor openai claude anthropic elevenlabs fal token account', KeyRound], ['models', 'Models', 'default ai model claude quality thinking', Sparkles], ['spend', 'Spending', 'budget limit cost money price month', BadgeDollarSign],
-  ['shortcuts', 'Keyboard', 'shortcuts hotkeys premiere resolve final cut capcut change keys', Keyboard], ['assistants', 'Other assistants', 'claude code desktop mcp connect outside', Bot], ['general', 'This computer', 'folder data ffmpeg version layout reset downloads', Settings2],
+  ['shortcuts', 'Keyboard', 'shortcuts hotkeys premiere resolve final cut capcut change keys', Keyboard], ...(online ? [] : [['assistants', 'Other assistants', 'claude code desktop mcp connect outside', Bot] satisfies [SettingsPage, string, string, LucideIcon]]), ['general', online ? 'Your Cutroom' : 'This computer', 'folder data ffmpeg version layout reset downloads', Settings2],
 ];
 
 const ADS = [

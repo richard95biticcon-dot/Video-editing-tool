@@ -1,4 +1,5 @@
 /** Shows what is about to be deleted and asks. Afterwards it says what stayed, and why. */
+import { HERE } from '../lib/place';
 import type { RemovedExports } from '@cutroom/core';
 import { Trash2 } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
@@ -13,7 +14,7 @@ export function Room({ files, children }: { files: OnDisk[]; children?: ReactNod
   if (!files.length && !children) return null;
   return (
     <div className={css.together}>
-      <p>{files.length > 0 && `${plural(files.length, 'file')}, ${bytes(roomOf(files))} on this computer`}</p>
+      <p>{files.length > 0 && `${plural(files.length, 'file')}, ${bytes(roomOf(files))} ${HERE}`}</p>
       {children}
       {files.length > 1 && <Button size="sm" variant="ghost" icon={<Trash2 size={13} />} onClick={() => openDeleting()}>Delete older ones…</Button>}
     </div>
@@ -88,6 +89,6 @@ function Ask({ jobIds, askedBy, answer, files }: NonNullable<ReturnType<typeof u
 
 function inWords(files: OnDisk[]): string {
   const [who, them] = files.length === 1 ? ['It is', 'it'] : ['They are', 'them'];
-  if (files.every((f) => f.isPage)) return `${who} deleted from this computer for good. Whoever has got ${them} can still open ${them}, and notes that come back can still be added.`;
-  return `${who} deleted from this computer for good, with the captions and covers that were made with ${them}. What you have posted or sent stays where it is.`;
+  if (files.every((f) => f.isPage)) return `${who} deleted for good. Whoever has got ${them} can still open ${them}, and notes that come back can still be added.`;
+  return `${who} deleted for good, with the captions and covers that were made with ${them}. What you have posted or sent stays where it is.`;
 }

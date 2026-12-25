@@ -1,12 +1,14 @@
 /** Where things are kept, what this computer can do, and how to start afresh. */
+import { online } from '../lib/place';
 import { CircleAlert, CircleCheck, Copy } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { APP_NAME } from '../brand';
 import { FORMATS, unavailable } from '../export/settings';
-import { request } from '../lib/api';
+import { api, request } from '../lib/api';
 import { bytes, plural } from '../lib/format';
 import { allowMessages, usePermission, useTelling } from '../notify';
 import { showError, toast, useApp } from '../state/app';
+import { saveNow } from '../state/project';
 import { useView } from '../state/view';
 import { Button, Toggle } from '../ui';
 import { downloadedModels, forgetModels, type Downloaded } from './downloads';
@@ -17,10 +19,10 @@ export function General() {
   const { dataDir, ffmpeg } = useApp((s) => s.settings!);
   return (
     <div className={css.page}>
-      <Part title="Your files" about="Projects, media, exports, your keys and these settings are all in one folder on this computer. To keep them somewhere else, close the app, move the folder, and set CUTROOM_DATA to the new place before you start it again.">
+      {online ? <Door /> : <Part title="Your files" about="Projects, media, exports, your keys and these settings are all in one folder on this computer. To keep them somewhere else, close the app, move the folder, and set CUTROOM_DATA to the new place before you start it again.">
         <Code text={dataDir} />
-      </Part>
-      <Ffmpeg ffmpeg={ffmpeg} />
+      </Part>}
+      {!online && <Ffmpeg ffmpeg={ffmpeg} />}
       <Messages />
       <Downloads />
       <Part title="Window layout" about="Puts the panels, their sizes and the zoom back to how they were at the start. Your projects stay as they are.">
@@ -74,6 +76,28 @@ function Ffmpeg({ ffmpeg }: { ffmpeg: { version: string; encoders: string[] } | 
           <Code text={install()} />
         </>
       )}
+    </Part>
+  );
+}
+
+/** Of a copy on the web. */
+function Door() {
+  const [busy, setBusy] = useState(false);
+  const leave = async (everywhere: boolean) => {
+    setBusy(true);
+    try {
+      await saveNow();
+      await api.signOut(everywhere);
+      location.assign('/');
+    } catch (error) {
+      showError(error, 'You are still signed in.');
+      setBusy(false);
+    }
+  };
+  return (
+    <Part title="Your files" about="Projects, media, exports and keys are kept with this copy of Cutroom on the web. You find them on every computer where you open this address and sign in. Sign out when the computer is not yours.">
+      <Button busy={busy} onClick={() => void leave(false)}>Sign out</Button>{' '}
+      <Button variant="ghost" busy={busy} onClick={() => void leave(true)}>Sign out on every computer</Button>
     </Part>
   );
 }

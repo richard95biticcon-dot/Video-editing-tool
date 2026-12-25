@@ -1,4 +1,5 @@
 /** Every project on this computer: by client, and found by its name or by what is said, written and shown in it. */
+import { online } from '../lib/place';
 import type { Client, Found, ProjectFound, ProjectKind, ProjectSummary } from '@cutroom/core';
 import { Archive, ArchiveRestore, ChevronRight, Copy, MoreHorizontal, Pencil, SquarePlay, Trash2, UserPlus } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
@@ -83,7 +84,7 @@ export function Projects({ projects, clients, of, client, onChange }: ProjectsPr
       </div>
       {query.trim() ? (
         <Results hits={ours} others={others} looking={looking} query={query.trim()} whose={client?.name ?? (of === 'none' ? 'nobody in particular' : null)} draw={(hit) => card(hit.project, { found: hit.found, client: of === 'all' ? nameOf(hit.project.clientId) : null })} />
-      ) : !projects.length ? <p className={css.none}>Nothing here yet. Your projects stay on this computer and show up here.</p>
+      ) : !projects.length ? <p className={css.none}>Nothing here yet. {online ? 'Your projects show up here, on every computer where you sign in.' : 'Your projects stay on this computer and show up here.'}</p>
         : !here.length ? <p className={css.none}>{of === 'all' ? 'Every project is put away.' : `Nothing here yet. Start something above${of === 'none' ? '' : `, or give ${client?.name ?? 'this client'} a project you have: "Belongs to" in its menu`}.`}</p>
           : of === 'all' && clients.length ? byClient(here, clients).map((group) => <OfClient key={group.client?.id ?? ''} {...group} draw={grid} />) : grid(here)}
       {!query.trim() && (away.length > 0 || gone.length > 0) && <Away projects={away} clients={gone} counts={projects} draw={grid} />}
@@ -181,7 +182,7 @@ function Delete({ project, onClose, onDone }: { project: ProjectSummary | null; 
   };
   return (
     <Dialog open={project !== null} onClose={onClose} title={`Delete "${project?.name}"?`} footer={<><Button onClick={onClose}>Keep it</Button><Button variant="danger" onClick={() => remove(project!)}>Delete project</Button></>}>
-      <p>This removes the project, its {plural(project?.assetCount ?? 0, 'file')} and its exports from this computer. Files you linked instead of copying stay where they are. To get it out of sight without losing it, put it away instead.</p>
+      <p>This removes the project, its {plural(project?.assetCount ?? 0, 'file')} and its exports {online ? 'from your Cutroom' : 'from this computer'}. Files you linked instead of copying stay where they are. To get it out of sight without losing it, put it away instead.</p>
     </Dialog>
   );
 }

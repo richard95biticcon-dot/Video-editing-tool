@@ -11,7 +11,7 @@ import { createAi } from './ai';
 import { openBrowser } from './browser';
 import { ServerError, type Config, type SafeFetch } from './contracts';
 import { notFound, toApiError, toServerError } from './errors';
-import { COMMON_HEADERS, DEV_PORT, checkProgram, checkSender, ownPorts, pagePolicy } from './guard';
+import { COMMON_HEADERS, DEV_PORT, checkProgram, checkSender, ownOrigins, pagePolicy } from './guard';
 import { Desk } from './outside/desk';
 import { callOutside } from './outside/tools';
 import { apiRoutes, fileRoutes } from './routes';
@@ -20,6 +20,7 @@ import type { Reveal } from './reveal';
 import { sendFile } from './serve';
 import { createServices, type MediaServices } from './services';
 import { shelfRoutes } from './shelfRoutes';
+import { door, SignIn, whereTo } from './signin';
 import { openSockets } from './sockets';
 
 export interface RunningServer {
@@ -54,11 +55,12 @@ export async function startServer(config: Config, options: Replaceable & { findP
   const services = await createServices(config, options);
   const ai = await createAi(services);
   const desk = await Desk.open(config, services.events, options.patienceMs);
+  const signIn = config.hosted ? await SignIn.open(config.dataDir, config.hosted) : null;
   let port = config.port;
-  const app = createApp(services, ai.routes, desk, options.openBrowser ?? openBrowser, () => port);
+  const app = createApp(services, ai.routes, desk, options.openBrowser ?? openBrowser, () => port, signIn);
   // Uploads and exports take as long as they take, so requests as such have no time limit.
   const server = createAdaptorServer({ fetch: app.fetch, serverOptions: { requestTimeout: 0, keepAliveTimeout: 60_000 } }) as Server;
-  const sockets = openSockets(server, services, desk, () => port);
+  const sockets = openSockets(server, services, desk, () => port, signIn);
   try {
     port = await listen(server, config, options.findPort ? PORTS_TO_TRY : 1);
     await lock.write(port);
@@ -71,7 +73,7 @@ export async function startServer(config: Config, options: Replaceable & { findP
   return {
     services,
     port,
-    url: addressOf(port),
+    url: config.hosted?.origins[0] ?? addressOf(port),
     async close() {
       server.close();
       await services.close();
@@ -82,25 +84,31 @@ export async function startServer(config: Config, options: Replaceable & { findP
   };
 }
 
-function createApp(services: MediaServices, ai: Hono, desk: Desk, openPage: typeof openBrowser, port: () => number): Hono<{ Bindings: HttpBindings }> {
+function createApp(services: MediaServices, ai: Hono, desk: Desk, openPage: typeof openBrowser, port: () => number, signIn: SignIn | null): Hono<{ Bindings: HttpBindings }> {
   const app = new Hono<{ Bindings: HttpBindings }>();
-  const room = { desk, projects: services.projects, clients: services.clients, openBrowser: openPage, url: () => addressOf(services.config.webDir && !services.config.dev ? port() : DEV_PORT) };
+  const { config } = services;
+  const origins = () => ownOrigins(config, port());
+  const room = { desk, projects: services.projects, clients: services.clients, openBrowser: openPage, url: () => addressOf(config.webDir && !config.dev ? port() : DEV_PORT) };
   // Before the rules for the page: programs have their own.
-  app.post('/outside/call', bodyLimit({ maxSize: MAX_CALL }), async (c) => {
+  if (!signIn) app.post('/outside/call', bodyLimit({ maxSize: MAX_CALL }), async (c) => {
     checkProgram(c.env.incoming, port());
     desk.check(c.req.header('authorization'));
     const { client, name, input } = outsideCall.parse(await c.req.json());
     return c.json(await callOutside(room, client, name, input, c.req.raw.signal));
   });
   app.use(async (c, next) => {
-    checkSender(c.env.incoming, ownPorts(port(), services.config.dev));
+    // Whoever runs the computer asks under any name whether the program is well, and learns nothing else.
+    // The door is a plain form, which cannot send the header of the app. The browser still says where it comes from.
+    if (!signIn || c.req.path !== '/api/health') checkSender(c.env.incoming, origins(), !!signIn && c.req.path === '/signin');
     await next();
   });
   app.use(async (c, next) => {
     await next();
     for (const [name, value] of Object.entries(COMMON_HEADERS)) c.res.headers.set(name, value);
     if (!c.res.headers.has('cache-control')) c.res.headers.set('cache-control', 'no-store');
+    if (signIn) c.res.headers.set('strict-transport-security', 'max-age=31536000');
   });
+  if (signIn) onTheWeb(app, signIn, config.version);
   const limit = bodyLimit({ maxSize: MAX_JSON, onError: () => { throw new ServerError('too_large', 'The request is too large.', undefined, 413); } });
   // Raw media is written to disk while it arrives and may be as large as it likes.
   app.use('/api/*', (c, next) => (c.req.header('content-type')?.includes('json') ? limit(c, next) : next()));
@@ -111,7 +119,7 @@ function createApp(services: MediaServices, ai: Hono, desk: Desk, openPage: type
   app.get('/api/outside', (c) => c.json(desk.status()));
   app.put('/api/outside', async (c) => c.json(await desk.turnOn(z.object({ on: z.boolean() }).parse(await c.req.json()).on)));
   app.route('/media', fileRoutes(services));
-  app.get('*', (c) => page(c, services.config.webDir, port()));
+  app.get('*', (c) => page(c, config.webDir, origins()));
   app.notFound((c) => c.json({ error: toApiError(nothingAt(c)) }, 404));
   app.onError((error, c) => {
     const known = toServerError(error);
@@ -122,10 +130,41 @@ function createApp(services: MediaServices, ai: Hono, desk: Desk, openPage: type
   return app;
 }
 
+const MOST_PASSWORD = 8 << 10;
+/** They name places on the disk of the computer that runs the server, and nobody sits there. */
+const ON_THE_DISK = ['/api/projects/:id/assets/link', '/api/projects/:id/assets/look', '/api/projects/:id/assets/:assetId/relink', '/api/projects/:id/exports/show', '/api/exports/:jobId/show', '/api/outside'];
+
+function onTheWeb(app: Hono<{ Bindings: HttpBindings }>, signIn: SignIn, version: string): void {
+  app.get('/api/health', (c) => c.json({ app: 'cutroom', version: signIn.left(c.env.incoming) ? version : '', pid: process.pid }));
+  app.post('/signin', bodyLimit({ maxSize: MOST_PASSWORD }), async (c) => {
+    const { password, next } = await c.req.parseBody();
+    const to = whereTo(typeof next === 'string' ? next : '/');
+    try {
+      signIn.check(typeof password === 'string' ? password.trim() : '');
+    } catch (error) {
+      if (error instanceof ServerError) return door(c, to, error);
+      throw error;
+    }
+    c.header('set-cookie', signIn.fresh());
+    return c.redirect(to, 303);
+  });
+  app.get('/signin', (c) => c.redirect('/', 303));
+  app.use(signIn.guard());
+  app.post('/api/signout', async (c) => {
+    if (z.object({ everywhere: z.boolean() }).parse(await c.req.json()).everywhere) await signIn.lock();
+    c.header('set-cookie', signIn.gone());
+    return c.json({ ok: true });
+  });
+  for (const path of ON_THE_DISK) app.post(path, () => { throw notHere(); });
+  app.put('/api/outside', () => { throw notHere(); });
+}
+
+const notHere = (): ServerError => new ServerError('unsupported', 'This copy of Cutroom runs on the web, so it cannot reach files and programs on your computer by itself.', 'Drop the files or the folder on the window, or choose them with "Import".', 422);
+
 const nothingAt = (c: Context): ServerError => notFound(`${c.req.method} ${c.req.path}`, 'Reload the page. If that does not help, restart Cutroom.');
 
 /** Files of the web app; every other address belongs to a view inside it. */
-async function page(c: Context, webDir: string | null, port: number): Promise<Response> {
+async function page(c: Context, webDir: string | null, origins: string[]): Promise<Response> {
   const { path } = c.req;
   if (/^\/(api|media)(\/|$)/.test(path)) throw nothingAt(c);
   if (!webDir) throw new ServerError('not_found', 'The web app has not been built.', `Run "npm start", or open http://localhost:${DEV_PORT} while "npm run dev" is running.`, 404);
@@ -135,7 +174,7 @@ async function page(c: Context, webDir: string | null, port: number): Promise<Re
   const file = isFile ? wanted : join(webDir, 'index.html');
   const mime = PAGE_TYPES[extname(file).slice(1).toLowerCase()] ?? 'application/octet-stream';
   // Vite puts a fingerprint into the names of everything under /assets.
-  return sendFile(c, { path: file, mime, cache: isFile && path.startsWith('/assets/') ? 'immutable' : 'no-cache', headers: { 'content-security-policy': pagePolicy(port) } });
+  return sendFile(c, { path: file, mime, cache: isFile && path.startsWith('/assets/') ? 'immutable' : 'no-cache', headers: { 'content-security-policy': pagePolicy(origins) } });
 }
 
 /** An address with a broken escape such as "%zz", or with a null byte, cannot belong to a file. */

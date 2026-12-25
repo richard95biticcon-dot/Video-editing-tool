@@ -4,6 +4,7 @@ import { ArrowUpToLine, Check, CircleAlert, Copy, Download, Ellipsis, ExternalLi
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { api } from '../lib/api';
 import { ago, bytes, clock, plural } from '../lib/format';
+import { online } from '../lib/place';
 import { mac, SHOW_FILE } from '../lib/platform';
 import { openArrivals } from '../notes/store';
 import { openPosting } from '../posting/store';
@@ -252,9 +253,9 @@ function Ready({ file, canShow, there }: { file: Finished; canShow: boolean; the
       </div>
       <a className={css.download} href={url} download={fileName}><Download size={13} />{path ? 'Download' : 'Save again'}</a>
       <Menu align="end" trigger={<IconButton label="More" icon={<Ellipsis size={14} />} />} entries={[
-        path ? { label: SHOW_FILE, icon: <FolderOpen size={14} />, run: () => showFile(file.key) } : null,
+        path && !online ? { label: SHOW_FILE, icon: <FolderOpen size={14} />, run: () => showFile(file.key) } : null,
         canShow ? { label: 'Show it to someone', icon: <MessageSquareShare size={14} />, run: () => openPage([file.key]) } : null,
-        path ? { label: 'Copy where the file is', icon: <Copy size={14} />, run: () => void copy(path, 'The path of the file is copied.') } : null,
+        path && !online ? { label: 'Copy where the file is', icon: <Copy size={14} />, run: () => void copy(path, 'The path of the file is copied.') } : null,
         file.subtitles ? { label: 'Save the captions (.srt)', icon: <FileText size={14} />, run: () => fetchAndSave(file.subtitles!, `${stem}.srt`) } : null,
         facts.cover ? { label: 'Save the cover (.jpg)', icon: <Image size={14} />, run: () => fetchAndSave(`/api/exports/${file.key}/cover`, `${stem}.jpg`) } : null,
         seq ? { label: postsOf(seq).length ? 'Change the texts for the post' : 'Write a text for the post', icon: <PenLine size={14} />, run: () => openPosting(seq.id) } : null,
@@ -286,9 +287,9 @@ function ReadyPage({ job, page, folder, there }: { job: Job; page: SharedPage | 
         <a className={css.download} href={job.downloadUrl} download={name}><Download size={13} />Download</a>
       </span>
       <Menu align="end" trigger={<IconButton label="More" icon={<Ellipsis size={14} />} />} entries={[
-        { label: SHOW_FILE, icon: <FolderOpen size={14} />, run: () => showFile(job.id) },
+        online ? null : { label: SHOW_FILE, icon: <FolderOpen size={14} />, run: () => showFile(job.id) },
         { label: 'Add notes that came back', icon: <Inbox size={14} />, run: () => openArrivals() },
-        { label: 'Copy where the file is', icon: <Copy size={14} />, run: () => void copy(`${folder}${name}`, 'The path of the file is copied.') },
+        online ? null : { label: 'Copy where the file is', icon: <Copy size={14} />, run: () => void copy(`${folder}${name}`, 'The path of the file is copied.') },
         ...deletions(there, job.id, job.updatedAt),
       ]} />
     </article>
@@ -348,6 +349,7 @@ function CopyPost({ post }: { post: Post }) {
 export function FolderLine() {
   const projectId = useProject((p) => p.id);
   const folder = exportFolder(useApp((s) => s.settings?.dataDir ?? ''), projectId);
+  if (online) return <span className={css.folder}>Kept in your Cutroom. Download what you want to post or send.</span>;
   return (
     <>
       <span className={css.folder}>

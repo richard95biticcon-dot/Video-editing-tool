@@ -51,6 +51,7 @@ import {
   type Transcript,
   type Voice,
 } from '@cutroom/core';
+import { online } from './place';
 
 export class ApiFailure extends Error implements ApiError {
   constructor(
@@ -64,7 +65,9 @@ export class ApiFailure extends Error implements ApiError {
   }
 }
 
-export const offline = (): ApiFailure => new ApiFailure('offline', 'The local server is not answering.', 'Check that the window running the app is still open, then try again.', 0);
+export const offline = (): ApiFailure => online
+  ? new ApiFailure('offline', 'Cutroom is not answering.', 'Check your internet connection, then try again. After an update it can take a minute.', 0)
+  : new ApiFailure('offline', 'The local server is not answering.', 'Check that the window running the app is still open, then try again.', 0);
 
 export function toFailure(status: number, body: string): ApiFailure {
   try {
@@ -239,6 +242,7 @@ export const api = {
   makePage: (projectId: string, body: PageOrder) => call<PageMade>('POST', `${p(projectId)}/pages`, body),
 
   outside: () => call<OutsideStatus>('GET', '/api/outside'),
+  signOut: (everywhere: boolean) => call<{ ok: true }>('POST', '/api/signout', { everywhere }),
   allowOutside: (on: boolean) => call<OutsideStatus>('PUT', '/api/outside', { on }),
 };
 

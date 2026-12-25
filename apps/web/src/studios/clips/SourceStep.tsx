@@ -1,3 +1,4 @@
+import { online } from '../../lib/place';
 import { cutsOf, exactFps, heardOn, sequenceDuration, shotsOn, wasHeard, type Asset, type Cut, type Feed } from '@cutroom/core';
 import { Link, Pause, Play, Upload, Video } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -147,7 +148,7 @@ function LinkButton({ large, onFeed }: { large?: boolean; onFeed: (feed: Feed) =
     }
   };
   return (
-    <Popover open={open} onOpenChange={setOpen} width={360} trigger={<Button size={large ? 'lg' : 'md'} icon={<Link size={14} />}>Link a file</Button>}>
+    <Popover open={open} onOpenChange={setOpen} width={360} trigger={<Button size={large ? 'lg' : 'md'} icon={<Link size={14} />}>{online ? 'From a link' : 'Link a file'}</Button>}>
       <form
         className={css.linking}
         onSubmit={(e) => {
@@ -155,10 +156,10 @@ function LinkButton({ large, onFeed }: { large?: boolean; onFeed: (feed: Feed) =
           if (path.trim()) void add();
         }}
       >
-        <p>Uses a file on this computer without copying it. Paste where it is. Or paste a web address: of a file, a sharing link of Google Drive or Dropbox, or the web page or feed of a podcast.</p>
-        <Input value={path} autoFocus invalid={!!problem} aria-label="Path or address" placeholder="/Users/you/Movies/episode-41.mp4" onChange={(e) => setPath(e.target.value)} />
+        <p>{online ? 'Paste a web address' : 'Uses a file on this computer without copying it. Paste where it is. Or paste a web address'}: of a file, a sharing link of Google Drive or Dropbox, or the web page or feed of a podcast.</p>
+        <Input value={path} autoFocus invalid={!!problem} aria-label={online ? 'Web address' : 'Path or address'} placeholder={online ? 'https://example.com/episode-41.mp4' : '/Users/you/Movies/episode-41.mp4'} onChange={(e) => setPath(e.target.value)} />
         {problem && <p data-bad role="alert">{problem}</p>}
-        <Button type="submit" variant="primary" busy={busy} disabled={!path.trim()}>{isLink(line) ? 'Get it' : 'Link it'}</Button>
+        <Button type="submit" variant="primary" busy={busy} disabled={!path.trim()}>{online || isLink(line) ? 'Get it' : 'Link it'}</Button>
       </form>
     </Popover>
   );

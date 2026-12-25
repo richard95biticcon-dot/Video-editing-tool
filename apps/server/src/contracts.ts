@@ -18,6 +18,13 @@ export class ServerError extends Error implements ApiError {
   }
 }
 
+/** A copy that runs on the web, for every computer that knows the password. */
+export interface Hosted {
+  /** Addresses it answers under, e.g. "https://cutroom.example.com". The first is the one it calls its own. */
+  origins: string[];
+  password: string;
+}
+
 export interface Config {
   host: string;
   port: number;
@@ -30,6 +37,8 @@ export interface Config {
   ffmpeg: string;
   ffprobe: string;
   version: string;
+  /** Left out on the own computer, where nobody else can reach it. */
+  hosted?: Hosted;
 }
 
 export interface Events {

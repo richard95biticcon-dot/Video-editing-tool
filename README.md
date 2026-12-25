@@ -1,7 +1,10 @@
 # Cutroom (working title)
 
 An AI-driven video editor for two jobs: short clips cut from long recordings, and ads. Everything you can do by hand on the timeline, the AI can do
-too, and you can take over at any point. It runs on your own computer, with your own API keys.
+too, and you can take over at any point. It uses your own API keys, and runs in one of two ways:
+
+- **On the web, for every computer you use:** one address, one password, all your projects. [docs/ONLINE.md](docs/ONLINE.md) says how.
+- **On one computer,** as below. Nothing leaves it but what you send to an AI service.
 
 It is being built. `docs/STATUS.md` says what works today, and `docs/GUIDE.md` how to make an ad, clips and everything else with it.
 
@@ -11,7 +14,7 @@ You need [Node](https://nodejs.org) 22.12 or newer, and Chrome or Edge. `npm run
 your home folder for example: videos and their working copies are large.
 
 ```bash
-git clone --branch claude/intelligent-noether-oa1kpq https://github.com/richard95biticcon-dot/video-editing-tool.git
+git clone https://github.com/richard95biticcon-dot/video-editing-tool.git
 ```
 
 ```bash

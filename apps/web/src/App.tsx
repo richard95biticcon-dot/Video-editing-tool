@@ -1,3 +1,4 @@
+import { HERE } from './lib/place';
 import { lazy, Suspense, useEffect, useLayoutEffect, useState, type ReactNode } from 'react';
 import { Copilot } from './ai/Copilot';
 import { Outside } from './ai/Outside';
@@ -108,7 +109,7 @@ function ProjectPage({ id, mode }: { id: string; mode: Mode }) {
   if (status === 'error') {
     return (
       <div className={css.center}>
-        <Empty title={error?.code === 'not_found' ? 'This project is not on this computer.' : (error?.message ?? 'The project could not be opened.')} actions={<><Button variant="primary" onClick={() => go('/')}>All projects</Button><Button onClick={() => void openProject(id)}>Try again</Button></>}>
+        <Empty title={error?.code === 'not_found' ? `This project is not ${HERE}.` : (error?.message ?? 'The project could not be opened.')} actions={<><Button variant="primary" onClick={() => go('/')}>All projects</Button><Button onClick={() => void openProject(id)}>Try again</Button></>}>
           {error?.hint}
         </Empty>
       </div>

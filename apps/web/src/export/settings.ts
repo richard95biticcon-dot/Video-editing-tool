@@ -1,6 +1,7 @@
 /** What can be exported, and the sums around it: size, stretch, file name, and how large the file will be. Nothing here touches the page. */
 import { ASPECTS, aspectOf, chaptersOf, ENDS_SENTENCE, episodeNotes, exactFps, footprintOf, fpsRational, inShape, runCommand, secondsToFrames, sequenceDuration, showArt, SOUND_GROUPS, soundGroup, subtitleCues, toSrt, toVtt, type AiShare, type Cue, type ExportRequest, type Project, type Sequence, type Settings, type SoundGroup, type TimelineFormat, type Track, type Transcripts } from '@cutroom/core';
 import { differences } from '../lib/names';
+import { online } from '../lib/place';
 import { aiShare } from '../review/made';
 
 export type FormatId = 'mp4' | 'hevc' | 'prores' | 'webm' | 'gif' | 'png' | 'jpg' | 'mp3' | 'wav' | 'srt' | 'vtt' | 'txt' | 'xml' | 'fcpxml' | 'otio' | 'edl';
@@ -27,7 +28,7 @@ export interface Format {
 }
 
 export const FORMATS: readonly Format[] = [
-  // Without libx264 the browser encodes the picture, and ffmpeg only packs it.
+  // Without libx264, and over the internet, the browser encodes the picture, and ffmpeg only packs it.
   { id: 'mp4', name: 'MP4, H.264', about: 'Plays everywhere, and is what every platform wants.', ext: 'mp4', part: 'video', server: { format: 'mp4', codec: 'h264' } },
   { id: 'hevc', name: 'MP4, H.265 (HEVC)', about: 'About a quarter smaller, but takes three times as long. Some older computers cannot play it.', ext: 'mp4', part: 'video', server: { format: 'mp4', codec: 'h265' }, encoders: [['libx265']] },
   { id: 'prores', name: 'MOV, ProRes', about: 'Hardly any loss and very large. For archives and for more work in another editor.', ext: 'mov', part: 'video', server: { format: 'mov', codec: 'prores' }, encoders: [['prores_aw']], clear: true },
@@ -54,8 +55,10 @@ const WITH_CHAPTERS: ReadonlySet<FormatId> = new Set(['mp4', 'hevc', 'prores', '
 export const takesChapters = (format: FormatId): boolean => WITH_CHAPTERS.has(format);
 
 /** Why a format cannot be written on this computer, or null when it can. */
-export function unavailable({ server, encoders = [], alone }: Format, ffmpeg: Settings['ffmpeg'] | undefined): string | null {
+export function unavailable({ id, part, server, encoders = [], alone }: Format, ffmpeg: Settings['ffmpeg'] | undefined, web = online): string | null {
   if (!server || alone) return null;
+  // Its pictures would travel to the server uncompressed, a hundred megabytes for every second.
+  if (part === 'video' && id !== 'mp4' && web) return 'Only a copy on your own computer can write it. MP4 works here.';
   if (!ffmpeg) return 'Needs ffmpeg, which was not found on this computer.';
   return encoders.every((any) => any.some((name) => ffmpeg.encoders.includes(name))) ? null : 'The ffmpeg on this computer cannot write it. A full build can.';
 }
@@ -213,7 +216,7 @@ export interface Plan {
   request: ExportRequest;
 }
 
-export function planOf(project: Project, sequenceId: string, name: string, settings: ExportSettings, encoders: string[] = ['libx264']): Plan {
+export function planOf(project: Project, sequenceId: string, name: string, settings: ExportSettings, encoders: string[] = ['libx264'], web = online): Plan {
   const { server, part, clear } = formatOf(settings.format);
   const ready = prepare(project, sequenceId, settings);
   const seq = ready.sequences[sequenceId]!;
@@ -232,7 +235,7 @@ export function planOf(project: Project, sequenceId: string, name: string, setti
       sequenceId, name, ...(server ?? { format: 'png' }), quality: settings.quality, ...(part === 'sound' ? { width: 0, height: 0 } : sizeOf(seq, settings.side)),
       fps: [num, den * every], frames: Math.ceil((stretch.to - stretch.from) / every),
       hasAudio: settings.format !== 'gif' && hasSound(project, seq),
-      transport: clear && settings.clear ? 'rgba' : settings.format === 'mp4' && !encoders.includes('libx264') ? 'h264' : 'nv12',
+      transport: clear && settings.clear ? 'rgba' : settings.format === 'mp4' && (web || !encoders.includes('libx264')) ? 'h264' : 'nv12',
       ...(madeWithAi ? { madeWithAi } : {}),
       ...(chapters.length ? { chapters } : {}),
       ...(episode ? { notes: episodeNotes(project, original) } : {}),

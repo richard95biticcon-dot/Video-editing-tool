@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+data
+.git
+.env*
+docs/briefs
+docs/research
+packages/engine/test/media
+tools/standin/.work
+**/*.log

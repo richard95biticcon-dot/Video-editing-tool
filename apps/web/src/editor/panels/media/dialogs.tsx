@@ -1,3 +1,4 @@
+import { online } from '../../../lib/place';
 import { exactFps, isMadeByAi, timecode, type Asset, type AssetRole, type Feed, type MediaRights } from '@cutroom/core';
 import { ArrowUpRight, Sparkles, TriangleAlert, Wrench } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
@@ -62,8 +63,8 @@ function LinkDialog({ found = [] }: { found?: Feed[] | undefined }) {
     <Dialog
       open
       onClose={close}
-      title="Add from a link or a path"
-      about="Links are downloaded into the project. Files and folders on this computer stay where they are and are only read."
+      title={online ? 'Add from a link' : 'Add from a link or a path'}
+      about={online ? 'Links are downloaded into the project. Files from your computer come in with Import, or when you drop them on the window.' : 'Links are downloaded into the project. Files and folders on this computer stay where they are and are only read.'}
       footer={
         <>
           <Button variant="ghost" onClick={close}>{busy || failed.length ? 'Close' : 'Cancel'}</Button>
@@ -71,7 +72,7 @@ function LinkDialog({ found = [] }: { found?: Feed[] | undefined }) {
         </>
       }
     >
-      <Field label="Links or paths, one per line" hint="The address of a file, a sharing link of Google Drive or Dropbox, or the web page or feed of a podcast to choose episodes from.">
+      <Field label={online ? 'Links, one per line' : 'Links or paths, one per line'} hint="The address of a file, a sharing link of Google Drive or Dropbox, or the web page or feed of a podcast to choose episodes from.">
         {(id) => (
           <TextArea
             id={id}
@@ -79,7 +80,7 @@ function LinkDialog({ found = [] }: { found?: Feed[] | undefined }) {
             autoFocus
             value={text}
             spellCheck={false}
-            placeholder={'https://example.com/clip.mp4\n/Users/you/Movies/shoot'}
+            placeholder={online ? 'https://example.com/clip.mp4' : 'https://example.com/clip.mp4\n/Users/you/Movies/shoot'}
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && lines.length) void add();

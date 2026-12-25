@@ -421,6 +421,9 @@ describe('ffmpeg', () => {
     const f = film();
     expect(planOf(f.project, f.seq.id, 'Test', DEFAULTS, ['aac']).request.transport).toBe('h264');
     expect(planOf(f.project, f.seq.id, 'Test', { ...DEFAULTS, format: 'hevc' }, ['libx265']).request.transport).toBe('nv12');
+    // Over the internet uncompressed frames would take forever.
+    expect(planOf(f.project, f.seq.id, 'Test', DEFAULTS, ['libx264'], true).request.transport).toBe('h264');
+    expect(FORMATS.filter((format) => unavailable(format, { version: '7', encoders: (format.encoders ?? []).flat() }, true)).map((format) => format.id)).toEqual(['hevc', 'prores', 'webm', 'gif']);
   });
 
   const why = (id: string, encoders: string[] | null) => unavailable(FORMATS.find((f) => f.id === id)!, encoders && { version: '7', encoders });

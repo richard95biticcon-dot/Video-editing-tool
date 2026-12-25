@@ -1,6 +1,6 @@
 # Status
 
-Updated 24 December 2026. Read this first when carrying on, and update it whenever a piece is finished.
+Updated 25 December 2026. Read this first when carrying on, and update it whenever a piece is finished.
 
 **In one line:** the whole tool is there and works from start to finish on a Linux computer without any key: a recording becomes finished clips, a
 product becomes a set of ads, both open in the editor, and exported files are right. What nobody has done yet is run it on a Mac and with real API keys.
@@ -27,6 +27,13 @@ All of these are written, tested, and looked at in the page. "Not tried" is what
 | Copilot, generating, the price question | `apps/web/src/ai` | The real Claude. It was tried with scripted replies. The first message of a conversation costs about 12 cents, later ones much less |
 | Other assistants (MCP): Claude Code or the Claude app work in the open project | `scripts/mcp.mjs`, `apps/server/src/outside`, `apps/web/src/ai/agent/outside.ts` | Claude Code connects. A whole conversation with it, and the Claude app, were not tried |
 | Settings, export window, check before export | `apps/web/src/settings`, `export`, `review` | Opening the exported timeline in Premiere or Resolve |
+
+## On the web
+
+One copy for every computer: `docs/ONLINE.md`. It has a password, and was used from two separate browsers through https with only what the container holds: sign in, upload, edit,
+play, export, open the same project in the second browser, sign out. The container was built and used the same way with one processor and 2 GB of memory, but with the ffmpeg of npm: the one of Debian could not be downloaded here. All 6,661 tests
+passed. Not tried: Render itself, uploads of many gigabytes there, and a slow connection. An upload that
+breaks off starts again from the beginning.
 
 ## The second round (phase 9)
 

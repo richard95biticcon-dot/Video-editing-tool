@@ -1,4 +1,5 @@
 /** Two ways to say where files are: a folder that is chosen or dropped, whose files are copied, or a path, where they stay. */
+import { online } from '../lib/place';
 import type { ForeignMedia } from '@cutroom/core';
 import { FolderOpen } from 'lucide-react';
 import { useState, type DragEvent } from 'react';
@@ -32,11 +33,11 @@ export function Finder({ wanted, finding: { busy, said, lookIn, takeFrom } }: { 
     <div className={css.finder} data-over={over || undefined} {...drop}>
       <div>
         <Button icon={<FolderOpen size={14} />} disabled={busy !== null} onClick={() => void pickFiles({ folder: true }).then((files) => takeFrom(wanted, files))}>Choose their folder…</Button>
-        <span>or</span>
+        {!online && <><span>or</span>
         <Input value={folder} aria-label="Path of a folder on this computer" placeholder="/Volumes/Footage/Launch" onChange={(e) => setFolder(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') look(); }} />
-        <Button disabled={busy !== null || !folder.trim()} onClick={look}>Look there</Button>
+        <Button disabled={busy !== null || !folder.trim()} onClick={look}>Look there</Button></>}
       </div>
-      {busy ? <p role="status" className={css.busy}><Spinner size={12} />{busy}</p> : <p role={said ? 'alert' : undefined} data-said={said ? true : undefined}>{said ?? 'Files from a folder that you choose or drop here are copied into the project. With a path they stay where they are, and are only read.'}</p>}
+      {busy ? <p role="status" className={css.busy}><Spinner size={12} />{busy}</p> : <p role={said ? 'alert' : undefined} data-said={said ? true : undefined}>{said ?? 'Files from a folder that you choose or drop here are copied into the project.' + (online ? '' : ' With a path they stay where they are, and are only read.')}</p>}
     </div>
   );
 }

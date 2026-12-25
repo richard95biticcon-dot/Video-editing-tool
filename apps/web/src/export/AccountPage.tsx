@@ -1,4 +1,5 @@
 /** New ads for an ad account: finished videos put into a sheet that the account made, for the person to import there. */
+import { online } from '../lib/place';
 import type { ProjectPages } from '@cutroom/core';
 import { CircleAlert, FileSpreadsheet, FolderOpen } from 'lucide-react';
 import { useState } from 'react';
@@ -190,9 +191,9 @@ function Next({ form: { into, like, brought, paused }, emptied }: { form: Accoun
   const stops = paused && status !== null && like !== null && pausedFor(brought!.sheet.rows[like]![status]);
   return (
     <section className={css.next}>
-      <div className={css.title}><h4>Then, in the ad account</h4><Button size="sm" icon={<FolderOpen size={13} />} onClick={() => void api.showExports(projectId).catch(showError)}>Open the folder</Button></div>
+      <div className={css.title}><h4>Then, in the ad account</h4>{!online && <Button size="sm" icon={<FolderOpen size={13} />} onClick={() => void api.showExports(projectId).catch(showError)}>Open the folder</Button>}</div>
       <ol>
-        <li>Upload the videos first, under exactly the names they have in the folder. The sheet finds them by name.</li>
+        <li>Upload the videos first, under exactly the names they have {online ? 'when you download them' : 'in the folder'}. The sheet finds them by name.</li>
         <li>Import the sheet. {emptied.length > 0 && <>{emptied.join(', ')} {emptied.length > 1 ? 'are' : 'is'} empty in the new rows, because {emptied.length > 1 ? 'they belong' : 'it belongs'} to the old ad.</>} {like !== null && into === 'same' && `It also carries what your export says about the campaign and the ${group.word}, so take a fresh export when you have changed those since.`}</li>
         <li>Look at the new ads there before {stops ? 'you switch them on' : 'they run'}.</li>
       </ol>

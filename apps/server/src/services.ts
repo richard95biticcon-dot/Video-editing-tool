@@ -69,7 +69,8 @@ export async function createServices(config: Config, options: { fetch?: SafeFetc
   const awake = new Awake(events, () => jobs.list());
   const ffmpeg = new Ffmpeg(config.ffmpeg, config.ffprobe, join(config.dataDir, 'ffmpeg.pid'));
   await ffmpeg.reap();
-  const pool = new Pool(availableParallelism());
+  // A rented computer shows all its processors, and lets us use one or two of them.
+  const pool = new Pool(config.hosted ? Math.min(2, availableParallelism()) : availableParallelism());
   const library = new Library(paths, events);
   const convert = new Converter(ffmpeg, tables);
   const importer = new Importer(library, jobs, convert, pool, events);

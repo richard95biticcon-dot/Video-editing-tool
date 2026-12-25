@@ -1,4 +1,5 @@
 /** What the export window and the copilot both need to know about a file. */
+import { online } from '../lib/place';
 import { clipEnd, hasCuts, hasSubtitles, type Project, type Sequence, type Transcripts } from '@cutroom/core';
 import { heardOn } from '../editor/panels/transcript/heard';
 import { bytes } from '../lib/format';
@@ -34,6 +35,8 @@ export function whyNot(project: Project, seq: Sequence, { part, timeline }: Form
 
 /** Where the server puts finished files, ending with a slash of the kind this computer uses. */
 export function exportFolder(dataDir: string, projectId: string): string {
+  // On the web nobody can open it.
+  if (online) return '';
   const slash = dataDir.includes('\\') ? '\\' : '/';
   return [dataDir, 'projects', projectId, 'exports', ''].join(slash);
 }

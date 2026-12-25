@@ -3,6 +3,7 @@ import type { BetaToolUnion } from '@anthropic-ai/sdk/resources/beta/messages/me
 import { closest, commandDef, commandTools, wrongInput, type CommandGroup, type OfferedTool, type ProjectKind } from '@cutroom/core';
 import { z } from 'zod';
 import { ApiFailure } from '../../lib/api';
+import { online } from '../../lib/place';
 import { getProject } from '../../state/project';
 import { plainly } from '../claude';
 import { ambienceTools } from './ambience';
@@ -39,7 +40,8 @@ import { stillTools } from './stills';
 import { tidyingTools } from './tidying';
 import { planFirst, short, type Answer, type CopilotTool, type Hands } from './tool';
 
-const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...helpingTools, ...documentTools, ...lookingTools, ...checkingTools, ...makingTools, ...castingTools, ...soundTools, ...shelfTools, ...fileTools, ...resultTools, ...recordingTools, ...repairTools, ...cleaningTools, ...onwardTools, ...ambienceTools, ...likeTools, ...dubTools, ...aroundTools, ...seeingTools, ...tidyingTools, ...layerTools, ...showingTools, ...comparingTools, ...finishingTools, ...learningTools, ...macroTools, ...graphicTools, ...stillTools, ...foreignTools, ...everywhereTools].map((t) => [t.name, t]));
+// On the web there are no paths to open: files come in by hand.
+const OWN: ReadonlyMap<string, CopilotTool> = new Map([...readingTools, ...helpingTools, ...documentTools, ...lookingTools, ...checkingTools, ...makingTools, ...castingTools, ...soundTools, ...shelfTools, ...(online ? fileTools.filter((t) => t.name !== 'import_files') : fileTools), ...resultTools, ...recordingTools, ...repairTools, ...cleaningTools, ...onwardTools, ...ambienceTools, ...likeTools, ...dubTools, ...aroundTools, ...seeingTools, ...tidyingTools, ...layerTools, ...showingTools, ...comparingTools, ...finishingTools, ...learningTools, ...macroTools, ...graphicTools, ...stillTools, ...(online ? [] : foreignTools), ...everywhereTools].map((t) => [t.name, t]));
 const EDITS = commandTools();
 
 interface Fields {

@@ -2,6 +2,7 @@
  * Draws the sections that would stutter once, into films that the player plays instead: while nobody touches anything, or at once when somebody
  * asks for it. Nothing but the player on screen ever sees them.
  */
+import { online } from '../lib/place';
 import { exactFps, fpsRational, type Project, type Section } from '@cutroom/core';
 import { openDarkroom } from '@cutroom/engine';
 import { isActive } from '../export/claims';
@@ -207,6 +208,8 @@ export function drawNow(): void {
 
 /** Looks after the open sequence for as long as the editor is on screen. The result ends it. */
 export function startFilms(): () => void {
+  // The frames go to the server uncompressed.
+  if (online) return () => {};
   const stop = new AbortController();
   const { signal } = stop;
   const touch = () => void (touchedAt = performance.now());
